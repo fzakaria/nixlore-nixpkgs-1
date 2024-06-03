@@ -1,49 +1,84 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildbot: apply upstream fix for gitpoller
-Date: Mon, 03 Jun 2024 10:40:43 +0000
-Message-ID: <316872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbot: apply upstream fix for gitpoller
+Date: Mon, 03 Jun 2024 10:40:44 +0000
+Message-ID: <316872.patch.eb77fcd0b10e@nixpkgs.nixlore.dev>
+In-Reply-To: <316872@nixpkgs.nixlore.dev>
+References: <316872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316872/commits/eb77fcd0b10e7ceae69f6eb7d278a9eb5c195d08
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Alternative pull request to https://github.com/NixOS/nixpkgs/pull/316864
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../buildbot/master.nix                       | 23 +++++++++++++++----
+ .../buildbot/skip_test_linux_distro.patch     |  6 ++---
+ 2 files changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316872
-base-commit: 38cc180bcfc663f9db96649568b523e232abb753
+diff --git a/pkgs/development/tools/continuous-integration/buildbot/master.nix b/pkgs/development/tools/continuous-integration/buildbot/master.nix
+index 2a2911cf131f..138930d8b6bf 100644
+--- a/pkgs/development/tools/continuous-integration/buildbot/master.nix
++++ b/pkgs/development/tools/continuous-integration/buildbot/master.nix
+@@ -1,7 +1,8 @@
+ { lib
+ , stdenv
+ , buildPythonApplication
+-, fetchPypi
++, fetchFromGitHub
++, fetchpatch
+ , makeWrapper
+ # Tie withPlugins through the fixed point here, so it will receive an
+ # overridden version properly
+@@ -77,9 +78,11 @@ buildPythonApplication rec {
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-qcICSsjcgOrLG8zHBx0eSVSiXDAeHPH4roRZI9TZTkk=";
++  src = fetchFromGitHub {
++    owner = "buildbot";
++    repo = "buildbot";
++    rev = "v${version}";
++    hash = "sha256-rDbAWLoEEjygW72YDBsVwiaHdRTVYA9IFxY3XMDleho=";
+   };
+ 
+   build-system = [
+@@ -134,10 +137,20 @@ buildPythonApplication rec {
+     # This patch disables the test that tries to read /etc/os-release which
+     # is not accessible in sandboxed builds.
+     ./skip_test_linux_distro.patch
++    # Fix gitpoller, source: https://github.com/buildbot/buildbot/pull/7664
++    # Included in next release.
++    (fetchpatch {
++      url = "https://github.com/buildbot/buildbot/commit/dd5d61e63e3b0740cc538a225ccf104ccecfc734.patch";
++      sha256 = "sha256-CL6uRaKxh8uCBfWQ0tNiLh2Ym0HVatWni8hcuTyAAw0=";
++      excludes = ["master/buildbot/test/unit/changes/test_gitpoller.py"];
++    })
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace buildbot/scripts/logwatcher.py --replace '/usr/bin/tail' "$(type -P tail)"
++    substituteInPlace master/buildbot/scripts/logwatcher.py --replace '/usr/bin/tail' "$(type -P tail)"
++  '';
++  preBuild = ''
++    cd master
+   '';
+ 
+   # Silence the depreciation warning from SqlAlchemy
+diff --git a/pkgs/development/tools/continuous-integration/buildbot/skip_test_linux_distro.patch b/pkgs/development/tools/continuous-integration/buildbot/skip_test_linux_distro.patch
+index 8fe5c7b56b4f..e7190680ad2e 100644
+--- a/pkgs/development/tools/continuous-integration/buildbot/skip_test_linux_distro.patch
++++ b/pkgs/development/tools/continuous-integration/buildbot/skip_test_linux_distro.patch
+@@ -1,6 +1,6 @@
+-diff -Nur buildbot-0.9.6/buildbot/test/unit/test_buildbot_net_usage_data.py buildbot-0.9.6.patched/buildbot/test/unit/test_buildbot_net_usage_data.py
+---- buildbot-0.9.6/buildbot/test/unit/test_buildbot_net_usage_data.py	2017-04-19 16:57:02.000000000 +0200
+-+++ buildbot-0.9.6.patched/buildbot/test/unit/test_buildbot_net_usage_data.py	2017-05-04 12:22:54.575762551 +0200
++diff -Nur buildbot-0.9.6/master/buildbot/test/unit/test_buildbot_net_usage_data.py buildbot-0.9.6.patched/buildbot/test/unit/test_buildbot_net_usage_data.py
++--- buildbot-0.9.6/master/buildbot/test/unit/test_buildbot_net_usage_data.py	2017-04-19 16:57:02.000000000 +0200
+++++ buildbot-0.9.6.patched/master/buildbot/test/unit/test_buildbot_net_usage_data.py	2017-05-04 12:22:54.575762551 +0200
+ @@ -147,6 +147,7 @@
+          _sendBuildbotNetUsageData({'foo': 'bar'})
+  

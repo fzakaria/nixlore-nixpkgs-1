@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mqtt2influxdb: add missing package option
-Date: Sun, 02 Jun 2024 21:51:16 +0000
-Message-ID: <286099.r2092611415@nixpkgs.nixlore.dev>
-In-Reply-To: <286099@nixpkgs.nixlore.dev>
-References: <286099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] abduco: add bug/feature patches, add mirror
+Date: Mon, 03 Jun 2024 06:35:24 +0000
+Message-ID: <286124.c2144385381@nixpkgs.nixlore.dev>
+In-Reply-To: <286124@nixpkgs.nixlore.dev>
+References: <286124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286099#pullrequestreview-2092611415
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124#issuecomment-2144385381
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you use lib.getExe here https://github.com/Cynerd/nixpkgs/blob/mqtt2influxdb-package-fix/nixos/modules/services/misc/mqtt2influxdb.nix#L249
+@tilpner https://patch-diff.githubusercontent.com/raw/martanne/abduco/pull/22.patch
+
+Code looks like it just adds priority fallbacks to XDG spec. Would you have access to the XDG vars if started as a user process instead of a system process? Where did you expect it to be, `$HOME` wouldn’t make sense not as a user… fall back to `/tmp`?

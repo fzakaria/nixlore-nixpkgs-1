@@ -1,23 +1,17 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
-Date: Mon, 03 Jun 2024 04:10:56 +0000
-Message-ID: <316076.rc1623762206@nixpkgs.nixlore.dev>
-In-Reply-To: <316076.rc1623645510@nixpkgs.nixlore.dev>
-References: <316076@nixpkgs.nixlore.dev> <316076.rc1623645510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fcitx5: 5.1.9 -> 5.1.10
+Date: Mon, 03 Jun 2024 04:19:32 +0000
+Message-ID: <316403.c2144246777@nixpkgs.nixlore.dev>
+In-Reply-To: <316403@nixpkgs.nixlore.dev>
+References: <316403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076#discussion_r1623762206
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403#issuecomment-2144246777
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-> @@ -57,7 +57,7 @@ buildGoModule {
->        --fish <($out/bin/caddy completion fish) \
->        --zsh <($out/bin/caddy completion zsh)
->    '';
-> -
-> +  tags = [ "nobadger" ];
+Seconding the backport, currently 5.1.9 is unusable in some environments (like kitty under sway), and it doesn't seem like it will be fixed in those places anytime soon.
 
-Done, thank you!
+Unsure if we want to backport just the fcitx5 change, a bit hesitant because fcitx5 changes have been very rarely backported in the past from what I can see.

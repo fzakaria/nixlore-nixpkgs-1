@@ -1,15 +1,15 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_Merge_pull_request_#320550_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python311Package=E2=80=A6?=
-Date: Mon, 03 Jun 2024 21:09:22 +0000
-Message-ID: <317028.patch.6ad11948fbf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] Merge pull request #320627 from fabaff/pysigma-bump
+Date: Mon, 03 Jun 2024 21:09:23 +0000
+Message-ID: <317028.patch.e36658f4c6e5@nixpkgs.nixlore.dev>
 In-Reply-To: <317028@nixpkgs.nixlore.dev>
 References: <317028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317028/commits/6ad11948fbf00298be94efc3cf26f156b05e4852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317028/commits/e36658f4c6e50c384487ee70863d0b8c89308941
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6ad11948fbf00298be94efc3cf26f156b05e4852 is a merge and has no patch of its own.]
+[nixlore: commit e36658f4c6e50c384487ee70863d0b8c89308941 is a merge and has no patch of its own.]

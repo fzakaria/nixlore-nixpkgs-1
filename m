@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_netbox:_3.7.4_=E2=86=92_3.7.6?=
-Date: Sat, 01 Jun 2024 22:21:11 +0000
-Message-ID: <301867.closed.1717280471@nixpkgs.nixlore.dev>
-In-Reply-To: <301867@nixpkgs.nixlore.dev>
-References: <301867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
+Date: Mon, 03 Jun 2024 22:10:07 +0000
+Message-ID: <301666.c2146212257@nixpkgs.nixlore.dev>
+In-Reply-To: <301666@nixpkgs.nixlore.dev>
+References: <301666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301867
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#issuecomment-2146212257
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could this be eligible for the unstable updater? https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/unstable-updater.nix

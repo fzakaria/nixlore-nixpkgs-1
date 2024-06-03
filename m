@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2411: `zerocallusedregs` hardening flag enabled by default
-Date: Mon, 03 Jun 2024 22:57:48 +0000
-Message-ID: <317024.c2146263484@nixpkgs.nixlore.dev>
-In-Reply-To: <317024@nixpkgs.nixlore.dev>
-References: <317024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.result: 0.16.1 -> 0.17.0
+Date: Mon, 03 Jun 2024 23:02:21 +0000
+Message-ID: <316909.c2146268242@nixpkgs.nixlore.dev>
+In-Reply-To: <316909@nixpkgs.nixlore.dev>
+References: <316909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317024#issuecomment-2146263484
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316909#issuecomment-2146268242
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another PR I think. I'm currently concentrating on putting together an updated version of #288748
+@ofborg build python311Packages.result

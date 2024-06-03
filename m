@@ -1,29 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.py-slvs: init at 1.0.6
-Date: Mon, 03 Jun 2024 07:35:06 +0000
-Message-ID: <316751.rc1623912872@nixpkgs.nixlore.dev>
-In-Reply-To: <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
-References: <316751@nixpkgs.nixlore.dev> <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tf-keras: init at 2.16.0
+Date: Mon, 03 Jun 2024 07:35:14 +0000
+Message-ID: <316822.c2144481029@nixpkgs.nixlore.dev>
+In-Reply-To: <316822@nixpkgs.nixlore.dev>
+References: <316822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751#discussion_r1623912872
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316822#issuecomment-2144481029
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    ninja
-> +    setuptools
-> +    scikit-build
-> +  ];
-> +
-> +  dontUseCmakeConfigure = true;
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 316822` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  meta = {
-```
+  2 packages marked as broken and skipped:
+
+- python311Packages.tf-keras
+- python311Packages.tf-keras.dist

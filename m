@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-24.05] fcitx5: 5.1.9 -> 5.1.10
-Date: Mon, 03 Jun 2024 07:37:42 +0000
-Message-ID: <316831@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] libime: 1.1.7 -> 1.1.8
+Date: Mon, 03 Jun 2024 07:37:43 +0000
+Message-ID: <316831.patch.7b6933f162e7@nixpkgs.nixlore.dev>
+In-Reply-To: <316831@nixpkgs.nixlore.dev>
+References: <316831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316831/commits/7b6933f162e79a6b13b501cea32db85e9f92c866
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316403.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/fcitx/libime/compare/1.1.7...1.1.8
+(cherry picked from commit 2d40a73ceb36d08e2b1cd8e7dfe3280414401244)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/316831
-base-commit: 217cee4b2af16201fe8796012ba1b01de8e9afc7
+ pkgs/development/libraries/libime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
+index 69a6a033fc09..e9f6a0f05159 100644
+--- a/pkgs/development/libraries/libime/default.nix
++++ b/pkgs/development/libraries/libime/default.nix
+@@ -29,13 +29,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "libime";
+-  version = "1.1.7";
++  version = "1.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = "libime";
+     rev = version;
+-    hash = "sha256-I8zznZlMz1U2DAVYkvtF1thEYz/tIEbA682y7czK5ck=";
++    hash = "sha256-uT0V1CXPaF2FctsndxVszS7Qske6vObbOA4aOnmbdQY=";
+     fetchSubmodules = true;
+   };
+ 

@@ -1,49 +1,15 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etebase-server: 0.11.0 -> 0.13.1
-Date: Mon, 03 Jun 2024 18:02:21 +0000
-Message-ID: <316984.patch.3d3f02967bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <316984@nixpkgs.nixlore.dev>
-References: <316984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] armagetronad: update 0.4; fix possible problem in installCheckPhase
+Date: Mon, 03 Jun 2024 18:03:08 +0000
+Message-ID: <316823.c2145816245@nixpkgs.nixlore.dev>
+In-Reply-To: <316823@nixpkgs.nixlore.dev>
+References: <316823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316984/commits/3d3f02967bd765717a5f26ef8c16fee3e3bcefbd
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316823#issuecomment-2145816245
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the dependency on Django 3, fixing #262907.
----
- pkgs/servers/etebase/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-index 3c111c0070cd..42346e309e15 100644
---- a/pkgs/servers/etebase/default.nix
-+++ b/pkgs/servers/etebase/default.nix
-@@ -16,13 +16,13 @@ let
- in
- python.pkgs.buildPythonPackage rec {
-   pname = "etebase-server";
--  version = "0.11.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "server";
--    rev = "refs/tags/${version}";
--    hash = "sha256-+MSNX+CFmIQII+SFjM2TQKCgRMOTdsOIVAP8ur4WjQY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-GEieXue3Kvc4zZjfypKLmTmhNPbn/GR8g0qEqkl+wkw=";
-   };
- 
-   patches = [ ./secret.patch ];
-@@ -31,7 +31,7 @@ python.pkgs.buildPythonPackage rec {
- 
-   propagatedBuildInputs = with python.pkgs; [
-     aiofiles
--    django_3
-+    django_4
-     fastapi
-     msgpack
-     pynacl
+@ofborg build armagetronad armagetronad-dedicated armagetronad.passthru.tests

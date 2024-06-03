@@ -1,49 +1,48 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gradle:_8.7_=E2=86=92_8.8?=
-Date: Mon, 03 Jun 2024 09:26:00 +0000
-Message-ID: <316849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gradle:_8.7_=E2=86=92_8.8?=
+Date: Mon, 03 Jun 2024 09:26:01 +0000
+Message-ID: <316849.patch.48d567fc7b29@nixpkgs.nixlore.dev>
+In-Reply-To: <316849@nixpkgs.nixlore.dev>
+References: <316849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316849/commits/48d567fc7b299de90f70a48e4263e31f690ba03e
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://docs.gradle.org/8.8/release-notes.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/gradle/default.nix | 6 +++---
+ pkgs/development/tools/build-managers/gradle/update.sh   | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316849
-base-commit: 8688137b77c507c41a5070a5ecf94702e199f08e
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index e22779f6d9ca..32bd64d2f0e3 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -160,9 +160,9 @@ rec {
+   # https://docs.gradle.org/current/userguide/compatibility.html
+ 
+   gradle_8 = gen {
+-    version = "8.7";
+-    nativeVersion = "0.22-milestone-25";
+-    hash = "sha256-VEw11r2Emuil7QvOo5umd9xA9J330YNVYVgtogCblh0=";
++    version = "8.8";
++    nativeVersion = "0.22-milestone-26";
++    hash = "sha256-pLQVhgH4Y2ze6rCb12r7ZAAwu1sUSq/iYaXorwJ9xhI=";
+     defaultJava = jdk21;
+   };
+ 
+diff --git a/pkgs/development/tools/build-managers/gradle/update.sh b/pkgs/development/tools/build-managers/gradle/update.sh
+index 0d6b78a66525..310c368405cb 100755
+--- a/pkgs/development/tools/build-managers/gradle/update.sh
++++ b/pkgs/development/tools/build-managers/gradle/update.sh
+@@ -47,6 +47,7 @@ do
+ 
+     url="https://services.gradle.org/distributions/gradle-${v}-bin.zip"
+     read -d "\n" gradle_hash gradle_path < <(nix-prefetch-url --print-path $url)
++    gradle_hash=$(nix-hash --to-sri --type sha256 "$gradle_hash")
+ 
+     # Prefix and suffix for "native-platform" dependency.
+     gradle_native_prefix="gradle-$v/lib/native-platform-"

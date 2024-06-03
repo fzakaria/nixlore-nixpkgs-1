@@ -1,32 +1,22 @@
-From: "EyesofBucket" <EyesofBucket@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: openscap
-Date: Mon, 03 Jun 2024 17:54:37 +0000
-Message-ID: <316981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 3.1.0 -> 3.2.0
+Date: Mon, 03 Jun 2024 17:55:41 +0000
+Message-ID: <316955.c2145802511@nixpkgs.nixlore.dev>
+In-Reply-To: <316955@nixpkgs.nixlore.dev>
+References: <316955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316981
-X-GitHub-Login: EyesofBucket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316955#issuecomment-2145802511
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 316955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The oscap program is a command line tool that allows users to load, scan, validate, edit, and export SCAP documents.
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: http://www.open-scap.org
-* source URL: https://github.com/OpenSCAP/openscap
-* license: lgpl-2.1
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/316981
+- qutebrowser
+- qutebrowser-qt5
+- qutebrowser-qt5.dist
+- qutebrowser.dist

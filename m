@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
-Date: Mon, 03 Jun 2024 11:02:51 +0000
-Message-ID: <316862.rc1624230558@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2024 11:05:38 +0000
+Message-ID: <316862.rc1624233727@nixpkgs.nixlore.dev>
 In-Reply-To: <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
 References: <316862@nixpkgs.nixlore.dev> <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1624230558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1624233727
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -45,158 +47,262 @@ let
 > [...]
-> +    ```
+> +  /**
+> +    Creates an Option attribute set. mkOption accepts an attribute set with the following keys:
 > +
-> +    :::
+> +    All keys default to `null` when not given.
 > +
-> +    # Type
+> +    # Inputs
 > +
-> +    ```
-> +    isOption :: a -> bool
+> +    Structured function argument
 
-`bool` is also a module system type; and Nix types don't have a standardized syntax yet.
-I'd suggest to differentiate them, because a _`types.bool` definition_ is not necessarily a valid boolean.
+This looks like it's trying to say something complicated, so my mind went to function-valued argument instead.
 
 ```suggestion
-    isOption :: a -> Bool
+    Structured attribute set
 ```
-
-This is also more consistent with the Haskell-inspired type syntax you're using.

@@ -1,57 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: add @NixOS/acme
-Date: Mon, 03 Jun 2024 09:42:28 +0000
-Message-ID: <316854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: add @NixOS/acme
+Date: Mon, 03 Jun 2024 09:42:29 +0000
+Message-ID: <316854.patch.dc69e9d30425@nixpkgs.nixlore.dev>
+In-Reply-To: <316854@nixpkgs.nixlore.dev>
+References: <316854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316854/commits/dc69e9d304259a619cc06754f5222a042b381953
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We would like to have the @NixOS/acme team assigned for review to changes of this module.
-
-Rationale is that changes to ACME module need to be carefully reviewed as breaking changes can be quite high-impact for end-users.
-
-See e.g.: https://github.com/NixOS/nixpkgs/pull/270221#issuecomment-2144614920
-
-Note that I need a github admin to set up permissions for us as I currently get the following error:
-
-> Unknown owner on line 107: make sure the team @NixOS/acme exists, is publicly visible, and has write access to the repository
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We would like to have the @NixOS/acme team assigned for review to changes of this module
 ---
+ .github/CODEOWNERS | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316854
-base-commit: a2e77d0beadd25725a6e85aca1425b1de47ba92a
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index e78e7ab2bdef..a8aeba1b315c 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -103,6 +103,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
+ # NixOS QEMU virtualisation
+ /nixos/virtualisation/qemu-vm.nix           @raitobezarius
+ 
++# ACME
++/nixos/modules/security/acme                @arianvp @flokli @m1cr0man @aanderse @emilazy
++
+ # Systemd
+ /nixos/modules/system/boot/systemd.nix      @NixOS/systemd
+ /nixos/modules/system/boot/systemd          @NixOS/systemd

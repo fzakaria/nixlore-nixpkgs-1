@@ -1,28 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
-Date: Mon, 03 Jun 2024 10:28:04 +0000
-Message-ID: <315827.rc1624190565@nixpkgs.nixlore.dev>
-In-Reply-To: <315827.patch.de7771888702@nixpkgs.nixlore.dev>
-References: <315827@nixpkgs.nixlore.dev> <315827.patch.de7771888702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hterm: init at 0.8.9
+Date: Mon, 03 Jun 2024 11:09:47 +0000
+Message-ID: <315966.rc1624238468@nixpkgs.nixlore.dev>
+In-Reply-To: <315966.rc1621410370@nixpkgs.nixlore.dev>
+References: <315966@nixpkgs.nixlore.dev> <315966.rc1621410370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1624190565
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315966#discussion_r1624238468
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
-> @@ -11,8 +16,12 @@
+> diff --git a/pkgs/by-name/ht/hterm/package.nix b/pkgs/by-name/ht/hterm/package.nix
+> @@ -0,0 +1,65 @@
 > [...]
->    };
->  
-> -  xdg.portal.wlr.enable = lib.mkDefault true;
-> +  xdg.portal.wlr.enable = enableWlrPortal;
+> +stdenv.mkDerivation
+> +  (finalAttrs: {
+> +    pname = "hterm";
+> +    version = "0.8.9";
 > +
-> +  # Window manager only sessions (unlike DEs) don't handle XDG
-> +  # autostart files, so force them to run the service
-> +  services.xserver.desktopManager.runXdgAutostartIfNone = lib.mkDefault true;
+> +    src = fetchurl {
+> +      url = "https://www.der-hammer.info/terminal/hterm${builtins.replaceStrings ["."] [""] finalAttrs.version}-linux-${if stdenv.targetPlatform.is64bit then "64" else "32"}.tgz";
+> +      hash = "sha256-DY+X7FaU1UBbNf/Kgy4TzBZiocQ4/TpJW3KLW1iu0M0=";
 
-This isn't really backportable, and I don't see a good reason to enable this by default necessarily.
-Let's keep this PR to simply the one fix.
+No, I just forgot to add the hash for the 32-bit archive.

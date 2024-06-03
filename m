@@ -1,15 +1,15 @@
-From: "zmberber" <zmberber@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add nextcloud app oidc_login
-Date: Mon, 03 Jun 2024 14:19:03 +0000
-Message-ID: <294371.closed.1717424343@nixpkgs.nixlore.dev>
-In-Reply-To: <294371@nixpkgs.nixlore.dev>
-References: <294371@nixpkgs.nixlore.dev>
+Subject: Re: applet-window-buttons: update for KDE 6
+Date: Mon, 03 Jun 2024 16:19:10 +0000
+Message-ID: <294478.c2145627009@nixpkgs.nixlore.dev>
+In-Reply-To: <294478@nixpkgs.nixlore.dev>
+References: <294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294371
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294478#issuecomment-2145627009
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No expectations. ☺️

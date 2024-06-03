@@ -1,17 +1,25 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson_201601w: init at 1.0.1
-Date: Mon, 03 Jun 2024 12:22:48 +0000
-Message-ID: <316496.c2145064880@nixpkgs.nixlore.dev>
-In-Reply-To: <316496@nixpkgs.nixlore.dev>
-References: <316496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: install proper session .desktop files for both xorg and wayland
+Date: Mon, 03 Jun 2024 12:25:21 +0000
+Message-ID: <316239.c2145071680@nixpkgs.nixlore.dev>
+In-Reply-To: <316239@nixpkgs.nixlore.dev>
+References: <316239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316496#issuecomment-2145064880
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316239#issuecomment-2145071680
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you need to force push for rebasing, since it changes the history. It's better to make your PR draft temporarily in case something went wrong, to not ping many people.
+it look after into the `.desktop` pr, indead would break the `configFile` option.
 
-Btw. since this is a cups driver, shouldn't its name start with cups- as is the case for other cups drivers?
+Setting to `/etc/xdg` would work, but for users that used previous `configFile` options, it may not be the cleanest especially one multiple users system.
+
+I'm a bit new to options, could the desktop file be wrapped in it's own derivation, with something like this?
+```nix
+postPatch = ''
+  substituteInPlace resources/qtile.desktop \
+    --replace-fail "qtile start" "qtile start --config ${cfg.configFile}"
+'';
+```

@@ -1,27 +1,54 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protege: init at 5.6.4
-Date: Mon, 03 Jun 2024 16:30:51 +0000
-Message-ID: <316647.rc1624749138@nixpkgs.nixlore.dev>
-In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
-References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+Subject: kdePackages.plasma-mobile: references non-existent libexec/plasma-dbus-run-session-if-needed
+Date: Mon, 03 Jun 2024 16:32:08 +0000
+Message-ID: <316958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1624749138
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316958
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +
-> +  pname = "protege";
-> +  version = "5.6.4";
-> +
-> +  meta = {
-> +    homepage = "https://protege.stanford.edu/";
-> +    downloadPage = "https://protege.stanford.edu/software.php#desktop-protege";
-> +    description = "A free and open-source OWL 2 ontology editor";
+### Describe the bug
 
-It might be a bit more readable to define only this `description` attribute in the `let .. in` part, so most of the meta will be found where it is always found - at the bottom.
+Plasma6's `share/wayland-sessions/plasma-mobile.desktop` comes with an invalid `Exec=` entry. Additionally, `kdePackages.plasma-mobile` doesn't expose `passthru.providedSessions`.
+
+### Steps To Reproduce
+```
+❯ nix build .#kdePackages.plasma-mobile
+
+❯ head result/share/wayland-sessions/plasma-mobile.desktop 
+...
+[Desktop Entry]
+Exec=/nix/store/qh41mpz2lfvcaz8f24df7pp2cj5k0xbp-plasma-mobile-6.0.5/libexec/plasma-dbus-run-session-if-needed /nix/store/qh41mpz2lfvcaz8f24df7pp2cj5k0xbp-plasma-mobile-6.0.5/bin/startplasmamobile
+...
+❯ ls /nix/store/qh41mpz2lfvcaz8f24df7pp2cj5k0xbp-plasma-mobile-6.0.5/libexec/plasma-dbus-run-session-if-needed
+"/nix/store/qh41mpz2lfvcaz8f24df7pp2cj5k0xbp-plasma-mobile-6.0.5/libexec/plasma-dbus-run-session-if-needed": No such file or directory (os error 2)
+```
+Also:
+```
+❯ nix eval .#kdePackages.plasma-mobile.providedSessions
+error: flake 'git+file:///home/someone/Sources/nixpkgs/.worktree/master' does not provide attribute 'packages.x86_64-linux.kdePackages.plasma-mobile.providedSessions', 'legacyPackages.x86_64-linux.kdePackages.plasma-mobile.providedSessions' or 'kdePackages.plasma-mobile.providedSessions
+❯ nix eval .#plasma5Packages.plasma-mobile.providedSessions
+[ "plasma-mobile" ]
+```
+### Notify maintainers
+
+@NixOS/qt-kde
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ git rev-parse HEAD
+7905cd855cdac8dee2daaa0926f4f9217a7c57aa
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316958

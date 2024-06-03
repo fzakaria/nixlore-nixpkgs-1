@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: codium
-Date: Mon, 03 Jun 2024 08:58:18 +0000
-Message-ID: <316833.c2144658587@nixpkgs.nixlore.dev>
-In-Reply-To: <316833@nixpkgs.nixlore.dev>
-References: <316833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flawz: 0.2.0 -> 0.2.1
+Date: Mon, 03 Jun 2024 08:58:45 +0000
+Message-ID: <316789.r2093236076@nixpkgs.nixlore.dev>
+In-Reply-To: <316789@nixpkgs.nixlore.dev>
+References: <316789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316833#issuecomment-2144658587
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316789#pullrequestreview-2093236076
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build instructions: https://github.com/Alex313031/codium/blob/master/docs/howto-build.md#dependencies-linux
+Approved.
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>

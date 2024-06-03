@@ -1,54 +1,19 @@
-From: "Pavel Anpin" <pavel@anpin.fyi>
+From: "alyraffauf" <alyraffauf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thin-provisioning-tools: add symlinks for compatability
-Date: Mon, 03 Jun 2024 21:24:58 +0000
-Message-ID: <317032.patch.d187d9b54a31@nixpkgs.nixlore.dev>
-In-Reply-To: <317032@nixpkgs.nixlore.dev>
-References: <317032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: pass --enable-wayland-ime to electron under wayland session with NIXOS_OZONE_WL=1
+Date: Mon, 03 Jun 2024 21:28:04 +0000
+Message-ID: <316993.c2146155128@nixpkgs.nixlore.dev>
+In-Reply-To: <316993@nixpkgs.nixlore.dev>
+References: <316993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317032/commits/d187d9b54a31710f4b457376f3188567049e7e86
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316993#issuecomment-2146155128
+X-GitHub-Login: alyraffauf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/317018
----
- .../misc/thin-provisioning-tools/default.nix  | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+oops, totally missed that! Had the idea weeks ago before that draft was posted but only authored this commit today.
 
-diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-index f4699a9f37d9..5993f8f91733 100644
---- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
-+++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-@@ -25,6 +25,30 @@ rustPlatform.buildRustPackage rec {
-     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;
-   };
- 
-+  # required for config compatibility with configs done pre 0.9.0
-+  # see https://github.com/NixOS/nixpkgs/issues/317018
-+  postInstall = ''
-+    ln -s $out/bin/pdata_tools $out/bin/cache_check
-+    ln -s $out/bin/pdata_tools $out/bin/cache_dump
-+    ln -s $out/bin/pdata_tools $out/bin/cache_metadata_size
-+    ln -s $out/bin/pdata_tools $out/bin/cache_repair
-+    ln -s $out/bin/pdata_tools $out/bin/cache_restore
-+    ln -s $out/bin/pdata_tools $out/bin/cache_writeback
-+    ln -s $out/bin/pdata_tools $out/bin/era_check
-+    ln -s $out/bin/pdata_tools $out/bin/era_dump
-+    ln -s $out/bin/pdata_tools $out/bin/era_invalidate
-+    ln -s $out/bin/pdata_tools $out/bin/era_restore
-+    ln -s $out/bin/pdata_tools $out/bin/thin_check
-+    ln -s $out/bin/pdata_tools $out/bin/thin_delta
-+    ln -s $out/bin/pdata_tools $out/bin/thin_dump
-+    ln -s $out/bin/pdata_tools $out/bin/thin_ls
-+    ln -s $out/bin/pdata_tools $out/bin/thin_metadata_size
-+    ln -s $out/bin/pdata_tools $out/bin/thin_repair
-+    ln -s $out/bin/pdata_tools $out/bin/thin_restore
-+    ln -s $out/bin/pdata_tools $out/bin/thin_rmap
-+    ln -s $out/bin/pdata_tools $out/bin/thin_trim
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/jthornber/thin-provisioning-tools/";
-     description = "A suite of tools for manipulating the metadata of the dm-thin device-mapper target";
+my main rationale for this is to be able to easily use --enable-wayland-ime, which is crucial for getting virtual keyboard support on electron apps, and makes it consistent with the way I do it with chrome, brave, and all the other electron apps I use. Without that override, the virtual keyboard is never summoned, making the app totally inaccessible for anyone who needs a touch keyboard.
+
+In my opinion it's a far more flexible and consistent solution when you are doing small overrides like this for several applications, or want to easily configure it with options in your own modules.

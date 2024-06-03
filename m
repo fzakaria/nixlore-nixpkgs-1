@@ -1,27 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protege: init at 5.6.4
-Date: Mon, 03 Jun 2024 16:29:32 +0000
-Message-ID: <316647.rc1624747631@nixpkgs.nixlore.dev>
-In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
-References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: fix build on x86_64-darwin
+Date: Mon, 03 Jun 2024 16:30:09 +0000
+Message-ID: <316950.rc1624748309@nixpkgs.nixlore.dev>
+In-Reply-To: <316950.patch.95a07b0be28e@nixpkgs.nixlore.dev>
+References: <316950@nixpkgs.nixlore.dev> <316950.patch.95a07b0be28e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1624747631
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316950#discussion_r1624748309
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+> @@ -1,10 +1,18 @@
 > [...]
-> +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = pname;
-> +      desktopName = "Protege Desktop";
-> +      genericName = "Ontology Editor";
-> +      icon = "protege";
-> +      comment = meta.description;
+>  , difftastic
+>  }:
+>  
+> +let
+> +  mimallocPatch = fetchpatch {
+> +    name = "fix-build-on-macos-releases.patch";
+> +    url = "https://github.com/microsoft/mimalloc/commit/40e0507a5959ee218f308d33aec212c3ebeef3bb.patch";
+> +    sha256 = "sha256-DK0LqsVXXiEVQSQCxZ5jyZMg0UJJx9a/WxzCroYSHZc=";
 
-Oh I see, `meta` was defined outside just for this.. OK makes sense :).
+Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
+
+Since there could be different hashing algorithms in use, this make sense.
+
+More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
+
+> Nixpkgs contributors are currently recommended to use hash.

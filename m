@@ -1,29 +1,71 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syslinux: fix submodule clone
-Date: Mon, 03 Jun 2024 19:33:20 +0000
-Message-ID: <316878.rc1624949039@nixpkgs.nixlore.dev>
-In-Reply-To: <316878.patch.bc3c8b1be829@nixpkgs.nixlore.dev>
-References: <316878@nixpkgs.nixlore.dev> <316878.patch.bc3c8b1be829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: use finalAttrs
+Date: Mon, 03 Jun 2024 19:33:21 +0000
+Message-ID: <317009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316878#discussion_r1624949039
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317009
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-> @@ -10,17 +11,27 @@
->  , python3
->  }:
->  
-> +let
-> +  gnu-efi-src = fetchFromGitHub {
-> +    owner = "ncroxon";
-> +    repo = "gnu-efi";
-> +    # see 363d61c4f112b972649b19d67e96b9321f738f00 in syslinux
+## Description of changes
 
-```suggestion
-    # see 363d61c4f112b972649b19d67e96b9321f738f00 in syslinux
-    # https://repo.or.cz/syslinux.git/commitdiff/363d61c4f112b972649b19d67e96b9321f738f00
+The change in this PR would allow for a much easier method of overriding of the `mill` derivation's version.
+
+Previously you'd have to the following to override the `mill` version:
 ```
+mill.overrideAttrs rec {
+  version = "0.11.7";
+  src = fetchurl {
+    url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}-assembly";
+    hash = "sha256-iijKZlQoiIWos+Kdq9hIgiM5yM7xCf11abrJ71LO9jA=";
+  };
+};
+```
+After this PR you'll be able to do
+```
+mill.overrideAttrs (oldAttrs: {
+  version = "0.11.7";
+  src = oldAttrs.src.overrideAttrs {
+    outputHash = "sha256-iijKZlQoiIWos+Kdq9hIgiM5yM7xCf11abrJ71LO9jA=";
+  };
+})
+```
+---
+Note: overriding/pinning the version of `mill` is useful if you want to create a FOD that contains files fetched by `mill`. This is because different versions of `mill` will get different files fetched, thus changing the FOD hash.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317009
+base-commit: 0e2ddadf231ae164c333ac4d9e093c7ae21b970e

@@ -1,24 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: takes `passthru` and enhance overriding
-Date: Sun, 02 Jun 2024 23:17:43 +0000
-Message-ID: <294329.rc1623669660@nixpkgs.nixlore.dev>
-In-Reply-To: <294329.rc1623603514@nixpkgs.nixlore.dev>
-References: <294329@nixpkgs.nixlore.dev> <294329.rc1623603514@nixpkgs.nixlore.dev>
+Subject: Re: applet-window-buttons: update for KDE 6
+Date: Mon, 03 Jun 2024 07:11:28 +0000
+Message-ID: <294478.c2144440370@nixpkgs.nixlore.dev>
+In-Reply-To: <294478@nixpkgs.nixlore.dev>
+References: <294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329#discussion_r1623669660
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294478#issuecomment-2144440370
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -17,6 +18,9 @@ let
->      else builtins.unsafeGetAttrPos "rev" args
->    );
->    baseUrl = "https://${githubBase}/${owner}/${repo}";
-> +  newPassthru = passthru // {
-> +    inherit rev owner repo;
-> +  };
-
-Addressed.
+@dotlambda The [search](https://search.nixos.org/packages?channel=24.05&show=libsForQt5.applet-window-buttons&from=0&size=50&sort=relevance&type=packages&query=applet-window-buttons) lists you as the maintainer. Does this mean, this is not up to date anymore?

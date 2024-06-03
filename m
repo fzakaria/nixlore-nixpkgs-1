@@ -1,19 +1,30 @@
-From: "esdrastarsis" <esdrastarsis@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mesa 24.1
-Date: Mon, 03 Jun 2024 17:51:00 +0000
-Message-ID: <306791.c2145794555@nixpkgs.nixlore.dev>
-In-Reply-To: <306791@nixpkgs.nixlore.dev>
-References: <306791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk22: add updateScript
+Date: Mon, 03 Jun 2024 20:55:05 +0000
+Message-ID: <306616.rc1625039748@nixpkgs.nixlore.dev>
+In-Reply-To: <306616.rc1586767205@nixpkgs.nixlore.dev>
+References: <306616@nixpkgs.nixlore.dev> <306616.rc1586767205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#issuecomment-2145794555
-X-GitHub-Login: esdrastarsis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306616#discussion_r1625039748
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niklaskorz 
-> getting segmentation faults and out of memory errors on start
+> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+> @@ -226,7 +226,7 @@ in {
+>        ../development/compilers/openjdk/22.nix
+>        ../development/compilers/zulu/22.nix
+>        {
+> -        openjdk22-bootstrap = temurin-bin.jdk-21;
+> +        jdk-bootstrap = temurin-bin.jdk-21;
 
-Try with kernel 6.10-rc1 (or rc2), I was hitting the same issue on 6.9.2.
-6.10-rc1 has an important [patch](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?h=v6.10-rc2&id=959314c438caf1b62d787f02d54a193efda38880) for drm modifiers.
+@jlesquembre regarding this change `jdk-bootstrap` rename, a quick `git grep openjdk22-bootstrap` showed me this:
+
+```
+pkgs/development/compilers/openjdk/22.nix:, openjdk22-bootstrap
+pkgs/development/compilers/openjdk/22.nix:  openjdk-bootstrap = openjdk22-bootstrap.override { gtkSupport = !headless; };
+```
+
+So, won't it break what's in `22.nix` and `21.nix`?

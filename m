@@ -1,15 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] mueval: remove check
-Date: Mon, 03 Jun 2024 13:48:45 +0000
-Message-ID: <316900.merged.1717422525@nixpkgs.nixlore.dev>
-In-Reply-To: <316900@nixpkgs.nixlore.dev>
-References: <316900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] Annotate substituteStream deprecation warning
+Date: Mon, 03 Jun 2024 13:51:02 +0000
+Message-ID: <316914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316900
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316914
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 2741232454f32a5d15f1afe696b432d4776d35f9.
+Bot-based backport to `staging-24.05`, triggered by a label in #314553.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316914
+base-commit: c9a5af47deebe339d66fa05fcd505ac30e030d27

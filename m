@@ -1,46 +1,49 @@
-From: "uncenter" <47499684+uncenter@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] vscode-extensions.nefrob.vscode-just-syntax: init at 0.3.0
-Date: Mon, 03 Jun 2024 21:08:35 +0000
-Message-ID: <317028.patch.be75c28ccca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] nh: 3.5.16 -> 3.5.17
+Date: Mon, 03 Jun 2024 21:08:36 +0000
+Message-ID: <317028.patch.90bafb7aaf34@nixpkgs.nixlore.dev>
 In-Reply-To: <317028@nixpkgs.nixlore.dev>
 References: <317028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317028/commits/be75c28ccca7dbd9b9334de0498a889286e17751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317028/commits/90bafb7aaf34641969e5c126d770851afe77d9d1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/by-name/nh/nh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8a64d7ffe367..71b1a436e038 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3364,6 +3364,23 @@ let
-         };
-       };
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index 209f700a376a..14c22003e64c 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -10,7 +10,7 @@
+ , nix-output-monitor
+ }:
+ let
+-  version = "3.5.16";
++  version = "3.5.17";
+   runtimeDeps = [ nvd nix-output-monitor ];
+ in
+ rustPlatform.buildRustPackage {
+@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage {
+     owner = "viperML";
+     repo = "nh";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uAoD6tW1lSMt5X6hzouZ1qWzImmg4VAMy663BLcOALs=";
++    hash = "sha256-o4K6QHBjXrmcYkX9MIw9gZ+DHM3OaEVswswHRX9h8Is=";
+   };
  
-+      nefrob.vscode-just-syntax = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-just-syntax";
-+          publisher = "nefrob";
-+          version = "0.3.0";
-+          hash = "sha256-WBoqH9TNco9lyjOJfP54DynjmYZmPUY+YrZ1rQlC518=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/nefrob.vscode-just-syntax/changelog";
-+          description = "Justfile syntax support for Visual Studio Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=nefrob.vscode-just-syntax";
-+          homepage = "https://github.com/nefrob/vscode-just";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.uncenter ];
-+        };
-+      };
-+
-       njpwerner.autodocstring = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "autodocstring";
+   strictDeps = true;
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage {
+       --prefix PATH : ${lib.makeBinPath runtimeDeps}
+   '';
+ 
+-  cargoHash = "sha256-610gS1T7i5rBEWeWzolRz/mUTGw5EJf1B68CWc4gkm4=";
++  cargoHash = "sha256-6Y5vpXEuHZXe9HKk6KomujlibzwtZJbtn6YgOqbmInk=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

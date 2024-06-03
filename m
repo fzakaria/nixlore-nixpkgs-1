@@ -1,15 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indilib: 2.0.7 -> 2.0.8
-Date: Mon, 03 Jun 2024 08:19:42 +0000
-Message-ID: <316420.c2144575371@nixpkgs.nixlore.dev>
-In-Reply-To: <316420@nixpkgs.nixlore.dev>
-References: <316420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
+Date: Mon, 03 Jun 2024 08:20:31 +0000
+Message-ID: <316248.c2144577076@nixpkgs.nixlore.dev>
+In-Reply-To: <316248@nixpkgs.nixlore.dev>
+References: <316248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316420#issuecomment-2144575371
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#issuecomment-2144577076
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks three of the most important consumers of this package. Updates to indilib require a simultaneous update to  indi-3rdparty/indi-full. I will make a follow up PR. Please don't merge this if it breaks half of its dependencies :)
+> v0.2.2 is out: https://github.com/open-webui/open-webui/releases/tag/v0.2.2
+
+@TanvirOnGH There is a problem after `0.1.125`, which I am still unsure how to tackle, see: https://github.com/NixOS/nixpkgs/issues/309567#issuecomment-2123967724
+
+To be specific, they are fetching some dependencies in build-time: <https://github.com/open-webui/open-webui/blob/be08dbf00d9ed894602f92955355eb2aa8374ec5/package.json#L7C13-L7C34>

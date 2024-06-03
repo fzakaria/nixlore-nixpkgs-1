@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rutrum" <rutrum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] firefoxpwa: 2.12.0 -> 2.12.1
-Date: Mon, 03 Jun 2024 13:23:10 +0000
-Message-ID: <316910.patch.e58876b56a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Merge pull request #315098 from NixOS/backport-314939-to-release-24.05
+Date: Mon, 03 Jun 2024 13:23:11 +0000
+Message-ID: <316910.patch.1df68e31d232@nixpkgs.nixlore.dev>
 In-Reply-To: <316910@nixpkgs.nixlore.dev>
 References: <316910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316910/commits/e58876b56a6db36cc00c4a17a328d038e30858e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316910/commits/1df68e31d232ab8b5df95d115c6691c3b4216916
 X-GitHub-Login: rutrum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e5a485d6ae990636bf9685cc0ba26c5d98788e9)
----
- pkgs/by-name/fi/firefoxpwa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
-index 3564ce0296c2..3e8f82780a49 100644
---- a/pkgs/by-name/fi/firefoxpwa/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa/package.nix
-@@ -25,13 +25,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "firefoxpwa";
--  version = "2.12.0";
-+  version = "2.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     rev = "v${version}";
--    hash = "sha256-T2X+41ScE8FDZGJdgAjZCp1MQX51UACuNsWFk+6cR3A=";
-+    hash = "sha256-0Yyd0mJK/eDallg9ERimvZIRCOTeDkzeAVUfDeNP928=";
-   };
- 
-   sourceRoot = "${src.name}/native";
+[nixlore: commit 1df68e31d232ab8b5df95d115c6691c3b4216916 is a merge and has no patch of its own.]

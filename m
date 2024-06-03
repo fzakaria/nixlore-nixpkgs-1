@@ -1,22 +1,17 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 3.1.0 -> 3.2.0
-Date: Mon, 03 Jun 2024 17:55:41 +0000
-Message-ID: <316955.c2145802511@nixpkgs.nixlore.dev>
-In-Reply-To: <316955@nixpkgs.nixlore.dev>
-References: <316955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.riscv-config: 3.18.2 -> 3.18.3
+Date: Mon, 03 Jun 2024 17:56:29 +0000
+Message-ID: <316738.r2094529077@nixpkgs.nixlore.dev>
+In-Reply-To: <316738@nixpkgs.nixlore.dev>
+References: <316738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316955#issuecomment-2145802511
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316738#pullrequestreview-2094529077
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- qutebrowser
-- qutebrowser-qt5
-- qutebrowser-qt5.dist
-- qutebrowser.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

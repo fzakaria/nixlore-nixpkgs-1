@@ -1,31 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "johanno" <johanno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/rl-2411: `zerocallusedregs` hardening flag enabled by default
-Date: Mon, 03 Jun 2024 21:03:53 +0000
-Message-ID: <317024.patch.35b3c1633181@nixpkgs.nixlore.dev>
-In-Reply-To: <317024@nixpkgs.nixlore.dev>
-References: <317024@nixpkgs.nixlore.dev>
+Subject: Package request: windscribe
+Date: Mon, 03 Jun 2024 21:04:56 +0000
+Message-ID: <317025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317024/commits/35b3c1633181a22746f796a6ffe40e1e73f1646e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317025
+X-GitHub-Login: johanno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+**Project description**
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 28264b0b3429..bb1c06ec70c4 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -43,6 +43,8 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- The `zerocallusedregs` hardening flag is enabled by default on compilers that support it.
-+
- - To facilitate dependency injection, the `imgui` package now builds a static archive using vcpkg' CMake rules.
-   The derivation now installs "impl" headers selectively instead of by a wildcard.
-   Use `imgui.src` if you just want to access the unpacked sources.
+I would love to have the windscribe desktop app on nixos.
+
+I already tried to do it myself, but I hit several road blocks.
+https://github.com/NixOS/nixpkgs/compare/master...johanno:nixpkgs:windscribe_pkg
+
+**Metadata**
+
+* homepage URL: https://windscribe.com/
+* source URL: https://github.com/Windscribe/Desktop-App
+* license:  gpl2
+* platforms: linux, ubuntu, arch, fedora, mac, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317025

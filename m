@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpvc: 1.3 -> 1.4-unstable-2024-07-09
-Date: Sun, 02 Jun 2024 20:24:25 +0000
-Message-ID: <286590.rc1623647104@nixpkgs.nixlore.dev>
-In-Reply-To: <286590.rc1623586249@nixpkgs.nixlore.dev>
-References: <286590@nixpkgs.nixlore.dev> <286590.rc1623586249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests/acme: check consistent account hash
+Date: Mon, 03 Jun 2024 08:59:10 +0000
+Message-ID: <286999.c2144660362@nixpkgs.nixlore.dev>
+In-Reply-To: <286999@nixpkgs.nixlore.dev>
+References: <286999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286590#discussion_r1623647104
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286999#issuecomment-2144660362
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpvc/package.nix b/pkgs/by-name/mp/mpvc/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  preInstall = ''
-> +    mkdir -p $out $doc/share/doc/
-> +  '';
-> +
-> +  postFixup = ''
-> +    # This is not ArchLinux (TM), we don't need to store licensing files...
-> +    rm -r $out/share/licenses
-> +    rmdir $out/share/
-
-OK.
+It does in fact prevent the regression of recreating your ACME account and recreating all certificates, as noticed in #316608.

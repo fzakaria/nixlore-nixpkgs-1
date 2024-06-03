@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bCacheFS as root that worked (and continues to work) on 23.11 fails on 24.05
-Date: Mon, 03 Jun 2024 20:31:45 +0000
-Message-ID: <316396.c2146069254@nixpkgs.nixlore.dev>
-In-Reply-To: <316396@nixpkgs.nixlore.dev>
-References: <316396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaycons: 0.2.0 -> 0.3.1
+Date: Mon, 03 Jun 2024 20:43:44 +0000
+Message-ID: <316451.r2094818914@nixpkgs.nixlore.dev>
+In-Reply-To: <316451@nixpkgs.nixlore.dev>
+References: <316451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316396#issuecomment-2146069254
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316451#pullrequestreview-2094818914
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, and that is the reason systemd initrd could not mount both disks at once. Hopefully that fixes with the 256 update.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

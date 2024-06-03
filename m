@@ -1,27 +1,27 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
-Date: Mon, 03 Jun 2024 08:11:21 +0000
-Message-ID: <316248.rc1623957480@nixpkgs.nixlore.dev>
-In-Reply-To: <316248.rc1623380013@nixpkgs.nixlore.dev>
-References: <316248@nixpkgs.nixlore.dev> <316248.rc1623380013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-fortran: move F90 mod files to dev; and remove refs to gfortran
+Date: Mon, 03 Jun 2024 08:16:20 +0000
+Message-ID: <316430.rc1623984312@nixpkgs.nixlore.dev>
+In-Reply-To: <316430.patch.c4e0154f803d@nixpkgs.nixlore.dev>
+References: <316430@nixpkgs.nixlore.dev> <316430.patch.c4e0154f803d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#discussion_r1623957480
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316430#discussion_r1623984312
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +      black
-> +      # langfuse
-> +      youtube-transcript-api
-> +      pytube
-> +    ]
-> +  );
-> +in
-> +writeShellApplication {
+> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+> @@ -103,6 +103,13 @@ stdenv.mkDerivation rec {
+>        mv "$file" "''${file%%-shared}"
+>      done
+>      popd
+> +  '' + lib.optionalString fortranSupport
+> +  ''
+> +    mkdir -p $dev/include
+> +    cp $out/mod/shared/* $dev/include
 
-Oh, thanks for pointing that out. I didn’t notice they had a `pyproject.toml`, I was just looking at the `backend` folder, which is why I didn’t go for `buildPythonApplication`.
+Could these two lines not simply be a `mv $out/mod/shared/* $dev/include`?
+
+Otherwise very nice improvement.

@@ -1,44 +1,18 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "alyraffauf" <alyraffauf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.5.129 -> 1.5.139
-Date: Mon, 03 Jun 2024 21:49:28 +0000
-Message-ID: <317036.patch.84b5b4cfa7ac@nixpkgs.nixlore.dev>
-In-Reply-To: <317036@nixpkgs.nixlore.dev>
-References: <317036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: pass --enable-wayland-ime to electron under wayland session with NIXOS_OZONE_WL=1
+Date: Mon, 03 Jun 2024 21:53:40 +0000
+Message-ID: <316993.c2146190385@nixpkgs.nixlore.dev>
+In-Reply-To: <316993@nixpkgs.nixlore.dev>
+References: <316993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317036/commits/84b5b4cfa7ac2c32c12f899f1eddb3e40e043102
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316993#issuecomment-2146190385
+X-GitHub-Login: alyraffauf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/divVerent/aaaaxy/releases/tag/v1.5.139
----
- pkgs/by-name/aa/aaaaxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm fine with adding the wayland-ime flag as long as it's gated behind some arg or envvar. Most likely `NIXOS_OZONE_WL` itself, same as the existing flags.
+> That being said I don't really have a setup to test it, as I only use sway
 
-diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
-index 3fca10f2577e..5a2a1f9b0077 100644
---- a/pkgs/by-name/aa/aaaaxy/package.nix
-+++ b/pkgs/by-name/aa/aaaaxy/package.nix
-@@ -20,17 +20,17 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.5.129";
-+  version = "1.5.139";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kH2eFFxohvuuEP2p7bt8zOYbk3gF86X9y3sNdLYl/Qo=";
-+    hash = "sha256-j8BpLN0PhMqUQXhF1L7uEW2KLaVq5cfckXnWrkltCgM=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-VEayNWztJYeQoJHVJfAlmHD65PEho1TCttTfT0cbgUQ=";
-+  vendorHash = "sha256-a6nfGP6Lwjwr4wXXRUrCyV9+BCyHOSKczk5rjZdFnlA=";
- 
-   buildInputs = [
-     alsa-lib
+I can update my PR after testing this. That should work for tablet and virtual keyboard use (tested on sway, hyprland, and plasma), and should also work for fctx users as well, per their wiki.

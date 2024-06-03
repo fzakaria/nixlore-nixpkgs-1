@@ -1,37 +1,59 @@
-From: "0x5a4" <54070204+0x5a4@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wlinhibit: add 0x5a4 as maintainer
-Date: Mon, 03 Jun 2024 21:17:08 +0000
-Message-ID: <317029.patch.1ec428d1765b@nixpkgs.nixlore.dev>
-In-Reply-To: <317029@nixpkgs.nixlore.dev>
-References: <317029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] syslinux: Use Nixpkgs' gnu-efi
+Date: Mon, 03 Jun 2024 21:17:43 +0000
+Message-ID: <317030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317029/commits/1ec428d1765bc3e26ee8fa573d943c85bf9b72bd
-X-GitHub-Login: einetuer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317030
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlinhibit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/wl/wlinhibit/package.nix b/pkgs/by-name/wl/wlinhibit/package.nix
-index b134786a5f38..5aa0de345452 100644
---- a/pkgs/by-name/wl/wlinhibit/package.nix
-+++ b/pkgs/by-name/wl/wlinhibit/package.nix
-@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-YQHJ9sLHSV8GJP7IpRzmtDbeB86y/a48mLcYy4iDciw=";
-   };
- 
--
-   buildInputs = [
-     wayland
-     wayland-protocols
-@@ -38,5 +37,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.mit;
-     homepage = "https://github.com/0x5a4/wlinhibit";
-     platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [_0x5a4];
-   };
- }
+#316878 aimed to change how `gnu-efi` was fetched. My understanding (after futzing about) is that sourceforge's git endpoint now doesn't provide direct commit access.
+
+Instead of awkwardly fetching an older `gnu-efi`, prefer using Nixpkgs' `gnu-efi`.
+
+Note that *within Nixpkgs* only the "legacy bios" syslinux is used. We could also drop the EFI build instead.
+
+Closes #316878.
+
+## Things done
+```
+ $ nix-build -A syslinux -A pkgsi686Linux.syslinux
+```
+Ran the `.efi` output, from before the change, and after. Same result.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317030
+base-commit: 5a7646f59010bf91d68cf323bf3ae8ca5d31d3ef

@@ -1,40 +1,80 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.gmqtt: init at 0.6.16
-Date: Mon, 03 Jun 2024 09:25:45 +0000
-Message-ID: <316848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.gmqtt: init at 0.6.16
+Date: Mon, 03 Jun 2024 09:25:46 +0000
+Message-ID: <316848.patch.d44a1cec7b43@nixpkgs.nixlore.dev>
+In-Reply-To: <316848@nixpkgs.nixlore.dev>
+References: <316848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316848/commits/d44a1cec7b43b97e7deef5deceeb6fc47c2cd197
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/316848
-base-commit: a19858044e56925cda4bad3e27a1ff2f05cc17a8
+ .../python-modules/gmqtt/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gmqtt/default.nix
+
+diff --git a/pkgs/development/python-modules/gmqtt/default.nix b/pkgs/development/python-modules/gmqtt/default.nix
+new file mode 100644
+index 000000000000..e56b9f4cfed1
+--- /dev/null
++++ b/pkgs/development/python-modules/gmqtt/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  setuptools,
++
++  # tests
++  pytestCheckHook,
++  pytest-asyncio,
++}:
++
++buildPythonPackage rec {
++  pname = "gmqtt";
++  version = "0.6.16";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-3dH9wcauYE50N3z3DpnwZ+V5wDwccaas1JThmek7f6Q=";
++  };
++
++  build-system = [ setuptools ];
++
++  # Tests require local socket connection which is forbidden in the sandbox
++  doCheck = false;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++  pythonImportsCheck = [ "gmqtt" ];
++
++  meta = {
++    description = "Python MQTT v5.0 async client";
++    homepage = "https://github.com/wialon/gmqtt";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d20910a5302c..dba066a03b57 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4864,6 +4864,8 @@ self: super: with self; {
+     enablePython = true;
+   });
+ 
++  gmqtt = callPackage ../development/python-modules/gmqtt { };
++
+   gntp = callPackage ../development/python-modules/gntp { };
+ 
+   gnureadline = callPackage ../development/python-modules/gnureadline { };

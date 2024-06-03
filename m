@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luarocks: generate luarocks as well
-Date: Mon, 03 Jun 2024 08:47:15 +0000
-Message-ID: <316221.merged.1717404435@nixpkgs.nixlore.dev>
-In-Reply-To: <316221@nixpkgs.nixlore.dev>
-References: <316221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib: 2.0.7 -> 2.0.8
+Date: Mon, 03 Jun 2024 08:50:58 +0000
+Message-ID: <316420.c2144643281@nixpkgs.nixlore.dev>
+In-Reply-To: <316420@nixpkgs.nixlore.dev>
+References: <316420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316221
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316420#issuecomment-2144643281
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21cc0e05c6e07685cc73b6e4415dbe2568ceaf7c.
+Here is the follow up that should fix the issues: https://github.com/NixOS/nixpkgs/pull/316839 :)
+
+Situation will become easier to manage with the very promising https://github.com/NixOS/nixpkgs/pull/306650

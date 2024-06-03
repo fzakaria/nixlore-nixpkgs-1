@@ -1,59 +1,60 @@
-From: "YvesStraten" <yves.straten@gmail.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picom-pijulius: 8.2-unstable-2024-04-30 -> 8.2-unstable-2024-06-13
-Date: Mon, 03 Jun 2024 02:32:34 +0000
-Message-ID: <316783.patch.a4507a898f74@nixpkgs.nixlore.dev>
-In-Reply-To: <316783@nixpkgs.nixlore.dev>
-References: <316783@nixpkgs.nixlore.dev>
+Subject: kdePackages.plasma-workspace: wrapQtApp hook broke libexec/plasma-sourceenv.sh
+Date: Mon, 03 Jun 2024 02:35:00 +0000
+Message-ID: <316784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316783/commits/a4507a898f7433590a818837497239ffb37d082d
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316784
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picom-pijulius/package.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
-index bb41a7d221af..998514b3f981 100644
---- a/pkgs/by-name/pi/picom-pijulius/package.nix
-+++ b/pkgs/by-name/pi/picom-pijulius/package.nix
-@@ -1,18 +1,20 @@
- {
-   picom,
-   lib,
-+  writeShellScript,
-   fetchFromGitHub,
--  pcre
-+  pcre,
-+  unstableGitUpdater
- }:
- picom.overrideAttrs (previousAttrs: {
-   pname = "picom-pijulius";
--  version = "8.2-unstable-2024-04-30";
-+  version = "8.2-unstable-2024-06-13";
- 
-   src = fetchFromGitHub {
-     owner = "pijulius";
-     repo = "picom";
--    rev = "e7b14886ae644aaa657383f7c4f44be7797fd5f6";
--    hash = "sha256-YQVp5HicO+jbvCYSY+hjDTnXCU6aS3aCvbux6NFcJ/Y=";
-+    rev = "a0e818855daba0d2f11a298f7fd238f8a6049167";
-+    hash = "sha256-w1SWYhPfFGX2EumEe8UBZA3atW4jvW54GsMYLGg59Ys=";
-   };
- 
-   buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ pcre ];
-@@ -29,4 +31,11 @@ picom.overrideAttrs (previousAttrs: {
-     homepage = "https://github.com/pijulius/picom";
-     maintainers = with lib.maintainers; [ YvesStraten ];
-   };
-+
-+  passthru.updateScript = unstableGitUpdater {
-+    tagFormat = "v([A-Z]+)([a-z]+)|v([1-9]).([1-9])|v([1-9])-rc([1-9])";
-+    tagConverter = writeShellScript "picom-pijulius-tag-converter.sh" ''
-+sed -e 's/v//g' -e 's/([A-Z])([a-z])+/8.2/g' -e 's/-rc([1-9])|-rc//g' -e 's/0/8.2/g'
-+'';
-+  };
- })
+Plasma supports setting session environment variables by putting them into `$XDG_CONFIG_DIR/plasma-workspace/env` as bash scripts: https://userbase.kde.org/Session_Environment_Variables
+
+Looking at [how it is implemented](https://invent.kde.org/plasma/plasma-workspace/-/blob/master/startkde/startplasma.cpp#L133), it seems like it's explicitly calling `/bin/sh {path-to-plasma-sourceenv.sh} {script files}`. 
+
+However due to us running `wrapQtAppsHook` on all scripts in `/libexec` (since #181465), `plasma-sourceenv.sh` is now a binary file, and sourcing it with `/bin/sh` is now failing. This causes session variables not to run at all.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Put some script into a `.sh` file in `$XDG_CONFIG_DIR/plasma-workspace/env/`. Say
+```sh
+export SHOULD_BE_ONE=1
+```
+2. Start a Plasma session.
+3. Try to observe the environment variable: `echo $SHOULD_BE_ONE`.
+
+### Expected behavior
+It should be exported.
+
+### Notify maintainers
+
+@K900 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.11-xanmod1, NixOS, 24.05 (Uakari), 24.05.20240531.805a384`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(nki): `""`
+ - channels(root): `"nixos-21.11"`
+ - nixpkgs: `not found`
+```
+(I'm using a flake)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316784

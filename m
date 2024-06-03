@@ -1,21 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add nvidia-ctk with nvidia-container-toolkit
-Date: Mon, 03 Jun 2024 15:34:47 +0000
-Message-ID: <316910.r2094220165@nixpkgs.nixlore.dev>
-In-Reply-To: <316910@nixpkgs.nixlore.dev>
-References: <316910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslinux: fix submodule clone
+Date: Mon, 03 Jun 2024 15:35:53 +0000
+Message-ID: <316878.rc1624665536@nixpkgs.nixlore.dev>
+In-Reply-To: <316878.rc1624578344@nixpkgs.nixlore.dev>
+References: <316878@nixpkgs.nixlore.dev> <316878.rc1624578344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316910#pullrequestreview-2094220165
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316878#discussion_r1624665536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+> @@ -68,12 +79,16 @@ stdenv.mkDerivation {
+> [...]
+> +    substituteInPlace utils/ppmtolss16 --replace-fail /usr/bin/perl $(type -P perl)
+>  
+>      # fix tests
+>      substituteInPlace tests/unittest/include/unittest/unittest.h \
+> -      --replace /usr/include/ ""
+> +      --replace-fail /usr/include/ ""
+> +
+> +    # needs to be manually put in place because submodule hash contains an extra g in the beginning gd34132e
 
-@rutrum Thanks for this fix. I think `nvidia-ctk` is indeed missing. The change is fine from my side.
-
-Two things should be fixed with the PR tough:
-1. Squash the two commits so there is only 1
-2. Target the `master` branch instead of `nixos-24.05`
+Then my best next guess is, that sourceforge is weird. I didn't want to click through many pages to find the old release.

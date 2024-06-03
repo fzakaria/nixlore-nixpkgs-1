@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Mon, 03 Jun 2024 19:13:26 +0000
-Message-ID: <316975.r2094658850@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acousticbrainz-client: remove
+Date: Mon, 03 Jun 2024 19:15:45 +0000
+Message-ID: <316918.r2094643662@nixpkgs.nixlore.dev>
+In-Reply-To: <316918@nixpkgs.nixlore.dev>
+References: <316918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#pullrequestreview-2094658850
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316918#pullrequestreview-2094643662
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I suddenly thought that maybe it'd be nice to give a nicer `throw` message if the user uses `absubmit` in their `pluginOverrides`.
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Sounds good to me.

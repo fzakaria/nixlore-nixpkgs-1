@@ -1,51 +1,95 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] armagetronad: update 0.4; fix possible problem in installCheckPhase
-Date: Mon, 03 Jun 2024 06:59:27 +0000
-Message-ID: <316823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] armagetronad: fix installCheckPhase on hydra
+Date: Mon, 03 Jun 2024 06:59:28 +0000
+Message-ID: <316823.patch.204cb87e3187@nixpkgs.nixlore.dev>
+In-Reply-To: <316823@nixpkgs.nixlore.dev>
+References: <316823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316823/commits/204cb87e31874a44193613139471831159a74492
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixing [ZHF issues](https://zh.fail/failed/by-maintainer/numinit.html): https://hydra.nixos.org/build/260923940/nixlog/4
-
-Build stops on installCheckPhase on Hydra but succeeds locally(???). Attempting to fix it. "Works on my machine" isn't supposed to happen here...
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/armagetronad/default.nix | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316823
-base-commit: b2e514ab72716c2d0132db10e632fbc355a32acb
+diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
+index d4bfba671d65..2b954cfa6689 100644
+--- a/pkgs/games/armagetronad/default.nix
++++ b/pkgs/games/armagetronad/default.nix
+@@ -22,6 +22,7 @@
+ , libxml2
+ , protobuf
+ , xvfb-run
++, gnugrep
+ , dedicatedServer ? false
+ }:
+ 
+@@ -54,22 +55,21 @@ let
+     # https://gitlab.com/armagetronad/armagetronad/-/commits/trunk/?ref_type=heads
+     ${unstableVersionMajor} =
+       let
+-        rev = "e7f41fd26363e7c6a72f0c673470ed06ab54ae08";
+-        hash = "sha256-Uxxk6L7WPxKYQ4CNxWwEtvbZjK8BqYNTuwwdleZ44Ro=";
++        rev = "391a74625c1222dd180f069f1b61c3e069a3ba8c";
++        hash = "sha256-fUY0dBj85k0QhnAoDzyBmmKmRh9oCYC6r6X4ukt7/L0=";
+       in dedicatedServer: {
+         version = "${unstableVersionMajor}-${builtins.substring 0 8 rev}";
+         src = fetchArmagetron rev hash;
+         extraBuildInputs = [ protobuf boost ]
+           ++ lib.optionals (!dedicatedServer) [ glew ftgl freetype SDL2 SDL2_image SDL2_mixer ];
+         extraNativeBuildInputs = [ bison ];
+-        extraNativeInstallCheckInputs = lib.optionals (!dedicatedServer) [ xvfb-run ];
+       };
+ 
+     # https://gitlab.com/armagetronad/armagetronad/-/commits/hack-0.2.8-sty+ct+ap/?ref_type=heads
+     "${latestVersionMajor}-sty+ct+ap" =
+       let
+-        rev = "a5bffe9dda2b43d330433f76f14eb374701f326a";
+-        hash = "sha256-cNABxfg3MSmbxU/R78QyPOMwXGqJEamaFOPNw5yhDGE=";
++        rev = "5a17cc9fb6e1e27a358711afbd745ae54d4a8c60";
++        hash = "sha256-111C1j/hSaASGcvYy3//TyHs4Z+3fuiOvCmtcWLdFd4=";
+       in dedicatedServer: {
+         version = "${latestVersionMajor}-sty+ct+ap-${builtins.substring 0 8 rev}";
+         src = fetchArmagetron rev hash;
+@@ -136,7 +136,9 @@ let
+       nativeBuildInputs = [ autoconf automake gnum4 pkg-config which python3 ]
+         ++ (resolvedParams.extraNativeBuildInputs or []);
+ 
+-      nativeInstallCheckInputs = resolvedParams.extraNativeInstallCheckInputs or [];
++      nativeInstallCheckInputs = [ gnugrep ]
++        ++ lib.optional (!dedicatedServer) xvfb-run
++        ++ (resolvedParams.extraNativeInstallCheckInputs or []);
+ 
+       postInstall = lib.optionalString (!dedicatedServer) ''
+         mkdir -p $out/share/{applications,icons/hicolor}
+@@ -154,18 +156,21 @@ let
+         else
+           run="$bin"
+         fi
++        echo "Checking game info:" >&2
+         version="$($run --version || true)"
++        echo "  - Version: $version" >&2
+         prefix="$($run --prefix || true)"
+-        rubber="$($run --doc | grep -m1 CYCLE_RUBBER)"
+-
+-        echo "Version: $version" >&2
+-        echo "Prefix: $prefix" >&2
+-        echo "Docstring: $rubber" >&2
++        echo "  - Prefix: $prefix" >&2
++        rubber="$(($run --doc || true) | grep -m1 CYCLE_RUBBER)"
++        echo "  - Docstring: $rubber" >&2
+ 
+         if [[ "$version" != *"${resolvedParams.version}"* ]] || \
+            [ "$prefix" != "$out" ] || \
+            [[ ! "$rubber" =~ ^CYCLE_RUBBER[[:space:]]+Niceness[[:space:]]factor ]]; then
++          echo "Something didn't match. :-(" >&2
+           exit 1
++        else
++          echo "Everything is ok." >&2
+         fi
+       '';
+ 

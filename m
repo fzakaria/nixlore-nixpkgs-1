@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: 1.3.0 -> 1.3.1
-Date: Mon, 03 Jun 2024 15:37:37 +0000
-Message-ID: <315776.merged.1717429057@nixpkgs.nixlore.dev>
-In-Reply-To: <315776@nixpkgs.nixlore.dev>
-References: <315776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stalwart-mail: do not use DynamicUser
+Date: Mon, 03 Jun 2024 15:38:15 +0000
+Message-ID: <315697.c2145534769@nixpkgs.nixlore.dev>
+In-Reply-To: <315697@nixpkgs.nixlore.dev>
+References: <315697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315776
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315697#issuecomment-2145534769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd129c78202024a488f5bd20ad85eadaca50fd8a.
+We could check mine recursive and if the first directory has the wrong permission, then change the permissions of everything. 
+
+A release note entry regardless of this is a good idea.

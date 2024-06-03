@@ -1,15 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "marmolak" <marmolak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/network-interfaces: prevent failure when a network address already exists
-Date: Mon, 03 Jun 2024 13:36:05 +0000
-Message-ID: <316911.c2145225151@nixpkgs.nixlore.dev>
-In-Reply-To: <316911@nixpkgs.nixlore.dev>
-References: <316911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filesender: FIX: missing format definition.
+Date: Mon, 03 Jun 2024 13:38:42 +0000
+Message-ID: <316885.rc1624479430@nixpkgs.nixlore.dev>
+In-Reply-To: <316885.rc1624282243@nixpkgs.nixlore.dev>
+References: <316885@nixpkgs.nixlore.dev> <316885.rc1624282243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316911#issuecomment-2145225151
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316885#discussion_r1624479430
+X-GitHub-Login: marmolak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test networking.scripted
+> diff --git a/nixos/modules/services/web-apps/filesender.md b/nixos/modules/services/web-apps/filesender.md
+> @@ -9,6 +9,9 @@ FileSender uses [SimpleSAMLphp](https://simplesamlphp.org/) for authentication,
+>  Minimal working instance of FileSender that uses password-authentication would look like this:
+>  
+>  ```nix
+> +let
+> +  format = pkgs.formats.php { finalVariable = "config"; };
+
+Thank you. Sometimes, I am still confused by the quirks and features of the Nix language.

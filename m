@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactop: init at 0.1.8
-Date: Mon, 03 Jun 2024 14:38:38 +0000
-Message-ID: <316685.rc1624578889@nixpkgs.nixlore.dev>
-In-Reply-To: <316685.rc1624193322@nixpkgs.nixlore.dev>
-References: <316685@nixpkgs.nixlore.dev> <316685.rc1624193322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: introduce enableRecommendedAlgorithms
+Date: Mon, 03 Jun 2024 14:38:47 +0000
+Message-ID: <316896.c2145375287@nixpkgs.nixlore.dev>
+In-Reply-To: <316896@nixpkgs.nixlore.dev>
+References: <316896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316685#discussion_r1624578889
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316896#issuecomment-2145375287
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mactop/package.nix b/pkgs/by-name/ma/mactop/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Apple Silicon Monitor Top written in pure Golang";
+> IMO we should just use upstream's. It's not our place to override those. I would enjoy a "hardened ssh" profile though that one could just import or at least take inspiration from.
 
-Sounds good, thank you.
+Proposed in https://github.com/NixOS/nixpkgs/pull/316934.

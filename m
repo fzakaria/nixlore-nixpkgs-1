@@ -1,17 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "nydragon" <nydragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [Backport release-24.05] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Mon, 03 Jun 2024 06:41:33 +0000
-Message-ID: <316400.r2092899052@nixpkgs.nixlore.dev>
-In-Reply-To: <316400@nixpkgs.nixlore.dev>
-References: <316400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-nova: init at 1.2.0
+Date: Mon, 03 Jun 2024 07:32:29 +0000
+Message-ID: <316457.rc1623909913@nixpkgs.nixlore.dev>
+In-Reply-To: <316457.rc1623260832@nixpkgs.nixlore.dev>
+References: <316457@nixpkgs.nixlore.dev> <316457.rc1623260832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316400#pullrequestreview-2092899052
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316457#discussion_r1623909913
+X-GitHub-Login: nydragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't really fit the back porting guidelines, but given that it will make it easier to support the release by making future back ports easier I think it's still worthwhile.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
 
-I do think that we shouldn't change the option name though.
+I think you should have received a request for review just now, on the top of this page there is a button that will bring you to the page where you can approve changes.
+
+IDK if adding a second approval would really change much, but worth a shot

@@ -1,41 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NeoVim: LazyVim plugin in :checkhealth, but not loaded
-Date: Mon, 03 Jun 2024 06:23:31 +0000
-Message-ID: <316733.c2144369959@nixpkgs.nixlore.dev>
-In-Reply-To: <316733@nixpkgs.nixlore.dev>
-References: <316733@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.05 creates a new letsencrypt account and breaks CAA
+Date: Mon, 03 Jun 2024 06:25:12 +0000
+Message-ID: <316608.c2144372037@nixpkgs.nixlore.dev>
+In-Reply-To: <316608@nixpkgs.nixlore.dev>
+References: <316608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316733#issuecomment-2144369959
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316608#issuecomment-2144372037
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LazyVim is just a plugin packaged as is. You can't install the whole LazyVim configuration in this way. Here is my config
-
-```nix
-let
-  lazyPkgs.all.start = with pkgs.vimPlugins; [
-    LazyVim
-    # and other plugins
-  ];
-  lazyPluginPath = "${pkgs.vimUtils.packDir lazyPkgs}/pack/all/start";
-  treesitterParserPath = pkgs.symlinkJoin {
-    name = "allGrammars";
-    paths = pkgs.vimPlugins.nvim-treesitter.withAllGrammars.dependencies;
-  };
-in
-{
-  enable = true;
-  configure = {
-    customRC = ''
-      set runtimepath=/etc/xdg/nvim/,$VIMRUNTIME,${pkgs.neovim-unwrapped}/lib/nvim
-      set runtimepath^=${pkgs.vimPlugins.lazy-nvim}
-      set runtimepath^=${treesitterParserPath}
-      let g:lazyPluginPath = "${lazyPluginPath}"
-      lua require("config.lazy" )
-    '';
-  };
-}
-```
+Did you update from 23.11?

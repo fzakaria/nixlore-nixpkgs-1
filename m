@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: add fish and zsh shell completions
-Date: Mon, 03 Jun 2024 01:04:14 +0000
-Message-ID: <300562.c2144102222@nixpkgs.nixlore.dev>
-In-Reply-To: <300562@nixpkgs.nixlore.dev>
-References: <300562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: fix update script
+Date: Mon, 03 Jun 2024 13:45:46 +0000
+Message-ID: <300915.merged.1717422346@nixpkgs.nixlore.dev>
+In-Reply-To: <300915@nixpkgs.nixlore.dev>
+References: <300915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300562#issuecomment-2144102222
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300915
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #316774
+Merged into master as 731994f566438f210597067522006e5159b2cfa6.

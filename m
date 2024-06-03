@@ -1,19 +1,19 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.1.39 -> 0.1.41
-Date: Mon, 03 Jun 2024 06:49:22 +0000
-Message-ID: <316729.c2144404837@nixpkgs.nixlore.dev>
-In-Reply-To: <316729@nixpkgs.nixlore.dev>
-References: <316729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamguard-cli: 0.13.0 -> 0.14.0
+Date: Mon, 03 Jun 2024 06:50:20 +0000
+Message-ID: <316798.r2092920458@nixpkgs.nixlore.dev>
+In-Reply-To: <316798@nixpkgs.nixlore.dev>
+References: <316798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316729#issuecomment-2144404837
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316798#pullrequestreview-2092920458
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RoyDubnium you don't have to add yourself as a maintainer unless you want to. In particular, I wouldn't recommend it unless you have any desire to contribute somewhat regularly, and sometimes be pinged in issues related to any packages you maintain, etc.
+Approved.
 
-It's totally fine to just create pull requests occasionally, whenever you feel like it, and never become a maintainer.
+Works fine for me
 
-[more detail on maintainers](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>

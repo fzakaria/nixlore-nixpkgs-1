@@ -1,15 +1,16 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_openrefine_3.7.9_=E2=86=92_3.8.1?=
-Date: Mon, 03 Jun 2024 19:22:15 +0000
-Message-ID: <314633.closed.1717442535@nixpkgs.nixlore.dev>
-In-Reply-To: <314633@nixpkgs.nixlore.dev>
-References: <314633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.4.1 -> 1.5.1
+Date: Mon, 03 Jun 2024 19:32:11 +0000
+Message-ID: <314568.c2145966072@nixpkgs.nixlore.dev>
+In-Reply-To: <314568@nixpkgs.nixlore.dev>
+References: <314568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314633
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314568#issuecomment-2145966072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.05`:
+- #317008

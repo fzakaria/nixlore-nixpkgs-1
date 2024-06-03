@@ -1,30 +1,25 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.fcl: fixed build
-Date: Mon, 03 Jun 2024 15:15:18 +0000
-Message-ID: <316939.patch.2d9eab10b61c@nixpkgs.nixlore.dev>
-In-Reply-To: <316939@nixpkgs.nixlore.dev>
-References: <316939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release: disallow aliases
+Date: Mon, 03 Jun 2024 15:17:16 +0000
+Message-ID: <316680.rc1624638214@nixpkgs.nixlore.dev>
+In-Reply-To: <316680.patch.1c87deda6286@nixpkgs.nixlore.dev>
+References: <316680@nixpkgs.nixlore.dev> <316680.patch.1c87deda6286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316939/commits/2d9eab10b61c33d6acd5fe82bde0036eb8759de0
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316680#discussion_r1624638214
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+> @@ -17,7 +17,12 @@
+>  , # Strip most of attributes when evaluating to spare memory usage
+>    scrubJobs ? true
+>  , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+> -  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
+> +  nixpkgsArgs ? {
+> +    config = {
+> +      allowUnfree = false;
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2879938b998f..2fe15d3eb925 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -351,6 +351,7 @@ let
-     exactextractr = [ pkgs.geos ];
-     EMCluster = [ pkgs.lapack ];
-     fangs = [ pkgs.cargo ];
-+    fcl = [ pkgs.cargo ];
-     fftw = [ pkgs.fftw.dev ];
-     fftwtools = with pkgs; [ fftw.dev pkg-config ];
-     fingerPro = [ pkgs.gsl ];
+Is there any reason `allowAliases = false` wasn't added for this one?

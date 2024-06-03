@@ -1,33 +1,15 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: add @NixOS/acme
-Date: Mon, 03 Jun 2024 09:42:29 +0000
-Message-ID: <316854.patch.dc69e9d30425@nixpkgs.nixlore.dev>
-In-Reply-To: <316854@nixpkgs.nixlore.dev>
-References: <316854@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgs.pkgsMusl.ghc for static linking
+Date: Mon, 03 Jun 2024 09:43:05 +0000
+Message-ID: <316850.c2144751312@nixpkgs.nixlore.dev>
+In-Reply-To: <316850@nixpkgs.nixlore.dev>
+References: <316850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316854/commits/dc69e9d304259a619cc06754f5222a042b381953
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316850#issuecomment-2144751312
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We would like to have the @NixOS/acme team assigned for review to changes of this module
----
- .github/CODEOWNERS | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index e78e7ab2bdef..a8aeba1b315c 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -103,6 +103,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
- # NixOS QEMU virtualisation
- /nixos/virtualisation/qemu-vm.nix           @raitobezarius
- 
-+# ACME
-+/nixos/modules/security/acme                @arianvp @flokli @m1cr0man @aanderse @emilazy
-+
- # Systemd
- /nixos/modules/system/boot/systemd.nix      @NixOS/systemd
- /nixos/modules/system/boot/systemd          @NixOS/systemd
+Duplicate of #208959. Seems like a hadrian bug that got fixed in GHC 9.8. I'll not actively pursue a fix for this. May be there's a patch that could be backported, but I'd recommend using GHC 9.4 or 9.8 if you have to.

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.certomancer 0.11.0 -> 0.12.0
-Date: Sun, 02 Jun 2024 22:06:45 +0000
-Message-ID: <304985.closed.1717366005@nixpkgs.nixlore.dev>
-In-Reply-To: <304985@nixpkgs.nixlore.dev>
-References: <304985@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains Rider profiler fails to start
+Date: Mon, 03 Jun 2024 14:57:56 +0000
+Message-ID: <304769.c2145420913@nixpkgs.nixlore.dev>
+In-Reply-To: <304769@nixpkgs.nixlore.dev>
+References: <304769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304769#issuecomment-2145420913
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm using this [fork](https://github.com/anpin/nixpkgs/tree/next) which I rebase to master/nixos-unstable when needed. Currently it has Rider 2024.1.1

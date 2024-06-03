@@ -1,26 +1,17 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
-Date: Mon, 03 Jun 2024 18:04:36 +0000
-Message-ID: <316110.rc1624859380@nixpkgs.nixlore.dev>
-In-Reply-To: <316110@nixpkgs.nixlore.dev>
-References: <316110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quill-log init at 6.0.0
+Date: Mon, 03 Jun 2024 18:13:48 +0000
+Message-ID: <316404.c2145834115@nixpkgs.nixlore.dev>
+In-Reply-To: <316404@nixpkgs.nixlore.dev>
+References: <316404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#discussion_r1624859380
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316404#issuecomment-2145834115
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11490,7 +11490,7 @@ with pkgs;
->    opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
->    opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
->  
-> -  openvswitch-lts = callPackage ../by-name/op/openvswitch/lts.nix { };
-> +  openvswitch-lts = callPackage ../py-name/op/openvswitch/lts.nix { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  openvswitch-lts = callPackage ../by-name/op/openvswitch/lts.nix { };
-```
-I guess this is a typo?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4021

@@ -1,51 +1,96 @@
 From: "berber" <git@zmberber.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nextcloudPackages: update
-Date: Mon, 03 Jun 2024 14:17:53 +0000
-Message-ID: <316928.patch.a392cc63c04b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nextcloudPackages: add oidc_login
+Date: Mon, 03 Jun 2024 14:17:54 +0000
+Message-ID: <316928.patch.42337e586a40@nixpkgs.nixlore.dev>
 In-Reply-To: <316928@nixpkgs.nixlore.dev>
 References: <316928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928/commits/a392cc63c04b61863a567fbc353254ec6db987ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928/commits/42337e586a4017b50a295f00e0efc76102f4445e
 X-GitHub-Login: zmberber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nextcloud/packages/27.json | 6 +++---
- pkgs/servers/nextcloud/packages/29.json | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/nextcloud/packages/27.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/28.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/29.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
+ 4 files changed, 31 insertions(+)
 
 diff --git a/pkgs/servers/nextcloud/packages/27.json b/pkgs/servers/nextcloud/packages/27.json
-index 1ce37d20fddb..b8822d8cf759 100644
+index b8822d8cf759..98a177d6fcb5 100644
 --- a/pkgs/servers/nextcloud/packages/27.json
 +++ b/pkgs/servers/nextcloud/packages/27.json
-@@ -230,9 +230,9 @@
+@@ -209,6 +209,16 @@
+       "agpl"
      ]
    },
-   "polls": {
--    "sha256": "0zsklab2sjz5b37b1dn0fpc21yvxrp7fvacppv1v6x5yppnmm6kh",
--    "url": "https://github.com/nextcloud/polls/releases/download/v6.4.0/polls.tar.gz",
--    "version": "6.4.0",
-+    "sha256": "0wijb8dkszyzs3108qylcjnvd3kdhlciqndhgc993ybwqxqxfsxn",
-+    "url": "https://github.com/nextcloud/polls/releases/download/v6.4.1/polls.tar.gz",
-+    "version": "6.4.1",
-     "description": "A polls app, similar to Doodle/Dudle with the possibility to restrict access (members, certain groups/users, hidden and public).",
-     "homepage": "https://github.com/nextcloud/polls",
-     "licenses": [
++  "oidc_login": {
++    "sha256": "0cd188qyi2zvlp3wv4x82mya1dmpjazsm4rbprcnkxvkbc6c6l8i",
++    "url": "https://github.com/pulsejet/nextcloud-oidc-login/releases/download/v3.1.1/oidc_login.tar.gz",
++    "version": "3.1.1",
++    "description": "# OpenID Connect Login\n\nProvides user creation and login via one single OpenID Connect provider. Even though this is a fork of [nextcloud-social-login](https://github.com/zorn-v/nextcloud-social-login), it fundamentally differs in two ways - aims for simplistic, single provider login (and hence is very minimalistic), and it supports having LDAP as the primary user backend. This way, you can use OpenID Connect to login to Nextcloud while maintaining an LDAP backend with attributes with the LDAP plugin.\n\n### Features\n\n- Automatic [Identity provider endpoints discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)\n- User creation at first login\n- User profile update at login (name, email, avatar, groups etc.)\n- Group creation\n- Automatic redirection from the nextcloud login page to the Identity Provider login page\n- WebDAV endpoints `Bearer` and `Basic` authentication",
++    "homepage": "https://github.com/pulsejet/nextcloud-single-openid-connect",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "onlyoffice": {
+     "sha256": "1vflj70q8d0hrfck9c5l1k4qa38gpdh3zjgx4aqamnlbvkfssk7h",
+     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.2.2/onlyoffice.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
+index 7b8d3615bab7..2baa6f9a2f26 100644
+--- a/pkgs/servers/nextcloud/packages/28.json
++++ b/pkgs/servers/nextcloud/packages/28.json
+@@ -179,6 +179,16 @@
+       "agpl"
+     ]
+   },
++  "oidc_login": {
++    "sha256": "0cd188qyi2zvlp3wv4x82mya1dmpjazsm4rbprcnkxvkbc6c6l8i",
++    "url": "https://github.com/pulsejet/nextcloud-oidc-login/releases/download/v3.1.1/oidc_login.tar.gz",
++    "version": "3.1.1",
++    "description": "# OpenID Connect Login\n\nProvides user creation and login via one single OpenID Connect provider. Even though this is a fork of [nextcloud-social-login](https://github.com/zorn-v/nextcloud-social-login), it fundamentally differs in two ways - aims for simplistic, single provider login (and hence is very minimalistic), and it supports having LDAP as the primary user backend. This way, you can use OpenID Connect to login to Nextcloud while maintaining an LDAP backend with attributes with the LDAP plugin.\n\n### Features\n\n- Automatic [Identity provider endpoints discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)\n- User creation at first login\n- User profile update at login (name, email, avatar, groups etc.)\n- Group creation\n- Automatic redirection from the nextcloud login page to the Identity Provider login page\n- WebDAV endpoints `Bearer` and `Basic` authentication",
++    "homepage": "https://github.com/pulsejet/nextcloud-single-openid-connect",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "onlyoffice": {
+     "sha256": "1vflj70q8d0hrfck9c5l1k4qa38gpdh3zjgx4aqamnlbvkfssk7h",
+     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.2.2/onlyoffice.tar.gz",
 diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index c49903cd3994..8687d67fd086 100644
+index 8687d67fd086..eb2eb312357a 100644
 --- a/pkgs/servers/nextcloud/packages/29.json
 +++ b/pkgs/servers/nextcloud/packages/29.json
-@@ -130,8 +130,8 @@
+@@ -179,6 +179,16 @@
+       "agpl"
      ]
    },
-   "maps": {
--    "sha256": "1gqms3rrdpjmpb1h5d72b4lwbvsl8p10zwnkhgnsmvfcf93h3r1c",
--    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0/maps-1.4.0.tar.gz",
-+    "sha256": "18gln06hgljgnr90ki95nl7b8986ivf3cymr6hajilszlr77hk22",
-+    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0-1-nightly/maps-1.4.0-1-nightly.tar.gz",
-     "version": "1.4.0",
-     "description": "**The whole world fits inside your cloud!**\n\n- **🗺 Beautiful map:** Using [OpenStreetMap](https://www.openstreetmap.org) and [Leaflet](https://leafletjs.com), you can choose between standard map, satellite, topographical, dark mode or even watercolor! 🎨\n- **⭐ Favorites:** Save your favorite places, privately! Sync with [GNOME Maps](https://github.com/nextcloud/maps/issues/30) and mobile apps is planned.\n- **🧭 Routing:** Possible using either [OSRM](http://project-osrm.org), [GraphHopper](https://www.graphhopper.com) or [Mapbox](https://www.mapbox.com).\n- **🖼 Photos on the map:** No more boring slideshows, just show directly where you were!\n- **🙋 Contacts on the map:** See where your friends live and plan your next visit.\n- **📱 Devices:** Lost your phone? Check the map!\n- **〰 Tracks:** Load GPS tracks or past trips. Recording with [PhoneTrack](https://f-droid.org/en/packages/net.eneiluj.nextcloud.phonetrack/) or [OwnTracks](https://owntracks.org) is planned.",
-     "homepage": "https://github.com/nextcloud/maps",
++  "oidc_login": {
++    "sha256": "0cd188qyi2zvlp3wv4x82mya1dmpjazsm4rbprcnkxvkbc6c6l8i",
++    "url": "https://github.com/pulsejet/nextcloud-oidc-login/releases/download/v3.1.1/oidc_login.tar.gz",
++    "version": "3.1.1",
++    "description": "# OpenID Connect Login\n\nProvides user creation and login via one single OpenID Connect provider. Even though this is a fork of [nextcloud-social-login](https://github.com/zorn-v/nextcloud-social-login), it fundamentally differs in two ways - aims for simplistic, single provider login (and hence is very minimalistic), and it supports having LDAP as the primary user backend. This way, you can use OpenID Connect to login to Nextcloud while maintaining an LDAP backend with attributes with the LDAP plugin.\n\n### Features\n\n- Automatic [Identity provider endpoints discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)\n- User creation at first login\n- User profile update at login (name, email, avatar, groups etc.)\n- Group creation\n- Automatic redirection from the nextcloud login page to the Identity Provider login page\n- WebDAV endpoints `Bearer` and `Basic` authentication",
++    "homepage": "https://github.com/pulsejet/nextcloud-single-openid-connect",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "onlyoffice": {
+     "sha256": "1vflj70q8d0hrfck9c5l1k4qa38gpdh3zjgx4aqamnlbvkfssk7h",
+     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.2.2/onlyoffice.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+index 3affc750f982..f5de38afaebc 100644
+--- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
++++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+@@ -20,6 +20,7 @@
+ , "news": "agpl3Plus"
+ , "notes": "agpl3Plus"
+ , "notify_push": "agpl3Plus"
++, "oidc_login": "agpl3Only"
+ , "onlyoffice": "asl20"
+ , "phonetrack": "agpl3Plus"
+ , "polls": "agpl3Plus"

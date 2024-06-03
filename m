@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytrydan: 0.6.1 -> 0.7.0
-Date: Mon, 03 Jun 2024 18:13:40 +0000
-Message-ID: <316986.patch.8fd92a1dc29c@nixpkgs.nixlore.dev>
-In-Reply-To: <316986@nixpkgs.nixlore.dev>
-References: <316986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Mon, 03 Jun 2024 18:13:45 +0000
+Message-ID: <316647.rc1624868301@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316986/commits/8fd92a1dc29c6f81e7ed6605c37d1a00a0557adc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1624868301
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dgomes/pytrydan/compare/refs/tags/v0.6.1...v0.7.0
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    downloadPage = "https://protege.stanford.edu/software.php#desktop-protege";
+> +    description = "A free and open-source OWL 2 ontology editor";
+> +    longDescription = ''
+> +      Protégé Desktop is a feature rich ontology editing environment with full support for the OWL 2 Web Ontology Language, and direct in-memory connections to description logic reasoners.
+> +    '';
+> +    maintainers = with lib.maintainers; [ nessdoor ];
+> +    license = with lib.licenses; [ bsd2 ];
+> +    # TODO Protege is able to run on Darwin as well, but I (@nessdoor) had no
 
-Changelog: https://github.com/dgomes/pytrydan/blob/0.7.0/CHANGELOG.md
----
- pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
-index 6ee8162b4ba0..87cac954c486 100644
---- a/pkgs/development/python-modules/pytrydan/default.nix
-+++ b/pkgs/development/python-modules/pytrydan/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytrydan";
--  version = "0.6.1";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "dgomes";
-     repo = "pytrydan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5sTHfxNV4JEonGke8ZZ/pXoLA15iCuJ/iSW1XwFMltg=";
-+    hash = "sha256-9TZZ4J3fIUGaeWYd5kP9eFABvL/95muD7sDevUaGprQ=";
-   };
- 
-   postPatch = ''
+Given that, I would suggest to set platforms to `unix` and `broken = stdenv.isDarwin`.

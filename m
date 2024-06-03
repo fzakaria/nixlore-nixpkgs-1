@@ -1,17 +1,17 @@
-From: "j0xaf" <j0xaf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fits-cloudctl: 0.12.19 -> 0.12.20
-Date: Mon, 03 Jun 2024 17:35:24 +0000
-Message-ID: <316921.r2094493588@nixpkgs.nixlore.dev>
-In-Reply-To: <316921@nixpkgs.nixlore.dev>
-References: <316921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.126.2 -> 0.126.3
+Date: Mon, 03 Jun 2024 17:37:16 +0000
+Message-ID: <316899.r2094496626@nixpkgs.nixlore.dev>
+In-Reply-To: <316899@nixpkgs.nixlore.dev>
+References: <316899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316921#pullrequestreview-2094493588
-X-GitHub-Login: j0xaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316899#pullrequestreview-2094496626
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: j0xaf <j0xaf@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

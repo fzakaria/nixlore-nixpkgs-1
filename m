@@ -1,51 +1,45 @@
-From: "jonochang" <jonochang@users.noreply.github.com>
+From: "Jono Chang" <jonathan.chang@silverpond.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glab: 1.40.0 -> 1.41.0
-Date: Mon, 03 Jun 2024 09:55:35 +0000
-Message-ID: <316857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glab: 1.40.0 -> 1.41.0
+Date: Mon, 03 Jun 2024 09:55:36 +0000
+Message-ID: <316857.patch.f6ddc5ce5efc@nixpkgs.nixlore.dev>
+In-Reply-To: <316857@nixpkgs.nixlore.dev>
+References: <316857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316857/commits/f6ddc5ce5efcbb0523008bca3735435fe84f7369
 X-GitHub-Login: jonochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+diff: https://gitlab.com/gitlab-org/cli/-/compare/v1.37.0...v1.40.0?from_project_id=34675721&straight=false
 
-Diff: [v1.40.0...v1.41.0](https://gitlab.com/gitlab-org/cli/-/compare/v1.40.0...v1.41.0?from_project_id=34675721&straight=false)
-
-Changelog: https://gitlab.com/gitlab-org/cli/-/releases/v1.41.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://gitlab.com/gitlab-org/cli/-/releases/v1.41.0
 ---
+ pkgs/applications/version-management/glab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316857
-base-commit: 7d71b24bd4acbd7fa6373c1de3c52fd1594a17a9
+diff --git a/pkgs/applications/version-management/glab/default.nix b/pkgs/applications/version-management/glab/default.nix
+index 2d704143bfda..9f3e08464dd3 100644
+--- a/pkgs/applications/version-management/glab/default.nix
++++ b/pkgs/applications/version-management/glab/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "glab";
+-  version = "1.40.0";
++  version = "1.41.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-setvszKdG2EQUlVJNbo7gPKE4b7lfdGT30MC82Kk2/s=";
++    hash = "sha256-DvIp7eMBWKWQ5VW9MW391xnUz8o1KNz1mkJtu7YVILo=";
+   };
+ 
+-  vendorHash = "sha256-vx4dNFM0PfapRQxz9ef1vNs4RiZlZDNhcKlo87gjGTs=";
++  vendorHash = "sha256-WM19Kx2b31e4/iA92U9FUuF8R1DMvbKotE2D9HpLQpQ=";
+ 
+   ldflags = [
+     "-s"

@@ -1,29 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otree: init at 0.2.0
-Date: Mon, 03 Jun 2024 11:13:56 +0000
-Message-ID: <316252.rc1624243204@nixpkgs.nixlore.dev>
-In-Reply-To: <316252.patch.0cfd2978d6b2@nixpkgs.nixlore.dev>
-References: <316252@nixpkgs.nixlore.dev> <316252.patch.0cfd2978d6b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sturmflut: init at 0-unstable-2023-04-25
+Date: Mon, 03 Jun 2024 11:15:10 +0000
+Message-ID: <316460.rc1624244634@nixpkgs.nixlore.dev>
+In-Reply-To: <316460.rc1624200134@nixpkgs.nixlore.dev>
+References: <316460@nixpkgs.nixlore.dev> <316460.rc1624200134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252#discussion_r1624243204
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316460#discussion_r1624244634
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ot/otree/package.nix b/pkgs/by-name/ot/otree/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/st/sturmflut/package.nix b/pkgs/by-name/st/sturmflut/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    description = "Command line tool to view objects (json/yaml/toml) in TUI tree widget";
-> +    homepage = "https://github.com/fioncat/otree";
-> +    changelog = "https://github.com/fioncat/otree/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "otree";
-> +    maintainers = with lib.maintainers; [ anas ];
-> +    platforms = with lib.platforms; unix ++ windows;
-> +    broken = stdenv.isDarwin; # needing some apple_sdk packages
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    cp sturmflut $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A FAST (80+ Gbit/s) pixelflut client with full IPv6 and animation support";
 
-See comment about darwin specific `buildInputs` above:
-```suggestion
-```
+Sounds good. I changed FAST to fast earlier today and was actually wondering whether I should also drop the indeterminate article. Will change that now.

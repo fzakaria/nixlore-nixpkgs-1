@@ -1,15 +1,40 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proj: 9.4.0 -> 9.4.1
+Subject: [PATCH 09/11] fcitx5-skk: 5.1.3 -> 5.1.4
 Date: Mon, 03 Jun 2024 07:37:14 +0000
-Message-ID: <316828.c2144484507@nixpkgs.nixlore.dev>
-In-Reply-To: <316828@nixpkgs.nixlore.dev>
-References: <316828@nixpkgs.nixlore.dev>
+Message-ID: <316829.patch.59ec09fd5a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <316829@nixpkgs.nixlore.dev>
+References: <316829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316828#issuecomment-2144484507
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316829/commits/59ec09fd5a6c3a525e83e060019b0add54858235
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running nixpkgs-review now ...
+Diff: https://github.com/fcitx/fcitx5-skk/compare/5.1.3...5.1.4
+(cherry picked from commit 9b0d0a17610766172ffc9d081ec68e1c0051fec3)
+---
+ pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+index 664c86f04881..6254073c8f35 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fcitx5-skk";
+-  version = "5.1.3";
++  version = "5.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dbgnhPkpwytPV3EiT4vvpkSucJVDPIED96snF0Eu6qQ=";
++    hash = "sha256-K+AblsG/LwE1httvRCukMEa1KEDaAUWNLUl7MWyy2ow=";
+   };
+ 
+   nativeBuildInputs = [

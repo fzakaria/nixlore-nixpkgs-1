@@ -1,27 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dediprog-sf100: init at 1.14.20.x
-Date: Mon, 03 Jun 2024 13:02:31 +0000
-Message-ID: <316718.rc1624423915@nixpkgs.nixlore.dev>
-In-Reply-To: <316718.rc1624362042@nixpkgs.nixlore.dev>
-References: <316718@nixpkgs.nixlore.dev> <316718.rc1624362042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.10.3 -> 0.11.0
+Date: Mon, 03 Jun 2024 13:13:14 +0000
+Message-ID: <316865.r2093840585@nixpkgs.nixlore.dev>
+In-Reply-To: <316865@nixpkgs.nixlore.dev>
+References: <316865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316718#discussion_r1624423915
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316865#pullrequestreview-2093840585
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dediprog-sf100/package.nix b/pkgs/by-name/de/dediprog-sf100/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "DediProgSW";
-> +    repo = "SF100Linux";
-> +    rev = "V${version}";
-> +    hash = "sha256-hQvBZIwaWEC41vj2flaekIUP9Fwtj/JPi3XwRxfUbD0=";
-> +  };
-> +
-> +  buildInputs = [ libusb ];
+Approved.
 
-Sounds good, as libusb1 is the currently used version.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

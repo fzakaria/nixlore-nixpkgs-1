@@ -1,19 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: pass --enable-wayland-ime to electron under wayland session with NIXOS_OZONE_WL=1
-Date: Mon, 03 Jun 2024 22:00:01 +0000
-Message-ID: <316993.c2146199230@nixpkgs.nixlore.dev>
-In-Reply-To: <316993@nixpkgs.nixlore.dev>
-References: <316993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.40.0 -> 1.41.0
+Date: Mon, 03 Jun 2024 22:00:15 +0000
+Message-ID: <316857.c2146199480@nixpkgs.nixlore.dev>
+In-Reply-To: <316857@nixpkgs.nixlore.dev>
+References: <316857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316993#issuecomment-2146199230
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316857#issuecomment-2146199480
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-afaik `--enable-wayland-ime` only works with `zwp_text_input_v1`, while sway was specifically called out [as an example here](https://issues.chromium.org/issues/40113488) of a compositor that only supports v3, and chromium devs have explicitly said (due to some design decisions and usecases around ChromiumOS) that they intend to stick to v1 for the foreseeable future.
-
-I don't know how up-to-date this other (unofficial) site (wayland.app) is, but you can see the support tables for [`zwp_input_method_v1`](https://wayland.app/protocols/input-method-unstable-v1#compositor-support) and [`zwp_text_input_manager_v3`](https://wayland.app/protocols/text-input-unstable-v3#compositor-support). If that's still the case, I don't see how this would work in sway.
-
-And fwiw, I've never gotten Fcitx5 to work in any Ozone Wayland app, ever (again, only tested on sway).
+@jonochang please include link to change log and or diff in PR description and commit message

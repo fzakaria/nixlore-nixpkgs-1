@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.126.2 -> 0.126.3
-Date: Mon, 03 Jun 2024 17:37:20 +0000
-Message-ID: <316899.merged.1717436240@nixpkgs.nixlore.dev>
-In-Reply-To: <316899@nixpkgs.nixlore.dev>
-References: <316899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 3.0.4 -> 3.0.5
+Date: Mon, 03 Jun 2024 17:38:12 +0000
+Message-ID: <316897.r2094498181@nixpkgs.nixlore.dev>
+In-Reply-To: <316897@nixpkgs.nixlore.dev>
+References: <316897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316897#pullrequestreview-2094498181
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 793856b8f0db2d4dc3026eb3f6149cf3eb6e50cb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

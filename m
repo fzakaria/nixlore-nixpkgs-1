@@ -1,21 +1,19 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: add symlinks for compatability
-Date: Mon, 03 Jun 2024 21:59:49 +0000
-Message-ID: <317032.r2094937629@nixpkgs.nixlore.dev>
-In-Reply-To: <317032@nixpkgs.nixlore.dev>
-References: <317032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: pass --enable-wayland-ime to electron under wayland session with NIXOS_OZONE_WL=1
+Date: Mon, 03 Jun 2024 22:00:01 +0000
+Message-ID: <316993.c2146199230@nixpkgs.nixlore.dev>
+In-Reply-To: <316993@nixpkgs.nixlore.dev>
+References: <316993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317032#pullrequestreview-2094937629
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316993#issuecomment-2146199230
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+afaik `--enable-wayland-ime` only works with `zwp_text_input_v1`, while sway was specifically called out [as an example here](https://issues.chromium.org/issues/40113488) of a compositor that only supports v3, and chromium devs have explicitly said (due to some design decisions and usecases around ChromiumOS) that they intend to stick to v1 for the foreseeable future.
 
-I'll try to get a nixos-test going for that too. But let's not block that for now.
+I don't know how up-to-date this other (unofficial) site (wayland.app) is, but you can see the support tables for [`zwp_input_method_v1`](https://wayland.app/protocols/input-method-unstable-v1#compositor-support) and [`zwp_text_input_manager_v3`](https://wayland.app/protocols/text-input-unstable-v3#compositor-support). If that's still the case, I don't see how this would work in sway.
 
-Edit: see #317088 for bringing a test. Sadly this is a bit more involved than I hoped it would be.
-
-Reviewed-by: baloo <baloo@users.noreply.github.com>
+And fwiw, I've never gotten Fcitx5 to work in any Ozone Wayland app, ever (again, only tested on sway).

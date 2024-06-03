@@ -1,27 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdr-j-fm: init at 3.16-unstable-2023-12-07
-Date: Mon, 03 Jun 2024 19:09:20 +0000
-Message-ID: <316852.rc1624924640@nixpkgs.nixlore.dev>
-In-Reply-To: <316852.patch.8e0c43ecfd25@nixpkgs.nixlore.dev>
-References: <316852@nixpkgs.nixlore.dev> <316852.patch.8e0c43ecfd25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acousticbrainz-client: remove
+Date: Mon, 03 Jun 2024 19:09:47 +0000
+Message-ID: <316918.rc1624925109@nixpkgs.nixlore.dev>
+In-Reply-To: <316918.patch.db10d610ddb2@nixpkgs.nixlore.dev>
+References: <316918@nixpkgs.nixlore.dev> <316918.patch.db10d610ddb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316852#discussion_r1624924640
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316918#discussion_r1624925109
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdr-j-fm/default.nix b/pkgs/applications/radio/sdr-j-fm/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+> @@ -55,7 +56,17 @@ let
 > [...]
-> +  fftwFloat,
-> +  libsamplerate,
-> +  portaudio,
-> +  libusb1,
-> +  libsndfile,
-> +  airspy,
-> +  rtl-sdr,
-> +  sdrplay,
+> +  pluginOverrides' = lib.mapAttrs
+> +    (plugName: plugVal: lib.throwIf
+> +      (isInList plugName deprecatedPlugins)
+> +      "beets evaluation error: Plugin ${plugName} was enabled in pluginOverrides, but it was deprecated. Remove it to fix evaluation."
+> +      plugVal
+> +    )
+> +    pluginOverrides
+> +  ;
 
-This package is `unfree`. One could consider to make it optional. (I have no strong opinion on this)
+I find `isInList` a bit confusing. What's the reason you're not using `lib.elem` (which is an alias to `builtins.elem`)? Also, you should be able omit the `plugVal` and just curry the inner function.
+
+```suggestion
+  pluginOverrides' = lib.mapAttrs
+    (plugName: lib.throwIf
+      (lib.elem plugName deprecatedPlugins)
+      "beets evaluation error: Plugin ${plugName} was enabled in pluginOverrides, but it was deprecated. Remove it to fix evaluation."
+    )
+    pluginOverrides
+  ;
+```

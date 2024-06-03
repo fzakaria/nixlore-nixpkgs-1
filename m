@@ -1,49 +1,65 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-dock-hyprland: 0.1.8 -> 0.1.9
-Date: Mon, 03 Jun 2024 09:23:41 +0000
-Message-ID: <316847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-dock-hyprland: 0.1.8 -> 0.1.9
+Date: Mon, 03 Jun 2024 09:23:42 +0000
+Message-ID: <316847.patch.43212c704a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <316847@nixpkgs.nixlore.dev>
+References: <316847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316847/commits/43212c704a0cb395d3fcc4795c33984b650cf65c
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/312777
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/nwg-dock-hyprland/default.nix        | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316847
-base-commit: ba2ec015bd7234b2b7068175fa7dbe02b7def65e
+diff --git a/pkgs/applications/misc/nwg-dock-hyprland/default.nix b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
+index ff0a57b07555..a029b481eeec 100644
+--- a/pkgs/applications/misc/nwg-dock-hyprland/default.nix
++++ b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
+@@ -8,28 +8,34 @@
+ 
+ buildGoModule rec {
+   pname = "nwg-dock-hyprland";
+-  version = "0.1.8";
++  version = "0.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+-    repo = pname;
++    repo = "nwg-dock-hyprland";
+     rev = "v${version}";
+-    sha256 = "sha256-cdNxaOnm98RcPG2o0GaBETpd+Zo2nlgrFv+2PiHOwUI=";
++    hash = "sha256-pzOdWv98tHZg6Xn58z5DlM1H0IOQ+ohfXEZRLZr8mz0=";
+   };
+ 
+-  vendorHash = "sha256-JEzc950c4EGOYMLgpL8PXENkGlWSX8Z4A4jCx1B99X8=";
++  vendorHash = "sha256-bK3SpydIO943e7zti6yWQ+JqmdF4NkAAtelNBt4Q/+s=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
+   buildInputs = [ gtk-layer-shell ];
+ 
+-  meta = with lib; {
++  postInstall = ''
++    install -d $out/share/nwg-dock-hyprland
++    cp -r images $out/share/nwg-dock-hyprland/images
++    install -Dm644 config/style.css $out/share/nwg-dock-hyprland/style.css
++  '';
++
++  meta = {
+     description = "GTK3-based dock for Hyprland";
+     mainProgram = "nwg-dock-hyprland";
+     homepage = "https://github.com/nwg-piotr/nwg-dock-hyprland";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ aleksana ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ aleksana ];
+   };
+ }

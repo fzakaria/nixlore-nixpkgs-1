@@ -1,39 +1,41 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mueval: remove check
-Date: Mon, 03 Jun 2024 12:45:46 +0000
-Message-ID: <316900.patch.b83149c3c3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <316900@nixpkgs.nixlore.dev>
-References: <316900@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] autotools-language-server: init at 0.0.19
+Date: Mon, 03 Jun 2024 12:47:15 +0000
+Message-ID: <316901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316900/commits/b83149c3c3e00a34b506a56072c6b88099566c39
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the check introduced in https://github.com/NixOS/nixpkgs/pull/301484
-as it fails too often on resource-constrained machines.
+###### Motivation for this change
 
-(cherry picked from commit 35d3f8e1c2bd446752014833a695b53c8d8d235f)
+Numerous other Python updates, and this new package.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/haskell/mueval/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/development/tools/haskell/mueval/default.nix b/pkgs/development/tools/haskell/mueval/default.nix
-index 48144b038c98..f763c69c3737 100644
---- a/pkgs/development/tools/haskell/mueval/default.nix
-+++ b/pkgs/development/tools/haskell/mueval/default.nix
-@@ -29,12 +29,6 @@ in stdenv.mkDerivation {
-     runHook postBuild
-   '';
- 
--  doCheck = true;
--
--  checkPhase = ''
--    [[ $($out/bin/mueval -e 42) == 42 ]]
--  '';
--
-   passthru = { inherit defaultPkgs; };
-   meta.mainProgram = "mueval";
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/316901
+base-commit: 923b669abbd4b9127d4b64af7157afc9ba25b670

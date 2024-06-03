@@ -1,17 +1,20 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-whiskers: init at 2.4.0
-Date: Mon, 03 Jun 2024 22:25:28 +0000
-Message-ID: <317021.r2094967205@nixpkgs.nixlore.dev>
-In-Reply-To: <317021@nixpkgs.nixlore.dev>
-References: <317021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] snipe-it: 6.4.1 -> 6.4.2
+Date: Mon, 03 Jun 2024 22:25:56 +0000
+Message-ID: <317039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317021#pullrequestreview-2094967205
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317039
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #314701.
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317039
+base-commit: bbbedb870e36978f473c97dce801261014abf498

@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.opentelemetry: fix version
-Date: Mon, 03 Jun 2024 16:27:39 +0000
-Message-ID: <316957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.opentelemetry: fix version
+Date: Mon, 03 Jun 2024 16:27:40 +0000
+Message-ID: <316957.patch.d349f8dac2de@nixpkgs.nixlore.dev>
+In-Reply-To: <316957@nixpkgs.nixlore.dev>
+References: <316957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316957/commits/d349f8dac2dee452398a582c2924aa573f92a6c9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,76 @@ Content-Transfer-Encoding: 8bit
 These packages are in the same repository as `opentelemetry-api`, but
 their versions are synchronized with `opentelemetry-instrumentation` in
 another repository.
-
-## Description of changes
-
-This is a follow-up PR for https://github.com/NixOS/nixpkgs/pull/305470 .
-
-I don't know why, but only `opentelemetry-exporter-prometheus`, `opentelemetry-semantic-conventions`, and  `opentelemetry-test-utils` have the same versioning as `opentelemetry-instrumentation`.
-
-https://github.com/open-telemetry/opentelemetry-python/blob/v1.24.0/tests/opentelemetry-test-utils/src/opentelemetry/test/version.py
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../opentelemetry-exporter-prometheus/default.nix            | 5 ++++-
+ .../opentelemetry-semantic-conventions/default.nix           | 5 ++++-
+ .../python-modules/opentelemetry-test-utils/default.nix      | 5 ++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316957
-base-commit: 3b01abcc24846ae49957b30f4345bab4b3f1d14b
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
+index 933006554d86..ef0d80d4b65c 100644
+--- a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
+@@ -4,6 +4,7 @@
+   pythonOlder,
+   hatchling,
+   opentelemetry-api,
++  opentelemetry-instrumentation,
+   opentelemetry-sdk,
+   opentelemetry-test-utils,
+   prometheus-client,
+@@ -13,7 +14,9 @@
+ buildPythonPackage {
+   inherit (opentelemetry-api) src;
+   pname = "opentelemetry-exporter-prometheus";
+-  version = "0.44b0";
++  # This package is in the same repository as `opentelemetry-api`,
++  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
++  version = opentelemetry-instrumentation.version;
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+diff --git a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
+index cadd60634ab2..f4001c4f13b6 100644
+--- a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
+@@ -4,13 +4,16 @@
+   pythonOlder,
+   hatchling,
+   opentelemetry-api,
++  opentelemetry-instrumentation,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage {
+   inherit (opentelemetry-api) src;
+   pname = "opentelemetry-semantic-conventions";
+-  version = "0.44b0";
++  # This package is in the same repository as `opentelemetry-api`,
++  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
++  version = opentelemetry-instrumentation.version;
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+diff --git a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
+index 64cca503a407..b6af8dea4f4f 100644
+--- a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
+@@ -5,13 +5,16 @@
+   asgiref,
+   hatchling,
+   opentelemetry-api,
++  opentelemetry-instrumentation,
+   opentelemetry-sdk,
+ }:
+ 
+ buildPythonPackage {
+   inherit (opentelemetry-api) src;
+   pname = "opentelemetry-test-utils";
+-  version = "0.44b0";
++  # This package is in the same repository as `opentelemetry-api`,
++  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
++  version = opentelemetry-instrumentation.version;
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";

@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.py-slvs: init at 1.0.6
-Date: Mon, 03 Jun 2024 12:58:27 +0000
-Message-ID: <316751.rc1624418408@nixpkgs.nixlore.dev>
-In-Reply-To: <316751.rc1623914759@nixpkgs.nixlore.dev>
-References: <316751@nixpkgs.nixlore.dev> <316751.rc1623914759@nixpkgs.nixlore.dev>
+Subject: Re: ociTools.buildContainer erroring with "path [foo] is not in the Nix store"
+Date: Mon, 03 Jun 2024 13:00:12 +0000
+Message-ID: <316652.c2145145120@nixpkgs.nixlore.dev>
+In-Reply-To: <316652@nixpkgs.nixlore.dev>
+References: <316652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751#discussion_r1624418408
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316652#issuecomment-2145145120
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    ninja
-> +    setuptools
-> +    scikit-build
-> +  ];
-> +
-> +  dontUseCmakeConfigure = true;
-> +
-> +  meta = with lib; {
-
-No, I'm referring to https://nixos.org/manual/nixpkgs/unstable/#using-pythonimportscheck here
+The upstream seems to have noticed this. For details, see NixOS/nix#10549 and NixOS/nix#10565.

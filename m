@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash: init at 0.25.1
-Date: Mon, 03 Jun 2024 06:27:05 +0000
-Message-ID: <316452.r2092885249@nixpkgs.nixlore.dev>
-In-Reply-To: <316452@nixpkgs.nixlore.dev>
-References: <316452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github: add llvm/clang label
+Date: Mon, 03 Jun 2024 06:27:25 +0000
+Message-ID: <316070.r2092885705@nixpkgs.nixlore.dev>
+In-Reply-To: <316070@nixpkgs.nixlore.dev>
+References: <316070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316452#pullrequestreview-2092885249
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316070#pullrequestreview-2092885705
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: numinit <numinit@users.noreply.github.com>

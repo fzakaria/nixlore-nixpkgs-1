@@ -1,51 +1,174 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "PassiveLemon" <lemonl3mn@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wivrn: init at 0.19
-Date: Mon, 03 Jun 2024 17:17:56 +0000
-Message-ID: <316975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wivrn: init at 0.19
+Date: Mon, 03 Jun 2024 17:17:57 +0000
+Message-ID: <316975.patch.c1cb18cd9e20@nixpkgs.nixlore.dev>
+In-Reply-To: <316975@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975/commits/c1cb18cd9e20b4166e48a30b752e7e9e6f53303e
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds WiVRn https://github.com/NixOS/nixpkgs/pull/278126#issuecomment-1975239007
-
-Continuation of https://github.com/NixOS/nixpkgs/pull/299830 because I goofed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/wivrn/package.nix | 149 ++++++++++++++++++++++++++++++
+ 1 file changed, 149 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wivrn/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316975
-base-commit: 1ba281839bf595b0c40f591e3429dbbc49b9c97c
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+new file mode 100644
+index 000000000000..f795ec72b348
+--- /dev/null
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -0,0 +1,149 @@
++{
++  config,
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchFromGitLab,
++  applyPatches,
++  autoAddDriverRunpath,
++  avahi,
++  boost,
++  cli11,
++  cmake,
++  cudaPackages ? { },
++  cudaSupport ? config.cudaSupport,
++  eigen,
++  ffmpeg,
++  freetype,
++  git,
++  glm,
++  glslang,
++  harfbuzz,
++  libdrm,
++  libGL,
++  libva,
++  libpulseaudio,
++  libX11,
++  libXrandr,
++  nix-update-script,
++  nlohmann_json,
++  onnxruntime,
++  openxr-loader,
++  pipewire,
++  pkg-config,
++  python3,
++  shaderc,
++  spdlog,
++  systemd,
++  udev,
++  vulkan-headers,
++  vulkan-loader,
++  vulkan-tools,
++  x264,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wivrn";
++  version = "0.19";
++
++  src = fetchFromGitHub {
++    owner = "wivrn";
++    repo = "wivrn";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-DYV+JUWjjhLZLq+4Hv7jxOyxDqQut/mU1X0ZFMoNkDI=";
++  };
++
++  monado = applyPatches {
++    src = fetchFromGitLab {
++      domain = "gitlab.freedesktop.org";
++      owner = "monado";
++      repo = "monado";
++      rev = "bcbe19ddd795f182df42051e5495e9727db36c1c";
++      hash = "sha256-sh5slHROcuC3Dgenu1+hm8U5lUOW48JUbiluYvc3NiQ=";
++    };
++
++    patches = [
++      "${finalAttrs.src}/patches/monado/0001-c-multi-disable-dropping-of-old-frames.patch"
++      "${finalAttrs.src}/patches/monado/0002-ipc-server-Always-listen-to-stdin.patch"
++      "${finalAttrs.src}/patches/monado/0003-c-multi-Don-t-log-frame-time-diff.patch"
++      "${finalAttrs.src}/patches/monado/0005-distortion-images.patch"
++      "${finalAttrs.src}/patches/monado/0008-Use-mipmaps-for-distortion-shader.patch"
++      "${finalAttrs.src}/patches/monado/0009-convert-to-YCbCr-in-monado.patch"
++    ];
++  };
++
++  strictDeps = true;
++
++  postUnpack = ''
++    # Let's make sure our monado source revision matches what is used by WiVRn upstream
++    ourMonadoRev="${finalAttrs.monado.src.rev}"
++    theirMonadoRev=$(grep "GIT_TAG" ${finalAttrs.src.name}/CMakeLists.txt | awk '{print $2}')
++    if [ ! "$theirMonadoRev" == "$ourMonadoRev" ]; then
++      echo "Our Monado source revision doesn't match CMakeLists.txt." >&2
++      echo "  theirs: $theirMonadoRev" >&2
++      echo "    ours: $ourMonadoRev" >&2
++      return 1
++    fi
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    git
++    glslang
++    pkg-config
++    python3
++  ] ++ lib.optionals cudaSupport [ autoAddDriverRunpath ];
++
++  buildInputs = [
++    avahi
++    boost
++    cli11
++    eigen
++    ffmpeg
++    freetype
++    glm
++    harfbuzz
++    libdrm
++    libGL
++    libva
++    libX11
++    libXrandr
++    libpulseaudio
++    nlohmann_json
++    onnxruntime
++    openxr-loader
++    pipewire
++    shaderc
++    spdlog
++    systemd
++    udev
++    vulkan-headers
++    vulkan-loader
++    vulkan-tools
++    x264
++  ] ++ lib.optionals cudaSupport [ cudaPackages.cudatoolkit ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "WIVRN_USE_VAAPI" true)
++    (lib.cmakeBool "WIVRN_USE_X264" true)
++    (lib.cmakeBool "WIVRN_USE_NVENC" cudaSupport)
++    (lib.cmakeBool "WIVRN_USE_SYSTEMD" true)
++    (lib.cmakeBool "WIVRN_USE_PIPEWIRE" true)
++    (lib.cmakeBool "WIVRN_USE_PULSEAUDIO" true)
++    (lib.cmakeBool "WIVRN_BUILD_CLIENT" false)
++    (lib.cmakeBool "WIVRN_OPENXR_INSTALL_ABSOLUTE_RUNTIME_PATH" true)
++    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MONADO" "${finalAttrs.monado}")
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "An OpenXR streaming application to a standalone headset";
++    homepage = "https://github.com/Meumeu/WiVRn/";
++    changelog = "https://github.com/Meumeu/WiVRn/releases/";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ passivelemon ];
++    platforms = platforms.linux;
++    mainProgram = "wivrn-server";
++  };
++})

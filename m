@@ -1,15 +1,15 @@
-From: "viserctul" <viserctul@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: fix plugins and flavors config
-Date: Mon, 03 Jun 2024 07:47:56 +0000
-Message-ID: <316794.c2144503736@nixpkgs.nixlore.dev>
-In-Reply-To: <316794@nixpkgs.nixlore.dev>
-References: <316794@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.05 creates a new letsencrypt account and breaks CAA
+Date: Mon, 03 Jun 2024 07:47:58 +0000
+Message-ID: <316608.c2144503782@nixpkgs.nixlore.dev>
+In-Reply-To: <316608@nixpkgs.nixlore.dev>
+References: <316608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316794#issuecomment-2144503736
-X-GitHub-Login: viserctul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316608#issuecomment-2144503782
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that when evaluated ```concatMapStringsSep``` was called with too few arguments and the build would crash because of failing to convert a function to a string. Most likely this was simply a typo, but because with the default arguments that part of code was skipped, the issue went unnoticed.
+Wow @stephank good catch. Yes sounds like that is the issue

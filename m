@@ -1,26 +1,20 @@
-From: "jhakonen" <jhakonen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Freshrss does not do initial configuration automatically
-Date: Mon, 03 Jun 2024 19:41:40 +0000
-Message-ID: <316624.c2145980757@nixpkgs.nixlore.dev>
-In-Reply-To: <316624@nixpkgs.nixlore.dev>
-References: <316624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] lmstudio: 0.2.22 -> 0.2.24
+Date: Mon, 03 Jun 2024 19:41:59 +0000
+Message-ID: <317012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316624#issuecomment-2145980757
-X-GitHub-Login: jhakonen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317012
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, seems that it does indeed fix it. :+1: 
+Bot-based backport to `release-24.05`, triggered by a label in #314992.
 
-Tested this by starting from scratch:
-1. Removed freshrss's nix configuration
-2. Ran nixos rebuild
-3. Tried accessing freshrss's web page and got 404 error
-4. Moved `/var/lib/freshrss` to another location
-5. Added freshrss's nix configuration back in and applied your fix
-6. Ran nixos rebuild again
-7. Tried accessing freshrss's web page and got the expected main stream page
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Also another side benefit is that it is now possible to change admin's password via `services.freshrss.passwordFile`. Previously it required also running of `freshrss-config.service` manually afterwards.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317012
+base-commit: bbbedb870e36978f473c97dce801261014abf498

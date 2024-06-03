@@ -1,60 +1,21 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd/boot: Convert sleep.extraConfig to freeform type (RFC42)
-Date: Mon, 03 Jun 2024 09:10:15 +0000
-Message-ID: <316842.patch.c28319bdf5ef@nixpkgs.nixlore.dev>
-In-Reply-To: <316842@nixpkgs.nixlore.dev>
-References: <316842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-grub: init at 1.0.0
+Date: Mon, 03 Jun 2024 09:11:52 +0000
+Message-ID: <316752.c2144688278@nixpkgs.nixlore.dev>
+In-Reply-To: <316752@nixpkgs.nixlore.dev>
+References: <316752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316842/commits/c28319bdf5ef840302a18c32b17fd931e63012ce
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752#issuecomment-2144688278
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2411.section.md   |  2 ++
- nixos/modules/system/boot/systemd.nix         | 19 +++++++++++++++++++
- 2 files changed, 21 insertions(+)
+> AFAICT this package is a duplicate of what's being done in the main `catppuccin` derivation:
+> 
+> https://github.com/NixOS/nixpkgs/blob/ad57eef4ef0659193044870c731987a6df5cf56b/pkgs/by-name/ca/catppuccin/package.nix#L183-L185
+> 
+> This could probably be used inside you configs as `"${catppuccin}/grub"`
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 28264b0b3429..beccb36e198e 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -46,3 +46,5 @@
- - To facilitate dependency injection, the `imgui` package now builds a static archive using vcpkg' CMake rules.
-   The derivation now installs "impl" headers selectively instead of by a wildcard.
-   Use `imgui.src` if you just want to access the unpacked sources.
-+
-+- The option `systemd.sleep.extraConfig` is now deprecated and converted to the freeform type option named `systemd.sleep.settings` according to RFC42.
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index c82924763d5e..5c24652feee9 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -348,7 +348,26 @@ in
-       description = ''
-         Extra config options for systemd sleep state logic.
-         See {manpage}`sleep.conf.d(5)` man page for available options.
-+
-+        **Note**: Please pass structured settings via {option}`sleep.settings`
-+        instead, this option will get deprecated in the future.
-+      '';
-+    };
-+
-+    sleep.settings = mkOption {
-+      type = types.submodule {
-+        freeformType = format.type;
-+      };
-+      default = {};
-+      example = literalExpression ''
-+        {
-+          HibernateDelaySec = "1h";
-+        }
-       '';
-+      description = lib.mdDoc ''
-+        Extra config options for systemd sleep state logic.
-+        See {manpage}`sleep.conf.d(5)` man page for available options.
-+      ''  ;
-     };
- 
-     additionalUpstreamSystemUnits = mkOption {
+Doesn't really matter, catppuccin-plymouth and more are duplicated too. https://github.com/NixOS/nixpkgs/blob/17228842f82dd10f17ccc76203fce06ae150acb5/pkgs/by-name/ca/catppuccin-plymouth/package.nix#L10

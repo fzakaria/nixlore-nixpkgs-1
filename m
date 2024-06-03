@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
-Date: Mon, 03 Jun 2024 11:44:25 +0000
-Message-ID: <315874.rc1624278580@nixpkgs.nixlore.dev>
-In-Reply-To: <315874.patch.6bb516d45f2c@nixpkgs.nixlore.dev>
-References: <315874@nixpkgs.nixlore.dev> <315874.patch.6bb516d45f2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
+Date: Mon, 03 Jun 2024 13:27:44 +0000
+Message-ID: <315844.r2093879067@nixpkgs.nixlore.dev>
+In-Reply-To: <315844@nixpkgs.nixlore.dev>
+References: <315844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#discussion_r1624278580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#pullrequestreview-2093879067
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-> @@ -1,53 +1,54 @@
-> [...]
-> +    ];
->  
->      xdg.portal.extraPortals = [ pkgs.gnome.gnome-keyring ];
->  
-> -    security.pam.services.login.enableGnomeKeyring = true;
-> +    security.pam.services = {
-> +      login.enableGnomeKeyring = true;
-> +    } // lib.optionalAttrs config.services.xserver.displayManager.gdm.enable {
+Approved.
 
-Shouldn't we use mkMerge here to leverage the module system?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

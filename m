@@ -1,187 +1,71 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ananicy-cpp: move to by-name
-Date: Mon, 03 Jun 2024 13:32:34 +0000
-Message-ID: <316912.patch.9f5f2746ade5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ananicy-cpp: enable regex support
+Date: Mon, 03 Jun 2024 13:32:35 +0000
+Message-ID: <316912.patch.f65bd7b775d4@nixpkgs.nixlore.dev>
 In-Reply-To: <316912@nixpkgs.nixlore.dev>
 References: <316912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316912/commits/9f5f2746ade58a454b513118644c519854e36f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316912/commits/f65bd7b775d459bfa55f9535f41c1b3324d70b8c
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fetch the patch from https://gitlab.com/ananicy-cpp/ananicy-cpp/-/merge_requests/26
 ---
- pkgs/by-name/an/ananicy-cpp/package.nix | 70 +++++++++++++++++++++++++
- pkgs/misc/ananicy-cpp/default.nix       | 70 -------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 3 files changed, 70 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/by-name/an/ananicy-cpp/package.nix
- delete mode 100644 pkgs/misc/ananicy-cpp/default.nix
+ pkgs/by-name/an/ananicy-cpp/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/by-name/an/ananicy-cpp/package.nix b/pkgs/by-name/an/ananicy-cpp/package.nix
-new file mode 100644
-index 000000000000..9a771a470339
---- /dev/null
+index 9a771a470339..f7140615523c 100644
+--- a/pkgs/by-name/an/ananicy-cpp/package.nix
 +++ b/pkgs/by-name/an/ananicy-cpp/package.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, clangStdenv
-+, fetchFromGitLab
-+, cmake
-+, pkg-config
-+, spdlog
-+, nlohmann_json
-+, systemd
-+, libbpf
-+, elfutils
-+, bpftools
-+, zlib
-+}:
-+
-+clangStdenv.mkDerivation rec {
-+  pname = "ananicy-cpp";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitLab {
-+    owner = "ananicy-cpp";
-+    repo = "ananicy-cpp";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    sha256 = "sha256-oPinSc00+Z6SxjfTh7DttcXSjsLv1X0NI+O37C8M8GY=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    bpftools
+@@ -1,6 +1,7 @@
+ { lib
+ , clangStdenv
+ , fetchFromGitLab
++, fetchpatch
+ , cmake
+ , pkg-config
+ , spdlog
+@@ -9,6 +10,7 @@
+ , libbpf
+ , elfutils
+ , bpftools
++, pcre2
+ , zlib
+ }:
+ 
+@@ -24,6 +26,15 @@ clangStdenv.mkDerivation rec {
+     sha256 = "sha256-oPinSc00+Z6SxjfTh7DttcXSjsLv1X0NI+O37C8M8GY=";
+   };
+ 
++  patches = [
++    # FIXME: remove this when updating to next stable release
++    (fetchpatch {
++      name = "allow-regex-pattern-matching.patch";
++      url = "https://gitlab.com/ananicy-cpp/ananicy-cpp/-/commit/6ea2dccceec39b6c4913f617dad81d859aa20f24.patch";
++      hash = "sha256-C+7x/VpVwewXEPwibi7GxGfjuhDkhcjTyGbZHlYL2Bs=";
++    })
 +  ];
 +
-+  buildInputs = [
-+    spdlog
-+    nlohmann_json
-+    systemd
-+    libbpf
-+    elfutils
-+    zlib
-+  ];
-+
-+  # BPF A call to built-in function '__stack_chk_fail' is not supported.
-+  hardeningDisable = [ "stackprotector" ];
-+
-+  cmakeFlags = [
-+    "-DUSE_EXTERNAL_JSON=ON"
-+    "-DUSE_EXTERNAL_SPDLOG=ON"
-+    "-DUSE_EXTERNAL_FMTLIB=ON"
-+    "-DUSE_BPF_PROC_IMPL=ON"
-+    "-DBPF_BUILD_LIBBPF=OFF"
-+    "-DENABLE_SYSTEMD=ON"
-+    "-DVERSION=${version}"
-+  ];
-+
-+  postInstall = ''
-+    rm -rf "$out"/include
-+    rm -rf "$out"/lib/cmake
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.com/ananicy-cpp/ananicy-cpp";
-+    description = "Rewrite of ananicy in c++ for lower cpu and memory usage";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ artturin ];
-+    mainProgram = "ananicy-cpp";
-+  };
-+}
-diff --git a/pkgs/misc/ananicy-cpp/default.nix b/pkgs/misc/ananicy-cpp/default.nix
-deleted file mode 100644
-index 9a771a470339..000000000000
---- a/pkgs/misc/ananicy-cpp/default.nix
-+++ /dev/null
-@@ -1,70 +0,0 @@
--{ lib
--, clangStdenv
--, fetchFromGitLab
--, cmake
--, pkg-config
--, spdlog
--, nlohmann_json
--, systemd
--, libbpf
--, elfutils
--, bpftools
--, zlib
--}:
--
--clangStdenv.mkDerivation rec {
--  pname = "ananicy-cpp";
--  version = "1.1.1";
--
--  src = fetchFromGitLab {
--    owner = "ananicy-cpp";
--    repo = "ananicy-cpp";
--    rev = "v${version}";
--    fetchSubmodules = true;
--    sha256 = "sha256-oPinSc00+Z6SxjfTh7DttcXSjsLv1X0NI+O37C8M8GY=";
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    bpftools
--  ];
--
--  buildInputs = [
--    spdlog
--    nlohmann_json
--    systemd
--    libbpf
--    elfutils
--    zlib
--  ];
--
--  # BPF A call to built-in function '__stack_chk_fail' is not supported.
--  hardeningDisable = [ "stackprotector" ];
--
--  cmakeFlags = [
--    "-DUSE_EXTERNAL_JSON=ON"
--    "-DUSE_EXTERNAL_SPDLOG=ON"
--    "-DUSE_EXTERNAL_FMTLIB=ON"
--    "-DUSE_BPF_PROC_IMPL=ON"
--    "-DBPF_BUILD_LIBBPF=OFF"
--    "-DENABLE_SYSTEMD=ON"
--    "-DVERSION=${version}"
--  ];
--
--  postInstall = ''
--    rm -rf "$out"/include
--    rm -rf "$out"/lib/cmake
--  '';
--
--  meta = with lib; {
--    homepage = "https://gitlab.com/ananicy-cpp/ananicy-cpp";
--    description = "Rewrite of ananicy in c++ for lower cpu and memory usage";
--    license = licenses.gpl3Only;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ artturin ];
--    mainProgram = "ananicy-cpp";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66cdefee0b5b..e717ebff55ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28203,8 +28203,6 @@ with pkgs;
+   strictDeps = true;
  
-   ananicy = callPackage ../misc/ananicy { };
+   nativeBuildInputs = [
+@@ -33,6 +44,7 @@ clangStdenv.mkDerivation rec {
+   ];
  
--  ananicy-cpp = callPackage ../misc/ananicy-cpp { };
--
-   andagii = callPackage ../data/fonts/andagii { };
+   buildInputs = [
++    pcre2
+     spdlog
+     nlohmann_json
+     systemd
+@@ -51,6 +63,7 @@ clangStdenv.mkDerivation rec {
+     "-DUSE_BPF_PROC_IMPL=ON"
+     "-DBPF_BUILD_LIBBPF=OFF"
+     "-DENABLE_SYSTEMD=ON"
++    "-DENABLE_REGEX_SUPPORT=ON"
+     "-DVERSION=${version}"
+   ];
  
-   andika = callPackage ../data/fonts/andika { };

@@ -1,21 +1,27 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "Golo300" <Golo300@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otree: init at 0.2.0
-Date: Mon, 03 Jun 2024 16:18:44 +0000
-Message-ID: <316252.c2145626081@nixpkgs.nixlore.dev>
-In-Reply-To: <316252@nixpkgs.nixlore.dev>
-References: <316252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: init at 0.25.1
+Date: Mon, 03 Jun 2024 16:38:44 +0000
+Message-ID: <316452.rc1624757991@nixpkgs.nixlore.dev>
+In-Reply-To: <316452.rc1624622746@nixpkgs.nixlore.dev>
+References: <316452@nixpkgs.nixlore.dev> <316452.rc1624622746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252#issuecomment-2145626081
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316452#discussion_r1624757991
+X-GitHub-Login: Golo300
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any way we could remove the dependency on git for building?
+> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  inherit version;
+> +
+> +  pname = "stash";
+> +
+> +  src = fetchurl {
+> +    inherit (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")) url hash;
 
-in v0.1.0 i dont think so
-
->  Upstream seems to offer [`BUILD_OTREE_WITH_GIT_INFO`](https://github.com/fioncat/otree/blob/main/build.rs#L75) and [`CARGO_PKG_VERSION`](https://github.com/fioncat/otree/blob/main/build.rs#L81) could those be helpful here?
-
-oh, that's would help ofc, i think with this we can remove `git` from our native build deps. but we have to wait until they release these modifications
+Thanks, Done

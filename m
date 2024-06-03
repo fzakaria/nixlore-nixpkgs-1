@@ -1,15 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-drivers: 3.2.14 -> 4.5.0
-Date: Mon, 03 Jun 2024 05:35:27 +0000
-Message-ID: <316708.r2092823995@nixpkgs.nixlore.dev>
-In-Reply-To: <316708@nixpkgs.nixlore.dev>
-References: <316708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Mon, 03 Jun 2024 05:38:11 +0000
+Message-ID: <316753.r2092828236@nixpkgs.nixlore.dev>
+In-Reply-To: <316753@nixpkgs.nixlore.dev>
+References: <316753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316708#pullrequestreview-2092823995
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316753#pullrequestreview-2092828236
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,85 +1,83 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python311Packages.tree-sitter: 0.21.1 -> 0.22.3
-Date: Mon, 03 Jun 2024 12:47:21 +0000
-Message-ID: <316901.patch.98ba196e247b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python311Packages.tree-sitter0_21: init at 0.21.3
+Date: Mon, 03 Jun 2024 12:47:22 +0000
+Message-ID: <316901.patch.a1a791a5856a@nixpkgs.nixlore.dev>
 In-Reply-To: <316901@nixpkgs.nixlore.dev>
 References: <316901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901/commits/98ba196e247b4830979808b1f481db86aaaca9e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901/commits/a1a791a5856ad2e1d7255797d7664106df64dfe4
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tree-sitter/py-tree-sitter/compare/refs/tags/v0.21.1...v0.22.3
-
-Changelog: https://github.com/tree-sitter/py-tree-sitter/releases/tag/v0.22.3
 ---
- .../python-modules/tree-sitter/default.nix    | 31 ++++++++++---------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ .../tree-sitter0_21/default.nix               | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tree-sitter0_21/default.nix
 
-diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
-index 91bbe16a52f4..fdaa03554433 100644
---- a/pkgs/development/python-modules/tree-sitter/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter/default.nix
-@@ -2,15 +2,19 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  tree-sitter-python,
-+  tree-sitter-rust,
-+  tree-sitter-html,
-+  tree-sitter-javascript,
-+  tree-sitter-json,
- }:
- 
- buildPythonPackage rec {
-   pname = "tree-sitter";
--  version = "0.21.1";
-+  version = "0.22.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -19,26 +23,25 @@ buildPythonPackage rec {
-     owner = "tree-sitter";
-     repo = "py-tree-sitter";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-U4ZdU0lxjZO/y0q20bG5CLKipnfpaxzV3AFR6fGS7m4=";
-+    hash = "sha256-4lxE8oDFE0X7YAnB72PKIaHIqovWSM5QnFo0grPAtKU=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    #  Replace distutils with setuptools, https://github.com/tree-sitter/py-tree-sitter/pull/214
--    (fetchpatch {
--      name = "replace-distutils.patch";
--      url = "https://github.com/tree-sitter/py-tree-sitter/commit/80d3cae493c4a47e49cc1d2ebab0a8eaf7617825.patch";
--      hash = "sha256-00coI8/COpYMiSflAECwh6yJCMJj/ucFEn18Npj2g+Q=";
--    })
--  ];
--
--  nativeBuildInputs = [ setuptools ];
+diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+new file mode 100644
+index 000000000000..665f7d6b56ce
+--- /dev/null
++++ b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pythonOlder,
++  pythonAtLeast,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "tree-sitter0_21";
++  version = "0.21.3";
++  pyproject = true;
++
++  # https://github.com/tree-sitter/py-tree-sitter/issues/209
++  disabled = pythonAtLeast "3.12" || pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "tree-sitter";
++    repo = "py-tree-sitter";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-HT1sRzDFpeelWCq1ZMeRmoUg0a3SBR7bZKxBqn4fb2g=";
++    fetchSubmodules = true;
++  };
++
 +  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "tree_sitter" ];
++
++  preCheck = ''
++    rm -r tree_sitter
++  '';
++
++  meta = with lib; {
++    description = "Python bindings to the Tree-sitter parsing library";
++    homepage = "https://github.com/tree-sitter/py-tree-sitter";
++    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6546eec8a524..bfd4b929a5b7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15402,6 +15402,8 @@ self: super: with self; {
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    tree-sitter-python
-+    tree-sitter-rust
-+    tree-sitter-html
-+    tree-sitter-javascript
-+    tree-sitter-json
-+  ];
+   tree-sitter = callPackage ../development/python-modules/tree-sitter { };
  
-   pythonImportsCheck = [ "tree_sitter" ];
++  tree-sitter0_21 = callPackage ../development/python-modules/tree-sitter0_21 { };
++
+   tree-sitter-html = callPackage ../development/python-modules/tree-sitter-html { };
  
-   preCheck = ''
-+    # https://github.com/NixOS/nixpkgs/issues/255262#issuecomment-1721265871
-     rm -r tree_sitter
-   '';
- 
+   tree-sitter-python = callPackage ../development/python-modules/tree-sitter-python { };

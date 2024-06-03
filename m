@@ -1,49 +1,52 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/node-red: fix passthru of PATH
-Date: Mon, 03 Jun 2024 21:37:16 +0000
-Message-ID: <317035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/node-red: fix passthru of PATH
+Date: Mon, 03 Jun 2024 21:37:17 +0000
+Message-ID: <317035.patch.966d21471998@nixpkgs.nixlore.dev>
+In-Reply-To: <317035@nixpkgs.nixlore.dev>
+References: <317035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317035/commits/966d2147199861310968122f1da6f91a37583992
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The wrapper passes PATH not correct thru. This PR fixes the issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/node-red.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317035
-base-commit: 58289729f2bd617af78dc111ea781e971f4f340c
+diff --git a/nixos/modules/services/web-apps/node-red.nix b/nixos/modules/services/web-apps/node-red.nix
+index 7c8a2a6687b9..4c095ea79bbd 100644
+--- a/nixos/modules/services/web-apps/node-red.nix
++++ b/nixos/modules/services/web-apps/node-red.nix
+@@ -5,15 +5,6 @@ with lib;
+ let
+   cfg = config.services.node-red;
+   defaultUser = "node-red";
+-  finalPackage = if cfg.withNpmAndGcc then node-red_withNpmAndGcc else cfg.package;
+-  node-red_withNpmAndGcc = pkgs.runCommand "node-red" {
+-    nativeBuildInputs = [ pkgs.makeWrapper ];
+-  }
+-  ''
+-    mkdir -p $out/bin
+-    makeWrapper ${pkgs.nodePackages.node-red}/bin/node-red $out/bin/node-red \
+-      --set PATH '${lib.makeBinPath [ pkgs.nodePackages.npm pkgs.gcc ]}:$PATH' \
+-  '';
+ in
+ {
+   options.services.node-red = {
+@@ -127,11 +118,12 @@ in
+       environment = {
+         HOME = cfg.userDir;
+       };
++      path = lib.optionals cfg.withNpmAndGcc [ pkgs.nodePackages.npm pkgs.gcc ];
+       serviceConfig = mkMerge [
+         {
+           User = cfg.user;
+           Group = cfg.group;
+-          ExecStart = "${finalPackage}/bin/node-red ${pkgs.lib.optionalString cfg.safe "--safe"} --settings ${cfg.configFile} --port ${toString cfg.port} --userDir ${cfg.userDir} ${concatStringsSep " " (mapAttrsToList (name: value: "-D ${name}=${value}") cfg.define)}";
++          ExecStart = "${cfg.package}/bin/node-red ${pkgs.lib.optionalString cfg.safe "--safe"} --settings ${cfg.configFile} --port ${toString cfg.port} --userDir ${cfg.userDir} ${concatStringsSep " " (mapAttrsToList (name: value: "-D ${name}=${value}") cfg.define)}";
+           PrivateTmp = true;
+           Restart = "always";
+           WorkingDirectory = cfg.userDir;

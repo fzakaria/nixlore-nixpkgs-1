@@ -1,20 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.openssh.authorizedKeysInHomedir breaks gitea SSH authentication
-Date: Mon, 03 Jun 2024 14:39:07 +0000
-Message-ID: <316851.c2145376113@nixpkgs.nixlore.dev>
-In-Reply-To: <316851@nixpkgs.nixlore.dev>
-References: <316851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslinux: fix submodule clone
+Date: Mon, 03 Jun 2024 14:39:31 +0000
+Message-ID: <316878.r2094073941@nixpkgs.nixlore.dev>
+In-Reply-To: <316878@nixpkgs.nixlore.dev>
+References: <316878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316851#issuecomment-2145376113
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316878#pullrequestreview-2094073941
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not saying if it's a good/bad way to do things: but you can have the auth command be run when a specific user attempting to connect, rather than on all connections:
-```
-Match User specific_user
-    AuthorizedKeysCommand /path/to/specific_user/command
-    AuthorizedKeysCommandUser specific_user
-```
+Approved.
+
+Tested that it works in a `nix-shell` (with `unpackPhase` and `patchPhase`). Not sure I understand the problem, but being able to manipulate gnu-efi-src might be nice anyway, so LGTM.
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>

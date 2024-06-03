@@ -1,65 +1,40 @@
-From: "aleksana" <me@aleksana.moe>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock-hyprland: 0.1.8 -> 0.1.9
-Date: Mon, 03 Jun 2024 09:23:42 +0000
-Message-ID: <316847.patch.43212c704a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <316847@nixpkgs.nixlore.dev>
-References: <316847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.gmqtt: init at 0.6.16
+Date: Mon, 03 Jun 2024 09:25:45 +0000
+Message-ID: <316848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316847/commits/43212c704a0cb395d3fcc4795c33984b650cf65c
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316848
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/nwg-dock-hyprland/default.nix        | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/nwg-dock-hyprland/default.nix b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-index ff0a57b07555..a029b481eeec 100644
---- a/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-+++ b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-@@ -8,28 +8,34 @@
- 
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.1.8";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
--    repo = pname;
-+    repo = "nwg-dock-hyprland";
-     rev = "v${version}";
--    sha256 = "sha256-cdNxaOnm98RcPG2o0GaBETpd+Zo2nlgrFv+2PiHOwUI=";
-+    hash = "sha256-pzOdWv98tHZg6Xn58z5DlM1H0IOQ+ohfXEZRLZr8mz0=";
-   };
- 
--  vendorHash = "sha256-JEzc950c4EGOYMLgpL8PXENkGlWSX8Z4A4jCx1B99X8=";
-+  vendorHash = "sha256-bK3SpydIO943e7zti6yWQ+JqmdF4NkAAtelNBt4Q/+s=";
- 
-   ldflags = [ "-s" "-w" ];
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
-   buildInputs = [ gtk-layer-shell ];
- 
--  meta = with lib; {
-+  postInstall = ''
-+    install -d $out/share/nwg-dock-hyprland
-+    cp -r images $out/share/nwg-dock-hyprland/images
-+    install -Dm644 config/style.css $out/share/nwg-dock-hyprland/style.css
-+  '';
-+
-+  meta = {
-     description = "GTK3-based dock for Hyprland";
-     mainProgram = "nwg-dock-hyprland";
-     homepage = "https://github.com/nwg-piotr/nwg-dock-hyprland";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ aleksana ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ aleksana ];
-   };
- }
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316848
+base-commit: a19858044e56925cda4bad3e27a1ff2f05cc17a8

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: fix cross compilation
-Date: Mon, 03 Jun 2024 15:38:51 +0000
-Message-ID: <314613.merged.1717429131@nixpkgs.nixlore.dev>
-In-Reply-To: <314613@nixpkgs.nixlore.dev>
-References: <314613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openrefine_3.7.9_=E2=86=92_3.8.1?=
+Date: Mon, 03 Jun 2024 19:22:15 +0000
+Message-ID: <314633.closed.1717442535@nixpkgs.nixlore.dev>
+In-Reply-To: <314633@nixpkgs.nixlore.dev>
+References: <314633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314613
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314633
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7eff5d509de868727135f5be6cb7ba475ab13f69.
+Closed.

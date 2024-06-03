@@ -1,83 +1,107 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python311Packages.tree-sitter0_21: init at 0.21.3
-Date: Mon, 03 Jun 2024 12:47:22 +0000
-Message-ID: <316901.patch.a1a791a5856a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python311Packages.tree-sitter-languages: init at 1.10.2
+Date: Mon, 03 Jun 2024 12:47:23 +0000
+Message-ID: <316901.patch.b23bf0666645@nixpkgs.nixlore.dev>
 In-Reply-To: <316901@nixpkgs.nixlore.dev>
 References: <316901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901/commits/a1a791a5856ad2e1d7255797d7664106df64dfe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901/commits/b23bf066664571655a7aa1aba36f5c46339e5919
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tree-sitter0_21/default.nix               | 44 +++++++++++++++++++
+ .../tree-sitter-languages/default.nix         | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter0_21/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tree-sitter-languages/default.nix
 
-diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+diff --git a/pkgs/development/python-modules/tree-sitter-languages/default.nix b/pkgs/development/python-modules/tree-sitter-languages/default.nix
 new file mode 100644
-index 000000000000..665f7d6b56ce
+index 000000000000..a118e4ffe0cc
 --- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter0_21/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pythonAtLeast,
-+  setuptools,
++++ b/pkgs/development/python-modules/tree-sitter-languages/default.nix
+@@ -0,0 +1,68 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++, cython
++, tree-sitter0_21
++, pytestCheckHook
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tree-sitter0_21";
-+  version = "0.21.3";
++  pname = "tree-sitter-languages";
++  version = "1.10.2";
 +  pyproject = true;
 +
-+  # https://github.com/tree-sitter/py-tree-sitter/issues/209
-+  disabled = pythonAtLeast "3.12" || pythonOlder "3.7";
-+
 +  src = fetchFromGitHub {
-+    owner = "tree-sitter";
-+    repo = "py-tree-sitter";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HT1sRzDFpeelWCq1ZMeRmoUg0a3SBR7bZKxBqn4fb2g=";
-+    fetchSubmodules = true;
++    owner = "grantjenks";
++    repo = "py-tree-sitter-languages";
++    rev = "v${version}";
++    hash = "sha256-wKU2c8QRBKFVFqg+DAeH5+cwm5jpDLmPZG3YBUsh/lM=";
++    # Use git, to also fetch tree-sitter repositories that upstream puts their
++    # hases in the repository as well, in repos.txt.
++    forceFetchGit = true;
++    postFetch = ''
++      cd $out
++      substitute build.py get-repos.py \
++        --replace-fail "from tree_sitter import Language" "" \
++        --replace-fail 'print(f"{sys.argv[0]}: Building", languages_filename)' "exit(0)"
++      ${python.pythonOnBuildForHost.interpreter} get-repos.py
++      rm -rf vendor/*/.git
++    '';
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "tree_sitter" ];
-+
++  build-system = [
++    setuptools
++    wheel
++    cython
++  ];
++  dependencies = [
++    # https://github.com/grantjenks/py-tree-sitter-languages/issues/67
++    tree-sitter0_21
++  ];
++  # Generate languages.so file (build won't fail without this, but tests will).
++  preBuild = ''
++    ${python.pythonOnBuildForHost.interpreter} build.py
++  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++  # Without cd $out, tests fail to import the compiled cython extensions.
++  # Without copying the ./tests/ directory to $out, pytest won't detect the
++  # tests and run them. See also:
++  # https://github.com/NixOS/nixpkgs/issues/255262
 +  preCheck = ''
-+    rm -r tree_sitter
++    cp -r tests $out/${python.sitePackages}/tree_sitter_languages
++    cd $out
 +  '';
 +
++  pythonImportsCheck = [ "tree_sitter_languages" ];
++
 +  meta = with lib; {
-+    description = "Python bindings to the Tree-sitter parsing library";
-+    homepage = "https://github.com/tree-sitter/py-tree-sitter";
-+    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
++    description = "Binary Python wheels for all tree sitter languages";
++    homepage = "https://github.com/grantjenks/py-tree-sitter-languages";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6546eec8a524..bfd4b929a5b7 100644
+index bfd4b929a5b7..37a87ef60896 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15402,6 +15402,8 @@ self: super: with self; {
+@@ -15414,6 +15414,8 @@ self: super: with self; {
  
-   tree-sitter = callPackage ../development/python-modules/tree-sitter { };
+   tree-sitter-json = callPackage ../development/python-modules/tree-sitter-json { };
  
-+  tree-sitter0_21 = callPackage ../development/python-modules/tree-sitter0_21 { };
++  tree-sitter-languages = callPackage ../development/python-modules/tree-sitter-languages { };
 +
-   tree-sitter-html = callPackage ../development/python-modules/tree-sitter-html { };
+   treelib = callPackage ../development/python-modules/treelib { };
  
-   tree-sitter-python = callPackage ../development/python-modules/tree-sitter-python { };
+   treelog = callPackage ../development/python-modules/treelog { };

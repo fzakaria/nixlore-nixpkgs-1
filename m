@@ -1,27 +1,27 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hterm: init at 0.8.9
-Date: Mon, 03 Jun 2024 11:10:59 +0000
-Message-ID: <315966.rc1624239871@nixpkgs.nixlore.dev>
-In-Reply-To: <315966.rc1621412217@nixpkgs.nixlore.dev>
-References: <315966@nixpkgs.nixlore.dev> <315966.rc1621412217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
+Date: Mon, 03 Jun 2024 11:44:25 +0000
+Message-ID: <315874.rc1624278580@nixpkgs.nixlore.dev>
+In-Reply-To: <315874.patch.6bb516d45f2c@nixpkgs.nixlore.dev>
+References: <315874@nixpkgs.nixlore.dev> <315874.patch.6bb516d45f2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315966#discussion_r1624239871
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#discussion_r1624278580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/hterm/package.nix b/pkgs/by-name/ht/hterm/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
+> @@ -1,53 +1,54 @@
 > [...]
-> +      license = licenses.unfree;
-> +      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +      platforms = [ "x86_64-linux" "i686-linux" ];
-> +      maintainers = with maintainers; [ zebreus ];
-> +      mainProgram = "hterm";
-> +    };
-> +
-> +    passthru = {
+> +    ];
+>  
+>      xdg.portal.extraPortals = [ pkgs.gnome.gnome-keyring ];
+>  
+> -    security.pam.services.login.enableGnomeKeyring = true;
+> +    security.pam.services = {
+> +      login.enableGnomeKeyring = true;
+> +    } // lib.optionalAttrs config.services.xserver.displayManager.gdm.enable {
 
-Thanks, didn't know that.
+Shouldn't we use mkMerge here to leverage the module system?

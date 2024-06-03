@@ -1,16 +1,17 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "ejgallego" <ejgallego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Just: 1.26.0 -> 1.28.0
-Date: Mon, 03 Jun 2024 14:37:11 +0000
-Message-ID: <316156.c2145371532@nixpkgs.nixlore.dev>
-In-Reply-To: <316156@nixpkgs.nixlore.dev>
-References: <316156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-lsp: 0.1.8 -> 0.1.9
+Date: Mon, 03 Jun 2024 14:42:29 +0000
+Message-ID: <316196.c2145384199@nixpkgs.nixlore.dev>
+In-Reply-To: <316196@nixpkgs.nixlore.dev>
+References: <316196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316156#issuecomment-2145371532
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316196#issuecomment-2145384199
+X-GitHub-Login: ejgallego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created an issue upstream
-https://github.com/casey/just/issues/2123
+Looks good, thanks a lot @Alizter !
+
+Still note that for optimal use, a patched Coq is needed for 8.17-8.19.1 (8.19.2 will work fine out of the box too)

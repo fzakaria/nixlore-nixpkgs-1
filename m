@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Annotate substituteStream deprecation warning
-Date: Mon, 03 Jun 2024 13:50:33 +0000
-Message-ID: <314553.merged.1717422633@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2024 13:51:04 +0000
+Message-ID: <314553.c2145259549@nixpkgs.nixlore.dev>
 In-Reply-To: <314553@nixpkgs.nixlore.dev>
 References: <314553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314553
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314553#issuecomment-2145259549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a3fad6299c4e463de494db1fda458b07b3ed99d0.
+Successfully created backport PR for `staging-24.05`:
+- #316914

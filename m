@@ -1,52 +1,58 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdt-language-server: 1.31.0 -> 1.36.0
-Date: Mon, 03 Jun 2024 10:01:03 +0000
-Message-ID: <316861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdt-language-server: 1.31.0 -> 1.36.0
+Date: Mon, 03 Jun 2024 10:01:04 +0000
+Message-ID: <316861.patch.ebbd61358775@nixpkgs.nixlore.dev>
+In-Reply-To: <316861@nixpkgs.nixlore.dev>
+References: <316861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316861/commits/ebbd613587758567d62555cfe91a770148e1a30f
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
-> [!NOTE]
->
-> To be able to run the wrapper, a jdk (e.g. `nixpkgs.jdk`) needs to be on the PATH.
-
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jd/jdt-language-server/package.nix | 6 +++---
+ pkgs/by-name/jd/jdt-language-server/update.sh   | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+ mode change 100644 => 100755 pkgs/by-name/jd/jdt-language-server/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316861
-base-commit: d96b321bccbb043cfedffc8898899f1fcb1f6437
+diff --git a/pkgs/by-name/jd/jdt-language-server/package.nix b/pkgs/by-name/jd/jdt-language-server/package.nix
+index 04376d201722..87031d45006b 100644
+--- a/pkgs/by-name/jd/jdt-language-server/package.nix
++++ b/pkgs/by-name/jd/jdt-language-server/package.nix
+@@ -6,15 +6,15 @@
+ }:
+ 
+ let
+-  timestamp = "202401111522";
++  timestamp = "202405301306";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jdt-language-server";
+-  version = "1.31.0";
++  version = "1.36.0";
+ 
+   src = fetchurl {
+     url = "https://download.eclipse.org/jdtls/milestones/${finalAttrs.version}/jdt-language-server-${finalAttrs.version}-${timestamp}.tar.gz";
+-    hash = "sha256-bCX2LQt00d2SqxmvuvvlBB6wbCuFPqtX9/Qv5v6wH3w=";
++    hash = "sha256-Ao4nTQb0phytT/1W+J70FKj2VhPG0F2UZ2Ubf7A9rns=";
+   };
+ 
+   sourceRoot = ".";
+diff --git a/pkgs/by-name/jd/jdt-language-server/update.sh b/pkgs/by-name/jd/jdt-language-server/update.sh
+old mode 100644
+new mode 100755
+index b482db22ee05..153d2024b1cb
+--- a/pkgs/by-name/jd/jdt-language-server/update.sh
++++ b/pkgs/by-name/jd/jdt-language-server/update.sh
+@@ -15,7 +15,7 @@ filename=$(curl -s "$prefix/latest.txt")
+ newtimestamp=$(echo $filename | sed "s|^.*-$newver-||;s|\.tar\.gz$||")
+ newhash="$(nix-hash --to-sri --type sha256 $(nix-prefetch-url "$prefix/$filename"))";
+ 
+-sed -i default.nix \
++sed -i package.nix \
+     -e "/^  version =/ s|\".*\"|\"$newver\"|" \
+     -e "/^  timestamp =/ s|\".*\"|\"$newtimestamp\"|" \
+     -e "/^    hash =/ s|\".*\"|\"$newhash\"|" \

@@ -1,19 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlivePackages: fix symlimk creation condition
-Date: Mon, 03 Jun 2024 19:50:05 +0000
-Message-ID: <316763.r2094717759@nixpkgs.nixlore.dev>
-In-Reply-To: <316763@nixpkgs.nixlore.dev>
-References: <316763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acousticbrainz-client: remove
+Date: Mon, 03 Jun 2024 19:50:17 +0000
+Message-ID: <316918.c2145993962@nixpkgs.nixlore.dev>
+In-Reply-To: <316918@nixpkgs.nixlore.dev>
+References: <316918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763#pullrequestreview-2094717759
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316918#issuecomment-2145993962
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good of course, sorry about the typo. I don't think there is a good test for this, rather, the `else` branch should be defensive and error out (except for when it really is correct, like for the scheme-* packages). I'll think about it and make another PR – for now let's fix staging.
-
-Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
+I pushed a perhaps slightly better implementation of this, because I noticed the `beets-unstable` package failed to compile due to the `absubmit` plugin still present in the `beetsplug` directory.

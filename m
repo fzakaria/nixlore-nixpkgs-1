@@ -1,47 +1,75 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poretools: remove
-Date: Mon, 03 Jun 2024 02:28:22 +0000
-Message-ID: <316782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poretools: remove
+Date: Mon, 03 Jun 2024 02:28:23 +0000
+Message-ID: <316782.patch.8b4e93505239@nixpkgs.nixlore.dev>
+In-Reply-To: <316782@nixpkgs.nixlore.dev>
+References: <316782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316782/commits/8b4e93505239b76c9b6ee478a5924cf4437ee19d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/biology/poretools/default.nix     | 23 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/poretools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316782
-base-commit: f0feb1b84c07f00e6f2757b77658720070aac22f
+diff --git a/pkgs/applications/science/biology/poretools/default.nix b/pkgs/applications/science/biology/poretools/default.nix
+deleted file mode 100644
+index 27a1b7ed3841..000000000000
+--- a/pkgs/applications/science/biology/poretools/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, python2Packages, fetchFromGitHub }:
+-
+-python2Packages.buildPythonPackage rec {
+-  pname = "poretools";
+-  version = "unstable-2016-07-10";
+-
+-  src = fetchFromGitHub {
+-    repo = pname;
+-    owner = "arq5x";
+-    rev = "e426b1f09e86ac259a00c261c79df91510777407";
+-    sha256 = "0bglj833wxpp3cq430p1d3xp085ls221js2y90w7ir2x5ay8l7am";
+-  };
+-
+-  propagatedBuildInputs = [ python2Packages.h5py python2Packages.matplotlib python2Packages.seaborn python2Packages.pandas ];
+-
+-  meta = {
+-    description = "Toolkit for working with nanopore sequencing data from Oxford Nanopore";
+-    license = lib.licenses.mit;
+-    homepage = "https://poretools.readthedocs.io/en/latest/";
+-    maintainers = [ lib.maintainers.rybern ];
+-    broken = true; # Build error: h5py-3.9.0 not supported for interpreter python2.7
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 27ada3ceeafc..b022d060498b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1020,6 +1020,7 @@ mapAliases ({
+   pltScheme = racket; # just to be sure
+   pmdk = throw "'pmdk' is discontinued, no further support or maintenance is planned by upstream"; # Added 2023-02-06
+   pomotroid = throw "pomotroid has been removed from nixpkgs, because it depended on an insecure version of electron"; # Added 2023-09-12
++  poretools = throw "poretools has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-06-03
+   powerdns = pdns; # Added 2022-03-28
+ 
+   # postgresql plugins
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1068f2ed4f21..08e92ec8cce2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11925,8 +11925,6 @@ with pkgs;
+ 
+   popfile = callPackage ../tools/text/popfile { };
+ 
+-  poretools = callPackage ../applications/science/biology/poretools { };
+-
+   porsmo = callPackage ../applications/misc/porsmo { };
+ 
+   pantum-driver = callPackage ../misc/drivers/pantum-driver { };

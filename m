@@ -1,19 +1,19 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] centerpiece: 1.0.0 -> 1.1.0
-Date: Mon, 03 Jun 2024 14:51:35 +0000
-Message-ID: <316778.c2145405876@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2024 14:52:26 +0000
+Message-ID: <316778.r2094112249@nixpkgs.nixlore.dev>
 In-Reply-To: <316778@nixpkgs.nixlore.dev>
 References: <316778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316778#issuecomment-2145405876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316778#pullrequestreview-2094112249
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM, tested.
 
-- centerpiece
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

@@ -1,94 +1,76 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python312Packages.lsp-tree-sitter: init at 0.0.15
-Date: Mon, 03 Jun 2024 12:47:24 +0000
-Message-ID: <316901.patch.81521b9e3896@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] autotools-language-server: init at 0.0.19
+Date: Mon, 03 Jun 2024 12:47:25 +0000
+Message-ID: <316901.patch.306018c0405d@nixpkgs.nixlore.dev>
 In-Reply-To: <316901@nixpkgs.nixlore.dev>
 References: <316901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901/commits/81521b9e38969ac8622c3617caa9cb7d19ff3717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901/commits/306018c0405d13fe4d4de44d851ec19a7cdf3b0d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lsp-tree-sitter/default.nix               | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/lsp-tree-sitter/default.nix
+ .../au/autotools-language-server/package.nix  | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/au/autotools-language-server/package.nix
 
-diff --git a/pkgs/development/python-modules/lsp-tree-sitter/default.nix b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
+diff --git a/pkgs/by-name/au/autotools-language-server/package.nix b/pkgs/by-name/au/autotools-language-server/package.nix
 new file mode 100644
-index 000000000000..2dc859772759
+index 000000000000..1cb6f711bbc7
 --- /dev/null
-+++ b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/au/autotools-language-server/package.nix
+@@ -0,0 +1,51 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, setuptools-generate
-+, setuptools-scm
-+, colorama
-+, jinja2
-+, jsonschema
-+, pygls
-+, tree-sitter0_21
-+, pytestCheckHook
++, fetchpatch
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "lsp-tree-sitter";
-+  version = "0.0.15";
++python3.pkgs.buildPythonApplication rec {
++  pname = "autotools-language-server";
++  version = "0.0.19";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "neomutt";
-+    repo = "lsp-tree-sitter";
-+    rev = version;
-+    hash = "sha256-yzScgix3BtSCBzlDoE1kMYGtVzkup/+ZK9L1C7VA3do=";
++    owner = "Freed-Wu";
++    repo = "autotools-language-server";
++    rev = "refs/tags/${version}";
++    hash = "sha256-V0EOV1ZmeC+4svc2fqV6AIiL37dkrxUJAnjywMZcENw=";
 +  };
++  patches = [
++    # Right before the release, upstream decided to replace the
++    # tree-sitter-languages dependency with tree-sitter-make, which is yanked
++    # from some reason. Hopefully upstream will fix this dependency a bit
++    # better in the next release. See also:
++    # https://github.com/Freed-Wu/autotools-language-server/commit/f149843becfcfd6b2bb4a98eb1f3984c01d5fd33#r142659163
++    (fetchpatch {
++      url = "https://github.com/Freed-Wu/autotools-language-server/commit/f149843becfcfd6b2bb4a98eb1f3984c01d5fd33.patch";
++      hash = "sha256-TrzHbfR6GYAEqDIFiCqSX2+Qv4JeFJ5faiKJhNYojf0=";
++      revert = true;
++    })
++  ];
 +
 +  build-system = [
-+    setuptools-generate
-+    setuptools-scm
++    python3.pkgs.setuptools-generate
++    python3.pkgs.setuptools-scm
 +  ];
 +
-+  dependencies = [
-+    colorama
-+    jinja2
-+    jsonschema
-+    pygls
-+    # The build won't fail if we had used tree-sitter (version > 0.21), but
-+    # this package is only a dependency of autotools-language-server which also
-+    # depends on tree-sitter-languages which must use tree-sitter0_21 and not
-+    # tree-sitter. Hence we avoid different tree-sitter versions dependency
-+    # mismatch by defaulting here to this lower version.
-+    tree-sitter0_21
++  dependencies = with python3.pkgs; [
++    tree-sitter-languages
++    lsp-tree-sitter
 +  ];
 +  nativeCheckInputs = [
-+    pytestCheckHook
++    python3.pkgs.pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "lsp_tree_sitter" ];
-+
 +  meta = with lib; {
-+    description = "A library to create language servers";
-+    homepage = "https://github.com/neomutt/lsp-tree-sitter";
++    description = "Autotools language server, support configure.ac, Makefile.am, Makefile";
++    homepage = "https://github.com/Freed-Wu/autotools-language-server";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ doronbehar ];
++    mainProgram = "autotools-language-server";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 37a87ef60896..dcd36146251a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7038,6 +7038,8 @@ self: super: with self; {
- 
-   lsprotocol = callPackage ../development/python-modules/lsprotocol { };
- 
-+  lsp-tree-sitter = callPackage ../development/python-modules/lsp-tree-sitter { };
-+
-   ltpycld2 = callPackage ../development/python-modules/ltpycld2 { };
- 
-   lttng = callPackage ../development/python-modules/lttng { };

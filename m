@@ -1,50 +1,40 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] renode-unstable: 1.15.0+20240517gitf683c4f59 -> 1.15.0+20240603gitf830e6345, renode-dts2repl: 0-unstable-2024-05-29 -> 0-unstable-2024-05-31
-Date: Mon, 03 Jun 2024 16:41:41 +0000
-Message-ID: <316962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] renode-dts2repl: 0-unstable-2024-05-29 -> 0-unstable-2024-05-31
+Date: Mon, 03 Jun 2024 16:41:42 +0000
+Message-ID: <316962.patch.5a89767c33b1@nixpkgs.nixlore.dev>
+In-Reply-To: <316962@nixpkgs.nixlore.dev>
+References: <316962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316962/commits/5a89767c33b163ebfe182aed5d111ff5318c515d
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-6659fa37f92c renode-unstable: 1.15.0+20240517gitf683c4f59 -> 1.15.0+20240603gitf830e6345
-5a89767c33b1 renode-dts2repl: 0-unstable-2024-05-29 -> 0-unstable-2024-05-31
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316962
-base-commit: 28bb1f896ef42c27dcda959a4ca27e37be3ad4e2
+diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
+index cf5ac9d30e62..f3f07f22cf50 100644
+--- a/pkgs/by-name/re/renode-dts2repl/package.nix
++++ b/pkgs/by-name/re/renode-dts2repl/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication {
+   pname = "renode-dts2repl";
+-  version = "0-unstable-2024-05-29";
++  version = "0-unstable-2024-05-31";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "antmicro";
+     repo = "dts2repl";
+-    rev = "ed137a21c1d18272a16d6801de1029d183ab11c8";
+-    hash = "sha256-SbWRgTz/zxLcM+Zr0IW4gZTspumFSDA9FcfOwAGOeUI=";
++    rev = "fadea1fb13d562e52de95d3f2724c4110bb258d0";
++    hash = "sha256-Jbog3YgaoTUEdb1G9eS9SAhlbQRITS2jSsp0yeTHdnI=";
+   };
+ 
+   nativeBuildInputs = [

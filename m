@@ -1,71 +1,42 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ananicy-cpp: enable regex support
-Date: Mon, 03 Jun 2024 13:32:35 +0000
-Message-ID: <316912.patch.f65bd7b775d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ananicy-cpp: add johnrtitor as maintainer
+Date: Mon, 03 Jun 2024 13:32:36 +0000
+Message-ID: <316912.patch.1501a531dbe7@nixpkgs.nixlore.dev>
 In-Reply-To: <316912@nixpkgs.nixlore.dev>
 References: <316912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316912/commits/f65bd7b775d459bfa55f9535f41c1b3324d70b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316912/commits/1501a531dbe77d4bf0bddc96cfc2fa805315dc71
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetch the patch from https://gitlab.com/ananicy-cpp/ananicy-cpp/-/merge_requests/26
 ---
- pkgs/by-name/an/ananicy-cpp/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/by-name/an/ananicy-cpp/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/an/ananicy-cpp/package.nix b/pkgs/by-name/an/ananicy-cpp/package.nix
-index 9a771a470339..f7140615523c 100644
+index f7140615523c..36f56c6dffaf 100644
 --- a/pkgs/by-name/an/ananicy-cpp/package.nix
 +++ b/pkgs/by-name/an/ananicy-cpp/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , clangStdenv
- , fetchFromGitLab
-+, fetchpatch
- , cmake
- , pkg-config
- , spdlog
-@@ -9,6 +10,7 @@
- , libbpf
- , elfutils
- , bpftools
-+, pcre2
- , zlib
- }:
+@@ -72,12 +72,15 @@ clangStdenv.mkDerivation rec {
+     rm -rf "$out"/lib/cmake
+   '';
  
-@@ -24,6 +26,15 @@ clangStdenv.mkDerivation rec {
-     sha256 = "sha256-oPinSc00+Z6SxjfTh7DttcXSjsLv1X0NI+O37C8M8GY=";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://gitlab.com/ananicy-cpp/ananicy-cpp";
+     description = "Rewrite of ananicy in c++ for lower cpu and memory usage";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ artturin ];
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      artturin
++      johnrtitor
++    ];
+     mainProgram = "ananicy-cpp";
    };
- 
-+  patches = [
-+    # FIXME: remove this when updating to next stable release
-+    (fetchpatch {
-+      name = "allow-regex-pattern-matching.patch";
-+      url = "https://gitlab.com/ananicy-cpp/ananicy-cpp/-/commit/6ea2dccceec39b6c4913f617dad81d859aa20f24.patch";
-+      hash = "sha256-C+7x/VpVwewXEPwibi7GxGfjuhDkhcjTyGbZHlYL2Bs=";
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -33,6 +44,7 @@ clangStdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    pcre2
-     spdlog
-     nlohmann_json
-     systemd
-@@ -51,6 +63,7 @@ clangStdenv.mkDerivation rec {
-     "-DUSE_BPF_PROC_IMPL=ON"
-     "-DBPF_BUILD_LIBBPF=OFF"
-     "-DENABLE_SYSTEMD=ON"
-+    "-DENABLE_REGEX_SUPPORT=ON"
-     "-DVERSION=${version}"
-   ];
- 
+ }

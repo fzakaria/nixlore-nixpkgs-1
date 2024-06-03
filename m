@@ -1,68 +1,34 @@
-From: "Moraxyc" <i@qaq.li>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pizauth: init at 1.0.4
-Date: Mon, 03 Jun 2024 15:11:33 +0000
-Message-ID: <316937.patch.10fbc5b29b64@nixpkgs.nixlore.dev>
-In-Reply-To: <316937@nixpkgs.nixlore.dev>
-References: <316937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shoreline: init at 0-unstable-2021-08-21
+Date: Mon, 03 Jun 2024 15:12:09 +0000
+Message-ID: <316938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316937/commits/10fbc5b29b64d67358cf55a5f3d1a1861bba5903
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316938
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pizauth/package.nix | 43 +++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/pi/pizauth/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
-new file mode 100644
-index 000000000000..17c201663c02
---- /dev/null
-+++ b/pkgs/by-name/pi/pizauth/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  stdenv,
-+  darwin,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "pizauth";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ltratt";
-+    repo = "pizauth";
-+    rev = "pizauth-${version}";
-+    hash = "sha256-Du+MVdYVQgH2V7928kpur+Xp/0y7HXgB8ZC0qciiQvs=";
-+  };
-+
-+  cargoHash = "sha256-DrpYMVGvu7UnzQToVgVptURqp7XyoR1iYUfRSLZaqXw=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd pizauth \
-+      --bash share/bash/completion.bash
-+  '';
-+
-+  meta = {
-+    description = "Command-line OAuth2 authentication daemon";
-+    homepage = "https://github.com/ltratt/pizauth";
-+    changelog = "https://github.com/ltratt/pizauth/blob/${src.rev}/CHANGES.md";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ moraxyc ];
-+    mainProgram = "pizauth";
-+  };
-+}
+[shoreline](https://github.com/TobleMiner/shoreline) is a high performance pixelflut server.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316938
+base-commit: b37b08ae04af951640a9a9fcb4d1aab54603f551

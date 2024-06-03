@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 5.7.4 -> 5.7.5
-Date: Mon, 03 Jun 2024 17:38:38 +0000
-Message-ID: <316893.merged.1717436318@nixpkgs.nixlore.dev>
-In-Reply-To: <316893@nixpkgs.nixlore.dev>
-References: <316893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nix-direnv: 3.0.4 -> 3.0.5
+Date: Mon, 03 Jun 2024 17:38:42 +0000
+Message-ID: <316978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316893
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316978
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe057cffc079f5f6ea28299c527378f3f024fcfb.
+Bot-based backport to `release-24.05`, triggered by a label in #316897.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316978
+base-commit: 88269ab3044128b7c2f4c7d68448b2fb50456870

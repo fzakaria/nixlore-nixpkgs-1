@@ -1,13 +1,13 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Introduce 10.13 Libc
-Date: Mon, 03 Jun 2024 17:21:57 +0000
-Message-ID: <273012.rc1624812468@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2024 18:08:18 +0000
+Message-ID: <273012.rc1624862991@nixpkgs.nixlore.dev>
 In-Reply-To: <273012.rc1624599888@nixpkgs.nixlore.dev>
 References: <273012@nixpkgs.nixlore.dev> <273012.rc1624599888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273012#discussion_r1624812468
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273012#discussion_r1624862991
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  applePackage' = namePath: version: sdkName: sha256:
 > +  applePackage'' = extra: namePath: version: sdkName: sha256:
 
-We rely on partial application for the first two arguments so the best we could do is have an attrset for version, sdkName and sha256. Not sure that's worth it for a helper that is only used in the source release expressions.
+Yeah, just a suggestion. All that partial application is changeable. Just noting that at five arguments, this is pretty unwieldy.

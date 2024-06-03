@@ -1,15 +1,20 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.HilbertVisGUI: fix build
-Date: Mon, 03 Jun 2024 01:03:42 +0000
-Message-ID: <316742.merged.1717376622@nixpkgs.nixlore.dev>
-In-Reply-To: <316742@nixpkgs.nixlore.dev>
-References: <316742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] tanka: add fish and zsh shell completions
+Date: Mon, 03 Jun 2024 01:04:13 +0000
+Message-ID: <316774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316742
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316774
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as bb97c4b5409fc8a504e7051d1330b56ae307adaa.
+Bot-based backport to `release-24.05`, triggered by a label in #300562.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316774
+base-commit: 4e08cafd686c7b2a191a82e593762c3a095f88eb

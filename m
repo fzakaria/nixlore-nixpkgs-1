@@ -1,15 +1,15 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/portal: Fix typo
-Date: Mon, 03 Jun 2024 22:32:20 +0000
-Message-ID: <314695.c2146237839@nixpkgs.nixlore.dev>
-In-Reply-To: <314695@nixpkgs.nixlore.dev>
-References: <314695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notesnook: 2.6.1 -> 3.0.6
+Date: Mon, 03 Jun 2024 22:41:33 +0000
+Message-ID: <314730.c2146247427@nixpkgs.nixlore.dev>
+In-Reply-To: <314730@nixpkgs.nixlore.dev>
+References: <314730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314695#issuecomment-2146237839
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314730#issuecomment-2146247427
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason `No channel PR / This PR is is targeting a channel branch (pull_request) ` failed, sorry I am really not familiar with how to do PRs
+this is a major version bump. which typically is not elegible for backport, please view [changes acceptable for release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases)

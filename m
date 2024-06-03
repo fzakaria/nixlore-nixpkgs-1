@@ -1,20 +1,38 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Include Haskell packages documentation only if documentation.doc.enable is set
-Date: Mon, 03 Jun 2024 00:06:58 +0000
-Message-ID: <316768@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_062/100]_gnome.file-roller:_44.2_=E2=86=92_44.3?=
+Date: Mon, 03 Jun 2024 00:06:59 +0000
+Message-ID: <316767.patch.3ce3aded9f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <316767@nixpkgs.nixlore.dev>
+References: <316767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316768
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316767/commits/3ce3aded9f1a009e42fb823c1591b244427deac1
+X-GitHub-Login: abmantis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the description of the `documentation.doc.enable` option, I would have expected that setting it to `false` inhibits the installation of most docs.
-
-However, `ghcWithPackages` seems to unconditionally pull documentation in (almost 700 MiB on my system).
-
-I believe the culprit is `installDocumentation ? true` at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/with-packages-wrapper.nix#L8. I'd be happy to contribute a pull request but would require some guidance.
-
+https://gitlab.gnome.org/GNOME/file-roller/-/compare/44.2...44.3
+(cherry picked from commit aa2d96b2b865121583665344b4839f8539a7e2ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/316768
+ pkgs/desktops/gnome/apps/file-roller/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
+index 27c189af64cb..3c6cb7264dc3 100644
+--- a/pkgs/desktops/gnome/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+@@ -26,11 +26,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "file-roller";
+-  version = "44.2";
++  version = "44.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-LFcXzn8F+6sTyEe2zjGxsCSIYfp6uPD/Hx4dRdHizfk=";
++    hash = "sha256-BMinRiX+yEJn/exAMGr7QQS9My2FBh4NNtSrBTOt+ko=";
+   };
+ 
+   nativeBuildInputs = [

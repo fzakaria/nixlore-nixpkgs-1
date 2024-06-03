@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.05 creates a new letsencrypt account and breaks CAA
-Date: Mon, 03 Jun 2024 08:08:16 +0000
-Message-ID: <316608.c2144541555@nixpkgs.nixlore.dev>
-In-Reply-To: <316608@nixpkgs.nixlore.dev>
-References: <316608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlivePackages: fix symlimk creation condition
+Date: Mon, 03 Jun 2024 08:13:01 +0000
+Message-ID: <316763.c2144552190@nixpkgs.nixlore.dev>
+In-Reply-To: <316763@nixpkgs.nixlore.dev>
+References: <316763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316608#issuecomment-2144541555
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763#issuecomment-2144552190
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's really bad is neither @NixOS/acme got highlighted on the issue, nor did the release note update happen. This currently is a tire fire for everyone switching to it, either having them run into rate limits or having to update CAA records (after they notice, at all).
+@veprbl, I’m not really sure. Perhaps running `nixpkgs-review pr` is good enough? Not much to test with packages that are simply symlinks to fonts aside from checking that dependent packages (e.g. iwona) still build.

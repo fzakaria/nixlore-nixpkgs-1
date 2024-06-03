@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix all obviously wrong mkEnableOptions
-Date: Mon, 03 Jun 2024 17:03:12 +0000
-Message-ID: <316879.merged.1717434192@nixpkgs.nixlore.dev>
-In-Reply-To: <316879@nixpkgs.nixlore.dev>
-References: <316879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] treewide: fix all obviously wrong mkEnableOptions
+Date: Mon, 03 Jun 2024 17:03:40 +0000
+Message-ID: <316970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316970
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43b5ccde5769407a172c5adae29ec77bffd552cb.
+Bot-based backport to `release-24.05`, triggered by a label in #316879.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316970
+base-commit: 88269ab3044128b7c2f4c7d68448b2fb50456870

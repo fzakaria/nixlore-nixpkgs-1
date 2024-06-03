@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.gradio-pdf: 0.0.7 -> 0.0.9
-Date: Mon, 03 Jun 2024 07:40:32 +0000
-Message-ID: <316832.patch.8f6fbde6a0a2@nixpkgs.nixlore.dev>
-In-Reply-To: <316832@nixpkgs.nixlore.dev>
-References: <316832@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.05 creates a new letsencrypt account and breaks CAA
+Date: Mon, 03 Jun 2024 07:44:34 +0000
+Message-ID: <316608.c2144497603@nixpkgs.nixlore.dev>
+In-Reply-To: <316608@nixpkgs.nixlore.dev>
+References: <316608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316832/commits/8f6fbde6a0a2e34d3cb38be1f157fa8700057ac4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316608#issuecomment-2144497603
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradio-pdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
-index 2a054ff9dde5..440b9dd861f2 100644
---- a/pkgs/development/python-modules/gradio-pdf/default.nix
-+++ b/pkgs/development/python-modules/gradio-pdf/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "gradio-pdf";
--  version = "0.0.7";
-+  version = "0.0.9";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     pname = "gradio_pdf";
-     inherit version;
--    hash = "sha256-3OJiBnp79woCUtiNiaePwfJCAS42WYkv9GFeScesFv8=";
-+    hash = "sha256-3mua+cZBzseXp5jONIy2OSmNpqz4s0Uvx5oW/eKgP1Y=";
-   };
- 
-   nativeBuildInputs = [
+Suspect 4494fcaab7abb0f9eb63371c243826afcc0fb9c1, because the two different directories I have now match the SHA256 of `"https://acme-v02.api.letsencrypt.org/directory ec256 <email>"` and `" ec256 <email>"`. (Note the space at the start, which is the `toString null` of the old default for the `server` option.)

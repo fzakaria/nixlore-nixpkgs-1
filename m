@@ -1,605 +1,273 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] openblas: migrate to by-name
-Date: Mon, 03 Jun 2024 01:48:15 +0000
-Message-ID: <316780.patch.23bf12c05637@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lapack: migrate to by-name
+Date: Mon, 03 Jun 2024 01:48:16 +0000
+Message-ID: <316780.patch.0270e22a8959@nixpkgs.nixlore.dev>
 In-Reply-To: <316780@nixpkgs.nixlore.dev>
 References: <316780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316780/commits/23bf12c05637bda234ab7a3355fa9e82d1c0bb30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316780/commits/0270e22a89590edc4891d54676e933aa380f7acc
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openblas/package.nix          | 277 ++++++++++++++++++
- .../science/math/openblas/default.nix         | 277 ------------------
- pkgs/top-level/all-packages.nix               |   6 +-
- 3 files changed, 279 insertions(+), 281 deletions(-)
- create mode 100644 pkgs/by-name/op/openblas/package.nix
- delete mode 100644 pkgs/development/libraries/science/math/openblas/default.nix
+ .../alternatives/lapack/default.nix           | 113 ------------------
+ pkgs/by-name/la/lapack/package.nix            | 113 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 113 insertions(+), 115 deletions(-)
+ delete mode 100644 pkgs/build-support/alternatives/lapack/default.nix
+ create mode 100644 pkgs/by-name/la/lapack/package.nix
 
-diff --git a/pkgs/by-name/op/openblas/package.nix b/pkgs/by-name/op/openblas/package.nix
-new file mode 100644
-index 000000000000..ab346e6c696e
---- /dev/null
-+++ b/pkgs/by-name/op/openblas/package.nix
-@@ -0,0 +1,277 @@
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, which
-+# Most packages depending on openblas expect integer width to match
-+# pointer width, but some expect to use 32-bit integers always
-+# (for compatibility with reference BLAS).
-+, blas64 ? null
-+# Multi-threaded applications must not call a threaded OpenBLAS
-+# (the only exception is when an application uses OpenMP as its
-+# *only* form of multi-threading). See
-+#     https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
-+#     https://github.com/OpenMathLib/OpenBLAS/issues/2543
-+# This flag builds a single-threaded OpenBLAS using the flags
-+# stated in thre.
-+, singleThreaded ? false
-+, buildPackages
-+# Select a specific optimization target (other than the default)
-+# See https://github.com/OpenMathLib/OpenBLAS/blob/develop/TargetList.txt
-+, target ? null
-+# Select whether DYNAMIC_ARCH is enabled or not.
-+, dynamicArch ? null
-+# enable AVX512 optimized kernels.
-+# These kernels have been a source of trouble in the past.
-+# Use with caution.
-+, enableAVX512 ? false
-+, enableStatic ? stdenv.hostPlatform.isStatic
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+
-+# for passthru.tests
-+, ceres-solver
-+, giac
-+, octave
-+, opencv
-+, python3
-+, llvmPackages # for openmp
-+}:
-+
-+let blas64_ = blas64; in
-+
-+let
-+  setTarget = x: if target == null then x else target;
-+  setDynamicArch = x: if dynamicArch == null then x else dynamicArch;
-+
-+  # To add support for a new platform, add an element to this set.
-+  configs = {
-+    armv6l-linux = {
-+      BINARY = 32;
-+      TARGET = setTarget "ARMV6";
-+      DYNAMIC_ARCH = setDynamicArch false;
-+      USE_OPENMP = true;
-+    };
-+
-+    armv7l-linux = {
-+      BINARY = 32;
-+      TARGET = setTarget "ARMV7";
-+      DYNAMIC_ARCH = setDynamicArch false;
-+      USE_OPENMP = true;
-+    };
-+
-+    aarch64-darwin = {
-+      BINARY = 64;
-+      TARGET = setTarget "VORTEX";
-+      DYNAMIC_ARCH = setDynamicArch true;
-+      USE_OPENMP = false;
-+      MACOSX_DEPLOYMENT_TARGET = "11.0";
-+    };
-+
-+    aarch64-linux = {
-+      BINARY = 64;
-+      TARGET = setTarget "ARMV8";
-+      DYNAMIC_ARCH = setDynamicArch true;
-+      USE_OPENMP = true;
-+    };
-+
-+    i686-linux = {
-+      BINARY = 32;
-+      TARGET = setTarget "P2";
-+      DYNAMIC_ARCH = setDynamicArch true;
-+      USE_OPENMP = true;
-+    };
-+
-+    x86_64-darwin = {
-+      BINARY = 64;
-+      TARGET = setTarget "ATHLON";
-+      DYNAMIC_ARCH = setDynamicArch true;
-+      NO_AVX512 = !enableAVX512;
-+      USE_OPENMP = false;
-+      MACOSX_DEPLOYMENT_TARGET = "10.7";
-+    };
-+
-+    x86_64-linux = {
-+      BINARY = 64;
-+      TARGET = setTarget "ATHLON";
-+      DYNAMIC_ARCH = setDynamicArch true;
-+      NO_AVX512 = !enableAVX512;
-+      USE_OPENMP = !stdenv.hostPlatform.isMusl;
-+    };
-+
-+    powerpc64le-linux = {
-+      BINARY = 64;
-+      TARGET = setTarget "POWER5";
-+      DYNAMIC_ARCH = setDynamicArch true;
-+      USE_OPENMP = !stdenv.hostPlatform.isMusl;
-+    };
-+
-+    riscv64-linux = {
-+      BINARY = 64;
-+      TARGET = setTarget "RISCV64_GENERIC";
-+      DYNAMIC_ARCH = setDynamicArch false;
-+      USE_OPENMP = true;
-+    };
-+
-+    loongarch64-linux = {
-+      BINARY = 64;
-+      TARGET = setTarget "LOONGSONGENERIC";
-+      DYNAMIC_ARCH = setDynamicArch false;
-+      USE_OPENMP = true;
-+    };
-+  };
-+in
-+
-+let
-+  config =
-+    configs.${stdenv.hostPlatform.system}
-+    or (throw "unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+
-+let
-+  blas64 =
-+    if blas64_ != null
-+      then blas64_
-+      else lib.hasPrefix "x86_64" stdenv.hostPlatform.system;
-+  # Convert flag values to format OpenBLAS's build expects.
-+  # `toString` is almost what we need other than bools,
-+  # which we need to map {true -> 1, false -> 0}
-+  # (`toString` produces empty string `""` for false instead of `0`)
-+  mkMakeFlagValue = val:
-+    if !builtins.isBool val then toString val
-+    else if val then "1" else "0";
-+  mkMakeFlagsFromConfig = lib.mapAttrsToList (var: val: "${var}=${mkMakeFlagValue val}");
-+
-+  shlibExt = stdenv.hostPlatform.extensions.sharedLibrary;
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "openblas";
-+  version = "0.3.27";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenMathLib";
-+    repo = "OpenBLAS";
-+    rev = "v${version}";
-+    hash = "sha256-VKDFSPwHGZMa2DoOXbSKNQRsl07LatMLK1lHVcEep8U=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "no-gemm3m-tests-static.patch";
-+      url = "https://github.com/OpenMathLib/OpenBLAS/commit/48e017de095018c60d83355804a3075658b4970c.patch";
-+      hash = "sha256-Wa6EE0M1H0efVn26pOKpi0dFGLuPuzmvAzpBLrAYe5k=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # cc1: error: invalid feature modifier 'sve2' in '-march=armv8.5-a+sve+sve2+bf16'
-+    substituteInPlace Makefile.arm64 --replace "+sve2+bf16" ""
-+  '';
-+
-+  inherit blas64;
-+
-+  # Some hardening features are disabled due to sporadic failures in
-+  # OpenBLAS-based programs. The problem may not be with OpenBLAS itself, but
-+  # with how these flags interact with hardening measures used downstream.
-+  # In either case, OpenBLAS must only be used by trusted code--it is
-+  # inherently unsuitable for security-conscious applications--so there should
-+  # be no objection to disabling these hardening measures.
-+  hardeningDisable = [
-+    # don't modify or move the stack
-+    "stackprotector" "pic"
-+    # don't alter index arithmetic
-+    "strictoverflow"
-+    # don't interfere with dynamic target detection
-+    "relro" "bindnow"
-+  ];
-+
-+  nativeBuildInputs = [
-+    perl
-+    which
-+  ];
-+
-+  buildInputs = lib.optional (stdenv.cc.isClang && config.USE_OPENMP) llvmPackages.openmp;
-+
-+  depsBuildBuild = [
-+    buildPackages.gfortran
-+    buildPackages.stdenv.cc
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  makeFlags = mkMakeFlagsFromConfig (config // {
-+    FC = "${stdenv.cc.targetPrefix}gfortran";
-+    CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
-+    PREFIX = placeholder "out";
-+    OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
-+    NUM_THREADS = 64;
-+    INTERFACE64 = blas64;
-+    NO_STATIC = !enableStatic;
-+    NO_SHARED = !enableShared;
-+    CROSS = stdenv.hostPlatform != stdenv.buildPlatform;
-+    HOSTCC = "cc";
-+    # Makefile.system only checks defined status
-+    # This seems to be a bug in the openblas Makefile:
-+    # on x86_64 it expects NO_BINARY_MODE=
-+    # but on aarch64 it expects NO_BINARY_MODE=0
-+    NO_BINARY_MODE = if stdenv.isx86_64
-+        then toString (stdenv.hostPlatform != stdenv.buildPlatform)
-+        else stdenv.hostPlatform != stdenv.buildPlatform;
-+    # This disables automatic build job count detection (which honours neither enableParallelBuilding nor NIX_BUILD_CORES)
-+    # and uses the main make invocation's job count, falling back to 1 if no parallelism is used.
-+    # https://github.com/OpenMathLib/OpenBLAS/blob/v0.3.20/getarch.c#L1781-L1792
-+    MAKE_NB_JOBS = 0;
-+  } // (lib.optionalAttrs stdenv.cc.isClang {
-+    LDFLAGS = "-L${lib.getLib buildPackages.gfortran.cc}/lib"; # contains `libgfortran.so`; building with clang needs this, gcc has it implicit
-+  }) // (lib.optionalAttrs singleThreaded {
-+    # As described on https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
-+    USE_THREAD = false;
-+    USE_LOCKING = true; # available with openblas >= 0.3.7
-+    USE_OPENMP = false; # openblas will refuse building with both USE_OPENMP=1 and USE_THREAD=0
-+  }));
-+
-+  doCheck = true;
-+  checkTarget = "tests";
-+
-+  postInstall = ''
-+    # Write pkgconfig aliases. Upstream report:
-+    # https://github.com/OpenMathLib/OpenBLAS/issues/1740
-+    for alias in blas cblas lapack; do
-+      cat <<EOF > $out/lib/pkgconfig/$alias.pc
-+Name: $alias
-+Version: ${version}
-+Description: $alias provided by the OpenBLAS package.
-+Cflags: -I$dev/include
-+Libs: -L$out/lib -lopenblas
-+EOF
-+    done
-+
-+    # Setup symlinks for blas / lapack
-+  '' + lib.optionalString enableShared ''
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libblas${shlibExt}
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libcblas${shlibExt}
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapack${shlibExt}
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapacke${shlibExt}
-+  '' + lib.optionalString (stdenv.hostPlatform.isLinux && enableShared) ''
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libblas${shlibExt}.3
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libcblas${shlibExt}.3
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapack${shlibExt}.3
-+    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapacke${shlibExt}.3
-+  '' + lib.optionalString enableStatic ''
-+    ln -s $out/lib/libopenblas.a $out/lib/libblas.a
-+    ln -s $out/lib/libopenblas.a $out/lib/libcblas.a
-+    ln -s $out/lib/libopenblas.a $out/lib/liblapack.a
-+    ln -s $out/lib/libopenblas.a $out/lib/liblapacke.a
-+  '';
-+
-+  passthru.tests = {
-+    inherit (python3.pkgs) numpy scipy scikit-learn;
-+    inherit ceres-solver giac octave opencv;
-+  };
-+
-+  meta = with lib; {
-+    description = "Basic Linear Algebra Subprograms";
-+    license = licenses.bsd3;
-+    homepage = "https://github.com/OpenMathLib/OpenBLAS";
-+    platforms = attrNames configs;
-+    maintainers = with maintainers; [ ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+diff --git a/pkgs/build-support/alternatives/lapack/default.nix b/pkgs/build-support/alternatives/lapack/default.nix
 deleted file mode 100644
-index ab346e6c696e..000000000000
---- a/pkgs/development/libraries/science/math/openblas/default.nix
+index 2d62855b258a..000000000000
+--- a/pkgs/build-support/alternatives/lapack/default.nix
 +++ /dev/null
-@@ -1,277 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, which
--# Most packages depending on openblas expect integer width to match
--# pointer width, but some expect to use 32-bit integers always
--# (for compatibility with reference BLAS).
--, blas64 ? null
--# Multi-threaded applications must not call a threaded OpenBLAS
--# (the only exception is when an application uses OpenMP as its
--# *only* form of multi-threading). See
--#     https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
--#     https://github.com/OpenMathLib/OpenBLAS/issues/2543
--# This flag builds a single-threaded OpenBLAS using the flags
--# stated in thre.
--, singleThreaded ? false
--, buildPackages
--# Select a specific optimization target (other than the default)
--# See https://github.com/OpenMathLib/OpenBLAS/blob/develop/TargetList.txt
--, target ? null
--# Select whether DYNAMIC_ARCH is enabled or not.
--, dynamicArch ? null
--# enable AVX512 optimized kernels.
--# These kernels have been a source of trouble in the past.
--# Use with caution.
--, enableAVX512 ? false
--, enableStatic ? stdenv.hostPlatform.isStatic
--, enableShared ? !stdenv.hostPlatform.isStatic
--
--# for passthru.tests
--, ceres-solver
--, giac
--, octave
--, opencv
--, python3
--, llvmPackages # for openmp
--}:
--
--let blas64_ = blas64; in
+@@ -1,113 +0,0 @@
+-{ lib, stdenv
+-, lapack-reference, openblas
+-, isILP64 ? false
+-, lapackProvider ? openblas }:
 -
 -let
--  setTarget = x: if target == null then x else target;
--  setDynamicArch = x: if dynamicArch == null then x else dynamicArch;
 -
--  # To add support for a new platform, add an element to this set.
--  configs = {
--    armv6l-linux = {
--      BINARY = 32;
--      TARGET = setTarget "ARMV6";
--      DYNAMIC_ARCH = setDynamicArch false;
--      USE_OPENMP = true;
--    };
+-  version = "3";
+-  canonicalExtension = if stdenv.hostPlatform.isLinux
+-                       then "${stdenv.hostPlatform.extensions.sharedLibrary}.${version}"
+-                       else stdenv.hostPlatform.extensions.sharedLibrary;
 -
--    armv7l-linux = {
--      BINARY = 32;
--      TARGET = setTarget "ARMV7";
--      DYNAMIC_ARCH = setDynamicArch false;
--      USE_OPENMP = true;
--    };
--
--    aarch64-darwin = {
--      BINARY = 64;
--      TARGET = setTarget "VORTEX";
--      DYNAMIC_ARCH = setDynamicArch true;
--      USE_OPENMP = false;
--      MACOSX_DEPLOYMENT_TARGET = "11.0";
--    };
--
--    aarch64-linux = {
--      BINARY = 64;
--      TARGET = setTarget "ARMV8";
--      DYNAMIC_ARCH = setDynamicArch true;
--      USE_OPENMP = true;
--    };
--
--    i686-linux = {
--      BINARY = 32;
--      TARGET = setTarget "P2";
--      DYNAMIC_ARCH = setDynamicArch true;
--      USE_OPENMP = true;
--    };
--
--    x86_64-darwin = {
--      BINARY = 64;
--      TARGET = setTarget "ATHLON";
--      DYNAMIC_ARCH = setDynamicArch true;
--      NO_AVX512 = !enableAVX512;
--      USE_OPENMP = false;
--      MACOSX_DEPLOYMENT_TARGET = "10.7";
--    };
--
--    x86_64-linux = {
--      BINARY = 64;
--      TARGET = setTarget "ATHLON";
--      DYNAMIC_ARCH = setDynamicArch true;
--      NO_AVX512 = !enableAVX512;
--      USE_OPENMP = !stdenv.hostPlatform.isMusl;
--    };
--
--    powerpc64le-linux = {
--      BINARY = 64;
--      TARGET = setTarget "POWER5";
--      DYNAMIC_ARCH = setDynamicArch true;
--      USE_OPENMP = !stdenv.hostPlatform.isMusl;
--    };
--
--    riscv64-linux = {
--      BINARY = 64;
--      TARGET = setTarget "RISCV64_GENERIC";
--      DYNAMIC_ARCH = setDynamicArch false;
--      USE_OPENMP = true;
--    };
--
--    loongarch64-linux = {
--      BINARY = 64;
--      TARGET = setTarget "LOONGSONGENERIC";
--      DYNAMIC_ARCH = setDynamicArch false;
--      USE_OPENMP = true;
--    };
--  };
--in
--
--let
--  config =
--    configs.${stdenv.hostPlatform.system}
--    or (throw "unsupported system: ${stdenv.hostPlatform.system}");
--in
--
--let
--  blas64 =
--    if blas64_ != null
--      then blas64_
--      else lib.hasPrefix "x86_64" stdenv.hostPlatform.system;
--  # Convert flag values to format OpenBLAS's build expects.
--  # `toString` is almost what we need other than bools,
--  # which we need to map {true -> 1, false -> 0}
--  # (`toString` produces empty string `""` for false instead of `0`)
--  mkMakeFlagValue = val:
--    if !builtins.isBool val then toString val
--    else if val then "1" else "0";
--  mkMakeFlagsFromConfig = lib.mapAttrsToList (var: val: "${var}=${mkMakeFlagValue val}");
--
--  shlibExt = stdenv.hostPlatform.extensions.sharedLibrary;
+-  lapackImplementation = lib.getName lapackProvider;
+-  lapackProvider' = if lapackImplementation == "mkl"
+-                  then lapackProvider
+-                  else lapackProvider.override { blas64 = isILP64; };
 -
 -in
--stdenv.mkDerivation rec {
--  pname = "openblas";
--  version = "0.3.27";
+-
+-assert isILP64 -> lapackImplementation == "mkl" || lapackProvider'.blas64;
+-
+-stdenv.mkDerivation {
+-  pname = "lapack";
+-  inherit version;
 -
 -  outputs = [ "out" "dev" ];
 -
--  src = fetchFromGitHub {
--    owner = "OpenMathLib";
--    repo = "OpenBLAS";
--    rev = "v${version}";
--    hash = "sha256-VKDFSPwHGZMa2DoOXbSKNQRsl07LatMLK1lHVcEep8U=";
+-  meta = (lapackProvider'.meta or {}) // {
+-    description = "${lib.getName lapackProvider'} with just the LAPACK C and FORTRAN ABI";
 -  };
 -
--  patches = [
--    (fetchpatch {
--      name = "no-gemm3m-tests-static.patch";
--      url = "https://github.com/OpenMathLib/OpenBLAS/commit/48e017de095018c60d83355804a3075658b4970c.patch";
--      hash = "sha256-Wa6EE0M1H0efVn26pOKpi0dFGLuPuzmvAzpBLrAYe5k=";
--    })
--  ];
+-  passthru = {
+-    inherit isILP64;
+-    provider = lapackProvider';
+-    implementation = lapackImplementation;
+-  };
 -
--  postPatch = ''
--    # cc1: error: invalid feature modifier 'sve2' in '-march=armv8.5-a+sve+sve2+bf16'
--    substituteInPlace Makefile.arm64 --replace "+sve2+bf16" ""
--  '';
+-  # TODO: drop this forced rebuild, as it was needed just once.
+-  rebuild_salt = if stdenv.isDarwin && stdenv.isx86_64 then "J4AQ" else null;
 -
--  inherit blas64;
+-  dontBuild = true;
+-  dontConfigure = true;
+-  unpackPhase = "src=$PWD";
 -
--  # Some hardening features are disabled due to sporadic failures in
--  # OpenBLAS-based programs. The problem may not be with OpenBLAS itself, but
--  # with how these flags interact with hardening measures used downstream.
--  # In either case, OpenBLAS must only be used by trusted code--it is
--  # inherently unsuitable for security-conscious applications--so there should
--  # be no objection to disabling these hardening measures.
--  hardeningDisable = [
--    # don't modify or move the stack
--    "stackprotector" "pic"
--    # don't alter index arithmetic
--    "strictoverflow"
--    # don't interfere with dynamic target detection
--    "relro" "bindnow"
--  ];
+-  dontPatchELF = true;
 -
--  nativeBuildInputs = [
--    perl
--    which
--  ];
+-  installPhase = (''
+-  mkdir -p $out/lib $dev/include $dev/lib/pkgconfig
 -
--  buildInputs = lib.optional (stdenv.cc.isClang && config.USE_OPENMP) llvmPackages.openmp;
+-  liblapack="${lib.getLib lapackProvider'}/lib/liblapack${canonicalExtension}"
 -
--  depsBuildBuild = [
--    buildPackages.gfortran
--    buildPackages.stdenv.cc
--  ];
+-  if ! [ -e "$liblapack" ]; then
+-    echo "$liblapack does not exist, ${lapackProvider'.name} does not provide liblapack."
+-    exit 1
+-  fi
 -
--  enableParallelBuilding = true;
+-  cp -L "$liblapack" $out/lib/liblapack${canonicalExtension}
+-  chmod +w $out/lib/liblapack${canonicalExtension}
 -
--  makeFlags = mkMakeFlagsFromConfig (config // {
--    FC = "${stdenv.cc.targetPrefix}gfortran";
--    CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
--    PREFIX = placeholder "out";
--    OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
--    NUM_THREADS = 64;
--    INTERFACE64 = blas64;
--    NO_STATIC = !enableStatic;
--    NO_SHARED = !enableShared;
--    CROSS = stdenv.hostPlatform != stdenv.buildPlatform;
--    HOSTCC = "cc";
--    # Makefile.system only checks defined status
--    # This seems to be a bug in the openblas Makefile:
--    # on x86_64 it expects NO_BINARY_MODE=
--    # but on aarch64 it expects NO_BINARY_MODE=0
--    NO_BINARY_MODE = if stdenv.isx86_64
--        then toString (stdenv.hostPlatform != stdenv.buildPlatform)
--        else stdenv.hostPlatform != stdenv.buildPlatform;
--    # This disables automatic build job count detection (which honours neither enableParallelBuilding nor NIX_BUILD_CORES)
--    # and uses the main make invocation's job count, falling back to 1 if no parallelism is used.
--    # https://github.com/OpenMathLib/OpenBLAS/blob/v0.3.20/getarch.c#L1781-L1792
--    MAKE_NB_JOBS = 0;
--  } // (lib.optionalAttrs stdenv.cc.isClang {
--    LDFLAGS = "-L${lib.getLib buildPackages.gfortran.cc}/lib"; # contains `libgfortran.so`; building with clang needs this, gcc has it implicit
--  }) // (lib.optionalAttrs singleThreaded {
--    # As described on https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
--    USE_THREAD = false;
--    USE_LOCKING = true; # available with openblas >= 0.3.7
--    USE_OPENMP = false; # openblas will refuse building with both USE_OPENMP=1 and USE_THREAD=0
--  }));
+-'' + (lib.optionalString stdenv.hostPlatform.isElf ''
+-  patchelf --set-soname liblapack${canonicalExtension} $out/lib/liblapack${canonicalExtension}
+-  patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapack${canonicalExtension}):${lapackProvider'}/lib" $out/lib/liblapack${canonicalExtension}
+-'') + ''
 -
--  doCheck = true;
--  checkTarget = "tests";
+-  if [ "$out/lib/liblapack${canonicalExtension}" != "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}" ]; then
+-    ln -s $out/lib/liblapack${canonicalExtension} "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}"
+-  fi
 -
--  postInstall = ''
--    # Write pkgconfig aliases. Upstream report:
--    # https://github.com/OpenMathLib/OpenBLAS/issues/1740
--    for alias in blas cblas lapack; do
--      cat <<EOF > $out/lib/pkgconfig/$alias.pc
--Name: $alias
+-  install -D ${lib.getDev lapack-reference}/include/lapack.h $dev/include/lapack.h
+-
+-  cat <<EOF > $dev/lib/pkgconfig/lapack.pc
+-Name: lapack
 -Version: ${version}
--Description: $alias provided by the OpenBLAS package.
+-Description: LAPACK FORTRAN implementation
 -Cflags: -I$dev/include
--Libs: -L$out/lib -lopenblas
+-Libs: -L$out/lib -llapack
 -EOF
--    done
 -
--    # Setup symlinks for blas / lapack
--  '' + lib.optionalString enableShared ''
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libblas${shlibExt}
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libcblas${shlibExt}
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapack${shlibExt}
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapacke${shlibExt}
--  '' + lib.optionalString (stdenv.hostPlatform.isLinux && enableShared) ''
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libblas${shlibExt}.3
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/libcblas${shlibExt}.3
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapack${shlibExt}.3
--    ln -s $out/lib/libopenblas${shlibExt} $out/lib/liblapacke${shlibExt}.3
--  '' + lib.optionalString enableStatic ''
--    ln -s $out/lib/libopenblas.a $out/lib/libblas.a
--    ln -s $out/lib/libopenblas.a $out/lib/libcblas.a
--    ln -s $out/lib/libopenblas.a $out/lib/liblapack.a
--    ln -s $out/lib/libopenblas.a $out/lib/liblapacke.a
--  '';
+-  liblapacke="${lib.getLib lapackProvider'}/lib/liblapacke${canonicalExtension}"
 -
--  passthru.tests = {
--    inherit (python3.pkgs) numpy scipy scikit-learn;
--    inherit ceres-solver giac octave opencv;
--  };
+-  if ! [ -e "$liblapacke" ]; then
+-    echo "$liblapacke does not exist, ${lapackProvider'.name} does not provide liblapacke."
+-    exit 1
+-  fi
 -
--  meta = with lib; {
--    description = "Basic Linear Algebra Subprograms";
--    license = licenses.bsd3;
--    homepage = "https://github.com/OpenMathLib/OpenBLAS";
--    platforms = attrNames configs;
--    maintainers = with maintainers; [ ttuegel ];
--  };
+-  cp -L "$liblapacke" $out/lib/liblapacke${canonicalExtension}
+-  chmod +w $out/lib/liblapacke${canonicalExtension}
+-
+-'' + (lib.optionalString stdenv.hostPlatform.isElf ''
+-  patchelf --set-soname liblapacke${canonicalExtension} $out/lib/liblapacke${canonicalExtension}
+-  patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapacke${canonicalExtension}):${lib.getLib lapackProvider'}/lib" $out/lib/liblapacke${canonicalExtension}
+-'') + ''
+-
+-  if [ -f "$out/lib/liblapacke.so.3" ]; then
+-    ln -s $out/lib/liblapacke.so.3 $out/lib/liblapacke.so
+-  fi
+-
+-  cp ${lib.getDev lapack-reference}/include/lapacke{,_mangling,_config,_utils}.h $dev/include
+-
+-  cat <<EOF > $dev/lib/pkgconfig/lapacke.pc
+-Name: lapacke
+-Version: ${version}
+-Description: LAPACK C implementation
+-Cflags: -I$dev/include
+-Libs: -L$out/lib -llapacke
+-EOF
+-'' + lib.optionalString (lapackImplementation == "mkl") ''
+-  mkdir -p $out/nix-support
+-  echo 'export MKL_INTERFACE_LAYER=${lib.optionalString isILP64 "I"}LP64,GNU' > $out/nix-support/setup-hook
+-  ln -s $out/lib/liblapack${canonicalExtension} $out/lib/libmkl_rt${stdenv.hostPlatform.extensions.sharedLibrary}
+-  ln -sf ${lapackProvider'}/include/* $dev/include
+-'');
 -}
+diff --git a/pkgs/by-name/la/lapack/package.nix b/pkgs/by-name/la/lapack/package.nix
+new file mode 100644
+index 000000000000..2d62855b258a
+--- /dev/null
++++ b/pkgs/by-name/la/lapack/package.nix
+@@ -0,0 +1,113 @@
++{ lib, stdenv
++, lapack-reference, openblas
++, isILP64 ? false
++, lapackProvider ? openblas }:
++
++let
++
++  version = "3";
++  canonicalExtension = if stdenv.hostPlatform.isLinux
++                       then "${stdenv.hostPlatform.extensions.sharedLibrary}.${version}"
++                       else stdenv.hostPlatform.extensions.sharedLibrary;
++
++  lapackImplementation = lib.getName lapackProvider;
++  lapackProvider' = if lapackImplementation == "mkl"
++                  then lapackProvider
++                  else lapackProvider.override { blas64 = isILP64; };
++
++in
++
++assert isILP64 -> lapackImplementation == "mkl" || lapackProvider'.blas64;
++
++stdenv.mkDerivation {
++  pname = "lapack";
++  inherit version;
++
++  outputs = [ "out" "dev" ];
++
++  meta = (lapackProvider'.meta or {}) // {
++    description = "${lib.getName lapackProvider'} with just the LAPACK C and FORTRAN ABI";
++  };
++
++  passthru = {
++    inherit isILP64;
++    provider = lapackProvider';
++    implementation = lapackImplementation;
++  };
++
++  # TODO: drop this forced rebuild, as it was needed just once.
++  rebuild_salt = if stdenv.isDarwin && stdenv.isx86_64 then "J4AQ" else null;
++
++  dontBuild = true;
++  dontConfigure = true;
++  unpackPhase = "src=$PWD";
++
++  dontPatchELF = true;
++
++  installPhase = (''
++  mkdir -p $out/lib $dev/include $dev/lib/pkgconfig
++
++  liblapack="${lib.getLib lapackProvider'}/lib/liblapack${canonicalExtension}"
++
++  if ! [ -e "$liblapack" ]; then
++    echo "$liblapack does not exist, ${lapackProvider'.name} does not provide liblapack."
++    exit 1
++  fi
++
++  cp -L "$liblapack" $out/lib/liblapack${canonicalExtension}
++  chmod +w $out/lib/liblapack${canonicalExtension}
++
++'' + (lib.optionalString stdenv.hostPlatform.isElf ''
++  patchelf --set-soname liblapack${canonicalExtension} $out/lib/liblapack${canonicalExtension}
++  patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapack${canonicalExtension}):${lapackProvider'}/lib" $out/lib/liblapack${canonicalExtension}
++'') + ''
++
++  if [ "$out/lib/liblapack${canonicalExtension}" != "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}" ]; then
++    ln -s $out/lib/liblapack${canonicalExtension} "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}"
++  fi
++
++  install -D ${lib.getDev lapack-reference}/include/lapack.h $dev/include/lapack.h
++
++  cat <<EOF > $dev/lib/pkgconfig/lapack.pc
++Name: lapack
++Version: ${version}
++Description: LAPACK FORTRAN implementation
++Cflags: -I$dev/include
++Libs: -L$out/lib -llapack
++EOF
++
++  liblapacke="${lib.getLib lapackProvider'}/lib/liblapacke${canonicalExtension}"
++
++  if ! [ -e "$liblapacke" ]; then
++    echo "$liblapacke does not exist, ${lapackProvider'.name} does not provide liblapacke."
++    exit 1
++  fi
++
++  cp -L "$liblapacke" $out/lib/liblapacke${canonicalExtension}
++  chmod +w $out/lib/liblapacke${canonicalExtension}
++
++'' + (lib.optionalString stdenv.hostPlatform.isElf ''
++  patchelf --set-soname liblapacke${canonicalExtension} $out/lib/liblapacke${canonicalExtension}
++  patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapacke${canonicalExtension}):${lib.getLib lapackProvider'}/lib" $out/lib/liblapacke${canonicalExtension}
++'') + ''
++
++  if [ -f "$out/lib/liblapacke.so.3" ]; then
++    ln -s $out/lib/liblapacke.so.3 $out/lib/liblapacke.so
++  fi
++
++  cp ${lib.getDev lapack-reference}/include/lapacke{,_mangling,_config,_utils}.h $dev/include
++
++  cat <<EOF > $dev/lib/pkgconfig/lapacke.pc
++Name: lapacke
++Version: ${version}
++Description: LAPACK C implementation
++Cflags: -I$dev/include
++Libs: -L$out/lib -llapacke
++EOF
++'' + lib.optionalString (lapackImplementation == "mkl") ''
++  mkdir -p $out/nix-support
++  echo 'export MKL_INTERFACE_LAYER=${lib.optionalString isILP64 "I"}LP64,GNU' > $out/nix-support/setup-hook
++  ln -s $out/lib/liblapack${canonicalExtension} $out/lib/libmkl_rt${stdenv.hostPlatform.extensions.sharedLibrary}
++  ln -sf ${lapackProvider'}/include/* $dev/include
++'');
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 149bfb53292b..65bfceb4b420 100644
+index 65bfceb4b420..a6cd6dc4dea5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -38118,10 +38118,8 @@ with pkgs;
+@@ -38089,8 +38089,6 @@ with pkgs;
  
-   notus-scanner = with python3Packages; toPythonApplication notus-scanner;
+   labplot = libsForQt5.callPackage ../applications/science/math/labplot { };
  
--  openblas = callPackage ../development/libraries/science/math/openblas { };
+-  lapack = callPackage ../build-support/alternatives/lapack { };
 -
--  # A version of OpenBLAS using 32-bit integers on all platforms for compatibility with
--  # standard BLAS and LAPACK.
-+  # A version of OpenBLAS using 32-bit integers on all platforms for
-+  # compatibility with standard BLAS and LAPACK.
-   openblasCompat = openblas.override { blas64 = false; };
+   lapack-ilp64 = lapack.override { isILP64 = true; };
  
-   openlibm = callPackage ../development/libraries/science/math/openlibm { };
+   lapack-reference = callPackage ../development/libraries/science/math/liblapack { };

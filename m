@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch-assets: 1.17.0-unstable-2024-04-24 -> 1.19.0-unstable-2024-05-30
+Subject: [PATCH 1/1] ayatana-indicator-session: 24.2.0 -> 24.5.0
 Date: Mon, 03 Jun 2024 12:01:22 +0000
-Message-ID: <316890.patch.ae5ef9e6d054@nixpkgs.nixlore.dev>
-In-Reply-To: <316890@nixpkgs.nixlore.dev>
-References: <316890@nixpkgs.nixlore.dev>
+Message-ID: <316891.patch.7e788a28d030@nixpkgs.nixlore.dev>
+In-Reply-To: <316891@nixpkgs.nixlore.dev>
+References: <316891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316890/commits/ae5ef9e6d054c8115c7f4f3342e73c71e7aacbdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316891/commits/7e788a28d030f1b59c3a9d1fb36e8258ade742bc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/retroarch/retroarch-assets.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ay/ayatana-indicator-session/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/retroarch/retroarch-assets.nix b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
-index b97d551a6c86..f1d34f9f5ac1 100644
---- a/pkgs/applications/emulators/retroarch/retroarch-assets.nix
-+++ b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/ay/ayatana-indicator-session/package.nix b/pkgs/by-name/ay/ayatana-indicator-session/package.nix
+index d2a5860098b4..7a625b94eb49 100644
+--- a/pkgs/by-name/ay/ayatana-indicator-session/package.nix
++++ b/pkgs/by-name/ay/ayatana-indicator-session/package.nix
+@@ -21,13 +21,13 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "retroarch-assets";
--  version = "1.17.0-unstable-2024-04-24";
-+  version = "1.19.0-unstable-2024-05-30";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ayatana-indicator-session";
+-  version = "24.2.0";
++  version = "24.5.0";
  
    src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "retroarch-assets";
--    rev = "9c0bd0d1015889592ad4362b800ac90ff4d019e1";
--    hash = "sha256-DB4i4iKx174822OJwJ5QIuMBLywufcR4+4Y+R01W+KQ=";
-+    rev = "771e60b1eacd4edc57c19b61ab2c713200af0a3f";
-+    hash = "sha256-304xYXY5cESjSxepb5xpfMeJBnG+EJBiaVnhSUE3icQ=";
+     owner = "AyatanaIndicators";
+     repo = "ayatana-indicator-session";
+     rev = finalAttrs.version;
+-    hash = "sha256-XHJhzL7B+4FnUHbsJVywELoY7xxG19RRryaPYZVao1I=";
++    hash = "sha256-p4nu7ZgnEjnnxNqyZIg//YcssnQcCY7GFDbpGIu1dz0=";
    };
  
-   makeFlags = [
+   postPatch = ''

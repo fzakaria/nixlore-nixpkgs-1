@@ -1,19 +1,26 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bCacheFS as root that worked (and continues to work) on 23.11 fails on 24.05
-Date: Mon, 03 Jun 2024 17:55:11 +0000
-Message-ID: <316396.c2145801622@nixpkgs.nixlore.dev>
-In-Reply-To: <316396@nixpkgs.nixlore.dev>
-References: <316396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
+Date: Mon, 03 Jun 2024 18:04:36 +0000
+Message-ID: <316110.rc1624859380@nixpkgs.nixlore.dev>
+In-Reply-To: <316110@nixpkgs.nixlore.dev>
+References: <316110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316396#issuecomment-2145801622
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#discussion_r1624859380
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That doesn't look too good. Not super sure about how to go about fixing this.
-> 
-> The concrete error about not being able to do hardlinks between `/nix/store` and `/nix/store/.links` because they're on different fs (I don't assume they actually are, right?) could probably be worked around temporarily by adding this to the nix command `--option auto-optimise-store false` or changing nix.conf accordingly.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11490,7 +11490,7 @@ with pkgs;
+>    opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
+>    opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
+>  
+> -  openvswitch-lts = callPackage ../by-name/op/openvswitch/lts.nix { };
+> +  openvswitch-lts = callPackage ../py-name/op/openvswitch/lts.nix { };
 
-They are on the same drive, at least from the perspective of they're both on the same partition under the umbrella of bCache.
+```suggestion
+  openvswitch-lts = callPackage ../by-name/op/openvswitch/lts.nix { };
+```
+I guess this is a typo?

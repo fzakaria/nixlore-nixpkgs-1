@@ -1,47 +1,71 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] syslinux: fix replace warning, use https
-Date: Mon, 03 Jun 2024 11:18:29 +0000
-Message-ID: <316878.patch.4617239624b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] syslinux: fix submodule clone
+Date: Mon, 03 Jun 2024 11:18:30 +0000
+Message-ID: <316878.patch.bc3c8b1be829@nixpkgs.nixlore.dev>
 In-Reply-To: <316878@nixpkgs.nixlore.dev>
 References: <316878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316878/commits/4617239624b61933a13b36fff744d35deb64dbb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316878/commits/bc3c8b1be829c831dc268553aa213d7a94db8017
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/syslinux/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/syslinux/default.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-index f5153eb5abc9..5c1216c8bfd1 100644
+index 5c1216c8bfd1..49c8c38ffcf0 100644
 --- a/pkgs/os-specific/linux/syslinux/default.nix
 +++ b/pkgs/os-specific/linux/syslinux/default.nix
-@@ -68,12 +68,12 @@ stdenv.mkDerivation {
-   ];
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchFromGitHub
+ , fetchgit
+ , fetchurl
+ , libuuid
+@@ -10,6 +11,16 @@
+ , python3
+ }:
  
-   postPatch = ''
--    substituteInPlace Makefile --replace /bin/pwd $(type -P pwd)
--    substituteInPlace utils/ppmtolss16 --replace /usr/bin/perl $(type -P perl)
-+    substituteInPlace Makefile --replace-fail /bin/pwd $(type -P pwd)
-+    substituteInPlace utils/ppmtolss16 --replace-fail /usr/bin/perl $(type -P perl)
++let
++  gnu-efi-src = fetchFromGitHub {
++    owner = "ncroxon";
++    repo = "gnu-efi";
++    # see 363d61c4f112b972649b19d67e96b9321f738f00 in syslinux
++    rev = "d34132e62f666904158c7ec2f1eef5a9d5281c36";
++    hash = "sha256-SYr8Lkp6qsNIGQ7I9JXI9HKsh1gcOJbwvOd1lMqLB1c=";
++  };
++in
++
+ stdenv.mkDerivation {
+   pname = "syslinux";
+   version = "unstable-2019-02-07";
+@@ -17,10 +28,10 @@ stdenv.mkDerivation {
+   # This is syslinux-6.04-pre3^1; syslinux-6.04-pre3 fails to run.
+   # Same issue here https://www.syslinux.org/archives/2019-February/026330.html
+   src = fetchgit {
+-    url = "https://repo.or.cz/syslinux";
++    url = "https://repo.or.cz/syslinux.git";
+     rev = "b40487005223a78c3bb4c300ef6c436b3f6ec1f7";
+-    sha256 = "sha256-GqvRTr9mA2yRD0G0CF11x1X0jCgqV4Mh+tvE0/0yjqk=";
+-    fetchSubmodules = true;
++    fetchSubmodules = false;
++    hash = "sha256-XNC+X7UYxdMQQAg4MLACQLxRNnI5/ZCOiCJrEkKgPeM=";
+   };
  
-     # fix tests
+   patches = let
+@@ -75,6 +86,10 @@ stdenv.mkDerivation {
      substituteInPlace tests/unittest/include/unittest/unittest.h \
--      --replace /usr/include/ ""
-+      --replace-fail /usr/include/ ""
+       --replace-fail /usr/include/ ""
  
++    # needs to be manually put in place because submodule hash contains an extra g in the beginning gd34132e
++    cp -r ${gnu-efi-src}/* ./gnu-efi
++    chmod -R +w ./gnu-efi
++
      # Hack to get `gcc -m32' to work without having 32-bit Glibc headers.
      mkdir gnu-efi/inc/ia32/gnu
-@@ -126,7 +126,7 @@ stdenv.mkDerivation {
-   '';
- 
-   meta = with lib; {
--    homepage = "http://www.syslinux.org/";
-+    homepage = "https://www.syslinux.org/";
-     description = "A lightweight bootloader";
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.samueldr ];
+     touch gnu-efi/inc/ia32/gnu/stubs-32.h

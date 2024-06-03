@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_doc/release-notes:_repalce_security.pam.enableS?= =?utf-8?q?SHAgentAuth_with_secur=E2=80=A6?=
-Date: Mon, 03 Jun 2024 18:11:30 +0000
-Message-ID: <316884.merged.1717438290@nixpkgs.nixlore.dev>
-In-Reply-To: <316884@nixpkgs.nixlore.dev>
-References: <316884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Mon, 03 Jun 2024 18:12:20 +0000
+Message-ID: <316647.rc1624866929@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316884
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1624866929
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8359a1c6f77e6f701aabfa7e1cd9833410eefe31.
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://protege.stanford.edu/";
+> +    downloadPage = "https://protege.stanford.edu/software.php#desktop-protege";
+> +    description = "A free and open-source OWL 2 ontology editor";
+> +    longDescription = ''
+> +      Protégé Desktop is a feature rich ontology editing environment with full support for the OWL 2 Web Ontology Language, and direct in-memory connections to description logic reasoners.
+
+Break this at 80-column limit, to make it more readable.

@@ -1,17 +1,29 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: fix plugins and flavors config
-Date: Mon, 03 Jun 2024 07:29:26 +0000
-Message-ID: <316794.c2144470758@nixpkgs.nixlore.dev>
-In-Reply-To: <316794@nixpkgs.nixlore.dev>
-References: <316794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.py-slvs: init at 1.0.6
+Date: Mon, 03 Jun 2024 07:31:57 +0000
+Message-ID: <316751.rc1623909275@nixpkgs.nixlore.dev>
+In-Reply-To: <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
+References: <316751@nixpkgs.nixlore.dev> <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316794#issuecomment-2144470758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751#discussion_r1623909275
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution. In the future, please ensure to keep the PR template and follow CONTRIBUTING.md for the commit guidelines.
+> diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  swig,
+> +  cmake,
+> +  ninja,
+> +  setuptools,
+> +  scikit-build,
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
 
-Also, can you explain the issue and why you believe this fixes it? Perhaps an example would be helpful here.
+```suggestion
+buildPythonPackage rec {
+```

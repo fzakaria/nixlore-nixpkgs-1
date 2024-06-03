@@ -1,60 +1,81 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: add metal support
-Date: Mon, 03 Jun 2024 18:58:56 +0000
-Message-ID: <316997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: add metal support
+Date: Mon, 03 Jun 2024 18:58:57 +0000
+Message-ID: <316997.patch.b1e72e80825e@nixpkgs.nixlore.dev>
+In-Reply-To: <316997@nixpkgs.nixlore.dev>
+References: <316997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316997/commits/b1e72e80825efcb60cd39c00c150f9772b50a137
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This adds support for metal in ffmpeg this support can be tested with:
-```bash
-ffmpeg \
-    -init_hw_device videotoolbox \
-    -i interlaced_letterman_sample.mp4 \
-    -c:v h264_videotoolbox -b:v 2000k \
-    -vf "hwupload,yadif_videotoolbox=mode=send_field:deint=interlaced" \
-    -an test.mp4
-
-```
- Thanks, @niklaskorz for testing.
-
-I could only find metalcc and metallib in xcode if anyone knows of another package that contains them that would be nice.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/default.nix |  1 +
+ pkgs/development/libraries/ffmpeg/generic.nix | 11 ++++++++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316997
-base-commit: eed45499c852e0586517f1d33891423c77cb5b25
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index 6da6713a7f79..c9af3c8b3088 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -12,6 +12,7 @@ let
+           CoreImage
+           VideoToolbox
+           ;
++        inherit (darwin) xcode;
+       }
+       // (initArgs // { inherit ffmpegVariant; })
+     );
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 55f6709c1361..1e935e422caf 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -73,6 +73,7 @@
+ , withJxl ? withFullDeps && lib.versionAtLeast version "5" # JPEG XL de/encoding
+ , withLadspa ? withFullDeps # LADSPA audio filtering
+ , withLzma ? withHeadlessDeps # xz-utils
++, withMetal ? false # Unfree and requires manual downloading of files
+ , withMfx ? withFullDeps && (with stdenv.hostPlatform; isLinux && !isAarch) # Hardware acceleration via intel-media-sdk/libmfx
+ , withModplug ? withFullDeps && !stdenv.isDarwin # ModPlug support
+ , withMp3lame ? withHeadlessDeps # LAME MP3 encoder
+@@ -317,6 +318,7 @@
+ , AVFoundation
+ , CoreImage
+ , VideoToolbox
++, xcode # unfree contains metalcc and metallib
+ /*
+  *  Testing
+  */
+@@ -605,6 +607,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ [
+     (enableFeature withLadspa "ladspa")
+     (enableFeature withLzma "lzma")
++  ] ++ optionals (versionAtLeast version "5.0") [
++    (enableFeature withMetal "metal")
++  ] ++ [
+     (enableFeature withMfx "libmfx")
+     (enableFeature withModplug "libmodplug")
+     (enableFeature withMp3lame "libmp3lame")
+@@ -689,6 +694,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ optionals stdenv.cc.isClang [
+     "--cc=clang"
+     "--cxx=clang++"
++  ] ++ optionals withMetal [
++    "--metalcc=${xcode}/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/metal"
++    "--metallib=${xcode}/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/metallib"
+   ];
+ 
+   # ffmpeg embeds the configureFlags verbatim in its binaries and because we
+@@ -697,7 +705,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # such references except for data.
+   postConfigure = let
+     toStrip = map placeholder (lib.remove "data" finalAttrs.outputs) # We want to keep references to the data dir.
+-      ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc;
++      ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc
++      ++ lib.optional withMetal xcode;
+   in
+     "remove-references-to ${lib.concatStringsSep " " (map (o: "-t ${o}") toStrip)} config.h";
+ 

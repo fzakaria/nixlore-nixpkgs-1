@@ -1,21 +1,28 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Django 3 End-of-life
-Date: Mon, 03 Jun 2024 01:41:58 +0000
-Message-ID: <262907.c2144131600@nixpkgs.nixlore.dev>
-In-Reply-To: <262907@nixpkgs.nixlore.dev>
-References: <262907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tandoor-recipes: Fix support for `SCRIPT_NAME` setting
+Date: Mon, 03 Jun 2024 12:23:27 +0000
+Message-ID: <262892.rc1624353731@nixpkgs.nixlore.dev>
+In-Reply-To: <262892.patch.d70be9d21159@nixpkgs.nixlore.dev>
+References: <262892@nixpkgs.nixlore.dev> <262892.patch.d70be9d21159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262907#issuecomment-2144131600
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262892#discussion_r1624353731
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > For Etebase, there was an issue opened at https://github.com/etesync/server/issues/173, but there's been no comments or seemingly any movement on it since March.
-> 
-> @pyrox0: Done. Apologies for the delay!
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -887,6 +887,7 @@ in {
+>    systemd-homed = handleTest ./systemd-homed.nix {};
+>    systemtap = handleTest ./systemtap.nix {};
+>    tandoor-recipes = handleTest ./tandoor-recipes.nix {};
+> +  tandoor-recipes-script-name = handleTest ./tandoor-recipes-script-name.nix {};
 
-Thank you very much, appreciate the quick response on this! I'll see about getting the package bumped ASAP.
+the commit message should be written as
 
-Edit: See #316984.
+```txt
+nixosTests.tandoor-recipes-script-name: init
+```
+
+Besides I subscribe to ambroisie.

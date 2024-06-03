@@ -1,59 +1,49 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-llvm-cov: 0.6.9 -> 0.6.10
-Date: Mon, 03 Jun 2024 09:55:53 +0000
-Message-ID: <316858.patch.2ffe7afc6531@nixpkgs.nixlore.dev>
-In-Reply-To: <316858@nixpkgs.nixlore.dev>
-References: <316858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotube: 3.6.0 -> 3.7.0
+Date: Mon, 03 Jun 2024 09:56:40 +0000
+Message-ID: <316859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316858/commits/2ffe7afc65315ee748f20fed5f1dd4af994e0a8a
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316859
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index da2ed090392e..5bced7f36e9c 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -26,7 +26,7 @@
- 
- let
-   pname = "cargo-llvm-cov";
--  version = "0.6.9";
-+  version = "0.6.10";
- 
-   owner = "taiki-e";
-   homepage = "https://github.com/${owner}/${pname}";
-@@ -37,7 +37,7 @@ let
-   cargoLock = fetchurl {
-     name = "Cargo.lock";
-     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-r4C7z2/z4OVEf+IhFe061E7FzSx0VzADmg56Lb+DO/g=";
-+    sha256 = "sha256-mlmvM/7FQkhSjLtueEJqZU3D86lL8Kf1EFXiY1+b/Oo=";
-     downloadToTemp = true;
-     postFetch = ''
-       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fZrYmsulKOvgW/WtsYL7r4Cby+m9ShgXozxj1ZQ5ZAY=";
-+    sha256 = "sha256-yF4i1V50TpR3pEqHQfAK4VTUW+GmT+XU6WVTWMzCUwo=";
-   };
- 
-   # Upstream doesn't include the lockfile so we need to add it back
-@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage {
-     cp ${cargoLock} source/Cargo.lock
-   '';
- 
--  cargoSha256 = "sha256-pfNb5P3IG1fQdhiQE3FGW8s4Rt2YyLxTejuzs3nqZUU=";
-+  cargoSha256 = "sha256-6VQEu38g5a8bfbs8P/nOa3Zg2bSYnEOClzoMF95LAHI=";
- 
-   # `cargo-llvm-cov` reads these environment variables to find these binaries,
-   # which are needed to run the tests
+https://github.com/KRTirtho/spotube/releases/tag/v3.7.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316859
+base-commit: d96b321bccbb043cfedffc8898899f1fcb1f6437

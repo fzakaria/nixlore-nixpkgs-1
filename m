@@ -1,22 +1,22 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.undetected-chromedriver: init at 3.5.4
-Date: Sat, 01 Jun 2024 23:41:20 +0000
-Message-ID: <277808.c2143630497@nixpkgs.nixlore.dev>
-In-Reply-To: <277808@nixpkgs.nixlore.dev>
-References: <277808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Use secure default for `sshAgentAuth.authorizedKeysFiles`
+Date: Mon, 03 Jun 2024 11:34:28 +0000
+Message-ID: <277626.rc1624267486@nixpkgs.nixlore.dev>
+In-Reply-To: <277626.patch.bd6966bc4a56@nixpkgs.nixlore.dev>
+References: <277626@nixpkgs.nixlore.dev> <277626.patch.bd6966bc4a56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277808#issuecomment-2143630497
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277626#discussion_r1624267486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey folks @Titaniumtown, @ToasterUwU,
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -47,6 +47,20 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `himalaya` was updated to v1.0.0-beta, which introduces breaking changes. Check out the [release note](https://github.com/soywod/himalaya/releases/tag/v1.0.0-beta) for details.
+>  
+> +- `security.pam.enableSSHAgentAuth` was replaced by the `sshAgentAuth` attrset, and **only**
 
-I (finally) opened a [new PR for undetected chromedriver](https://github.com/NixOS/nixpkgs/pull/316536). This time I am building against the existing chromedriver nixpkgs derivation, so only linux x64, darwin x64, and darwin ARM are supported right now. Will switch over to my [electron chromedriver](https://github.com/NixOS/nixpkgs/pull/309387) package once that PR is merged, that will add support for more platforms.
-
-For now, this will at least get the library supported on nixpkgs, even in a limited capacity. If you are still interested, feel free to check it out. Thanks !!
-
-Cheers,
--Liam
+This should use the renamed option which I think got dropped below and was at some point later re-added #316884

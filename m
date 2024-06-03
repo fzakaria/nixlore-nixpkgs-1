@@ -1,55 +1,32 @@
-From: "kpine" <kpine@users.noreply.github.com>
+From: "Keith Pine" <keith.pine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/inadyn: fix cache directory path
-Date: Mon, 03 Jun 2024 15:58:03 +0000
-Message-ID: <316951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/inadyn: fix cache directory path
+Date: Mon, 03 Jun 2024 15:58:04 +0000
+Message-ID: <316951.patch.5776f733cdc6@nixpkgs.nixlore.dev>
+In-Reply-To: <316951@nixpkgs.nixlore.dev>
+References: <316951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316951/commits/5776f733cdc6858053c8b8341e1a411903f9b78e
 X-GitHub-Login: kpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update inadyn service to set the correct cache directory path. The service config's `CacheDirectory` subdirectory is already set as part of the `$CACHE_DIRECTORY` environment variable, so it should be omitted from the command to avoid setting a non-existant path.
-
-E.g. `--cache-dir ${CACHE_DIRECTORY}/inadyn` previously set inadyn's cache directory to `/var/cache/inadyn/inadyn` which did not exist, now `--cache-dir ${CACHE_DIRECTORY}` sets it to `/var/cache/inadyn`.
-
-Please backport to 24.05.
-
-fixes #316756
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The CacheDirectory subdirectory is already part of $CACHE_DIRECTORY.
 ---
+ nixos/modules/services/networking/inadyn.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316951
-base-commit: d125f0e4d85f1517b639d4a8f848175da46fcd3e
+diff --git a/nixos/modules/services/networking/inadyn.nix b/nixos/modules/services/networking/inadyn.nix
+index baa4302096c2..7022673538c8 100644
+--- a/nixos/modules/services/networking/inadyn.nix
++++ b/nixos/modules/services/networking/inadyn.nix
+@@ -202,7 +202,7 @@ in
+         startAt = cfg.interval;
+         serviceConfig = {
+           Type = "oneshot";
+-          ExecStart = ''${lib.getExe pkgs.inadyn} -f ${configFile} --cache-dir ''${CACHE_DIRECTORY}/inadyn -1 --foreground -l ${cfg.logLevel}'';
++          ExecStart = ''${lib.getExe pkgs.inadyn} -f ${configFile} --cache-dir ''${CACHE_DIRECTORY} -1 --foreground -l ${cfg.logLevel}'';
+           LoadCredential = "config:${configFile}";
+           CacheDirectory = "inadyn";
+ 

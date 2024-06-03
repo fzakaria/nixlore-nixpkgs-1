@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tasn" <tasn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feat: Add catchuptvandmore and dependencies
-Date: Fri, 31 May 2024 10:56:44 +0000
-Message-ID: <262693.closed.1717153004@nixpkgs.nixlore.dev>
-In-Reply-To: <262693@nixpkgs.nixlore.dev>
-References: <262693@nixpkgs.nixlore.dev>
+Subject: Re: Django 3 End-of-life
+Date: Mon, 03 Jun 2024 01:40:32 +0000
+Message-ID: <262907.c2144130568@nixpkgs.nixlore.dev>
+In-Reply-To: <262907@nixpkgs.nixlore.dev>
+References: <262907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262693
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262907#issuecomment-2144130568
+X-GitHub-Login: tasn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> For Etebase, there was an issue opened at https://github.com/etesync/server/issues/173, but there's been no comments or seemingly any movement on it since March.
+
+@pyrox0: Done. Apologies for the delay!

@@ -1,20 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tf-keras: init at 2.16.0
-Date: Mon, 03 Jun 2024 07:35:29 +0000
-Message-ID: <316822.c2144481503@nixpkgs.nixlore.dev>
-In-Reply-To: <316822@nixpkgs.nixlore.dev>
-References: <316822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.py-slvs: init at 1.0.6
+Date: Mon, 03 Jun 2024 07:35:44 +0000
+Message-ID: <316751.rc1623913513@nixpkgs.nixlore.dev>
+In-Reply-To: <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
+References: <316751@nixpkgs.nixlore.dev> <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316822#issuecomment-2144481503
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751#discussion_r1623913513
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316822` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  ];
+> +
+> +  dontUseCmakeConfigure = true;
+> +
+> +  meta = with lib; {
+> +    description = "Python binding of SOLVESPACE geometry constraint solver";
+> +    homepage = "https://github.com/realthunder/slvs_py";
+> +    license = licenses.gpl3;
 
-  2 packages marked as broken and skipped:
+```suggestion
+    license = lib.licenses.gpl3;
+```
 
-- python311Packages.tf-keras
-- python311Packages.tf-keras.dist
+also please use gpl3Only or gpl3Plus in accordance with upstream

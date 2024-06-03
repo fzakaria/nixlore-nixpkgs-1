@@ -1,90 +1,27 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.opentelemetry: fix version
-Date: Mon, 03 Jun 2024 16:27:40 +0000
-Message-ID: <316957.patch.d349f8dac2de@nixpkgs.nixlore.dev>
-In-Reply-To: <316957@nixpkgs.nixlore.dev>
-References: <316957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Mon, 03 Jun 2024 16:28:38 +0000
+Message-ID: <316647.rc1624746662@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316957/commits/d349f8dac2dee452398a582c2924aa573f92a6c9
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1624746662
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages are in the same repository as `opentelemetry-api`, but
-their versions are synchronized with `opentelemetry-instrumentation` in
-another repository.
----
- .../opentelemetry-exporter-prometheus/default.nix            | 5 ++++-
- .../opentelemetry-semantic-conventions/default.nix           | 5 ++++-
- .../python-modules/opentelemetry-test-utils/default.nix      | 5 ++++-
- 3 files changed, 12 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +  patches = [
+> +    # Pin built-in Maven plugins to avoid checksum variations on Maven updates
+> +    ./enforce-plugin-versions.patch
+> +    # Avoid building platform-dependent builds which embed their own JREs
+> +    ./platform-independent-only.patch
+> +  ];
+> +
+> +  mvnHash = "sha256-kemP2gDv1CYuaoK0fwzBxdLTusarPasf2jCDQj/HPYE=";
 
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
-index 933006554d86..ef0d80d4b65c 100644
---- a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
-@@ -4,6 +4,7 @@
-   pythonOlder,
-   hatchling,
-   opentelemetry-api,
-+  opentelemetry-instrumentation,
-   opentelemetry-sdk,
-   opentelemetry-test-utils,
-   prometheus-client,
-@@ -13,7 +14,9 @@
- buildPythonPackage {
-   inherit (opentelemetry-api) src;
-   pname = "opentelemetry-exporter-prometheus";
--  version = "0.44b0";
-+  # This package is in the same repository as `opentelemetry-api`,
-+  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
-+  version = opentelemetry-instrumentation.version;
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-diff --git a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
-index cadd60634ab2..f4001c4f13b6 100644
---- a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
-@@ -4,13 +4,16 @@
-   pythonOlder,
-   hatchling,
-   opentelemetry-api,
-+  opentelemetry-instrumentation,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage {
-   inherit (opentelemetry-api) src;
-   pname = "opentelemetry-semantic-conventions";
--  version = "0.44b0";
-+  # This package is in the same repository as `opentelemetry-api`,
-+  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
-+  version = opentelemetry-instrumentation.version;
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-diff --git a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-index 64cca503a407..b6af8dea4f4f 100644
---- a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-@@ -5,13 +5,16 @@
-   asgiref,
-   hatchling,
-   opentelemetry-api,
-+  opentelemetry-instrumentation,
-   opentelemetry-sdk,
- }:
- 
- buildPythonPackage {
-   inherit (opentelemetry-api) src;
-   pname = "opentelemetry-test-utils";
--  version = "0.44b0";
-+  # This package is in the same repository as `opentelemetry-api`,
-+  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
-+  version = opentelemetry-instrumentation.version;
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
+Putting this hash right after the `src`, makes future version bumps' diffs a bit smaller, and a bit easier to review.

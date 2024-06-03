@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stalwart-mail: do not use DynamicUser
-Date: Mon, 03 Jun 2024 15:38:15 +0000
-Message-ID: <315697.c2145534769@nixpkgs.nixlore.dev>
-In-Reply-To: <315697@nixpkgs.nixlore.dev>
-References: <315697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovy: 3.0.11 -> 4.0.21
+Date: Mon, 03 Jun 2024 16:39:15 +0000
+Message-ID: <315856.c2145666455@nixpkgs.nixlore.dev>
+In-Reply-To: <315856@nixpkgs.nixlore.dev>
+References: <315856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315697#issuecomment-2145534769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315856#issuecomment-2145666455
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could check mine recursive and if the first directory has the wrong permission, then change the permissions of everything. 
+Result of `nixpkgs-review pr 315856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A release note entry regardless of this is a good idea.
+  1 package built:
+
+- groovy

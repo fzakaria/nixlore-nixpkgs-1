@@ -1,28 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-grub: init at 1.0.0
-Date: Mon, 03 Jun 2024 19:52:46 +0000
-Message-ID: <316752.rc1624967829@nixpkgs.nixlore.dev>
-In-Reply-To: <316752.rc1624863027@nixpkgs.nixlore.dev>
-References: <316752@nixpkgs.nixlore.dev> <316752.rc1624863027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdr-j-fm: init at 3.16-unstable-2023-12-07
+Date: Mon, 03 Jun 2024 19:56:13 +0000
+Message-ID: <316852.rc1624971165@nixpkgs.nixlore.dev>
+In-Reply-To: <316852.rc1624924640@nixpkgs.nixlore.dev>
+References: <316852@nixpkgs.nixlore.dev> <316852.rc1624924640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752#discussion_r1624967829
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316852#discussion_r1624971165
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-grub/package.nix b/pkgs/by-name/ca/catppuccin-grub/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/applications/radio/sdr-j-fm/default.nix b/pkgs/applications/radio/sdr-j-fm/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +    hash = "sha256-/bSolCta8GCZ4lP0u5NVqYQ9Y3ZooYCNdTwORNvR7M0=";
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/
-> +    cp -r ${src}/src/catppuccin-${flavor}-grub-theme/* "$out/"
+> +  fftwFloat,
+> +  libsamplerate,
+> +  portaudio,
+> +  libusb1,
+> +  libsndfile,
+> +  airspy,
+> +  rtl-sdr,
+> +  sdrplay,
 
-Alright, never mind the `version` suggestions (though I still think `finalAttrs` is better practice).
-However, the `rec` `${src}` part should be removed
+> This package is `unfree`. One could consider to make it optional. (I have no strong opinion on this)
+
+Thanks for noticing this :) Apparently, the 3 dependencies `airspy`, `rtl-sdr` and `sdrplay` weren't really needed (I don't remember why I added them in the first place). So they are removed now.

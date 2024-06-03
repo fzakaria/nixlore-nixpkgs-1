@@ -1,16 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: 3.6.0 -> 3.7.0
-Date: Mon, 03 Jun 2024 17:52:47 +0000
-Message-ID: <316859.c2145797567@nixpkgs.nixlore.dev>
-In-Reply-To: <316859@nixpkgs.nixlore.dev>
-References: <316859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] pkcs11-provider: 0.3 -> 0.4
+Date: Mon, 03 Jun 2024 17:53:19 +0000
+Message-ID: <316980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316859#issuecomment-2145797567
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316980
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's a known flutter `3.22` issue that's biting some flutter apps.
-I'll keep this in draft until a new version is released that has a higher flutter version.
+Bot-based backport to `release-24.05`, triggered by a label in #315516.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316980
+base-commit: 88269ab3044128b7c2f4c7d68448b2fb50456870

@@ -1,61 +1,39 @@
-From: "berber" <git@zmberber.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nextcloudPackages: changed README.md
-Date: Mon, 03 Jun 2024 13:39:00 +0000
-Message-ID: <316913.patch.3c37d739630d@nixpkgs.nixlore.dev>
-In-Reply-To: <316913@nixpkgs.nixlore.dev>
-References: <316913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Mon, 03 Jun 2024 13:39:12 +0000
+Message-ID: <316647.rc1624480214@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.rc1623412306@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.rc1623412306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316913/commits/3c37d739630d079897af29bf759ab0962944d9d1
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1624480214
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/packages/README.md | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      runHook postInstall
+> +    '';
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation rec {
+> +  inherit pname version;
+> +
+> +  buildInputs = [ protege-build ];
 
-diff --git a/pkgs/servers/nextcloud/packages/README.md b/pkgs/servers/nextcloud/packages/README.md
-index 469b80ef694d..5d5a24d7a411 100644
---- a/pkgs/servers/nextcloud/packages/README.md
-+++ b/pkgs/servers/nextcloud/packages/README.md
-@@ -1,4 +1,16 @@
--= Adding apps =
-+## Updating apps
-+
-+To regenerate the nixpkgs nextcloudPackages set, run:
-+
-+```
-+./generate.sh
-+```
-+
-+After that you can commit and submit the changes in a pull request.
-+
-+## Adding apps
-+
-+**Before adding an app and making a pull request to nixpkgs, please first update as described above in a separate commit.**
- 
- To extend the nextcloudPackages set, add a new line to the corresponding json
- file with the id of the app:
-@@ -11,15 +23,17 @@ https://apps.nextcloud.com. The id corresponds to the last part in the app url,
- for example `breezedark` for the app with the url
- `https://apps.nextcloud.com/apps/breezedark`.
- 
--To regenerate the nixpkgs nextcloudPackages set, run:
-+Then regenerate the nixpkgs nextcloudPackages set by running:
- 
- ```
- ./generate.sh
- ```
- 
--After that you can commit and submit the changes.
-+**Make sure that in this update, only the app added to `nextcloud-apps.json` gets updated.**
-+
-+After that you can commit and submit the changes in a pull request.
- 
--= Usage with the Nextcloud module =
-+## Usage with the Nextcloud module
- 
- The apps will be available in the namespace `nextcloud25Packages.apps`.
- Using it together with the Nextcloud module could look like this:
+> You were clear, it's just that since the java compiler is different between the platforms, I suspect that the derivations won't get the same hash (which is based on their inputs).
+
+When I wrote it, I was thinking more of `optimise`d binary caches that de-duplicate based on content, and about future content-addressed derivations. This was based on the assumption that `javac`, not being a native compiler, would have produced identical bytecode irrespective of the "real" underlying platform.
+
+> How are you so sure that this protege-build is the same for all platforms?
+
+I performed some experiments, and it turns out that you were right: something creeps into the compiled jars and makes them different for, apparently, no reason. On the bright side, `optimise`d stores can properly detect duplication even with differing directory structures, so all JAR dependencies are correctly hard-linked.
+
+At this point, the only gain from the split derivation would be a reduced dependency set. I don't think it's worth it anymore. I will simplify the derivation and resubmit it shortly.
+
+Thank you!
+
+P. S. It would be very interesting to investigate the sources of impurity in Java bytecode, so that we can aim at reproducible Java programs in the future. I don't know if anyone has ever made some research in that direction, but I find it likely.

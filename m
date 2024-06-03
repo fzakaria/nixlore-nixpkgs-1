@@ -1,31 +1,34 @@
-From: "Franklin Delehelle" <franklin.delehelle@odena.eu>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: update the network list as supported by lighthouse 4.6.0
-Date: Mon, 03 Jun 2024 10:59:33 +0000
-Message-ID: <316875.patch.3b69d86481a4@nixpkgs.nixlore.dev>
-In-Reply-To: <316875@nixpkgs.nixlore.dev>
-References: <316875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
+Date: Mon, 03 Jun 2024 11:02:51 +0000
+Message-ID: <316862.rc1624230558@nixpkgs.nixlore.dev>
+In-Reply-To: <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
+References: <316862@nixpkgs.nixlore.dev> <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316875/commits/3b69d86481a4ae7afee53f25236dca7d17bc2f8f
-X-GitHub-Login: delehef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1624230558
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/blockchain/ethereum/lighthouse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -45,158 +47,262 @@ let
+> [...]
+> +    ```
+> +
+> +    :::
+> +
+> +    # Type
+> +
+> +    ```
+> +    isOption :: a -> bool
 
-diff --git a/nixos/modules/services/blockchain/ethereum/lighthouse.nix b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-index dcf56e187eae..c5b6b21a9d2b 100644
---- a/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-+++ b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-@@ -192,7 +192,7 @@ in {
-       };
- 
-       network = mkOption {
--        type = types.enum [ "mainnet" "prater" "goerli" "gnosis" "kiln" "ropsten" "sepolia" ];
-+        type = types.enum [ "mainnet" "prater" "goerli" "gnosis" "chiado" "sepolia" "holesky" ];
-         default = "mainnet";
-         description = ''
-           The network to connect to. Mainnet is the default ethereum network.
+`bool` is also a module system type; and Nix types don't have a standardized syntax yet.
+I'd suggest to differentiate them, because a _`types.bool` definition_ is not necessarily a valid boolean.
+
+```suggestion
+    isOption :: a -> Bool
+```
+
+This is also more consistent with the Haskell-inspired type syntax you're using.

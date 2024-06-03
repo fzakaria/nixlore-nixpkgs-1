@@ -1,53 +1,49 @@
-From: "emilylange" <git@emilylange.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcaddy: 0.4.1 -> 0.4.2
-Date: Mon, 03 Jun 2024 21:02:48 +0000
-Message-ID: <317023.patch.a8a98245f590@nixpkgs.nixlore.dev>
-In-Reply-To: <317023@nixpkgs.nixlore.dev>
-References: <317023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc/rl-2411: `zerocallusedregs` hardening flag enabled by default
+Date: Mon, 03 Jun 2024 21:03:52 +0000
+Message-ID: <317024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317023/commits/a8a98245f590da9a1345ee62726347dd5c4ad4ed
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317024
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/caddyserver/xcaddy/releases/tag/v0.4.2
+## Description of changes
 
-diff: https://github.com/caddyserver/xcaddy/compare/v0.4.1...v0.4.2
-(cherry picked from commit 5310815991865e35a06962d88ad8f7ddf605c414)
+Merged in #316761, should be mentioned in release notes.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/xc/xcaddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xc/xcaddy/package.nix b/pkgs/by-name/xc/xcaddy/package.nix
-index 69a531c70767..11faf60e3447 100644
---- a/pkgs/by-name/xc/xcaddy/package.nix
-+++ b/pkgs/by-name/xc/xcaddy/package.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "xcaddy";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   subPackages = [ "cmd/xcaddy" ];
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "caddyserver";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-xEPSRKrQC9hb+G9/rV9/k4btvZxXZkcsxmaxWcgl2fk=";
-+    hash = "sha256-4evqpkDb6/sduPuqRlnvvi/kS4H2zpYB8LB2PXmoopA=";
-   };
- 
-   patches = [
-@@ -24,7 +24,7 @@ buildGoModule rec {
-     "-X github.com/caddyserver/xcaddy/cmd.customVersion=v${version}"
-   ];
- 
--  vendorHash = "sha256-7yd/6h1DKw7X/1NbHtr2vbpyapF81HPmDm7O4oV5nlc=";
-+  vendorHash = "sha256-NoOEvvaD3oUejlFIe1s95SjL/YRsuCSHFElnxaweA/s=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/caddyserver/xcaddy";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317024
+base-commit: f2389281fb6f47beefa7a147ed94e857501001f8

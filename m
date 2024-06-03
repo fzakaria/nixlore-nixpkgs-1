@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlivePackages: fix symlimk creation condition
-Date: Mon, 03 Jun 2024 08:13:01 +0000
-Message-ID: <316763.c2144552190@nixpkgs.nixlore.dev>
-In-Reply-To: <316763@nixpkgs.nixlore.dev>
-References: <316763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/garage: fix replication 1.0 assertion
+Date: Mon, 03 Jun 2024 08:14:03 +0000
+Message-ID: <316836.merged.1717402443@nixpkgs.nixlore.dev>
+In-Reply-To: <316836@nixpkgs.nixlore.dev>
+References: <316836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763#issuecomment-2144552190
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316836
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, I’m not really sure. Perhaps running `nixpkgs-review pr` is good enough? Not much to test with packages that are simply symlinks to fonts aside from checking that dependent packages (e.g. iwona) still build.
+Merged into master as c149b8818b982d612f519c7e73449d355206a89a.

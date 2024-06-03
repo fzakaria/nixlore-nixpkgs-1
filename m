@@ -1,29 +1,27 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Mon, 03 Jun 2024 23:15:37 +0000
-Message-ID: <311198.rc1625151540@nixpkgs.nixlore.dev>
-In-Reply-To: <311198.rc1616412370@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev> <311198.rc1616412370@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jun 2024 23:23:29 +0000
+Message-ID: <311198.rc1625155386@nixpkgs.nixlore.dev>
+In-Reply-To: <311198.rc1623662664@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev> <311198.rc1623662664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1625151540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1625155386
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-> @@ -1,26 +1,27 @@
+> diff --git a/pkgs/development/python-modules/berkeleydb/default.nix b/pkgs/development/python-modules/berkeleydb/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> -, ghostscript
-> +  enableOSM ? true,
-> +  osm-gps-map,
-> +  glib-networking,
-> +  enableGraphviz ? true,
-> +  graphviz,
-> +  enableGhostscript ? true,
-> +  ghostscript,
+> +    BERKELEYDB_LIBDIR = "${lib.getLib pkgs.db}/lib";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Python bindings for Oracle Berkeley DB";
+> +    homepage = "https://www.jcea.es/programacion/pybsddb.htm";
+> +    license = with licenses; [ bsd3 ];
+> +    maintainers = [ ];
 
-I don't understand why or the reasoning behind your comment @SuperSandro2000 
-
-Are formatting commits forbidden?
+I will update this sorry, I forgot to do so.

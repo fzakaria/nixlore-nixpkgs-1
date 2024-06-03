@@ -1,47 +1,115 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix all obviously wrong mkEnableOptions
-Date: Mon, 03 Jun 2024 11:21:02 +0000
-Message-ID: <316879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix all obviously wrong mkEnableOptions
+Date: Mon, 03 Jun 2024 11:21:03 +0000
+Message-ID: <316879.patch.41452802cb03@nixpkgs.nixlore.dev>
+In-Reply-To: <316879@nixpkgs.nixlore.dev>
+References: <316879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316879/commits/41452802cb03853e797d0ecc3621cb71bf0be21f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/handheld-daemon.nix  | 2 +-
+ nixos/modules/services/networking/tailscale-auth.nix | 2 +-
+ nixos/modules/services/video/photonvision.nix        | 2 +-
+ nixos/modules/services/web-apps/slskd.nix            | 2 +-
+ nixos/modules/virtualisation/lxd-agent.nix           | 2 +-
+ pkgs/by-name/lo/local-ai/module.nix                  | 2 +-
+ pkgs/misc/cups/drivers/samsung/1.00.36/module.nix    | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316879
-base-commit: 5a64d9a24256a28a9d6b4639845217b635fd21c2
+diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
+index 6c9d5aa3e22c..a5ba1856d015 100644
+--- a/nixos/modules/services/hardware/handheld-daemon.nix
++++ b/nixos/modules/services/hardware/handheld-daemon.nix
+@@ -8,7 +8,7 @@ with lib; let
+ in
+ {
+   options.services.handheld-daemon = {
+-    enable = mkEnableOption "Enable Handheld Daemon";
++    enable = mkEnableOption "Handheld Daemon";
+     package = mkPackageOption pkgs "handheld-daemon" { };
+ 
+     user = mkOption {
+diff --git a/nixos/modules/services/networking/tailscale-auth.nix b/nixos/modules/services/networking/tailscale-auth.nix
+index c3a515212e78..f21d1f108911 100644
+--- a/nixos/modules/services/networking/tailscale-auth.nix
++++ b/nixos/modules/services/networking/tailscale-auth.nix
+@@ -14,7 +14,7 @@ let
+ in
+ {
+   options.services.tailscaleAuth = {
+-    enable = mkEnableOption "Enable tailscale.nginx-auth, to authenticate users via tailscale.";
++    enable = mkEnableOption "tailscale.nginx-auth, to authenticate users via tailscale";
+ 
+     package = mkPackageOption pkgs "tailscale-nginx-auth" {};
+ 
+diff --git a/nixos/modules/services/video/photonvision.nix b/nixos/modules/services/video/photonvision.nix
+index d4568258db7d..e2b27b3cc410 100644
+--- a/nixos/modules/services/video/photonvision.nix
++++ b/nixos/modules/services/video/photonvision.nix
+@@ -6,7 +6,7 @@ in
+ {
+   options = {
+     services.photonvision = {
+-      enable = lib.mkEnableOption "Enable PhotonVision";
++      enable = lib.mkEnableOption "PhotonVision";
+ 
+       package = lib.mkPackageOption pkgs "photonvision" {};
+ 
+diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
+index 15a5fd1177ad..6254fe294eee 100644
+--- a/nixos/modules/services/web-apps/slskd.nix
++++ b/nixos/modules/services/web-apps/slskd.nix
+@@ -5,7 +5,7 @@ let
+   defaultUser = "slskd";
+ in {
+   options.services.slskd = with lib; with types; {
+-    enable = mkEnableOption "enable slskd";
++    enable = mkEnableOption "slskd";
+ 
+     package = mkPackageOptionMD pkgs "slskd" { };
+ 
+diff --git a/nixos/modules/virtualisation/lxd-agent.nix b/nixos/modules/virtualisation/lxd-agent.nix
+index 8d536e18a34e..d31937147848 100644
+--- a/nixos/modules/virtualisation/lxd-agent.nix
++++ b/nixos/modules/virtualisation/lxd-agent.nix
+@@ -50,7 +50,7 @@ in {
+   };
+ 
+   options = {
+-    virtualisation.lxd.agent.enable = lib.mkEnableOption "Enable LXD agent";
++    virtualisation.lxd.agent.enable = lib.mkEnableOption "LXD agent";
+   };
+ 
+   config = lib.mkIf cfg.enable {
+diff --git a/pkgs/by-name/lo/local-ai/module.nix b/pkgs/by-name/lo/local-ai/module.nix
+index 70f486b43b1a..e26a3637820f 100644
+--- a/pkgs/by-name/lo/local-ai/module.nix
++++ b/pkgs/by-name/lo/local-ai/module.nix
+@@ -5,7 +5,7 @@ let
+ in
+ {
+   options.services.local-ai = {
+-    enable = lib.mkEnableOption "Enable service";
++    enable = lib.mkEnableOption "local-ai";
+ 
+     package = lib.mkPackageOption pkgs "local-ai" { };
+ 
+diff --git a/pkgs/misc/cups/drivers/samsung/1.00.36/module.nix b/pkgs/misc/cups/drivers/samsung/1.00.36/module.nix
+index e98da9de2b60..3cf7c62c4e72 100644
+--- a/pkgs/misc/cups/drivers/samsung/1.00.36/module.nix
++++ b/pkgs/misc/cups/drivers/samsung/1.00.36/module.nix
+@@ -22,7 +22,7 @@ let
+ in {
+   options = {
+     services.samsung-unified-linux-driver_1_00_36 = {
+-      enable = mkEnableOption "enable samsung-unified-linux-driver_1_00_36";
++      enable = mkEnableOption "samsung-unified-linux-driver_1_00_36";
+     };
+   };
+   config = mkIf cfg.enable {

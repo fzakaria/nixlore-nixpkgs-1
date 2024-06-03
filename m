@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jan: 0.4.14 -> 0.5.0
-Date: Mon, 03 Jun 2024 18:14:32 +0000
-Message-ID: <316982.c2145835283@nixpkgs.nixlore.dev>
-In-Reply-To: <316982@nixpkgs.nixlore.dev>
-References: <316982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-grub: init at 1.0.0
+Date: Mon, 03 Jun 2024 18:16:39 +0000
+Message-ID: <316752.rc1624871056@nixpkgs.nixlore.dev>
+In-Reply-To: <316752.rc1624863027@nixpkgs.nixlore.dev>
+References: <316752@nixpkgs.nixlore.dev> <316752.rc1624863027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316982#issuecomment-2145835283
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752#discussion_r1624871056
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixup description
+> diff --git a/pkgs/by-name/ca/catppuccin-grub/package.nix b/pkgs/by-name/ca/catppuccin-grub/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-/bSolCta8GCZ4lP0u5NVqYQ9Y3ZooYCNdTwORNvR7M0=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/
+> +    cp -r ${src}/src/catppuccin-${flavor}-grub-theme/* "$out/"
+
+if your suggesting this then, we can just remove the `rec` from here https://github.com/NixOS/nixpkgs/pull/316752#discussion_r1624862460

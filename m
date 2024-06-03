@@ -1,21 +1,36 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otree: init at 0.2.0
-Date: Mon, 03 Jun 2024 11:18:33 +0000
-Message-ID: <316252.r2093531261@nixpkgs.nixlore.dev>
-In-Reply-To: <316252@nixpkgs.nixlore.dev>
-References: <316252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_networkmanager:_1.46.0_=E2=86=92_1.48.0?=
+Date: Mon, 03 Jun 2024 11:21:28 +0000
+Message-ID: <316417.r2093547724@nixpkgs.nixlore.dev>
+In-Reply-To: <316417@nixpkgs.nixlore.dev>
+References: <316417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252#pullrequestreview-2093531261
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316417#pullrequestreview-2093547724
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks for this, @0x61nas! 😃 👍 
+deployed to a variety of machines, covering the following scenarios:
+- ethernet + wifi desktop
+- wifi-only laptop
+- wifi + cellular modem (pinephone)
+- ethernet-only headless server
 
-Please find below a few comments and suggestions, mainly to add support for building on darwin.
+my relevant networking config is
+```nix
+systemd.network.enable = true;
+networking.useNetworkd = true;
+networking.networkmanager.enable = true;
+```
 
-Is there any way we could remove the dependency on git for building? Upstream seems to offer [`BUILD_OTREE_WITH_GIT_INFO`](https://github.com/fioncat/otree/blob/main/build.rs#L75) and [`CARGO_PKG_VERSION`](https://github.com/fioncat/otree/blob/main/build.rs#L81) could those be helpful here?
+the server uses `networking.networkmanager.settings.main.dns = "systemd-resolved"`, while the others set that to `"none"` and manage their own DNS with custom `NetworkManager-dispatcher` scripts. each host also has various wireguard tunnels configured via `systemd.network` -- not NetworkManager's responsibility, rather good to see it's not interfering with them :)
+
+i mention all that because there are a _lot_ of interactions in this area. i didn't test any desktop interactions beyond sway + nmcli + firefox/epiphany, but i wouldn't be concerned there so long as everything compiles.
+
+also, if you'd like to test NM next time without having to recompile everything take a look at [this PR](https://github.com/NixOS/nixpkgs/pull/316824) :)
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

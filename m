@@ -1,25 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
-Date: Mon, 03 Jun 2024 03:58:44 +0000
-Message-ID: <315827.rc1623757627@nixpkgs.nixlore.dev>
-In-Reply-To: <315827.rc1623642572@nixpkgs.nixlore.dev>
-References: <315827@nixpkgs.nixlore.dev> <315827.rc1623642572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fantomas: 6.3.4 -> 6.3.7
+Date: Mon, 03 Jun 2024 09:02:50 +0000
+Message-ID: <315882.merged.1717405370@nixpkgs.nixlore.dev>
+In-Reply-To: <315882@nixpkgs.nixlore.dev>
+References: <315882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1623757627
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315882
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
-> @@ -1,8 +1,8 @@
->  {
->    lib,
->    pkgs,
-> -  xwayland ? true,
-> -  wlr-portal ? true,
-> +  enable-xwayland ? true,
-> +  enable-wlr-portal ? true,
-
-Done in https://github.com/NixOS/nixpkgs/pull/315827/commits/de777188870259d3a1633a41dad963cc19bee6a1
+Merged into master as 17228842f82dd10f17ccc76203fce06ae150acb5.

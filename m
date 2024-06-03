@@ -1,40 +1,36 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] renode-dts2repl: 0-unstable-2024-05-29 -> 0-unstable-2024-05-31
-Date: Mon, 03 Jun 2024 16:41:42 +0000
-Message-ID: <316962.patch.5a89767c33b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] renode-unstable: 1.15.0+20240517gitf683c4f59 -> 1.15.0+20240603gitf830e6345
+Date: Mon, 03 Jun 2024 16:41:43 +0000
+Message-ID: <316962.patch.6659fa37f92c@nixpkgs.nixlore.dev>
 In-Reply-To: <316962@nixpkgs.nixlore.dev>
 References: <316962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316962/commits/5a89767c33b163ebfe182aed5d111ff5318c515d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316962/commits/6659fa37f92c35974ef264a78816122032078229
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index cf5ac9d30e62..f3f07f22cf50 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+index eec3d309c4ea..2c193aad4114 100644
+--- a/pkgs/by-name/re/renode-unstable/package.nix
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -5,11 +5,11 @@
  
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "0-unstable-2024-05-29";
-+  version = "0-unstable-2024-05-31";
-   pyproject = true;
+ renode.overrideAttrs (finalAttrs: _: {
+   pname = "renode-unstable";
+-  version = "1.15.0+20240517gitf683c4f59";
++  version = "1.15.0+20240603gitf830e6345";
  
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "ed137a21c1d18272a16d6801de1029d183ab11c8";
--    hash = "sha256-SbWRgTz/zxLcM+Zr0IW4gZTspumFSDA9FcfOwAGOeUI=";
-+    rev = "fadea1fb13d562e52de95d3f2724c4110bb258d0";
-+    hash = "sha256-Jbog3YgaoTUEdb1G9eS9SAhlbQRITS2jSsp0yeTHdnI=";
+   src = fetchurl {
+     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
+-    hash = "sha256-fbGzh2vBKmtLbji8FunbNmbONZdFpJ/r6VUEO8odUec=";
++    hash = "sha256-4DV5dYnT7oZl/i7k3g6ydXxIRt4+z/jLZAB7c6JDgO4=";
    };
  
-   nativeBuildInputs = [
+   passthru.updateScript =

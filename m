@@ -1,30 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.py-slvs: init at 1.0.6
-Date: Mon, 03 Jun 2024 13:01:51 +0000
-Message-ID: <316751.rc1624422966@nixpkgs.nixlore.dev>
-In-Reply-To: <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
-References: <316751@nixpkgs.nixlore.dev> <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dediprog-sf100: init at 1.14.20.x
+Date: Mon, 03 Jun 2024 13:02:31 +0000
+Message-ID: <316718.rc1624423915@nixpkgs.nixlore.dev>
+In-Reply-To: <316718.rc1624362042@nixpkgs.nixlore.dev>
+References: <316718@nixpkgs.nixlore.dev> <316718.rc1624362042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751#discussion_r1624422966
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316718#discussion_r1624423915
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/by-name/de/dediprog-sf100/package.nix b/pkgs/by-name/de/dediprog-sf100/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  swig,
-> +  cmake,
-> +  ninja,
-> +  setuptools,
-> +  scikit-build,
-> +  maintainers,
+> +  src = fetchFromGitHub {
+> +    owner = "DediProgSW";
+> +    repo = "SF100Linux";
+> +    rev = "V${version}";
+> +    hash = "sha256-hQvBZIwaWEC41vj2flaekIUP9Fwtj/JPi3XwRxfUbD0=";
+> +  };
+> +
+> +  buildInputs = [ libusb ];
 
-```suggestion
-```
-
-`maintainers` comes from `lib`, not `pkgs`. Instead, we use `lib.maintainers` below.
+Sounds good, as libusb1 is the currently used version.

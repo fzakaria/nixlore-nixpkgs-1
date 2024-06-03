@@ -1,47 +1,60 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd/boot: Convert sleep.extraConfig to freeform type (RFC42)
-Date: Mon, 03 Jun 2024 09:10:14 +0000
-Message-ID: <316842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd/boot: Convert sleep.extraConfig to freeform type (RFC42)
+Date: Mon, 03 Jun 2024 09:10:15 +0000
+Message-ID: <316842.patch.c28319bdf5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <316842@nixpkgs.nixlore.dev>
+References: <316842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316842/commits/c28319bdf5ef840302a18c32b17fd931e63012ce
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ nixos/modules/system/boot/systemd.nix         | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316842
-base-commit: 17228842f82dd10f17ccc76203fce06ae150acb5
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 28264b0b3429..beccb36e198e 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -46,3 +46,5 @@
+ - To facilitate dependency injection, the `imgui` package now builds a static archive using vcpkg' CMake rules.
+   The derivation now installs "impl" headers selectively instead of by a wildcard.
+   Use `imgui.src` if you just want to access the unpacked sources.
++
++- The option `systemd.sleep.extraConfig` is now deprecated and converted to the freeform type option named `systemd.sleep.settings` according to RFC42.
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index c82924763d5e..5c24652feee9 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -348,7 +348,26 @@ in
+       description = ''
+         Extra config options for systemd sleep state logic.
+         See {manpage}`sleep.conf.d(5)` man page for available options.
++
++        **Note**: Please pass structured settings via {option}`sleep.settings`
++        instead, this option will get deprecated in the future.
++      '';
++    };
++
++    sleep.settings = mkOption {
++      type = types.submodule {
++        freeformType = format.type;
++      };
++      default = {};
++      example = literalExpression ''
++        {
++          HibernateDelaySec = "1h";
++        }
+       '';
++      description = lib.mdDoc ''
++        Extra config options for systemd sleep state logic.
++        See {manpage}`sleep.conf.d(5)` man page for available options.
++      ''  ;
+     };
+ 
+     additionalUpstreamSystemUnits = mkOption {

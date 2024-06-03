@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] kube-state-metrics: init at 2.12.0
-Date: Mon, 03 Jun 2024 08:44:25 +0000
-Message-ID: <315345.c2144629782@nixpkgs.nixlore.dev>
-In-Reply-To: <315345@nixpkgs.nixlore.dev>
-References: <315345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] haskellPackages.chs-cabal: downgrade to 0.1.1.1 to fix build
+Date: Mon, 03 Jun 2024 08:47:17 +0000
+Message-ID: <315302.c2144635892@nixpkgs.nixlore.dev>
+In-Reply-To: <315302@nixpkgs.nixlore.dev>
+References: <315302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315345#issuecomment-2144629782
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315302#issuecomment-2144635892
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1710
+@ncfavier  Is there anything left to do to backport https://github.com/NixOS/nixpkgs/pull/313661 into nixos-24.05 ?

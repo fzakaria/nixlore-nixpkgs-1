@@ -1,15 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
-Date: Mon, 03 Jun 2024 21:01:59 +0000
-Message-ID: <316076.merged.1717448519@nixpkgs.nixlore.dev>
-In-Reply-To: <316076@nixpkgs.nixlore.dev>
-References: <316076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
+Date: Mon, 03 Jun 2024 22:16:52 +0000
+Message-ID: <316110.c2146220392@nixpkgs.nixlore.dev>
+In-Reply-To: <316110@nixpkgs.nixlore.dev>
+References: <316110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#issuecomment-2146220392
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dedd8ebbe9fd453389940042115e58733b8c210d.
+Result of `nixpkgs-review pr 316110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- python311Packages.scheduler
+- python311Packages.scheduler.dist
+- python311Packages.sqlalchemy-cockroachdb
+- python311Packages.sqlalchemy-cockroachdb.dist
+- python312Packages.scheduler
+- python312Packages.scheduler.dist
+- python312Packages.sqlalchemy-cockroachdb
+- python312Packages.sqlalchemy-cockroachdb.dist
+- spoolman
+- spoolman-frontend
+- spoolman.dist

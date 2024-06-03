@@ -1,19 +1,15 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] homebank: 5.8 -> 5.8.1
-Date: Mon, 03 Jun 2024 20:49:28 +0000
-Message-ID: <316973.r2094828424@nixpkgs.nixlore.dev>
-In-Reply-To: <316973@nixpkgs.nixlore.dev>
-References: <316973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: promote `zerocallusedregs` to `defaultHardeningFlags`
+Date: Mon, 03 Jun 2024 20:50:00 +0000
+Message-ID: <316761.c2146098874@nixpkgs.nixlore.dev>
+In-Reply-To: <316761@nixpkgs.nixlore.dev>
+References: <316761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316973#pullrequestreview-2094828424
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316761#issuecomment-2146098874
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good
-
-Reviewed-by: frlan <frlan@users.noreply.github.com>
+Yes, good call - I'll also update the release notes..

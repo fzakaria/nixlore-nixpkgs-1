@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jan: 0.4.14 -> 0.5.0
-Date: Mon, 03 Jun 2024 17:58:05 +0000
-Message-ID: <316982.patch.500618d21f6d@nixpkgs.nixlore.dev>
-In-Reply-To: <316982@nixpkgs.nixlore.dev>
-References: <316982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algolia-cli: 1.6.10 -> 1.6.11
+Date: Mon, 03 Jun 2024 17:58:12 +0000
+Message-ID: <316715.r2094532039@nixpkgs.nixlore.dev>
+In-Reply-To: <316715@nixpkgs.nixlore.dev>
+References: <316715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316982/commits/500618d21f6d44651e5a06a9ae1696840a3da078
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316715#pullrequestreview-2094532039
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index faa0c19d4ae5..31452d3e9b45 100644
---- a/pkgs/by-name/ja/jan/package.nix
-+++ b/pkgs/by-name/ja/jan/package.nix
-@@ -5,10 +5,10 @@
- 
- let
-   pname = "jan";
--  version = "0.4.14";
-+  version = "0.5.0";
-   src = fetchurl {
-     url = "https://github.com/janhq/jan/releases/download/v${version}/jan-linux-x86_64-${version}.AppImage";
--    hash = "sha256-nqTvLZ0upNI82R4QaHTKaGQLVC3eHMVEHoOZ4JvXR1E=";
-+    hash = "sha256-yU2J9RctID/n0INAFyHbdbaHvWJm1384p1Za3MCJuL0=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

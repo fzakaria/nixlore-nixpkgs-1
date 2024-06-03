@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 3.6.0 -> 3.6.1
-Date: Mon, 03 Jun 2024 18:05:47 +0000
-Message-ID: <316748.merged.1717437947@nixpkgs.nixlore.dev>
-In-Reply-To: <316748@nixpkgs.nixlore.dev>
-References: <316748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems.riscv-multiplatform: linux-kernel config improvements
+Date: Mon, 03 Jun 2024 18:05:58 +0000
+Message-ID: <316724.c2145820983@nixpkgs.nixlore.dev>
+In-Reply-To: <316724@nixpkgs.nixlore.dev>
+References: <316724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316748
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316724#issuecomment-2145820983
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a253f3169622f9f7a0f9a267df8a16d1fc26337.
+Unfortunately not. We should create a platform maintainer group :)

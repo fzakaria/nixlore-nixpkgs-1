@@ -1,42 +1,61 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudaPackages: fix an annoying warning caused by alias
-Date: Mon, 03 Jun 2024 10:27:59 +0000
-Message-ID: <316866.patch.876857f17d59@nixpkgs.nixlore.dev>
-In-Reply-To: <316866@nixpkgs.nixlore.dev>
-References: <316866@nixpkgs.nixlore.dev>
+Subject: lua doesn't propagate its propagatedBuildInputs
+Date: Mon, 03 Jun 2024 10:28:43 +0000
+Message-ID: <316867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316866/commits/876857f17d59b3a0541a1aaea0a103a7da451180
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316867
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae5074ef871e2c249b2421272d7959d59c8a5e6d)
----
- pkgs/development/cuda-modules/cuda/extension.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### Describe the bug
+while working on https://github.com/NixOS/nixpkgs/pull/315735/, `luafilesystem` was not accessible even though it's a propagatedBuildInput of penlight.
+Looking at lua hooks, it's clear we dont care about propagated-build-inputs.
 
-diff --git a/pkgs/development/cuda-modules/cuda/extension.nix b/pkgs/development/cuda-modules/cuda/extension.nix
-index 5b87a3df0959..f39171e88874 100644
---- a/pkgs/development/cuda-modules/cuda/extension.nix
-+++ b/pkgs/development/cuda-modules/cuda/extension.nix
-@@ -53,6 +53,10 @@ let
-       redistribRelease = redistribManifest.${pname};
-       featureRelease = featureManifest.${pname};
-       drv =
-+        let
-+          # get `autoAddDriverRunpath` from pkgs instead of cudaPackages' alias to avoid warning
-+          inherit (callPackage ({ pkgs }: pkgs) { }) autoAddDriverRunpath;
-+        in
-         (callPackage ../generic-builders/manifest.nix {
-           # We pass the whole release to the builder because it has logic to handle
-           # the case we're trying to build on an unsupported platform.
-@@ -61,6 +65,7 @@ let
-             redistName
-             redistribRelease
-             featureRelease
-+            autoAddDriverRunpath
-             ;
-         }).overrideAttrs
-           (prevAttrs: {
+This might not be enough to solve neovim plugin dependency (I think neovim needs to be wrapped with LUA_PATH / LUA_CPATH) but it will make the issue more tractable (for this kind of problems e.g. https://github.com/NixOS/nixpkgs/issues/306367 )
+
+### Steps To Reproduce
+
+running this on the neotest branch
+```
+with import ./. {};
+pkgs.mkShell {
+  name = "test";
+  buildInputs = with pkgs; [
+    lua
+    # lua.pkgs.penlight
+    lua.pkgs.neotest
+  ];
+  shellHook = ''
+    echo "LUA_PATH=''$LUA_PATH"
+    '';
+}
+```
+### Expected behavior
+Pulling penlight should make luafilesystem available
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I am hoping to fix this week in staging.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316867

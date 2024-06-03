@@ -1,63 +1,73 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "luksfarris" <luksfarris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
-Date: Mon, 03 Jun 2024 12:30:41 +0000
-Message-ID: <316862.rc1624378519@nixpkgs.nixlore.dev>
-In-Reply-To: <316862.rc1624249768@nixpkgs.nixlore.dev>
-References: <316862@nixpkgs.nixlore.dev> <316862.rc1624249768@nixpkgs.nixlore.dev>
+Subject: Package ulauncher missing python dependency
+Date: Mon, 03 Jun 2024 12:37:13 +0000
+Message-ID: <316898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1624378519
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316898
+X-GitHub-Login: luksfarris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -243,6 +361,35 @@ rec {
-> [...]
-> +    : location of the option in the configuration as a list of strings.
-> +
-> +      e.g. ["boot" "loader "grub" "enable"]
-> +
-> +    `defs`
-> +    : list of definition values and locations.
-> +
-> +      e.g. [ { file = "/foo.nix"; value = 1; } { file = "/bar.nix"; value = 2 } ]
+### Describe the bug
 
-I'd not move the documentation that is for this function into another place can we view it as a low level documentation? Maybe some Disclaimer: 
+When using the package `ulauncher`, some extensions (like https://github.com/zakuciael/ulauncher-jetbrains-reloaded) require the python package `semver`. When running without it, I get the error `ModuleNotFoundError: No module named 'semver'`
 
-> This function is used as the default merge behavior in mkOptionType you should usually not need to use it yourself.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add package `ulauncher`
+2. Run with `ulauncher -v --dev`
+3. Install plugin https://github.com/zakuciael/ulauncher-jetbrains-reloaded
+4. Exit and run again with `ulauncher -v --dev`
+5. Extension crashes and log report errors
 
-Currently most people see the following and i've not touched anything there.
+### Expected behavior
 
-```nix 
-# lib/types.nix
-  /**
-  
-  */
-  mkOptionType =
-    {
-    ...
-    , # Merge a list of definitions together into a single value.
-      # This function is called with two arguments: the location of
-      # the option in the configuration as a list of strings
-      # (e.g. ["boot" "loader "grub" "enable"]), and a list of
-      # definition values and locations (e.g. [ { file = "/foo.nix";
-      # value = 1; } { file = "/bar.nix"; value = 2 } ]).
-      merge ? mergeDefaultOption
+The extension doesn't crash
+
+### Screenshots
+```console
+Traceback (most recent call last):
+  File "/home/farris/.local/share/ulauncher/extensions/com.github.zakuciael.ulauncher-jetbrains-reloaded/main.py", line 8, in <module>
+    import semver
+ModuleNotFoundError: No module named 'semver'
+2024-06-03 14:31:12,961 | ERROR | ulauncher.api.server.ExtensionRunner: _run_process() | Extension "com.github.zakuciael.ulauncher-jetbrains-reloaded" was terminated with code 1
 ```
+### Notify maintainers
 
-Since `mergeDefaultOption` is the default  merge function we should describe its behavior here.
-And we should describe the interface at the `mkOptionType` level. (Also place a link pointing here that explains the default merge behavior)
+@aaronjanse @SebTM
 
-I'll also refactor the `/lib/types.nix` at a later point, so this comes together nicely.
+### Metadata
 
-
-Maybe I should add a concrete usage example:
-
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+these 6 paths will be fetched (0.75 MiB download, 10.20 MiB unpacked):
+  /nix/store/xx7x1dwybpssfhq8yikvzz38bh3yrq97-file-5.45
+  /nix/store/4i0j14zymvlngyyhq2254f4g9m9my98y-gnu-config-2024-01-01
+  /nix/store/cdzpn0rdq810aknww3w9fy3wmw9ixr66-gnumake-4.4.1
+  /nix/store/nbad47q0m0m9c5xid7zh05hiknwircbp-patchelf-0.15.0
+  /nix/store/xfhkjnpqjwlf6hlk1ysmq3aaq80f3bjj-stdenv-linux
+  /nix/store/bq6xbl9cq6hkcn65mz2fzc2k38xiv87h-update-autotools-gnu-config-scripts-hook
+copying path '/nix/store/4i0j14zymvlngyyhq2254f4g9m9my98y-gnu-config-2024-01-01' from 'https://cache.nixos.org'...
+copying path '/nix/store/xx7x1dwybpssfhq8yikvzz38bh3yrq97-file-5.45' from 'https://cache.nixos.org'...
+copying path '/nix/store/cdzpn0rdq810aknww3w9fy3wmw9ixr66-gnumake-4.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/nbad47q0m0m9c5xid7zh05hiknwircbp-patchelf-0.15.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/bq6xbl9cq6hkcn65mz2fzc2k38xiv87h-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/xfhkjnpqjwlf6hlk1ysmq3aaq80f3bjj-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32, NixOS, 24.11 (Vicuña), 24.11.20240527.9ca3f64`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/b2xy0gk6sd3fc8zamarfzach5f3wpkvi-source`
 ```
-    myType = mkOptionType {
-      name = "myType";
-      merge = mergeDefaultOption;
-    };
-```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316898

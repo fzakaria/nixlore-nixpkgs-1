@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.29.0 -> 4.32.1
-Date: Mon, 03 Jun 2024 13:27:24 +0000
-Message-ID: <316222.merged.1717421244@nixpkgs.nixlore.dev>
-In-Reply-To: <316222@nixpkgs.nixlore.dev>
-References: <316222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: init at 0.25.1
+Date: Mon, 03 Jun 2024 13:29:51 +0000
+Message-ID: <316452.r2093884550@nixpkgs.nixlore.dev>
+In-Reply-To: <316452@nixpkgs.nixlore.dev>
+References: <316452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316222
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316452#pullrequestreview-2093884550
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff7e4d6bc6e264976262ac1ba37ae8f419f4e166.
+Approved.
+
+Thanks!
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

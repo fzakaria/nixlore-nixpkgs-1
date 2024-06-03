@@ -1,29 +1,17 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.k5test: works on darwin
-Date: Mon, 03 Jun 2024 00:33:10 +0000
-Message-ID: <316773.patch.1ecfccd265c8@nixpkgs.nixlore.dev>
-In-Reply-To: <316773@nixpkgs.nixlore.dev>
-References: <316773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-sensors-plugin: Enable xnvctrl by default
+Date: Mon, 03 Jun 2024 00:34:16 +0000
+Message-ID: <316744.c2144085614@nixpkgs.nixlore.dev>
+In-Reply-To: <316744@nixpkgs.nixlore.dev>
+References: <316744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316773/commits/1ecfccd265c868c79792d87916a1b391a5ee125e
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316744#issuecomment-2144085614
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/k5test/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+I don't think we want to expose a new attribute for every package option. I am looking at [how libXNVCtrl is built](https://github.com/NixOS/nixpkgs/blob/0fc0a545f5efbc7dbc3bbd6a2ec8280bff01d73e/pkgs/os-specific/linux/nvidia-x11/settings.nix#L33) and [what license is used for libXNVCtrl](https://github.com/NVIDIA/nvidia-settings/commit/edcf9edad9f52f9b10e63d4480bbe88b22dde884) and I think you can just unconditionally enable this, without even adding an option for it. You can see [`monitor`](https://hydra.nixos.org/job/nixpkgs/trunk/monitor.x86_64-linux) for example which also uses libXNVCtrl, builds fine on hydra.
 
-diff --git a/pkgs/development/python-modules/k5test/default.nix b/pkgs/development/python-modules/k5test/default.nix
-index 3a6c340e00a7..a7366d3851fb 100644
---- a/pkgs/development/python-modules/k5test/default.nix
-+++ b/pkgs/development/python-modules/k5test/default.nix
-@@ -44,6 +44,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/pythongssapi/k5test/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
--    broken = stdenv.isDarwin;
-   };
- }
+[Debian packaging](https://salsa.debian.org/xfce-team/goodies/xfce4-sensors-plugin/-/blob/36fe28380813d5f890e8614f8dfaf52f9683bbc9/debian/rules#L14) also have this enabled unconditionally.

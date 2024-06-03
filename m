@@ -1,15 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.incus (Version 6.1) -- Stopped virtual machines show 'ERROR'
-Date: Sun, 02 Jun 2024 23:23:09 +0000
-Message-ID: <311525.closed.1717370589@nixpkgs.nixlore.dev>
-In-Reply-To: <311525@nixpkgs.nixlore.dev>
-References: <311525@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Mon, 03 Jun 2024 20:23:14 +0000
+Message-ID: <311198.rc1625008286@nixpkgs.nixlore.dev>
+In-Reply-To: <311198.rc1623662732@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev> <311198.rc1623662732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311525
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1625008286
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/berkeleydb/default.nix b/pkgs/development/python-modules/berkeleydb/default.nix
+> @@ -21,8 +22,6 @@ buildPythonPackage rec {
+>      setuptools
+>    ];
+>  
+> -  buildInputs = [ pkgs.db ];
+
+It was intended to be removed as @TomaSajt did recommend previously, please read the history of this PR.

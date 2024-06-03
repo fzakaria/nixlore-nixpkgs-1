@@ -1,25 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.opentelemetry: fix version
-Date: Mon, 03 Jun 2024 18:37:35 +0000
-Message-ID: <316957.rc1624891522@nixpkgs.nixlore.dev>
-In-Reply-To: <316957.rc1624889200@nixpkgs.nixlore.dev>
-References: <316957@nixpkgs.nixlore.dev> <316957.rc1624889200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-24.05] fcitx5: 5.1.9 -> 5.1.10
+Date: Mon, 03 Jun 2024 18:38:27 +0000
+Message-ID: <316831.merged.1717439907@nixpkgs.nixlore.dev>
+In-Reply-To: <316831@nixpkgs.nixlore.dev>
+References: <316831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316957#discussion_r1624891522
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316831
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
-> @@ -13,7 +14,7 @@
->  buildPythonPackage {
->    inherit (opentelemetry-api) src;
->    pname = "opentelemetry-exporter-prometheus";
-> -  version = "0.44b0";
-> +  version = opentelemetry-instrumentation.version;
-
-Oh I see now that you're saying these are different for some reason.
-
-Can you instead add a comment explaining this surprising effect to each location so that someone like me doesn't come and "fix" it?
+Merged into release-24.05 as c046b651e5d7cdb0c30627defd7131cd4858b478.

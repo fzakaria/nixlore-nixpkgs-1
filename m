@@ -1,50 +1,61 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hn-text: init at 0.1.4
-Date: Mon, 03 Jun 2024 11:31:03 +0000
-Message-ID: <316883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hn-text: init at 0.1.4
+Date: Mon, 03 Jun 2024 11:31:04 +0000
+Message-ID: <316883.patch.069a42726adc@nixpkgs.nixlore.dev>
+In-Reply-To: <316883@nixpkgs.nixlore.dev>
+References: <316883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316883/commits/069a42726adccb2a72ba7900aa9a4525bfd85e21
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A text-first HN client
-https://github.com/piqoni/hn-text
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Zebreus <zebreus@zebre.us>
 ---
+ pkgs/by-name/hn/hn-text/package.nix | 35 +++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/hn/hn-text/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316883
-base-commit: 7ce0c7abf814852a2e2831da198e1b44dac7c54f
+diff --git a/pkgs/by-name/hn/hn-text/package.nix b/pkgs/by-name/hn/hn-text/package.nix
+new file mode 100644
+index 000000000000..e07f31a34230
+--- /dev/null
++++ b/pkgs/by-name/hn/hn-text/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "hn-text";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "piqoni";
++    repo = "hn-text";
++    rev = "v${version}";
++    hash = "sha256-YoPdYuNlWrLITyd2XeCOeGy70Ews1rvtOQzYZAQTI+Y=";
++  };
++
++  vendorHash = "sha256-lhghteKspXK1WSZ3dVHaTgx2BRx9S7yGNbvRYZKeA+s=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast, easy-to-use and distraction-free Hacker News terminal client";
++    homepage = "https://github.com/piqoni/hn-text";
++    license = lib.licenses.mit;
++    mainProgram = "hn-text";
++    maintainers = with lib.maintainers; [ Guanran928 ];
++  };
++}

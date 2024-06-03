@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] grafana-kiosk: 1.0.6 -> 1.0.7
-Date: Mon, 03 Jun 2024 11:15:31 +0000
-Message-ID: <316877.merged.1717413331@nixpkgs.nixlore.dev>
-In-Reply-To: <316877@nixpkgs.nixlore.dev>
-References: <316877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proj: 9.4.0 -> 9.4.1
+Date: Mon, 03 Jun 2024 11:16:03 +0000
+Message-ID: <316828.c2144933101@nixpkgs.nixlore.dev>
+In-Reply-To: <316828@nixpkgs.nixlore.dev>
+References: <316828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316877
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316828#issuecomment-2144933101
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 88dca77be222aedd1f47d2cf0942dffefee76216.
+pyproj test failure is [already reported](https://github.com/pyproj4/pyproj/issues/1403) and [fixed](https://github.com/pyproj4/pyproj/pull/1407).

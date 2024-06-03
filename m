@@ -1,32 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
-Date: Mon, 03 Jun 2024 11:15:18 +0000
-Message-ID: <316862.rc1624244768@nixpkgs.nixlore.dev>
-In-Reply-To: <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
-References: <316862@nixpkgs.nixlore.dev> <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] grafana-kiosk: 1.0.6 -> 1.0.7
+Date: Mon, 03 Jun 2024 11:15:19 +0000
+Message-ID: <316877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1624244768
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316877
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -220,16 +326,28 @@ rec {
-> [...]
-> -     without having to implement similar features as long as the
-> -     values of the options are not accessed. */
-> +
-> +    # Inputs
-> +
-> +    `attrs`
-> +
-> +    : 1\. Function argument
+Bot-based backport to `release-24.05`, triggered by a label in #316174.
 
-What is `1\.` for?
-Why are we repeating `attrs`, which is just an implementation detail, and not actually referenced in the documentation?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```suggestion
-    : Attribute set whose attributes override the argument to `mkOption`.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316877
+base-commit: 35d01638bc609ff5f3b4d9a7cc1027d0099333e1

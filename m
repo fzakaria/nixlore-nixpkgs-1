@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _86Box: add updateScript
-Date: Sun, 02 Jun 2024 21:58:24 +0000
-Message-ID: <303338.merged.1717365504@nixpkgs.nixlore.dev>
-In-Reply-To: <303338@nixpkgs.nixlore.dev>
-References: <303338@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pizauth
+Date: Mon, 03 Jun 2024 15:27:22 +0000
+Message-ID: <303366.c2145510645@nixpkgs.nixlore.dev>
+In-Reply-To: <303366@nixpkgs.nixlore.dev>
+References: <303366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303366#issuecomment-2145510645
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eecacc43bfc0b3306c742504139412af640e5ef2.
+@jeremystucki please test #316937

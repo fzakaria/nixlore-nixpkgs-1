@@ -1,45 +1,46 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] electron_30-bin: 30.0.6 -> 30.1.1
-Date: Mon, 03 Jun 2024 23:17:04 +0000
-Message-ID: <317044.patch.df4ae42c0754@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] electron-source.electron_29: 29.4.0 -> 29.4.2
+Date: Mon, 03 Jun 2024 23:17:05 +0000
+Message-ID: <317044.patch.290687fa3ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <317044@nixpkgs.nixlore.dev>
 References: <317044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317044/commits/df4ae42c07540bfdeea1243052707e02979eb556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317044/commits/290687fa3ad8a922886d890b6f33c148a16a21fe
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v30.1.1
-- Diff: https://github.com/electron/electron/compare/refs/tags/v30.0.6...v30.1.1
+- Changelog: https://github.com/electron/electron/releases/tag/v29.4.2
+- Diff: https://github.com/electron/electron/compare/refs/tags/v29.4.0...v29.4.2
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 3fb13870c991..d5760841b2e2 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -45,13 +45,13 @@
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 5f161f07c7e2..7f1115efe857 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -47,10 +47,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-YTuHUvqbVVq3gwfDFOzlRIlmfnm74u3soHem1jCVVaA=",
++                "hash": "sha256-hyk8RsG2hIsAZRiJuYRF6HC+K7TyA76qiYsc2sH0Apw=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v29.4.0"
++                "rev": "v29.4.2"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -902,7 +902,7 @@
+         "electron_yarn_hash": "0f868gk3d2cablpczav8a4vhk4nfirph45yzjz18mgzgday7w8hf",
+         "modules": "121",
+         "node": "20.9.0",
+-        "version": "29.4.0"
++        "version": "29.4.2"
      },
      "30": {
-         "hashes": {
--            "aarch64-darwin": "9189d4a8d69175d94edafa4cb29a47389ebaff22c9baf0dd67a448e7a5240129",
--            "aarch64-linux": "37b520604e319f86f372cc1da8244b27d24708a4bdc1cc07a6f1d793f37e96c3",
--            "armv7l-linux": "6202a7ccde4ca344c01c124bd997bcfad06d475dd2e35bba70379cf2d93b5268",
--            "headers": "15nzay60m1v720243n3iizbcldn6ka9vcphh050pih8rnh74ds5p",
--            "x86_64-darwin": "7d9e81712a4b0ab209d03d0eef08ee9c4da1f5293fb169ff08766356a2e65fbb",
--            "x86_64-linux": "5a2bfd0f6a8703dd1b408675c9349732c4713b378d9ae0f64ea4661f6b5c7fd4"
-+            "aarch64-darwin": "7497d7926a094d6e1bf34f70ef206c4f2d9df072b1f9fa8cd431f6ea4fab680c",
-+            "aarch64-linux": "bdb3485cd87861bb1d99f6b417f979ac899974a4322191a648efc311af9f8c5c",
-+            "armv7l-linux": "3941ab1f23576d8f55fdf525e40387f97c2c9809173a8a933402b62ec95a592f",
-+            "headers": "1jz8grs7sjncg68s34hf7rhd830414avxs1xg5lng5n7wmwfiw8i",
-+            "x86_64-darwin": "bdadef26dac934416b17fa2af6bcd55424eb8b1ceb5f6fae068dbd5fd8b0d357",
-+            "x86_64-linux": "4d00e8cd5f37962dc8fbefe2941d89dcb1c180f1568bb32122c7eb40d21f39c4"
-         },
--        "version": "30.0.6"
-+        "version": "30.1.1"
-     }
- }
+         "chrome": "124.0.6367.207",

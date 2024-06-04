@@ -1,81 +1,50 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] dwarf-fortress: fix eval on darwin
-Date: Tue, 04 Jun 2024 06:25:32 +0000
-Message-ID: <317116.patch.880bea37bdba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] dwarf-fortress: run postUnpack on darwin
+Date: Tue, 04 Jun 2024 06:25:33 +0000
+Message-ID: <317116.patch.3b7edb3eed3f@nixpkgs.nixlore.dev>
 In-Reply-To: <317116@nixpkgs.nixlore.dev>
 References: <317116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116/commits/880bea37bdba456116086eacb045cf914bda9008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116/commits/3b7edb3eed3f4e38a3890bcae352bd02e988d03b
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/default.nix         | 6 ++++--
- pkgs/games/dwarf-fortress/game.nix            | 4 ++--
- pkgs/games/dwarf-fortress/wrapper/default.nix | 4 ++--
- 3 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/games/dwarf-fortress/game.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
-index acf50d650c49..e5bbf60e1550 100644
---- a/pkgs/games/dwarf-fortress/default.nix
-+++ b/pkgs/games/dwarf-fortress/default.nix
-@@ -49,7 +49,9 @@ let
-   # The latest Dwarf Fortress version. Maintainers: when a new version comes
-   # out, ensure that (unfuck|dfhack|twbt) are all up to date before changing
-   # this. Note that unfuck and twbt are not required for 50.
--  latestVersion = "50.13";
-+  latestVersion = if stdenv.isLinux then "50.13"
-+                  else if stdenv.isDarwin then "0.47.05"
-+                  else throw "Unsupported system";
- 
-   # Converts a version to a package name.
-   versionToName = version: "dwarf-fortress_${replaceStrings ["."] ["_"] version}";
-@@ -62,7 +64,7 @@ let
-         let
-           isAtLeast50 = versionAtLeast dfVersion "50.0";
- 
--          dwarf-fortress-unfuck = optionalAttrs (!isAtLeast50) (callPackage ./unfuck.nix { inherit dfVersion; });
-+          dwarf-fortress-unfuck = optionalAttrs (!isAtLeast50 && stdenv.isLinux) (callPackage ./unfuck.nix { inherit dfVersion; });
- 
-           dwarf-fortress = callPackage ./game.nix {
-             inherit dfVersion;
 diff --git a/pkgs/games/dwarf-fortress/game.nix b/pkgs/games/dwarf-fortress/game.nix
-index 6e8467e55df9..121091c5f216 100644
+index 121091c5f216..80d3056aae95 100644
 --- a/pkgs/games/dwarf-fortress/game.nix
 +++ b/pkgs/games/dwarf-fortress/game.nix
-@@ -53,7 +53,7 @@ let
-   patchVersion = elemAt dfVersionTuple (dfVersionBaseIndex + 1);
+@@ -84,7 +84,7 @@ stdenv.mkDerivation {
  
-   isAtLeast50 = baseVersion >= 50;
--  enableUnfuck = !isAtLeast50 && dwarf-fortress-unfuck != null;
-+  enableUnfuck = !isAtLeast50 && dwarf-fortress-unfuck != null && (dwarf-fortress-unfuck.dfVersion or null) == dfVersion;
+   sourceRoot = ".";
  
-   game =
-     if hasAttr dfVersion df-hashes
-@@ -95,7 +95,7 @@ stdenv.mkDerivation {
-     fi
-   '';
+-  postUnpack = optionalString stdenv.isLinux ''
++  postUnpack = ''
+     directory=${
+       if stdenv.isLinux then "df_linux"
+       else if stdenv.isDarwin then "df_osx"
+@@ -108,6 +108,9 @@ stdenv.mkDerivation {
+     mkdir -p $out
+     cp -r * $out
  
--  nativeBuildInputs = [ autoPatchelfHook ];
-+  nativeBuildInputs = optional stdenv.isLinux autoPatchelfHook;
-   buildInputs = optionals isAtLeast50 [ SDL2 SDL2_image SDL2_mixer ]
-     ++ optional (!isAtLeast50) SDL
-     ++ optional enableUnfuck dwarf-fortress-unfuck
-diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-index 2dd771ee922d..daa27ce5dc00 100644
---- a/pkgs/games/dwarf-fortress/wrapper/default.nix
-+++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
-@@ -197,8 +197,8 @@ stdenv.mkDerivation rec {
-     chmod 755 $out/bin/soundsense
-   '';
++    # Clean up OS X detritus in the tarball.
++    find $out -type f -name '._*' -exec rm -rf {} \;
++
+     # Lots of files are +x in the newer releases...
+     find $out -type d -exec chmod 0755 {} \;
+     find $out -type f -exec chmod 0644 {} \;
+@@ -116,7 +119,7 @@ stdenv.mkDerivation {
+     [ -f $out/run_df ] && chmod +x $out/run_df
  
--  doInstallCheck = true;
--  nativeInstallCheckInputs = [ expect xvfb-run ];
-+  doInstallCheck = stdenv.isLinux;
-+  nativeInstallCheckInputs = lib.optionals stdenv.isLinux [ expect xvfb-run ];
+     # We don't need any of these since they will just break autoPatchelf on <version 50.
+-    [ -d $out/libs ] && rm -f $out/libs/*.so $out/libs/*.so.*
++    [ -d $out/libs ] && rm -rf $out/libs/*.so $out/libs/*.so.* $out/libs/*.dylib $out/libs/*.framework
  
-   installCheckPhase = let
-     commonExpectStatements = fmod: lib.optionalString isAtLeast50 ''
+     # Store the original hash
+     md5sum $exe | awk '{ print $1 }' > $out/hash.md5.orig

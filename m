@@ -1,20 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 30.1.0 -> 30.1.1
-Date: Tue, 04 Jun 2024 18:07:54 +0000
-Message-ID: <316212.c2148117991@nixpkgs.nixlore.dev>
-In-Reply-To: <316212@nixpkgs.nixlore.dev>
-References: <316212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.youtube: 7.0.6.3 -> 7.0.7
+Date: Tue, 04 Jun 2024 19:43:41 +0000
+Message-ID: <316369.merged.1717530221@nixpkgs.nixlore.dev>
+In-Reply-To: <316369@nixpkgs.nixlore.dev>
+References: <316369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316212#issuecomment-2148117991
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316369
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a hash mismatch:
-
-```
-┃          specified: sha256-/MWONDfq+2TqwcOJFnjLatSdGvMqcgMjJnuuAduWJ14=
-┃             got:    sha256-vsqgDmjaTcAEUei4JBMv/5U2kOGArA2B9t0BuleQ6Lc=
-```
+Merged into master as 60979cfbddb26a7f4030642efd2fe82c7327b246.

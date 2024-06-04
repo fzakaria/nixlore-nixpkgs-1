@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] platformsh: 4.17.0 -> 5.0.13
-Date: Tue, 04 Jun 2024 07:49:17 +0000
-Message-ID: <309681.c2146843405@nixpkgs.nixlore.dev>
-In-Reply-To: <309681@nixpkgs.nixlore.dev>
-References: <309681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.biom-format: 2.1.15 -> 2.1.15.2
+Date: Tue, 04 Jun 2024 08:57:31 +0000
+Message-ID: <309834.closed.1717491451@nixpkgs.nixlore.dev>
+In-Reply-To: <309834@nixpkgs.nixlore.dev>
+References: <309834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309681#issuecomment-2146843405
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309834
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bot uses those update scripts, too.
+Closed without merging.

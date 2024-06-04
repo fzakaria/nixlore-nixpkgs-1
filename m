@@ -1,15 +1,27 @@
-From: "danobi" <danobi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}.lldb: add patch to remove origin variable
-Date: Tue, 04 Jun 2024 16:57:03 +0000
-Message-ID: <316045.c2147998122@nixpkgs.nixlore.dev>
-In-Reply-To: <316045@nixpkgs.nixlore.dev>
-References: <316045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knxd: fix cross-compilation
+Date: Tue, 04 Jun 2024 16:58:32 +0000
+Message-ID: <315681.rc1626338840@nixpkgs.nixlore.dev>
+In-Reply-To: <315681.rc1626266090@nixpkgs.nixlore.dev>
+References: <315681@nixpkgs.nixlore.dev> <315681.rc1626266090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316045#issuecomment-2147998122
-X-GitHub-Login: danobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315681#discussion_r1626338840
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle ping - would love to get this in so bpftrace can fix its pipelines
+> diff --git a/pkgs/by-name/kn/knxd/package.nix b/pkgs/by-name/kn/knxd/package.nix
+> @@ -35,8 +36,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  configureFlags = lib.optional (!withSystemd) "--disable-systemd"
+> -    ++ lib.optional (!withUsb) "--disable-usb";
+> +  configureFlags = [
+> +    (lib.enableFeature withSystemd "systemd")
+> +    (lib.enableFeature withUsb "usb")
+> +  ];
+> +
+> +  CC_FOR_BUILD="${buildPackages.stdenv.cc}/bin/cc";
+
+Good point, thanks!

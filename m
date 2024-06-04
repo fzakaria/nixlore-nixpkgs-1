@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.05 creates a new letsencrypt account and breaks CAA
-Date: Tue, 04 Jun 2024 16:48:42 +0000
-Message-ID: <316608.c2147983661@nixpkgs.nixlore.dev>
-In-Reply-To: <316608@nixpkgs.nixlore.dev>
-References: <316608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: init at 3.5.4
+Date: Tue, 04 Jun 2024 17:11:25 +0000
+Message-ID: <316805.c2148023015@nixpkgs.nixlore.dev>
+In-Reply-To: <316805@nixpkgs.nixlore.dev>
+References: <316805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316608#issuecomment-2147983661
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316805#issuecomment-2148023015
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll work on a patch to re-allow null tonigh. Will post here for review in a bit!
+Tried it, works perfectly

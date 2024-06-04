@@ -1,151 +1,115 @@
 From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hoppscotch-community-edition: init at 2025.5.3
-Date: Tue, 04 Jun 2024 10:48:11 +0000
-Message-ID: <317162.patch.804e513a5567@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hoppscotch: add service
+Date: Tue, 04 Jun 2024 10:48:12 +0000
+Message-ID: <317162.patch.bf9033f5e0fd@nixpkgs.nixlore.dev>
 In-Reply-To: <317162@nixpkgs.nixlore.dev>
 References: <317162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317162/commits/804e513a5567207988e7eca285723e91dd14ab97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317162/commits/bf9033f5e0fd14c9be087abdee87525386f21f8d
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hoppscotch-community-edition/package.nix  | 126 ++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/ho/hoppscotch-community-edition/package.nix
+ .../manual/release-notes/rl-2411.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../web-servers/hoppscotch/default.nix        | 63 +++++++++++++++++++
+ 3 files changed, 66 insertions(+)
+ create mode 100644 nixos/modules/services/web-servers/hoppscotch/default.nix
 
-diff --git a/pkgs/by-name/ho/hoppscotch-community-edition/package.nix b/pkgs/by-name/ho/hoppscotch-community-edition/package.nix
-new file mode 100644
-index 000000000000..afdbc8a3cadf
---- /dev/null
-+++ b/pkgs/by-name/ho/hoppscotch-community-edition/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  lib,
-+  stdenvNoCC,
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 4b3044a950b6..342c2db35c12 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -225,6 +225,8 @@
+ 
+ - [Glances](https://github.com/nicolargo/glances), an open-source system cross-platform monitoring tool. Available as [services.glances](options.html#opt-services.glances).
+ 
++- [Hoppscotch](https://hoppscotch.com), an open source API development ecosystem; available as [services.hoppscotch](#opt-services.hoppscotch.enable).
 +
-+  # build inputs
-+  makeBinaryWrapper,
-+  nodejs,
-+  pnpm_10,
-+  pnpmConfigHook,
-+  prisma-engines,
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
+ 
+ - Nixpkgs now requires Nix 2.3.17 or newer to allow for zstd compressed binary artifacts.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cb6dbf5b41bd..d9c5f34c3366 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1820,6 +1820,7 @@
+   ./services/web-servers/garage.nix
+   ./services/web-servers/h2o/default.nix
+   ./services/web-servers/hitch/default.nix
++  ./services/web-servers/hoppscotch/default.nix
+   ./services/web-servers/jboss/default.nix
+   ./services/web-servers/keter
+   ./services/web-servers/lighttpd/cgit.nix
+diff --git a/nixos/modules/services/web-servers/hoppscotch/default.nix b/nixos/modules/services/web-servers/hoppscotch/default.nix
+new file mode 100644
+index 000000000000..364c29c35708
+--- /dev/null
++++ b/nixos/modules/services/web-servers/hoppscotch/default.nix
+@@ -0,0 +1,63 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  pnpm = pnpm_10;
++  inherit (lib)
++    mkEnableOption
++    mkPackageOption
++    mkOption
++    types
++    mkIf
++    ;
++  cfg = config.services.hoppscotch;
 +in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "hoppscotch-community-edition";
-+  version = "2026.5.0";
++{
++  options.services.hoppscotch = {
++    enable = mkEnableOption "Hoppscotch Community Edition";
 +
-+  src = fetchFromGitHub {
-+    owner = "hoppscotch";
-+    repo = "hoppscotch";
-+    tag = finalAttrs.version;
-+    hash = "sha256-54U0gLY7mnrio5b3jrB74Vvx2aq5ep5LBRdpa/2grTg=";
++    package = mkPackageOption pkgs "hoppscotch-community-edition" { };
++
++    createDatabaseLocally = mkOption {
++      description = ''
++        Whether a PostgreSQL database should be automatically created and
++        configured on the local host. If set to `false`, you need to provision
++        a database yourself and make sure to create the hstore extension in it.
++      '';
++      type = types.bool;
++      default = true;
++    };
++
++    environmentFile = mkOption {
++      description = ''
++        Environment file to be passed to the systemd service.
++        For an exhaustive list of accepted variables, refer to
++        <https://docs.hoppscotch.io/documentation/self-host/community-edition/install-and-build#configuring-the-environment>
++      '';
++      type = types.nullOr types.path;
++      default = null;
++      example = "/var/lib/secrets/hoppscotchSecrets";
++    };
 +  };
 +
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-FnwJKOJaQNJVuEbxSOur+p9GzQx1HeK8UHCHoG6ZhPo=";
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    services.postgresql = mkIf cfg.createDatabaseLocally {
++      enable = true;
++
++      # FIXME: These should be configurable by the user.
++      # It also will conflict with DATABASE_URL otherwise.
++      ensureDatabases = [ "hoppscotch-community-edition" ];
++      ensureUsers = [
++        {
++          name = "hoppscotch-community-edition";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
 +  };
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    nodejs
-+    pnpm
-+    pnpmConfigHook
-+  ];
-+
-+  env = {
-+    # Prisma doesn't detect NixOS bindings by default
-+    # See https://github.com/prisma/prisma/issues/22145
-+    PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines}/lib/libquery_engine.node";
-+    PRISMA_QUERY_ENGINE_BINARY = lib.getExe' prisma-engines "query-engine";
-+    PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe' prisma-engines "schema-engine";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm --filter=@hoppscotch/common build
-+    pnpm --filter=@hoppscotch/data build
-+    pnpm --filter=@hoppscotch/js-sandbox build
-+    pnpm --filter=@hoppscotch/cli build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,lib}
-+    cp -r {packages,node_modules} $out/lib
-+
-+    # Backend build
-+    # cd $out/lib/packages/hoppscotch-backend
-+    # pnpm exec prisma generate
-+    # pnpm run build
-+    # pnpm --filter=hoppscotch-backend --prod deploy $out/dist/backend
-+    # cd $out/dist/backend
-+    # pnpm exec prisma generate
-+
-+    # Frontend build
-+    # cd $out/lib/packages/hoppscotch-selfhost-web
-+    # pnpm run generate
-+
-+    # SH Admin build
-+    # cd $out/lib/packages/hoppscotch-sh-admin
-+    # pnpm run build --outDir $out/dist/sh-admin-multiport-setup
-+    # pnpm run build --outDir $out/dist/sh-admin-subpath-access --base /admin/
-+
-+    # Copy necessary files
-+    # cp $out/lib/packages/hoppscotch-backend/backend.Caddyfile $out/etc/caddy/backend.Caddyfile
-+    # cp $out/lib/packages/hoppscotch-backend/prod_run.mjs $out/dist/backend/
-+    # cp $out/lib/packages/hoppscotch-selfhost-web/selfhost-web.Caddyfile $out/etc/caddy/selfhost-web.Caddyfile
-+    # cp $out/lib/packages/hoppscotch-sh-admin/sh-admin-multiport-setup.Caddyfile $out/etc/caddy/sh-admin-multiport-setup.Caddyfile
-+    # cp $out/lib/packages/hoppscotch-sh-admin/sh-admin-subpath-access.Caddyfile $out/etc/caddy/sh-admin-subpath-access.Caddyfile
-+    # cp $out/lib/aio_run.mjs $out/
-+    # cp $out/lib/aio-multiport-setup.Caddyfile $out/etc/caddy/aio-multiport-setup.Caddyfile
-+    # cp $out/lib/aio-subpath-access.Caddyfile $out/etc/caddy/aio-subpath-access.Caddyfile
-+
-+    # cleanup
-+    rm -r $out/lib/packages/hoppscotch-{cli,data,js-sandbox}/src
-+    find $out/lib/packages/hoppscotch-{cli,data,js-sandbox} -name '*.ts' -delete
-+
-+    makeWrapper ${lib.getExe nodejs} $out/bin/hoppscotch \
-+      --inherit-argv0 \
-+      --add-flags $out/lib/packages/hoppscotch-cli/bin/hopp.js
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    install -D -m444 ${finalAttrs.src}/packages/hoppscotch-common/public/logo.svg $out/share/icons/hicolor/scalable/apps/hoppscotch.svg
-+  '';
-+
-+  meta = {
-+    changelog = "https://hoppscotch.com/changelog";
-+    description = "Open source API development ecosystem";
-+    longDescription = ''
-+      Hoppscotch is a lightweight, web-based API development suite. It was built
-+      from the ground up with ease of use and accessibility in mind providing
-+      all the functionality needed for API developers with minimalist,
-+      unobtrusive UI.
-+    '';
-+    homepage = "https://hoppscotch.com";
-+    downloadPage = "https://hoppscotch.com/downloads";
-+    license = lib.licenses.mit;
-+    mainProgram = "hoppscotch";
-+    maintainers = with lib.maintainers; [ getpsyched ];
-+    platforms = lib.platforms.all;
-+  };
-+})
++}

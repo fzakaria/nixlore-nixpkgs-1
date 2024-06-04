@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdr-j-fm: init at 3.16-unstable-2023-12-07
-Date: Tue, 04 Jun 2024 07:50:28 +0000
-Message-ID: <316852.c2146845407@nixpkgs.nixlore.dev>
-In-Reply-To: <316852@nixpkgs.nixlore.dev>
-References: <316852@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libretrack
+Date: Tue, 04 Jun 2024 07:54:45 +0000
+Message-ID: <317043.c2146853083@nixpkgs.nixlore.dev>
+In-Reply-To: <317043@nixpkgs.nixlore.dev>
+References: <317043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316852#issuecomment-2146845407
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317043#issuecomment-2146853083
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to build on Darwin. Restrict the platform to Linux?
+Is this project maintained? Latest release was almost 3 years ago...

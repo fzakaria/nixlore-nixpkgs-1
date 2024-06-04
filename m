@@ -1,48 +1,41 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/acme: allow setting security.acme.defaults.server = null to keep old accounts directory
-Date: Tue, 04 Jun 2024 20:38:58 +0000
-Message-ID: <317296.patch.608eaf4303bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc/release-notes: Add note about backwards compatibility in ACME module
+Date: Tue, 04 Jun 2024 20:38:59 +0000
+Message-ID: <317296.patch.85ae069139f9@nixpkgs.nixlore.dev>
 In-Reply-To: <317296@nixpkgs.nixlore.dev>
 References: <317296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317296/commits/608eaf4303bfb7ef844f59b2f5ab4eefb98f8835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317296/commits/85ae069139f96b3c1754b27c2e77d9df18cd1ae5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The accounts directory is based on the hash of the settings.
-
-https://github.com/NixOS/nixpkgs/pull/270221 changed the  default of
-security.acme.defaults.server from null to the default letsencrypt URL
-however as an unwanted side effect this means the accounts directory
-changes and the ACME module will create a new a new account.
-
-This can cause issues with people using CAA records that pin the
-account ID or people who have datacenter-scale NixOS deployments
-
-We allow setting this option to null again for people who want
-to keep the old account and migrate at their own leisure.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/316608
-
-Co-authored-by: Arian van Putten <arian.vanputten@gmail.com>
-(cherry picked from commit d1f07e63820121bde6b939be7cfafbef2ea9939d)
+Co-authored-by: Stéphan Kochen <git@stephank.nl>
+(cherry picked from commit f8439331dc74c7f4d1603c510352a07b2771b273)
 ---
- nixos/modules/security/acme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index 5ffafdc37fef..83581d02840e 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -545,7 +545,7 @@ let
-       };
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index de444c5af068..624df06b1222 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -423,6 +423,16 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
  
-       server = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         inherit (defaultAndText "server" "https://acme-v02.api.letsencrypt.org/directory") default defaultText;
-         example = "https://acme-staging-v02.api.letsencrypt.org/directory";
-         description = ''
+ - `screen`'s module has been cleaned, and will now require you to set `programs.screen.enable` in order to populate `screenrc` and add the program to the environment.
+ 
++- `security.acme.defaults.server` now has a default value instead of `null`.
++  This effectively uses the same server, the Let's Encrypt production server,
++  but makes the default explicit, instead of relying on the Lego default.
++
++  A side effect of this is that the directory in which account data is stored
++  changes and the ACME module will request a new account and new certificates
++  for all domains.  This may cause issues if you pin an `acccounturl` in a CAA
++  DNS record.  To avoid this, you
++  may set `security.acme.defaults.server = null` to keep the old hashes.
++
+ - `security.pam.sshAgentAuth.enable` now requires `services.openssh.authorizedKeysFiles` to be non-empty,
+   which is the case when `services.openssh.enable` is true. Previously, `pam_ssh_agent_auth` silently failed to work.
+ 

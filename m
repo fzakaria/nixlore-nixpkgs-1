@@ -1,19 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-06-02 -> 2024-06-04
-Date: Tue, 04 Jun 2024 11:22:09 +0000
-Message-ID: <317117.c2147285263@nixpkgs.nixlore.dev>
-In-Reply-To: <317117@nixpkgs.nixlore.dev>
-References: <317117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] trivy: 0.51.4 -> 0.52.0
+Date: Tue, 04 Jun 2024 11:25:20 +0000
+Message-ID: <317165.r2096102774@nixpkgs.nixlore.dev>
+In-Reply-To: <317165@nixpkgs.nixlore.dev>
+References: <317165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317117#issuecomment-2147285263
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317165#pullrequestreview-2096102774
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- exploitdb
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

@@ -1,21 +1,31 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: fix wayland - remove legacy build, add deps
-Date: Tue, 04 Jun 2024 14:50:51 +0000
-Message-ID: <315205.c2147737015@nixpkgs.nixlore.dev>
-In-Reply-To: <315205@nixpkgs.nixlore.dev>
-References: <315205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add postgresql wal2json test
+Date: Tue, 04 Jun 2024 15:17:50 +0000
+Message-ID: <315095.rc1626204188@nixpkgs.nixlore.dev>
+In-Reply-To: <315095.rc1617495928@nixpkgs.nixlore.dev>
+References: <315095@nixpkgs.nixlore.dev> <315095.rc1617495928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315205#issuecomment-2147737015
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095#discussion_r1626204188
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I also think this is the way to approach this.
+> diff --git a/nixos/tests/postgresql-wal2json.nix b/nixos/tests/postgresql-wal2json.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +        };
+> +      };
+> +    };
+> +
+> +    testScript = ''
+> +      machine.wait_for_unit("postgresql")
+> +      machine.succeed(
+> +          "cp ${./postgresql/wal2json/example2.sql} /tmp/example2.sql"
 
-I would make it somewhat similar to how it's done in the derivation for [`rio`](https://github.com/NixOS/nixpkgs/blob/42dd9b11a64791f15bc0a9316764bf2911fb906a/pkgs/applications/terminal-emulators/rio/default.nix):
+Originally the filepath was included in test output, so I was copying it to a deterministic location.
 
-1) A separate block of alphabetically sorted inputs with `, withWayland ? true` at the start.
-2) Optionally a separate block of `buildInputs` with `lib.optionals withWayland`.
-3) A separate derivation in `all-packages.nix` called `tracy-x11` with `withWayland` set to `false`.
+I've since updated the psql commandline to include `-q` (`--quiet`), which removes that output, so I've updated it to remove this `cp`.
+
+Thanks for catching that!

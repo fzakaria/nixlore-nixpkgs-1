@@ -1,55 +1,39 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libgit2: fix incorrect recursive structure in tests
-Date: Tue, 04 Jun 2024 19:19:40 +0000
-Message-ID: <317275.patch.602760ce42b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pygit2: 1.14.1 -> 1.15.0
+Date: Tue, 04 Jun 2024 19:19:41 +0000
+Message-ID: <317275.patch.1e8b1425efef@nixpkgs.nixlore.dev>
 In-Reply-To: <317275@nixpkgs.nixlore.dev>
 References: <317275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317275/commits/602760ce42b83bf9071f52d97adcbebc046f5fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317275/commits/1e8b1425efef8829ea000f2a8da9a4903ff05a2c
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgit2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pygit2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-index 6eac8d210817..e110ceb67aa8 100644
---- a/pkgs/development/libraries/libgit2/default.nix
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -20,7 +20,7 @@
- , krb5
- }:
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index c541fe5aac65..475ea02fcf46 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -16,14 +16,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libgit2";
-   version = "1.8.1";
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-J2rCxTecyLbbDdsyBWn9w7r3pbKRMkI9E7RvRgAqBdY=";
+ buildPythonPackage rec {
+   pname = "pygit2";
+-  version = "1.14.1";
++  version = "1.15.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-7FlYVxuCpjUXhcpkXlOUwxrkXuxThLL6nE4F3eNZetY=";
++    hash = "sha256-pjVSX/x0EoZp3i9jRgqUydVgljSkh1wKr85RD97sF6w=";
    };
  
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
--  passthru.tests = {
-+  passthru.tests = lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
-     inherit libgit2-glib;
-     inherit (python3Packages) pygit2;
-     inherit gitstatus;
-@@ -84,4 +84,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-   };
--}
-+})
+   preConfigure = lib.optionalString stdenv.isDarwin ''

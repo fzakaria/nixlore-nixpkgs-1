@@ -1,15 +1,17 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rustc
-Date: Tue, 04 Jun 2024 22:42:11 +0000
-Message-ID: <317041.c2148528572@nixpkgs.nixlore.dev>
-In-Reply-To: <317041@nixpkgs.nixlore.dev>
-References: <317041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] treewide: fix all obviously wrong mkEnableOptions
+Date: Tue, 04 Jun 2024 23:20:30 +0000
+Message-ID: <316970.r2097567445@nixpkgs.nixlore.dev>
+In-Reply-To: <316970@nixpkgs.nixlore.dev>
+References: <316970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317041#issuecomment-2148528572
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316970#pullrequestreview-2097567445
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it works fine on master with 1.77.2.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

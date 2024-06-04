@@ -1,35 +1,79 @@
 From: "TakWolf" <takwolf@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add TakWolf
-Date: Tue, 04 Jun 2024 08:40:10 +0000
-Message-ID: <317143.patch.4cf7828872f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.unidata-blocks: set python 3.10
+Date: Tue, 04 Jun 2024 08:40:11 +0000
+Message-ID: <317143.patch.94ee620a3f79@nixpkgs.nixlore.dev>
 In-Reply-To: <317143@nixpkgs.nixlore.dev>
 References: <317143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317143/commits/4cf7828872f3b6b8045e5a177a619fdb3b575120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317143/commits/94ee620a3f79064e2615a208cc053894c4c1abcc
 X-GitHub-Login: TakWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/unidata-blocks/default.nix | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 79b4296693c4..b7d4307ffae8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20271,6 +20271,12 @@
-     githubId = 870673;
-     name = "Takuo Yonezawa";
+diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
+index 63752e22d462..fc71e13c306b 100644
+--- a/pkgs/development/python-modules/unidata-blocks/default.nix
++++ b/pkgs/development/python-modules/unidata-blocks/default.nix
+@@ -2,10 +2,9 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pytestCheckHook,
+   pythonOlder,
++  pytestCheckHook,
+   nix-update-script,
+-  hatch-vcs,
+   hatchling,
+   langcodes,
+ }:
+@@ -13,8 +12,9 @@
+ buildPythonPackage rec {
+   pname = "unidata-blocks";
+   version = "0.0.10";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+     pname = "unidata_blocks";
+@@ -22,17 +22,16 @@ buildPythonPackage rec {
+     hash = "sha256-wwiOjfIAx6AZtK98uuPQ0jwblq+CdnMQp+JkQWh+RgM=";
    };
-+  TakWolf = {
-+    email = "takwolf@foxmail.com";
-+    github = "TakWolf";
-+    githubId = 6064962;
-+    name = "TakWolf";
-+  };
-   talkara = {
-     email = "taito.horiuchi@relexsolutions.com";
-     github = "talkara";
+ 
+-  format = "pyproject";
++  build-system = [ hatchling ];
+ 
+-  nativeBuildInputs = [
+-    hatch-vcs
+-    hatchling
++  dependencies = [
++    langcodes
+   ];
+ 
+-  propagatedBuildInputs = [ langcodes ];
+-
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  pythonImportsCheck = [ "unidata_blocks" ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -40,6 +39,9 @@ buildPythonPackage rec {
+     description = "Library that helps query unicode blocks by Blocks.txt";
+     platforms = lib.platforms.all;
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ h7x4 ];
++    maintainers = with lib.maintainers; [
++      TakWolf
++      h7x4
++    ];
+   };
+ }

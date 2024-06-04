@@ -1,27 +1,22 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-zhooks: init at 0-unstable-10-31-2021
-Date: Mon, 03 Jun 2024 00:19:31 +0000
-Message-ID: <296562.rc1623681765@nixpkgs.nixlore.dev>
-In-Reply-To: <296562.rc1623604099@nixpkgs.nixlore.dev>
-References: <296562@nixpkgs.nixlore.dev> <296562.rc1623604099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.docarray: init at 0.40.0
+Date: Tue, 04 Jun 2024 17:16:10 +0000
+Message-ID: <296615.c2148031088@nixpkgs.nixlore.dev>
+In-Reply-To: <296615@nixpkgs.nixlore.dev>
+References: <296615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296562#discussion_r1623681765
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615#issuecomment-2148031088
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-zhooks/package.nix b/pkgs/by-name/zs/zsh-zhooks/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +}: let
-> +  pname = "zhooks";
-> +  install_path = "share/zsh/${pname}";
-> +in
-> +  stdenv.mkDerivation {
-> +    pname = "zsh-${pname}";
+Result of `nixpkgs-review pr 296615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-good catch thanks, fixed
+  4 packages built:
+
+- python311Packages.docarray
+- python311Packages.docarray.dist
+- python312Packages.docarray
+- python312Packages.docarray.dist

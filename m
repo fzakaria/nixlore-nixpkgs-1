@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmid: 2.0.2 -> 2.0.3
-Date: Tue, 04 Jun 2024 16:26:30 +0000
-Message-ID: <317215.merged.1717518390@nixpkgs.nixlore.dev>
-In-Reply-To: <317215@nixpkgs.nixlore.dev>
-References: <317215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/release-notes: migration note for stalwart-mail user
+Date: Tue, 04 Jun 2024 16:27:16 +0000
+Message-ID: <317239.c2147946686@nixpkgs.nixlore.dev>
+In-Reply-To: <317239@nixpkgs.nixlore.dev>
+References: <317239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317215
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317239#issuecomment-2147946686
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ea6c260e831401d17155c53e746e17ca6bab2bb.
+Here I prefer a simple mention in the release notes instead of some automatic
+migration, which could interfere with all the other changes already potentially
+requiring some admin interventions.

@@ -1,51 +1,66 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dropbox: 12.0.0 -> 12.0.2
-Date: Tue, 04 Jun 2024 09:05:59 +0000
-Message-ID: <317150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dropbox: 12.0.0 -> 12.0.2
+Date: Tue, 04 Jun 2024 09:06:00 +0000
+Message-ID: <317150.patch.64f5a59989be@nixpkgs.nixlore.dev>
+In-Reply-To: <317150@nixpkgs.nixlore.dev>
+References: <317150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317150/commits/64f5a59989bebb2cf3db495505278e4b91c25a18
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Minor update where upstream fixes some version bounds, so we can drop the relaxation:
-
-https://github.com/dropbox/dropbox-sdk-python/compare/v12.0.0...v12.0.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/dropbox/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317150
-base-commit: c913b9619f7fdc385b38c4c6eb003a02b292c2c3
+diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
+index 7f6d7c08e166..4e3683fc485b 100644
+--- a/pkgs/development/python-modules/dropbox/default.nix
++++ b/pkgs/development/python-modules/dropbox/default.nix
+@@ -7,7 +7,6 @@
+   requests,
+   six,
+   stone,
+-  urllib3,
+   mock,
+   pytest-mock,
+   pytestCheckHook,
+@@ -18,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dropbox";
+-  version = "12.0.0";
++  version = "12.0.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -32,7 +31,7 @@ buildPythonPackage rec {
+     owner = "dropbox";
+     repo = "dropbox-sdk-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-0MDm6NB+0vkN8QRSHvuDYEyYhYQWQD4jsctyd5fLdwE=";
++    hash = "sha256-9Fsh06V226vIyJhrlLkh9Xr4UGoEIISnIFCtuKqI218=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -41,7 +40,6 @@ buildPythonPackage rec {
+     requests
+     six
+     stone
+-    urllib3
+   ];
+ 
+   nativeCheckInputs = [
+@@ -69,9 +67,7 @@ buildPythonPackage rec {
+   # https://github.com/dropbox/dropbox-sdk-python/commit/75596daf316b4a806f18057e2797a15bdf83cf6d
+   # This will be the last major version to support Python 2, so version bounds might be more reasonable again in the future.
+   pythonRelaxDeps = [
+-    "requests"
+     "stone"
+-    "urllib3"
+   ];
+ 
+   # Set SCOPED_USER_DROPBOX_TOKEN environment variable to a valid value.

@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Mon, 03 Jun 2024 14:09:56 +0000
-Message-ID: <290715.c2145303442@nixpkgs.nixlore.dev>
-In-Reply-To: <290715@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdtoolkit_4: init at 4.2.2
+Date: Tue, 04 Jun 2024 08:33:26 +0000
+Message-ID: <291040.r2095711242@nixpkgs.nixlore.dev>
+In-Reply-To: <291040@nixpkgs.nixlore.dev>
+References: <291040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2145303442
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#pullrequestreview-2095711242
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can confirm that kiwitalk is working fine. Thanks.
-> 
-> But `bash-language-server` doesn't seem to work.
+Approved.
 
-Aish I didn't mean to push that, thanks for noticing it quickly and for reviewing.
+Reviewed-by: TheOddler <TheOddler@users.noreply.github.com>

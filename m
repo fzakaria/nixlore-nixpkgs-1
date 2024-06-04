@@ -1,47 +1,40 @@
 From: "Palmer Cox" <p@lmercox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cwltool: 3.1.20240404144621 -> 3.1.20240508115724
-Date: Tue, 04 Jun 2024 21:13:40 +0000
-Message-ID: <317301.patch.e6b776ccb017@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.schema-salad: 8.5.20240410123758 -> 8.5.20240503091721
+Date: Tue, 04 Jun 2024 21:13:41 +0000
+Message-ID: <317301.patch.0d6e647a7db5@nixpkgs.nixlore.dev>
 In-Reply-To: <317301@nixpkgs.nixlore.dev>
 References: <317301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317301/commits/e6b776ccb017031bc7c851d31f13675f81e4965e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317301/commits/0d6e647a7db5c988889aeb97b64c5f8bc30e7a80
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/cwltool/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/schema-salad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/cwltool/default.nix b/pkgs/applications/science/misc/cwltool/default.nix
-index 7919dfd17682..ab43eac8bffb 100644
---- a/pkgs/applications/science/misc/cwltool/default.nix
-+++ b/pkgs/applications/science/misc/cwltool/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index 8d267299add0..0010df2ab13c 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -22,7 +22,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "cwltool";
--  version = "3.1.20240404144621";
-+  version = "3.1.20240508115724";
+ buildPythonPackage rec {
+   pname = "schema-salad";
+-  version = "8.5.20240410123758";
++  version = "8.5.20240503091721";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
      owner = "common-workflow-language";
-     repo = "cwltool";
+     repo = "schema_salad";
      rev = "refs/tags/${version}";
--    hash = "sha256-atpXkMIQ60POuUk99uiiuCoRXt4Seg11g/eHCeTDe+Q=";
-+    hash = "sha256-hBP/8PIqvs820UsxrRuyMVIWgQGFVcMHCUToxhcupTk=";
+-    hash = "sha256-AgXqeiA4sP7KBnUpb2uMWq45G0LhJ5uLtORrOG4UuB0=";
++    hash = "sha256-VbEIkWzg6kPnJWqbvlfsD83oS0VQasGQo+pUIPiGjhU=";
    };
  
    postPatch = ''
-@@ -24,7 +24,6 @@ python3.pkgs.buildPythonApplication rec {
-       --replace '"schema-salad >= 8.4.20230426093816, < 9",' "" \
-       --replace "PYTEST_RUNNER + " ""
-     substituteInPlace pyproject.toml \
--      --replace "mypy==1.8.0" "mypy" \
-       --replace "ruamel.yaml>=0.16.0,<0.18" "ruamel.yaml"
-   '';
- 

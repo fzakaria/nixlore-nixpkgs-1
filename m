@@ -1,26 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libsForQt5.pix
-Date: Tue, 04 Jun 2024 05:36:10 +0000
-Message-ID: <317089.c2146650981@nixpkgs.nixlore.dev>
-In-Reply-To: <317089@nixpkgs.nixlore.dev>
-References: <317089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] qutebrowser: 3.1.0 -> 3.2.0
+Date: Tue, 04 Jun 2024 05:41:40 +0000
+Message-ID: <317105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317089#issuecomment-2146650981
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317105
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant error:
+Bot-based backport to `release-24.05`, triggered by a label in #316955.
 
-```
-In file included from /build/pix-3.1.0/src/models/folders/placesmodel.cpp:10:
-/nix/store/plhn175ayf1vvrkiw589mgyx5hp3s7k3-mauikit-imagetools-3.1.0/include/MauiKit3/ImageTools/cities.h:11:10: fatal error: kdtree.hpp: No such file or directory
-   11 | #include "kdtree.hpp"
-      |          ^~~~~~~~~~~~
-In file included from /build/pix-3.1.0/src/models/cities/citiesmodel.cpp:3:
-/nix/store/plhn175ayf1vvrkiw589mgyx5hp3s7k3-mauikit-imagetools-3.1.0/include/MauiKit3/ImageTools/cities.h:11:10: fatal error: kdtree.hpp: No such file or directory
-   11 | #include "kdtree.hpp"
-      |          ^~~~~~~~~~~~
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317105
+base-commit: 4658f39c8b0295b7d28b04daebeb5bcb456bff02

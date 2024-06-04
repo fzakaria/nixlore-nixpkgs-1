@@ -1,155 +1,49 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.openai: 1.30.4 -> 1.31.0
-Date: Tue, 04 Jun 2024 00:08:20 +0000
-Message-ID: <317049.c2146329637@nixpkgs.nixlore.dev>
-In-Reply-To: <317049@nixpkgs.nixlore.dev>
-References: <317049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-sdk: Disables azure telemetry to fix installing packages due to non-ascii distro name
+Date: Tue, 04 Jun 2024 00:13:06 +0000
+Message-ID: <317051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317049#issuecomment-2146329637
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317051
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317049` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+Works around https://github.com/NixOS/nixpkgs/issues/315574 by disabling azure telemetry by wrapping the dotnet binary with the environment variable `AZURE_TELEMETRY_DISABLED=1`
 
-  74 packages marked as broken and skipped:
+## Things done
 
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- khoj
-- khoj.dist
-- private-gpt
-- private-gpt.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-embeddings-ollama
-- python311Packages.llama-index-embeddings-ollama.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-graph-stores-nebula
-- python311Packages.llama-index-graph-stores-nebula.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-graph-stores-neptune
-- python311Packages.llama-index-graph-stores-neptune.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-ollama
-- python311Packages.llama-index-llms-ollama.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Pinging maintainers @kuznero @mdarocha
 
-  2 packages failed to build:
+---
 
-- mealie
-- mealie.dist
+Add a :+1: [reaction] to [pull requests you find important].
 
-  55 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- chatblade
-- chatblade.dist
-- checkov
-- checkov.dist
-- imaginer
-- llm (python311Packages.llm)
-- llm.dist (python311Packages.llm.dist)
-- open-interpreter (python311Packages.open-interpreter)
-- open-interpreter.dist (python311Packages.open-interpreter.dist)
-- openai (python311Packages.openai)
-- openai.dist (python311Packages.openai.dist)
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python312Packages.guidance
-- python312Packages.guidance.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-- python312Packages.openai
-- python312Packages.openai.dist
-- shell-genie
-- shell-genie.dist
-- shell-gpt
-- shell-gpt.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317051
+base-commit: b4d7dd85b54def064726d1668917f2265023305d

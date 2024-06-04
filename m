@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: 2024.05.20.00 -> 2024.05.27.00
-Date: Tue, 04 Jun 2024 19:46:51 +0000
-Message-ID: <316330.merged.1717530411@nixpkgs.nixlore.dev>
-In-Reply-To: <316330@nixpkgs.nixlore.dev>
-References: <316330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvpx: 1.14.0 -> 1.14.1
+Date: Tue, 04 Jun 2024 19:47:02 +0000
+Message-ID: <316151.r2097260626@nixpkgs.nixlore.dev>
+In-Reply-To: <316151@nixpkgs.nixlore.dev>
+References: <316151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316330
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316151#pullrequestreview-2097260626
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 738c01508e41f76ab440560f11cd74e528244539.
+Approved.
+
+Confirmed that `libvpx.tests`, `pkgsStatic.libvpx` and `pkgsMusl.libvpx` is also fine on Linux aarch64.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

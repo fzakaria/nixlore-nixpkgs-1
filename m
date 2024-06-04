@@ -1,18 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clang: don't set machine flags for overridden target
-Date: Tue, 04 Jun 2024 19:13:33 +0000
-Message-ID: <317273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clang: don't set machine flags for overridden target
+Date: Tue, 04 Jun 2024 19:13:34 +0000
+Message-ID: <317273.patch.b60721d16e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <317273@nixpkgs.nixlore.dev>
+References: <317273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317273/commits/b60721d16e5bea1758a96d2a7d4faee55507dc0d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We already did this for -march in 12b0e8ac74f8 ("clang: don't set -march for overridden target"), but it should have been done for all machine flags, for the same reason.
+We already did this for -march in 12b0e8ac74f8 ("clang: don't set
+-march for overridden target"), but it should have been done for all
+machine flags, for the same reason.
 
 Example bug this fixes:
 
@@ -29,39 +31,145 @@ Example bug this fixes:
 Which previously failed with:
 
       clang: error: unsupported option '-mcpu=' for target 'wasm32-unknown-unknown'
-
-@vcunat could you please test whether this fixes rustc on aarch64-darwin, as reported in https://github.com/NixOS/nixpkgs/pull/309580#issuecomment-2143327104?  If it does, we can make a temporary fix on staging-next.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cc-wrapper/add-clang-cc-cflags-before.sh  |  2 +-
+ pkgs/build-support/cc-wrapper/default.nix     | 77 ++++++++-----------
+ .../compilers/swift/wrapper/wrapper.sh        |  2 +-
+ 3 files changed, 32 insertions(+), 49 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317273
-base-commit: 373b16494076ad390994f54f5236c6e71f87f359
+diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+index a1d06b9c6b0a..51bfeb18f58a 100644
+--- a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
++++ b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+@@ -7,5 +7,5 @@ for p in "${params[@]}"; do
+ done
+ 
+ if $needsTarget; then
+-    extraBefore+=(-target @defaultTarget@ @march@)
++    extraBefore+=(-target @defaultTarget@ @machineFlags@)
+ fi
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 4adc1dcb1f8d..d842f3fc7090 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -67,6 +67,7 @@ let
+     concatMapStrings
+     concatStringsSep
+     escapeShellArg
++    escapeShellArgs
+     getBin
+     getDev
+     getLib
+@@ -234,6 +235,32 @@ let
+        then guess
+        else null;
+ 
++  thumb = if targetPlatform.gcc.thumb then "thumb" else "arm";
++  tune = if targetPlatform ? gcc.tune
++         then findBestTuneApproximation targetPlatform.gcc.tune
++         else null;
++
++  # Machine flags. These are necessary to support
++
++  # TODO: We should make a way to support miscellaneous machine
++  # flags and other gcc flags as well.
++
++  machineFlags =
++    # Always add -march based on cpu in triple. Sometimes there is a
++    # discrepency (x86_64 vs. x86-64), so we provide an "arch" arg in
++    # that case.
++    optional (targetPlatform ? gcc.arch && !(targetPlatform.isDarwin && targetPlatform.isAarch64) && isGccArchSupported targetPlatform.gcc.arch) "-march=${targetPlatform.gcc.arch}" ++
++    # TODO: aarch64-darwin has mcpu incompatible with gcc
++    optional (targetPlatform ? gcc.cpu && !(targetPlatform.isDarwin && targetPlatform.isAarch64)) "-mcpu=${targetPlatform.gcc.cpu}" ++
++    # -mfloat-abi only matters on arm32 but we set it here
++    # unconditionally just in case. If the abi specifically sets hard
++    # vs. soft floats we use it here.
++    optional (targetPlatform ? gcc.float-abi) "-mfloat-abi=${targetPlatform.gcc.float-abi}" ++
++    optional (targetPlatform ? gcc.fpu) "-mfpu=${targetPlatform.gcc.fpu}" ++
++    optional (targetPlatform ? gcc.mode) "-mmode=${targetPlatform.gcc.mode}" ++
++    optional (targetPlatform ? gcc.thumb) "-m${thumb}" ++
++    optional (tune != null) "-mtune=${tune}";
++
+   defaultHardeningFlags = bintools.defaultHardeningFlags or [];
+ 
+   # if cc.hardeningUnsupportedFlagsByTargetPlatform exists, this is
+@@ -610,53 +637,11 @@ stdenvNoCC.mkDerivation {
+       export hardening_unsupported_flags="${concatStringsSep " " ccHardeningUnsupportedFlags}"
+     ''
+ 
+-    # Machine flags. These are necessary to support
+-
+-    # TODO: We should make a way to support miscellaneous machine
+-    # flags and other gcc flags as well.
+-
+-    # Always add -march based on cpu in triple. Sometimes there is a
+-    # discrepency (x86_64 vs. x86-64), so we provide an "arch" arg in
+-    # that case.
+-    #
+     # For clang, this is handled in add-clang-cc-cflags-before.sh
+-
+-    # TODO: aarch64-darwin has mcpu incompatible with gcc
+-    + optionalString ((targetPlatform ? gcc.arch) && !isClang && !(targetPlatform.isDarwin && targetPlatform.isAarch64) &&
+-                      isGccArchSupported targetPlatform.gcc.arch) ''
+-      echo "-march=${targetPlatform.gcc.arch}" >> $out/nix-support/cc-cflags-before
+-    ''
+-
+-    # -mcpu is not very useful, except on PowerPC where it is used
+-    # instead of march. On all other platforms you should use mtune
+-    # and march instead.
+-    # TODO: aarch64-darwin has mcpu incompatible with gcc
+-    + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(targetPlatform.isDarwin && targetPlatform.isAarch64))) ''
+-      echo "-mcpu=${targetPlatform.gcc.cpu}" >> $out/nix-support/cc-cflags-before
++    + lib.optionalString (!isClang && machineFlags != []) ''
++      printf "%s\n" ${lib.escapeShellArgs machineFlags} >> $out/nix-support/cc-cflags-before
+     ''
+ 
+-    # -mfloat-abi only matters on arm32 but we set it here
+-    # unconditionally just in case. If the abi specifically sets hard
+-    # vs. soft floats we use it here.
+-    + optionalString (targetPlatform ? gcc.float-abi) ''
+-      echo "-mfloat-abi=${targetPlatform.gcc.float-abi}" >> $out/nix-support/cc-cflags-before
+-    ''
+-    + optionalString (targetPlatform ? gcc.fpu) ''
+-      echo "-mfpu=${targetPlatform.gcc.fpu}" >> $out/nix-support/cc-cflags-before
+-    ''
+-    + optionalString (targetPlatform ? gcc.mode) ''
+-      echo "-mmode=${targetPlatform.gcc.mode}" >> $out/nix-support/cc-cflags-before
+-    ''
+-    + optionalString (targetPlatform ? gcc.thumb) ''
+-      echo "-m${if targetPlatform.gcc.thumb then "thumb" else "arm"}" >> $out/nix-support/cc-cflags-before
+-    ''
+-    + (let tune = if targetPlatform ? gcc.tune
+-                  then findBestTuneApproximation targetPlatform.gcc.tune
+-                  else null;
+-      in optionalString (tune != null) ''
+-      echo "-mtune=${tune}" >> $out/nix-support/cc-cflags-before
+-    '')
+-
+     # TODO: categorize these and figure out a better place for them
+     + optionalString targetPlatform.isWindows ''
+       hardening_unsupported_flags+=" pic"
+@@ -718,9 +703,7 @@ stdenvNoCC.mkDerivation {
+     ##
+     + optionalString isClang ''
+       # Escape twice: once for this script, once for the one it gets substituted into.
+-      export march=${escapeShellArg
+-        (optionalString (targetPlatform ? gcc.arch)
+-          (escapeShellArg "-march=${targetPlatform.gcc.arch}"))}
++      export machineFlags=${escapeShellArg (escapeShellArgs machineFlags)}
+       export defaultTarget=${targetPlatform.config}
+       substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
+     ''
+diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+index 5836dea39787..5cd5d8da8819 100644
+--- a/pkgs/development/compilers/swift/wrapper/wrapper.sh
++++ b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+@@ -252,7 +252,7 @@ for ((i=0; i < ${#extraBefore[@]}; i++));do
+         # TODO: Assumes macOS.
+         extraBefore[i]="${extraBefore[i]/-apple-darwin/-apple-macosx${MACOSX_DEPLOYMENT_TARGET:-11.0}}"
+         ;;
+-    -march=*)
++    -march=*|-mcpu=*|-mfloat-abi=*|-mfpu=*|-mmode=*|-mthumb|-marm|-mtune=*)
+         [[ i -gt 0 && ${extraBefore[i-1]} == -Xcc ]] && continue
+         extraBefore=(
+             "${extraBefore[@]:0:i}"

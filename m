@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Tue, 04 Jun 2024 16:03:02 +0000
-Message-ID: <316975.c2147897913@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chenglou92.rescript-vscode: 1.50.0 -> 1.52.0
+Date: Tue, 04 Jun 2024 16:38:25 +0000
+Message-ID: <316963.merged.1717519105@nixpkgs.nixlore.dev>
+In-Reply-To: <316963@nixpkgs.nixlore.dev>
+References: <316963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2147897913
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316963
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it just can't build the monado derivation currently because of the downtime of FDO GitLab
+Merged into master as d1e34f6138adc925c9c50803fcae2a61881126c7.

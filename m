@@ -1,21 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: add wolfgangwalther as maintainer
-Date: Tue, 04 Jun 2024 19:03:01 +0000
-Message-ID: <317270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: add wolfgangwalther as maintainer
+Date: Tue, 04 Jun 2024 19:03:02 +0000
+Message-ID: <317270.patch.f43616270ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <317270@nixpkgs.nixlore.dev>
+References: <317270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317270/commits/f43616270ac73042f4b590d3c64902f1f0223363
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have worked quite a bit on the postgresql package in the last couple of months and will continue to do so. It only makes sense to put me down as a maintainer there.
-
-Along the way I noticed that @Ma27 was the only maintainer to respond to my PRs.
-
-@thoughtpolice @danbst @globin @ivan are you still interested in the package / want to be listed as maintainers? Or should we remove you to reduce your notification-load?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/317270
-base-commit: c6dfe312e27577a2b221b6f1df2a39d2e219ca23
+ pkgs/servers/sql/postgresql/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index b082a1b9292c..dbca8202d47c 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -252,7 +252,7 @@ let
+       description = "A powerful, open source object-relational database system";
+       license     = licenses.postgresql;
+       changelog   = "https://www.postgresql.org/docs/release/${finalAttrs.version}/";
+-      maintainers = with maintainers; [ thoughtpolice danbst globin ivan ma27 ];
++      maintainers = with maintainers; [ thoughtpolice danbst globin ivan ma27 wolfgangwalther ];
+       pkgConfigModules = [ "libecpg" "libecpg_compat" "libpgtypes" "libpq" ];
+       platforms   = platforms.unix;
+ 

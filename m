@@ -1,71 +1,167 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/34] composefs: 1.0.3 -> 1.0.4
-Date: Tue, 04 Jun 2024 14:12:40 +0000
-Message-ID: <317202.patch.04a44862c426@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/34] open-webui: init at 0.2.4
+Date: Tue, 04 Jun 2024 14:12:41 +0000
+Message-ID: <317202.patch.1860d7862be0@nixpkgs.nixlore.dev>
 In-Reply-To: <317202@nixpkgs.nixlore.dev>
 References: <317202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/04a44862c426f44b845fadea5e9694dc4c44838e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/1860d7862be0fb8a7c240234befd3250f1ce773f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/composefs/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 142 +++++++++++++++++++++++++
+ 1 file changed, 142 insertions(+)
+ create mode 100644 pkgs/by-name/op/open-webui/package.nix
 
-diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
-index 6d0b6b9319b9..ef3fe6e5b20f 100644
---- a/pkgs/by-name/co/composefs/package.nix
-+++ b/pkgs/by-name/co/composefs/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- 
- , autoreconfHook
- , go-md2man
-@@ -24,18 +25,27 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "composefs";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "composefs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YmredtZZKMjzJW/kxiTUmdgO/1iPIKzJsuJz8DeEdGM=";
-+    hash = "sha256-ekUFLZGWTsiJZFv3nHoxuV057zoOtWBIkt+VdtzlaU4=";
-   };
- 
-   strictDeps = true;
-   outputs = [ "out" "lib" "dev" ];
- 
-+  patches = [
-+    # fixes composefs-info tests, remove in next release
-+    # https://github.com/containers/composefs/pull/291
-+    (fetchpatch {
-+      url = "https://github.com/containers/composefs/commit/f7465b3a57935d96451b392b07aa3a1dafb56e7b.patch";
-+      hash = "sha256-OO3IfqLf3dQGjEgKx3Bo630KALmLAWwgdACuyZm2Ujc=";
-+    })
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+new file mode 100644
+index 000000000000..735c61184146
+--- /dev/null
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -0,0 +1,142 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  python3,
++  nixosTests,
++}:
++let
++  pname = "open-webui";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "open-webui";
++    repo = "open-webui";
++    rev = "v${version}";
++    hash = "sha256-jWO0mo26C+QTIX5j3ucDk/no+vQnAh7Q6JwB3lLM83k=";
++  };
++
++  frontend = buildNpmPackage {
++    inherit pname version src;
++
++    npmDepsHash = "sha256-QIgYHZusuq2QD8p8MGsNVhCbz6fR+qP9UuU/kbBkadc=";
++
++    # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
++    # Until this is solved, running python packages from the browser will not work.
++    postPatch = ''
++      substituteInPlace package.json \
++        --replace-fail "npm run pyodide:fetch && vite build" "vite build" \
++    '';
++
++    env.CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/share
++      cp -a build $out/share/open-webui
++
++      runHook postInstall
++    '';
++  };
++in
++python3.pkgs.buildPythonApplication rec {
++  inherit pname version src;
++  pyproject = true;
++
++  # The custom hook tries to run `npm install` in `buildPhase`.
++  # We don't have to worry, as nodejs depedencies are managed by `frontend` drv.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '[tool.hatch.build.hooks.custom]' "" \
++      --replace-fail ', build = "open_webui/frontend"' ""
++  '';
++
++  pythonRelaxDeps = true;
++
++  pythonRemoveDeps = [
++    # using `psycopg2` instead
++    "psycopg2-binary"
++    # using `opencv4`
++    "opencv-python-headless"
++    # package request: https://github.com/NixOS/nixpkgs/issues/317065
++    "rapidocr-onnxruntime"
++    # package request: https://github.com/NixOS/nixpkgs/issues/317066
++    "langfuse"
++    # package request: https://github.com/NixOS/nixpkgs/issues/317068
++    "langchain-chroma"
 +  ];
 +
-   postPatch = lib.optionalString installExperimentalTools ''
-     sed -i "s/noinst_PROGRAMS +\?=/bin_PROGRAMS +=/g" tools/Makefile.am
-   '';
-@@ -64,8 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
-   preCheck = ''
-     patchShebangs --build tests/*dir tests/*.sh
-     substituteInPlace tests/*.sh \
--      --replace " /tmp" " $TMPDIR" \
--      --replace " /var/tmp" " $TMPDIR"
-+      --replace-quiet " /tmp" " $TMPDIR" \
-+      --replace-quiet " /var/tmp" " $TMPDIR"
-   '';
- 
-   passthru = {
++  dependencies = with python3.pkgs; [
++    beautifulsoup4
++    fastapi
++    uvicorn
++    python-multipart
++    flask
++    flask-cors
++    python-socketio
++    python-jose
++    passlib
++    requests
++    aiohttp
++    peewee
++    peewee-migrate
++    psycopg2
++    pymysql
++    bcrypt
++    litellm
++    boto3
++    argon2-cffi
++    apscheduler
++    google-generativeai
++    langchain
++    langchain-community
++    fake-useragent
++    chromadb
++    sentence-transformers
++    pypdf
++    docx2txt
++    python-pptx
++    unstructured
++    markdown
++    pypandoc
++    pandas
++    openpyxl
++    pyxlsb
++    xlrd
++    validators
++    opencv4
++    fpdf2
++    rank-bm25
++    faster-whisper
++    pyjwt
++    black
++    youtube-transcript-api
++    pytube
++  ];
++
++  build-system = with python3.pkgs; [
++    hatchling
++    pythonRelaxDepsHook
++  ];
++
++  pythonImportsCheck = [ "open_webui" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/open-webui \
++      --set FRONTEND_BUILD_DIR "${frontend}/share/open-webui"
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) open-webui;
++  };
++
++  meta = {
++    description = "Full-stack of open-webui. open-webui is a user-friendly WebUI for LLMs (Formerly Ollama WebUI)";
++    homepage = "https://github.com/open-webui/open-webui";
++    changelog = "https://github.com/open-webui/open-webui/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ shivaraj-bh ];
++    mainProgram = "open-webui";
++  };
++}

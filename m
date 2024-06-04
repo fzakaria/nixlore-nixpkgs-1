@@ -1,414 +1,585 @@
 From: "vigress8" <150687949+vigress8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] skia-aseprite: init at m102-861e4743af
-Date: Tue, 04 Jun 2024 18:14:29 +0000
-Message-ID: <317258.patch.e329e660bb11@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] aseprite: 1.3.6 -> 1.3.7
+Date: Tue, 04 Jun 2024 18:14:30 +0000
+Message-ID: <317258.patch.f6b705d0bfb4@nixpkgs.nixlore.dev>
 In-Reply-To: <317258@nixpkgs.nixlore.dev>
 References: <317258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317258/commits/e329e660bb118da12c305419d3f5eb2fc72fd0f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317258/commits/f6b705d0bfb4740ff9ac2e4d4096a02cbd47ba59
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* use clangStdenv
+* update deps (pcre -> pcre2, tinyxml -> tinyxml-2)
+* add patch to use shared `fmt` dependency
+* format with nixfmt
+* remove usage of "with lib;"
 ---
- .../editors/aseprite/skia-deps.nix            |  23 ----
- .../editors/aseprite/skia-make-deps.sh        |  37 ------
- pkgs/applications/editors/aseprite/skia.nix   |  80 ------------
- pkgs/by-name/sk/skia-aseprite/deps.nix        |  23 ++++
- pkgs/by-name/sk/skia-aseprite/package.nix     | 115 ++++++++++++++++++
- pkgs/by-name/sk/skia-aseprite/update.sh       |  71 +++++++++++
- 6 files changed, 209 insertions(+), 140 deletions(-)
- delete mode 100644 pkgs/applications/editors/aseprite/skia-deps.nix
- delete mode 100755 pkgs/applications/editors/aseprite/skia-make-deps.sh
- delete mode 100644 pkgs/applications/editors/aseprite/skia.nix
- create mode 100644 pkgs/by-name/sk/skia-aseprite/deps.nix
- create mode 100644 pkgs/by-name/sk/skia-aseprite/package.nix
- create mode 100755 pkgs/by-name/sk/skia-aseprite/update.sh
+ .../applications/editors/aseprite/default.nix | 112 ------------
+ .../editors/aseprite/shared-libwebp.patch     |  47 -----
+ .../editors/aseprite/shared-skia-deps.patch   |  21 ---
+ pkgs/by-name/as/aseprite/package.nix          | 170 ++++++++++++++++++
+ pkgs/by-name/as/aseprite/shared-fmt.patch     |  71 ++++++++
+ pkgs/by-name/as/aseprite/shared-libwebp.patch |  47 +++++
+ .../as/aseprite/shared-skia-deps.patch        |  21 +++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 8 files changed, 309 insertions(+), 182 deletions(-)
+ delete mode 100644 pkgs/applications/editors/aseprite/default.nix
+ delete mode 100644 pkgs/applications/editors/aseprite/shared-libwebp.patch
+ delete mode 100644 pkgs/applications/editors/aseprite/shared-skia-deps.patch
+ create mode 100644 pkgs/by-name/as/aseprite/package.nix
+ create mode 100644 pkgs/by-name/as/aseprite/shared-fmt.patch
+ create mode 100644 pkgs/by-name/as/aseprite/shared-libwebp.patch
+ create mode 100644 pkgs/by-name/as/aseprite/shared-skia-deps.patch
 
-diff --git a/pkgs/applications/editors/aseprite/skia-deps.nix b/pkgs/applications/editors/aseprite/skia-deps.nix
+diff --git a/pkgs/applications/editors/aseprite/default.nix b/pkgs/applications/editors/aseprite/default.nix
 deleted file mode 100644
-index 3c92c649bebf..000000000000
---- a/pkgs/applications/editors/aseprite/skia-deps.nix
+index e41edcdd66b8..000000000000
+--- a/pkgs/applications/editors/aseprite/default.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{ fetchgit }:
--{
--  angle2 = fetchgit {
--    url = "https://chromium.googlesource.com/angle/angle.git";
--    rev = "8718783526307a3fbb35d4c1ad4e8101262a0d73";
--    sha256 = "0c90q8f4syvwcayw58743sa332dcpkmblwh3ffkjqn5ygym04xji";
--  };
--  dng_sdk = fetchgit {
--    url = "https://android.googlesource.com/platform/external/dng_sdk.git";
--    rev = "c8d0c9b1d16bfda56f15165d39e0ffa360a11123";
--    sha256 = "1nlq082aij7q197i5646bi4vd2il7fww6sdwhqisv2cs842nyfwm";
--  };
--  piex = fetchgit {
--    url = "https://android.googlesource.com/platform/external/piex.git";
--    rev = "bb217acdca1cc0c16b704669dd6f91a1b509c406";
--    sha256 = "05ipmag6k55jmidbyvg5mkqm69zfw03gfkqhi9jnjlmlbg31y412";
--  };
--  sfntly = fetchgit {
--    url = "https://chromium.googlesource.com/external/github.com/googlei18n/sfntly.git";
--    rev = "b55ff303ea2f9e26702b514cf6a3196a2e3e2974";
--    sha256 = "1qi5rfzmwfrji46x95g6dsb03i1v26700kifl2hpgm3pqhr7afpz";
--  };
--}
-diff --git a/pkgs/applications/editors/aseprite/skia-make-deps.sh b/pkgs/applications/editors/aseprite/skia-make-deps.sh
-deleted file mode 100755
-index bee69cc40d9d..000000000000
---- a/pkgs/applications/editors/aseprite/skia-make-deps.sh
-+++ /dev/null
-@@ -1,37 +0,0 @@
--#!/usr/bin/env bash
--
--FILTER=$1
--OUT=skia-deps.nix
--REVISION=861e4743af6d9bf6077ae6dda7274e5a136ee4e2
--DEPS=$(curl -s https://raw.githubusercontent.com/aseprite/skia/$REVISION/DEPS)
--THIRD_PARTY_DEPS=$(echo "$DEPS" | grep third_party | grep "#" -v | sed 's/"//g')
--
--function write_fetch_defs ()
--{
--  while read -r DEP; do
--    NAME=$(echo "$DEP" | cut -d: -f1 | cut -d/ -f3 | sed 's/ //g')
--    URL=$(echo "$DEP" | cut -d: -f2- | cut -d@ -f1 | sed 's/ //g')
--    REV=$(echo "$DEP" | cut -d: -f2- | cut -d@ -f2 | sed 's/[ ,]//g')
--
--    echo "Fetching $NAME@$REV"
--    PREFETCH=$(nix-prefetch-git --rev "$REV" "$URL")
--
--(
--cat <<EOF
--  $NAME = fetchgit {
--    url = "$URL";
--    rev = "$REV";
--    sha256 = $(echo $PREFETCH | jq '.sha256');
--  };
--EOF
--) >> "$OUT"
--
--  echo "----------"
--  echo
--  done <<< "$1"
--}
--
--echo "{ fetchgit }:" > "$OUT"
--echo "{" >> "$OUT"
--write_fetch_defs "$(echo "$THIRD_PARTY_DEPS" | grep -E "$FILTER")"
--echo "}" >> "$OUT"
-diff --git a/pkgs/applications/editors/aseprite/skia.nix b/pkgs/applications/editors/aseprite/skia.nix
-deleted file mode 100644
-index 03487aa8941e..000000000000
---- a/pkgs/applications/editors/aseprite/skia.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, fetchgit, python3, gn, ninja
--, fontconfig, expat, icu, libglvnd, libjpeg, libpng, libwebp, zlib
--, mesa, libX11, harfbuzzFull
+@@ -1,112 +0,0 @@
+-{ stdenv, lib, callPackage, fetchFromGitHub, cmake, ninja, pkg-config
+-, curl, freetype, giflib, libjpeg, libpng, libwebp, pixman, tinyxml, zlib
+-, harfbuzzFull, glib, fontconfig, pcre
+-, libX11, libXext, libXcursor, libXxf86vm, libGL, libXi
+-, cmark
 -}:
 -
+-# Unfree version is not redistributable:
+-# https://dev.aseprite.org/2016/09/01/new-source-code-license/
+-# Consider supporting the developer: https://aseprite.org/#buy
+-
 -let
--  # skia-deps.nix is generated by: ./skia-make-deps.sh 'angle2|dng_sdk|piex|sfntly'
--  depSrcs = import ./skia-deps.nix { inherit fetchgit; };
+-  skia = callPackage ./skia.nix {};
 -in
--stdenv.mkDerivation {
--  pname = "skia";
--  version = "aseprite-m102";
+-stdenv.mkDerivation rec {
+-  pname = "aseprite";
+-  version = "1.3.6";
 -
 -  src = fetchFromGitHub {
 -    owner = "aseprite";
--    repo = "skia";
--    # latest commit from aseprite-m102 branch
--    rev = "861e4743af6d9bf6077ae6dda7274e5a136ee4e2";
--    hash = "sha256-IlZbalmHl549uDUfPG8hlzub8TLWhG0EsV6HVAPdsl0=";
+-    repo = "aseprite";
+-    rev = "v${version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-17f6pIGsOIswnyY63pjHKEEYuCo43kf25mPLBv4vQAs=";
 -  };
 -
--  nativeBuildInputs = [ python3 gn ninja ];
--
--  buildInputs = [
--    fontconfig expat icu libglvnd libjpeg libpng libwebp zlib
--    mesa libX11 harfbuzzFull
+-  nativeBuildInputs = [
+-    cmake pkg-config ninja
 -  ];
 -
--  preConfigure = with depSrcs; ''
--    mkdir -p third_party/externals
--    ln -s ${angle2} third_party/externals/angle2
--    ln -s ${dng_sdk} third_party/externals/dng_sdk
--    ln -s ${piex} third_party/externals/piex
--    ln -s ${sfntly} third_party/externals/sfntly
+-  buildInputs = [
+-    curl freetype giflib libjpeg libpng libwebp pixman tinyxml zlib
+-    libX11 libXext libXcursor libXxf86vm
+-    cmark
+-    harfbuzzFull glib fontconfig pcre
+-    skia libGL libXi
+-  ];
+-
+-  patches = [
+-    ./shared-libwebp.patch
+-    ./shared-skia-deps.patch
+-  ];
+-
+-  postPatch = ''
+-    sed -i src/ver/CMakeLists.txt -e "s-set(VERSION \".*\")-set(VERSION \"$version\")-"
 -  '';
 -
--  configurePhase = ''
--    runHook preConfigure
--    gn gen out/Release --args="is_debug=false is_official_build=true extra_cflags=[\"-I${harfbuzzFull.dev}/include/harfbuzz\"]"
--    runHook postConfigure
+-  cmakeFlags = [
+-    "-DENABLE_UPDATER=OFF"
+-    "-DUSE_SHARED_CURL=ON"
+-    "-DUSE_SHARED_FREETYPE=ON"
+-    "-DUSE_SHARED_GIFLIB=ON"
+-    "-DUSE_SHARED_JPEGLIB=ON"
+-    "-DUSE_SHARED_LIBPNG=ON"
+-    "-DUSE_SHARED_LIBWEBP=ON"
+-    "-DUSE_SHARED_PIXMAN=ON"
+-    "-DUSE_SHARED_TINYXML=ON"
+-    "-DUSE_SHARED_ZLIB=ON"
+-    "-DUSE_SHARED_CMARK=ON"
+-    "-DUSE_SHARED_HARFBUZZ=ON"
+-    "-DUSE_SHARED_WEBP=ON"
+-    # Disable libarchive programs.
+-    "-DENABLE_CAT=OFF"
+-    "-DENABLE_CPIO=OFF"
+-    "-DENABLE_TAR=OFF"
+-    # UI backend.
+-    "-DLAF_WITH_EXAMPLES=OFF"
+-    "-DLAF_OS_BACKEND=skia"
+-    "-DENABLE_DESKTOP_INTEGRATION=ON"
+-    "-DSKIA_DIR=${skia}"
+-    "-DSKIA_LIBRARY_DIR=${skia}/out/Release"
+-  ];
+-
+-  postInstall = ''
+-    # Install desktop icons.
+-    src="$out/share/aseprite/data/icons"
+-    for size in 16 32 48 64; do
+-      dst="$out"/share/icons/hicolor/"$size"x"$size"
+-      install -Dm644 "$src"/ase"$size".png "$dst"/apps/aseprite.png
+-      install -Dm644 "$src"/doc"$size".png "$dst"/mimetypes/aseprite.png
+-    done
+-    # Delete unneeded artifacts of bundled libraries.
+-    rm -rf "$out"/include "$out"/lib
 -  '';
 -
--  buildPhase = ''
--    runHook preBuild
--    ninja -C out/Release skia modules
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    mkdir -p $out
--
--    # Glob will match all subdirs.
--    shopt -s globstar
--
--    # All these paths are used in some way when building aseprite.
--    cp -r --parents -t $out/ \
--      include/codec \
--      include/config \
--      include/core \
--      include/effects \
--      include/gpu \
--      include/private \
--      include/utils \
--      include/third_party/skcms/*.h \
--      out/Release/*.a \
--      src/gpu/**/*.h \
--      src/core/*.h \
--      modules/skshaper/include/*.h \
--      third_party/externals/angle2/include \
--      third_party/skcms/**/*.h
--  '';
+-  passthru = { inherit skia; };
 -
 -  meta = with lib; {
--    description = "Skia is a complete 2D graphic library for drawing Text, Geometries, and Images";
--    homepage = "https://skia.org/";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ ];
--    platforms = platforms.all;
+-    homepage = "https://www.aseprite.org/";
+-    description = "Animated sprite editor & pixel art tool";
+-    license = licenses.unfree;
+-    longDescription =
+-      ''Aseprite is a program to create animated sprites. Its main features are:
+-
+-          - Sprites are composed by layers & frames (as separated concepts).
+-          - Supported color modes: RGBA, Indexed (palettes up to 256 colors), and Grayscale.
+-          - Load/save sequence of PNG files and GIF animations (and FLC, FLI, JPG, BMP, PCX, TGA).
+-          - Export/import animations to/from Sprite Sheets.
+-          - Tiled drawing mode, useful to draw patterns and textures.
+-          - Undo/Redo for every operation.
+-          - Real-time animation preview.
+-          - Multiple editors support.
+-          - Pixel-art specific tools like filled Contour, Polygon, Shading mode, etc.
+-          - Onion skinning.
+-
+-        This version is not redistributable: https://dev.aseprite.org/2016/09/01/new-source-code-license/
+-        Consider supporting the developer: https://aseprite.org/#buy
+-      '';
+-    maintainers = with maintainers; [ orivej ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/sk/skia-aseprite/deps.nix b/pkgs/by-name/sk/skia-aseprite/deps.nix
+diff --git a/pkgs/applications/editors/aseprite/shared-libwebp.patch b/pkgs/applications/editors/aseprite/shared-libwebp.patch
+deleted file mode 100644
+index 20191f46b8b1..000000000000
+--- a/pkgs/applications/editors/aseprite/shared-libwebp.patch
++++ /dev/null
+@@ -1,47 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index af077f6..fed17ff 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -58,6 +58,7 @@ option(USE_SHARED_TINYXML "Use your installed copy of tinyxml" off)
+- option(USE_SHARED_PIXMAN  "Use your installed copy of pixman" off)
+- option(USE_SHARED_FREETYPE "Use shared FreeType library" off)
+- option(USE_SHARED_HARFBUZZ "Use shared HarfBuzz library" off)
+-+option(USE_SHARED_WEBP    "Use your installed copy of webp" off)
+- option(ENABLE_ASEPRITE_EXE "Compile main Aseprite executable" on)
+- option(ENABLE_MEMLEAK      "Enable memory-leaks detector (only for developers)" off)
+- option(ENABLE_NEWS         "Enable the news in Home tab" on)
+-@@ -328,14 +351,17 @@ add_subdirectory(laf)
+- # libwebp
+- if(ENABLE_WEBP)
+-   # Use libwebp from Skia
+--  if(LAF_BACKEND STREQUAL "skia")
+-+  if(USE_SHARED_WEBP)
+-+    find_library(WEBP_LIBRARY NAMES webp)
+-+    find_library(WEBPDEMUX_LIBRARY NAMES webpdemux)
+-+    find_library(WEBPMUX_LIBRARY NAMES webpmux)
+-+    set(WEBP_LIBRARIES ${WEBP_LIBRARY} ${WEBPDEMUX_LIBRARY} ${WEBPMUX_LIBRARY})
+-+    find_path(WEBP_INCLUDE_DIRS NAMES decode.h PATH_SUFFIXES webp)
+-+  else()
+-     find_library(WEBP_LIBRARIES webp
+-       NAMES libwebp # required for Windows
+-       PATHS "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+-     set(WEBP_INCLUDE_DIR "${SKIA_DIR}/third_party/externals/libwebp/src")
+--  else()
+--    set(WEBP_LIBRARIES webp webpdemux libwebpmux)
+--    set(WEBP_INCLUDE_DIR ${LIBWEBP_DIR}/src)
+-   endif()
+-   include_directories(${WEBP_INCLUDE_DIR})
+- endif()
+-diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
+-index 4839d4097c..e8c3e83cbc 100644
+---- a/third_party/CMakeLists.txt
+-+++ b/third_party/CMakeLists.txt
+-@@ -32,7 +32,7 @@ if(NOT USE_SHARED_GIFLIB)
+-   add_subdirectory(giflib)
+- endif()
+- 
+--if(ENABLE_WEBP AND NOT LAF_BACKEND STREQUAL "skia")
+-+if(ENABLE_WEBP AND NOT LAF_BACKEND STREQUAL "skia" AND NOT USE_SHARED_WEBP)
+-   set(WEBP_BUILD_EXTRAS OFF CACHE BOOL "Build extras.")
+-   add_subdirectory(libwebp)
+- endif()
+\ No newline at end of file
+diff --git a/pkgs/applications/editors/aseprite/shared-skia-deps.patch b/pkgs/applications/editors/aseprite/shared-skia-deps.patch
+deleted file mode 100644
+index a6ab472bbe95..000000000000
+--- a/pkgs/applications/editors/aseprite/shared-skia-deps.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+---- src/laf/cmake/FindSkia.cmake.orig	2022-01-08 02:15:13.417619266 +0100
+-+++ src/laf/cmake/FindSkia.cmake	2022-01-08 02:15:43.603960491 +0100
+-@@ -32,14 +32,18 @@
+- # SkShaper module + freetype + harfbuzz
+- find_library(SKSHAPER_LIBRARY skshaper PATH "${SKIA_LIBRARY_DIR}")
+- 
+-+if(NOT USE_SHARED_FREETYPE)
+- set(FREETYPE_FOUND ON)
+- find_library(FREETYPE_LIBRARY freetype2 PATH "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+- set(FREETYPE_LIBRARIES ${FREETYPE_LIBRARY})
+- set(FREETYPE_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/freetype/include")
+-+endif()
+- 
+-+if(NOT USE_SHARED_HARFBUZZ)
+- find_library(HARFBUZZ_LIBRARY harfbuzz PATH "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+- set(HARFBUZZ_LIBRARIES ${HARFBUZZ_LIBRARY})
+- set(HARFBUZZ_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/harfbuzz/src")
+-+endif()
+- 
+- set(SKIA_LIBRARIES
+-   ${SKIA_LIBRARY}
+\ No newline at end of file
+diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
 new file mode 100644
-index 000000000000..a51fe82d9bce
+index 000000000000..6aae1d237f64
 --- /dev/null
-+++ b/pkgs/by-name/sk/skia-aseprite/deps.nix
-@@ -0,0 +1,23 @@
-+{ fetchgit }:
++++ b/pkgs/by-name/as/aseprite/package.nix
+@@ -0,0 +1,170 @@
 +{
-+  angle2 = fetchgit {
-+    url = "https://chromium.googlesource.com/angle/angle.git";
-+    rev = "8718783526307a3fbb35d4c1ad4e8101262a0d73";
-+    hash = "sha256-UXYCqn++WCyncwNyuuq8rIkxlB7koMK9Ynx7TRzCIDE=";
-+  };
-+  dng_sdk = fetchgit {
-+    url = "https://android.googlesource.com/platform/external/dng_sdk.git";
-+    rev = "c8d0c9b1d16bfda56f15165d39e0ffa360a11123";
-+    hash = "sha256-lTtvBUGaia0jhrxpw7k7NIq2SVyGmBJPCvjIqAQCmNo=";
-+  };
-+  piex = fetchgit {
-+    url = "https://android.googlesource.com/platform/external/piex.git";
-+    rev = "bb217acdca1cc0c16b704669dd6f91a1b509c406";
-+    hash = "sha256-IhAfxlu0UmllihBP9wbg7idT8azlbb9arLKUaZ6qNxY=";
-+  };
-+  sfntly = fetchgit {
-+    url = "https://chromium.googlesource.com/external/github.com/googlei18n/sfntly.git";
-+    rev = "b55ff303ea2f9e26702b514cf6a3196a2e3e2974";
-+    hash = "sha256-/zp1MsR31HehoC5OAI4RO8QBlm7mldQNiTI7Xr/LJeI=";
-+  };
-+}
-diff --git a/pkgs/by-name/sk/skia-aseprite/package.nix b/pkgs/by-name/sk/skia-aseprite/package.nix
-new file mode 100644
-index 000000000000..3b34ad631862
---- /dev/null
-+++ b/pkgs/by-name/sk/skia-aseprite/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  aseprite,
 +  clangStdenv,
-+  expat,
++  cmake,
++  cmark,
++  curl,
 +  fetchFromGitHub,
-+  fetchgit,
++  fetchpatch,
++  fmt,
 +  fontconfig,
-+  gn,
++  freetype,
++  giflib,
++  gitUpdater,
++  glib,
 +  harfbuzzFull,
-+  icu,
 +  lib,
-+  libglvnd,
++  libGL,
 +  libjpeg,
 +  libpng,
 +  libwebp,
 +  libX11,
-+  mesa,
++  libXcursor,
++  libXext,
++  libXi,
++  libXxf86vm,
 +  ninja,
-+  python3,
++  pcre2,
++  pixman,
++  pkg-config,
++  skia-aseprite,
++  tinyxml-2,
 +  zlib,
 +}:
 +
-+let
-+  # deps.nix is generated by ./update.sh
-+  depSrcs = import ./deps.nix { inherit fetchgit; };
-+in
 +clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "skia-aseprite";
-+  version = "m102-861e4743af";
++  pname = "aseprite";
++  version = "1.3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "aseprite";
-+    repo = "skia";
-+    rev = finalAttrs.version;
-+    hash = "sha256-IlZbalmHl549uDUfPG8hlzub8TLWhG0EsV6HVAPdsl0=";
++    repo = "aseprite";
++    rev = "v" + finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-75kYJXmyags0cW2D5Ksq1uUrFSCAkFOdmn7Ya/6jLXc=";
 +  };
 +
 +  nativeBuildInputs = [
-+    gn
++    cmake
 +    ninja
-+    python3
++    pkg-config
 +  ];
 +
-+  preConfigure = with depSrcs; ''
-+    mkdir -p third_party/externals
-+    ln -s ${angle2} third_party/externals/angle2
-+    ln -s ${dng_sdk} third_party/externals/dng_sdk
-+    ln -s ${piex} third_party/externals/piex
-+    ln -s ${sfntly} third_party/externals/sfntly
-+  '';
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+    gn gen lib --args="is_debug=false is_official_build=true extra_cflags=[\"-I${harfbuzzFull.dev}/include/harfbuzz\"]"
-+    runHook postConfigure
-+  '';
-+
 +  buildInputs = [
-+    expat
++    cmark
++    curl
++    fmt
 +    fontconfig
++    freetype
++    giflib
++    glib
 +    harfbuzzFull
-+    icu
-+    libglvnd
++    libGL
 +    libjpeg
 +    libpng
 +    libwebp
 +    libX11
-+    mesa
++    libXcursor
++    libXext
++    libXi
++    libXxf86vm
++    pcre2
++    pixman
++    skia-aseprite
++    tinyxml-2
 +    zlib
 +  ];
 +
-+  buildPhase = ''
-+    runHook preBuild
-+    ninja -C lib skia modules
-+    runHook postBuild
++  patches = [
++    # https://github.com/aseprite/aseprite/issues/4486
++    # FIXME: remove on next release.
++    (fetchpatch {
++      name = "ENABLE_UPDATER-fix.patch";
++      url = "https://github.com/aseprite/aseprite/commit/8fce589.patch";
++      hash = "sha256-DbL6kK//gQXbsXEn/t+KTuoM7E9ocPAsVqEO+lYrka4=";
++    })
++    ./shared-fmt.patch
++    ./shared-libwebp.patch
++    ./shared-skia-deps.patch
++  ];
++
++  postPatch =
++    let
++      # Translation strings
++      strings = fetchFromGitHub {
++        owner = "aseprite";
++        repo = "strings";
++        rev = "e18a09fefbb6cd904e506183d5fbe08558a52ed4";
++        hash = "sha256-GyCCxbhgf0vST20EH/+KkNLrF+U9Xzgpxlao8s925PQ=";
++      };
++    in
++    ''
++      sed -i src/ver/CMakeLists.txt -e "s-set(VERSION \".*\")-set(VERSION \"$version\")-"
++      rm -rf data/strings
++      cp -r ${strings} data/strings
++    '';
++
++  cmakeFlags = [
++    "-DENABLE_DESKTOP_INTEGRATION=ON"
++    "-DENABLE_UPDATER=OFF"
++    "-DUSE_SHARED_CMARK=ON"
++    "-DUSE_SHARED_CURL=ON"
++    "-DUSE_SHARED_FMT=ON"
++    "-DUSE_SHARED_FREETYPE=ON"
++    "-DUSE_SHARED_GIFLIB=ON"
++    "-DUSE_SHARED_HARFBUZZ=ON"
++    "-DUSE_SHARED_JPEGLIB=ON"
++    "-DUSE_SHARED_LIBPNG=ON"
++    "-DUSE_SHARED_LIBWEBP=ON"
++    "-DUSE_SHARED_PIXMAN=ON"
++    "-DUSE_SHARED_TINYXML=ON"
++    "-DUSE_SHARED_WEBP=ON"
++    "-DUSE_SHARED_ZLIB=ON"
++    # Disable libarchive programs.
++    "-DENABLE_CAT=OFF"
++    "-DENABLE_CPIO=OFF"
++    "-DENABLE_TAR=OFF"
++    # UI backend.
++    "-DLAF_OS_BACKEND=skia"
++    "-DLAF_WITH_EXAMPLES=OFF"
++    "-DSKIA_DIR=${skia-aseprite}"
++    "-DSKIA_LIBRARY_DIR=${skia-aseprite}/lib"
++  ];
++
++  postInstall = ''
++    # Install desktop icons.
++    src="$out/share/aseprite/data/icons"
++    for size in 16 32 48 64 128 256; do
++      dst="$out"/share/icons/hicolor/"$size"x"$size"
++      install -Dm644 "$src"/ase"$size".png "$dst"/apps/aseprite.png
++      install -Dm644 "$src"/doc"$size".png "$dst"/mimetypes/image-x-aseprite.png
++    done
++    # Delete unneeded artifacts of bundled libraries.
++    rm -rf "$out"/{include,lib,man}
 +  '';
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+
-+    # Glob will match all subdirs.
-+    shopt -s globstar
-+
-+    # All these paths are used in some way when building Aseprite.
-+    cp -r --parents -t $out/ \
-+      include/codec \
-+      include/config \
-+      include/core \
-+      include/effects \
-+      include/gpu \
-+      include/private \
-+      include/utils \
-+      include/third_party/skcms/*.h \
-+      lib/*.a \
-+      modules/skshaper/include/*.h \
-+      src/core/*.h \
-+      src/gpu/**/*.h \
-+      third_party/externals/angle2/include \
-+      third_party/skcms/**/*.h
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = [ ./update.sh ] ++ builtins.attrNames depSrcs;
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 +
 +  meta = {
-+    description = "Complete 2D graphic library for drawing Text, Geometries, and Images (Aseprite's fork)";
-+    homepage = "https://skia.org/";
-+    downloadPage = "https://github.com/aseprite/skia";
-+    license = lib.licenses.bsd3;
-+    inherit (aseprite.meta) maintainers;
-+    platforms = lib.platforms.all;
++    homepage = "https://www.aseprite.org/";
++    description = "Animated sprite editor & pixel art tool";
++    license = lib.licenses.unfree;
++    longDescription = ''
++      Aseprite is a program to create animated sprites. Its main features are:
++
++                - Sprites are composed by layers & frames (as separated concepts).
++                - Supported color modes: RGBA, Indexed (palettes up to 256 colors), and Grayscale.
++                - Load/save sequence of PNG files and GIF animations (and FLC, FLI, JPG, BMP, PCX, TGA).
++                - Export/import animations to/from Sprite Sheets.
++                - Tiled drawing mode, useful to draw patterns and textures.
++                - Undo/Redo for every operation.
++                - Real-time animation preview.
++                - Multiple editors support.
++                - Pixel-art specific tools like filled Contour, Polygon, Shading mode, etc.
++                - Onion skinning.
++    '';
++    maintainers = with lib.maintainers; [
++      orivej
++    ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/sk/skia-aseprite/update.sh b/pkgs/by-name/sk/skia-aseprite/update.sh
-new file mode 100755
-index 000000000000..78f7e67da6e9
+diff --git a/pkgs/by-name/as/aseprite/shared-fmt.patch b/pkgs/by-name/as/aseprite/shared-fmt.patch
+new file mode 100644
+index 000000000000..794d8a4adcc1
 --- /dev/null
-+++ b/pkgs/by-name/sk/skia-aseprite/update.sh
++++ b/pkgs/by-name/as/aseprite/shared-fmt.patch
 @@ -0,0 +1,71 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell --pure -i bash
-+#!nix-shell -p cacert curl git jq nix-prefetch-git
-+# shellcheck shell=bash
-+# vim: set tabstop=2 shiftwidth=2 expandtab:
-+set -euo pipefail
-+shopt -s inherit_errexit
-+
-+[ $# -gt 0 ] || {
-+  printf >&2 'usage: %s <deps>' "$0"
-+  exit 1
-+}
-+
-+pkgpath=$(git rev-parse --show-toplevel)/pkgs/by-name/sk/skia-aseprite
-+depfilter=$(tr ' ' '|' <<< "$*")
-+depfile=$pkgpath/deps.nix
-+pkgfile=$pkgpath/package.nix
-+
-+update_deps() {
-+  local deps third_party_deps name url rev hash prefetch
-+
-+  version=$(sed -n 's|.*version = "\(.*\)".*|\1|p' < "$pkgfile")
-+  deps=$(curl -fsS https://raw.githubusercontent.com/aseprite/skia/$version/DEPS)
-+  third_party_deps=$(sed -n 's|[ ",]||g; s|:| |; s|@| |; s|^third_party/externals/||p' <<< "$deps")
-+  filtered=$(grep -E -- "$depfilter" <<< "$third_party_deps")
-+  if [[ -z $filtered ]]; then
-+    printf >&2 '%s: error: filter "%s" matched nothing' "$0" "$depfilter"
-+    return 1
-+  fi
-+
-+  printf '{ fetchgit }:\n{\n'
-+  while read -r name url rev; do
-+    printf >&2 'Fetching %s@%s\n' "$name" "$rev"
-+    prefetch=$(nix-prefetch-git --quiet --rev "$rev" "$url")
-+    hash=$(jq -r '.hash' <<< "$prefetch")
-+
-+    cat << EOF
-+  $name = fetchgit {
-+    url = "$url";
-+    rev = "$rev";
-+    hash = "$hash";
-+  };
-+EOF
-+  # `read` could exit with a non-zero code without a newline at the end
-+  done < <(printf '%s\n' "$filtered")
-+  printf '}\n'
-+}
-+
-+update_version() {
-+  local newver newrev
-+  newver=$(
-+    curl --fail \
-+      --header 'Accept: application/vnd.github+json' \
-+      --location --show-error --silent \
-+      ${GITHUB_TOKEN:+ --user \":$GITHUB_TOKEN\"} \
-+      https://api.github.com/repos/aseprite/skia/releases/latest \
-+      | jq -r .tag_name
-+  )
-+  newhash=$(nix-prefetch-git --quiet --rev "$newver" https://github.com/aseprite/skia.git | jq -r '.hash')
-+  sed \
-+    -e 's|version = ".*"|version = "'$newver'"|' \
-+    -e 's|hash = ".*"|hash = "'$newhash'"|' \
-+    -- "$pkgfile"
-+}
-+
-+temp=$(mktemp)
-+trap 'ret=$?; rm -rf -- "$temp"; exit $ret' EXIT
-+update_version > "$temp"
-+cp "$temp" "$pkgfile"
-+update_deps > "$temp"
-+cp "$temp" "$depfile"
++--- a/CMakeLists.txt	2022-01-08 00:37:08.165330523 +0100
+++++ b/CMakeLists.txt	2022-01-08 00:52:41.163585173 +0100
++@@ -54,6 +54,7 @@
++ 
++ option(USE_SHARED_CMARK   "Use your installed copy of cmark" off)
++ option(USE_SHARED_CURL    "Use your installed copy of curl" off)
+++option(USE_SHARED_FMT     "Use your installed copy of fmt" off)
++ option(USE_SHARED_GIFLIB  "Use your installed copy of giflib" off)
++ option(USE_SHARED_JPEGLIB "Use your installed copy of jpeglib" off)
++ option(USE_SHARED_ZLIB    "Use your installed copy of zlib" off)
++@@ -165,6 +165,7 @@
++ set(SOURCE_DATA_DIR     ${CMAKE_CURRENT_SOURCE_DIR}/data)
++ set(CMARK_DIR           ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cmark)
++ set(CURL_DIR            ${CMAKE_CURRENT_SOURCE_DIR}/third_party/curl)
+++set(FMT_DIR             ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fmt)
++ set(GIFLIB_DIR          ${CMAKE_CURRENT_SOURCE_DIR}/third_party/giflib)
++ set(LIBJPEG_DIR         ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jpeg)
++ set(LIBPNG_DIR          ${CMAKE_CURRENT_SOURCE_DIR}/third_party/libpng)
++@@ -204,6 +205,15 @@
++   set(CURL_STATICLIB ON BOOL)
++ endif()
++ 
+++if(USE_SHARED_FMT)
+++  find_package(FMT REQUIRED)
+++  set(FMT_LIBRARIES fmt::fmt)
+++else()
+++  set(FMT_FOUND)
+++  set(FMT_LIBRARIES fmt)
+++  # No need to include extra directories, actually
+++endif()
+++
++ # zlib
++ if(USE_SHARED_ZLIB)
++   find_package(ZLIB REQUIRED)
++--- a/src/app/CMakeLists.txt	2022-01-08 00:37:07.378671200 +0100
+++++ b/src/app/CMakeLists.txt	2022-01-08 00:53:13.669969512 +0100
++@@ -741,7 +741,7 @@ target_link_libraries(app-lib
++   ${HARFBUZZ_LIBRARIES}
++   json11
++   archive_static
++-  fmt
+++  ${FMT_LIBRARIES}
++   tinyexpr
++   qoi)
++ 
++ if(ENABLE_PSD)
++--- a/src/dio/CMakeLists.txt	2022-01-08 00:41:50.712726972 +0100
+++++ b/src/dio/CMakeLists.txt	2022-01-08 00:53:39.936408022 +0100
++@@ -10,7 +10,7 @@
++ 
++ target_link_libraries(dio-lib
++   ${ZLIB_LIBRARIES}
++-  fmt
+++  ${FMT_LIBRARIES}
++   flic-lib
++   laf-base
++   fixmath-lib
++--- a/third_party/CMakeLists.txt	2022-01-08 00:37:08.165330523 +0100
+++++ b/third_party/CMakeLists.txt	2022-01-08 00:54:30.455969136 +0100
++@@ -106,7 +106,10 @@
++ endif()
++ 
++ add_subdirectory(simpleini)
++-add_subdirectory(fmt)
+++
+++if(NOT USE_SHARED_FMT)
+++  add_subdirectory(fmt)
+++endif()
++ 
++ # Add cmark without tests
++ if(NOT USE_SHARED_CMARK)
+diff --git a/pkgs/by-name/as/aseprite/shared-libwebp.patch b/pkgs/by-name/as/aseprite/shared-libwebp.patch
+new file mode 100644
+index 000000000000..20191f46b8b1
+--- /dev/null
++++ b/pkgs/by-name/as/aseprite/shared-libwebp.patch
+@@ -0,0 +1,47 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index af077f6..fed17ff 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -58,6 +58,7 @@ option(USE_SHARED_TINYXML "Use your installed copy of tinyxml" off)
++ option(USE_SHARED_PIXMAN  "Use your installed copy of pixman" off)
++ option(USE_SHARED_FREETYPE "Use shared FreeType library" off)
++ option(USE_SHARED_HARFBUZZ "Use shared HarfBuzz library" off)
+++option(USE_SHARED_WEBP    "Use your installed copy of webp" off)
++ option(ENABLE_ASEPRITE_EXE "Compile main Aseprite executable" on)
++ option(ENABLE_MEMLEAK      "Enable memory-leaks detector (only for developers)" off)
++ option(ENABLE_NEWS         "Enable the news in Home tab" on)
++@@ -328,14 +351,17 @@ add_subdirectory(laf)
++ # libwebp
++ if(ENABLE_WEBP)
++   # Use libwebp from Skia
++-  if(LAF_BACKEND STREQUAL "skia")
+++  if(USE_SHARED_WEBP)
+++    find_library(WEBP_LIBRARY NAMES webp)
+++    find_library(WEBPDEMUX_LIBRARY NAMES webpdemux)
+++    find_library(WEBPMUX_LIBRARY NAMES webpmux)
+++    set(WEBP_LIBRARIES ${WEBP_LIBRARY} ${WEBPDEMUX_LIBRARY} ${WEBPMUX_LIBRARY})
+++    find_path(WEBP_INCLUDE_DIRS NAMES decode.h PATH_SUFFIXES webp)
+++  else()
++     find_library(WEBP_LIBRARIES webp
++       NAMES libwebp # required for Windows
++       PATHS "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
++     set(WEBP_INCLUDE_DIR "${SKIA_DIR}/third_party/externals/libwebp/src")
++-  else()
++-    set(WEBP_LIBRARIES webp webpdemux libwebpmux)
++-    set(WEBP_INCLUDE_DIR ${LIBWEBP_DIR}/src)
++   endif()
++   include_directories(${WEBP_INCLUDE_DIR})
++ endif()
++diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
++index 4839d4097c..e8c3e83cbc 100644
++--- a/third_party/CMakeLists.txt
+++++ b/third_party/CMakeLists.txt
++@@ -32,7 +32,7 @@ if(NOT USE_SHARED_GIFLIB)
++   add_subdirectory(giflib)
++ endif()
++ 
++-if(ENABLE_WEBP AND NOT LAF_BACKEND STREQUAL "skia")
+++if(ENABLE_WEBP AND NOT LAF_BACKEND STREQUAL "skia" AND NOT USE_SHARED_WEBP)
++   set(WEBP_BUILD_EXTRAS OFF CACHE BOOL "Build extras.")
++   add_subdirectory(libwebp)
++ endif()
+\ No newline at end of file
+diff --git a/pkgs/by-name/as/aseprite/shared-skia-deps.patch b/pkgs/by-name/as/aseprite/shared-skia-deps.patch
+new file mode 100644
+index 000000000000..a6ab472bbe95
+--- /dev/null
++++ b/pkgs/by-name/as/aseprite/shared-skia-deps.patch
+@@ -0,0 +1,21 @@
++--- src/laf/cmake/FindSkia.cmake.orig	2022-01-08 02:15:13.417619266 +0100
+++++ src/laf/cmake/FindSkia.cmake	2022-01-08 02:15:43.603960491 +0100
++@@ -32,14 +32,18 @@
++ # SkShaper module + freetype + harfbuzz
++ find_library(SKSHAPER_LIBRARY skshaper PATH "${SKIA_LIBRARY_DIR}")
++ 
+++if(NOT USE_SHARED_FREETYPE)
++ set(FREETYPE_FOUND ON)
++ find_library(FREETYPE_LIBRARY freetype2 PATH "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
++ set(FREETYPE_LIBRARIES ${FREETYPE_LIBRARY})
++ set(FREETYPE_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/freetype/include")
+++endif()
++ 
+++if(NOT USE_SHARED_HARFBUZZ)
++ find_library(HARFBUZZ_LIBRARY harfbuzz PATH "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
++ set(HARFBUZZ_LIBRARIES ${HARFBUZZ_LIBRARY})
++ set(HARFBUZZ_INCLUDE_DIRS "${SKIA_DIR}/third_party/externals/harfbuzz/src")
+++endif()
++ 
++ set(SKIA_LIBRARIES
++   ${SKIA_LIBRARY}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68a09b0f9121..1efa56e3f599 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29587,8 +29587,6 @@ with pkgs;
+ 
+   asap = callPackage ../tools/audio/asap { };
+ 
+-  aseprite = callPackage ../applications/editors/aseprite { };
+-
+   assign-lb-ip = callPackage ../applications/networking/cluster/assign-lb-ip { };
+ 
+   astroid = callPackage ../applications/networking/mailreaders/astroid {

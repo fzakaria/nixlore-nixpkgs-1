@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plover.dev: 4.0.0.dev10 -> 4.0.0
-Date: Sun, 02 Jun 2024 22:15:08 +0000
-Message-ID: <303669.rc1623661490@nixpkgs.nixlore.dev>
-In-Reply-To: <303669.patch.0b87335cf68f@nixpkgs.nixlore.dev>
-References: <303669@nixpkgs.nixlore.dev> <303669.patch.0b87335cf68f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py_slvs: init at 1.0.6
+Date: Tue, 04 Jun 2024 11:10:19 +0000
+Message-ID: <303561.c2147261663@nixpkgs.nixlore.dev>
+In-Reply-To: <303561@nixpkgs.nixlore.dev>
+References: <303561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303669#discussion_r1623661490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303561#issuecomment-2147261663
+X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-> @@ -1,32 +1,98 @@
-> [...]
-> +      xlib
-> +      pyserial
-> +      appdirs
-> +      wcwidth
-> +      setuptools
-> +      plover_stroke
-> +      rtf_tokenize
-> +    ];
-
-```suggestion
-
-    nativeCheckInputs = [ pytestCheckHook mock ];
-
-```
+Please use @traverseda PR.

@@ -1,23 +1,28 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] erlang: limited upkeep
-Date: Tue, 04 Jun 2024 23:23:00 +0000
-Message-ID: <317311.rc1626739384@nixpkgs.nixlore.dev>
-In-Reply-To: <317311.rc1626686088@nixpkgs.nixlore.dev>
-References: <317311@nixpkgs.nixlore.dev> <317311.rc1626686088@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2024 23:25:12 +0000
+Message-ID: <317311.c2148571188@nixpkgs.nixlore.dev>
+In-Reply-To: <317311@nixpkgs.nixlore.dev>
+References: <317311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317311#discussion_r1626739384
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317311#issuecomment-2148571188
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-> @@ -93,7 +93,7 @@ in
->    # appropriate Erlang/OTP version.
->    packages = {
->      erlang = self.packages.${self.latestVersion};
-> -
-> +    erlang_27 = self.packagesWith self.interpreters.erlang_27;
+By the way, the failure for pkgs/by-name/check
 
-It might be less about building. I was looking through the LFE git repo today and it made mention of OTP < 26 doing something one way, OTP 26 doing it another way, and future OTP versions doing something else. I don't remember the details. The point being we should test the resulting LFE binaries to see if it actually works when built with 27.
+```
+error: attribute 'erlang_27_javac' missing
+       at /home/runner/work/nixpkgs/nixpkgs/pkgs/top-level/beam-packages.nix:27:20:
+           26|     erlang_odbc = self.interpreters."${self.latestVersion}_odbc";
+           27|     erlang_javac = self.interpreters."${self.latestVersion}_javac";
+             |                    ^
+           28|     erlang_odbc_javac = self.interpreters."${self.latestVersion}_odbc_javac";
+       Did you mean one of erlang_24_javac, erlang_25_javac or erlang_26_javac?
+- Nix evaluation failed for some package in `pkgs/by-name`, see error above
+```
+
+So we need to add in the `_javac` and `_odbc` and `_javac_obdc` versions for `erlang_27`. Lame.

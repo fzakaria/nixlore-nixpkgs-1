@@ -1,19 +1,21 @@
-From: "LemmusLemmus" <LemmusLemmus@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-drivers: 3.2.14 -> 4.5.0
-Date: Tue, 04 Jun 2024 18:49:35 +0000
-Message-ID: <316708.c2148189750@nixpkgs.nixlore.dev>
-In-Reply-To: <316708@nixpkgs.nixlore.dev>
-References: <316708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.covidsymptom: fix build
+Date: Tue, 04 Jun 2024 18:52:56 +0000
+Message-ID: <317033.c2148195051@nixpkgs.nixlore.dev>
+In-Reply-To: <317033@nixpkgs.nixlore.dev>
+References: <317033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316708#issuecomment-2148189750
-X-GitHub-Login: LemmusLemmus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317033#issuecomment-2148195051
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work!
+I was also trying to fix it :smile: 
 
-There is also this open pull request that intends to replace tuxedo-keyboard with tuxedo-drivers: #293017. I guess you can compare your implementation with theirs?
+The thing I don't get though: why was the package trying to download data during installation? How come the script was getting called?
 
-Either way, once this has been merged, would it make sense to enable the package by default in [nixos-hardware](https://github.com/NixOS/nixos-hardware/tree/master/tuxedo)?
+Here's what I did, inspired by what you did for immunotation: https://github.com/b-rodrigues/nixpkgs/commit/370d39e23e5142826b47698db0b47cd6666b1b30
+
+which I now realize doesn't make much sense since the data is already included in the package

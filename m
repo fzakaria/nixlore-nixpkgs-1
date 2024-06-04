@@ -1,22 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: allow setting security.acme.defaults.server = null to keep old accounts directory
-Date: Tue, 04 Jun 2024 18:22:51 +0000
-Message-ID: <317257.rc1626440724@nixpkgs.nixlore.dev>
-In-Reply-To: <317257.patch.f8439331dc74@nixpkgs.nixlore.dev>
-References: <317257@nixpkgs.nixlore.dev> <317257.patch.f8439331dc74@nixpkgs.nixlore.dev>
+Subject: Re: hyprland: hyprctl version missing
+Date: Tue, 04 Jun 2024 18:23:32 +0000
+Message-ID: <317234.c2148143717@nixpkgs.nixlore.dev>
+In-Reply-To: <317234@nixpkgs.nixlore.dev>
+References: <317234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317257#discussion_r1626440724
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317234#issuecomment-2148143717
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -429,7 +429,17 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
->  
->  - `screen`'s module has been cleaned, and will now require you to set `programs.screen.enable` in order to populate `screenrc` and add the program to the environment.
->  
-> -- `security.pam.sshAgentAuth.enable` now requires `services.openssh.authorizedKeysFiles` to be non-empty,
-
-hmm this looks weird. let me fix
+Right, when I downgraded Hyprland I forgot to consider that the commit which picked up environment variables for version substitution was no longer included.
+How bad is the situation? If it's very important I can make a quick PR later. Otherwise, I would prever waiting for the next version.

@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] geos: disable failing test in geos_3_11
-Date: Tue, 04 Jun 2024 14:59:45 +0000
-Message-ID: <316916.merged.1717513185@nixpkgs.nixlore.dev>
-In-Reply-To: <316916@nixpkgs.nixlore.dev>
-References: <316916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.40.5 -> 0.41.0
+Date: Tue, 04 Jun 2024 15:02:43 +0000
+Message-ID: <316736.merged.1717513363@nixpkgs.nixlore.dev>
+In-Reply-To: <316736@nixpkgs.nixlore.dev>
+References: <316736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316916
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316736
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as a8c0fc531801bd75c289d1ed4d010434e07f175e.
+Merged into master as cc6971ae9c5713c4aba522f6f68511a375278c37.

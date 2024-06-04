@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.tinygrad: 0.8.0 -> 0.9.0
-Date: Tue, 04 Jun 2024 09:14:07 +0000
-Message-ID: <316931.c2147019663@nixpkgs.nixlore.dev>
-In-Reply-To: <316931@nixpkgs.nixlore.dev>
-References: <316931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslinux: Use Nixpkgs' gnu-efi
+Date: Tue, 04 Jun 2024 09:18:11 +0000
+Message-ID: <317030.c2147028020@nixpkgs.nixlore.dev>
+In-Reply-To: <317030@nixpkgs.nixlore.dev>
+References: <317030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316931#issuecomment-2147019663
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317030#issuecomment-2147028020
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316931` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
+Somehow, and I genuinely have no idea how, this breaks the ISO boot: https://cache.nixos.org/log/z24ffw9730kzaaljzy18g67jjnn2ix9h-vm-test-run-boot-bios-cdrom.drv

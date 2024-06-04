@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.99 -> 0.100
-Date: Tue, 04 Jun 2024 06:56:53 +0000
-Message-ID: <317016.c2146750943@nixpkgs.nixlore.dev>
-In-Reply-To: <317016@nixpkgs.nixlore.dev>
-References: <317016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.8.6 -> 2.9.0
+Date: Tue, 04 Jun 2024 07:17:44 +0000
+Message-ID: <316990.r2095518960@nixpkgs.nixlore.dev>
+In-Reply-To: <316990@nixpkgs.nixlore.dev>
+References: <316990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317016#issuecomment-2146750943
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316990#pullrequestreview-2095518960
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1711
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

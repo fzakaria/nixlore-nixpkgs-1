@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: fix completions generation
+Subject: [PATCH 0/1] [Backport release-24.05] git-town: fix completions generation
 Date: Tue, 04 Jun 2024 17:41:49 +0000
-Message-ID: <317157.c2148076864@nixpkgs.nixlore.dev>
-In-Reply-To: <317157@nixpkgs.nixlore.dev>
-References: <317157@nixpkgs.nixlore.dev>
+Message-ID: <317254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317157#issuecomment-2148076864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317254
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #317254
+Bot-based backport to `release-24.05`, triggered by a label in #317157.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317254
+base-commit: a8c0fc531801bd75c289d1ed4d010434e07f175e

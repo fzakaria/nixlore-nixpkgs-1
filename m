@@ -1,32 +1,90 @@
 From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/34] ytdownloader: disable updates
-Date: Tue, 04 Jun 2024 14:12:32 +0000
-Message-ID: <317202.patch.ed75226cdf67@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/34] ytdownloader: refactor code with copyDesktopItems & nixfmt
+Date: Tue, 04 Jun 2024 14:12:33 +0000
+Message-ID: <317202.patch.bfe23d4fad97@nixpkgs.nixlore.dev>
 In-Reply-To: <317202@nixpkgs.nixlore.dev>
 References: <317202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/ed75226cdf67037dec1060e97f75e2bcbbd6ca0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/bfe23d4fad97a5ad6607a937593210a1a5257337
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yt/ytdownloader/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/yt/ytdownloader/package.nix | 49 ++++++++++++++----------
+ 1 file changed, 29 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/by-name/yt/ytdownloader/package.nix b/pkgs/by-name/yt/ytdownloader/package.nix
-index fc419cccc318..fdf08b1fa2d9 100644
+index fdf08b1fa2d9..e2d6d970f1e1 100644
 --- a/pkgs/by-name/yt/ytdownloader/package.nix
 +++ b/pkgs/by-name/yt/ytdownloader/package.nix
-@@ -49,6 +49,9 @@ buildNpmPackage rec {
-       --replace-fail $\{__dirname}/../ffmpeg '${lib.getExe ffmpeg}' \
-       --replace-fail 'path.join(os.homedir(), ".ytDownloader", "ytdlp")' '`${lib.getExe yt-dlp}`' \
-       --replace-fail '!!localStorage.getItem("fullYtdlpBinPresent")' 'true'
-+    # Disable auto-updates
-+    substituteInPlace src/preferences.js \
-+      --replace-warn 'const autoUpdateDisabled = getId("autoUpdateDisabled");' 'const autoUpdateDisabled = "true";'
+@@ -1,11 +1,13 @@
+-{ lib
+-, buildNpmPackage
+-, fetchFromGitHub
+-, makeWrapper
+-, ffmpeg
+-, yt-dlp
+-, makeDesktopItem
+-, electron
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  copyDesktopItems,
++  makeWrapper,
++  ffmpeg,
++  yt-dlp,
++  makeDesktopItem,
++  electron,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -21,18 +23,26 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-dAd9O3iOELBRRzQV/+DSQXHS5PLjDZvsF2D1vwT9dw8=";
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ ffmpeg yt-dlp ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++  buildInputs = [
++    ffmpeg
++    yt-dlp
++  ];
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "ytDownloader";
+-    exec = "ytdownloader %U";
+-    icon = "ytdownloader";
+-    desktopName = "ytDownloader";
+-    comment = "A modern GUI video and audio downloader";
+-    categories = [ "Utility" ];
+-    startupWMClass = "ytDownloader";
+-  };
++  desktopItems = [
++    (makeDesktopItem {
++      name = "ytDownloader";
++      exec = "ytdownloader %U";
++      icon = "ytdownloader";
++      desktopName = "ytDownloader";
++      comment = "A modern GUI video and audio downloader";
++      categories = [ "Utility" ];
++      startupWMClass = "ytDownloader";
++    })
++  ];
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+@@ -59,7 +69,6 @@ buildNpmPackage rec {
+         --add-flags $out/lib/node_modules/ytdownloader/main.js
+ 
+     install -Dm444 assets/images/icon.png $out/share/pixmaps/ytdownloader.png
+-    install -Dm444 "${desktopItem}/share/applications/"* -t $out/share/applications
    '';
  
-   postInstall = ''
+   meta = {

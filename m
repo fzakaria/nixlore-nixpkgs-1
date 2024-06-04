@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] radicale: 3.2.0 -> 3.2.1
-Date: Tue, 04 Jun 2024 00:03:38 +0000
-Message-ID: <317050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: 3.2.0 -> 3.2.1
+Date: Tue, 04 Jun 2024 00:03:39 +0000
+Message-ID: <317050.patch.60ba0c991ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <317050@nixpkgs.nixlore.dev>
+References: <317050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317050/commits/60ba0c991ac3ba83f657eef446c67dcb1a5103f1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316952.
+Diff: https://github.com/Kozea/Radicale/compare/v3.2.0...v3.2.1
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/Kozea/Radicale/blob/v3.2.1/CHANGELOG.md
+(cherry picked from commit c234b47cc71ff528357f0d60d5153432fc4a1a2a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/317050
-base-commit: 4f6b97a61e7137810f82aa40b7a057d96d615e4c
+ pkgs/by-name/ra/radicale/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+index d3637df36b07..64d85ea2b939 100644
+--- a/pkgs/by-name/ra/radicale/package.nix
++++ b/pkgs/by-name/ra/radicale/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "radicale";
+-  version = "3.2.0";
++  version = "3.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kozea";
+     repo = "Radicale";
+     rev = "v${version}";
+-    hash = "sha256-RxC8VOfdTXJZiAroDHTKjJqGWu65Z5uyb4WK1LOqubQ=";
++    hash = "sha256-OUwznn71xl8oWkw90fT1NYYZOuD83k+B5zLhygp1VQQ=";
+   };
+ 
+   postPatch = ''

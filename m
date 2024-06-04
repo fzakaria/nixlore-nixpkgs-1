@@ -1,627 +1,339 @@
 From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] nixos/immich: init module
-Date: Tue, 04 Jun 2024 15:49:49 +0000
-Message-ID: <317230.patch.f9a99bd19a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] immich: init at 1.79.1
+Date: Tue, 04 Jun 2024 15:49:50 +0000
+Message-ID: <317230.patch.26baec43a34d@nixpkgs.nixlore.dev>
 In-Reply-To: <317230@nixpkgs.nixlore.dev>
 References: <317230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317230/commits/f9a99bd19a990853d4744d655e2141173a116e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317230/commits/26baec43a34d0f1b585baa30825b7a76a59a4404
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2311.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/immich.nix    | 575 ++++++++++++++++++
- 3 files changed, 578 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/immich.nix
+ pkgs/servers/immich/default.nix  | 214 +++++++++++++++++++++++++++++++
+ pkgs/servers/immich/sources.json |  15 +++
+ pkgs/servers/immich/update.sh    |  40 ++++++
+ pkgs/top-level/all-packages.nix  |  10 +-
+ 4 files changed, 276 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/servers/immich/default.nix
+ create mode 100644 pkgs/servers/immich/sources.json
+ create mode 100755 pkgs/servers/immich/update.sh
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index d837e0ff68b7..8b97d6e40a0c 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -150,6 +150,8 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
- - `google-chrome-beta` and `google-chrome-dev` have been removed due to the
-   lack of maintenance in nixpkgs. Consider using `google-chrome` instead.
- 
-+- [ebusd](https://ebusd.eu), a daemon for handling communication with eBUS devices connected to a 2-wire bus system (“energy bus” used by numerous heating systems). Available as [services.ebusd](#opt-services.ebusd.enable).
-+
- - The `services.ananicy.extraRules` option now has the type of `listOf attrs`
-   instead of `string`.
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a23d3a52bdd5..d8be226f4b8f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1366,6 +1366,7 @@
-   ./services/web-apps/gotify-server.nix
-   ./services/web-apps/gotosocial.nix
-   ./services/web-apps/grocy.nix
-+  ./services/web-apps/immich.nix
-   ./services/web-apps/pixelfed.nix
-   ./services/web-apps/guacamole-client.nix
-   ./services/web-apps/guacamole-server.nix
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+diff --git a/pkgs/servers/immich/default.nix b/pkgs/servers/immich/default.nix
 new file mode 100644
-index 000000000000..b534b6d987d0
+index 000000000000..678c96f01f1d
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -0,0 +1,575 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}: let
-+  inherit
-+    (lib)
-+    hasAttr
-+    hasPrefix
-+    maintainers
-+    mapAttrs
-+    mkDefault
-+    mkEnableOption
-+    mkIf
-+    mkMerge
-+    mkOption
-+    mkPackageOption
-+    optional
-+    optionalAttrs
-+    optionalString
-+    types
-+    ;
++++ b/pkgs/servers/immich/default.nix
+@@ -0,0 +1,214 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++, python
++, nodejs
++, nixosTests
++, pkg-config
++, makeWrapper
++, ffmpeg
++, imagemagick
++, libraw
++, vips
++}:
++let
++  buildNpmPackage' = buildNpmPackage.override { inherit nodejs; };
++  sources = lib.importJSON ./sources.json;
++  inherit (sources) version;
 +
-+  cfg = config.services.immich;
-+  serverCfg = config.services.immich.server;
-+  backendCfg = serverCfg.backend;
-+  microservicesCfg = serverCfg.microservices;
-+  webCfg = cfg.web;
-+  mlCfg = cfg.machineLearning;
++  src = fetchFromGitHub {
++    owner = "immich-app";
++    repo = "immich";
++    rev = "v${version}";
++    inherit (sources) hash;
++  };
 +
-+  isServerPostgresUnix = hasPrefix "/" serverCfg.postgres.host;
-+  postgresEnv =
-+    if isServerPostgresUnix
-+    then {
-+      # If passwordFile is given, this will be overwritten in ExecStart
-+      DB_URL = "socket://${serverCfg.postgres.host}?dbname=${serverCfg.postgres.database}";
-+    }
-+    else {
-+      DB_HOSTNAME = serverCfg.postgres.host;
-+      DB_PORT = toString serverCfg.postgres.port;
-+      DB_DATABASE_NAME = serverCfg.postgres.database;
-+      DB_USERNAME = serverCfg.postgres.username;
++  cli = buildNpmPackage' {
++    pname = "immich-cli";
++    inherit version;
++    src = "${src}/cli";
++    inherit (sources.components.cli) npmDepsHash;
++
++    nativeBuildInputs = [
++      makeWrapper
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      npm config delete cache
++      npm prune --omit=dev --omit=optional
++
++      mkdir -p $out
++      mv package.json package-lock.json node_modules dist $out/
++
++      makeWrapper ${nodejs}/bin/node $out/bin/cli --add-flags $out/dist/index.js
++
++      runHook postInstall
++    '';
++  };
++
++  web = buildNpmPackage' {
++    pname = "immich-web";
++    inherit version;
++    src = "${src}/web";
++    inherit (sources.components.web) npmDepsHash;
++
++    nativeBuildInputs = [
++      makeWrapper
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      npm config delete cache
++      npm prune --omit=dev --omit=optional
++
++      mkdir -p $out
++      mv package.json package-lock.json node_modules build $out/
++
++      makeWrapper ${nodejs}/bin/node $out/bin/web --add-flags $out/build/index.js
++
++      runHook postInstall
++    '';
++  };
++
++  machine-learning = python.pkgs.buildPythonApplication {
++    pname = "immich-machine-learning";
++    inherit version;
++    src = "${src}/machine-learning";
++    format = "pyproject";
++
++    postPatch = ''
++      rm poetry.lock
++
++      # opencv is named differently, also remove development dependencies not needed at runtime
++      substituteInPlace pyproject.toml \
++        --replace 'opencv-python-headless = "^4.7.0.72"' "" \
++        --replace 'pydantic = "^1.10.8"' ""
++
++      # XXX: Remove these once nix packages reach compatible versions
++      substituteInPlace pyproject.toml \
++        --replace 'pillow = "^9.5.0"' 'pillow = "^10.0.0"'
++
++      # XXX: These can be removed once opencv4 reaches 4.8.0
++      substituteInPlace app/models/facial_recognition.py \
++        --replace ": cv2.Mat" ""
++      substituteInPlace app/test_main.py \
++        --replace ": cv2.Mat" ""
++      substituteInPlace app/main.py \
++        --replace ": cv2.Mat" "" \
++        --replace "-> cv2.Mat" ""
++    '';
++
++    nativeBuildInputs = with python.pkgs; [
++      pythonRelaxDepsHook
++      poetry-core
++      cython
++      makeWrapper
++    ];
++
++    propagatedBuildInputs = with python.pkgs; [
++      aiocache
++      fastapi
++      optimum
++      torchvision
++      rich
++      ftfy
++      open-clip-torch
++      clip-server
++      python-multipart
++      orjson
++      safetensors
++      gunicorn
++      insightface
++      onnxruntime
++      opencv4
++      pillow
++      sentence-transformers
++      torch
++      transformers
++      uvicorn
++    ] ++ python.pkgs.uvicorn.optional-dependencies.standard;
++
++    nativeCheckInputs = with python.pkgs; [
++      pytestCheckHook
++      pytest-asyncio
++      pytest-mock
++    ];
++
++    postInstall = ''
++      mkdir -p $out/share
++      cp log_conf.json $out/share
++      makeWrapper ${python.pkgs.gunicorn}/bin/gunicorn $out/bin/machine-learning \
++        --prefix PYTHONPATH : "$PYTHONPATH" \
++        --add-flags "app.main:app -k uvicorn.workers.UvicornWorker \
++          -w \"\$MACHINE_LEARNING_WORKERS\" \
++          -b \"\$MACHINE_LEARNING_HOST:\$MACHINE_LEARNING_PORT\" \
++          -t \"\$MACHINE_LEARNING_WORKER_TIMEOUT\" \
++          --log-config-json $out/share/log_conf.json"
++    '';
++
++    preCheck = ''
++      export TRANSFORMERS_CACHE=/tmp
++    '';
++
++    passthru = {
++      inherit python;
 +    };
-+
-+  typesenseEnv = {
-+    TYPESENSE_ENABLED = toString serverCfg.typesense.enable;
-+  } // optionalAttrs serverCfg.typesense.enable {
-+    TYPESENSE_HOST = serverCfg.typesense.host;
-+    TYPESENSE_PORT = toString serverCfg.typesense.port;
-+    TYPESENSE_PROTOCOL = serverCfg.typesense.protocol;
 +  };
++in
++buildNpmPackage' {
++  pname = "immich";
++  inherit version;
++  src = "${src}/server";
++  inherit (sources.components.server) npmDepsHash;
 +
-+  serverMachineLearningEnv = {
-+    IMMICH_MACHINE_LEARNING_ENABLED = toString serverCfg.machineLearning.enable;
-+  } // optionalAttrs serverCfg.machineLearning.enable {
-+    IMMICH_MACHINE_LEARNING_URL = serverCfg.machineLearning.url;
-+  };
++  nativeBuildInputs = [
++    pkg-config
++    python
++    makeWrapper
++  ];
 +
-+  # Don't start a redis instance if the user sets a custom redis connection
-+  enableRedis = !hasAttr "REDIS_URL" serverCfg.extraConfig && !hasAttr "REDIS_SOCKET" serverCfg.extraConfig;
-+  redisServerCfg = config.services.redis.servers.immich;
-+  redisEnv = optionalAttrs enableRedis {
-+    REDIS_SOCKET = redisServerCfg.unixSocket;
-+  };
++  buildInputs = [
++    ffmpeg
++    imagemagick
++    libraw
++    vips # Required for sharp
++  ];
 +
-+  serverEnv = postgresEnv // typesenseEnv // serverMachineLearningEnv // redisEnv // {
-+    NODE_ENV = "production";
-+    IMMICH_MEDIA_LOCATION = serverCfg.mediaDir;
-+  };
++  # Required because vips tries to write to the cache dir
++  makeCacheWritable = true;
++  # TODO not working prePatch = ''
++  # TODO not working   export npm_config_libvips_local_prebuilds="/tmp"
++  # TODO not working '';
 +
-+  serverStartWrapper = program: ''
-+    set -euo pipefail
-+    mkdir -p ${serverCfg.mediaDir}
++  installPhase = ''
++    runHook preInstall
 +
-+    ${optionalString (serverCfg.postgres.passwordFile != null) (
-+      if isServerPostgresUnix
-+      then ''export DB_URL="socket://${serverCfg.postgres.username}:$(cat ${serverCfg.postgres.passwordFile})@${serverCfg.postgres.host}?dbname=${serverCfg.postgres.database}"''
-+      else "export DB_PASSWORD=$(cat ${serverCfg.postgres.passwordFile})"
-+    )}
++    npm config delete cache
++    npm prune --omit=dev --omit=optional
 +
-+    ${optionalString serverCfg.typesense.enable ''
-+      export TYPESENSE_API_KEY=$(cat ${serverCfg.typesense.apiKeyFile})
-+    ''}
++    mkdir -p $out
++    mv package.json package-lock.json node_modules dist $out/
 +
-+    exec ${program}
++    makeWrapper ${nodejs}/bin/node $out/bin/admin-cli --add-flags $out/dist/main --add-flags cli
++    makeWrapper ${nodejs}/bin/node $out/bin/microservices --add-flags $out/dist/main --add-flags microservices
++    makeWrapper ${nodejs}/bin/node $out/bin/server --add-flags $out/dist/main --add-flags immich
++
++    runHook postInstall
 +  '';
 +
-+  commonServiceConfig = {
-+    Restart = "on-failure";
-+
-+    # Hardening
-+    CapabilityBoundingSet = "";
-+    LockPersonality = true;
-+    MemoryDenyWriteExecute = true;
-+    NoNewPrivileges = true;
-+    PrivateUsers = true;
-+    PrivateTmp = true;
-+    PrivateDevices = true;
-+    PrivateMounts = true;
-+    ProtectClock = true;
-+    ProtectControlGroups = true;
-+    ProtectHome = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    ProtectProc = "invisible";
-+    ProcSubset = "pid";
-+    # Would re-mount paths ignored by temporary root
-+    # TODO ProtectSystem = "strict";
-+    RemoveIPC = true;
-+    RestrictAddressFamilies = [
-+      "AF_INET"
-+      "AF_INET6"
-+      "AF_UNIX"
-+    ];
-+    RestrictNamespaces = true;
-+    RestrictRealtime = true;
-+    RestrictSUIDSGID = true;
-+    SystemCallArchitectures = "native";
-+    SystemCallFilter = [
-+      "@system-service"
-+      "~@privileged"
-+      "@pkey"
-+    ];
-+    UMask = "0077";
++  passthru = {
++    inherit cli web machine-learning;
++    updateScript = ./update.sh;
 +  };
 +
-+  serverServiceConfig = {
-+    DynamicUser = true;
-+    User = "immich";
-+    Group = "immich";
-+    SupplementaryGroups = optional enableRedis redisServerCfg.user;
-+
-+    StateDirectory = "immich";
-+    StateDirectoryMode = "0750";
-+    WorkingDirectory = "/var/lib/immich";
-+
-+    MemoryDenyWriteExecute = false; # nodejs requires this.
-+    EnvironmentFile = mkIf (serverCfg.environmentFile != null) serverCfg.environmentFile;
-+
-+    TemporaryFileSystem = "/:ro";
-+    BindReadOnlyPaths = [
-+      "/nix/store"
-+      "-/etc/resolv.conf"
-+      "-/etc/nsswitch.conf"
-+      "-/etc/hosts"
-+      "-/etc/localtime"
-+      "-/run/postgresql"
-+    ] ++ optional enableRedis redisServerCfg.unixSocket;
-+  };
-+in {
-+  options.services.immich = {
-+    enable = mkEnableOption "immich" // {
-+      description = ''
-+        Enables immich which consists of a backend server, microservices,
-+        machine-learning and web ui. You can disable or reconfigure components
-+        individually using the subsections.
-+      '';
-+    };
-+
-+    package = mkPackageOption pkgs "immich" {};
-+
-+    server = {
-+      mediaDir = mkOption {
-+        type = types.str;
-+        default = "/var/lib/immich/media";
-+        description = "Directory used to store media files.";
-+      };
-+
-+      backend = {
-+        enable = mkEnableOption "immich backend server" // {
-+          default = true;
-+        };
-+        port = mkOption {
-+          type = types.port;
-+          default = 3001;
-+          description = "Port to bind to.";
-+        };
-+
-+        openFirewall = mkOption {
-+          default = false;
-+          type = types.bool;
-+          description = "Whether to open the firewall for the specified port.";
-+        };
-+
-+        extraConfig = mkOption {
-+          type = types.attrs;
-+          default = {};
-+          example = {
-+            LOG_LEVEL = "debug";
-+          };
-+          description = ''
-+            Extra configuration options (environment variables).
-+            Refer to [the documented variables](https://documentation.immich.app/docs/install/environment-variables) tagged with 'server' for available options.
-+          '';
-+        };
-+
-+        environmentFile = mkOption {
-+          type = types.nullOr types.path;
-+          default = null;
-+          description = ''
-+            Environment file as defined in systemd.exec(5). May be used to provide
-+            additional secret variables to the service without adding them to the
-+            world-readable Nix store.
-+          '';
-+        };
-+      };
-+
-+      microservices = {
-+        enable = mkEnableOption "immich microservices" // {
-+          default = true;
-+        };
-+
-+        port = mkOption {
-+          type = types.port;
-+          default = 3002;
-+          description = "Port to bind to.";
-+        };
-+
-+        openFirewall = mkOption {
-+          default = false;
-+          type = types.bool;
-+          description = "Whether to open the firewall for the specified port.";
-+        };
-+
-+        extraConfig = mkOption {
-+          type = types.attrs;
-+          default = {};
-+          example = {
-+            REVERSE_GEOCODING_PRECISION = 1;
-+          };
-+          description = ''
-+            Extra configuration options (environment variables).
-+            Refer to [the documented variables](https://documentation.immich.app/docs/install/environment-variables) tagged with 'microservices' for available options.
-+          '';
-+        };
-+
-+        environmentFile = mkOption {
-+          type = types.nullOr types.path;
-+          default = null;
-+          description = ''
-+            Environment file as defined in systemd.exec(5). May be used to provide
-+            additional secret variables to the service without adding them to the
-+            world-readable Nix store.
-+          '';
-+        };
-+      };
-+
-+      typesense = {
-+        enable = mkEnableOption "typesense" // {
-+          default = true;
-+        };
-+
-+        host = mkOption {
-+          type = types.str;
-+          default = "127.0.0.1";
-+          example = "typesense.example.com";
-+          description = "Hostname/address of the typesense server to use.";
-+        };
-+
-+        port = mkOption {
-+          type = types.port;
-+          default = 8108;
-+          description = "The port of the typesense server to use.";
-+        };
-+
-+        protocol = mkOption {
-+          type = types.str;
-+          default = "http";
-+          description = "The protocol to use when connecting to the typesense server.";
-+        };
-+
-+        apiKeyFile = mkOption {
-+          type = types.path;
-+          description = "Sets the api key for authentication with typesense.";
-+        };
-+      };
-+
-+      postgres = {
-+        host = mkOption {
-+          type = types.str;
-+          default = "/run/postgresql";
-+          description = "Hostname/address of the postgres server to use. If an absolute path is given here, it will be interpreted as a unix socket path.";
-+        };
-+
-+        port = mkOption {
-+          type = types.port;
-+          default = 5432;
-+          description = "The port of the postgres server to use.";
-+        };
-+
-+        username = mkOption {
-+          type = types.str;
-+          default = "immich";
-+          description = "The postgres username to use.";
-+        };
-+
-+        passwordFile = mkOption {
-+          type = types.nullOr types.path;
-+          default = null;
-+          description = ''
-+            Sets the password for authentication with postgres.
-+            May be unset when using socket authentication.
-+          '';
-+        };
-+
-+        database = mkOption {
-+          type = types.str;
-+          default = "immich";
-+          description = "The postgres database to use.";
-+        };
-+      };
-+
-+      machineLearning = {
-+        enable = mkEnableOption "machine learning by utilizing the specified ML endpoint" // {
-+          default = true;
-+        };
-+
-+        url = mkOption {
-+          type = types.str;
-+          default = "http://127.0.0.1:3003";
-+          example = "https://immich-ml.internal.example.com";
-+          description = "The machine learning server endpoint to use.";
-+        };
-+      };
-+
-+      extraConfig = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        example = {
-+          REDIS_SOCKET = "/run/custom-redis";
-+        };
-+        description = ''
-+          Extra configuration options (environment variables) for both backend and microservices.
-+          Refer to [the documented variables](https://documentation.immich.app/docs/install/environment-variables) tagged with both 'server' and 'microservices' for available options.
-+        '';
-+      };
-+
-+      environmentFile = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        description = ''
-+          Environment file as defined in systemd.exec(5). May be used to provide
-+          additional secret variables to the backend and microservices servers without
-+          adding them to the world-readable Nix store.
-+        '';
-+      };
-+    };
-+
-+    web = {
-+      enable = mkEnableOption "immich web frontend" // {
-+        default = true;
-+      };
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 3000;
-+        description = "Port to bind to.";
-+      };
-+
-+      openFirewall = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = "Whether to open the firewall for the specified port.";
-+      };
-+
-+      serverUrl = mkOption {
-+        type = types.str;
-+        default = "http://127.0.0.1:3001";
-+        example = "https://immich-backend.internal.example.com";
-+        description = "The backend server url to use.";
-+      };
-+
-+      apiUrlExternal = mkOption {
-+        type = types.str;
-+        default = "/web";
-+        description = "The api url to use for external requests.";
-+      };
-+
-+      extraConfig = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        example = {
-+          PUBLIC_LOGIN_PAGE_MESSAGE = "My awesome Immich instance!";
-+        };
-+        description = ''
-+          Extra configuration options (environment variables).
-+          Refer to [the documented variables](https://documentation.immich.app/docs/install/environment-variables) tagged with 'web' for available options.
-+        '';
-+      };
-+    };
-+
-+    machineLearning = {
-+      enable = mkEnableOption "immich machine-learning server" // {
-+        default = true;
-+      };
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 3003;
-+        description = "Port to bind to.";
-+      };
-+
-+      openFirewall = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = "Whether to open the firewall for the specified port.";
-+      };
-+
-+      extraConfig = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        example = {
-+          MACHINE_LEARNING_MODEL_TTL = 600;
-+        };
-+        description = ''
-+          Extra configuration options (environment variables).
-+          Refer to [the documented variables](https://documentation.immich.app/docs/install/environment-variables) tagged with 'machine learning' for available options.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = !isServerPostgresUnix -> serverCfg.postgres.passwordFile != null;
-+        message = "A database password must be provided when unix sockets are not used.";
-+      }
-+    ];
-+
-+    networking.firewall.allowedTCPPorts = mkMerge [
-+      (mkIf (backendCfg.enable && backendCfg.openFirewall) [backendCfg.port])
-+      (mkIf (microservicesCfg.enable && microservicesCfg.openFirewall) [microservicesCfg.port])
-+      (mkIf (webCfg.enable && webCfg.openFirewall) [webCfg.port])
-+      (mkIf (mlCfg.enable && mlCfg.openFirewall) [mlCfg.port])
-+    ];
-+
-+    services.redis.servers.immich.enable = mkIf enableRedis true;
-+    services.redis.vmOverCommit = mkIf enableRedis (mkDefault true);
-+
-+    systemd.services.immich-server = mkIf backendCfg.enable {
-+      description = "Immich backend server (Self-hosted photo and video backup solution)";
-+      after = [
-+        "network.target"
-+        "typesense.service"
-+        "postgresql.service"
-+        "immich-machine-learning.service"
-+      ] ++ optional enableRedis "redis-immich.service";
-+      wantedBy = ["multi-user.target"];
-+
-+      environment = serverEnv // {
-+        SERVER_PORT = toString backendCfg.port;
-+      }
-+      // mapAttrs (_: toString) serverCfg.extraConfig
-+      // mapAttrs (_: toString) backendCfg.extraConfig;
-+
-+      script = serverStartWrapper "${cfg.package}/bin/server";
-+      serviceConfig = mkMerge [
-+        (commonServiceConfig // serverServiceConfig)
-+        {
-+          EnvironmentFile = mkIf (backendCfg.environmentFile != null) backendCfg.environmentFile;
-+        }
-+      ];
-+    };
-+
-+    systemd.services.immich-microservices = mkIf microservicesCfg.enable {
-+      description = "Immich microservices (Self-hosted photo and video backup solution)";
-+      after = [
-+        "network.target"
-+        "typesense.service"
-+        "postgresql.service"
-+        "immich-machine-learning.service"
-+      ] ++ optional enableRedis "redis-immich.service";
-+      wantedBy = ["multi-user.target"];
-+
-+      environment = serverEnv // {
-+        MICROSERVICES_PORT = toString microservicesCfg.port;
-+      }
-+      // mapAttrs (_: toString) serverCfg.extraConfig
-+      // mapAttrs (_: toString) microservicesCfg.extraConfig;
-+
-+      script = serverStartWrapper "${cfg.package}/bin/microservices";
-+      serviceConfig = mkMerge [
-+        (commonServiceConfig // serverServiceConfig)
-+        {
-+          EnvironmentFile = mkIf (microservicesCfg.environmentFile != null) microservicesCfg.environmentFile;
-+        }
-+      ];
-+    };
-+
-+    systemd.services.immich-web = mkIf webCfg.enable {
-+      description = "Immich web (Self-hosted photo and video backup solution)";
-+      after = [
-+        "network.target"
-+        "immich-server.service"
-+      ];
-+      wantedBy = ["multi-user.target"];
-+
-+      environment = {
-+        NODE_ENV = "production";
-+        PORT = toString webCfg.port;
-+        IMMICH_SERVER_URL = webCfg.serverUrl;
-+        IMMICH_API_URL_EXTERNAL = webCfg.apiUrlExternal;
-+      }
-+      // mapAttrs (_: toString) webCfg.extraConfig;
-+
-+      script = ''
-+        set -euo pipefail
-+        export PUBLIC_IMMICH_SERVER_URL=$IMMICH_SERVER_URL
-+        export PUBLIC_IMMICH_API_URL_EXTERNAL=$IMMICH_API_URL_EXTERNAL
-+        exec ${cfg.package.web}/bin/web
-+      '';
-+      serviceConfig = commonServiceConfig // {
-+        DynamicUser = true;
-+        User = "immich-web";
-+        Group = "immich-web";
-+
-+        MemoryDenyWriteExecute = false; # nodejs requires this.
-+
-+        TemporaryFileSystem = "/:ro";
-+        BindReadOnlyPaths = [
-+          "/nix/store"
-+          "-/etc/resolv.conf"
-+          "-/etc/nsswitch.conf"
-+          "-/etc/hosts"
-+          "-/etc/localtime"
-+        ];
-+      };
-+    };
-+
-+    systemd.services.immich-machine-learning = mkIf mlCfg.enable {
-+      description = "Immich machine learning (Self-hosted photo and video backup solution)";
-+      after = ["network.target"];
-+      wantedBy = ["multi-user.target"];
-+
-+      environment = {
-+        NODE_ENV = "production";
-+        MACHINE_LEARNING_PORT = toString mlCfg.port;
-+
-+        MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich-ml";
-+        TRANSFORMERS_CACHE = "/var/cache/immich-ml";
-+      }
-+      // mapAttrs (_: toString) mlCfg.extraConfig;
-+
-+      serviceConfig = commonServiceConfig // {
-+        ExecStart = "${cfg.package.machine-learning}/bin/machine-learning";
-+        DynamicUser = true;
-+        User = "immich-ml";
-+        Group = "immich-ml";
-+
-+        MemoryDenyWriteExecute = false; # onnxruntime_pybind11 requires this.
-+        ProcSubset = "all"; # Needs /proc/cpuinfo
-+
-+        CacheDirectory = "immich-ml";
-+        CacheDirectoryMode = "0700";
-+
-+        # TODO gpu access
-+
-+        TemporaryFileSystem = "/:ro";
-+        BindReadOnlyPaths = [
-+          "/nix/store"
-+          "-/etc/resolv.conf"
-+          "-/etc/nsswitch.conf"
-+          "-/etc/hosts"
-+          "-/etc/localtime"
-+        ];
-+      };
-+    };
-+
-+    meta.maintainers = with maintainers; [ oddlama ];
++  meta = with lib; {
++    description = "Self-hosted photo and video backup solution";
++    homepage = "https://immich.app/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ oddlama ];
++    inherit (nodejs.meta) platforms;
 +  };
 +}
+diff --git a/pkgs/servers/immich/sources.json b/pkgs/servers/immich/sources.json
+new file mode 100644
+index 000000000000..9e035576b7d5
+--- /dev/null
++++ b/pkgs/servers/immich/sources.json
+@@ -0,0 +1,15 @@
++{
++  "version": "1.79.1",
++  "hash": "sha256-IzBf2K7pAh4oFHtVdFOChKwZ8GjuRLKwzc2pJGmpvOE=",
++  "components": {
++    "cli": {
++      "npmDepsHash": "sha256-jCbJd0fC1sjMRisRMvVK3kLFdRAxkGbIy+3fL5ZRftQ="
++    },
++    "server": {
++      "npmDepsHash": "sha256-5Q5Rn+75aXWtaHUoiHZwnBv+04+Whz1ZFmGNWqtY35g="
++    },
++    "web": {
++      "npmDepsHash": "sha256-160wDIf7VGkLJuf/L/ewgxpW/HvISVdJsOGwuUJelDE="
++    }
++  }
++}
+diff --git a/pkgs/servers/immich/update.sh b/pkgs/servers/immich/update.sh
+new file mode 100755
+index 000000000000..5331bce02618
+--- /dev/null
++++ b/pkgs/servers/immich/update.sh
+@@ -0,0 +1,40 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq prefetch-npm-deps nix-prefetch-git nix-prefetch-github coreutils
++
++set -euo pipefail
++cd "$(dirname "${BASH_SOURCE[0]}")"
++
++if [[ -v GITHUB_TOKEN ]]; then
++    TOKEN_ARGS=(--header "Authorization: token $GITHUB_TOKEN")
++fi
++
++old_version=$(jq -r ".version" sources.json || echo -n "0.0.1")
++version=$(curl "${TOKEN_ARGS[@]}" -s "https://api.github.com/repos/immich-app/immich/releases/latest" | jq -r ".tag_name")
++version="${version#v}"
++
++if [[ "$old_version" == "$version" ]]; then
++    echo "Already up to date!"
++    exit 0
++fi
++
++src_hash=$(nix-prefetch-github immich-app immich --rev "v${version}" | jq -r .hash)
++upstream_src="https://raw.githubusercontent.com/immich-app/immich/v$version"
++
++sources_tmp="$(mktemp)"
++cat <<EOF > "$sources_tmp"
++{
++  "version": "$version",
++  "hash": "$src_hash",
++  "components": {}
++}
++EOF
++
++for npm_component in cli server web; do
++    hash=$(prefetch-npm-deps <(curl "${TOKEN_ARGS[@]}" -s "$upstream_src/$npm_component/package-lock.json"))
++    echo "$(jq --arg npm_component "$npm_component" \
++      --arg hash "$hash" \
++      '.components += {($npm_component): {npmDepsHash: $hash}}' \
++      "$sources_tmp")" > "$sources_tmp"
++done
++
++cp "$sources_tmp" sources.json
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6555e8efe6a6..28c743632d32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1873,9 +1873,7 @@ with pkgs;
+ 
+   hyperpotamus = callPackage ../tools/misc/hyperpotamus { };
+ 
+-  immich-cli = callPackage ../tools/misc/immich-cli { };
+-
+-  inherit (callPackages ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
++  inherit (callPackage ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
+ 
+   jobber = callPackage ../tools/system/jobber { };
+ 
+@@ -25619,6 +25617,12 @@ with pkgs;
+ 
+   hyp = callPackage ../servers/http/hyp { };
+ 
++  immich = callPackage ../servers/immich {
++    nodejs = nodejs_18;
++    python = python311;
++  };
++  immich-cli = immich.cli;
++
+   peering-manager = callPackage ../servers/web-apps/peering-manager { };
+ 
+   podgrab = callPackage ../servers/misc/podgrab { };

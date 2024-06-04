@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME updates 2024-06-01
-Date: Tue, 04 Jun 2024 07:37:33 +0000
-Message-ID: <316402.c2146822792@nixpkgs.nixlore.dev>
-In-Reply-To: <316402@nixpkgs.nixlore.dev>
-References: <316402@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: .NET packaging instructions
+Date: Tue, 04 Jun 2024 09:03:34 +0000
+Message-ID: <316293.c2146994010@nixpkgs.nixlore.dev>
+In-Reply-To: <316293@nixpkgs.nixlore.dev>
+References: <316293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316402#issuecomment-2146822792
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316293#issuecomment-2146994010
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #317136
+> seems like someone else ran into this: #316374
+
+Is that actually related? I'm not getting the same error message.

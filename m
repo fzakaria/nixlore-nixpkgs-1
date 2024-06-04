@@ -1,51 +1,58 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cartopy: disable tests requiring network access
-Date: Tue, 04 Jun 2024 03:09:06 +0000
-Message-ID: <317069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cartopy: disable tests requiring network access
+Date: Tue, 04 Jun 2024 03:09:07 +0000
+Message-ID: <317069.patch.18b0f6c25a1a@nixpkgs.nixlore.dev>
+In-Reply-To: <317069@nixpkgs.nixlore.dev>
+References: <317069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317069/commits/18b0f6c25a1a8fc46da42be51c07b11566c7ec47
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Disables tests requiring network access.
-
-Example build failure: https://gist.github.com/ConnorBaker/84d7efa55a028b9291eeb6d7b8ce8b1e#file-3zqln41mkp4gngnasicziwxprvqla7wa-python3-11-cartopy-0-23-0-drv-log-L4221-L4231
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cartopy/default.nix            | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317069
-base-commit: 5a7646f59010bf91d68cf323bf3ae8ca5d31d3ef
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index d37818d00be7..06437870fae5 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   pythonOlder,
++  fetchpatch,
+   fetchPypi,
+   cython,
+   setuptools-scm,
+@@ -35,6 +36,15 @@ buildPythonPackage rec {
+     hash = "sha256-Ix83s1cB8rox2UlZzKdebaBMLuo6fxTOHHXuOw6udnY=";
+   };
+ 
++  patches = [
++    # Some tests in the 0.23.0 release are failing due to missing network markers. Revisit after update.
++    (fetchpatch {
++      name = "mnt-add-missing-needs-network-markers.patch";
++      url = "https://github.com/SciTools/cartopy/commit/2403847ea69c3d95e899ad5d0cab32ac6017df0e.patch";
++      hash = "sha256-aGBUX4jFn7GgoqmHVC51DmS+ga3GcQGKfkut++x67Q0=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cython
+     geos # for geos-config
+@@ -84,7 +94,10 @@ buildPythonPackage rec {
+     "'not network and not natural_earth'"
+   ];
+ 
+-  disabledTests = [ "test_gridliner_labels_bbox_style" ];
++  disabledTests = [
++    "test_gridliner_constrained_adjust_datalim"
++    "test_gridliner_labels_bbox_style"
++  ];
+ 
+   meta = with lib; {
+     description = "Process geospatial data to create maps and perform analyses";

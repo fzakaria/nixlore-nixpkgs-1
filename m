@@ -1,31 +1,29 @@
-From: "rcmlz" <rcmlz@users.noreply.github.com>
+From: "amyipdev" <amyipdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigerjython: init at 2.39
-Date: Tue, 04 Jun 2024 05:56:36 +0000
-Message-ID: <316431.rc1625391041@nixpkgs.nixlore.dev>
-In-Reply-To: <316431.rc1624877962@nixpkgs.nixlore.dev>
-References: <316431@nixpkgs.nixlore.dev> <316431.rc1624877962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwalarmctl: init at 0.1.0
+Date: Tue, 04 Jun 2024 06:20:52 +0000
+Message-ID: <316279.rc1625414895@nixpkgs.nixlore.dev>
+In-Reply-To: <316279.rc1623947848@nixpkgs.nixlore.dev>
+References: <316279@nixpkgs.nixlore.dev> <316279.rc1623947848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316431#discussion_r1625391041
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316279#discussion_r1625414895
+X-GitHub-Login: amyipdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tigerjython/package.nix b/pkgs/by-name/ti/tigerjython/package.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/by-name/pw/pwalarmctl/package.nix b/pkgs/by-name/pw/pwalarmctl/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "tigerjython";
-> +  version = "2.39";
-> +
-> +  src = fetchurl {
-> +    url = "https://tigerjython.ch/user/pages/download/TigerJython.tar.gz";
-> +    hash = "sha256-rfksd3faLHaXS79PvbQEYLdVaO5/6/4Ytp23amya5zI=";
+> +    repo = "pwalarmd";
+> +    rev = "v${version}";
+> +    hash = "sha256-xoC1PtDQjkvoWb9x8A43ITo6xyYOv9hxH2pxiZBBvKI=";
 > +  };
+> +
+> +  configurePhase = ''
+> +    cargo check
+> +  '';
 
-Thank you for looking into this PR.
+@wegank ~~it appears checkPhase is a post-build thing for tests? if so then that is not what this is for.~~ *okay so it does run before installPhase but not sure if it's universal, and it very much obscures the point of what this is for, which if there was a generalized preInstallPhase this would communicate that better*. this is for building dependencies in the outside directory - least intensive workaround i can find to make it work as suggested by several forum articles
 
-I had the same worries, that‘s why I tried to use github.com as intermediate storage (a few commit ago). Unfortunately I had to use git-lfs to store the 150MB tar.gz file - but I was not able to make git-lfs work with nix.
-
-Let me talk to the developers, maybe there is a chance to store the .tar.gz as versioned files that can be accessed in a stable manner.
+also #33599 -> https://github.com/NixOS/rfcs/pull/95 and https://discourse.nixos.org/t/nix-develop-and-checkphase/25707

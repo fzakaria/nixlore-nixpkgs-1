@@ -1,15 +1,20 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dex-oidc: 2.39.1 -> 2.40.0
-Date: Tue, 04 Jun 2024 17:37:13 +0000
-Message-ID: <317061.merged.1717522633@nixpkgs.nixlore.dev>
-In-Reply-To: <317061@nixpkgs.nixlore.dev>
-References: <317061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-24.05] texlivePackages: fix symlimk creation condition
+Date: Tue, 04 Jun 2024 17:38:47 +0000
+Message-ID: <317252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317061
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317252
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4813e6d09ad0926e5aa357bbdec3d53b02391fc.
+Bot-based backport to `staging-24.05`, triggered by a label in #316763.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317252
+base-commit: cb6a867887714ddccc026fc6f2305ccaef59bf69

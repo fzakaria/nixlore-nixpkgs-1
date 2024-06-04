@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iodine: unstable-2019-09-27 -> 0.8.0
-Date: Tue, 04 Jun 2024 13:52:51 +0000
-Message-ID: <315997.c2147597352@nixpkgs.nixlore.dev>
-In-Reply-To: <315997@nixpkgs.nixlore.dev>
-References: <315997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knxd: fix cross-compilation
+Date: Tue, 04 Jun 2024 15:58:35 +0000
+Message-ID: <315681.rc1626266090@nixpkgs.nixlore.dev>
+In-Reply-To: <315681.patch.76eed12770d1@nixpkgs.nixlore.dev>
+References: <315681@nixpkgs.nixlore.dev> <315681.patch.76eed12770d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315997#issuecomment-2147597352
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315681#discussion_r1626266090
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #317198
+> diff --git a/pkgs/by-name/kn/knxd/package.nix b/pkgs/by-name/kn/knxd/package.nix
+> @@ -35,8 +36,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  configureFlags = lib.optional (!withSystemd) "--disable-systemd"
+> -    ++ lib.optional (!withUsb) "--disable-usb";
+> +  configureFlags = [
+> +    (lib.enableFeature withSystemd "systemd")
+> +    (lib.enableFeature withUsb "usb")
+> +  ];
+> +
+> +  CC_FOR_BUILD="${buildPackages.stdenv.cc}/bin/cc";
+
+Do `depsBuildBuild = [ buildPackages.stdenv.cc ];` instead to populate the vars

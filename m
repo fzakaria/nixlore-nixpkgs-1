@@ -1,24 +1,26 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bluetooth: Allow to enable experimental features
-Date: Tue, 04 Jun 2024 11:34:21 +0000
-Message-ID: <317048.c2147306927@nixpkgs.nixlore.dev>
-In-Reply-To: <317048@nixpkgs.nixlore.dev>
-References: <317048@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zig-0.12.0
+Date: Tue, 04 Jun 2024 11:38:45 +0000
+Message-ID: <317055.c2147314716@nixpkgs.nixlore.dev>
+In-Reply-To: <317055@nixpkgs.nixlore.dev>
+References: <317055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317048#issuecomment-2147306927
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2147314716
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fooker I think in current implementation of the module it's possible to enable these via the [config](https://github.com/bluez/bluez/blob/cbe4144dea6fde87e13016c2861c9ba5f75f716f/src/main.conf#L125-L127) without changing the arguments :slightly_smiling_face: 
-This works for me on bluez `5.75`:
-```
-  hardware = {
-    bluetooth = {
-      enable = true;
-      settings.General.Experimental = true;
-    };
-  };
+I'm affected by this issue too, is there any workaround for this?
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```

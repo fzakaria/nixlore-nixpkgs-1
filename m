@@ -1,19 +1,17 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: add udev to LD_LIBRARY_PATH
-Date: Mon, 03 Jun 2024 11:00:16 +0000
-Message-ID: <310244.r2093506929@nixpkgs.nixlore.dev>
-In-Reply-To: <310244@nixpkgs.nixlore.dev>
-References: <310244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puppet: init at 8.6.0
+Date: Tue, 04 Jun 2024 04:44:41 +0000
+Message-ID: <310152.c2146601634@nixpkgs.nixlore.dev>
+In-Reply-To: <310152@nixpkgs.nixlore.dev>
+References: <310152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310244#pullrequestreview-2093506929
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310152#issuecomment-2146601634
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM 👍
-
-Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4027

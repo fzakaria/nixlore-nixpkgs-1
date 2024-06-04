@@ -1,15 +1,19 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "max-niederman" <max-niederman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost-build: build correctly with clang (on FreeBSD)
-Date: Tue, 04 Jun 2024 18:59:33 +0000
-Message-ID: <317214.c2148205045@nixpkgs.nixlore.dev>
-In-Reply-To: <317214@nixpkgs.nixlore.dev>
-References: <317214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: remove max-niederman as maintainer
+Date: Tue, 04 Jun 2024 19:00:44 +0000
+Message-ID: <317163.r2097184038@nixpkgs.nixlore.dev>
+In-Reply-To: <317163@nixpkgs.nixlore.dev>
+References: <317163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317214#issuecomment-2148205045
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317163#pullrequestreview-2097184038
+X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very interesting. Should this patch contain a !stdenv.isDarwin then?
+Approved.
+
+I'm all good with this.
+
+Reviewed-by: max-niederman <max-niederman@users.noreply.github.com>

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flake-checker: 0.1.18 -> 0.1.19
-Date: Tue, 04 Jun 2024 20:45:38 +0000
-Message-ID: <317216.r2097356057@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2024 20:45:43 +0000
+Message-ID: <317216.merged.1717533943@nixpkgs.nixlore.dev>
 In-Reply-To: <317216@nixpkgs.nixlore.dev>
 References: <317216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317216#pullrequestreview-2097356057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317216
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ed83d0241a139e5ab4547b3f10a80afb688f2491.

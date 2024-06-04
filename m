@@ -1,17 +1,27 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig-0.12.0
-Date: Tue, 04 Jun 2024 10:21:39 +0000
-Message-ID: <317055.c2147168408@nixpkgs.nixlore.dev>
-In-Reply-To: <317055@nixpkgs.nixlore.dev>
-References: <317055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Tue, 04 Jun 2024 10:24:32 +0000
+Message-ID: <316647.rc1625751977@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.rc1625331681@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.rc1625331681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2147168408
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1625751977
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stddef.h` and some other headers are included with Clang and looked for relative to the binary, so they are not in `/nix/store/nvs56zadjqs7sz36vy1hnplwrzwy77y5-llvm-16.0.6-dev` but in `/nix/store/c1ib07kj7baid3s3wf5m98hcpbvgs8mk-clang-wrapper-16.0.6/resource-root/include/stddef.h` (I'm assuming the exact Clang version doesn't matter).
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    ./enforce-plugin-versions.patch
+> +    # Avoid building platform-dependent builds which embed their own JREs
+> +    ./platform-independent-only.patch
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    copyDesktopItems
+> +    iconConvTools
 
-I'd expect the error is due to Clang packaging, not specific to Darwin but I'm not sure what the mechanism is here. I don't think adding it as an include path is the right fix.
+I guessed as much, since the icon format on Darwin is different

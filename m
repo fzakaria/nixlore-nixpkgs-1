@@ -1,50 +1,34 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "thom-cameron" <thom-cameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hkdf: refactor and remove nose
-Date: Tue, 04 Jun 2024 14:23:44 +0000
-Message-ID: <317197.c2147672728@nixpkgs.nixlore.dev>
-In-Reply-To: <317197@nixpkgs.nixlore.dev>
-References: <317197@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_darkman_1.5.4_=E2=86=92_2.0.1?=
+Date: Tue, 04 Jun 2024 14:31:11 +0000
+Message-ID: <317206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317197#issuecomment-2147672728
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317206
+X-GitHub-Login: thom-cameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317197` at b3b929f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: darkman
+- Latest released version: 2.0.1
+- Current version on the unstable channel: 1.5.4
+- Current version on the stable/release channel: 1.5.4
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  2 packages failed to build:
+**Notify maintainers**
+- @ajgrf 
 
-- python311Packages.labgrid <https://gist.github.com/natsukium/719725e61764e80ee2243611bb7124d6>
-- python312Packages.labgrid <https://gist.github.com/natsukium/906b8b738a0c62ef39d8777457a6108b>
+-----
 
-  27 packages built successfully:
+Note for maintainers: Please tag this issue in your PR.
 
-- authentik
-- buildbot
-- buildbot-full
-- buildbot-ui
-- buildbot-worker
-- gnome-keysign
-- magic-wormhole (python311Packages.magic-wormhole)
-- paperless-ngx
-- python311Packages.autobahn
-- python311Packages.channels
-- python311Packages.channels-redis
-- python311Packages.daphne
-- python311Packages.hkdf
-- python311Packages.magic-wormhole-mailbox-server
-- python311Packages.magic-wormhole-transit-relay
-- python311Packages.spake2
-- python311Packages.strawberry-graphql
-- python312Packages.autobahn
-- python312Packages.channels
-- python312Packages.channels-redis
-- python312Packages.daphne
-- python312Packages.hkdf
-- python312Packages.spake2
-- python312Packages.strawberry-graphql
-- tahoe-lafs
-- tahoe-lafs.doc
-- tahoe-lafs.info
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317206

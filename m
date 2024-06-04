@@ -1,120 +1,91 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixos/tests/immich: init tests
-Date: Tue, 04 Jun 2024 15:49:51 +0000
-Message-ID: <317230.patch.94ac9071578e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.clip-server: init at 0.8.3
+Date: Tue, 04 Jun 2024 15:49:52 +0000
+Message-ID: <317230.patch.605ccdd18d5a@nixpkgs.nixlore.dev>
 In-Reply-To: <317230@nixpkgs.nixlore.dev>
 References: <317230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317230/commits/94ac9071578ef56fcb0ae49e408399f027e464b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317230/commits/605ccdd18d5a3bd66397afc17f2e4c129916bf34
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix       |  1 +
- nixos/tests/web-apps/immich.nix | 69 +++++++++++++++++++++++++++++++++
- pkgs/servers/immich/default.nix |  1 +
- 3 files changed, 71 insertions(+)
- create mode 100644 nixos/tests/web-apps/immich.nix
+ .../python-modules/clip-server/default.nix    | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clip-server/default.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 8146a9b86026..9a3537df94f1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -428,6 +428,7 @@ in {
-   i3wm = handleTest ./i3wm.nix {};
-   icingaweb2 = handleTest ./icingaweb2.nix {};
-   iftop = handleTest ./iftop.nix {};
-+  immich = handleTest ./web-apps/immich.nix {};
-   incron = handleTest ./incron.nix {};
-   incus = pkgs.recurseIntoAttrs (handleTest ./incus { inherit handleTestOn; inherit (pkgs) incus; });
-   incus-lts = pkgs.recurseIntoAttrs (handleTest ./incus { inherit handleTestOn; });
-diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
+diff --git a/pkgs/development/python-modules/clip-server/default.nix b/pkgs/development/python-modules/clip-server/default.nix
 new file mode 100644
-index 000000000000..572598b212d3
+index 000000000000..3e2db6fbe73f
 --- /dev/null
-+++ b/nixos/tests/web-apps/immich.nix
-@@ -0,0 +1,69 @@
-+import ../make-test-python.nix ({pkgs, ...}: let
-+  typesenseApiKeyFile = pkgs.writeText "typesense-api-key" "12318551487654187654";
-+in {
-+  name = "immich-nixos";
-+  # TODO second machine test distributed setup
-+  nodes.machine = {
-+    self,
-+    pkgs,
-+    ...
-+  }: {
-+    # These tests need a little more juice
-+    virtualisation.cores = 2;
-+    virtualisation.memorySize = 2048;
++++ b/pkgs/development/python-modules/clip-server/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  python,
++  fetchPypi,
++  ftfy,
++  torch,
++  regex,
++  torchvision,
++  prometheus-client,
++  open-clip-torch,
++  jina,
++  docarray,
++  pillow-avif-plugin,
++}:
++buildPythonPackage rec {
++  pname = "clip-server";
++  version = "0.8.3";
++  pyproject = true;
 +
-+    services.immich = {
-+      enable = true;
-+      server.typesense.apiKeyFile = typesenseApiKeyFile;
-+    };
-+
-+    services.typesense = {
-+      enable = true;
-+      # In a real setup you should generate an api key for immich
-+      # and not use the admin key!
-+      apiKeyFile = typesenseApiKeyFile;
-+      settings.server.api-address = "127.0.0.1";
-+    };
-+
-+    services.postgresql = {
-+      enable = true;
-+      identMap = ''
-+        # ArbitraryMapName systemUser DBUser
-+        superuser_map      root      postgres
-+        superuser_map      postgres  postgres
-+        # Let other names login as themselves
-+        superuser_map      /^(.*)$   \1
-+      '';
-+      authentication = pkgs.lib.mkOverride 10 ''
-+        local sameuser all peer map=superuser_map
-+      '';
-+
-+      ensureDatabases = [ "immich" ];
-+      ensureUsers = [
-+        {
-+          name = "immich";
-+          ensurePermissions = {
-+            "DATABASE immich" = "ALL PRIVILEGES";
-+          };
-+        }
-+      ];
-+    };
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-JWz5OGpZ/e9gTjnAliccQz2aWOVmnRZbFzBNLe3NyQU=";
 +  };
 +
-+  testScript = ''
-+    start_all()
++  nativeBuildInputs = with python.pkgs; [
++    setuptools
++    wheel
++  ];
 +
-+    # wait for our service to start
-+    machine.wait_for_unit("immich-server.service")
-+    # machine.wait_for_open_port(${toString 1234})
-+    # machine.succeed("curl --fail http://localhost:${toString 1234}/")
++  propagatedBuildInputs = [
++    ftfy
++    torch
++    regex
++    torchvision
++    docarray
++    prometheus-client
++    open-clip-torch
++    #pillow-avif-plugin
++    jina
++  ];
 +
-+    machine.wait_for_open_port(${toString 3000})
-+    machine.wait_for_open_port(${toString 3001})
-+    machine.wait_for_open_port(${toString 3002})
-+    machine.wait_for_open_port(${toString 3003})
-+    # TODO microservices
-+    # TODO machine learning
-+    # TODO web
-+  '';
-+})
-diff --git a/pkgs/servers/immich/default.nix b/pkgs/servers/immich/default.nix
-index 678c96f01f1d..28c895322773 100644
---- a/pkgs/servers/immich/default.nix
-+++ b/pkgs/servers/immich/default.nix
-@@ -200,6 +200,7 @@ buildNpmPackage' {
-   '';
++  pythonImportsCheck = [ "clip_server" ];
++
++  meta = with lib; {
++    description = "Embed images and sentences into fixed-length vectors via CLIP";
++    homepage = "https://pypi.org/project/clip-server";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ oddlama onny ];
++    mainProgram = "clip-server";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a49ed81cfa7a..7ad508030309 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2204,6 +2204,8 @@ self: super: with self; {
  
-   passthru = {
-+    tests = { inherit (nixosTests) immich; };
-     inherit cli web machine-learning;
-     updateScript = ./update.sh;
-   };
+   clip-anytorch = callPackage ../development/python-modules/clip-anytorch { };
+ 
++  clip-server = callPackage ../development/python-modules/clip-server { };
++
+   clr-loader = callPackage ../development/python-modules/clr-loader { };
+ 
+   cock = callPackage ../development/python-modules/cock { };

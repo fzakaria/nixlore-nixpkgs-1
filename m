@@ -1,54 +1,263 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ydotool: Make group configurable
-Date: Tue, 04 Jun 2024 08:08:55 +0000
-Message-ID: <317138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.ydotool: Split up tests
+Date: Tue, 04 Jun 2024 08:08:56 +0000
+Message-ID: <317138.patch.9b6eb8333248@nixpkgs.nixlore.dev>
+In-Reply-To: <317138@nixpkgs.nixlore.dev>
+References: <317138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138/commits/9b6eb8333248b1a7c5a2041bbfd0492afee87365
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Allows the tests to run in parallel.
 
-Allows users to refer to `config.programs.ydotool.group` rather than
-hard-coding "ydotool".
-
-Allows users to override the group name for whatever reason.
-
-This closes #317013.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Zitrone <nix@dev.quantenzitrone.eu>
 ---
+ nixos/tests/ydotool.nix | 218 ++++++++++++++++++++++------------------
+ 1 file changed, 122 insertions(+), 96 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317138
-base-commit: e9ee548d90ff586a6471b4ae80ae9cfcbceb3420
+diff --git a/nixos/tests/ydotool.nix b/nixos/tests/ydotool.nix
+index 818ac6f2d50d..b7ee7aced2b7 100644
+--- a/nixos/tests/ydotool.nix
++++ b/nixos/tests/ydotool.nix
+@@ -1,115 +1,141 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  let
+-    textInput = "This works.";
+-    inputBoxText = "Enter input";
+-    inputBox = pkgs.writeShellScript "zenity-input" ''
+-      ${lib.getExe pkgs.gnome.zenity} --entry --text '${inputBoxText}:' > /tmp/output &
+-    '';
+-  in
+-  {
+-    name = "ydotool";
+-
+-    meta = {
+-      maintainers = with lib.maintainers; [
+-        OPNA2608
+-        quantenzitrone
+-      ];
+-    };
++{
++  system ? builtins.currentSystem,
++  config ? { },
++  pkgs ? import ../.. { inherit system config; },
++  lib ? pkgs.lib,
++}:
++let
++  makeTest = import ./make-test-python.nix;
++  textInput = "This works.";
++  inputBoxText = "Enter input";
++  inputBox = pkgs.writeShellScript "zenity-input" ''
++    ${lib.getExe pkgs.gnome.zenity} --entry --text '${inputBoxText}:' > /tmp/output &
++  '';
++  asUser = ''
++    def as_user(cmd: str):
++        """
++        Return a shell command for running a shell command as a specific user.
++        """
++        return f"sudo -u alice -i {cmd}"
++  '';
++in
++{
++  headless = makeTest {
++    name = "headless";
+ 
+-    nodes = {
+-      headless =
+-        { config, ... }:
+-        {
+-          imports = [ ./common/user-account.nix ];
++    enableOCR = true;
+ 
+-          users.users.alice.extraGroups = [ "ydotool" ];
++    nodes.machine = {
++      imports = [ ./common/user-account.nix ];
+ 
+-          programs.ydotool.enable = true;
++      users.users.alice.extraGroups = [ "ydotool" ];
+ 
+-          services.getty.autologinUser = "alice";
+-        };
++      programs.ydotool.enable = true;
+ 
+-      x11 =
+-        { config, ... }:
+-        {
+-          imports = [
+-            ./common/user-account.nix
+-            ./common/auto.nix
+-            ./common/x11.nix
+-          ];
++      services.getty.autologinUser = "alice";
++    };
+ 
+-          users.users.alice.extraGroups = [ "ydotool" ];
++    testScript =
++      asUser
++      + ''
++        start_all()
+ 
+-          programs.ydotool.enable = true;
++        machine.wait_for_unit("multi-user.target")
++        machine.wait_for_text("alice")
++        machine.succeed(as_user("ydotool type 'echo ${textInput} > /tmp/output'")) # text input
++        machine.succeed(as_user("ydotool key 28:1 28:0")) # text input
++        machine.screenshot("headless_input")
++        machine.wait_for_file("/tmp/output")
++        machine.wait_until_succeeds("grep '${textInput}' /tmp/output") # text input
++      '';
+ 
+-          test-support.displayManager.auto = {
+-            enable = true;
+-            user = "alice";
+-          };
++    meta.maintainers = with lib.maintainers; [
++      OPNA2608
++      quantenzitrone
++    ];
++  };
+ 
+-          services.xserver.windowManager.dwm.enable = true;
+-          services.displayManager.defaultSession = lib.mkForce "none+dwm";
+-        };
++  x11 = makeTest {
++    name = "x11";
+ 
+-      wayland =
+-        { config, ... }:
+-        {
+-          imports = [ ./common/user-account.nix ];
++    enableOCR = true;
+ 
+-          services.cage = {
+-            enable = true;
+-            user = "alice";
+-          };
++    nodes.machine = {
++      imports = [
++        ./common/user-account.nix
++        ./common/auto.nix
++        ./common/x11.nix
++      ];
+ 
+-          programs.ydotool.enable = true;
++      users.users.alice.extraGroups = [ "ydotool" ];
+ 
+-          services.cage.program = inputBox;
+-        };
+-    };
++      programs.ydotool.enable = true;
+ 
+-    enableOCR = true;
++      test-support.displayManager.auto = {
++        enable = true;
++        user = "alice";
++      };
+ 
+-    testScript =
+-      { nodes, ... }:
+-      ''
+-        def as_user(cmd: str):
+-          """
+-          Return a shell command for running a shell command as a specific user.
+-          """
+-          return f"sudo -u alice -i {cmd}"
++      services.xserver.windowManager.dwm.enable = true;
++      services.displayManager.defaultSession = lib.mkForce "none+dwm";
++    };
+ 
++    testScript =
++      asUser
++      + ''
+         start_all()
+ 
+-        # Headless
+-        headless.wait_for_unit("multi-user.target")
+-        headless.wait_for_text("alice")
+-        headless.succeed(as_user("ydotool type 'echo ${textInput} > /tmp/output'")) # text input
+-        headless.succeed(as_user("ydotool key 28:1 28:0")) # text input
+-        headless.screenshot("headless_input")
+-        headless.wait_for_file("/tmp/output")
+-        headless.wait_until_succeeds("grep '${textInput}' /tmp/output") # text input
+-
+-        # X11
+-        x11.wait_for_x()
+-        x11.execute(as_user("${inputBox}"))
+-        x11.wait_for_text("${inputBoxText}")
+-        x11.succeed(as_user("ydotool type '${textInput}'")) # text input
+-        x11.screenshot("x11_input")
+-        x11.succeed(as_user("ydotool mousemove -a 400 110")) # mouse input
+-        x11.succeed(as_user("ydotool click 0xC0")) # mouse input
+-        x11.wait_for_file("/tmp/output")
+-        x11.wait_until_succeeds("grep '${textInput}' /tmp/output") # text input
+-
+-        # Wayland
+-        wayland.wait_for_unit("graphical.target")
+-        wayland.wait_for_text("${inputBoxText}")
+-        wayland.succeed("ydotool type '${textInput}'") # text input
+-        wayland.screenshot("wayland_input")
+-        wayland.succeed("ydotool mousemove -a 100 100") # mouse input
+-        wayland.succeed("ydotool click 0xC0") # mouse input
+-        wayland.wait_for_file("/tmp/output")
+-        wayland.wait_until_succeeds("grep '${textInput}' /tmp/output") # text input
++        machine.wait_for_x()
++        machine.execute(as_user("${inputBox}"))
++        machine.wait_for_text("${inputBoxText}")
++        machine.succeed(as_user("ydotool type '${textInput}'")) # text input
++        machine.screenshot("x11_input")
++        machine.succeed(as_user("ydotool mousemove -a 400 110")) # mouse input
++        machine.succeed(as_user("ydotool click 0xC0")) # mouse input
++        machine.wait_for_file("/tmp/output")
++        machine.wait_until_succeeds("grep '${textInput}' /tmp/output") # text input
+       '';
+-  }
+-)
++
++    meta.maintainers = with lib.maintainers; [
++      OPNA2608
++      quantenzitrone
++    ];
++  };
++
++  wayland = makeTest {
++    name = "wayland";
++
++    enableOCR = true;
++
++    nodes.machine = {
++      imports = [ ./common/user-account.nix ];
++
++      services.cage = {
++        enable = true;
++        user = "alice";
++      };
++
++      programs.ydotool.enable = true;
++
++      services.cage.program = inputBox;
++    };
++
++    testScript = ''
++      start_all()
++
++      machine.wait_for_unit("graphical.target")
++      machine.wait_for_text("${inputBoxText}")
++      machine.succeed("ydotool type '${textInput}'") # text input
++      machine.screenshot("wayland_input")
++      machine.succeed("ydotool mousemove -a 100 100") # mouse input
++      machine.succeed("ydotool click 0xC0") # mouse input
++      machine.wait_for_file("/tmp/output")
++      machine.wait_until_succeeds("grep '${textInput}' /tmp/output") # text input
++    '';
++
++    meta.maintainers = with lib.maintainers; [
++      OPNA2608
++      quantenzitrone
++    ];
++  };
++}

@@ -1,45 +1,31 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] quickwit: Added nixosTests to passthru.tests
-Date: Tue, 04 Jun 2024 09:17:13 +0000
-Message-ID: <317152.patch.e81519a8589f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] doc/release-notes: 24.11: Added Quickwit item to new services.
+Date: Tue, 04 Jun 2024 09:17:14 +0000
+Message-ID: <317152.patch.7d7cb3e42519@nixpkgs.nixlore.dev>
 In-Reply-To: <317152@nixpkgs.nixlore.dev>
 References: <317152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317152/commits/e81519a8589fc63c2f47b35a5496c7775a977163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317152/commits/7d7cb3e425199e9cc45c65a10a6a35c48fe9346b
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/quickwit/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/search/quickwit/default.nix b/pkgs/servers/search/quickwit/default.nix
-index 39cf1b7c1548..095bfc679aa4 100644
---- a/pkgs/servers/search/quickwit/default.nix
-+++ b/pkgs/servers/search/quickwit/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fetchFromGitHub
- , rustPlatform
-+, nixosTests
- , nix-update-script
- , protobuf
- , rust-jemalloc-sys
-@@ -53,7 +54,13 @@ rustPlatform.buildRustPackage rec {
-   PROTOC = "${protobuf}/bin/protoc";
-   PROTOC_INCLUDE = "${protobuf}/include";
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index d821a6e6cc1f..f3135fbd1883 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -12,6 +12,8 @@
+   for LLMs. Available as [services.open-webui](#opt-services.open-webui.enable)
+   service.
  
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) quickwit;
-+      inherit (nixosTests.vector) syslog-quickwit;
-+    };
-+    updateScript = nix-update-script { };
-+  };
++- [Quickwit](https://quickwit.io), sub-second search & analytics engine on cloud storage. Available as [services.quickwit](options.html#opt-services.quickwit).
++
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
  
-   checkFlags = [
-     # tries to make a network access
+ - `nginx` package no longer includes `gd` and `geoip` dependencies. For enabling it, override `nginx` package with the optionals `withImageFilter` and `withGeoIP`.

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.27.7 -> 1.27.8
+Subject: [PATCH 1/1] syncthing-relay: 1.27.7 -> 1.27.8
 Date: Tue, 04 Jun 2024 16:09:13 +0000
-Message-ID: <317236.patch.58709c01c326@nixpkgs.nixlore.dev>
-In-Reply-To: <317236@nixpkgs.nixlore.dev>
-References: <317236@nixpkgs.nixlore.dev>
+Message-ID: <317237.patch.e8b0c7cbb1d7@nixpkgs.nixlore.dev>
+In-Reply-To: <317237@nixpkgs.nixlore.dev>
+References: <317237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317236/commits/58709c01c3264a42d1e52c54c90aef5345d148ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317237/commits/e8b0c7cbb1d7e2e5646c34e1ddd577c0f93a8c7b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

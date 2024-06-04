@@ -1,17 +1,20 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.curvefitgui: init at 0-unstable-2021-08-25
-Date: Tue, 04 Jun 2024 12:31:10 +0000
-Message-ID: <317144.r2096223627@nixpkgs.nixlore.dev>
-In-Reply-To: <317144@nixpkgs.nixlore.dev>
-References: <317144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] open62541: 1.3.10 -> 1.4.1
+Date: Tue, 04 Jun 2024 12:32:54 +0000
+Message-ID: <317180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317144#pullrequestreview-2096223627
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317180
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.05`, triggered by a label in #309053.
 
-Also maybe get rid of `meta`-wide `with lib;`: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317180
+base-commit: 7e5aef438c54f424ea8475d55cfdd21465808019

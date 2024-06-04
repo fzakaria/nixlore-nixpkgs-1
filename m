@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hyprland
-Date: Tue, 04 Jun 2024 00:21:19 +0000
-Message-ID: <317040.c2146340978@nixpkgs.nixlore.dev>
-In-Reply-To: <317040@nixpkgs.nixlore.dev>
-References: <317040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Tue, 04 Jun 2024 00:27:03 +0000
+Message-ID: <316647.rc1625187911@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.rc1624868301@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.rc1624868301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317040#issuecomment-2146340978
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1625187911
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try updating nixpkgs as well. `24.05.20240131.b8b232a` is from January and old enough to cause an issue like this.
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    downloadPage = "https://protege.stanford.edu/software.php#desktop-protege";
+> +    description = "A free and open-source OWL 2 ontology editor";
+> +    longDescription = ''
+> +      Protégé Desktop is a feature rich ontology editing environment with full support for the OWL 2 Web Ontology Language, and direct in-memory connections to description logic reasoners.
+> +    '';
+> +    maintainers = with lib.maintainers; [ nessdoor ];
+> +    license = with lib.licenses; [ bsd2 ];
+> +    # TODO Protege is able to run on Darwin as well, but I (@nessdoor) had no
+
+Let's see how ofBorg behaves, but I see no reason for it failing in any obvious way. I think Darwin users would just find themselves with a bogus package that needs to be started directly from the store path, as the corresponding startup script is not getting copied into `/bin` (if that's where today's Darwin systems expect to find user applications, that is).

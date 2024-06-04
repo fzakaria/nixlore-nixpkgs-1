@@ -1,33 +1,22 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: add @NixOS/acme
-Date: Tue, 04 Jun 2024 18:21:02 +0000
-Message-ID: <317261.patch.0d7d3d60afec@nixpkgs.nixlore.dev>
-In-Reply-To: <317261@nixpkgs.nixlore.dev>
-References: <317261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: allow setting security.acme.defaults.server = null to keep old accounts directory
+Date: Tue, 04 Jun 2024 18:22:51 +0000
+Message-ID: <317257.rc1626440724@nixpkgs.nixlore.dev>
+In-Reply-To: <317257.patch.f8439331dc74@nixpkgs.nixlore.dev>
+References: <317257@nixpkgs.nixlore.dev> <317257.patch.f8439331dc74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317261/commits/0d7d3d60afec7db3133c863c1e3cd17447bebc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317257#discussion_r1626440724
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We would like to have the @NixOS/acme team assigned for review to changes of this module
----
- .github/CODEOWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -429,7 +429,17 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
+>  
+>  - `screen`'s module has been cleaned, and will now require you to set `programs.screen.enable` in order to populate `screenrc` and add the program to the environment.
+>  
+> -- `security.pam.sshAgentAuth.enable` now requires `services.openssh.authorizedKeysFiles` to be non-empty,
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index e78e7ab2bdef..198293d84955 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -103,6 +103,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
- # NixOS QEMU virtualisation
- /nixos/virtualisation/qemu-vm.nix           @raitobezarius
- 
-+# ACME
-+/nixos/modules/security/acme                @arianvp @flokli @aanderse # no merge permission: @m1cr0man @emilazy
-+
- # Systemd
- /nixos/modules/system/boot/systemd.nix      @NixOS/systemd
- /nixos/modules/system/boot/systemd          @NixOS/systemd
+hmm this looks weird. let me fix

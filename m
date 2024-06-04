@@ -1,90 +1,111 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/34] ytdownloader: refactor code with copyDesktopItems & nixfmt
-Date: Tue, 04 Jun 2024 14:12:33 +0000
-Message-ID: <317202.patch.bfe23d4fad97@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/34] gitea: build from source
+Date: Tue, 04 Jun 2024 14:12:34 +0000
+Message-ID: <317202.patch.7a44183c8698@nixpkgs.nixlore.dev>
 In-Reply-To: <317202@nixpkgs.nixlore.dev>
 References: <317202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/bfe23d4fad97a5ad6607a937593210a1a5257337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/7a44183c8698e8254e6921032381363fe367a71e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yt/ytdownloader/package.nix | 49 ++++++++++++++----------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+ .../version-management/gitea/default.nix      | 51 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/yt/ytdownloader/package.nix b/pkgs/by-name/yt/ytdownloader/package.nix
-index fdf08b1fa2d9..e2d6d970f1e1 100644
---- a/pkgs/by-name/yt/ytdownloader/package.nix
-+++ b/pkgs/by-name/yt/ytdownloader/package.nix
-@@ -1,11 +1,13 @@
--{ lib
--, buildNpmPackage
--, fetchFromGitHub
--, makeWrapper
--, ffmpeg
--, yt-dlp
--, makeDesktopItem
--, electron
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  copyDesktopItems,
-+  makeWrapper,
-+  ffmpeg,
-+  yt-dlp,
-+  makeDesktopItem,
-+  electron,
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index d5cf49053f0f..68cd69d380b0 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , buildGoModule
+-, fetchurl
++, fetchFromGitHub
+ , makeWrapper
+ , git
+ , bash
+@@ -16,23 +16,47 @@
+ , brotli
+ , xorg
+ , nixosTests
++, buildNpmPackage
  }:
  
- buildNpmPackage rec {
-@@ -21,18 +23,26 @@ buildNpmPackage rec {
+-buildGoModule rec {
++let
++  frontend = buildNpmPackage {
++    pname = "gitea-frontend";
++    inherit (gitea) src version;
++
++    npmDepsHash = "sha256-gXBBiDIIS0aW6qK37HcF0AuJOliblinznRVXoo6DV1s=";
++
++    # use webpack directly instead of 'make frontend' as the packages are already installed
++    buildPhase = ''
++      BROWSERSLIST_IGNORE_OLD_DATA=true npx webpack
++    '';
++
++    installPhase = ''
++      mkdir -p $out
++      cp -R public $out/
++    '';
++  };
++in buildGoModule rec {
+   pname = "gitea";
+   version = "1.22.0";
  
-   npmDepsHash = "sha256-dAd9O3iOELBRRzQV/+DSQXHS5PLjDZvsF2D1vwT9dw8=";
+-  # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+-  src = fetchurl {
+-    url = "https://dl.gitea.com/gitea/${version}/gitea-src-${version}.tar.gz";
+-    hash = "sha256-bU4u/RsE12InXjJ2ZvIL31z9AzB7XULyV0+ytAYnyjg=";
++  src = fetchFromGitHub {
++    owner = "go-gitea";
++    repo = "gitea";
++    rev = "v${gitea.version}";
++    hash = "sha256-LdNEiPch2BZNYMOjE9yWsq78g6DolMjM5wUci3jXj30=";
+   };
  
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ ffmpeg yt-dlp ];
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+  buildInputs = [
-+    ffmpeg
-+    yt-dlp
-+  ];
+-  vendorHash = null;
++  vendorHash = "sha256-8VoJR4p2WnhG6nTFMzBlcrd/B6UwaOU3Q/rnDx9MtWc=";
  
--  desktopItem = makeDesktopItem {
--    name = "ytDownloader";
--    exec = "ytdownloader %U";
--    icon = "ytdownloader";
--    desktopName = "ytDownloader";
--    comment = "A modern GUI video and audio downloader";
--    categories = [ "Utility" ];
--    startupWMClass = "ytDownloader";
--  };
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ytDownloader";
-+      exec = "ytdownloader %U";
-+      icon = "ytdownloader";
-+      desktopName = "ytDownloader";
-+      comment = "A modern GUI video and audio downloader";
-+      categories = [ "Utility" ];
-+      startupWMClass = "ytDownloader";
-+    })
-+  ];
+-  patches = [
+-    ./static-root-path.patch
+-  ];
++  outputs = [ "out" "data" ];
++
++  patches = [ ./static-root-path.patch ];
++
++  # go-modules derivation doesn't provide $data
++  # so we need to wait until it is built, and then
++  # at that time we can then apply the substituteInPlace
++  overrideModAttrs = _: { postPatch = null; };
  
-   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+   postPatch = ''
+     substituteInPlace modules/setting/server.go --subst-var data
+@@ -54,11 +78,10 @@ buildGoModule rec {
+     "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
+   ];
  
-@@ -59,7 +69,6 @@ buildNpmPackage rec {
-         --add-flags $out/lib/node_modules/ytdownloader/main.js
+-  outputs = [ "out" "data" ];
+-
+   postInstall = ''
+     mkdir $data
+-    cp -R ./{public,templates,options} $data
++    ln -s ${frontend}/public $data/public
++    cp -R ./{templates,options} $data
+     mkdir -p $out
+     cp -R ./options/locale $out/locale
  
-     install -Dm444 assets/images/icon.png $out/share/pixmaps/ytdownloader.png
--    install -Dm444 "${desktopItem}/share/applications/"* -t $out/share/applications
-   '';
+@@ -84,7 +107,7 @@ buildGoModule rec {
  
-   meta = {
+   meta = with lib; {
+     description = "Git with a cup of tea";
+-    homepage = "https://gitea.io";
++    homepage = "https://about.gitea.com";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ma27 techknowlogick SuperSandro2000 ];
+     broken = stdenv.isDarwin;

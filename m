@@ -1,51 +1,89 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.htmllaundry: remove
-Date: Tue, 04 Jun 2024 14:04:52 +0000
-Message-ID: <317200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.htmllaundry: remove
+Date: Tue, 04 Jun 2024 14:04:53 +0000
+Message-ID: <317200.patch.0fe4589526af@nixpkgs.nixlore.dev>
+In-Reply-To: <317200@nixpkgs.nixlore.dev>
+References: <317200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317200/commits/0fe4589526affa4c997a88b2a32aadfb72966d22
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-htmllaundry has been removed because it is abandoned https://github.com/wichert/htmllaundry
-
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/issues/311054
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+htmllaundry has been removed because it is abandoned
+https://github.com/wichert/htmllaundry
 ---
+ .../python-modules/htmllaundry/default.nix    | 35 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/htmllaundry/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317200
-base-commit: 706ccc84000d10163cad09b45d4c5bdd3b295ea7
+diff --git a/pkgs/development/python-modules/htmllaundry/default.nix b/pkgs/development/python-modules/htmllaundry/default.nix
+deleted file mode 100644
+index 9c284a09ff61..000000000000
+--- a/pkgs/development/python-modules/htmllaundry/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  nose,
+-  six,
+-  lxml,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "htmllaundry";
+-  version = "2.2";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "9124f067d3c06ef2613e2cc246b2fde2299802280a8b0e60dc504137085f0334";
+-  };
+-
+-  buildInputs = [ nose ];
+-  propagatedBuildInputs = [
+-    six
+-    lxml
+-  ];
+-
+-  # some tests fail, probably because of changes in lxml
+-  # not relevant for me, if releavnt for you, fix it...
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Simple HTML cleanup utilities";
+-    license = licenses.bsd3;
+-    homepage = "https://pypi.org/project/htmllaundry/";
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 9d18dc422d50..e4fd95ed8e24 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -222,6 +222,7 @@ mapAliases ({
+   hglib = python-hglib; # added 2023-10-13
+   homeassistant-bring-api = bring-api; # added 2024-04-11
+   homeassistant-pyozw = throw "homeassistant-pyozw has been removed, as it was packaged for home-assistant which has removed it as a dependency."; # added 2024-01-05
++  htmllaundry = throw "htmllaundry has been removed because it is abandoned"; # added 2024-06-04
+   HTSeq = htseq; # added 2023-02-19
+   hyperkitty = throw "Please use pkgs.mailmanPackages.hyperkitty"; # added 2022-04-29
+   ihatemoney = throw "ihatemoney was removed because it is no longer maintained downstream"; # added 2023-04-08
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39101401e482..2dca0ec5da10 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5491,8 +5491,6 @@ self: super: with self; {
+ 
+   htmldate = callPackage ../development/python-modules/htmldate { };
+ 
+-  htmllaundry = callPackage ../development/python-modules/htmllaundry { };
+-
+   htmllistparse = callPackage ../development/python-modules/htmllistparse { };
+ 
+   htmlmin = callPackage ../development/python-modules/htmlmin { };

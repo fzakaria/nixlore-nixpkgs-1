@@ -1,24 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.flask-principal: refactor and remove nose
-Date: Tue, 04 Jun 2024 11:35:09 +0000
-Message-ID: <317167.c2147308333@nixpkgs.nixlore.dev>
-In-Reply-To: <317167@nixpkgs.nixlore.dev>
-References: <317167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] trivy: 0.51.4 -> 0.52.0
+Date: Tue, 04 Jun 2024 11:37:30 +0000
+Message-ID: <317165.r2096126901@nixpkgs.nixlore.dev>
+In-Reply-To: <317165@nixpkgs.nixlore.dev>
+References: <317165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317167#issuecomment-2147308333
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317165#pullrequestreview-2096126901
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317167` at 7cfd6b96 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built successfully:
-
-- calibre-web
-- pgadmin4
-- pgadmin4-desktopmode
-- python311Packages.flask-principal
-- python311Packages.flask-security-too
-- python312Packages.flask-principal
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

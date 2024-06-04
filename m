@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Leptopoda" <Leptopoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Mon, 03 Jun 2024 21:30:00 +0000
-Message-ID: <294504.c2146157895@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Subject: Re: applet-window-buttons: update for KDE 6
+Date: Tue, 04 Jun 2024 10:14:35 +0000
+Message-ID: <294478.c2147155029@nixpkgs.nixlore.dev>
+In-Reply-To: <294478@nixpkgs.nixlore.dev>
+References: <294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2146157895
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294478#issuecomment-2147155029
+X-GitHub-Login: Leptopoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(forgot to push earlier, did now)
+@dotlambda can you please re open this issue so it is still tracked?

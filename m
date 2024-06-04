@@ -1,44 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector-contrib: 0.101.0 -> 0.102.0
-Date: Tue, 04 Jun 2024 17:27:32 +0000
-Message-ID: <317250.patch.d0b6276662ee@nixpkgs.nixlore.dev>
-In-Reply-To: <317250@nixpkgs.nixlore.dev>
-References: <317250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: build with RTS -A64M options
+Date: Tue, 04 Jun 2024 17:31:43 +0000
+Message-ID: <317251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317250/commits/d0b6276662eed83fd95202c6d56c02b53741dc1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/contrib.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+While working on #317181 I realized that the `+RTS -A64M -RTS` options in `parallelBuildingFlags` were never passed to GHC, because the arguments are not passed quoted. This means those arguments are actually passed to `Setup.hs`. This can be verified by removing `-rtsopts` from `setupCompileFlags` - after this change the configure command will throw an error, because it doesn't understand the `+RTS ...` argument anymore. Once you pass it properly, the error is gone again and GHC receives the arguments.
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index e24a9ff66b18..7d2c99226690 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule rec {
-   pname = "opentelemetry-collector-contrib";
--  version = "0.101.0";
-+  version = "0.102.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector-contrib";
-     rev = "v${version}";
--    sha256 = "sha256-WdMQnAYAdyvS0uyRzvLnhi1HeoWqmUQSIq6MdcP7NfY=";
-+    sha256 = "sha256-syl4mvh78otLWnDpu/7DHlAq0UqQ+4Alg8tZ16OYBQ4=";
-   };
- 
-   # proxy vendor to avoid hash missmatches between linux and macOS
-   proxyVendor = true;
--  vendorHash = "sha256-LM9Co4XpmyIOTVllhiiON4R8OYTO5OjY9Wn+LrU6PIM=";
-+  vendorHash = "sha256-SEj2waLnThV+anIdtZisJDusTrjObSXNPWIrWoL0gNA=";
- 
-   # there is a nested go.mod
-   sourceRoot = "${src.name}/cmd/otelcontribcol";
+Passing the RTS flags to `Setup.hs`  (i.e. cabal) - makes little to zero sense. The same is true for the entire `parallelBuildingFlags` being passed to `setupCompileFlags`: If there was any custom `Setup.hs` script in any package anywhere that benefits from heavy parallelization like this... there would be something wrong with that script! ;)
+
+Those flags were introduced in #86948. The related twitch live stream uses the build of git-annex as a measurement. I get the following numbers when building `git-annex` with `doCheck = false;`:
+
+- current master: 1:40 wall clock / 340s user
+- without -A64M: 1:40 wall clock / 340s user
+- with this fix: 1:13 wall clock / 280s user
+
+This 27% improvement is essentially the result from that live stream mentioned above. Let's use that, shall we?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: `haskell.lib.overrideCabal haskellPackages.git-annex { doCheck = false; }`
+[...]
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317251
+base-commit: 51bd20f7c436b62e9140f77f66771d0e57e9300b

@@ -1,23 +1,22 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] erlang: limited upkeep
-Date: Tue, 04 Jun 2024 22:45:40 +0000
-Message-ID: <317311.rc1626686088@nixpkgs.nixlore.dev>
-In-Reply-To: <317311.patch.e73d7ffc6b9c@nixpkgs.nixlore.dev>
-References: <317311@nixpkgs.nixlore.dev> <317311.patch.e73d7ffc6b9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuron: 8.2.3 -> 8.2.4; fixup
+Date: Tue, 04 Jun 2024 22:46:10 +0000
+Message-ID: <317310.c2148532412@nixpkgs.nixlore.dev>
+In-Reply-To: <317310@nixpkgs.nixlore.dev>
+References: <317310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317311#discussion_r1626686088
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317310#issuecomment-2148532412
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-> @@ -93,7 +93,7 @@ in
->    # appropriate Erlang/OTP version.
->    packages = {
->      erlang = self.packages.${self.latestVersion};
-> -
-> +    erlang_27 = self.packagesWith self.interpreters.erlang_27;
+Result of `nixpkgs-review pr 317310` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I literally tried doing this today but `nix-build -A beam.packages.erlang_27` will fail due to LFE. I asked about this in Slack waiting to hear back.
+  4 packages built:
+
+- neuron
+- neuron-full (python311Packages.neuronpy)
+- neuron-mpi
+- python312Packages.neuronpy

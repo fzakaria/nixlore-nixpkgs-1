@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] buildPackages.rustc: fix cross
-Date: Tue, 04 Jun 2024 13:46:27 +0000
-Message-ID: <317179.rc1626049925@nixpkgs.nixlore.dev>
-In-Reply-To: <317179.patch.08d2697b3adc@nixpkgs.nixlore.dev>
-References: <317179@nixpkgs.nixlore.dev> <317179.patch.08d2697b3adc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] pkgs/top-level/make-tarball.nix: avoid hardlinks
+Date: Tue, 04 Jun 2024 13:47:11 +0000
+Message-ID: <317186.merged.1717508831@nixpkgs.nixlore.dev>
+In-Reply-To: <317186@nixpkgs.nixlore.dev>
+References: <317186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317179#discussion_r1626049925
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317186
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -139,6 +139,8 @@ in stdenv.mkDerivation (finalAttrs: {
->      "${setBuild}.llvm-config=${llvmSharedForBuild.dev}/bin/llvm-config"
->      "${setHost}.llvm-config=${llvmSharedForHost.dev}/bin/llvm-config"
->      "${setTarget}.llvm-config=${llvmSharedForTarget.dev}/bin/llvm-config"
-> +  ] ++ optionals fastCross [
-> +    "--disable-llvm-bitcode-linker"
-
-The impact of this is that no whole program optimization can be done?
+Merged into release-24.05 as cc707bac9dcf8be442635e66dc5e1fa56aff6e67.

@@ -1,75 +1,69 @@
 From: "TakWolf" <takwolf@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.bdffont: set python 3.10
-Date: Tue, 04 Jun 2024 08:40:13 +0000
-Message-ID: <317143.patch.759d6dcd3ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.pcffont: use fetchPypi
+Date: Tue, 04 Jun 2024 08:40:14 +0000
+Message-ID: <317143.patch.e617f54ca297@nixpkgs.nixlore.dev>
 In-Reply-To: <317143@nixpkgs.nixlore.dev>
 References: <317143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317143/commits/759d6dcd3ea6801b1e3db758aece4b9a10582250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317143/commits/e617f54ca2979c3f62571c7bcd4dc586bbcf3d68
 X-GitHub-Login: TakWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bdffont/default.nix        | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ .../python-modules/pcffont/default.nix        | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
-index 87e4ef29b81b..c4ac42a60452 100644
---- a/pkgs/development/python-modules/bdffont/default.nix
-+++ b/pkgs/development/python-modules/bdffont/default.nix
-@@ -2,42 +2,41 @@
+diff --git a/pkgs/development/python-modules/pcffont/default.nix b/pkgs/development/python-modules/pcffont/default.nix
+index 30c0c05cae0e..0f5a49c0692f 100644
+--- a/pkgs/development/python-modules/pcffont/default.nix
++++ b/pkgs/development/python-modules/pcffont/default.nix
+@@ -1,11 +1,12 @@
+ {
    lib,
    buildPythonPackage,
-   fetchPypi,
--  pytestCheckHook,
-   pythonOlder,
-+  pytestCheckHook,
+-  fetchFromGitHub,
+-  hatchling,
+-  bdffont,
++  fetchPypi,
++  pythonOlder,
+   pytestCheckHook,
    nix-update-script,
--  hatch-vcs,
-   hatchling,
--  brotli,
--  fonttools,
++  hatchling,
++  bdffont,
  }:
  
  buildPythonPackage rec {
-   pname = "bdffont";
-   version = "0.0.26";
-+  pyproject = true;
+@@ -13,11 +14,12 @@ buildPythonPackage rec {
+   version = "0.0.14";
+   pyproject = true;
  
--  disabled = pythonOlder "3.11";
+-  src = fetchFromGitHub {
+-    owner = "TakWolf";
+-    repo = "pcffont";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-UIRhUlsRd3ICdLAjUasQ1NX5NofSKCEqa8cf1c1voGM=";
 +  disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "bdffont";
++
++  src = fetchPypi {
++    pname = "pcffont";
 +    inherit version;
-     hash = "sha256-Q8IqwJmAYFicTX7RrVU9UvGZX+oaPb0RKlIFwArktXk=";
++    hash = "sha256-S3mK4tY7zNGRX8K81QJVvaYpIaTDLx5zn4vKbhrK9VM=";
    };
  
--  format = "pyproject";
--
--  nativeBuildInputs = [
--    hatch-vcs
--    hatchling
--  ];
-+  build-system = [ hatchling ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "bdffont" ];
-+
+   build-system = [ hatchling ];
+@@ -31,9 +33,13 @@ buildPythonPackage rec {
    passthru.updateScript = nix-update-script { };
  
    meta = {
-     homepage = "https://github.com/TakWolf/bdffont";
--    description = "Library for manipulating .bdf format fonts";
-+    description = "A library for manipulating Glyph Bitmap Distribution Format (BDF) Fonts";
-     platforms = lib.platforms.all;
+-    description = "Library for manipulating Portable Compiled Format (PCF) fonts";
+     homepage = "https://github.com/TakWolf/pcffont";
++    description = "A library for manipulating Portable Compiled Format (PCF) Fonts";
++    platforms = lib.platforms.all;
      license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ h7x4 ];
+-    maintainers = with lib.maintainers; [ ];
 +    maintainers = with lib.maintainers; [
 +      TakWolf
 +      h7x4

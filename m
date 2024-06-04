@@ -1,65 +1,50 @@
-From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
+From: =?utf-8?b?R2VvZmZyZXkg4oCcRnJvZ2V5ZeKAnSBQcmV1ZCdob21tZQ==?= <geoffrey@frogeye.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] displaylink: 5.8.0-63.33 -> 6.0.0-24
-Date: Tue, 04 Jun 2024 20:33:55 +0000
-Message-ID: <317292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] displaylink: 5.8.0-63.33 -> 6.0.0-24
+Date: Tue, 04 Jun 2024 20:33:56 +0000
+Message-ID: <317292.patch.b308ee4dc327@nixpkgs.nixlore.dev>
+In-Reply-To: <317292@nixpkgs.nixlore.dev>
+References: <317292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317292/commits/b308ee4dc3273cb44d82b799c396768c6d616f9a
 X-GitHub-Login: GeoffreyFrogeye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog from the archive:
-
-#### C.9  Changes in 6.0 release
-
-- DL-7xxx: Support for DP++ (HDMI) video
-- DL-7xxx: Added Unigraf UCD-400/500 for DisplayPort compliance testing
-- DL-6xxx series: incorrect image at 2560x1440@60 on some DisplayPort monitors
-- Added preliminary support for kernel 6.9
-- General stability updates and bug fixes
-
-#### C.8  Changes in 5.9 release
-
-- Drop support for Ubuntu 18.04
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Confirmed working with a `17e9:4318 DisplayLink Dell USB 3.0 Dock`.
-
-This is a major release in the semver sense of the term, but I'm not sure whether it is worth adding an entry in the release notes.
-
-I am not super familiar with the package, so I haven't looked deeply whether more needs updating, but I figured this would be a starting point.
-
 ---
+ pkgs/os-specific/linux/displaylink/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317292
-base-commit: 365231d71d2c2f33f69ba75fe57eecbd11f46e88
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index 476ea57d44ec..3aff1715c324 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -18,22 +18,22 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "displaylink";
+-  version = "5.8.0-63.33";
++  version = "6.0.0-24";
+ 
+   src = requireFile rec {
+-    name = "displaylink-580.zip";
+-    sha256 = "05m8vm6i9pc9pmvar021lw3ls60inlmq92nling0vj28skm55i92";
++    name = "displaylink-600.zip";
++    sha256 = "1ixrklwk67w25cy77n7l0pq6j9i4bp4lkdr30kp1jsmyz8daaypw";
+     message = ''
+       In order to install the DisplayLink drivers, you must first
+       comply with DisplayLink's EULA and download the binaries and
+       sources from here:
+ 
+-      https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu-5.8
++      https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu-6.0
+ 
+       Once you have downloaded the file, please use the following
+       commands and re-run the installation:
+ 
+-      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu5.8-EXE.zip" \$PWD/${name}
++      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu6.0-EXE.zip" \$PWD/${name}
+       nix-prefetch-url file://\$PWD/${name}
+     '';
+   };

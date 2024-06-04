@@ -1,33 +1,27 @@
-From: "obreitwi" <obreitwi@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asfa: init at 0.10.0
-Date: Tue, 04 Jun 2024 22:37:00 +0000
-Message-ID: <316730.rc1626679992@nixpkgs.nixlore.dev>
-In-Reply-To: <316730.rc1626647858@nixpkgs.nixlore.dev>
-References: <316730@nixpkgs.nixlore.dev> <316730.rc1626647858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LPCNet: init at 0.5
+Date: Tue, 04 Jun 2024 22:37:37 +0000
+Message-ID: <316920.rc1626680419@nixpkgs.nixlore.dev>
+In-Reply-To: <316920.patch.1a00c7665948@nixpkgs.nixlore.dev>
+References: <316920@nixpkgs.nixlore.dev> <316920.patch.1a00c7665948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316730#discussion_r1626679992
-X-GitHub-Login: obreitwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316920#discussion_r1626680419
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asfa/package.nix b/pkgs/by-name/as/asfa/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/by-name/lp/LPCNet/package.nix b/pkgs/by-name/lp/LPCNet/package.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +            "--version-string=${version}" \
-> +            -o "$out/man/man1/asfa-$cmd.1" \
-> +            "$out/bin/asfa $cmd"
-> +    done
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Avoid sending file attachments by uploading them via SSH to a remote site and sharing a publicly-accessible URL with non-guessable (hash-based) prefix instead.";
+> +    owner = "drowe67";
+> +    repo = "LPCNet";
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-9VxPD5GAIymr9TOAZmL69y+bcGAkdIJ6//EIeHDX9AQ=";
+> +    # Also download prebuilt neural network model that is needed during the build.
+> +    postFetch = ''
+> +      mkdir $out/build
+> +      curl \
 
-Statistics definitely support this → adapted
-```
-❯ grep -r 'description.*[^\.]";' pkgs | wc -l
-48133
-❯ grep -r 'description.*\.";' pkgs | wc -l
-931
-```
+Wouldn't it be cleaner to use a separate `fetchurl` for the training data tarball (and link into the build dir)? That would decouple the code and the dataset.

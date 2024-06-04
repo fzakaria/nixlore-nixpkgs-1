@@ -1,19 +1,20 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 3.26.0 -> 3.27.0
-Date: Tue, 04 Jun 2024 19:48:07 +0000
-Message-ID: <317063.r2097262356@nixpkgs.nixlore.dev>
-In-Reply-To: <317063@nixpkgs.nixlore.dev>
-References: <317063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-24.05] libvpx: 1.14.0 -> 1.14.1
+Date: Tue, 04 Jun 2024 19:48:55 +0000
+Message-ID: <317283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317063#pullrequestreview-2097262356
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317283
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-24.05`, triggered by a label in #316151.
 
-LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Kamillaova <Kamillaova@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317283
+base-commit: 7f3a6b18f9f9c5d6ec38594c0f14f0f8d7d1e6a4

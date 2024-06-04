@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pyoverkiz: 1.13.10 -> 1.13.11
-Date: Tue, 04 Jun 2024 10:49:19 +0000
-Message-ID: <317123.c2147222412@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2024 10:51:40 +0000
+Message-ID: <317123.c2147227879@nixpkgs.nixlore.dev>
 In-Reply-To: <317123@nixpkgs.nixlore.dev>
 References: <317123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317123#issuecomment-2147222412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317123#issuecomment-2147227879
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

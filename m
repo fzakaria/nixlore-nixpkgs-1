@@ -1,67 +1,79 @@
-From: "euxane" <euxane.trangirard@pacien.net>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/cgit: handle list setting type
-Date: Tue, 04 Jun 2024 20:36:18 +0000
-Message-ID: <317293.patch.e0f173425a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/cgit: test list settings type
+Date: Tue, 04 Jun 2024 20:36:19 +0000
+Message-ID: <317293.patch.a930aa58c55b@nixpkgs.nixlore.dev>
 In-Reply-To: <317293@nixpkgs.nixlore.dev>
 References: <317293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317293/commits/e0f173425a3bbf02eb6c3568a6ab03f92521883a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317293/commits/a930aa58c55b4e0d2d687917389ff09cf628a4d9
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cgitrc file allows list of values to be set for some keys as
-multiple definition lines.
-
-This allows setting multiple "css" files to include or multiple
-"readme" branch and file lookup paths to be set.
 ---
- nixos/modules/services/networking/cgit.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ nixos/tests/cgit.nix | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-index de8128ed5a59..eae64029dc95 100644
---- a/nixos/modules/services/networking/cgit.nix
-+++ b/nixos/modules/services/networking/cgit.nix
-@@ -6,6 +6,7 @@ let
-   cfgs = config.services.cgit;
+diff --git a/nixos/tests/cgit.nix b/nixos/tests/cgit.nix
+index 3107e7b964a3..073b141b14e7 100644
+--- a/nixos/tests/cgit.nix
++++ b/nixos/tests/cgit.nix
+@@ -27,6 +27,12 @@ in {
+             desc = "some-repo description";
+           };
+         };
++        settings = {
++          readme = [
++            ":README.md"
++            ":date.txt"
++          ];
++        };
+       };
  
-   settingType = with types; oneOf [ bool int str ];
-+  repeatedSettingType = with types; oneOf [ settingType (listOf settingType) ];
+       environment.systemPackages = [ pkgs.git ];
+@@ -56,18 +62,42 @@ in {
+       git init -b master reference
+       cd reference
+       git remote add origin /tmp/git/some-repo
+-      date > date.txt
++      { echo -n "cgit NixOS Test at "; date; } > date.txt
+       git add date.txt
+       git -c user.name=test -c user.email=test@localhost commit -m 'add date'
+       git push -u origin master
+     ''}")
  
-   genAttrs' = names: f: listToAttrs (map f names);
++    # test web download
+     server.succeed(
+         "curl -fsS 'http://localhost/%28c%29git/some-repo/plain/date.txt?id=master' | diff -u reference/date.txt -"
+     )
  
-@@ -44,12 +45,20 @@ let
-       toString value
-   }";
- 
-+  # list value as multiple lines (for "readme" for example)
-+  cgitrcEntry = name: value:
-+    if isList value then
-+      map (cgitrcLine name) value
-+    else
-+      [ (cgitrcLine name value) ];
++    # test http clone
+     server.succeed(
+        "git clone http://localhost/%28c%29git/some-repo && diff -u reference/date.txt some-repo/date.txt"
+     )
 +
-   mkCgitrc = cfg: pkgs.writeText "cgitrc" ''
-     # global settings
-     ${concatStringsSep "\n" (
--        mapAttrsToList
--          cgitrcLine
-+        flatten (mapAttrsToList
-+          cgitrcEntry
-           ({ virtual-root = cfg.nginx.location; } // cfg.settings)
-+        )
-       )
-     }
-     ${optionalString (cfg.scanPath != null) (cgitrcLine "scan-path" cfg.scanPath)}
-@@ -125,7 +134,7 @@ in
- 
-           settings = mkOption {
-             description = "cgit configuration, see cgitrc(5)";
--            type = types.attrsOf settingType;
-+            type = types.attrsOf repeatedSettingType;
-             default = {};
-             example = literalExpression ''
-               {
++    # test list settings by greping for the fallback readme
++    server.succeed(
++        "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F 'cgit NixOS Test at'"
++    )
++
++    # add real readme
++    server.succeed("sudo -u cgit ${pkgs.writeShellScript "cgit-commit-readme" ''
++      set -e
++      echo '# cgit NixOS test README' > reference/README.md
++      git -C reference add README.md
++      git -C reference -c user.name=test -c user.email=test@localhost commit -m 'add readme'
++      git -C reference push
++    ''}")
++
++    # test list settings by greping for the real readme
++    server.succeed(
++        "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F '# cgit NixOS test README'"
++    )
++    server.fail(
++        "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F 'cgit NixOS Test at'"
++    )
+   '';
+ })

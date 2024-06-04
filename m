@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyoverkiz: 1.13.10 -> 1.13.11
-Date: Tue, 04 Jun 2024 10:51:40 +0000
-Message-ID: <317123.c2147227879@nixpkgs.nixlore.dev>
-In-Reply-To: <317123@nixpkgs.nixlore.dev>
-References: <317123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoppscotch-community-edition: init at 2024.3.3, add nixos module
+Date: Tue, 04 Jun 2024 10:51:48 +0000
+Message-ID: <317162.c2147228421@nixpkgs.nixlore.dev>
+In-Reply-To: <317162@nixpkgs.nixlore.dev>
+References: <317162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317123#issuecomment-2147227879
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317162#issuecomment-2147228421
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.overkiz
-- python311Packages.pyoverkiz
-- python311Packages.pyoverkiz.dist
-- python312Packages.pyoverkiz
-- python312Packages.pyoverkiz.dist
+I will be working on this on and off, while also having some conversations with the upstream devs regarding build instructions. During this time, anyone is welcome to use this boilerplate to try packaging themselves and/or posting their updates here (or in a Discourse thread)

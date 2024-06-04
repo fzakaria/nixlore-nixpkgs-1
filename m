@@ -1,58 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.exceptiongroup: 1.2.0 -> 1.2.1
-Date: Tue, 04 Jun 2024 14:14:39 +0000
-Message-ID: <317204.patch.e8059fc26ad2@nixpkgs.nixlore.dev>
-In-Reply-To: <317204@nixpkgs.nixlore.dev>
-References: <317204@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.aac-tactics:_8.19.0_=E2=86=92_8.19.?= =?utf-8?q?1?=
+Date: Tue, 04 Jun 2024 14:22:00 +0000
+Message-ID: <317128.merged.1717510920@nixpkgs.nixlore.dev>
+In-Reply-To: <317128@nixpkgs.nixlore.dev>
+References: <317128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317204/commits/e8059fc26ad23146540a2d5796ce8dd5114ab618
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317128
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/exceptiongroup/blob/1.2.1/CHANGES.rst
----
- .../python-modules/exceptiongroup/default.nix      | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
-index cb1577e1ed4f..7dc9c78852ea 100644
---- a/pkgs/development/python-modules/exceptiongroup/default.nix
-+++ b/pkgs/development/python-modules/exceptiongroup/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "exceptiongroup";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "exceptiongroup";
-     rev = version;
--    hash = "sha256-iGeaRVJeFAWfJpwr7N4kST7d8YxpX3WgDqQemlR0cLU=";
-+    hash = "sha256-87HmZsbsoV7QPHux50sYsFY2RaIc3627dH3WAwqXfQU=";
-   };
- 
-   nativeBuildInputs = [ flit-scm ];
-@@ -28,16 +28,6 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests =
--    if pythonAtLeast "3.12" then
--      [
--        # https://github.com/agronholm/exceptiongroup/issues/116
--        "test_deep_split"
--        "test_deep_subgroup"
--      ]
--    else
--      null;
--
-   pythonImportsCheck = [ "exceptiongroup" ];
- 
-   meta = with lib; {
+Merged into master as b37b08ae04af951640a9a9fcb4d1aab54603f551.

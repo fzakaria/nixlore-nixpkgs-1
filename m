@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] pkcrack: 1.2.2 -> 1.2.3
-Date: Tue, 04 Jun 2024 05:25:32 +0000
-Message-ID: <317102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkcrack: 1.2.2 -> 1.2.3
+Date: Tue, 04 Jun 2024 05:25:33 +0000
+Message-ID: <317102.patch.acf9743b02b4@nixpkgs.nixlore.dev>
+In-Reply-To: <317102@nixpkgs.nixlore.dev>
+References: <317102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317102/commits/acf9743b02b4db3924a58134f6093a5a59356842
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #317078.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 137aea5823578515dc54587f528850f121988d30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/317102
-base-commit: 4f6b97a61e7137810f82aa40b7a057d96d615e4c
+ pkgs/by-name/pk/pkcrack/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pk/pkcrack/package.nix b/pkgs/by-name/pk/pkcrack/package.nix
+index 2f3f16e07411..5cbe977c38ec 100644
+--- a/pkgs/by-name/pk/pkcrack/package.nix
++++ b/pkgs/by-name/pk/pkcrack/package.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pkcrack";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchurl {
+     url = "https://www.unix-ag.uni-kl.de/~conrad/krypto/pkcrack/pkcrack-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-TS3Bk/+kNCrC7TpjEf33cK5qB3Eiaz70U9yo0D5DiVo=";
++    hash = "sha256-j0n6OHlio3oUyavVSQFnIaY0JREFv0uDfMcvC61BPTg=";
+   };
+   sourceRoot = "pkcrack-${finalAttrs.version}/src";
+ 

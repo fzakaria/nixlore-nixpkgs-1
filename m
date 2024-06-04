@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: allow setting security.acme.defaults.server = null to keep old accounts directory
-Date: Tue, 04 Jun 2024 18:56:08 +0000
-Message-ID: <317257.c2148199985@nixpkgs.nixlore.dev>
-In-Reply-To: <317257@nixpkgs.nixlore.dev>
-References: <317257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost-build: build correctly with clang (on FreeBSD)
+Date: Tue, 04 Jun 2024 18:58:22 +0000
+Message-ID: <317214.c2148203235@nixpkgs.nixlore.dev>
+In-Reply-To: <317214@nixpkgs.nixlore.dev>
+References: <317214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317257#issuecomment-2148199985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317214#issuecomment-2148203235
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise looks good to me.
+looking at [hydra builds](https://hydra.nixos.org/job/nixpkgs/trunk/boost-build.x86_64-darwin) it seems that darwin defaults to `clang-darwin` for the toolset.
 
-Not sure if we should add a diverged test
+> Running phase: installPhase
+warning: No toolsets are configured.
+warning: Configuring default toolset "clang-darwin".

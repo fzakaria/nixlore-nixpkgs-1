@@ -1,15 +1,16 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snx-rs: init at 2.2.0
-Date: Mon, 03 Jun 2024 20:55:36 +0000
-Message-ID: <314550.merged.1717448136@nixpkgs.nixlore.dev>
-In-Reply-To: <314550@nixpkgs.nixlore.dev>
-References: <314550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: init services
+Date: Tue, 04 Jun 2024 00:28:26 +0000
+Message-ID: <314440.c2146346753@nixpkgs.nixlore.dev>
+In-Reply-To: <314440@nixpkgs.nixlore.dev>
+References: <314440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314550
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2146346753
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 307035ad52279906af195227ef1a1e83bdaf682f.
+- [X] Remove options for each setting value according to https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2145133671
+- [X] Add `pkgs.radicle-node.tests.nixos-build.{checkConfig-success,checkConfig-failure}` to test `services.radicle.checkConfig`.

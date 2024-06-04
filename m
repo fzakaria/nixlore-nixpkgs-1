@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
-Date: Tue, 04 Jun 2024 10:35:25 +0000
-Message-ID: <316248.c2147197039@nixpkgs.nixlore.dev>
-In-Reply-To: <316248@nixpkgs.nixlore.dev>
-References: <316248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: Add an issue template for tracking
+Date: Tue, 04 Jun 2024 10:37:16 +0000
+Message-ID: <316129.c2147200510@nixpkgs.nixlore.dev>
+In-Reply-To: <316129@nixpkgs.nixlore.dev>
+References: <316129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#issuecomment-2147197039
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316129#issuecomment-2147200510
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please squash the relevant commits together?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think in the end there should be 2 commits, 1 for introducing the pkg `open-webui` and one for introducing the NixOS module.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1712

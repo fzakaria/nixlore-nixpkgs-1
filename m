@@ -1,17 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syslinux: use nixpkgs' gnu-efi
-Date: Tue, 04 Jun 2024 14:02:21 +0000
-Message-ID: <317169.rc1626076773@nixpkgs.nixlore.dev>
-In-Reply-To: <317169.rc1625899002@nixpkgs.nixlore.dev>
-References: <317169@nixpkgs.nixlore.dev> <317169.rc1625899002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.hdmedians: refactor and remove nose
+Date: Tue, 04 Jun 2024 14:02:44 +0000
+Message-ID: <317195.c2147621722@nixpkgs.nixlore.dev>
+In-Reply-To: <317195@nixpkgs.nixlore.dev>
+References: <317195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317169#discussion_r1626076773
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317195#issuecomment-2147621722
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+Result of `nixpkgs-review pr 317195` at b3aa19a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-of which commit? both "syslinux: fix replace warning, use https" and "syslinux: Use Nixpkgs' gnu-efi" still seem correct to me
+  5 packages built successfully:
+
+- python311Packages.hdmedians
+- python311Packages.scikit-bio
+- python312Packages.hdmedians
+- python312Packages.scikit-bio
+- tebreak

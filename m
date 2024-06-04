@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.30.1 -> 1.30.2
+Subject: Re: [PATCH 0/1] icu: enable updateAutotoolsGnuConfigScriptsHook
 Date: Tue, 04 Jun 2024 19:37:10 +0000
-Message-ID: <317113.merged.1717529830@nixpkgs.nixlore.dev>
-In-Reply-To: <317113@nixpkgs.nixlore.dev>
-References: <317113@nixpkgs.nixlore.dev>
+Message-ID: <317218.c2148271149@nixpkgs.nixlore.dev>
+In-Reply-To: <317218@nixpkgs.nixlore.dev>
+References: <317218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317113
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317218#issuecomment-2148271149
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d42d1733ff8792a8b359e5bde7a831e6c807dc2f.
+Does this mean that it is not enough that the upstream regenerates the configure script?

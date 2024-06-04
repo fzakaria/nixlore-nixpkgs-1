@@ -1,46 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/ollama: add `openFirewall` option
-Date: Tue, 04 Jun 2024 20:00:24 +0000
-Message-ID: <317286.patch.cb8670469be1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/ollama: update `port` option, use `types.port`
+Date: Tue, 04 Jun 2024 20:00:25 +0000
+Message-ID: <317286.patch.c54890e22636@nixpkgs.nixlore.dev>
 In-Reply-To: <317286@nixpkgs.nixlore.dev>
 References: <317286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317286/commits/cb8670469be17ae0a658385de59ee55c3a293faf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317286/commits/c54890e2263658f5f73b11fb451ea35d9bb69ee2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/ollama.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/modules/services/misc/ollama.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index 6f00dbfa7531..47ff201ef780 100644
+index 47ff201ef780..886eaa180b9e 100644
 --- a/nixos/modules/services/misc/ollama.nix
 +++ b/nixos/modules/services/misc/ollama.nix
-@@ -116,6 +116,14 @@ in
-           Since `ollama run` is mostly a shell around the ollama server, this is usually sufficient.
+@@ -78,11 +78,11 @@ in
          '';
        };
-+      openFirewall = lib.mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to open the firewall for ollama.
-+          This adds `services.ollama.port` to `networking.firewall.allowedTCPPorts`.
-+        '';
-+      };
-     };
-   };
- 
-@@ -142,6 +150,8 @@ in
+       port = lib.mkOption {
+-        type = types.nullOr types.ints.u16;
++        type = types.port;
+         default = 11434;
+         example = 11111;
+         description = ''
+-          Which port the ollama server listens to. Set to `null` to not specify a port.
++          Which port the ollama server listens to.
+         '';
        };
-     };
- 
-+    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
-+
-     environment.systemPackages = [ ollamaPackage ];
-   };
- 
+       acceleration = lib.mkOption {
+@@ -135,11 +135,7 @@ in
+       environment = cfg.environmentVariables // {
+         HOME = cfg.home;
+         OLLAMA_MODELS = cfg.models;
+-        OLLAMA_HOST =
+-          if cfg.port == null then
+-            cfg.host
+-          else
+-            "${cfg.host}:${toString cfg.port}";
++        OLLAMA_HOST = "${cfg.host}:${toString cfg.port}";
+       };
+       serviceConfig = {
+         ExecStart = "${lib.getExe ollamaPackage} serve";

@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytrydan: 0.6.1 -> 0.7.0
-Date: Tue, 04 Jun 2024 07:26:52 +0000
-Message-ID: <316986.merged.1717486012@nixpkgs.nixlore.dev>
-In-Reply-To: <316986@nixpkgs.nixlore.dev>
-References: <316986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.iterfzf: init at 1.4.0.51.0, python312Packages.typer-shell: init at 0.1.9
+Date: Tue, 04 Jun 2024 07:27:59 +0000
+Message-ID: <316853.merged.1717486079@nixpkgs.nixlore.dev>
+In-Reply-To: <316853@nixpkgs.nixlore.dev>
+References: <316853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316853
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 322b320dfb69d5b6b6ef70c651a8d434e4da2d9f.
+Merged into master as cc7df95a53d5a14e4f4d7f1080c152d360e75cd3.

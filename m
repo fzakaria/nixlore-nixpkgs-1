@@ -1,86 +1,49 @@
-From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: homepage-dashboard
-Date: Tue, 04 Jun 2024 18:19:21 +0000
-Message-ID: <317259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: fix building with gcc.cpu on some platforms
+Date: Tue, 04 Jun 2024 18:19:58 +0000
+Message-ID: <317260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317259
-X-GitHub-Login: Thiago-Assis-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317260
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *homepage-dashboard*
+This fixes, for example, cross compiling to `{ system = "riscv64-linux"; gcc.cpu = "sifive-u74"; }`.
 
-### Build log
-```
-❯ sudo nix flake update; sudo nixos-rebuild switch --upgrade-all --flake ./#$(hostname) --show-trace;
-[sudo] password for thiago: 
-building the system configuration...
-error: hash mismatch in fixed-output derivation '/nix/store/0bx5mxcj2nnzqdigb0c1f8298vh7xzv1-source.drv':
-         specified: sha256-EgZhk3NtuIjvFab0y9UdGYDR+Iw/0vg/uFxnzqKuloo=
-            got:    sha256-K1brnHA4e8lHIXwpajdY6f+3/pgP8My4QznoYLmZNWw=
-error: 1 dependencies of derivation '/nix/store/xyjmszg3yqyg9rfa0s93bngzcl3na98d-homepage-dashboard-0.9.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/m6mba1rk03yk8jf67c3lxyj4hkki1xj9-unit-homepage-dashboard.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/pcpf1zh8bjm3bmf0wb1i8p0gq87mbqgb-system-units.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mip8azqpblrins8n52ag674i126i1m5d-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vc8s0qbswjmmzcixq7kr5qf8apfbz2s4-nixos-system-ThiagoServer-24.11.20240604.50a127f.drv' failed to build
+## Things done
 
-thiago in 🌐 ThiagoServer in .nixos on  main took 20s 
-❯ nix log /nix/store/0bx5mxcj2nnzqdigb0c1f8298vh7xzv1-source.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/0bx5mxcj2nnzqdigb0c1f8298vh7xzv1-source.drv^*'
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-trying https://github.com/gethomepage/homepage/archive/v0.9.1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-^M100 3942k  100 3942k    0     0  4299k      0 --:--:-- --:--:-- --:--:-- 4299k
-unpacking source archive /build/v0.9.1.tar.gz
-
-thiago in 🌐 ThiagoServer in .nixos on  main 
-❯ nix log /nix/store/0bx5mxcj2nnzqdigb0c1f8298vh7xzv1-source.drv^*
-
-trying https://github.com/gethomepage/homepage/archive/v0.9.1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-^M100 3942k  100 3942k    0     0  4299k      0 --:--:-- --:--:-- --:--:-- 4299k
-unpacking source archive /build/v0.9.1.tar.gz
-
-```
-### Additional context
-
-Apparently this is a hash mismatch...
-
-### Notify maintainers
-
-@jnsgruk
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-I'm running nixos-unstable-small in a flake...
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.2-zen1, NixOS, 24.11 (Vicuña), 24.11.20240603.518daac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/spwihdfvm85gcww812fj5r7ajdzd3yn6-source`
-
-```
 ---
 
-also, from this commit:[079edf9]( https://github.com/NixOS/nixpkgs/commit/079edf9c81f93606f47cef5fd3aec17afd39209a)
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/317259
+GitHub: https://github.com/NixOS/nixpkgs/pull/317260
+base-commit: a2e77d0beadd25725a6e85aca1425b1de47ba92a

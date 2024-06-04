@@ -1,49 +1,87 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buffer: init at 0.9.2
-Date: Tue, 04 Jun 2024 18:25:18 +0000
-Message-ID: <317262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buffer: init at 0.9.2
+Date: Tue, 04 Jun 2024 18:25:19 +0000
+Message-ID: <317262.patch.b0ed5ce2fc88@nixpkgs.nixlore.dev>
+In-Reply-To: <317262@nixpkgs.nixlore.dev>
+References: <317262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317262/commits/b0ed5ce2fc88c3482288eaf54fbb288ed486c220
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [Buffer](https://gitlab.gnome.org/cheywood/buffer), a simple text editor for transient text.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bu/buffer/package.nix | 62 ++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/bu/buffer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317262
-base-commit: a73df7dc951cdc1dd7060340a524f0124cec4986
+diff --git a/pkgs/by-name/bu/buffer/package.nix b/pkgs/by-name/bu/buffer/package.nix
+new file mode 100644
+index 000000000000..54b017d1baad
+--- /dev/null
++++ b/pkgs/by-name/bu/buffer/package.nix
+@@ -0,0 +1,62 @@
++{ lib
++, desktop-file-utils
++, fetchFromGitLab
++, gobject-introspection
++, gtk4
++, gtksourceview5
++, libadwaita
++, libspelling
++, meson
++, ninja
++, pkg-config
++, python3
++, stdenv
++, wrapGAppsHook4
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "buffer";
++  version = "0.9.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "cheywood";
++    repo = "buffer";
++    rev = finalAttrs.version;
++    hash = "sha256-EIyaFL2AEez8FIErL8+x7QNHnCYxj4mOuz7E+Svvh5I=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    gtksourceview5
++    libadwaita
++    libspelling
++    (python3.withPackages (ps: with ps; [
++      pygobject3
++    ]))
++  ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PYTHONPATH : "$out/${python3.sitePackages}"
++    )
++  '';
++
++  meta = with lib; {
++    description = "Minimal editing space for all those things that don't need keeping";
++    homepage = "https://gitlab.gnome.org/cheywood/buffer";
++    license = licenses.gpl3Plus;
++    mainProgram = "buffer";
++    maintainers = with maintainers; [ michaelgrahamevans ];
++    platforms = platforms.linux;
++  };
++})

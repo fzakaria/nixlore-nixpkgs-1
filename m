@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: remove myself (ma27) from maintainer team
-Date: Tue, 04 Jun 2024 15:11:18 +0000
-Message-ID: <317203.c2147785344@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jun 2024 15:11:55 +0000
+Message-ID: <317203.c2147786731@nixpkgs.nixlore.dev>
 In-Reply-To: <317203@nixpkgs.nixlore.dev>
 References: <317203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317203#issuecomment-2147785344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317203#issuecomment-2147786731
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

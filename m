@@ -1,17 +1,20 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: remove max-niederman as maintainer
-Date: Tue, 04 Jun 2024 11:50:06 +0000
-Message-ID: <317163.c2147335152@nixpkgs.nixlore.dev>
-In-Reply-To: <317163@nixpkgs.nixlore.dev>
-References: <317163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.forbiddenfruit: refactor and remove nose
+Date: Tue, 04 Jun 2024 11:50:27 +0000
+Message-ID: <317170.c2147335927@nixpkgs.nixlore.dev>
+In-Reply-To: <317170@nixpkgs.nixlore.dev>
+References: <317170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317163#issuecomment-2147335152
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317170#issuecomment-2147335927
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> P.S.: is theem merely not maintaining this package, or it is something more general?
+Result of `nixpkgs-review pr 317170` at c24370a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-He init'ed the package over 2 years ago. I have been sole maintainer since. Its mainly that he gets auto-added as a reviewer every time I make a PR which is really annoying.
+  2 packages built successfully:
+
+- python311Packages.forbiddenfruit
+- python312Packages.forbiddenfruit

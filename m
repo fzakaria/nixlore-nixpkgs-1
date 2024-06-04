@@ -1,29 +1,29 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.k5test: works on darwin
-Date: Tue, 04 Jun 2024 07:12:16 +0000
-Message-ID: <317126.patch.f6151e190484@nixpkgs.nixlore.dev>
-In-Reply-To: <317126@nixpkgs.nixlore.dev>
-References: <317126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-generativeai: 0.5.4 -> 0.6.0
+Date: Tue, 04 Jun 2024 07:16:15 +0000
+Message-ID: <317118.c2146782577@nixpkgs.nixlore.dev>
+In-Reply-To: <317118@nixpkgs.nixlore.dev>
+References: <317118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317126/commits/f6151e190484740a4124205a11fe655c3e0ce6c9
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317118#issuecomment-2146782577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/k5test/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 317118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/k5test/default.nix b/pkgs/development/python-modules/k5test/default.nix
-index 3a6c340e00a7..a7366d3851fb 100644
---- a/pkgs/development/python-modules/k5test/default.nix
-+++ b/pkgs/development/python-modules/k5test/default.nix
-@@ -44,6 +44,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/pythongssapi/k5test/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
--    broken = stdenv.isDarwin;
-   };
- }
+  11 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python312Packages.google-generativeai
+- python312Packages.google-generativeai.dist

@@ -1,51 +1,31 @@
-From: "rutrum" <rutrum@users.noreply.github.com>
+From: "Rutrum" <dave@rutrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add nvidia-ctk with nvidia-container-toolkit
-Date: Tue, 04 Jun 2024 13:59:48 +0000
-Message-ID: <317199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add nvidia-ctk with nvidia-container-toolkit
+Date: Tue, 04 Jun 2024 13:59:49 +0000
+Message-ID: <317199.patch.499c8c27aa1d@nixpkgs.nixlore.dev>
+In-Reply-To: <317199@nixpkgs.nixlore.dev>
+References: <317199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317199/commits/499c8c27aa1d4d792730198569b0bff6ea62258f
 X-GitHub-Login: rutrum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I think this is a bug fix. The nixos option hardware.nvidia-container-toolkit.mount-nvidia-executables states that nvidia-ctk would be added, but it is not. I believe this adds it.
-
-Sorry this is my second attempt at a pull request because I was unsure how to change the upstream branch and squash commits.  Thanks for your patience.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/hardware/nvidia-container-toolkit/default.nix      | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317199
-base-commit: 6bb530428820eb24e99e901fb8180208742be183
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+index bd12667a5647..2f91ad97e0b8 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+@@ -94,6 +94,8 @@
+            containerPath = "/usr/bin/nvidia-debugdump"; }
+          { hostPath = lib.getExe' nvidia-driver "nvidia-powerd";
+            containerPath = "/usr/bin/nvidia-powerd"; }
++         { hostPath = lib.getExe' nvidia-driver "nvidia-ctk";
++           containerPath = "/usr/bin/nvidia-ctk"; }
+          { hostPath = lib.getExe' nvidia-driver "nvidia-smi";
+            containerPath = "/usr/bin/nvidia-smi"; }])
+       # nvidia-docker 1.0 uses /usr/local/nvidia/lib{,64}

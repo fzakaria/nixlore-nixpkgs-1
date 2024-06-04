@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oapi-codegen: 2.1.0 -> 2.3.0
-Date: Tue, 04 Jun 2024 14:43:20 +0000
-Message-ID: <317209.patch.7bc8a84e9b95@nixpkgs.nixlore.dev>
-In-Reply-To: <317209@nixpkgs.nixlore.dev>
-References: <317209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-x11: minor cleanups, don't require gtk2 input when it is disabled
+Date: Tue, 04 Jun 2024 14:44:22 +0000
+Message-ID: <317187.rc1626148589@nixpkgs.nixlore.dev>
+In-Reply-To: <317187.patch.068dda7325ad@nixpkgs.nixlore.dev>
+References: <317187@nixpkgs.nixlore.dev> <317187.patch.068dda7325ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317209/commits/7bc8a84e9b95b8975f9effaaba751cee743db3d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317187#discussion_r1626148589
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/oapi-codegen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+> @@ -104,19 +116,17 @@ stdenv.mkDerivation {
+>  
+>    nativeBuildInputs = [ pkg-config m4 addOpenGLRunpath ];
+>  
+> -  buildInputs = [ jansson libXv libXrandr libXext libXxf86vm libvdpau nvidia_x11 gtk2 dbus ]
+> +  buildInputs = [ jansson libXv libXrandr libXext libXxf86vm libvdpau nvidia_x11 dbus ]
+> +    ++ lib.optionals withGtk2 [ gtk2 ]
 
-diff --git a/pkgs/tools/networking/oapi-codegen/default.nix b/pkgs/tools/networking/oapi-codegen/default.nix
-index 00be12a82d8c..ffc4aad9e6cd 100644
---- a/pkgs/tools/networking/oapi-codegen/default.nix
-+++ b/pkgs/tools/networking/oapi-codegen/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "oapi-codegen";
--  version = "2.1.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "deepmap";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5Bwe0THxwynuUuw7jI7KBDNC1Q4sHlnWwO2Kx5F/7PA=";
-+    hash = "sha256-Gcl0i3K2ncrxMSLHCPWBleRGdVIVkUo7vcp+tDNpkOw=";
-   } ;
- 
--  vendorHash = "sha256-SqnFfx9bWneVEIyJS8fKe9NNcbPF4wI3qP5QvENqBrI=";
-+  vendorHash = "sha256-urPMLEaisgndbHmS1sGQ07c+VRBdxIz0wseLoSLVWQo=";
- 
-   # Tests use network
-   doCheck = false;
+I think this breaks `nvidia-settings` < [525.53](https://github.com/NVIDIA/nvidia-settings/commit/76b10f1b028cdccfa1b524955d9b8ca719c206c6#diff-3e2513390df543315686d7c85bd901ca9256268970032298815d2f893a9f0685), which is still included with the `legacy_470` nvidia driver. Before that version gtk2 was mandatory for the build.
+
+It could be fixed by changing the default attribute to:
+```nix
+, withGtk2 ? lib.versionOlder nvidia_x11.settingsVersion "525.53"
+```

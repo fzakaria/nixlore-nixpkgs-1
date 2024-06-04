@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig-0.12.0
-Date: Tue, 04 Jun 2024 22:03:33 +0000
-Message-ID: <317055.c2148487424@nixpkgs.nixlore.dev>
-In-Reply-To: <317055@nixpkgs.nixlore.dev>
-References: <317055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl_fm_streamer: init at unstable-2021-06-08
+Date: Tue, 04 Jun 2024 22:29:07 +0000
+Message-ID: <316841.rc1626671788@nixpkgs.nixlore.dev>
+In-Reply-To: <316841.patch.f3f3baf0ed98@nixpkgs.nixlore.dev>
+References: <316841@nixpkgs.nixlore.dev> <316841.patch.f3f3baf0ed98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2148487424
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316841#discussion_r1626671788
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. A similar error happened a short time ago at castxml #311950 #313656.
+> diff --git a/pkgs/by-name/rt/rtl_fm_streamer/package.nix b/pkgs/by-name/rt/rtl_fm_streamer/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    libusb1
+> +    libev
+> +  ];
+> +
+> +  cmakeFlags = lib.optional stdenv.isLinux [
+
+Redundant, since the package is limited to `platforms.linux`?

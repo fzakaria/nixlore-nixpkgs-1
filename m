@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 2.27.2 -> 2.27.4
-Date: Tue, 04 Jun 2024 19:42:31 +0000
-Message-ID: <316683.merged.1717530151@nixpkgs.nixlore.dev>
-In-Reply-To: <316683@nixpkgs.nixlore.dev>
-References: <316683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uuu: 1.5.181 -> 1.5.182
+Date: Tue, 04 Jun 2024 19:43:21 +0000
+Message-ID: <316972.r2097254017@nixpkgs.nixlore.dev>
+In-Reply-To: <316972@nixpkgs.nixlore.dev>
+References: <316972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316683
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316972#pullrequestreview-2097254017
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4de15600c6307e765bbc6f330e7af051a249915c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

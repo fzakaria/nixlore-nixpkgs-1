@@ -1,19 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tile38: 1.32.2 -> 1.33.0
-Date: Tue, 04 Jun 2024 17:52:46 +0000
-Message-ID: <317246.c2148093613@nixpkgs.nixlore.dev>
-In-Reply-To: <317246@nixpkgs.nixlore.dev>
-References: <317246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hdfs: refactor and remove nose
+Date: Tue, 04 Jun 2024 17:53:56 +0000
+Message-ID: <317173.r2097062611@nixpkgs.nixlore.dev>
+In-Reply-To: <317173@nixpkgs.nixlore.dev>
+References: <317173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317246#issuecomment-2148093613
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317173#pullrequestreview-2097062611
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317246` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+diff LGTM
 
-- tile38
+Reviewed-by: samuela <samuela@users.noreply.github.com>

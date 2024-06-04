@@ -1,51 +1,100 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libgit2: 1.7.2 -> 1.8.1; python312Packages.pygit2: 1.14.1 -> 1.15.0
-Date: Tue, 04 Jun 2024 19:19:38 +0000
-Message-ID: <317275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libgit2: 1.7.2 -> 1.8.1
+Date: Tue, 04 Jun 2024 19:19:39 +0000
+Message-ID: <317275.patch.2cc76299592f@nixpkgs.nixlore.dev>
+In-Reply-To: <317275@nixpkgs.nixlore.dev>
+References: <317275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317275/commits/2cc76299592fb976313830db8fd6e7887e492d35
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- 1.7.2 -> 1.8.1
-  - This also replaces the dependency on the abandoned `http-parser` with `llhttp`.
-- fix incorrect recursive structure in tests (tracking issue: #312345)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgit2-glib/default.nix | 10 ++++++++++
+ pkgs/development/libraries/libgit2/default.nix      | 12 ++++++++----
+ 2 files changed, 18 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317275
-base-commit: 637b531dcf843e877ae4c80963ff0117ffb58299
+diff --git a/pkgs/development/libraries/libgit2-glib/default.nix b/pkgs/development/libraries/libgit2-glib/default.nix
+index cd2f10d15782..abf15fdec4d8 100644
+--- a/pkgs/development/libraries/libgit2-glib/default.nix
++++ b/pkgs/development/libraries/libgit2-glib/default.nix
+@@ -13,6 +13,7 @@
+ , libgit2
+ , glib
+ , python3
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,6 +27,15 @@ stdenv.mkDerivation rec {
+     sha256 = "EzHa2oOPTh9ZGyZFnUQSajJd52LcPNJhU6Ma+9/hgZA=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "support-libgit2-1.8.patch";
++      # https://gitlab.gnome.org/GNOME/libgit2-glib/-/merge_requests/40
++      url = "https://gitlab.gnome.org/GNOME/libgit2-glib/-/commit/a76fdf96c3af9ce9d21a3985c4be8a1aa6eea661.patch";
++      hash = "sha256-ysU8pAixyftensfEC9bE0RUFMPMei0jYT26WKN5uOFE=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index 58212e00d89e..6eac8d210817 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -8,7 +8,6 @@
+ , libssh2
+ , openssl
+ , pcre
+-, http-parser
+ , libiconv
+ , Security
+ , staticBuild ? stdenv.hostPlatform.isStatic
+@@ -16,11 +15,14 @@
+ , libgit2-glib
+ , python3Packages
+ , gitstatus
++, llhttp
++, withGssapi ? false
++, krb5
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgit2";
+-  version = "1.7.2";
++  version = "1.8.1";
+   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
+ 
+   outputs = ["lib" "dev" "out"];
+@@ -29,12 +31,13 @@ stdenv.mkDerivation rec {
+     owner = "libgit2";
+     repo = "libgit2";
+     rev = "v${version}";
+-    hash = "sha256-fVPY/byE2/rxmv/bUykcAbmUFMlF3UZogVuTzjOXJUU=";
++    hash = "sha256-J2rCxTecyLbbDdsyBWn9w7r3pbKRMkI9E7RvRgAqBdY=";
+   };
+ 
+   cmakeFlags = [
+     "-DUSE_HTTP_PARSER=system"
+     "-DUSE_SSH=ON"
++    (lib.cmakeBool "USE_GSSAPI" withGssapi)
+     "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
+   ] ++ lib.optionals stdenv.hostPlatform.isWindows [
+     "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
+@@ -44,7 +47,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake python3 pkg-config ];
+ 
+-  buildInputs = [ zlib libssh2 openssl pcre http-parser ]
++  buildInputs = [ zlib libssh2 openssl pcre llhttp ]
++    ++ lib.optional withGssapi krb5
+     ++ lib.optional stdenv.isDarwin Security;
+ 
+   propagatedBuildInputs = lib.optional (!stdenv.isLinux) libiconv;

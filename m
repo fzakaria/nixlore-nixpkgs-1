@@ -1,31 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-small: fix eval
-Date: Tue, 04 Jun 2024 11:52:54 +0000
-Message-ID: <317172.patch.f3ad1f293781@nixpkgs.nixlore.dev>
-In-Reply-To: <317172@nixpkgs.nixlore.dev>
-References: <317172@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: radicale
+Date: Tue, 04 Jun 2024 11:53:45 +0000
+Message-ID: <317147.c2147343125@nixpkgs.nixlore.dev>
+In-Reply-To: <317147@nixpkgs.nixlore.dev>
+References: <317147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317172/commits/f3ad1f2937812fdd45b9e17b38c677bc0ac781c5
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317147#issuecomment-2147343125
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release-small.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index b87a58f5eee8..98e36b0669e7 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -124,7 +124,7 @@ in rec {
-         "nixos.tests.firewall"
-         "nixos.tests.ipv6"
-         "nixos.tests.login"
--        "nixos.tests.misc.default"
-+        "nixos.tests.misc"
-         "nixos.tests.nat.firewall"
-         "nixos.tests.nat.standalone"
-         "nixos.tests.nfs4.simple"
+Can someone revert https://github.com/NixOS/nixpkgs/pull/316952/commits/c234b47cc71ff528357f0d60d5153432fc4a1a2a for now?

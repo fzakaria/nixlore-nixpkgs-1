@@ -1,25 +1,32 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] authelia: 4.37.5 -> 4.38.8
-Date: Tue, 04 Jun 2024 10:52:54 +0000
-Message-ID: <317164.patch.dd065bd66b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] authelia: postPatch openapi.yml
+Date: Tue, 04 Jun 2024 10:52:55 +0000
+Message-ID: <317164.patch.fd821851a917@nixpkgs.nixlore.dev>
 In-Reply-To: <317164@nixpkgs.nixlore.dev>
 References: <317164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317164/commits/dd065bd66b03f391a3ce29afc28498b0a7071832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317164/commits/fd821851a91712c7fc9eff3782deebc9fdc5e3b5
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/authelia/package-lock.json | 19424 ++++++++++------------
- pkgs/servers/authelia/sources.nix       |     8 +-
- 2 files changed, 8376 insertions(+), 11056 deletions(-)
+ pkgs/servers/authelia/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[nixlore: this patch is 1008389 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/authelia/package-lock.json b/pkgs/servers/authelia/package-lock.json
-diff --git a/pkgs/servers/authelia/sources.nix b/pkgs/servers/authelia/sources.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/dd065bd66b03f391a3ce29afc28498b0a7071832.patch
+diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+index fcde2aea451e..326b72003dc6 100644
+--- a/pkgs/servers/authelia/default.nix
++++ b/pkgs/servers/authelia/default.nix
+@@ -9,7 +9,9 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  ## FIXME: add swagger-ui https://github.com/authelia/authelia/blob/master/cmd/authelia-scripts/cmd/build.go#L148
+   postPatch = ''
++    cp -r api internal/server/public_html
+     cp -r ${web}/share/authelia-web/* internal/server/public_html
+   '';
+ 

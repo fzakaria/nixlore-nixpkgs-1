@@ -1,17 +1,18 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.opentelemetry: fix version
-Date: Tue, 04 Jun 2024 13:32:28 +0000
-Message-ID: <316957.r2096419037@nixpkgs.nixlore.dev>
-In-Reply-To: <316957@nixpkgs.nixlore.dev>
-References: <316957@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zig-0.12.0
+Date: Tue, 04 Jun 2024 13:33:48 +0000
+Message-ID: <317055.c2147551325@nixpkgs.nixlore.dev>
+In-Reply-To: <317055@nixpkgs.nixlore.dev>
+References: <317055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316957#pullrequestreview-2096419037
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2147551325
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Zig uses some LLVM tools and libs, but within the corresponding stdenv.
+AFAICR, gcc+glibc on Linux and a crafted Darwin plus llvm is used on Apple.
 
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+Or anything `darwin.apple_sdk_xyz.callPackage` does.

@@ -1,17 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: radicale
-Date: Tue, 04 Jun 2024 11:10:57 +0000
-Message-ID: <317147.c2147262755@nixpkgs.nixlore.dev>
-In-Reply-To: <317147@nixpkgs.nixlore.dev>
-References: <317147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csound-plugins: init at 1.0.2
+Date: Tue, 04 Jun 2024 11:14:01 +0000
+Message-ID: <317155.rc1625816132@nixpkgs.nixlore.dev>
+In-Reply-To: <317155.r2096080651@nixpkgs.nixlore.dev>
+References: <317155@nixpkgs.nixlore.dev> <317155.r2096080651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317147#issuecomment-2147262755
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317155#discussion_r1625816132
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some projects do this, some don't.
+> diff --git a/pkgs/applications/audio/csound/plugins.nix b/pkgs/applications/audio/csound/plugins.nix
+> @@ -0,0 +1,78 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake, gettext, runCommand
+> +, csound
+> +, libjack2 ? null
 
-I suggest any that do be removed from Nixpkgs. It's unacceptable.
+Never use null as default. It can have nasty consequences.
+
+If you need to control what to include or exclude, use guard flags, like
+
+```suggestion
+, enableLibjack2 ? true
+, libjack2
+```

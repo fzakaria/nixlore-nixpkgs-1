@@ -1,17 +1,21 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: .NET packaging instructions
-Date: Tue, 04 Jun 2024 09:03:34 +0000
-Message-ID: <316293.c2146994010@nixpkgs.nixlore.dev>
-In-Reply-To: <316293@nixpkgs.nixlore.dev>
-References: <316293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
+Date: Tue, 04 Jun 2024 09:50:00 +0000
+Message-ID: <316248.c2147104086@nixpkgs.nixlore.dev>
+In-Reply-To: <316248@nixpkgs.nixlore.dev>
+References: <316248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316293#issuecomment-2146994010
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#issuecomment-2147104086
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> seems like someone else ran into this: #316374
+> I see that you've updated to 0.2.0, does that mean that the aforementioned issue has been dealt with?
 
-Is that actually related? I'm not getting the same error message.
+I have disabled the feature that’s causing the issue for the time-being: https://github.com/NixOS/nixpkgs/commit/39227d2a10f5432aefc509d709928d08fdd36a11
+
+>  If yes, would it be possible to update to the very latest version then?
+
+will do

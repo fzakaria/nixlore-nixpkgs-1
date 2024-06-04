@@ -1,34 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/top-level/make-tarball.nix: avoid hardlinks
-Date: Tue, 04 Jun 2024 06:49:12 +0000
-Message-ID: <317122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/top-level/make-tarball.nix: avoid hardlinks
+Date: Tue, 04 Jun 2024 06:49:13 +0000
+Message-ID: <317122.patch.72e89d74616d@nixpkgs.nixlore.dev>
+In-Reply-To: <317122@nixpkgs.nixlore.dev>
+References: <317122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317122/commits/72e89d74616d06080f897e2fb237c4845c264bf4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context see https://github.com/NixOS/nix/issues/10395 and cross-linked discussions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux and checked that hardlinks were avoided (on a machine with `auto-optimize-store = true`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/make-tarball.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317122
-base-commit: 965839333e9a1a52df62dc59ad9a45a92567e5c9
+diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+index 78b90082547b..2fb6e97a711e 100644
+--- a/pkgs/top-level/make-tarball.nix
++++ b/pkgs/top-level/make-tarball.nix
+@@ -55,6 +55,8 @@ pkgs.releaseTools.sourceTarball {
+     echo "file json-br $packages" >> $out/nix-support/hydra-build-products
+   '';
+ 
++  # --hard-dereference: reproducibility for src if auto-optimise-store = true
++  #   Some context: https://github.com/NixOS/infra/issues/438
+   distPhase = ''
+     mkdir -p $out/tarballs
+     XZ_OPT="-T0" tar \
+@@ -71,6 +73,7 @@ pkgs.releaseTools.sourceTarball {
+       --sort=name \
+       --mtime="@$SOURCE_DATE_EPOCH" \
+       --mode=ug+w \
++      --hard-dereference \
+       $src $(pwd)/{.version-suffix,.git-revision}
+   '';
+ }

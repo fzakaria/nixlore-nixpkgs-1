@@ -1,40 +1,21 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "radicale: 3.2.0 -> 3.2.1"
-Date: Tue, 04 Jun 2024 12:23:27 +0000
-Message-ID: <317178.patch.f47a977a370f@nixpkgs.nixlore.dev>
-In-Reply-To: <317178@nixpkgs.nixlore.dev>
-References: <317178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 475.0.0 -> 478.0.0
+Date: Tue, 04 Jun 2024 12:23:29 +0000
+Message-ID: <317168.c2147403683@nixpkgs.nixlore.dev>
+In-Reply-To: <317168@nixpkgs.nixlore.dev>
+References: <317168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317178/commits/f47a977a370fc3bd6e96a6c9d903ec4db061e5a8
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317168#issuecomment-2147403683
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c234b47cc71ff528357f0d60d5153432fc4a1a2a.
----
- pkgs/by-name/ra/radicale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 317168` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
-index 64d85ea2b939..d3637df36b07 100644
---- a/pkgs/by-name/ra/radicale/package.nix
-+++ b/pkgs/by-name/ra/radicale/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.2.1";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     rev = "v${version}";
--    hash = "sha256-OUwznn71xl8oWkw90fT1NYYZOuD83k+B5zLhygp1VQQ=";
-+    hash = "sha256-RxC8VOfdTXJZiAroDHTKjJqGWu65Z5uyb4WK1LOqubQ=";
-   };
- 
-   postPatch = ''
+  3 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- google-cloud-sdk

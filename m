@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seafile-client: 9.0.5 -> 9.0.6
-Date: Tue, 04 Jun 2024 09:51:14 +0000
-Message-ID: <317156.patch.3da795b0b507@nixpkgs.nixlore.dev>
-In-Reply-To: <317156@nixpkgs.nixlore.dev>
-References: <317156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.30.1 -> 1.30.2
+Date: Tue, 04 Jun 2024 09:52:26 +0000
+Message-ID: <317113.c2147109066@nixpkgs.nixlore.dev>
+In-Reply-To: <317113@nixpkgs.nixlore.dev>
+References: <317113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317156/commits/3da795b0b507d9cfdb4cb7fe714964775436604a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317113#issuecomment-2147109066
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seafile-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 317113` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 8dbecdd50aa3..0a133bb49e5e 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seafile-client";
--  version = "9.0.5";
-+  version = "9.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-client";
-     rev = "v${version}";
--    sha256 = "sha256-fAPEtULab3Ug4gRCS+Eigp48JkORi7tvic2vp5jaw44=";
-+    sha256 = "sha256-JjicVgDqiuIuVn7swbVekqQ+3Ly64Nd7qKu5UymTEYE=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages built:
+
+- cri-o
+- cri-o-unwrapped
+- cri-o-unwrapped.man
+- cri-o.man

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-checker: 0.1.18 -> 0.1.19
-Date: Tue, 04 Jun 2024 20:45:43 +0000
-Message-ID: <317216.merged.1717533943@nixpkgs.nixlore.dev>
-In-Reply-To: <317216@nixpkgs.nixlore.dev>
-References: <317216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_470: 470.239.06 -> 470.256.02
+Date: Tue, 04 Jun 2024 20:46:17 +0000
+Message-ID: <317207.r2097357051@nixpkgs.nixlore.dev>
+In-Reply-To: <317207@nixpkgs.nixlore.dev>
+References: <317207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317207#pullrequestreview-2097357051
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed83d0241a139e5ab4547b3f10a80afb688f2491.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

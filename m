@@ -1,55 +1,67 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cgit: handle list setting type
-Date: Tue, 04 Jun 2024 20:36:17 +0000
-Message-ID: <317293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cgit: handle list setting type
+Date: Tue, 04 Jun 2024 20:36:18 +0000
+Message-ID: <317293.patch.e0f173425a3b@nixpkgs.nixlore.dev>
+In-Reply-To: <317293@nixpkgs.nixlore.dev>
+References: <317293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317293/commits/e0f173425a3bbf02eb6c3568a6ab03f92521883a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 The cgitrc file allows list of values to be set for some keys as
 multiple definition lines.
 
 This allows setting multiple "css" files to include or multiple
 "readme" branch and file lookup paths to be set.
-
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ nixos/modules/services/networking/cgit.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317293
-base-commit: f0634be7910747dfc933d4c763a7515e7f91edb8
+diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+index de8128ed5a59..eae64029dc95 100644
+--- a/nixos/modules/services/networking/cgit.nix
++++ b/nixos/modules/services/networking/cgit.nix
+@@ -6,6 +6,7 @@ let
+   cfgs = config.services.cgit;
+ 
+   settingType = with types; oneOf [ bool int str ];
++  repeatedSettingType = with types; oneOf [ settingType (listOf settingType) ];
+ 
+   genAttrs' = names: f: listToAttrs (map f names);
+ 
+@@ -44,12 +45,20 @@ let
+       toString value
+   }";
+ 
++  # list value as multiple lines (for "readme" for example)
++  cgitrcEntry = name: value:
++    if isList value then
++      map (cgitrcLine name) value
++    else
++      [ (cgitrcLine name value) ];
++
+   mkCgitrc = cfg: pkgs.writeText "cgitrc" ''
+     # global settings
+     ${concatStringsSep "\n" (
+-        mapAttrsToList
+-          cgitrcLine
++        flatten (mapAttrsToList
++          cgitrcEntry
+           ({ virtual-root = cfg.nginx.location; } // cfg.settings)
++        )
+       )
+     }
+     ${optionalString (cfg.scanPath != null) (cgitrcLine "scan-path" cfg.scanPath)}
+@@ -125,7 +134,7 @@ in
+ 
+           settings = mkOption {
+             description = "cgit configuration, see cgitrc(5)";
+-            type = types.attrsOf settingType;
++            type = types.attrsOf repeatedSettingType;
+             default = {};
+             example = literalExpression ''
+               {

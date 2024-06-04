@@ -1,74 +1,15 @@
-From: "Antonio Yang" <yanganto@gmail.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] leftwm-theme: init at unstable-2022-12-24
-Date: Tue, 04 Jun 2024 19:29:02 +0000
-Message-ID: <317279.patch.cf36cc3e5430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/6]_Merge_branch_'nixos-master'_of_https://github.com/D?= =?utf-8?q?enperidge-Contrib/=E2=80=A6?=
+Date: Tue, 04 Jun 2024 19:29:03 +0000
+Message-ID: <317279.patch.379460a08494@nixpkgs.nixlore.dev>
 In-Reply-To: <317279@nixpkgs.nixlore.dev>
 References: <317279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317279/commits/cf36cc3e54300c24de8f825b80f0a541b8856753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317279/commits/379460a0849431a093134bb93137db0f2ed3c8ad
 X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../leftwm/leftwm-theme/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix
-
-diff --git a/pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix b/pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix
-new file mode 100644
-index 000000000000..d3b42001f629
---- /dev/null
-+++ b/pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, fetchFromGitHub, rustPlatform, openssl, pkg-config }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "leftwm-theme";
-+  version = "unstable-2022-12-24";
-+
-+  src = fetchFromGitHub {
-+    owner = "leftwm";
-+    repo = pname;
-+    rev = "7f2292f91f31d14a30d49372198c0e7cbe183223";
-+    sha256 = "sha256-tYT1eT7Rbs/6zZcl9eWsOA651dUGoXc7eRtVK8fn610=";
-+  };
-+
-+  cargoSha256 = "sha256-3ZwVmyLvDq2z1FEqNuBlEgJLQ9KwcWj/jRlPNCNjCE4=";
-+
-+  checkFlags = [
-+    # direct writing /tmp
-+    "--skip=models::config::test::test_config_new"
-+    # with network access when testing
-+    "--skip=operations::update::test::test_update_repos"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ];
-+
-+  meta = with lib; {
-+    broken = (stdenv.isLinux && stdenv.isAarch64);
-+    description = "A theme manager for LeftWM";
-+    homepage = "https://github.com/leftwm/leftwm-theme";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ yanganto ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d3715e5c512..afcb43870b16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29844,6 +29844,8 @@ with pkgs;
- 
-   leftwm-config = callPackage ../applications/window-managers/leftwm/leftwm-config { };
- 
-+  leftwm-theme = callPackage ../applications/window-managers/leftwm/leftwm-theme { };
-+
-   levant = callPackage ../applications/networking/cluster/levant { };
- 
-   lwm = callPackage ../applications/window-managers/lwm { };
+[nixlore: commit 379460a0849431a093134bb93137db0f2ed3c8ad is a merge and has no patch of its own.]

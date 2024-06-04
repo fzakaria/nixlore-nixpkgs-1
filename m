@@ -1,44 +1,21 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/open-webui: update options default values
-Date: Tue, 04 Jun 2024 20:00:31 +0000
-Message-ID: <317286.patch.309451127f37@nixpkgs.nixlore.dev>
-In-Reply-To: <317286@nixpkgs.nixlore.dev>
-References: <317286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost-build: build correctly with clang (on FreeBSD)
+Date: Tue, 04 Jun 2024 20:01:01 +0000
+Message-ID: <317214.c2148321346@nixpkgs.nixlore.dev>
+In-Reply-To: <317214@nixpkgs.nixlore.dev>
+References: <317214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317286/commits/309451127f372e35354665063411fbfe6739a965
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317214#issuecomment-2148321346
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/open-webui.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Should be safe to remove the `isDarwin` condition. See:
 
-diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
-index 636e4b7e66f4..a43e819aac80 100644
---- a/nixos/modules/services/misc/open-webui.nix
-+++ b/nixos/modules/services/misc/open-webui.nix
-@@ -24,7 +24,7 @@ in
- 
-       host = lib.mkOption {
-         type = types.str;
--        default = "localhost";
-+        default = "127.0.0.1";
-         example = "0.0.0.0";
-         description = ''
-           The host address which the Open-WebUI server HTTP interface listens to.
-@@ -42,7 +42,11 @@ in
- 
-       environment = lib.mkOption {
-         type = types.attrsOf types.str;
--        default = { };
-+        default = {
-+          SCARF_NO_ANALYTICS = "True";
-+          DO_NOT_TRACK = "True";
-+          ANONYMIZED_TELEMETRY = "False";
-+        };
-         example = ''
-           {
-             OLLAMA_API_BASE_URL = "http://127.0.0.1:11434";
+https://github.com/boostorg/build/blob/efbf6ce59b4023f7adc9be2fc3875d371c7f52c6/src/tools/clang.jam#L5-L6
+
+The `clang` toolset will automatically pick `clang-darwin` on darwin - which is also the same thing that is picked by default without toolset. So, yes that would be a rebuild, so would need to go into staging.
+
+Also note https://github.com/boostorg/build/issues/249

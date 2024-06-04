@@ -1,58 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/34] python312Packages.exceptiongroup: 1.2.0 -> 1.2.1
-Date: Tue, 04 Jun 2024 14:13:01 +0000
-Message-ID: <317202.patch.4f19dfe1b7f2@nixpkgs.nixlore.dev>
-In-Reply-To: <317202@nixpkgs.nixlore.dev>
-References: <317202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] buildPackages.rustc: fix cross
+Date: Tue, 04 Jun 2024 14:13:15 +0000
+Message-ID: <317179.rc1626094952@nixpkgs.nixlore.dev>
+In-Reply-To: <317179.rc1626049925@nixpkgs.nixlore.dev>
+References: <317179@nixpkgs.nixlore.dev> <317179.rc1626049925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317202/commits/4f19dfe1b7f2348564b042e3cbfad8da9121c382
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317179#discussion_r1626094952
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/exceptiongroup/blob/1.2.1/CHANGES.rst
----
- .../python-modules/exceptiongroup/default.nix      | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -139,6 +139,8 @@ in stdenv.mkDerivation (finalAttrs: {
+>      "${setBuild}.llvm-config=${llvmSharedForBuild.dev}/bin/llvm-config"
+>      "${setHost}.llvm-config=${llvmSharedForHost.dev}/bin/llvm-config"
+>      "${setTarget}.llvm-config=${llvmSharedForTarget.dev}/bin/llvm-config"
+> +  ] ++ optionals fastCross [
+> +    "--disable-llvm-bitcode-linker"
 
-diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
-index cb1577e1ed4f..7dc9c78852ea 100644
---- a/pkgs/development/python-modules/exceptiongroup/default.nix
-+++ b/pkgs/development/python-modules/exceptiongroup/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "exceptiongroup";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "exceptiongroup";
-     rev = version;
--    hash = "sha256-iGeaRVJeFAWfJpwr7N4kST7d8YxpX3WgDqQemlR0cLU=";
-+    hash = "sha256-87HmZsbsoV7QPHux50sYsFY2RaIc3627dH3WAwqXfQU=";
-   };
- 
-   nativeBuildInputs = [ flit-scm ];
-@@ -28,16 +28,6 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests =
--    if pythonAtLeast "3.12" then
--      [
--        # https://github.com/agronholm/exceptiongroup/issues/116
--        "test_deep_split"
--        "test_deep_subgroup"
--      ]
--    else
--      null;
--
-   pythonImportsCheck = [ "exceptiongroup" ];
- 
-   meta = with lib; {
+The purpose of fastCross is to only build the standard library, not a whole compiler, for the cross target.  There's therefore no point building a linker (which is only used in some obscure nvidia target anyway as far as I can tell.)

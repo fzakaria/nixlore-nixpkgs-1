@@ -1,30 +1,29 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acousticbrainz-client: remove
-Date: Tue, 04 Jun 2024 09:54:21 +0000
-Message-ID: <316918.rc1625712820@nixpkgs.nixlore.dev>
-In-Reply-To: <316918.patch.db10d610ddb2@nixpkgs.nixlore.dev>
-References: <316918@nixpkgs.nixlore.dev> <316918.patch.db10d610ddb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etebase-server: 0.11.0 -> 0.13.1
+Date: Tue, 04 Jun 2024 09:54:39 +0000
+Message-ID: <316984.rc1625713220@nixpkgs.nixlore.dev>
+In-Reply-To: <316984.patch.3d3f02967bd7@nixpkgs.nixlore.dev>
+References: <316984@nixpkgs.nixlore.dev> <316984.patch.3d3f02967bd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316918#discussion_r1625712820
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316984#discussion_r1625713220
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -55,7 +55,15 @@ let
->    };
->  
->    basePlugins = lib.mapAttrs (_: a: { builtin = true; } // a) (import ./builtin-plugins.nix inputs);
-> -  allPlugins = lib.mapAttrs (n: a: mkPlugin { name = n; } // a) (lib.recursiveUpdate basePlugins pluginOverrides);
-> +  pluginOverrides' = lib.mapAttrs
-> +    (plugName: lib.throwIf
-> +      (basePlugins.${plugName}.deprecated or false)
-> +      "beets evaluation error: Plugin ${plugName} was enabled in pluginOverrides, but it is deprecated. Remove it to fix evaluation."
-
-Hm, maybe also:
+> diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
+> @@ -16,22 +16,27 @@ let
+> [...]
+>    patches = [ ./secret.patch ];
+> 
+>    doCheck = false;
+> 
+>    propagatedBuildInputs = with python.pkgs; [
+>      aiofiles
+> -    django_3
+> +    django
 
 ```suggestion
-      "beets evaluation error: Plugin ${plugName} was enabled in pluginOverrides, but it has been removed. Remove the override to fix evaluation."
+    django_4
 ```

@@ -1,102 +1,55 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "TakWolf" <TakWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.langfuse: init at 2.33.1
-Date: Tue, 04 Jun 2024 08:37:50 +0000
-Message-ID: <317142.patch.e823f8a4b1b7@nixpkgs.nixlore.dev>
-In-Reply-To: <317142@nixpkgs.nixlore.dev>
-References: <317142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ark-pixel-font: dependencies update and fix
+Date: Tue, 04 Jun 2024 08:40:09 +0000
+Message-ID: <317143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317142/commits/e823f8a4b1b7162d3d6da285e35ddf75b3179069
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317143
+X-GitHub-Login: TakWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langfuse/default.nix       | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/langfuse/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-new file mode 100644
-index 000000000000..ba8cb7db308f
---- /dev/null
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  backoff,
-+  httpx,
-+  idna,
-+  langchain,
-+  llama-index,
-+  openai,
-+  packaging,
-+  poetry-core,
-+  pydantic,
-+  pythonRelaxDepsHook,
-+  wrapt,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "langfuse";
-+  version = "2.33.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "langfuse";
-+    repo = "langfuse-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ZPCL3Xle4qEw2pNIcja252meep26W/RbVEk2suzywYI=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+
-+  pythonRelaxDeps = [ "packaging" ];
-+
-+  dependencies = [
-+    backoff
-+    httpx
-+    idna
-+    packaging
-+    pydantic
-+    wrapt
-+  ];
-+
-+  optional-dependencies = {
-+    langchain = [ langchain ];
-+    llama-index = [ llama-index ];
-+    openai = [ openai ];
-+  };
-+
-+  pythonImportsCheck = [ "langfuse" ];
-+
-+  # tests require network access and openai api key
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Instrument your LLM app with decorators or low-level SDK and get detailed tracing/observability";
-+    homepage = "https://github.com/langfuse/langfuse-python";
-+    changelog = "https://github.com/langfuse/langfuse-python/releases/tag/${src.rev}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39101401e482..87bf8f9c06db 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6491,6 +6491,8 @@ self: super: with self; {
- 
-   langdetect = callPackage ../development/python-modules/langdetect { };
- 
-+  langfuse = callPackage ../development/python-modules/langfuse { };
-+
-   langid = callPackage ../development/python-modules/langid { };
- 
-   langsmith = callPackage ../development/python-modules/langsmith { };
+I am the original maintainer of these python packages.
+They are dependencies of https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ar/ark-pixel-font
+The config of these packages seems to have some issues, and I have tried to fix them.
+But I am not a user of NixOS, I'm not sure if I do the right thing.
+These packages require testing and review.
+
+Related to https://github.com/TakWolf/ark-pixel-font/issues/35
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317143
+base-commit: d5e54be8e5ef918f53284267be3f43e444fef436

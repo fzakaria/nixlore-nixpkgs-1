@@ -1,32 +1,27 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] authelia: postPatch openapi.yml
-Date: Tue, 04 Jun 2024 10:52:55 +0000
-Message-ID: <317164.patch.fd821851a917@nixpkgs.nixlore.dev>
-In-Reply-To: <317164@nixpkgs.nixlore.dev>
-References: <317164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/make-tarball.nix: avoid hardlinks
+Date: Tue, 04 Jun 2024 10:56:16 +0000
+Message-ID: <317122.rc1625796073@nixpkgs.nixlore.dev>
+In-Reply-To: <317122.patch.72e89d74616d@nixpkgs.nixlore.dev>
+References: <317122@nixpkgs.nixlore.dev> <317122.patch.72e89d74616d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317164/commits/fd821851a91712c7fc9eff3782deebc9fdc5e3b5
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317122#discussion_r1625796073
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/authelia/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+> @@ -55,6 +55,8 @@ pkgs.releaseTools.sourceTarball {
+>      echo "file json-br $packages" >> $out/nix-support/hydra-build-products
+>    '';
+>  
+> +  # --hard-dereference: reproducibility for src if auto-optimise-store = true
+> +  #   Some context: https://github.com/NixOS/nix/issues/10395
 
-diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
-index fcde2aea451e..326b72003dc6 100644
---- a/pkgs/servers/authelia/default.nix
-+++ b/pkgs/servers/authelia/default.nix
-@@ -9,7 +9,9 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  ## FIXME: add swagger-ui https://github.com/authelia/authelia/blob/master/cmd/authelia-scripts/cmd/build.go#L148
-   postPatch = ''
-+    cp -r api internal/server/public_html
-     cp -r ${web}/share/authelia-web/* internal/server/public_html
-   '';
- 
+```suggestion
+  #   Some context: https://github.com/NixOS/infra/issues/438
+```
+
+That gives better context imo (https://github.com/NixOS/infra/issues/438)

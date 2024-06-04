@@ -1,27 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syslinux: Use Nixpkgs' gnu-efi
-Date: Tue, 04 Jun 2024 20:29:17 +0000
-Message-ID: <317030.rc1626568520@nixpkgs.nixlore.dev>
-In-Reply-To: <317030.rc1625891331@nixpkgs.nixlore.dev>
-References: <317030@nixpkgs.nixlore.dev> <317030.rc1625891331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 2.2.2 -> 2.3.0
+Date: Tue, 04 Jun 2024 20:36:17 +0000
+Message-ID: <316925.merged.1717533377@nixpkgs.nixlore.dev>
+In-Reply-To: <316925@nixpkgs.nixlore.dev>
+References: <316925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317030#discussion_r1626568520
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316925
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-> @@ -16,11 +18,10 @@ stdenv.mkDerivation {
-> [...]
->    # This is syslinux-6.04-pre3^1; syslinux-6.04-pre3 fails to run.
->    # Same issue here https://www.syslinux.org/archives/2019-February/026330.html
-> -  src = fetchgit {
-> -    url = "https://repo.or.cz/syslinux";
-> -    rev = "b40487005223a78c3bb4c300ef6c436b3f6ec1f7";
-> -    sha256 = "sha256-GqvRTr9mA2yRD0G0CF11x1X0jCgqV4Mh+tvE0/0yjqk=";
-> -    fetchSubmodules = true;
-> +  src = fetchFromRepoOrCz {
-
-It also uses a zip instead of git.
+Merged into master as e710ea9931fde8df31b9242c20ecf2730110cc0e.

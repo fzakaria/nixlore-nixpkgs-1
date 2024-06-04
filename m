@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hterm: init at 0.8.9
-Date: Tue, 04 Jun 2024 01:59:21 +0000
-Message-ID: <315966.r2095144762@nixpkgs.nixlore.dev>
-In-Reply-To: <315966@nixpkgs.nixlore.dev>
-References: <315966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_groovy_3.0.11_=E2=86=92_4.0.21?=
+Date: Tue, 04 Jun 2024 03:26:37 +0000
+Message-ID: <315801.closed.1717471597@nixpkgs.nixlore.dev>
+In-Reply-To: <315801@nixpkgs.nixlore.dev>
+References: <315801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315966#pullrequestreview-2095144762
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315801
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed.

@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnome.gdm_46.0_=E2=86=92_46.2?=
-Date: Tue, 04 Jun 2024 07:37:08 +0000
-Message-ID: <316969.closed.1717486628@nixpkgs.nixlore.dev>
-In-Reply-To: <316969@nixpkgs.nixlore.dev>
-References: <316969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc/languages-frameworks/python: update
+Date: Tue, 04 Jun 2024 07:43:53 +0000
+Message-ID: <316591.rc1625517644@nixpkgs.nixlore.dev>
+In-Reply-To: <316591.rc1623385563@nixpkgs.nixlore.dev>
+References: <316591@nixpkgs.nixlore.dev> <316591.rc1623385563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316969
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316591#discussion_r1625517644
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1929,16 +1931,15 @@ Both are also exported in `nix-shell`.
+> [...]
+>  Source distributions (`sdist`) often include test files, but not always.
+>  
+> -By default the command `python setup.py test` is run as part of the
+> -[`checkPhase`](#ssec-check-phase), but often it is necessary to pass a custom [`checkPhase`](#ssec-check-phase). An
+> -example of such a situation is when `py.test` is used.
+> +Previously, by default the command `python setup.py test` is run as part of the
+> +[`checkPhase`](#ssec-check-phase), but now it is necessary to pass a custom [`checkPhase`](#ssec-check-phase).
+> +In almost all cases, `pytestCheckHook` is used.
+
+Oh right, that is depended on the format :facepalm:

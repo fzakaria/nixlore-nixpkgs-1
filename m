@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] doc: fix make-disk-image.nix example
-Date: Tue, 04 Jun 2024 20:48:39 +0000
-Message-ID: <317297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix make-disk-image.nix example
+Date: Tue, 04 Jun 2024 20:48:40 +0000
+Message-ID: <317274.c2148391976@nixpkgs.nixlore.dev>
+In-Reply-To: <317274@nixpkgs.nixlore.dev>
+References: <317274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317274#issuecomment-2148391976
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #317274.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317297
-base-commit: a2e1d0414259a144ebdc048408a807e69e0565af
+Successfully created backport PR for `release-23.11`:
+- #317297

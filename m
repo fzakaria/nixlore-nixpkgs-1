@@ -1,23 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] erlang: limited upkeep
-Date: Tue, 04 Jun 2024 23:02:45 +0000
-Message-ID: <317311.rc1626728661@nixpkgs.nixlore.dev>
-In-Reply-To: <317311.rc1626686088@nixpkgs.nixlore.dev>
-References: <317311@nixpkgs.nixlore.dev> <317311.rc1626686088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastembed: 0.2.2 -> 0.2.7; fixups
+Date: Tue, 04 Jun 2024 23:04:59 +0000
+Message-ID: <317315.c2148554164@nixpkgs.nixlore.dev>
+In-Reply-To: <317315@nixpkgs.nixlore.dev>
+References: <317315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317311#discussion_r1626728661
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317315#issuecomment-2148554164
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-> @@ -93,7 +93,7 @@ in
->    # appropriate Erlang/OTP version.
->    packages = {
->      erlang = self.packages.${self.latestVersion};
-> -
-> +    erlang_27 = self.packagesWith self.interpreters.erlang_27;
+Result of `nixpkgs-review pr 317315` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just updated `lfe` and seems to build fine.
+  4 packages built:
+
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist

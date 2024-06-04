@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-gadget: 0.28.1 -> 0.29.0
-Date: Tue, 04 Jun 2024 04:21:45 +0000
-Message-ID: <317096.patch.ccb9910f4bdb@nixpkgs.nixlore.dev>
-In-Reply-To: <317096@nixpkgs.nixlore.dev>
-References: <317096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] protege: init at 5.6.4
+Date: Tue, 04 Jun 2024 04:37:49 +0000
+Message-ID: <317097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317096/commits/ccb9910f4bdbd7db49a6fd8cbc2bc17114d841ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317097
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubectl-gadget/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #316647.
 
-diff --git a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-index 19f4fb2fe228..9d8a76335b54 100644
---- a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-+++ b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-gadget";
--  version = "0.28.1";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "inspektor-gadget";
-     repo = "inspektor-gadget";
-     rev = "v${version}";
--    hash = "sha256-+eysHATyAdCN6HVPN2bgc/ICo+XXaef0H0UDW2xCcjc=";
-+    hash = "sha256-5lXM7SuQvjQYWWbtRVJrdYBRbHFs1Ha9hQLDweaTKQ4=";
-   };
- 
--  vendorHash = "sha256-0XByai7fEnkmEEkH1koVM1+z3UNFLbsUCK3sP4KBe+A=";
-+  vendorHash = "sha256-Fc3WLeEqH2CK6b4jWqcxCBYl2ST6scjjNA1/Rl3Go1o=";
- 
-   CGO_ENABLED = 0;
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317097
+base-commit: 4f6b97a61e7137810f82aa40b7a057d96d615e4c

@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: dev-2024-05 -> dev-2024-06
-Date: Tue, 04 Jun 2024 18:38:05 +0000
-Message-ID: <317232.merged.1717526285@nixpkgs.nixlore.dev>
-In-Reply-To: <317232@nixpkgs.nixlore.dev>
-References: <317232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost-build: build correctly with clang (on FreeBSD)
+Date: Tue, 04 Jun 2024 18:38:47 +0000
+Message-ID: <317214.c2148172258@nixpkgs.nixlore.dev>
+In-Reply-To: <317214@nixpkgs.nixlore.dev>
+References: <317214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317232
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317214#issuecomment-2148172258
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52a6b383fc60d6e75ee31457fd48b5a9495e5ba7.
+I'm curious how this worked on Darwin without this patch, seeing as this seems to trigger a mass rebuild. Does the darwin stdenv contain some hack to alias gcc to clang?

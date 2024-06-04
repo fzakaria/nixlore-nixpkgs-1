@@ -1,97 +1,48 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] dwarf-fortress: wrapper: fix Darwin compatibility
-Date: Tue, 04 Jun 2024 06:25:34 +0000
-Message-ID: <317116.patch.b0cf365258c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] dwarf-fortress: darwin libs
+Date: Tue, 04 Jun 2024 06:25:35 +0000
+Message-ID: <317116.patch.bcde7a9d681a@nixpkgs.nixlore.dev>
 In-Reply-To: <317116@nixpkgs.nixlore.dev>
 References: <317116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116/commits/b0cf365258c849cb8823db8bacff6d87ece898ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116/commits/bcde7a9d681a44873272fa3edb1ccd598621ef88
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wrapper/dwarf-fortress-init.in            | 49 +++++++++++++------
- 1 file changed, 33 insertions(+), 16 deletions(-)
+ pkgs/games/dwarf-fortress/game.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
-index 61b1b4da6168..1c739a1afbbf 100644
---- a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
-+++ b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
-@@ -4,18 +4,6 @@ shopt -s extglob
+diff --git a/pkgs/games/dwarf-fortress/game.nix b/pkgs/games/dwarf-fortress/game.nix
+index 80d3056aae95..42b68356020f 100644
+--- a/pkgs/games/dwarf-fortress/game.nix
++++ b/pkgs/games/dwarf-fortress/game.nix
+@@ -2,6 +2,8 @@
+ , lib
+ , fetchurl
+ , SDL
++, SDL_image
++, SDL_ttf
+ , SDL2
+ , SDL2_image
+ , SDL2_mixer
+@@ -119,7 +121,7 @@ stdenv.mkDerivation {
+     [ -f $out/run_df ] && chmod +x $out/run_df
  
- export NIXPKGS_DF_ENV="@env@"
+     # We don't need any of these since they will just break autoPatchelf on <version 50.
+-    [ -d $out/libs ] && rm -rf $out/libs/*.so $out/libs/*.so.* $out/libs/*.dylib $out/libs/*.framework
++    [ -d $out/libs ] && rm -rf $out/libs/*.so $out/libs/*.so.* $out/libs/*.dylib
  
--if [[ -v DF_DIR ]] && [ -n "$DF_DIR" ] && { [[ ! -v NIXPKGS_DF_HOME ]] || [ -z "$NIXPKGS_DF_HOME" ]; }; then
--  # Compatibility for users that were using DF_DIR, since the dfhack script clobbers this variable.
--  export NIXPKGS_DF_HOME="$DF_DIR"
--fi
--
--if [[ ! -v NIXPKGS_DF_HOME ]] || [ -z "$NIXPKGS_DF_HOME" ]; then
--  export NIXPKGS_DF_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/df_linux"
--fi
--
--# Compatibility.
--export DF_DIR="$NIXPKGS_DF_HOME"
--
- ### BEGIN: Default DF options
- declare -A _NIXPKGS_DF_OPTS
- _NIXPKGS_DF_OPTS[fmod]=0    # Don't use fmod by default.
-@@ -131,6 +119,30 @@ go() {
-   exit 1
- }
+     # Store the original hash
+     md5sum $exe | awk '{ print $1 }' > $out/hash.md5.orig
+@@ -132,6 +134,7 @@ stdenv.mkDerivation {
  
-+os_name="$(@uname@)"
-+os_rev="$(@uname@ -r)"
-+
-+if [ "$os_name" == Linux ]; then
-+  df_dir="df_linux"
-+elif [ "$os_name" == Darwin ]; then
-+  df_dir="df_osx"
-+else
-+  log "Unknown platform: $os_name"
-+  exit 1
-+fi
-+
-+if [[ -v DF_DIR ]] && [ -n "$DF_DIR" ] && { [[ ! -v NIXPKGS_DF_HOME ]] || [ -z "$NIXPKGS_DF_HOME" ]; }; then
-+  # Compatibility for users that were using DF_DIR, since the dfhack script clobbers this variable.
-+  export NIXPKGS_DF_HOME="$DF_DIR"
-+fi
-+
-+if [[ ! -v NIXPKGS_DF_HOME ]] || [ -z "$NIXPKGS_DF_HOME" ]; then
-+  export NIXPKGS_DF_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/$df_dir"
-+fi
-+
-+# Compatibility.
-+export DF_DIR="$NIXPKGS_DF_HOME"
-+
- @mkdir@ -p "$NIXPKGS_DF_HOME"
+     ln -s ${getLib ncurses}/lib/libncurses.dylib $out/libs
+     ln -s ${getLib gcc.cc}/lib/libstdc++.6.dylib $out/libs
++    ln -s ${getLib gcc.cc}/lib/libgcc_s.1.dylib $out/libs
+     ln -s ${getLib fmodex}/lib/libfmodex.dylib $out/libs
  
- @cat@ <<EOF >&2
-@@ -156,7 +168,7 @@ EOF
- cd "$NIXPKGS_DF_ENV"
- 
- # All potential important files in DF 50 and below.
--for path in dwarfort *.so libs raw data/init/* data/!(init|index|announcement); do
-+for path in dwarfort dwarfort.exe df *.so libs raw data/init/* data/!(init|index|announcement); do
-   force_delete=0
-   if [[ "$path" == libfmod*.so* ]] && [ "${_NIXPKGS_DF_OPTS[fmod]}" -eq 0 ]; then
-     force_delete=1
-@@ -175,7 +187,12 @@ for path in index announcement help dipscript; do
- done
- 
- # Handle library paths on Darwin.
--if [ "$(@uname@)" == Darwin ]; then
--  export DYLD_LIBRARY_PATH="$NIXPKGS_DF_ENV/libs"
--  export DYLD_FRAMEWORK_PATH="$NIXPKGS_DF_ENV/libs"
-+if [ "$os_name" == Darwin ]; then
-+  if [ "${os_rev%%.*}" -ge 11 ]; then
-+    export DYLD_LIBRARY_PATH="$NIXPKGS_DF_ENV/libs"
-+    export DYLD_FRAMEWORK_PATH="$NIXPKGS_DF_ENV/libs"
-+  else
-+    export DYLD_FALLBACK_LIBRARY_PATH="$NIXPKGS_DF_ENV/libs"
-+    export DYLD_FALLBACK_FRAMEWORK_PATH="$NIXPKGS_DF_ENV/libs"
-+  fi
- fi
+     install_name_tool \

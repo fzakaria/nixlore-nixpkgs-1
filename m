@@ -1,31 +1,35 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] dwarf-fortress: remove unused dependencies
-Date: Tue, 04 Jun 2024 06:25:36 +0000
-Message-ID: <317116.patch.37cd3a3f20ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] dfhack: 50.13-r2.1 -> 50.13-r3
+Date: Tue, 04 Jun 2024 06:25:37 +0000
+Message-ID: <317116.patch.12789d65591d@nixpkgs.nixlore.dev>
 In-Reply-To: <317116@nixpkgs.nixlore.dev>
 References: <317116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116/commits/37cd3a3f20ffba3666b3dba31a8efb01b1e24c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116/commits/12789d65591dbb7d73fe6f07b55fbb64cb392baa
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/game.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/games/dwarf-fortress/dfhack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/game.nix b/pkgs/games/dwarf-fortress/game.nix
-index 42b68356020f..95a4ff06e570 100644
---- a/pkgs/games/dwarf-fortress/game.nix
-+++ b/pkgs/games/dwarf-fortress/game.nix
-@@ -2,8 +2,6 @@
- , lib
- , fetchurl
- , SDL
--, SDL_image
--, SDL_ttf
- , SDL2
- , SDL2_image
- , SDL2_mixer
+diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+index 31cc277e770c..cb0e1e529637 100644
+--- a/pkgs/games/dwarf-fortress/dfhack/default.nix
++++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
+@@ -90,9 +90,9 @@ let
+       xmlRev = "980b1af13acc31660dce632f913c968f52e2b275";
+     };
+     "50.13" = {
+-      dfHackRelease = "50.13-r2.1";
+-      hash = "sha256-IcjDDZX9YSLzympNc++1Xl85cK/0ASVDvzeNaebYNTQ=";
+-      xmlRev = "c5debb15f696c3d1cb3706e2eb201eccef64f61a";
++      dfHackRelease = "50.13-r3";
++      hash = "sha256-WbkJ8HmLT5GdZgDmcuFh+1uzhloKM9um0b9YO//uR7Y=";
++      xmlRev = "f0530a22149606596e97e3e17d941df3aafe29b9";
+     };
+   };
+ 

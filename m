@@ -1,47 +1,106 @@
-From: "giang-nghg" <giang-nghg@users.noreply.github.com>
+From: "Zach Nguyen" <zach@dataxight.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.dxpy: init at 0.379.0
-Date: Tue, 04 Jun 2024 07:19:18 +0000
-Message-ID: <317131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.dxpy: init at 0.377.0
+Date: Tue, 04 Jun 2024 07:19:19 +0000
+Message-ID: <317131.patch.203ddb370300@nixpkgs.nixlore.dev>
+In-Reply-To: <317131@nixpkgs.nixlore.dev>
+References: <317131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317131/commits/203ddb3703006e848ceca837954fa10edd411ffb
 X-GitHub-Login: giang-nghg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dxpy/default.nix           | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dxpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317131
-base-commit: 916beee55052baca0adfba56088cd4585d5a3a4e
+diff --git a/pkgs/development/python-modules/dxpy/default.nix b/pkgs/development/python-modules/dxpy/default.nix
+new file mode 100644
+index 000000000000..90c227497299
+--- /dev/null
++++ b/pkgs/development/python-modules/dxpy/default.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchPypi,
++
++  # runtime dependencies
++  certifi,
++  urllib3,
++  python-dateutil,
++  websocket-client,
++  argcomplete,
++  psutil,
++
++  # optional dependencies
++  xattr,
++}:
++
++let
++  urllib3_210 = urllib3.overrideAttrs (
++    { pname, ... }:
++    rec {
++      inherit pname;
++      version = "2.1.0";
++      src = fetchPypi {
++        inherit pname version;
++        hash = "sha256-33qor7AUj6eEiOeJmyxZtfT/z6gubFTMud03wde1LVQ=";
++      };
++    }
++  );
++in
++buildPythonPackage rec {
++  pname = "dxpy";
++  version = "0.379.0";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Cc8eQYvg/JHdI+6RboPqzR9fO6qJckhPcT4c1O0IH/E=";
++  };
++
++  dependencies = [
++    certifi
++    urllib3_210
++    python-dateutil
++    websocket-client
++    argcomplete
++    psutil
++  ];
++
++  passthru.optional-dependencies = [ xattr ];
++
++  # Tests require pandas 1.3.5, which requires too much compilation effort (in Nix).
++  doCheck = false;
++
++  pythonImportChecks = [ "dxpy" ];
++
++  meta = {
++    changelog = "https://github.com/dnanexus/dx-toolkit/blob/v0.379.0/CHANGELOG.md";
++    description = "DNAnexus Platform API bindings";
++    homepage = "https://github.com/dnanexus/dx-toolkit/tree/v0.379.0/src/python";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ giang ];
++    mainProgram = "dx";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41059f238981..6a5933bd40ba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4577,6 +4577,8 @@ self: super: with self; {
+ 
+   dwdwfsapi = callPackage ../development/python-modules/dwdwfsapi { };
+ 
++  dxpy = callPackage ../development/python-modules/dxpy { };
++
+   dyn = callPackage ../development/python-modules/dyn { };
+ 
+   dynaconf = callPackage ../development/python-modules/dynaconf { };

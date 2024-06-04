@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmdstan: 2.34.1 -> 2.35.0
-Date: Tue, 04 Jun 2024 02:55:15 +0000
-Message-ID: <317067.patch.cfcdab6de61f@nixpkgs.nixlore.dev>
-In-Reply-To: <317067@nixpkgs.nixlore.dev>
-References: <317067@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.langchain-chroma
+Date: Tue, 04 Jun 2024 02:56:59 +0000
+Message-ID: <317068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317067/commits/cfcdab6de61f9d6d2639389b4cc808ed8b7b14d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317068
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cmdstan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-index 817234f79991..a6b6833289b7 100644
---- a/pkgs/development/compilers/cmdstan/default.nix
-+++ b/pkgs/development/compilers/cmdstan/default.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cmdstan";
--  version = "2.34.1";
-+  version = "2.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "stan-dev";
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-gze8kd5zSs9nUlSY7AJwpx+jnc9Y21ahzDJmynlqm1Y=";
-+    hash = "sha256-bmzkXbR4KSnpfXjs2MAx8mbNSbNrIWDP/O8S+JGWrcg=";
-   };
- 
-   postPatch = ''
+LangChain is a framework for developing applications powered by large language models (LLMs).
+
+**Metadata**
+
+* homepage URL: https://github.com/langchain-ai/langchain
+* source URL: https://github.com/langchain-ai/langchain
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317068

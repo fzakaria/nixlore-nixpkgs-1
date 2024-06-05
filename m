@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: respect boot java runtime settings
-Date: Wed, 05 Jun 2024 16:58:15 +0000
-Message-ID: <306712.c2150535695@nixpkgs.nixlore.dev>
-In-Reply-To: <306712@nixpkgs.nixlore.dev>
-References: <306712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Wed, 05 Jun 2024 18:00:08 +0000
+Message-ID: <306767.c2150643635@nixpkgs.nixlore.dev>
+In-Reply-To: <306767@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306712#issuecomment-2150535695
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2150643635
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4037
+@yunfachi I merged and squashed your suggestions, thanks!

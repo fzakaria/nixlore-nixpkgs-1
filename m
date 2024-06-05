@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno: 1.18.0 -> 1.18.1
-Date: Wed, 05 Jun 2024 21:30:57 +0000
-Message-ID: <317566.patch.997fb6d35169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.18.0 -> 1.18.1
+Date: Wed, 05 Jun 2024 21:34:51 +0000
+Message-ID: <317566.r2100329525@nixpkgs.nixlore.dev>
 In-Reply-To: <317566@nixpkgs.nixlore.dev>
 References: <317566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317566/commits/997fb6d35169552a2f0e4f4df11fa2875396b040
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317566#pullrequestreview-2100329525
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 76b895ebbc90..6782c073ee3a 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -27,20 +27,20 @@ let
- in
- buildNpmPackage' rec {
-   pname = "bruno";
--  version = "1.18.0";
-+  version = "1.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "usebruno";
-     repo = "bruno";
-     rev = "v${version}";
--    hash = "sha256-vYN245vMt/NjISaaFSXOkELONVld6knaKbi5FiN/0tA=";
-+    hash = "sha256-hUziF2HfQ8ekFwj7+8qw7Aj01la9yY57/+xujZpmVJE=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
--  npmDepsHash = "sha256-NIf7aMDAeE39+putw/7GTYODIdVmjJIvIwnL5O+sBmI=";
-+  npmDepsHash = "sha256-BVCyZKhSBNJDmhnO68ULj5aMINFQIIlwlGqwjGkOoEI=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   nativeBuildInputs = [
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

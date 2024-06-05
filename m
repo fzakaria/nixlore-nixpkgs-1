@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.77.0 -> 3.78.0
-Date: Wed, 05 Jun 2024 19:31:38 +0000
-Message-ID: <317393.merged.1717615898@nixpkgs.nixlore.dev>
-In-Reply-To: <317393@nixpkgs.nixlore.dev>
-References: <317393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuron: 8.2.3 -> 8.2.4; fixup
+Date: Wed, 05 Jun 2024 19:31:46 +0000
+Message-ID: <317310.c2150809130@nixpkgs.nixlore.dev>
+In-Reply-To: <317310@nixpkgs.nixlore.dev>
+References: <317310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317393
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317310#issuecomment-2150809130
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a399a32db638c9d2af988623c4ef605a7a97dc01.
+Merging without `neuron, neuron.passthru.tests on aarch64-darwin` as it started 18h ago and seems stuck. Per nixpkgs-review it should be fine.

@@ -1,49 +1,56 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Assorted haskellPackages fixes
-Date: Wed, 05 Jun 2024 13:11:28 +0000
-Message-ID: <317451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.leveldb-haskell: unbreak
+Date: Wed, 05 Jun 2024 13:11:29 +0000
+Message-ID: <317451.patch.1516a7568750@nixpkgs.nixlore.dev>
+In-Reply-To: <317451@nixpkgs.nixlore.dev>
+References: <317451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317451/commits/1516a75687501f31aa91824c2e4183dcb281bc4d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixing the usual bunch of semi-unmtaintained packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix       | 14 ++++++++++----
+ .../configuration-hackage2nix/broken.yaml          |  1 -
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317451
-base-commit: f166c7778ccf61d7f8b89a9a94060dce070458d0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 552e5309cdb6..c88ffdd329bb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -220,10 +220,16 @@ self: super: {
+   fused-effects-random = doJailbreak super.fused-effects-random;
+   fused-effects-readline = doJailbreak super.fused-effects-readline;
+ 
+-  # fix tests failure for base≥4.15 (https://github.com/kim/leveldb-haskell/pull/41)
+-  leveldb-haskell = appendPatch (fetchpatch {
+-    url = "https://github.com/kim/leveldb-haskell/commit/f5249081f589233890ddb1945ec548ca9fb717cf.patch";
+-    sha256 = "14gllipl28lqry73c5dnclsskzk1bsrrgazibl4lkl8z98j2csjb";
++  leveldb-haskell = overrideCabal (drv: {
++    version = "2024-05-05-unstable";
++    # Fix tests on mtl ≥ 2.3
++    # https://github.com/kim/leveldb-haskell/pull/42
++    src = pkgs.fetchFromGitHub {
++      owner = "kim";
++      repo = "leveldb-haskell";
++      rev = "3a505f3a7de0f5d14463538d7c2c9a9881a60eb9";
++      sha256 = "sha256-okUn5ZuWcj8vPr0GWXvO1LygNCrDfttkDaUoOt+FLA0=";
++    };
+   }) super.leveldb-haskell;
+ 
+   # Arion's test suite needs a Nixpkgs, which is cumbersome to do from Nixpkgs
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index fe1e0b579ba3..d9741609b2ae 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3448,7 +3448,6 @@ broken-packages:
+   - lenz-template # failure in job https://hydra.nixos.org/build/233206822 at 2023-09-02
+   - less-arbitrary # failure in job https://hydra.nixos.org/build/233231412 at 2023-09-02
+   - Level0 # failure in job https://hydra.nixos.org/build/233220758 at 2023-09-02
+-  - leveldb-haskell # failure in job https://hydra.nixos.org/build/252739424 at 2024-03-16
+   - level-monad # failure in job https://hydra.nixos.org/build/233257036 at 2023-09-02
+   - levmar # failure in job https://hydra.nixos.org/build/233254731 at 2023-09-02
+   - lfst # failure in job https://hydra.nixos.org/build/233240622 at 2023-09-02

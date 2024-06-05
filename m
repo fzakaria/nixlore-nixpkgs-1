@@ -1,15 +1,15 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inav-configurator: 5.1.0 -> 7.1.1, 6.1.0, versioned packaging
-Date: Wed, 05 Jun 2024 08:36:38 +0000
-Message-ID: <310815.c2149215228@nixpkgs.nixlore.dev>
-In-Reply-To: <310815@nixpkgs.nixlore.dev>
-References: <310815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firewall: fix reverse path check failures with IPsec
+Date: Wed, 05 Jun 2024 13:28:59 +0000
+Message-ID: <310857.c2149930874@nixpkgs.nixlore.dev>
+In-Reply-To: <310857@nixpkgs.nixlore.dev>
+References: <310857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310815#issuecomment-2149215228
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#issuecomment-2149930874
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Rose-David @MikaelFangel @marcusramberg could you please take a look at this PR?
+I added some sources, see the message in https://github.com/NixOS/nixpkgs/pull/310857/commits/3c12ef3f219c1a0f458d72e7b460782287974bbd.

@@ -1,87 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/37] python312Packages.aiohttp-fast-zlib: init at 0.1.0
-Date: Wed, 05 Jun 2024 21:54:26 +0000
-Message-ID: <317573.patch.35a78b023d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/37] python312Packages.voluptuous-openapi: init at 0.0.4
+Date: Wed, 05 Jun 2024 21:54:27 +0000
+Message-ID: <317573.patch.9fec7dfcc50b@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/35a78b023d367b13243bbe8aad167727e4792213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/9fec7dfcc50be7939a63ce6a806246933e52cb9a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aiohttp-fast-zlib/default.nix             | 48 +++++++++++++++++++
+ .../voluptuous-openapi/default.nix            | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/voluptuous-openapi/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
+diff --git a/pkgs/development/python-modules/voluptuous-openapi/default.nix b/pkgs/development/python-modules/voluptuous-openapi/default.nix
 new file mode 100644
-index 000000000000..e770098d63b3
+index 000000000000..a1f75cb60b01
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/voluptuous-openapi/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  aiohttp,
-+  isal,
-+  zlib-ng,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  voluptuous,
++
++  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiohttp-fast-zlib";
-+  version = "0.1.0";
++  pname = "voluptuous-openapi";
++  version = "0.0.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bdraco";
-+    repo = "aiohttp-fast-zlib";
-+    rev = "v${version}";
-+    hash = "sha256-nR/0hVe5zAhLXu+kBOBH+whIjUV44c5yuNOj+Zl+eFo=";
++    owner = "Shulyaka";
++    repo = "voluptuous-openapi";
++    # TODO: https://github.com/Shulyaka/voluptuous-openapi/commit/155f2dd6d55998c41aaafe0aa8a980f78f9e478b#commitcomment-142845137
++    rev = "155f2dd6d55998c41aaafe0aa8a980f78f9e478b";
++    hash = "sha256-ciAaWTltPKT9NzfxWoX6gk1gSMszQjVVimfn/0D+mfg=";
 +  };
 +
-+  postPatch = ''
-+    sed -i "/addopts =/d" pyproject.toml
-+  '';
++  build-system = [ setuptools ];
 +
-+  build-system = [ poetry-core ];
++  dependencies = [ voluptuous ];
 +
-+  dependencies = [ aiohttp ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  optional-dependencies = {
-+    isal = [ isal ];
-+    zlib_ng = [ zlib-ng ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+
-+  pythonImportsCheck = [ "aiohttp_fast_zlib" ];
++  pythonImportsCheck = [ "voluptuous_openapi" ];
 +
 +  meta = with lib; {
-+    description = "Use the fastest installed zlib compatible library with aiohttp";
-+    homepage = "https://github.com/bdraco/aiohttp-fast-zlib";
-+    changelog = "https://github.com/bdraco/aiohttp-fast-zlib/blob/${src.rev}/CHANGELOG.md";
++    description = "Convert voluptuous schemas to OpenAPI Schema object";
++    homepage = "https://github.com/Shulyaka/voluptuous-openapi";
 +    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 82f2c27ee8d2..2c5996926117 100644
+index 2c5996926117..92e17fddf325 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -249,6 +249,8 @@ self: super: with self; {
+@@ -16766,6 +16766,8 @@ self: super: with self; {
  
-   aiohttp-fast-url-dispatcher = callPackage ../development/python-modules/aiohttp-fast-url-dispatcher { };
+   voluptuous = callPackage ../development/python-modules/voluptuous { };
  
-+  aiohttp-fast-zlib = callPackage ../development/python-modules/aiohttp-fast-zlib { };
++  voluptuous-openapi = callPackage ../development/python-modules/voluptuous-openapi { };
 +
-   aiohttp-isal = callPackage ../development/python-modules/aiohttp-isal { };
+   voluptuous-serialize = callPackage ../development/python-modules/voluptuous-serialize { };
  
-   aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
+   voluptuous-stubs = callPackage ../development/python-modules/voluptuous-stubs { };

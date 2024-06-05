@@ -1,17 +1,15 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 7.5.3 -> 7.7.0
-Date: Wed, 05 Jun 2024 11:54:54 +0000
-Message-ID: <317367.r2098924834@nixpkgs.nixlore.dev>
-In-Reply-To: <317367@nixpkgs.nixlore.dev>
-References: <317367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corefonts: fix build
+Date: Wed, 05 Jun 2024 11:57:30 +0000
+Message-ID: <317382.c2149652733@nixpkgs.nixlore.dev>
+In-Reply-To: <317382@nixpkgs.nixlore.dev>
+References: <317382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317367#pullrequestreview-2098924834
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317382#issuecomment-2149652733
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
+@wegank would love to get some attention here on well :) https://github.com/NixOS/nixpkgs/pull/316907

@@ -1,151 +1,47 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nextcloud29: move to pkgs/by-name
-Date: Wed, 05 Jun 2024 09:24:49 +0000
-Message-ID: <317397.patch.190515de5e08@nixpkgs.nixlore.dev>
-In-Reply-To: <317397@nixpkgs.nixlore.dev>
-References: <317397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cute-sway-recorder: init at 0-unstable-2024-05-05
+Date: Wed, 05 Jun 2024 09:39:29 +0000
+Message-ID: <317398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397/commits/190515de5e082a5cc98d1ce671269fcd9c595cb7
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317398
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud/package.nix | 36 +++++++++++++++++
- pkgs/servers/nextcloud/default.nix    | 58 ---------------------------
- pkgs/top-level/all-packages.nix       | 12 +++++-
- 3 files changed, 46 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/ne/nextcloud/package.nix
- delete mode 100644 pkgs/servers/nextcloud/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ne/nextcloud/package.nix b/pkgs/by-name/ne/nextcloud/package.nix
-new file mode 100644
-index 000000000000..d1bad5a046f3
---- /dev/null
-+++ b/pkgs/by-name/ne/nextcloud/package.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, nixosTests
-+, nextcloud29Packages
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "nextcloud";
-+  version = "29.0.3";
-+
-+  src = fetchurl {
-+    url = "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2";
-+    hash = "sha256-pZludkwSCSf4hE2PWyjHNrji8ygLEgvhOivXcxzbf9Q=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/
-+    cp -R . $out/
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    tests = nixosTests.nextcloud;
-+    packages = nextcloud29Packages;
-+  };
-+
-+  meta = with lib; {
-+    changelog = "https://nextcloud.com/changelog/#${lib.replaceStrings [ "." ] [ "-" ] version}";
-+    description = "Sharing solution for files, calendars, contacts and more";
-+    homepage = "https://nextcloud.com";
-+    maintainers = with maintainers; [ schneefux bachp globin ma27 ];
-+    license = licenses.agpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-deleted file mode 100644
-index 54de74a4c749..000000000000
---- a/pkgs/servers/nextcloud/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenvNoCC, fetchurl, nixosTests
--, nextcloud28Packages
--, nextcloud29Packages
--}:
--
--let
--  generic = {
--    version, hash
--  , eol ? false, extraVulnerabilities ? []
--  , packages
--  }: stdenvNoCC.mkDerivation rec {
--    pname = "nextcloud";
--    inherit version;
--
--    src = fetchurl {
--      url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
--      inherit hash;
--    };
--
--    passthru = {
--      tests = nixosTests.nextcloud;
--      inherit packages;
--    };
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out/
--      cp -R . $out/
--      runHook postInstall
--    '';
--
--    meta = with lib; {
--      changelog = "https://nextcloud.com/changelog/#${lib.replaceStrings [ "." ] [ "-" ] version}";
--      description = "Sharing solution for files, calendars, contacts and more";
--      homepage = "https://nextcloud.com";
--      maintainers = with maintainers; [ schneefux bachp globin ma27 ];
--      license = licenses.agpl3Plus;
--      platforms = platforms.linux;
--      knownVulnerabilities = extraVulnerabilities
--        ++ (optional eol "Nextcloud version ${version} is EOL");
--    };
--  };
--in {
--  nextcloud28 = generic {
--    version = "28.0.7";
--    hash = "sha256-WOh1S4Ip/UTr1ykmQlaRlbi2R4xArBCaoIbIa1yrp9k=";
--    packages = nextcloud28Packages;
--  };
--
--  nextcloud29 = generic {
--    version = "29.0.3";
--    hash = "sha256-pZludkwSCSf4hE2PWyjHNrji8ygLEgvhOivXcxzbf9Q=";
--    packages = nextcloud29Packages;
--  };
--
--  # tip: get the sha with:
--  # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 265e588aaace..244c73f7eb95 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10825,8 +10825,16 @@ with pkgs;
- 
-   grocy = callPackage ../servers/grocy { };
- 
--  inherit (callPackages ../servers/nextcloud {})
--    nextcloud28 nextcloud29;
-+  nextcloud29 = nextcloud;
-+  nextcloud28 = nextcloud.overrideAttrs rec {
-+    pname = "nextcloud";
-+    version = "28.0.6";
-+    src = fetchurl {
-+      url = "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2";
-+      hash = "sha256-3w0zhLRHy6HhKPIggPZ4BSH4aBab6r7o6g0VW/nGa48=";
-+    };
-+    passthru.packages = nextcloud28Packages;
-+  };
- 
-   nextcloud28Packages = callPackage ../servers/nextcloud/packages {
-     apps = lib.importJSON ../servers/nextcloud/packages/28.json;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317398
+base-commit: 282884daeac549be6e808f0d616d84f712b292d5

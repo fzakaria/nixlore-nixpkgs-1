@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg_7: 7.0 -> 7.0.1
-Date: Wed, 05 Jun 2024 17:35:02 +0000
-Message-ID: <316998.c2150601087@nixpkgs.nixlore.dev>
-In-Reply-To: <316998@nixpkgs.nixlore.dev>
-References: <316998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] nextcloud27: 27.1.9 -> 27.1.10
+Date: Wed, 05 Jun 2024 17:39:09 +0000
+Message-ID: <316739.merged.1717609149@nixpkgs.nixlore.dev>
+In-Reply-To: <316739@nixpkgs.nixlore.dev>
+References: <316739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316998#issuecomment-2150601087
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316739
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64-darwin build is still broken even after the update.
+Merged into release-23.11 as addfe1073d80fc4be41ee84b86d451dde820befe.

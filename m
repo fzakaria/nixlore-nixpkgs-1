@@ -1,15 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.44.1 -> 2.45.1
-Date: Wed, 05 Jun 2024 08:19:52 +0000
-Message-ID: <315696.c2149181351@nixpkgs.nixlore.dev>
-In-Reply-To: <315696@nixpkgs.nixlore.dev>
-References: <315696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make luaPackages.sqlite work out of the box
+Date: Wed, 05 Jun 2024 09:20:51 +0000
+Message-ID: <315732.rc1627342922@nixpkgs.nixlore.dev>
+In-Reply-To: <315732.patch.33aa75a8c54c@nixpkgs.nixlore.dev>
+References: <315732@nixpkgs.nixlore.dev> <315732.patch.33aa75a8c54c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315696#issuecomment-2149181351
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315732#discussion_r1627342922
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.45.2 has released and fixed the regression: https://github.com/git/git/compare/v2.45.1...v2.45.2
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -678,9 +678,15 @@ in
+>      doCheck = true;
+>      nativeCheckInputs = [ final.plenary-nvim neovim-unwrapped ];
+>  
+> +    # the plugin loads the library from either the LIBSQLITE env
+> +    # or the vim.g.sqlite_clib_path variable.
+> +    postPatch = ''
+> +      substituteInPlace lua/sqlite/defs.lua \
+> +        --replace-fail "path = vim.g.sqlite_clib_path" 'path = vim.g.sqlite_clib_path or  "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}"'
+
+Shouldn't this rather use lib.getLib?

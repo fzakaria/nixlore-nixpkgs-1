@@ -1,49 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldeep: 1.0.54 -> 1.0.57
-Date: Wed, 05 Jun 2024 15:58:56 +0000
-Message-ID: <317487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldeep: 1.0.54 -> 1.0.57
+Date: Wed, 05 Jun 2024 15:58:57 +0000
+Message-ID: <317487.patch.6b97b8f4f354@nixpkgs.nixlore.dev>
+In-Reply-To: <317487@nixpkgs.nixlore.dev>
+References: <317487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317487/commits/6b97b8f4f354acbafefe2e7d764d05f82dde9e36
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/franc-pentest/ldeep/releases/tag/1.0.57
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ldeep/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317487
-base-commit: e8057b67ebf307f01bdcc8fba94d94f75039d1f6
+diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
+index 44cc59a9fa40..d0f0903bff7e 100644
+--- a/pkgs/tools/security/ldeep/default.nix
++++ b/pkgs/tools/security/ldeep/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ldeep";
+-  version = "1.0.54";
++  version = "1.0.57";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "franc-pentest";
+     repo = "ldeep";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-YH7n+gvMzOYY9xnGaQZUOHKLlwtrtmyh8AcuLWFGlJM=";
++    hash = "sha256-RjPpxKbZ9QK+dPe3Vj2IG2gr5ROtLLnVaHI3CdNwJpE=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -20,9 +20,12 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   build-system = with python3.pkgs; [
++    pdm-backend
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
+     cython
+     pythonRelaxDepsHook
+-    setuptools
+   ];
+ 
+   dependencies = with python3.pkgs; [
+@@ -50,7 +53,7 @@ python3.pkgs.buildPythonApplication rec {
+     description = "In-depth LDAP enumeration utility";
+     homepage = "https://github.com/franc-pentest/ldeep";
+     changelog = "https://github.com/franc-pentest/ldeep/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+     mainProgram = "ldeep";
+   };

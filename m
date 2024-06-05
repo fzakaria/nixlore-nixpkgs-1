@@ -1,41 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] python312Packages.hass-nabucasa: 0.81.0 -> 0.81.1
-Date: Wed, 05 Jun 2024 21:54:07 +0000
-Message-ID: <317573.patch.53567c06c3a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] python312Packages.hassil: 1.6.1 -> 1.7.1
+Date: Wed, 05 Jun 2024 21:54:08 +0000
+Message-ID: <317573.patch.b51a63759f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/53567c06c3a640452100df149acfa52e51713ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/b51a63759f2b86775b5c94494a419c1061357c9d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.81.1
+https://github.com/home-assistant/hassil/blob/v1.7.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hassil/default.nix         | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index ecaa475906d6..8b9f883ce54c 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
+index ff5c2f108e1a..42c46fc3383a 100644
+--- a/pkgs/development/python-modules/hassil/default.nix
++++ b/pkgs/development/python-modules/hassil/default.nix
+@@ -1,10 +1,13 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pythonOlder,
  
- buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.81.0";
-+  version = "0.81.1";
-   pyproject = true;
+-  # propagates
++  # build-system
++  setuptools,
++
++  # dependencies
+   pyyaml,
+   unicode-rbnf,
  
-   disabled = pythonOlder "3.11";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
-     rev = "refs/tags/${version}";
--    hash = "sha256-61pdl9bjtvC9Fa7jCtSPEz/5PJiANmKqOSSHjK7is2s=";
-+    hash = "sha256-/sY/JijBCcGcbMjoX0yuhFIWvU+TFVN8sRxBx+CDVVs=";
+@@ -14,20 +17,24 @@
+ 
+ let
+   pname = "hassil";
+-  version = "1.6.1";
++  version = "1.7.1";
+ in
+ buildPythonPackage {
+   inherit pname version;
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-jkPo02Jy6UqyC5YvwMw+DDkT8rG5Xe4EiNVED/JHzKc=";
++  src = fetchFromGitHub {
++    owner = "home-assistant";
++    repo = "hassil";
++    rev = "refs/tags/${version}";
++    hash = "sha256-yrjzsJzyUFqTauEcNEOCQx2YxomkNS4J0JfQEQQ5m3E=";
    };
  
-   pythonRelaxDeps = [ "acme" ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     pyyaml
+     unicode-rbnf
+   ];

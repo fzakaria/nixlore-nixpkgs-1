@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo,clippy,rustc,rustfmt: 1.77.2 -> 1.78.0
-Date: Tue, 04 Jun 2024 19:14:07 +0000
-Message-ID: <309580.c2148227030@nixpkgs.nixlore.dev>
-In-Reply-To: <309580@nixpkgs.nixlore.dev>
-References: <309580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvme: 1.7.1 -> 1.9; nvme-cli: 2.7.1 -> 2.9.1
+Date: Wed, 05 Jun 2024 08:07:01 +0000
+Message-ID: <309932.r2098350808@nixpkgs.nixlore.dev>
+In-Reply-To: <309932@nixpkgs.nixlore.dev>
+References: <309932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309580#issuecomment-2148227030
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309932#pullrequestreview-2098350808
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potential fix for aarch64-darwin: https://github.com/NixOS/nixpkgs/pull/317273
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

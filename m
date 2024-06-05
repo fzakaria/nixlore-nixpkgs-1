@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nextcloud: Cleanup old deprecation warnings
-Date: Wed, 05 Jun 2024 23:51:23 +0000
-Message-ID: <317397.rc1628569058@nixpkgs.nixlore.dev>
-In-Reply-To: <317397.rc1628470391@nixpkgs.nixlore.dev>
-References: <317397@nixpkgs.nixlore.dev> <317397.rc1628470391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 3070 -> 3089
+Date: Wed, 05 Jun 2024 23:55:44 +0000
+Message-ID: <317412.r2100482184@nixpkgs.nixlore.dev>
+In-Reply-To: <317412@nixpkgs.nixlore.dev>
+References: <317412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397#discussion_r1628569058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317412#pullrequestreview-2100482184
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10892,20 +10892,24 @@ with pkgs;
-> [...]
->  
-> -  inherit (callPackages ../servers/nextcloud {})
-> -    nextcloud27 nextcloud28 nextcloud29;
-> -
-> -  nextcloud27Packages = callPackage ../servers/nextcloud/packages {
-> -    apps = lib.importJSON ../servers/nextcloud/packages/27.json;
-> +  nextcloud29 = nextcloud;
-> +  nextcloud28 = nextcloud.overrideAttrs rec {
+Approved.
 
-We can keep the old layout and just ignore the failing github action for this PR 😉
+Result of `nixpkgs-review pr 317412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- llama-cpp
+- local-ai
+- tabby
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

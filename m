@@ -1,33 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/test-driver: fix return value of subtest function
+Subject: [PATCH 1/1] glance: 0.4.0 -> 0.5.0
 Date: Wed, 05 Jun 2024 22:50:17 +0000
-Message-ID: <317582.patch.ab897a8c62a0@nixpkgs.nixlore.dev>
-In-Reply-To: <317582@nixpkgs.nixlore.dev>
-References: <317582@nixpkgs.nixlore.dev>
+Message-ID: <317583.patch.a856823804dd@nixpkgs.nixlore.dev>
+In-Reply-To: <317583@nixpkgs.nixlore.dev>
+References: <317583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317582/commits/ab897a8c62a08d0a2aee7430825807af350b3c9c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317583/commits/a856823804dd7f6563c3ae46798df6338a6e6ba0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mypy since version 1.10.0 complains about this:
-
-> test_driver/driver.py:109: error: No return value expected  [return-value]
 ---
- nixos/lib/test-driver/test_driver/driver.py | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/gl/glance/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-index 10092fc966c8..01b64b92e977 100644
---- a/nixos/lib/test-driver/test_driver/driver.py
-+++ b/nixos/lib/test-driver/test_driver/driver.py
-@@ -106,7 +106,6 @@ class Driver:
-         with self.logger.subtest(name):
-             try:
-                 yield
--                return True
-             except Exception as e:
-                 self.logger.error(f'Test "{name}" failed with error: "{e}"')
-                 raise e
+diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
+index 1e36360311b0..9c23b973a737 100644
+--- a/pkgs/by-name/gl/glance/package.nix
++++ b/pkgs/by-name/gl/glance/package.nix
+@@ -6,13 +6,13 @@ nix-update-script
+ 
+ buildGoModule rec {
+   pname = "glance";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "glanceapp";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-vcK8AW+B/YK4Jor86SRvJ8XFWvzeAUX5mVbXwrgxGlA=";
++    hash = "sha256-37DmLZ8ESJwB2R8o5WjeypKsCQwarF3x8UYz1OQT/tM=";
+   };
+ 
+   vendorHash = "sha256-Okme73vLc3Pe9+rNlmG8Bj1msKaVb5PaIBsAAeTer6s=";

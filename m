@@ -1,51 +1,110 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qrcode: move to by-name, add maintainer, update script and update
-Date: Wed, 05 Jun 2024 17:36:04 +0000
-Message-ID: <317514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qrcode: move to by-name, add update script, add lucasew as maintainer
+Date: Wed, 05 Jun 2024 17:36:05 +0000
+Message-ID: <317514.patch.5ecd26411a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <317514@nixpkgs.nixlore.dev>
+References: <317514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317514/commits/5ecd26411a2a4f63995f52524c31599afdf439ab
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- qrcode: move to by-name
-- qrcode: add update script
-- qrcode: add myself as maintainer
-- qrcode: use the update script to bump to latest version
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/qr/qrcode/package.nix     | 32 ++++++++++++++++++++++++++
+ pkgs/tools/graphics/qrcode/default.nix | 30 ------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 32 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/qr/qrcode/package.nix
+ delete mode 100644 pkgs/tools/graphics/qrcode/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317514
-base-commit: 437e3a21de2d2e1e4c3f556edf968d212f454c7f
+diff --git a/pkgs/by-name/qr/qrcode/package.nix b/pkgs/by-name/qr/qrcode/package.nix
+new file mode 100644
+index 000000000000..2b753397244c
+--- /dev/null
++++ b/pkgs/by-name/qr/qrcode/package.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, unstableGitUpdater }:
++
++stdenv.mkDerivation {
++  pname = "qrcode";
++  version = "unstable-2023-12-02";
++
++  src = fetchFromGitHub {
++    owner = "qsantos";
++    repo = "qrcode";
++    rev = "96fac69ad3e4f616ce75c0e3ef4ed0574cfab315";
++    hash = "sha256-Aesjys6FchB6qcLRWJNGfcEZRlO3stw3+IM8Xe2pF+Q=";
++  };
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
++  installPhase = ''
++    mkdir -p "$out"/{bin,share/doc/qrcode}
++    cp qrcode "$out/bin"
++    cp DOCUMENTATION LICENCE "$out/share/doc/qrcode"
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = with lib; {
++    description = "A small QR-code tool";
++    homepage = "https://github.com/qsantos/qrcode";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ raskin lucasew ];
++    platforms = with platforms; unix;
++    mainProgram = "qrcode";
++  };
++}
+diff --git a/pkgs/tools/graphics/qrcode/default.nix b/pkgs/tools/graphics/qrcode/default.nix
+deleted file mode 100644
+index e870f53da82e..000000000000
+--- a/pkgs/tools/graphics/qrcode/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub }:
+-
+-stdenv.mkDerivation {
+-  pname = "qrcode";
+-  version = "unstable-2023-12-02";
+-
+-  src = fetchFromGitHub {
+-    owner = "qsantos";
+-    repo = "qrcode";
+-    rev = "96fac69ad3e4f616ce75c0e3ef4ed0574cfab315";
+-    hash = "sha256-Aesjys6FchB6qcLRWJNGfcEZRlO3stw3+IM8Xe2pF+Q=";
+-  };
+-
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+-
+-  installPhase = ''
+-    mkdir -p "$out"/{bin,share/doc/qrcode}
+-    cp qrcode "$out/bin"
+-    cp DOCUMENTATION LICENCE "$out/share/doc/qrcode"
+-  '';
+-
+-  meta = with lib; {
+-    description = "A small QR-code tool";
+-    homepage = "https://github.com/qsantos/qrcode";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ raskin ];
+-    platforms = with platforms; unix;
+-    mainProgram = "qrcode";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16108f9ccc81..963bc98a2450 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33888,8 +33888,6 @@ with pkgs;
+ 
+   qpwgraph = qt6Packages.callPackage ../applications/audio/qpwgraph { };
+ 
+-  qrcode = callPackage ../tools/graphics/qrcode { };
+-
+   qsampler = libsForQt5.callPackage ../applications/audio/qsampler { };
+ 
+   qscreenshot = libsForQt5.callPackage ../applications/graphics/qscreenshot { };

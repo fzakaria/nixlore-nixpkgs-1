@@ -1,15 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/acme: allow setting security.acme.defaults.server = null to keep old accounts directory
-Date: Wed, 05 Jun 2024 06:36:30 +0000
-Message-ID: <317296.merged.1717569390@nixpkgs.nixlore.dev>
-In-Reply-To: <317296@nixpkgs.nixlore.dev>
-References: <317296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.6 -> 4.8.7
+Date: Wed, 05 Jun 2024 06:36:50 +0000
+Message-ID: <317363.c2148993238@nixpkgs.nixlore.dev>
+In-Reply-To: <317363@nixpkgs.nixlore.dev>
+References: <317363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317296
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317363#issuecomment-2148993238
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 25ad2c82068c4f651dc11fe8d69166b4ec8f1b9b.
+Result of `nixpkgs-review pr 317363` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

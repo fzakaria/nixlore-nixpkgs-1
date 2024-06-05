@@ -1,13 +1,13 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: documentation updates
-Date: Wed, 05 Jun 2024 14:57:08 +0000
-Message-ID: <314395.rc1627948903@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 15:10:06 +0000
+Message-ID: <314395.rc1627969388@nixpkgs.nixlore.dev>
 In-Reply-To: <314395.rc1627932489@nixpkgs.nixlore.dev>
 References: <314395@nixpkgs.nixlore.dev> <314395.rc1627932489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1627948903
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1627969388
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +## Package Removal Process
 > +
 
-I was keeping this file the "How" and have documented the "Why" in VERSIONING.md, but I have a thought on resolving this which I can commit in a few hours.
+@wrmilling Do you want to add the dates in advance like that?
+Let me know when you want the PR to be merged.

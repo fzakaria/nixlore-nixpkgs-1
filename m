@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqlpage : 0.20.0 -> 0.22.0
-Date: Wed, 05 Jun 2024 23:50:38 +0000
-Message-ID: <317280.merged.1717631438@nixpkgs.nixlore.dev>
-In-Reply-To: <317280@nixpkgs.nixlore.dev>
-References: <317280@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_quickwit:_0.8.0_=E2=86=92_0.8.1,_init_module?=
+Date: Wed, 05 Jun 2024 23:50:48 +0000
+Message-ID: <317152.c2151136618@nixpkgs.nixlore.dev>
+In-Reply-To: <317152@nixpkgs.nixlore.dev>
+References: <317152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317152#issuecomment-2151136618
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b79deb9aff83dc416465996d350e98979a74e33.
+Fixed.

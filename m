@@ -1,89 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/37] python312Packages.ambiclimate: drop
-Date: Wed, 05 Jun 2024 21:54:32 +0000
-Message-ID: <317573.patch.db78a2bd59fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/37] python312Packages.aioaladdinconnect: drop
+Date: Wed, 05 Jun 2024 21:54:33 +0000
+Message-ID: <317573.patch.bae8a7af1d48@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/db78a2bd59fbd199d9508e0057536eefe0488006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/bae8a7af1d489f7ff327d7ed1be01ab09ebd5516
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The service used has been terminated.
+The API used has been obsoleted.
 ---
- .../python-modules/ambiclimate/default.nix    | 36 -------------------
+ .../aioaladdinconnect/default.nix             | 40 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ambiclimate/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aioaladdinconnect/default.nix
 
-diff --git a/pkgs/development/python-modules/ambiclimate/default.nix b/pkgs/development/python-modules/ambiclimate/default.nix
+diff --git a/pkgs/development/python-modules/aioaladdinconnect/default.nix b/pkgs/development/python-modules/aioaladdinconnect/default.nix
 deleted file mode 100644
-index 54ff63a282e3..000000000000
---- a/pkgs/development/python-modules/ambiclimate/default.nix
+index 3925407abeab..000000000000
+--- a/pkgs/development/python-modules/aioaladdinconnect/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
+-  aioboto3,
+-  aiohttp,
 -  buildPythonPackage,
 -  fetchPypi,
--  aiohttp,
--  async-timeout,
+-  pythonOlder,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "ambiclimate";
--  version = "0.2.1";
+-  pname = "aioaladdinconnect";
+-  version = "0.2.0";
 -  format = "setuptools";
 -
+-  disabled = pythonOlder "3.7";
+-
 -  src = fetchPypi {
--    pname = "Ambiclimate";
+-    pname = "AIOAladdinConnect";
 -    inherit version;
--    sha256 = "0vhmpazc2n7qyyh7wqsz635w0f8afk2i5d592ikb84bgnfn83483";
+-    hash = "sha256-5vfw8SU3lWlPoMAR+byf8jpZrGmXTPoeO+DvPByjZnw=";
 -  };
 -
 -  propagatedBuildInputs = [
+-    aioboto3
 -    aiohttp
--    async-timeout
 -  ];
 -
--  # tests are not present
+-  # Module has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "ambiclimate" ];
+-  pythonImportsCheck = [ "AIOAladdinConnect" ];
 -
 -  meta = with lib; {
--    description = "Python library to communicate with ambiclimate";
--    homepage = "https://github.com/Danielhiversen/pyAmbiclimate";
+-    description = "Library for controlling Genie garage doors connected to Aladdin Connect devices";
+-    homepage = "https://github.com/mkmer/AIOAladdinConnect";
+-    changelog = "https://github.com/mkmer/AIOAladdinConnect/releases/tag/${version}";
 -    license = with licenses; [ mit ];
 -    maintainers = with maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 3b406fed9bf0..9ecf2830fecb 100644
+index 9ecf2830fecb..3e1af7b55c87 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -41,6 +41,7 @@ mapAliases ({
+@@ -36,6 +36,7 @@ mapAliases ({
+   abodepy = jaraco-abode; # added 2023-02-01
+   acebinf = throw "acebinf has been removed because it is abandoned and broken."; # Added 2023-05-19
+   adafruit-nrfutil = throw "adafruit-nrfutil has been promoted to a top-level attribute name: `pkgs.adafruit-nrfutil`."; # Added 2023-11-19
++  aioaladdinconnect = throw "aioaladdinconnect has been removed, as the API is supported was obsoleted on 2024-01-24."; # Added 2024-06-07
+   aioh2 = throw "aioh2 has been removed because it is abandoned and broken."; # Added 2022-03-30
+   aionotify = throw "aionotify has been removed because is unmaintained and incompatible with python3.11."; # Added 2023-10-27
    aiosenseme = throw "aiosenseme has been removed, because it does no longer work with the latest firmware and has become unmaintained"; # Added 2023-07-05
-   aioquic-mitmproxy = throw "aioquic-mitmproxy has been removed because mitmproxy no longer uses it"; # Added 2024-01-16
-   amazon_kclpy = amazon-kclpy; # added 2023-08-08
-+  ambiclimate = throw "ambiclimate has been removed, because the service has been terminated after 2024-03-31."; # Added 2024-06-07
-   ansible-base = throw "ansible-base has been removed, because it is end of life"; # added 2022-03-30
-   ansible-doctor = throw "ansible-doctor has been promoted to a top-level attribute name: `pkgs.ansible-doctor`"; # Added 2023-05-16
-   ansible-later = throw "ansible-later has been promoted to a top-level attribute name: `pkgs.ansible-later`"; # Added 2023-05-16
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92e17fddf325..631d9814040b 100644
+index 631d9814040b..cf01a385c30f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -543,8 +543,6 @@ self: super: with self; {
+@@ -153,8 +153,6 @@ self: super: with self; {
  
-   amberelectric = callPackage ../development/python-modules/amberelectric { };
+   aioairq = callPackage ../development/python-modules/aioairq { };
  
--  ambiclimate = callPackage ../development/python-modules/ambiclimate { };
+-  aioaladdinconnect = callPackage ../development/python-modules/aioaladdinconnect { };
 -
-   amcrest = callPackage ../development/python-modules/amcrest { };
+   aioambient = callPackage ../development/python-modules/aioambient { };
  
-   amiibo-py = callPackage ../development/python-modules/amiibo-py { };
+   aioapcaccess = callPackage ../development/python-modules/aioapcaccess { };

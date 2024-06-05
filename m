@@ -1,15 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyswitchbot: 0.46.1 -> 0.47.2
-Date: Wed, 05 Jun 2024 18:56:39 +0000
-Message-ID: <317515.merged.1717613799@nixpkgs.nixlore.dev>
-In-Reply-To: <317515@nixpkgs.nixlore.dev>
-References: <317515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiowithings: 2.1.0 -> 3.0.1
+Date: Wed, 05 Jun 2024 18:57:09 +0000
+Message-ID: <317527.c2150750179@nixpkgs.nixlore.dev>
+In-Reply-To: <317527@nixpkgs.nixlore.dev>
+References: <317527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317527#issuecomment-2150750179
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8726562f920fe62b63a422329ad372e51a44d1a7.
+Result of `nixpkgs-review pr 317527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.withings
+
+  4 packages built:
+
+- python311Packages.aiowithings
+- python311Packages.aiowithings.dist
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist

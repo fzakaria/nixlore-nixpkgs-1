@@ -1,17 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppman: init at 0.5.7
-Date: Wed, 05 Jun 2024 06:05:51 +0000
-Message-ID: <311178.r2098115238@nixpkgs.nixlore.dev>
-In-Reply-To: <311178@nixpkgs.nixlore.dev>
-References: <311178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: allow running shellcheck on generated systemd scripts
+Date: Wed, 05 Jun 2024 10:38:16 +0000
+Message-ID: <311394.rc1627477776@nixpkgs.nixlore.dev>
+In-Reply-To: <311394.patch.2b224f0e3c08@nixpkgs.nixlore.dev>
+References: <311394@nixpkgs.nixlore.dev> <311394.patch.2b224f0e3c08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311178#pullrequestreview-2098115238
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#discussion_r1627477776
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -335,18 +335,27 @@ in rec {
+> [...]
+> -      out = (pkgs.writeShellScriptBin scriptName ''
+> -        set -e
+> -        ${text}
+> -      '').overrideAttrs (_: {
+> +      out = (
+> +        if ! enableStrictShellChecks then
+> +          pkgs.writeShellScriptBin scriptName ''
+> +            set -e
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Naive question: Should set set -eou pipefail?

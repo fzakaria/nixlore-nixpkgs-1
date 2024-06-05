@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Easy Audio Sync
-Date: Wed, 05 Jun 2024 14:52:41 +0000
-Message-ID: <314834.closed.1717599161@nixpkgs.nixlore.dev>
-In-Reply-To: <314834@nixpkgs.nixlore.dev>
-References: <314834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wyoming: 1.5.3 -> 1.5.4
+Date: Wed, 05 Jun 2024 20:36:32 +0000
+Message-ID: <314729.closed.1717619792@nixpkgs.nixlore.dev>
+In-Reply-To: <314729@nixpkgs.nixlore.dev>
+References: <314729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314729
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

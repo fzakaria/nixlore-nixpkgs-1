@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FuZzledd" <FuZzledd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update mypy to version 1.10.0
-Date: Wed, 05 Jun 2024 17:50:36 +0000
-Message-ID: <317301.merged.1717609836@nixpkgs.nixlore.dev>
-In-Reply-To: <317301@nixpkgs.nixlore.dev>
-References: <317301@nixpkgs.nixlore.dev>
+Subject: Re: Davis default configuration doesn't typecheck / nginx config can't be disabled
+Date: Wed, 05 Jun 2024 17:57:48 +0000
+Message-ID: <317303.c2150639189@nixpkgs.nixlore.dev>
+In-Reply-To: <317303@nixpkgs.nixlore.dev>
+References: <317303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317301
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317303#issuecomment-2150639189
+X-GitHub-Login: FuZzledd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f559ca652e31c6e80534e747823652eec6312f.
+Yep, I'd be happy to, as soon as I can get my own configuration actually working (500 error anywhere except the dashboard and no visible logs anywhere 😅)

@@ -1,62 +1,19 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spatial-shell: init at 7
-Date: Wed, 05 Jun 2024 09:08:49 +0000
-Message-ID: <317394.patch.09b5e09ce89f@nixpkgs.nixlore.dev>
-In-Reply-To: <317394@nixpkgs.nixlore.dev>
-References: <317394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.20 -> 0.5.21
+Date: Wed, 05 Jun 2024 09:13:54 +0000
+Message-ID: <317381.r2098509624@nixpkgs.nixlore.dev>
+In-Reply-To: <317381@nixpkgs.nixlore.dev>
+References: <317381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317394/commits/09b5e09ce89f065573268431f6e00ff2d6d06075
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317381#pullrequestreview-2098509624
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spatial-shell/package.nix | 37 +++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/sp/spatial-shell/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/sp/spatial-shell/package.nix b/pkgs/by-name/sp/spatial-shell/package.nix
-new file mode 100644
-index 000000000000..4b741f8aaec2
---- /dev/null
-+++ b/pkgs/by-name/sp/spatial-shell/package.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, ocamlPackages
-+, fetchFromGitHub
-+, scdoc
-+}:
-+
-+ocamlPackages.buildDunePackage rec {
-+  pname = "spatial-shell";
-+  version = "7";
-+
-+  src = fetchFromGitHub {
-+    owner = "lthms";
-+    repo = "spatial-shell";
-+    rev = version;
-+    hash = "sha256-OeNBP/jea1ABh/WpvCP7We+L20WoTfLZH71raH7bKPI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    scdoc
-+  ];
-+
-+  buildInputs = with ocamlPackages; [
-+    cmdliner
-+    ezjsonm-encoding
-+    poll
-+  ];
-+
-+  meta = {
-+    description = "Implementing a spatial model inspired by Material Shell, for i3 and sway";
-+    homepage = "https://spatial-shell.app";
-+    changelog = "https://github.com/lthms/spatial-shell/blob/${src.rev}/CHANGES.md";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    mainProgram = "spatial";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+LGTM thanks!
+
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>

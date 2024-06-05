@@ -1,15 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stargazer: module bug fix and hardening
-Date: Wed, 05 Jun 2024 03:02:03 +0000
-Message-ID: <294795.c2148766626@nixpkgs.nixlore.dev>
-In-Reply-To: <294795@nixpkgs.nixlore.dev>
-References: <294795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hdate: 0.10.4 -> 0.10.7
+Date: Wed, 05 Jun 2024 19:46:32 +0000
+Message-ID: <294616.closed.1717616792@nixpkgs.nixlore.dev>
+In-Reply-To: <294616@nixpkgs.nixlore.dev>
+References: <294616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294795#issuecomment-2148766626
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294616
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I moved the entry to the correct release notes (after rebasing my branch so the file existed).
+Closed without merging.

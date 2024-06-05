@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: documentation updates
-Date: Wed, 05 Jun 2024 14:47:04 +0000
-Message-ID: <314395.rc1627932489@nixpkgs.nixlore.dev>
-In-Reply-To: <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
-References: <314395@nixpkgs.nixlore.dev> <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 14:57:08 +0000
+Message-ID: <314395.rc1627948903@nixpkgs.nixlore.dev>
+In-Reply-To: <314395.rc1627932489@nixpkgs.nixlore.dev>
+References: <314395@nixpkgs.nixlore.dev> <314395.rc1627932489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1627932489
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1627948903
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +## Package Removal Process
 > +
 
-Packages should be removed from `nixos-unstable` whenever goes [EOL at upstream](https://kubernetes.io/releases/patch-releases/#non-active-branch-history).
-
-Currently scheduled removals:
-
-| k3s Version | EOL Date |
-| --- | --- |
-| 1.27 | 2024-06-28 |
-| 1.28 | 2024-10-28 |
-| 1.29 | 2025-02-28 |
-| 1.30 | 2025-06-28 |
+I was keeping this file the "How" and have documented the "Why" in VERSIONING.md, but I have a thought on resolving this which I can commit in a few hours.

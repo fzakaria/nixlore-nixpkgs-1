@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.jupyter-nbextensions-configurator: 0.6.3 -> 0.6.4
-Date: Wed, 05 Jun 2024 22:36:42 +0000
-Message-ID: <317578.c2151074487@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 22:36:47 +0000
+Message-ID: <317578.c2151074578@nixpkgs.nixlore.dev>
 In-Reply-To: <317578@nixpkgs.nixlore.dev>
 References: <317578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317578#issuecomment-2151074487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317578#issuecomment-2151074578
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317578` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317578` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

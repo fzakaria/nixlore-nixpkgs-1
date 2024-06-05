@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thom-cameron" <thom-cameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.kserve: 0.12.1 -> 0.13.0
+Subject: [PATCH 026/100] Merge pull request #318689 from r-ryantm/auto-update/ants
 Date: Wed, 05 Jun 2024 14:00:21 +0000
-Message-ID: <317462.c2150060945@nixpkgs.nixlore.dev>
-In-Reply-To: <317462@nixpkgs.nixlore.dev>
-References: <317462@nixpkgs.nixlore.dev>
+Message-ID: <317464.patch.14df0497467a@nixpkgs.nixlore.dev>
+In-Reply-To: <317464@nixpkgs.nixlore.dev>
+References: <317464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317462#issuecomment-2150060945
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317464/commits/14df0497467ab130fd57e2a0b9b8db10315809d0
+X-GitHub-Login: thom-cameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317462` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+[nixlore: commit 14df0497467ab130fd57e2a0b9b8db10315809d0 is a merge and has no patch of its own.]

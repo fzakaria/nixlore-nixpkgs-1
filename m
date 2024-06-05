@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.soundcard init at 0.4.3
-Date: Wed, 05 Jun 2024 16:11:12 +0000
-Message-ID: <313995.rc1628061624@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 19:00:07 +0000
+Message-ID: <313995.rc1628295754@nixpkgs.nixlore.dev>
 In-Reply-To: <313995.rc1627957907@nixpkgs.nixlore.dev>
 References: <313995@nixpkgs.nixlore.dev> <313995.rc1627957907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995#discussion_r1628061624
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995#discussion_r1628295754
+X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +  };
 
-Hmm, interesting...
-Could you share the resources about how to run this?
+Sure: https://nixcademy.com/2023/12/01/nixos-integration-tests-part-2/

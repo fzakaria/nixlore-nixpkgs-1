@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reviewdog: 0.17.4 -> 0.17.5
-Date: Wed, 05 Jun 2024 19:18:28 +0000
-Message-ID: <317343.merged.1717615108@nixpkgs.nixlore.dev>
-In-Reply-To: <317343@nixpkgs.nixlore.dev>
-References: <317343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 3.4.0 -> 3.4.1
+Date: Wed, 05 Jun 2024 19:19:09 +0000
+Message-ID: <317340.merged.1717615149@nixpkgs.nixlore.dev>
+In-Reply-To: <317340@nixpkgs.nixlore.dev>
+References: <317340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317340
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313a567f9b4af596b06934c33a63577c35fc35ab.
+Merged into master as de28a077f8edbea7d6ec2ad660e55d6aaa0b3d54.

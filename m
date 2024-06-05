@@ -1,26 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: add preRunExtraOptions
-Date: Wed, 05 Jun 2024 09:37:43 +0000
-Message-ID: <315356.rc1627372320@nixpkgs.nixlore.dev>
-In-Reply-To: <315356.rc1624820231@nixpkgs.nixlore.dev>
-References: <315356@nixpkgs.nixlore.dev> <315356.rc1624820231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pinocchio: 2.7.1 -> 3.0.0
+Date: Wed, 05 Jun 2024 11:14:56 +0000
+Message-ID: <315303.c2149565063@nixpkgs.nixlore.dev>
+In-Reply-To: <315303@nixpkgs.nixlore.dev>
+References: <315303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315356#discussion_r1627372320
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315303#issuecomment-2149565063
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -221,6 +221,13 @@ let
->            example = "hello-world";
->          };
->  
-> +        preRunExtraOptions = mkOption {
-> +          type = with types; listOf str;
-> +          default = [];
-> +          description = "Extra options for {command}`${defaultBackend}` that go before the `run` argument.";
-> +          example = ["--runtime runsc"];
-
-Done.
+Builds well on my aarch64-darwin machine. I'll check if this is also the case on Hydra tomorrow.

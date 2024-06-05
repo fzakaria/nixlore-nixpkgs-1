@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] xtensor & xsimd updates
-Date: Wed, 05 Jun 2024 08:45:32 +0000
-Message-ID: <313306.c2149232784@nixpkgs.nixlore.dev>
-In-Reply-To: <313306@nixpkgs.nixlore.dev>
-References: <313306@nixpkgs.nixlore.dev>
+Subject: Re: Build OpenJDK with Clang (and for darwin)
+Date: Wed, 05 Jun 2024 08:54:57 +0000
+Message-ID: <313213.c2149252291@nixpkgs.nixlore.dev>
+In-Reply-To: <313213@nixpkgs.nixlore.dev>
+References: <313213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313306#issuecomment-2149232784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313213#issuecomment-2149252291
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, maybe interaction with some other change.  I just assumed that the update triggered the failure.
+@nessdoor I tried to build it for Darwin, but it wasn't successful. The derivation requires quite some updates. For anyone curious, my quick (and broken) approach is here: https://github.com/jlesquembre/nixpkgs/tree/jl/wip-jdk-darwin

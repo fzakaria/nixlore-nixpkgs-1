@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] Revert "python3Packages.xapp: 2.4.1 -> 21" and "python3Packages.xapp: 21 -> 22"
-Date: Wed, 05 Jun 2024 16:03:44 +0000
-Message-ID: <317489.c2150433868@nixpkgs.nixlore.dev>
-In-Reply-To: <317489@nixpkgs.nixlore.dev>
-References: <317489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldeep: 1.0.54 -> 1.0.57
+Date: Wed, 05 Jun 2024 16:04:38 +0000
+Message-ID: <317487.c2150435967@nixpkgs.nixlore.dev>
+In-Reply-To: <317487@nixpkgs.nixlore.dev>
+References: <317487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317489#issuecomment-2150433868
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317487#issuecomment-2150435967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test cinnamon
+Result of `nixpkgs-review pr 317487` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- ldeep
+- ldeep.dist

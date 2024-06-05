@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] centrifugo: 5.3.2 -> 5.4.0
-Date: Wed, 05 Jun 2024 20:07:41 +0000
-Message-ID: <316659.merged.1717618061@nixpkgs.nixlore.dev>
-In-Reply-To: <316659@nixpkgs.nixlore.dev>
-References: <316659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python-matter-server: 5.8.0 -> 6.0.1
+Date: Wed, 05 Jun 2024 20:31:12 +0000
+Message-ID: <316588.merged.1717619472@nixpkgs.nixlore.dev>
+In-Reply-To: <316588@nixpkgs.nixlore.dev>
+References: <316588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316659
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316588
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 5475409cff2550c85e82a3cf7001b04bcd455e40.
+Merged into home-assistant as .

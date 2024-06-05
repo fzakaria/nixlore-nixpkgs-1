@@ -1,30 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/patchpy/default.nix
-Date: Wed, 05 Jun 2024 07:50:52 +0000
-Message-ID: <317377.patch.0c3b0a27b911@nixpkgs.nixlore.dev>
-In-Reply-To: <317377@nixpkgs.nixlore.dev>
-References: <317377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mujoco: 3.1.5 -> 3.1.6
+Date: Wed, 05 Jun 2024 07:51:46 +0000
+Message-ID: <317365.c2149121578@nixpkgs.nixlore.dev>
+In-Reply-To: <317365@nixpkgs.nixlore.dev>
+References: <317365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317377/commits/0c3b0a27b911d439235f16373d83a204350d90bb
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317365#issuecomment-2149121578
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/patchpy/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 317365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/patchpy/default.nix b/pkgs/development/python-modules/patchpy/default.nix
-index 64d900ef72f5..e66fb6169c74 100644
---- a/pkgs/development/python-modules/patchpy/default.nix
-+++ b/pkgs/development/python-modules/patchpy/default.nix
-@@ -14,7 +14,6 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--
-     hash = "sha256-q+k9vYz5crCsBjI5QH7Xz3QVpntzrIXeO456dyrzf4I=";
-   };
- 
+  2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  11 packages built:
+
+- mujoco
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.mujoco
+- python311Packages.mujoco.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist

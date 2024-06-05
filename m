@@ -1,19 +1,29 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor texinfo and update 7.0.3 -> 7.1
-Date: Wed, 05 Jun 2024 12:34:55 +0000
-Message-ID: <289690.c2149730221@nixpkgs.nixlore.dev>
-In-Reply-To: <289690@nixpkgs.nixlore.dev>
-References: <289690@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 15:53:36 +0000
+Message-ID: <289690.rc1628034576@nixpkgs.nixlore.dev>
+In-Reply-To: <289690.rc1623429955@nixpkgs.nixlore.dev>
+References: <289690@nixpkgs.nixlore.dev> <289690.rc1623429955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#issuecomment-2149730221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1628034576
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your detailed feedback, @oxij, much appreciated! I'll rework this PR accordingly…
+> diff --git a/pkgs/development/tools/misc/texinfo/4.13a.nix b/pkgs/development/tools/misc/texinfo/4.13a.nix
+> @@ -1,4 +1,11 @@
+> [...]
+> +{
+> +  stdenv,
+> +  fetchurl,
+> +  texinfo,
+> +  ncurses,
+> +  xz,
+> +  lib,
+> +}:
 
-Regarding a separate PR for the update to texinfo 7.1 please see #262276, which [fails the `pkgs/by-name` check](https://github.com/NixOS/nixpkgs/actions/runs/9384098593/job/25839165922?pr=262276) for new packages / package versions, hence the introduction of this PR to include the refactoring and the version update.
+Possibly I misunderstood the meaning and impact of [RFC 0166](https://github.com/NixOS/rfcs/pull/166), from which I took that [`NixOS/nixfmt`](http://github.com/NixOS/nixfmt) should be used moving forward. From this point of view the [**Code Conventions** in `CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#code-conventions) are outdated.
 
-Do you know of a way how to introduce texinfo 7.1 and pass the `pkgs/by-name` check?
+What's your take on this, @oxij?

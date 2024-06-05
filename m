@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: luaPackages.lua-resty-openidc
-Date: Sat, 01 Jun 2024 01:25:58 +0000
-Message-ID: <291995.closed.1717205158@nixpkgs.nixlore.dev>
-In-Reply-To: <291995@nixpkgs.nixlore.dev>
-References: <291995@nixpkgs.nixlore.dev>
+Subject: Re: gdm: crashes sometimes when launching the window manager
+Date: Wed, 05 Jun 2024 04:51:14 +0000
+Message-ID: <291743.c2148850360@nixpkgs.nixlore.dev>
+In-Reply-To: <291743@nixpkgs.nixlore.dev>
+References: <291743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291995
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291743#issuecomment-2148850360
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`journalctl` should have some insight on what did this.

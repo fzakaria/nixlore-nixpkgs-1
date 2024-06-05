@@ -1,51 +1,79 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ansible-compat: 4.1.11 -> 24.6.1
-Date: Wed, 05 Jun 2024 17:05:49 +0000
-Message-ID: <317507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ansible-compat: 4.1.11 -> 24.6.1
+Date: Wed, 05 Jun 2024 17:05:50 +0000
+Message-ID: <317507.patch.57e82817c650@nixpkgs.nixlore.dev>
+In-Reply-To: <317507@nixpkgs.nixlore.dev>
+References: <317507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317507/commits/57e82817c65016958aa9b38bfa64dd124cd0b9a3
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This update is needed for `molecule` and probably will be needed for `ansible-lint` soon.
-
-https://github.com/ansible/ansible-compat/compare/v4.1.11...v24.6.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ansible-compat/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317507
-base-commit: 437e3a21de2d2e1e4c3f556edf968d212f454c7f
+diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
+index 77036d0cf8ef..493204c86738 100644
+--- a/pkgs/development/python-modules/ansible-compat/default.nix
++++ b/pkgs/development/python-modules/ansible-compat/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   ansible-core,
++  coreutils,
+   flaky,
+   pytest-mock,
+   pytestCheckHook,
+@@ -15,14 +16,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "ansible-compat";
+-  version = "4.1.11";
++  version = "24.6.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-s+n518OhzmIi3kROncb+zn66cKxk8qC+/cTi1UIBi0o=";
++    pname = "ansible_compat";
++    inherit version;
++    hash = "sha256-+T1MNH2OGQPCkkSUQcCamH1wNm+crfmv5eMtyKAZPKw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,7 +39,8 @@ buildPythonPackage rec {
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
+-    export PATH=$PATH:$out/bin
++    substituteInPlace test/test_runtime.py \
++      --replace-fail "printenv" "${coreutils}/bin/printenv"
+   '';
+ 
+   nativeCheckInputs = [
+@@ -58,7 +61,9 @@ buildPythonPackage rec {
+     "test_install_collection_dest"
+     "test_upgrade_collection"
+     "test_require_collection_no_cache_dir"
+-    "test_runtime"
++    "test_runtime_has_playbook"
++    "test_runtime_plugins"
++    "test_scan_sys_path"
+   ];
+ 
+   pythonImportsCheck = [ "ansible_compat" ];
+@@ -68,6 +73,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/ansible/ansible-compat";
+     changelog = "https://github.com/ansible/ansible-compat/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ dawidd6 ];
+   };
+ }

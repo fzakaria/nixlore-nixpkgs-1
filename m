@@ -1,20 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlterm: Make it more intuitive to disable mlimgloader
-Date: Wed, 05 Jun 2024 07:36:21 +0000
-Message-ID: <316949.c2149091343@nixpkgs.nixlore.dev>
-In-Reply-To: <316949@nixpkgs.nixlore.dev>
-References: <316949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.openafs: Patch for Linux kernel 6.9, 6.10
+Date: Wed, 05 Jun 2024 07:47:04 +0000
+Message-ID: <317045.r2098306607@nixpkgs.nixlore.dev>
+In-Reply-To: <317045@nixpkgs.nixlore.dev>
+References: <317045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316949#issuecomment-2149091343
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317045#pullrequestreview-2098306607
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Looks good! Thank you!
 
-- mlterm
-- mlterm-wayland
+Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>

@@ -1,31 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python311Packages.mujoco: add TODO for updating the dependencies
-Date: Wed, 05 Jun 2024 06:56:53 +0000
-Message-ID: <317365.patch.92555723b73f@nixpkgs.nixlore.dev>
-In-Reply-To: <317365@nixpkgs.nixlore.dev>
-References: <317365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdecl: 16.3 -> 16.4.1
+Date: Wed, 05 Jun 2024 06:58:20 +0000
+Message-ID: <317176.c2149025096@nixpkgs.nixlore.dev>
+In-Reply-To: <317176@nixpkgs.nixlore.dev>
+References: <317176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317365/commits/92555723b73f186b80c9ec89f366e6c52a560e1b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317176#issuecomment-2149025096
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/mujoco/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Please update the PR title and commit log message. The name of the package is `cdecl`, not `cdelc`. That's the reason why there are no CI checks.
 
-diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
-index e923fe38cdc9..03abaa2e29b4 100644
---- a/pkgs/applications/science/robotics/mujoco/default.nix
-+++ b/pkgs/applications/science/robotics/mujoco/default.nix
-@@ -11,7 +11,7 @@
- 
- let
-   pin = {
--
-+    # TODO: Check the following file and ensure the dependencies are up-to-date
-     # See https://github.com/google-deepmind/mujoco/blob/<VERSION>/cmake/MujocoDependencies.cmake#L17-L64
-     abseil-cpp = fetchFromGitHub {
-       owner = "abseil";
+typo

@@ -1,114 +1,106 @@
 From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] allmark: migrate to buildGoModule
-Date: Wed, 05 Jun 2024 14:00:56 +0000
-Message-ID: <317464.patch.f27bd6fd0a2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] govers: migrate to buildGoModule
+Date: Wed, 05 Jun 2024 14:00:57 +0000
+Message-ID: <317464.patch.66ec7f718ad9@nixpkgs.nixlore.dev>
 In-Reply-To: <317464@nixpkgs.nixlore.dev>
 References: <317464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317464/commits/f27bd6fd0a2bbf27fae725d0c00fc5a05fbdc433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317464/commits/66ec7f718ad9e236790580a3b569d49a0e935484
 X-GitHub-Login: thom-cameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/allmark/package.nix | 39 +++++++++++++++++++++++++++++
- pkgs/servers/allmark/default.nix    | 28 ---------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 39 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/by-name/al/allmark/package.nix
- delete mode 100644 pkgs/servers/allmark/default.nix
+ pkgs/by-name/go/govers/package.nix        | 38 +++++++++++++++++++++++
+ pkgs/development/tools/govers/default.nix | 21 -------------
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 38 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/by-name/go/govers/package.nix
+ delete mode 100644 pkgs/development/tools/govers/default.nix
 
-diff --git a/pkgs/by-name/al/allmark/package.nix b/pkgs/by-name/al/allmark/package.nix
+diff --git a/pkgs/by-name/go/govers/package.nix b/pkgs/by-name/go/govers/package.nix
 new file mode 100644
-index 000000000000..1fcdfce5f6bd
+index 000000000000..eb483438acc0
 --- /dev/null
-+++ b/pkgs/by-name/al/allmark/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/go/govers/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
 +}:
 +
-+buildGoModule rec {
-+  pname = "allmark";
-+  version = "0.10.0";
++buildGoModule {
++  pname = "govers";
++  version = "0-unstable-2016-06-23";
 +
 +  src = fetchFromGitHub {
-+    owner = "andreaskoch";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-JfNn/e+cSq1pkeXs7A2dMsyhwOnh7x2bwm6dv6NOjLU=";
++    owner = "rogpeppe";
++    repo = "govers";
++    rev = "77fd787551fc5e7ae30696e009e334d52d2d3a43";
++    sha256 = "sha256-lpc8wFKAB+A8mBm9q3qNzTM8ktFS1MYdIvZVFP0eiIs=";
 +  };
-+
-+  postPatch = ''
-+    go mod init github.com/andreaskoch/allmark
-+  '';
 +
 +  vendorHash = null;
 +
-+  postInstall = ''
-+    mv $out/bin/{cli,allmark}
++  postPatch = ''
++    go mod init github.com/rogpeppe/govers
 +  '';
 +
++  dontRenameImports = true;
++
++  doCheck = false; # fails, silently
++
 +  meta = {
-+    description = "Cross-platform markdown web server";
-+    homepage = "https://github.com/andreaskoch/allmark";
-+    changelog = "https://github.com/andreaskoch/allmark/-/releases/v${version}";
++    description = "Tool for rewriting Go import paths";
++    homepage = "https://github.com/rogpeppe/govers";
 +    license = lib.licenses.bsd3;
++    mainProgram = "govers";
 +    maintainers = with lib.maintainers; [
 +      luftmensch-luftmensch
 +      urandom
 +    ];
-+    mainProgram = "allmark";
 +  };
 +}
-diff --git a/pkgs/servers/allmark/default.nix b/pkgs/servers/allmark/default.nix
+diff --git a/pkgs/development/tools/govers/default.nix b/pkgs/development/tools/govers/default.nix
 deleted file mode 100644
-index e062c866cd3c..000000000000
---- a/pkgs/servers/allmark/default.nix
+index dbcb38e08e18..000000000000
+--- a/pkgs/development/tools/govers/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ buildGoPackage, fetchFromGitHub, lib }:
+@@ -1,21 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
 -
 -buildGoPackage rec {
--  pname = "allmark";
--  version = "0.10.0";
+-  pname = "govers";
+-  version = "unstable-2016-06-23";
+-
+-  goPackagePath = "github.com/rogpeppe/govers";
 -
 -  src = fetchFromGitHub {
--    owner = "andreaskoch";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-JfNn/e+cSq1pkeXs7A2dMsyhwOnh7x2bwm6dv6NOjLU=";
+-    owner = "rogpeppe";
+-    repo = "govers";
+-    rev = "77fd787551fc5e7ae30696e009e334d52d2d3a43";
+-    sha256 = "sha256-lpc8wFKAB+A8mBm9q3qNzTM8ktFS1MYdIvZVFP0eiIs=";
 -  };
 -
--  goPackagePath = "github.com/andreaskoch/allmark";
+-  dontRenameImports = true;
 -
--  postInstall = ''
--    mv $out/bin/{cli,allmark}
--  '';
+-  doCheck = false; # fails, silently
 -
--  meta = with lib; {
--    description = "Cross-platform markdown web server";
--    homepage = "https://github.com/andreaskoch/allmark";
--    changelog = "https://github.com/andreaskoch/allmark/-/releases/v${version}";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ urandom ];
--    mainProgram = "allmark";
--  };
+-  meta.mainProgram = "govers";
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 169e0f6bc72c..b122c95ed12f 100644
+index 67c3c0e2bf76..4de37b087deb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25374,8 +25374,6 @@ with pkgs;
+@@ -27563,8 +27563,6 @@ with pkgs;
  
-   alerta-server = callPackage ../servers/monitoring/alerta { };
+   gotraceui = callPackage ../development/tools/gotraceui { };
  
--  allmark = callPackage ../servers/allmark { };
+-  govers = callPackage ../development/tools/govers { };
 -
-   alps = callPackage ../servers/alps { };
+   goverview = callPackage ../tools/security/goverview { };
  
-   anuko-time-tracker = callPackage ../servers/web-apps/anuko-time-tracker { };
+   go-tools = callPackage ../development/tools/go-tools {

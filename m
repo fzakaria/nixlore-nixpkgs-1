@@ -1,49 +1,86 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vtk: add vtk-dicom module
-Date: Wed, 05 Jun 2024 02:31:50 +0000
-Message-ID: <317335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vtk: add vtk-dicom module
+Date: Wed, 05 Jun 2024 02:31:51 +0000
+Message-ID: <317335.patch.19cbd92b85fe@nixpkgs.nixlore.dev>
+In-Reply-To: <317335@nixpkgs.nixlore.dev>
+References: <317335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317335/commits/19cbd92b85fee8858c108048d93208f9035d30a9
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add https://github.com/dgobbi/vtk-dicom module. It is needed for https://github.com/eidelen/DicomToMesh
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/vtk/generic.nix | 23 ++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317335
-base-commit: aad4a0e68577dde7b7709ab6670a8123987d36e8
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index c67b4b843aad..8218bd3bf80e 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -16,7 +16,9 @@
+   libXt,
+   libpng,
+   libtiff,
++  gdcm,
+   fetchpatch,
++  fetchFromGitHub,
+   enableQt ? false,
+   qtx11extras,
+   qttools,
+@@ -25,6 +27,7 @@
+   enablePython ? false,
+   python ? throw "vtk: Python support requested, but no python interpreter was given.",
+   enableEgl ? false,
++  enableVtkDicom ? true,
+ }:
+ 
+ let
+@@ -64,6 +67,9 @@ stdenv.mkDerivation {
+     ]
+     ++ optionals enablePython [
+       python
++    ]
++    ++ optionals enableVtkDicom [
++      (gdcm.override { enableVTK = false; })
+     ];
+   propagatedBuildInputs = optionals stdenv.hostPlatform.isLinux [
+     libX11
+@@ -75,11 +81,23 @@ stdenv.mkDerivation {
+ 
+   # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
+   postPatch =
++    let
++      vtk-dicom = fetchFromGitHub {
++        owner = "dgobbi";
++        repo = "vtk-dicom";
++        tag = "v0.8.17";
++        hash = "sha256-1lI2qsV4gymWqjeouEHZ5FRlmlh9vimH7J5rzA+eOds=";
++      };
++    in
+     ''
+       sed '1i#include <cstdint>' \
+         -i ThirdParty/libproj/vtklibproj/src/proj_json_streaming_writer.hpp \
+         -i IO/Image/vtkSEPReader.h
+     ''
++    + optionalString enableVtkDicom ''
++      cp -r ${vtk-dicom} ./Remote/vtkDICOM
++      chmod -R +w ./Remote/vtkDICOM
++    ''
+     + optionalString stdenv.hostPlatform.isDarwin ''
+       sed -i 's|COMMAND vtkHashSource|COMMAND "DYLD_LIBRARY_PATH=''${VTK_BINARY_DIR}/lib" ''${VTK_BINARY_DIR}/bin/vtkHashSource-${majorVersion}|' ./Parallel/Core/CMakeLists.txt
+       sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/' ./ThirdParty/libxml2/vtklibxml2/xmlschemas.c
+@@ -117,6 +135,11 @@ stdenv.mkDerivation {
+     ++ optionals enablePython [
+       "-DVTK_WRAP_PYTHON:BOOL=ON"
+       "-DVTK_PYTHON_VERSION:STRING=${pythonMajor}"
++    ]
++    ++ optionals enableVtkDicom [
++      # Allows to read compressed dicom files:
++      # https://dgobbi.github.io/vtk-dicom/doc/api/installation.html
++      "-DUSE_GDCM=ON"
+     ];
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {

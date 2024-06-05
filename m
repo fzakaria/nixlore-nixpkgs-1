@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package ulauncher missing python dependency
-Date: Wed, 05 Jun 2024 08:20:13 +0000
-Message-ID: <316898.closed.1717575613@nixpkgs.nixlore.dev>
-In-Reply-To: <316898@nixpkgs.nixlore.dev>
-References: <316898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: fix plugins and flavors config
+Date: Wed, 05 Jun 2024 08:23:16 +0000
+Message-ID: <316794.r2098387768@nixpkgs.nixlore.dev>
+In-Reply-To: <316794@nixpkgs.nixlore.dev>
+References: <316794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316794#pullrequestreview-2098387768
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

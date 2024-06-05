@@ -1,48 +1,57 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arduino-mk: 1.6.0 -> 1.6.0-unstable-2021-08-02
-Date: Wed, 05 Jun 2024 08:44:41 +0000
-Message-ID: <317386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arduino-mk: 1.6.0 -> 1.6.0-unstable-2021-08-02
+Date: Wed, 05 Jun 2024 08:44:42 +0000
+Message-ID: <317386.patch.4ced8cde6bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <317386@nixpkgs.nixlore.dev>
+References: <317386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317386/commits/4ced8cde6bfa443e1ee10c756d051a586ab6d3dd
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Bumped arduino-mk to the latest unstable version + added PR to suppress grep warnings + nixfmt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../embedded/arduino/arduino-mk/default.nix    | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317386
-base-commit: 6f80fc299e4714a35e15071c2b8abd1fb9afded2
+diff --git a/pkgs/development/embedded/arduino/arduino-mk/default.nix b/pkgs/development/embedded/arduino/arduino-mk/default.nix
+index d5f506038ca6..b0d647c34b7d 100644
+--- a/pkgs/development/embedded/arduino/arduino-mk/default.nix
++++ b/pkgs/development/embedded/arduino/arduino-mk/default.nix
+@@ -1,21 +1,29 @@
+-{ stdenv, lib, fetchFromGitHub, python3Packages, installShellFiles }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, python3Packages, installShellFiles }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.6.0";
++  version = "1.6.0-unstable-2021-08-02";
+   pname = "arduino-mk";
+ 
+   src = fetchFromGitHub {
+     owner  = "sudar";
+     repo   = "Arduino-Makefile";
+-    rev    = version;
+-    sha256 = "0flpl97d2231gp51n3y4qvf3y1l8xzafi1sgpwc305vwc2h4dl2x";
++    rev    = "a1fbda0c53a75862bd7ac6285b70103ed04f70a6";
++    sha256 = "sha256-sXFTkPv15RRzBna8eXeDjTYxLCDBiqBYqS2luwXN4kI=";
+   };
+ 
++  patches = [
++    # removes grep warnings - https://github.com/sudar/Arduino-Makefile/pull/678
++    (fetchpatch {
++      url = "https://github.com/sudar/Arduino-Makefile/pull/678/commits/b03ad3402f556296bfddbbe3fb5ae0db6a886dce.patch";
++      sha256 = "sha256-CzXbvoZAS4DRqrgQU59zgrIw6I0bda72S0N9f1MDmq8=";
++    })
++  ];
++
+   nativeBuildInputs = [ python3Packages.wrapPython installShellFiles ];
+   propagatedBuildInputs = with python3Packages; [ pyserial ];
+   installPhase = ''
+     mkdir $out
+-    cp -rT $src $out
++    cp -rT . $out
+     installManPage *.1
+   '';
+   postFixupPhase = ''

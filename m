@@ -1,126 +1,86 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-node-client: init at 5.3.0
-Date: Wed, 05 Jun 2024 02:24:49 +0000
-Message-ID: <317333.patch.159c8401016a@nixpkgs.nixlore.dev>
-In-Reply-To: <317333@nixpkgs.nixlore.dev>
-References: <317333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.loguru: speed-up tests phase
+Date: Wed, 05 Jun 2024 02:26:52 +0000
+Message-ID: <317334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333/commits/159c8401016a50fcbd6aece36eeb3e6a8948b039
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317334
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/wrapper.nix  |  4 +-
- .../by-name/ne/neovim-node-client/package.nix | 39 +++++++++++++++++++
- pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/main-programs.nix           |  1 -
- .../node-packages/node-packages.json          |  1 -
- 5 files changed, 42 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/ne/neovim-node-client/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index 270fdf3ce878..27016dd062a4 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -3,7 +3,7 @@
- , ruby
- , nodejs
- , writeText
--, nodePackages
-+, neovim-node-client
- , python3
- , callPackage
- , neovimUtils
-@@ -173,7 +173,7 @@ let
-         ln -s ${finalAttrs.rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby
-       ''
-       + lib.optionalString finalAttrs.withNodeJs ''
--        ln -s ${nodePackages.neovim}/bin/neovim-node-host $out/bin/nvim-node
-+        ln -s ${neovim-node-client}/bin/neovim-node-host $out/bin/nvim-node
-       ''
-       + lib.optionalString finalAttrs.withPerl ''
-         ln -s ${perlEnv}/bin/perl $out/bin/nvim-perl
-diff --git a/pkgs/by-name/ne/neovim-node-client/package.nix b/pkgs/by-name/ne/neovim-node-client/package.nix
-new file mode 100644
-index 000000000000..871c4c5b601a
---- /dev/null
-+++ b/pkgs/by-name/ne/neovim-node-client/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchNpmDeps,
-+  fetchFromGitHub,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "node-client";
-+  version = "5.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "neovim";
-+    repo = "node-client";
-+    rev = "02a5fdef8e3ec2812d295981db38dbccf82e0728";
-+    hash = "sha256-0vPw2hCGUDepSpF1gp/lI71EgwGsCSnw7ePP7ElHsTQ=";
-+  };
-+
-+  npmDeps = fetchNpmDeps {
-+    inherit src;
-+    hash = "sha256-VYoJAi1RzVf5ObjuGmnuiA/1WYBWC+qYPdfWF98+oGw=";
-+  };
-+  npmWorkspace = "packages/neovim";
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    # Overwrite the unwanted wrapper created by buildNpmPackage
-+    ln -sf $out/lib/node_modules/neovim/bin/cli.js $out/bin/neovim-node-host
-+  '';
-+
-+  meta = {
-+    mainProgram = "node-client";
-+    description = "Nvim msgpack API client and remote plugin provider";
-+    homepage = "https://github.com/neovim/node-client";
-+    changelog = "https://github.com/neovim/node-client/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fidgetingbits ];
-+  };
-+}
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 6d1dcd366593..a65be6e33ae7 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -136,6 +136,7 @@ mapAliases {
-   inherit (pkgs) mermaid-cli; # added 2023-10-01
-   musescore-downloader = pkgs.dl-librescore; # added 2023-08-19
-   inherit (pkgs) near-cli; # added 2023-09-09
-+  neovim = pkgs.neovim-node-client; # added 2024-11-13
-   node-inspector = throw "node-inspector was removed because it was broken"; # added 2023-08-21
-   inherit (pkgs) node-gyp; # added 2024-08-13
-   inherit (pkgs) node-pre-gyp; # added 2024-08-05
-diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-index 1ad182423747..38eb64559fd5 100644
---- a/pkgs/development/node-packages/main-programs.nix
-+++ b/pkgs/development/node-packages/main-programs.nix
-@@ -36,7 +36,6 @@
-   less = "lessc";
-   localtunnel = "lt";
-   lua-fmt = "luafmt";
--  neovim = "neovim-node-host";
-   parsoid = "parse.js";
-   poor-mans-t-sql-formatter-cli = "sqlformat";
-   postcss-cli = "postcss";
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index d5de56d929ba..24a13c554103 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -137,7 +137,6 @@
- , "meat"
- , "mocha"
- , "multi-file-swagger"
--, "neovim"
- , "nijs"
- , "node-gyp-build"
- , "node2nix"
+Speed-up test by a factor of `6`:
+- use `pytest-xdist` (`59s` -> `22s`)
+- remove slow rotation test (`22s` -> `8s`) (will revert if unwanted)
+
+This isn't a life-changing change, but it's still a nice to have improvement.
+
+> `before`
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.1.1, pluggy-1.4.0
+rootdir: /build/source
+configfile: tox.ini
+testpaths: tests
+collected 1496 items
+
+tests/test_activation.py ..............................                  [  2%]
+tests/test_add_option_backtrace.py .                                     [  2%]
+[...]
+tests/test_standard_handler.py ................                          [ 99%]
+tests/test_threading.py .....                                            [100%]
+
+====================== 1465 passed, 31 skipped in 59.65s =======================
+```
+> `after`
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.1.1, pluggy-1.4.0
+rootdir: /build/source
+configfile: tox.ini
+testpaths: tests
+plugins: xdist-3.5.0
+16 workers [1424 items]  m
+........................................................................ [  4%]
+........................................................................ [ 10%]
+[...]
+........................................................................ [ 96%]
+......................ss..............................                   [100%]
+======================= 1398 passed, 26 skipped in 8.83s =======================
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317334
+base-commit: 3ed05ce8f61b7d766a13ba1a784c0bd57450f7cb

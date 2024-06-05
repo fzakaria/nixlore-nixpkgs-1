@@ -1,27 +1,19 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ssh: use upstream's default cryptographic algorithms
-Date: Wed, 05 Jun 2024 11:42:49 +0000
-Message-ID: <316934.rc1627593408@nixpkgs.nixlore.dev>
-In-Reply-To: <316934.rc1627504340@nixpkgs.nixlore.dev>
-References: <316934@nixpkgs.nixlore.dev> <316934.rc1627504340@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 11:56:08 +0000
+Message-ID: <316934.r2098927194@nixpkgs.nixlore.dev>
+In-Reply-To: <316934@nixpkgs.nixlore.dev>
+References: <316934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316934#discussion_r1627593408
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316934#pullrequestreview-2098927194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -417,36 +417,13 @@ in
-> [...]
-> -
-> -                Defaults to recommended settings from both
-> -                <https://stribika.github.io/2015/01/04/secure-secure-shell.html>
-> -                and
-> -                <https://infosec.mozilla.org/guidelines/openssh#modern-openssh-67>
-> -              '';
-> +              default = null;
-> +              description = "Allowed MACs. null will use upstream's defaults.";
+To test this out I just picked this PR into my fork and wanted to deploy it but it failed because I use openssh in the initrd 
 
-Thanks, that reads better. Fixed.
+I think we need to add some conditions to that config file
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/initrd-ssh.nix#L153-L155

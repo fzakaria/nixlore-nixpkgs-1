@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sun, 02 Jun 2024 20:56:48 +0000
-Message-ID: <274052.rc1623651659@nixpkgs.nixlore.dev>
-In-Reply-To: <274052.rc1623645002@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev> <274052.rc1623645002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ns-3: remove unused input, add a comment on dependency for root
+Date: Wed, 05 Jun 2024 23:17:27 +0000
+Message-ID: <273842.merged.1717629447@nixpkgs.nixlore.dev>
+In-Reply-To: <273842@nixpkgs.nixlore.dev>
+References: <273842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1623651659
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273842
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
-> @@ -0,0 +1,279 @@
-> [...]
-> +                "https://matrix.to/#/#anotherroom:example.org"
-> +              ]
-> +            '';
-> +            description = ''
-> +              A list of rooms to protect (matrix.to URLs).
-> +              These can also be configured interactively.
-> +
-> +              Note that this option does nothing in Draupnir v2+!
-
-Oh yeah, of course!
+Merged into master as feab852d06f9abbe2af3cbfa92061d125c33c45b.

@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-lint: init at 1.4.3
-Date: Wed, 05 Jun 2024 13:31:49 +0000
-Message-ID: <317455.c2149942524@nixpkgs.nixlore.dev>
-In-Reply-To: <317455@nixpkgs.nixlore.dev>
-References: <317455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] mousai: 0.7.6 -> 0.7.7
+Date: Wed, 05 Jun 2024 13:34:31 +0000
+Message-ID: <317456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317455#issuecomment-2149942524
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317456
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-24.05`, triggered by a label in #298745.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/134
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317456
+base-commit: f10e0052c6c8ca3b624d1d3cca06edbecf58440b

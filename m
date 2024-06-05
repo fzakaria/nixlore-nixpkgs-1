@@ -1,19 +1,28 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] nixos/dhcpcd: harden and run as unprivileged user
-Date: Sat, 01 Jun 2024 21:51:50 +0000
-Message-ID: <276919.c2143603436@nixpkgs.nixlore.dev>
-In-Reply-To: <276919@nixpkgs.nixlore.dev>
-References: <276919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adl: 3.0.1 -> 3.2.8
+Date: Wed, 05 Jun 2024 12:41:21 +0000
+Message-ID: <276845.c2149750569@nixpkgs.nixlore.dev>
+In-Reply-To: <276845@nixpkgs.nixlore.dev>
+References: <276845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919#issuecomment-2143603436
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276845#issuecomment-2149750569
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NetworkManager defaults to its own internal dhcp client, but does expose a config option to instead use dhcpcd. in nixos, that's:
-```nix
-networking.networkmanager.dhcp = "dhcpcd";
+doesn't build due to failure in `animdl`:
 ```
-https://github.com/NixOS/nixpkgs/blob/e1c84c556c9f8e1983508f26198fc358a3f4ed50/nixos/modules/services/networking/networkmanager.nix#L225-L231
+animdl> Executing pythonRuntimeDepsCheck
+animdl> Checking runtime dependencies for animdl-1.7.27-py3-none-any.whl
+animdl>   - comtypes not installed
+animdl>   - httpx<0.24.0,>=0.23.0 not satisfied by version 0.27.0
+animdl>   - lxml==4.9.1 not satisfied by version 5.1.0
+animdl>   - packaging<24,>=22 not satisfied by version 24.0
+animdl>   - pycryptodomex<3.15.0,>=3.14.1 not satisfied by version 3.20.0
+animdl>   - regex<2022.11.0,>=2022.10.31 not satisfied by version 2023.12.25
+animdl>   - rich<13.3.4,>=13.3.1 not satisfied by version 13.7.1
+animdl>   - tqdm<4.66.0,>=4.62.3 not satisfied by version 4.66.4
+animdl>   - yarl<1.9.0,>=1.8.1 not satisfied by version 1.9.4
+```

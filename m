@@ -1,18 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.36.0 -> 0.37.0, tmuxp: 1.46.0 -> 1.47.0
-Date: Wed, 05 Jun 2024 11:34:01 +0000
-Message-ID: <316971.c2149607590@nixpkgs.nixlore.dev>
-In-Reply-To: <316971@nixpkgs.nixlore.dev>
-References: <316971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib, treewide: introduce `repoRevToName` and use it to cleanup most `fetch*` functions
+Date: Wed, 05 Jun 2024 11:34:34 +0000
+Message-ID: <316668.rc1627581739@nixpkgs.nixlore.dev>
+In-Reply-To: <316668.rc1623649448@nixpkgs.nixlore.dev>
+References: <316668@nixpkgs.nixlore.dev> <316668.rc1623649448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316971#issuecomment-2149607590
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316668#discussion_r1627581739
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin error from `python3Packages.libtmux`: 
-```
-Disabled tests path "tests/legacy_api/test_test.py" does not exist. Aborting
-```
+> diff --git a/lib/sources.nix b/lib/sources.nix
+> @@ -254,6 +254,64 @@ let
+>        outPath = builtins.path { inherit filter name; path = origSrc; };
+>      };
+>  
+> +  # urlToName : (URL | Path | String) -> String
+> +  #
+> +  # Transform a URL (or path, or string) into a clean package name.
+
+As a thing more general than a URL? Yes. But here it is literally "a URL, or a path, or a string (a package name, usually)".

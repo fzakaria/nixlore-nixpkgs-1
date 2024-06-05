@@ -1,15 +1,26 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.import-expression: 1.1.5 -> 2.0.0; python312Packages.jishaku: 2.5.2 -> 2.5.1-unstable-2024-05-29
-Date: Wed, 05 Jun 2024 04:53:05 +0000
-Message-ID: <316734.r2098031195@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 05:13:27 +0000
+Message-ID: <316734.c2148871075@nixpkgs.nixlore.dev>
 In-Reply-To: <316734@nixpkgs.nixlore.dev>
 References: <316734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316734#pullrequestreview-2098031195
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316734#issuecomment-2148871075
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.import-expression
+- python311Packages.import-expression.dist
+- python311Packages.jishaku
+- python311Packages.jishaku.dist
+- python312Packages.import-expression
+- python312Packages.import-expression.dist
+- python312Packages.jishaku
+- python312Packages.jishaku.dist

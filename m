@@ -1,82 +1,84 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jupyter-nbextensions-configurator: 0.6.3 -> 0.6.4
-Date: Wed, 05 Jun 2024 22:30:55 +0000
-Message-ID: <317578.patch.68bc61e91638@nixpkgs.nixlore.dev>
-In-Reply-To: <317578@nixpkgs.nixlore.dev>
-References: <317578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.7 -> 0.4.8
+Date: Wed, 05 Jun 2024 22:32:45 +0000
+Message-ID: <317565.c2151066168@nixpkgs.nixlore.dev>
+In-Reply-To: <317565@nixpkgs.nixlore.dev>
+References: <317565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317578/commits/68bc61e916386c0817205271952e2684ee4d158a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317565#issuecomment-2151066168
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/jupyter-contrib/jupyter_nbextensions_configurator/compare/refs/tags/0.6.3...0.6.4
+Result of `nixpkgs-review pr 317565` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog:
-https://github.com/Jupyter-contrib/jupyter_nbextensions_configurator/releases/tag/0.6.4
----
- .../default.nix                               | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+  4 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix b/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-index 5b1bed18d96e..b824fd000970 100644
---- a/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-+++ b/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   jupyter-contrib-core,
-   jupyter-core,
-   jupyter-server,
-@@ -16,26 +15,17 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-nbextensions-configurator";
--  version = "0.6.3";
--  format = "setuptools";
-+  version = "0.6.4";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-contrib";
-     repo = "jupyter_nbextensions_configurator";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ovKYHATRAC5a5qTMv32ohU2gJd15/fRKXa5HI0zGp/0=";
-+    hash = "sha256-U4M6pGV/DdE+DOVMVaoBXOhfRERt+yUa+gADgqRRLn4=";
-   };
- 
--  patches = [
--    # https://github.com/Jupyter-contrib/jupyter_nbextensions_configurator/pull/166
--    (fetchpatch {
--      name = "notebook-v7-compat.patch";
--      url = "https://github.com/Jupyter-contrib/jupyter_nbextensions_configurator/commit/a600cef9222ca0c61a6912eb29d8fa0323409705.patch";
--      hash = "sha256-Rt9r5ZOgnhBcs18+ET5+k0/t980I2DiVN8oHkGLp0iw=";
--    })
--  ];
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     jupyter-contrib-core
-     jupyter-core
-     jupyter-server
-@@ -59,11 +49,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "jupyter_nbextensions_configurator" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "A jupyter notebook serverextension providing config interfaces for nbextensions";
-     mainProgram = "jupyter-nbextensions_configurator";
-     homepage = "https://github.com/jupyter-contrib/jupyter_nbextensions_configurator";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ GaetanLepage ];
-+    changelog = "https://github.com/Jupyter-contrib/jupyter_nbextensions_configurator/releases/tag/${version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
- }
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+
+  40 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- sasview
+- sasview.dist
+- shell-gpt
+- shell-gpt.dist
+
+  16 packages built:
+
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist

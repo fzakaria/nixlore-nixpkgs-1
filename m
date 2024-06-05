@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-find-repos: init at 2.1.0
-Date: Wed, 05 Jun 2024 08:59:44 +0000
-Message-ID: <310098.rc1627305351@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 10:52:23 +0000
+Message-ID: <310098.rc1627505772@nixpkgs.nixlore.dev>
 In-Reply-To: <310098.rc1626794007@nixpkgs.nixlore.dev>
 References: <310098@nixpkgs.nixlore.dev> <310098.rc1626794007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310098#discussion_r1627305351
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310098#discussion_r1627505772
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ lib.maintainers.yajo ];
 > +  };
 
-We're trying to deprecate that behaviour in nixpkgs :)
-Please set mainProgram to a string, not `pname`
+Weird! Done, anyway. Thanks :)

@@ -1,17 +1,17 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qemu: add user space emulator only variant
-Date: Wed, 05 Jun 2024 14:49:45 +0000
-Message-ID: <314998.c2150262709@nixpkgs.nixlore.dev>
-In-Reply-To: <314998@nixpkgs.nixlore.dev>
-References: <314998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.ts-comments-nvim: init at 2024-05-26
+Date: Wed, 05 Jun 2024 15:32:07 +0000
+Message-ID: <314885.c2150366858@nixpkgs.nixlore.dev>
+In-Reply-To: <314885@nixpkgs.nixlore.dev>
+References: <314885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#issuecomment-2150262709
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314885#issuecomment-2150366858
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I liked all the separate commits. They made reviewing easier.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There you go. (I had to reorganize things a bit because the newly added flags and disabled dependencies mean that some of the commits in the middle stopped making sense.)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4036

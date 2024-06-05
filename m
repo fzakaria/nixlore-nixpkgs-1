@@ -1,19 +1,24 @@
-From: "51k34" <51k34@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jdMacroPlayer
-Date: Wed, 05 Jun 2024 01:26:04 +0000
-Message-ID: <316709.c2148690975@nixpkgs.nixlore.dev>
-In-Reply-To: <316709@nixpkgs.nixlore.dev>
-References: <316709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opentelemetry: fix version
+Date: Wed, 05 Jun 2024 01:47:05 +0000
+Message-ID: <316957.rc1626819392@nixpkgs.nixlore.dev>
+In-Reply-To: <316957.rc1624889200@nixpkgs.nixlore.dev>
+References: <316957@nixpkgs.nixlore.dev> <316957.rc1624889200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316709#issuecomment-2148690975
-X-GitHub-Login: 51k34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316957#discussion_r1626819392
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Always use the latest stable version. You can use the source tarball to create the package.
+> diff --git a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
+> @@ -13,7 +14,7 @@
+>  buildPythonPackage {
+>    inherit (opentelemetry-api) src;
+>    pname = "opentelemetry-exporter-prometheus";
+> -  version = "0.44b0";
+> +  version = opentelemetry-instrumentation.version;
 
-> Install it as a normal Python package and run install-unix-datafiles.py to install all other files. It depends on pyQt6, jeepney and ydotool. There is also an optional dependency for setproctitle.
-
-> You can use the [official AUR package](https://aur.archlinux.org/packages/jdmacroplayer) as reference on how to package it.
+Thanks for the insight!
+I've already set up the updateScript to update both at the same time. ref. https://github.com/NixOS/nixpkgs/commit/32da45d943575e585c4a03b1d2b9039745c5c545

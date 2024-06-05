@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: use upstream's default cryptographic algorithms
-Date: Wed, 05 Jun 2024 13:10:40 +0000
-Message-ID: <316934.c2149851554@nixpkgs.nixlore.dev>
-In-Reply-To: <316934@nixpkgs.nixlore.dev>
-References: <316934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib, treewide: introduce `repoRevToName` and use it to cleanup most `fetch*` functions
+Date: Wed, 05 Jun 2024 13:11:13 +0000
+Message-ID: <316668.rc1627748488@nixpkgs.nixlore.dev>
+In-Reply-To: <316668.rc1623650482@nixpkgs.nixlore.dev>
+References: <316668@nixpkgs.nixlore.dev> <316668.rc1623650482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316934#issuecomment-2149851554
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316668#discussion_r1627748488
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mozilla has fired their security team who was in charge of config recommendations back in 2020.
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -50,6 +50,39 @@ let
+>        default = false;
+>      };
+>  
+> +    nameSourcesPrettily =  mkOption {
+
+It's shorter because it is more obscure.
+verb-adjective-name is clearer than name-name-adverb.
+
+On the other hand, it depends on the previous tristate vs boolean-plus-state discussion.

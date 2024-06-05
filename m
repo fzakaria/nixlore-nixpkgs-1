@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: allow running shellcheck on generated systemd scripts
-Date: Wed, 05 Jun 2024 10:46:07 +0000
-Message-ID: <311394.rc1627492399@nixpkgs.nixlore.dev>
-In-Reply-To: <311394.r2098742235@nixpkgs.nixlore.dev>
-References: <311394@nixpkgs.nixlore.dev> <311394.r2098742235@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 10:47:02 +0000
+Message-ID: <311394.r2098742235@nixpkgs.nixlore.dev>
+In-Reply-To: <311394@nixpkgs.nixlore.dev>
+References: <311394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#discussion_r1627492399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#pullrequestreview-2098742235
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -62,6 +62,7 @@ let
->    # latter case it makes one last attempt at importing, allowing the system to
->    # (eventually) boot even with a degraded pool.
->    importLib = {zpoolCmd, awkCmd, cfgZfs}: ''
-> +    # shellcheck disable=SC2013
+Very good idea. I think the only thing that really needs some discussion, is what we are going to do about the shellcheck mkdir -p error. Maybe we ignore it by default for now?
 
-We should add a short comment, why this was added
+Also please remind me in a week or so, that I want to test this on my deployments.

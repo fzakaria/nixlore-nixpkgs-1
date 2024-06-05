@@ -1,27 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDicts.ro-ro: init at 3.3.10
-Date: Wed, 05 Jun 2024 13:09:35 +0000
-Message-ID: <313374.rc1627741119@nixpkgs.nixlore.dev>
-In-Reply-To: <313374.rc1621389251@nixpkgs.nixlore.dev>
-References: <313374@nixpkgs.nixlore.dev> <313374.rc1621389251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero-beta: 7.0.0-65 -> 7.0.0-83
+Date: Wed, 05 Jun 2024 15:02:12 +0000
+Message-ID: <313107.rc1627957260@nixpkgs.nixlore.dev>
+In-Reply-To: <313107.patch.573f27b24c65@nixpkgs.nixlore.dev>
+References: <313107@nixpkgs.nixlore.dev> <313107.patch.573f27b24c65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#discussion_r1627741119
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313107#discussion_r1627957260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-> @@ -967,4 +967,33 @@ rec {
+> diff --git a/pkgs/by-name/zo/zotero-beta/package.nix b/pkgs/by-name/zo/zotero-beta/package.nix
+> @@ -2,104 +2,60 @@
 > [...]
-> +    dictFileName = "ro_RO";
-> +    fileName = "${dictFileName}.${version}.zip";
-> +    shortDescription = "Romanian (Romania)";
-> +    readmeFile = "README";
-> +
-> +    src = fetchurl {
-> +      url = "https://downloads.sourceforge.net/rospell/${fileName}";
-> +      sha256 = "7f128d64ea06c9e6711c30b118c0afeefb014d8f33c92daccdf455aba2d04519";
+>  
+> -  src = fetchurl {
+> -    url = "https://download.zotero.org/client/beta/${version}.65%2Bb047f3d90/Zotero-${version}.65%2Bb047f3d90_linux-x86_64.tar.bz2";
+> -    hash = "sha256-e7T/hvb8bFb4hkouihBkgqUu4ugYoUMHNVKxh0r/WUM=";
+> -  };
+> +  src =
+> +    let
+> +      escapedVersion = builtins.replaceStrings ["+"] ["%2B"] version;
 
-Set it to empty string, rebuild, get the hash from that error. Never use `sha256sum` here.
+```suggestion
+      escapedVersion = lib.replaceStrings ["+"] ["%2B"] version;
+```

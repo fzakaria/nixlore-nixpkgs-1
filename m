@@ -1,15 +1,31 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-window-picker: init at 2023-12-17
-Date: Wed, 05 Jun 2024 07:02:05 +0000
-Message-ID: <317364.closed.1717570925@nixpkgs.nixlore.dev>
-In-Reply-To: <317364@nixpkgs.nixlore.dev>
-References: <317364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mujoco: 3.1.5 -> 3.1.6
+Date: Wed, 05 Jun 2024 07:02:13 +0000
+Message-ID: <317365.c2149031195@nixpkgs.nixlore.dev>
+In-Reply-To: <317365@nixpkgs.nixlore.dev>
+References: <317365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317364
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317365#issuecomment-2149031195
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 317365` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages marked as broken and skipped:
+
+- mujoco
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.mujoco
+- python311Packages.mujoco.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist

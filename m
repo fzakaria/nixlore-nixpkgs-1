@@ -1,20 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: init at 2.0.7
-Date: Tue, 04 Jun 2024 22:46:58 +0000
-Message-ID: <311927.c2148533207@nixpkgs.nixlore.dev>
-In-Reply-To: <311927@nixpkgs.nixlore.dev>
-References: <311927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mokuro: init at 0.1.8
+Date: Wed, 05 Jun 2024 00:44:28 +0000
+Message-ID: <311731.c2148635645@nixpkgs.nixlore.dev>
+In-Reply-To: <311731@nixpkgs.nixlore.dev>
+References: <311731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927#issuecomment-2148533207
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311731#issuecomment-2148635645
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Scrolling through albums/artists/titles is super slow, could be related to file permissions :thinking: 
-  - ```
-    ERROR (MainThread) [music_assistant.helpers.process] Detected that you are running the (docker) container without permissive access rights. This will impact performance !
-    ```
-- They have no browser playback :(
-  - The companion app can be a playback target
+any reason why this is not merged?

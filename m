@@ -1,23 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/{ollama,open-webui}: minor service update
-Date: Wed, 05 Jun 2024 06:19:29 +0000
-Message-ID: <317286.rc1627039474@nixpkgs.nixlore.dev>
-In-Reply-To: <317286.rc1626990213@nixpkgs.nixlore.dev>
-References: <317286@nixpkgs.nixlore.dev> <317286.rc1626990213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.2.5 -> 0.2.6
+Date: Wed, 05 Jun 2024 06:19:32 +0000
+Message-ID: <317192.c2148970636@nixpkgs.nixlore.dev>
+In-Reply-To: <317192@nixpkgs.nixlore.dev>
+References: <317192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317286#discussion_r1627039474
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317192#issuecomment-2148970636
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -78,11 +78,11 @@ in
->          '';
->        };
->        port = lib.mkOption {
-> -        type = types.nullOr types.ints.u16;
-> +        type = types.port;
+Result of `nixpkgs-review pr 317192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you prefer, I can revert that change, you're maintaining it, I don't want to hijack anything.
+  4 packages built:
+
+- uv (python311Packages.uv)
+- uv.dist (python311Packages.uv.dist)
+- python312Packages.uv
+- python312Packages.uv.dist

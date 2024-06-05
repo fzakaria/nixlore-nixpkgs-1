@@ -1,109 +1,73 @@
-From: "Daniel Baker" <daniel.n.baker@gmail.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix the update script so it points at the new nixos/nixfmt repo and bump to the lasest version on master.
-Date: Wed, 05 Jun 2024 20:28:20 +0000
-Message-ID: <317552.patch.2c2f1d042f35@nixpkgs.nixlore.dev>
-In-Reply-To: <317552@nixpkgs.nixlore.dev>
-References: <317552@nixpkgs.nixlore.dev>
+Subject: [vcpkg] Binaries compiled using vcpkg cannot be ran since libstdc++ is not found
+Date: Wed, 05 Jun 2024 20:28:48 +0000
+Message-ID: <317553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317552/commits/2c2f1d042f35d6c22df4fcdef793d22a2ac1da62
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317553
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixfmt-rfc-style/date.txt         |  2 +-
- .../ni/nixfmt-rfc-style/generated-package.nix     | 15 ++++++++-------
- pkgs/by-name/ni/nixfmt-rfc-style/package.nix      |  7 -------
- pkgs/by-name/ni/nixfmt-rfc-style/update.sh        |  6 +++---
- 4 files changed, 12 insertions(+), 18 deletions(-)
+### Describe the bug
+vcpkg patch the RPATH of executables for all tool ports. The problem is that it patches rpath in a way that makes libstdc++ not found, since paths from the nix store seems to be removed.
 
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-index f4f1f2ef867e..c494f5c70a47 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-@@ -1 +1 @@
--2024-03-01
-+2024-05-28
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-index 738b3e53c872..e1e8f89df13d 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-@@ -1,26 +1,27 @@
- # This file has been autogenerate with cabal2nix.
- # Update via ./update.sh
- { mkDerivation, base, cmdargs, directory, fetchzip, filepath, lib
--, megaparsec, mtl, parser-combinators, safe-exceptions, scientific
--, text, transformers, unix
-+, megaparsec, mtl, parser-combinators, pretty-simple
-+, safe-exceptions, scientific, text, transformers, unix
- }:
- mkDerivation {
-   pname = "nixfmt";
--  version = "0.5.0";
-+  version = "0.6.0";
-   src = fetchzip {
--    url = "https://github.com/piegamesde/nixfmt/archive/2b5ee820690bae64cb4003e46917ae43541e3e0b.tar.gz";
--    sha256 = "1i1jbc1q4gd7fpilwy6s3a583yl5l8d8rlmipygj61mpclg9ihqg";
-+    url = "https://github.com/nixos/nixfmt/archive/c67a7b65906bd2432730929bd0e4957659c95b8e.tar.gz";
-+    sha256 = "03f00vwlla6i3m125389h3xjsl5xm07630ahm4w5gqwq1007y3r2";
-   };
-   isLibrary = true;
-   isExecutable = true;
-   libraryHaskellDepends = [
--    base megaparsec mtl parser-combinators scientific text transformers
-+    base megaparsec mtl parser-combinators pretty-simple scientific
-+    text transformers
-   ];
-   executableHaskellDepends = [
-     base cmdargs directory filepath safe-exceptions text unix
-   ];
-   jailbreak = true;
--  homepage = "https://github.com/serokell/nixfmt";
-+  homepage = "https://github.com/NixOS/nixfmt";
-   description = "An opinionated formatter for Nix";
-   license = lib.licenses.mpl20;
-   mainProgram = "nixfmt";
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
-index 90e6dbf2e25d..bf1c093051d5 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
-@@ -14,13 +14,6 @@ let
- 
-     passthru.updateScript = ./update.sh;
- 
--    patches = [
--      (fetchpatch {
--        url = "https://github.com/serokell/nixfmt/commit/ca9c8975ed671112fdfce94f2e9e2ad3de480c9a.patch";
--        hash = "sha256-UOSAYahSKBsqPMVcQJ3H26Eg2xpPAsNOjYMI6g+WTYU=";
--      })
--    ];
--
-     maintainers = lib.teams.formatter.members;
- 
-     # These tests can be run with the following command.
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/update.sh b/pkgs/by-name/ni/nixfmt-rfc-style/update.sh
-index c70a6e88e788..9213c7396452 100755
---- a/pkgs/by-name/ni/nixfmt-rfc-style/update.sh
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/update.sh
-@@ -13,8 +13,8 @@ derivation_file="${script_dir}/generated-package.nix"
- date_file="${script_dir}/date.txt"
- 
- # This is the latest version of nixfmt-rfc-style branch on GitHub.
--new_version=$(curl --silent https://api.github.com/repos/piegamesde/nixfmt/git/refs/heads/rfc101-style | jq '.object.sha' --raw-output)
--new_date=$(curl --silent https://api.github.com/repos/piegamesde/nixfmt/git/commits/"$new_version" | jq '.committer.date' --raw-output)
-+new_version=$(curl --silent https://api.github.com/repos/nixos/nixfmt/git/refs/heads/master | jq '.object.sha' --raw-output)
-+new_date=$(curl --silent https://api.github.com/repos/nixos/nixfmt/git/commits/"$new_version" | jq '.committer.date' --raw-output)
- 
- echo "Updating nixfmt-rfc-style to version $new_date."
- echo "Running cabal2nix and outputting to ${derivation_file}..."
-@@ -25,7 +25,7 @@ cat > "$derivation_file" << EOF
- EOF
- 
- cabal2nix --jailbreak \
--  "https://github.com/piegamesde/nixfmt/archive/${new_version}.tar.gz" \
-+  "https://github.com/nixos/nixfmt/archive/${new_version}.tar.gz" \
-   >> "$derivation_file"
- 
- date --date="$new_date" -I > "$date_file"
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix shell nixpkgs#vcpkg`
+2. `vcpkg install gperf --x-install-path=./vcpkg_installed`
+3. Run the gperf executable found in `vcpkg_installed`
+
+See in the `vcpkg install` output:
+```
+Adjusted RPATH of '/root/.vcpkg/root/packages/gperf_aarch64-linux-clang/tools/gperf/gperf' (From '/app/test123/outputs/out/lib:/nix/store/i69jll18a0an6z14dq71b49xdl8kcqhk-glibc-2.39-5/lib:/nix/store/k0cqy1zwwzjxqcn4fgbjrclr32nbl263-gcc-13.2.0-lib/lib:/nix/store/0x7jwnqfz1d9sciz7nxff0c6hxrcn61m-gcc-13.2.0-libgcc/lib' -> To '$ORIGIN:$ORIGIN/../../lib'
+```
+See executable fail running:
+```
+gperf: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory
+```
+### Expected behavior
+
+Nix paths should not be removed from RPATH
+
+### Additional context
+[This function](https://github.com/microsoft/vcpkg/blob/a4275b7eee79fb24ec2e135481ef5fce8b41c339/scripts/cmake/z_vcpkg_fixup_rpath.cmake#L1) might need to be patch to keep nix paths for libstdc++. If anyone with good knowledge of how the nix gcc wrapper and clang wrapper works, that would be incredibly helpful to fix this issue.
+
+Also, see ldd output:
+```
+ldd ./vcpkg_installed/<triplet>/tools/gperf/gperf
+        linux-vdso.so.1 (0x0000ffff9982d000)
+        libstdc++.so.6 => not found
+        libm.so.6 => /nix/store/i69jll18a0an6z14dq71b49xdl8kcqhk-glibc-2.39-5/lib/libm.so.6 (0x0000ffff99700000)
+        libgcc_s.so.1 => /nix/store/c7lp1frzvsa603v9gj97i5alyxslf927-xgcc-13.2.0-libgcc/lib/libgcc_s.so.1 (0x0000ffff996c0000)
+        libc.so.6 => /nix/store/i69jll18a0an6z14dq71b49xdl8kcqhk-glibc-2.39-5/lib/libc.so.6 (0x0000ffff99510000)
+        /nix/store/i69jll18a0an6z14dq71b49xdl8kcqhk-glibc-2.39-5/lib/ld-linux-aarch64.so.1 (0x0000ffff997f0000)
+```
+Weirdly, libc, libgcc_s and libm are all found, but not libstdc++
+
+### Notify maintainers
+
+Of course I know the maintainers. He's me. And @Guekka :)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.5.0-15-generic`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.0`
+ - channels(root): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317553

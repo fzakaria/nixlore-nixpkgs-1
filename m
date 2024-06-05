@@ -1,89 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/37] python312Packages.bthome-ble: fix habluetooth 3.0 compat
-Date: Wed, 05 Jun 2024 21:54:05 +0000
-Message-ID: <317573.patch.444fa7e26339@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/37] python312Packages.home-assistant-bluetooth: fix habluetooth 3.0 compat
+Date: Wed, 05 Jun 2024 21:54:06 +0000
+Message-ID: <317573.patch.8aa58d71f6e8@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/444fa7e26339de16e46919ebae4278d36a645bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/8aa58d71f6e80aef536660dc074615d09701e2f8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bthome-ble/default.nix     |  4 ++
- .../bthome-ble/habluetooth-3.0-compat.patch   | 48 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/bthome-ble/habluetooth-3.0-compat.patch
+ .../home-assistant-bluetooth/default.nix      |  5 ++
+ .../habluetooth-3.0-compat.patch              | 50 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
 
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index fc4ac4b9fde0..97020e27a997 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -26,6 +26,10 @@ buildPythonPackage rec {
-     hash = "sha256-v3SzzbdWRJISuF1THHlrvci4b+H1Zw/0e5iSEB0Scvw=";
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+index fba93118b9de..f155a5db19c3 100644
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+@@ -31,6 +31,11 @@ buildPythonPackage rec {
+     hash = "sha256-KTaZ3xbZpBIN5zP73YdJW6QeCQThGdqejnfWwvL+0R8=";
    };
  
 +  patches = [
++    # https://github.com/home-assistant-libs/home-assistant-bluetooth/issues/38
 +    ./habluetooth-3.0-compat.patch
 +  ];
 +
    postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail " --cov=bthome_ble --cov-report=term-missing:skip-covered" ""
-diff --git a/pkgs/development/python-modules/bthome-ble/habluetooth-3.0-compat.patch b/pkgs/development/python-modules/bthome-ble/habluetooth-3.0-compat.patch
+     # drop pytest parametrization (coverage, etc.)
+     sed -i '/addopts/d' pyproject.toml
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch b/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
 new file mode 100644
-index 000000000000..5e31475dd9dc
+index 000000000000..c56d890fd8aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/bthome-ble/habluetooth-3.0-compat.patch
-@@ -0,0 +1,48 @@
-+diff --git a/tests/test_parser_v1.py b/tests/test_parser_v1.py
-+index d717263..bb03d80 100644
-+--- a/tests/test_parser_v1.py
-++++ b/tests/test_parser_v1.py
-+@@ -77,6 +77,7 @@ def bytes_to_service_info(
-+         advertisement=None,
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
+@@ -0,0 +1,50 @@
++diff --git a/tests/test_models.py b/tests/test_models.py
++index ecfd70c..b8001f2 100644
++--- a/tests/test_models.py
+++++ b/tests/test_models.py
++@@ -88,6 +88,7 @@ def test_model_from_scanner():
++         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
++         "source": "local",
++         "time": now,
+++        "tx_power": -127,
++     }
++ 
++ 
++@@ -109,6 +110,7 @@ def test_construct_service_info_bleak():
++         advertisement=switchbot_adv,
 +         connectable=False,
-+         time=ADVERTISEMENT_TIME,
++         time=now,
 ++        tx_power=None,
 +     )
 + 
++     assert service_info.service_uuids == ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"]
++@@ -132,6 +134,7 @@ def test_construct_service_info_bleak():
++         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
++         "source": "local",
++         "time": now,
+++        "tx_power": None,
++     }
 + 
-+@@ -96,6 +97,7 @@ def bytes_to_encrypted_service_info(
-+         advertisement=None,
++ 
++@@ -165,6 +168,7 @@ def test_from_device_and_advertisement_data():
++         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
++         "source": "local",
++         "time": now_monotonic,
+++        "tx_power": -127,
++     }
++ 
++ 
++@@ -200,6 +204,7 @@ def test_pyobjc_compat():
++         advertisement=switchbot_adv,
 +         connectable=False,
-+         time=ADVERTISEMENT_TIME,
++         time=now,
 ++        tx_power=None,
 +     )
 + 
-+ 
-+@@ -1195,6 +1197,7 @@ def test_bthome_multiple_uuids(caplog):
-+         advertisement=None,
-+         connectable=False,
-+         time=ADVERTISEMENT_TIME,
-++        tx_power=None,
-+     )
-+ 
-+     device = BTHomeBluetoothDeviceData()
-+diff --git a/tests/test_parser_v2.py b/tests/test_parser_v2.py
-+index 8fee31a..3ff8bc3 100644
-+--- a/tests/test_parser_v2.py
-++++ b/tests/test_parser_v2.py
-+@@ -97,6 +97,7 @@ def bytes_to_service_info(
-+         advertisement=None,
-+         connectable=False,
-+         time=time,
-++        tx_power=None,
-+     )
-+ 
-+ 
-+@@ -3171,6 +3172,7 @@ def test_bthome_multiple_uuids(caplog):
-+         advertisement=None,
-+         connectable=False,
-+         time=ADVERTISEMENT_TIME,
-++        tx_power=None,
-+     )
-+ 
-+     device = BTHomeBluetoothDeviceData()
++     assert service_info.service_uuids == ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"]
++@@ -223,4 +228,5 @@ def test_pyobjc_compat():
++         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
++         "source": "local",
++         "time": now,
+++        "tx_power": None,
++     }

@@ -1,17 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala_3: 3.3.1 -> 3.3.3
-Date: Wed, 05 Jun 2024 19:48:15 +0000
-Message-ID: <315948.r2100154980@nixpkgs.nixlore.dev>
-In-Reply-To: <315948@nixpkgs.nixlore.dev>
-References: <315948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.pylaunches: 1.4.0 -> 2.0.0
+Date: Wed, 05 Jun 2024 20:26:42 +0000
+Message-ID: <315806.merged.1717619202@nixpkgs.nixlore.dev>
+In-Reply-To: <315806@nixpkgs.nixlore.dev>
+References: <315806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315948#pullrequestreview-2100154980
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315806
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: karolchmist <karolchmist@users.noreply.github.com>
+Merged into home-assistant as .

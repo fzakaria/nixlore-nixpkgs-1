@@ -1,74 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/37] python312Packages.hdate: 0.10.4 -> 0.10.8
-Date: Wed, 05 Jun 2024 21:54:09 +0000
-Message-ID: <317573.patch.19f8ee540d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/37] home-assistant.intents: 2024.4.24 -> 2024.6.5
+Date: Wed, 05 Jun 2024 21:54:10 +0000
+Message-ID: <317573.patch.c9debc32d345@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/19f8ee540d27f6ce0ba537da2310b1372e180b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/c9debc32d3458e470f0930151aebe4cb97e3ac63
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.5
-https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.6
-https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.7
-https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.8
+https://github.com/home-assistant/intents-package/compare/2024.4.24...2024.6.5
 ---
- .../python-modules/hdate/default.nix          | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdate/default.nix b/pkgs/development/python-modules/hdate/default.nix
-index a725414ece47..0a005cba2ac6 100644
---- a/pkgs/development/python-modules/hdate/default.nix
-+++ b/pkgs/development/python-modules/hdate/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-+  pythonRelaxDepsHook,
-   pytestCheckHook,
-   pythonOlder,
-   pytz,
-@@ -11,8 +12,8 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index e72240cd6b83..06b68cfd383e 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "hdate";
--  version = "0.10.4";
--  format = "pyproject";
-+  version = "0.10.8";
-+  pyproject = true;
+   pname = "home-assistant-intents";
+-  version = "2024.4.24";
++  version = "2024.6.5";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -20,18 +21,20 @@ buildPythonPackage rec {
-     owner = "py-libhdate";
-     repo = "py-libhdate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NF2ZA9ruW7sL2tLY11VAtyPRxGg2o5/mpv3ZsH/Zxb8=";
-+    hash = "sha256-SANCZl+1ghUuuxZAl6oycvo7hB7mIagjVEmwzarsspk=";
+   disabled = pythonOlder "3.9";
+@@ -29,18 +29,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "home-assistant";
+     repo = "intents-package";
+-    # https://github.com/home-assistant/intents-package/issues/3
+-    rev = "a68176a189c3def87cb11ad39baacea2440ce668";
+-    hash = "sha256-SUIJWoA0ltg+bjYn4J5kvAk4Eh23uxEcdxonkTSV0m0=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-2rACxdgvCWnyhfVRAVbLTaEAYquAkLnfxi7zeZYZslI=";
+     fetchSubmodules = true;
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace 'pytz = ">= 2020.0"' 'pytz = "*"' \
--      --replace 'astral = {version = "^2.2", python = "^3.6"}' 'astral = "*"'
+-      --replace-fail "setuptools~=62.3" "setuptools" \
+-      --replace-fail "wheel~=0.37.1" "wheel"
 -  '';
-+  build-system = [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
+-
+   build-system = [
+     setuptools
  
--  nativeBuildInputs = [ poetry-core ];
-+  pythonRelaxDeps = [
-+    "astral"
-+    "pytz"
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     astral
-     pytz
-   ];

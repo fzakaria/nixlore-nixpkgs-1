@@ -1,22 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffado: fix hash, see https://ffado.org/posts/ffado-2.4.8-tarball_fix/
-Date: Wed, 05 Jun 2024 12:37:55 +0000
-Message-ID: <317396.r2099017365@nixpkgs.nixlore.dev>
-In-Reply-To: <317396@nixpkgs.nixlore.dev>
-References: <317396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/release-notes: migration note for stalwart-mail user
+Date: Wed, 05 Jun 2024 12:38:13 +0000
+Message-ID: <317239.rc1627681927@nixpkgs.nixlore.dev>
+In-Reply-To: <317239.rc1627559682@nixpkgs.nixlore.dev>
+References: <317239@nixpkgs.nixlore.dev> <317239.rc1627559682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317396#pullrequestreview-2099017365
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317239#discussion_r1627681927
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Running phase: unpackPhase
-unpacking source archive /nix/store/hybfr7g58qi4kqwp5gx5yp5a13rdd0gr-libffado-2.4.8.tgz
-source root is libffado-2.4.8/libffado
-setting SOURCE_DATE_EPOCH to timestamp 1645791910 of file libffado-2.4.8/libffado/ffado.h.in
-Running phase: patchPhase
-substitute(): ERROR: file './support/tools/ffado-diag.in' does not exist
-```
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -26,6 +26,13 @@
+> [...]
+>    [`services.stalwart-mail.package`](#opt-services.stalwart-mail.package).
+>  
+> +- The `stalwart-mail` service now runs under the `stalwart-mail` user and group
+> +  instead of a `DynamicUser`, to avoid the automatic ownership change on its
+> +  large file store each time the service was started. This module change
+> +  requires administrators to manually move the state directory from
+> +  `/var/lib/private/stalwart-mail` to `/var/lib/stalwart-mail` and to
+> +  set the ownership of this directory and its content to `stalwart-mail`.
+
+Amended as suggested 👍

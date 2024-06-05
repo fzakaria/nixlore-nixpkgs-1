@@ -1,20 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update mypy to version 1.10.0
-Date: Wed, 05 Jun 2024 22:46:37 +0000
-Message-ID: <317301.c2151083551@nixpkgs.nixlore.dev>
-In-Reply-To: <317301@nixpkgs.nixlore.dev>
-References: <317301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgit2: 1.7.2 -> 1.8.1; python312Packages.pygit2: 1.14.1 -> 1.15.0
+Date: Wed, 05 Jun 2024 22:49:10 +0000
+Message-ID: <317275.rc1628531635@nixpkgs.nixlore.dev>
+In-Reply-To: <317275.rc1627793809@nixpkgs.nixlore.dev>
+References: <317275@nixpkgs.nixlore.dev> <317275.rc1627793809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317301#issuecomment-2151083551
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317275#discussion_r1628531635
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the nixos test-driver type check, and is therefore a channel blocker.
+> diff --git a/pkgs/development/libraries/libgit2-glib/default.nix b/pkgs/development/libraries/libgit2-glib/default.nix
+> @@ -26,6 +27,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "EzHa2oOPTh9ZGyZFnUQSajJd52LcPNJhU6Ma+9/hgZA=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "support-libgit2-1.8.patch";
+> +      url = "https://github.com/GNOME/libgit2-glib/pull/4/commits/304a8c3fae1784d665e92c1ce2143c66d7ecf47f.patch";
 
-```
- ## run mypy
- test_driver/driver.py:109: error: No return value expected  [return-value]
- Found 1 error in 1 file (checked 8 source files)
+> This patch looks insufficient
+
+it builds as is
+
+> if the commit garbage collected
+
+gh doesn't gc ever, unless you file a support ticket
+
+> And `fetchpatch2` should not be used for dynamically-generated patches – it produces unstable FODs because short git commit ids in the patch will be lengthened eventually.
+
+Not sure what you're asking for here

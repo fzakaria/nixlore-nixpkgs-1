@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.10.0 -> 7.11.1
+Subject: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.10.0 -> 7.11.1
 Date: Wed, 05 Jun 2024 12:43:54 +0000
-Message-ID: <317422.c2149758651@nixpkgs.nixlore.dev>
-In-Reply-To: <317422@nixpkgs.nixlore.dev>
-References: <317422@nixpkgs.nixlore.dev>
+Message-ID: <317437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317422#issuecomment-2149758651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317437
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Bot-based backport to `release-23.11`, triggered by a label in #317422.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317437
+base-commit: fcd3d98d26a26d3adc2ffddb0908e60b08fc4b03

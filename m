@@ -1,57 +1,75 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.0 -> 2.3.1
-Date: Wed, 05 Jun 2024 22:19:57 +0000
-Message-ID: <317576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.torch: 2.3.0 -> 2.3.1
+Date: Wed, 05 Jun 2024 22:19:58 +0000
+Message-ID: <317576.patch.4801966c3f34@nixpkgs.nixlore.dev>
+In-Reply-To: <317576@nixpkgs.nixlore.dev>
+References: <317576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317576/commits/4801966c3f343af73d74f801c62cb2eb616f7ab5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/pytorch/pytorch/compare/v2.3.0...v2.3.1
 
-Update the torch ecosystem:
-- `torch[-bin]`: 2.3.0 -> 2.3.1 https://github.com/pytorch/pytorch/releases/tag/v2.3.1
-  cc @teh @thoughtpolice @tscholak
-  cc @junjihashimoto
-- `torchaudio[-bin]`: 2.3.0 -> 2.3.1 https://github.com/pytorch/audio/releases/tag/v2.3.1
-  cc @junjihashimoto
-- `torchvision[-bin]`: 0.18.0 -> 0.18.1 https://github.com/pytorch/vision/releases/tag/v0.18.1
-  cc @ericsagnes
-  cc @junjihashimoto
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.3.1
 ---
+ pkgs/development/python-modules/torch/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317576
-base-commit: be1f4ed7ab5fe957bac1be8d441e8efc8828e627
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index 7fd7cc5a6614..ed1d61697da4 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -207,7 +207,7 @@ in
+ buildPythonPackage rec {
+   pname = "torch";
+   # Don't forget to update torch-bin to the same version.
+-  version = "2.3.0";
++  version = "2.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8.0";
+@@ -225,7 +225,7 @@ buildPythonPackage rec {
+     repo = "pytorch";
+     rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-UmH4Mv5QL7Mz4Y4pvxn8F1FGBR/UzYZjE2Ys8Oc0FWQ=";
++    hash = "sha256-vpgtOqzIDKgRuqdT8lB/g6j+oMIH1RPxdbjtlzZFjV8=";
+   };
+ 
+   patches =
+@@ -499,7 +499,7 @@ buildPythonPackage rec {
+     ++ lib.optionals MPISupport [ mpi ]
+     ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     astunparse
+     cffi
+     click
+@@ -629,18 +629,18 @@ buildPythonPackage rec {
+     cudaCapabilities = if cudaSupport then supportedCudaCapabilities else [ ];
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/pytorch/pytorch/releases/tag/v${version}";
+     # keep PyTorch in the description so the package can be found under that name on search.nixos.org
+     description = "PyTorch: Tensors and Dynamic neural networks in Python with strong GPU acceleration";
+     homepage = "https://pytorch.org/";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
+       teh
+       thoughtpolice
+       tscholak
+     ]; # tscholak esp. for darwin-related builds
+-    platforms = with platforms; linux ++ lib.optionals (!cudaSupport && !rocmSupport) darwin;
++    platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport && !rocmSupport) darwin;
+     broken = builtins.any trivial.id (builtins.attrValues brokenConditions);
+   };
+ }

@@ -1,15 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lxc: added option for unprivileged containers
-Date: Wed, 05 Jun 2024 18:34:12 +0000
-Message-ID: <310088.r2099917048@nixpkgs.nixlore.dev>
-In-Reply-To: <310088@nixpkgs.nixlore.dev>
-References: <310088@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 18:37:08 +0000
+Message-ID: <310088.rc1628261558@nixpkgs.nixlore.dev>
+In-Reply-To: <310088.rc1628245448@nixpkgs.nixlore.dev>
+References: <310088@nixpkgs.nixlore.dev> <310088.rc1628245448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310088#pullrequestreview-2099917048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310088#discussion_r1628261558
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some thoughts and suggested changes. Thanks!
+> diff --git a/pkgs/by-name/lx/lxc/package.nix b/pkgs/by-name/lx/lxc/package.nix
+> @@ -51,16 +51,37 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    "-Dsystemd-unitdir=${placeholder "out"}/lib/systemd/system"
+>      # re-enable when fixed https://github.com/lxc/lxc/issues/4427
+>      # "-Dtools-multicall=true"
+>    ];
+>  
+> +  # /run/current-system/sw/share
+> +  postInstall = ''
+> +    substituteInPlace $out/etc/default/lxc --replace "$out/etc/default" "/etc/default"
+
+I'd also like to not create `default` and store these in the `lxc` directory if possible.

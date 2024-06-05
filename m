@@ -1,41 +1,34 @@
-From: "Jono Chang" <jonathan.chang@silverpond.com.au>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 3070 -> 3089
-Date: Wed, 05 Jun 2024 10:31:19 +0000
-Message-ID: <317412.patch.b5331032eb63@nixpkgs.nixlore.dev>
-In-Reply-To: <317412@nixpkgs.nixlore.dev>
-References: <317412@nixpkgs.nixlore.dev>
+Subject: Package request: flclash
+Date: Wed, 05 Jun 2024 10:33:51 +0000
+Message-ID: <317413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317412/commits/b5331032eb63a6c84ad938fc10211b2e31da1f39
-X-GitHub-Login: jonochang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317413
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ggerganov/llama.cpp/compare/b3070..b3089
+**Project description**
 
-Changelog: https://github.com/ggerganov/llama.cpp/releases/tag/b3089
+A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.
+
+**Metadata**
+
+* homepage URL: https://github.com/chen08209/FlClash
+* source URL: https://github.com/chen08209/FlClash
+* license: gpl3
+* platforms: linux, darwin
+
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 38e3dd192f0b..4df9edcfced7 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -71,13 +71,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "3070";
-+  version = "3089";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-3PJ3YBFMSv2bFHkcDpOAZ/ZbuKEGjyfeLI7oavDbfBc=";
-+    hash = "sha256-bI1qSO0f+Uf7svcxAKt1g8fEXjJlMcJWO6zhMkjDGPA=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+Have no idea how to combine `buildGoModule` and `buildFlutterApplication`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317413

@@ -1,56 +1,49 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <galkowskikasper@gmail.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbclPackages.jzon: use up to date version from quicklisp
-Date: Wed, 05 Jun 2024 16:16:52 +0000
-Message-ID: <317495.patch.19c055c07805@nixpkgs.nixlore.dev>
-In-Reply-To: <317495@nixpkgs.nixlore.dev>
-References: <317495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/kafka: Added cluster/MirrorMaker testcase
+Date: Wed, 05 Jun 2024 16:17:19 +0000
+Message-ID: <317496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317495/commits/19c055c078050706a732a266c2f06a1ea75e00eb
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317496
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime jzon had a 1.0.0 release and was added to quicklisp.
----
- pkgs/development/lisp-modules/import/hydra.lisp |  1 +
- pkgs/development/lisp-modules/packages.nix      | 13 +------------
- 2 files changed, 2 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/lisp-modules/import/hydra.lisp b/pkgs/development/lisp-modules/import/hydra.lisp
-index 965b29967a39..8664ffadc08c 100644
---- a/pkgs/development/lisp-modules/import/hydra.lisp
-+++ b/pkgs/development/lisp-modules/import/hydra.lisp
-@@ -174,6 +174,7 @@
-    "clx-truetype"
-    "collectors"
-    "colorize"
-+   "com.inuoe.jzon"
-    "command-line-arguments"
-    "css-lite"
-    "css-selectors"
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index c93a99e07a79..90caed15cb69 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -108,18 +108,7 @@ let
-     ];
-   };
- 
--  jzon = build-asdf-system {
--    src = pkgs.fetchzip {
--      url = "https://github.com/Zulu-Inuoe/jzon/archive/6b201d4208ac3f9721c461105b282c94139bed29.tar.gz";
--      sha256 = "01d4a78pjb1amx5amdb966qwwk9vblysm1li94n3g26mxy5zc2k3";
--    };
--    version = "0.0.0-20210905-6b201d4208";
--    pname = "jzon";
--    lispLibs = [
--      super.closer-mop
--    ];
--    systems = [ "com.inuoe.jzon" ];
--  };
-+  jzon = super.com_dot_inuoe_dot_jzon;
- 
-   cl-notify = build-asdf-system {
-     pname = "cl-notify";
+Adds a Kafka cluster/MirrorMaker testcase.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317496
+base-commit: 49e17cbb766889bbc5b7f16a43ed88ee245d7b22

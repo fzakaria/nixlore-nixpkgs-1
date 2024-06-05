@@ -1,15 +1,27 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
-Date: Wed, 05 Jun 2024 14:37:31 +0000
-Message-ID: <308317.c2150214055@nixpkgs.nixlore.dev>
-In-Reply-To: <308317@nixpkgs.nixlore.dev>
-References: <308317@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 14:39:25 +0000
+Message-ID: <308317.rc1627919808@nixpkgs.nixlore.dev>
+In-Reply-To: <308317.rc1627609393@nixpkgs.nixlore.dev>
+References: <308317@nixpkgs.nixlore.dev> <308317.rc1627609393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#issuecomment-2150214055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#discussion_r1627919808
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't seem to get the open-source stuff to work. I'm writing my own filter, but in the meantime, I'm reverting this to the proprietary version.
+> diff --git a/pkgs/by-name/cu/cups-idprt/package.nix b/pkgs/by-name/cu/cups-idprt/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    runHook prePatch
+> +    sed -i 's/cupsModelNumber: 37155/cupsModelNumber: 20/g' ppd/*
+> +    sed -i 's/cupsFilter: "application\/vnd.cups-raster 100 raster-tspl"/cupsFilter: "application\/vnd.cups-raster 0 rastertolabel"/g' ppd/*
+> +    runHook postPatch
+> +  '';
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+
+No, but I thought that best practice was to disable any build steps that aren't used.

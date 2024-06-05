@@ -1,42 +1,20 @@
-From: "Raphael Groemmer" <mail@rapsn.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krew: add missing runtime dependency git
-Date: Wed, 05 Jun 2024 16:36:31 +0000
-Message-ID: <317499.patch.79c54e02dcc7@nixpkgs.nixlore.dev>
-In-Reply-To: <317499@nixpkgs.nixlore.dev>
-References: <317499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] raycast: 1.75.1 -> 1.75.2; raycast: remove pipefail
+Date: Wed, 05 Jun 2024 16:38:27 +0000
+Message-ID: <317500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317499/commits/79c54e02dcc79272eb6253fcd788d5205ff7da2c
-X-GitHub-Login: RAPSNX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317500
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/krew/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #316378.
 
-diff --git a/pkgs/development/tools/krew/default.nix b/pkgs/development/tools/krew/default.nix
-index 8fc0570800a9..490fc4b94a76 100644
---- a/pkgs/development/tools/krew/default.nix
-+++ b/pkgs/development/tools/krew/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, makeWrapper, gitMinimal }:
- 
- buildGoModule rec {
-   pname = "krew";
-@@ -15,6 +15,13 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/krew" ];
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/krew \
-+      --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+  '';
-+
-   meta = with lib; {
-     description = "Package manager for kubectl plugins";
-     mainProgram = "krew";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317500
+base-commit: 040366804791492b27e52f06a135748fd1f608f8

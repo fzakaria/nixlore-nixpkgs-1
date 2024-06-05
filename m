@@ -1,32 +1,29 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/activation/bootspec: rephrase
-Date: Wed, 05 Jun 2024 03:20:17 +0000
-Message-ID: <317347.patch.4f05b8e21304@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/activation/bootspec: fix style
+Date: Wed, 05 Jun 2024 03:20:18 +0000
+Message-ID: <317347.patch.5209c84957e0@nixpkgs.nixlore.dev>
 In-Reply-To: <317347@nixpkgs.nixlore.dev>
 References: <317347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317347/commits/4f05b8e213041cc8effb0815ac101d854e8f1d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317347/commits/5209c84957e0e932f25575c64b9b4db5c4bfa3b6
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/development/bootspec.chapter.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/development/bootspec.chapter.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/doc/manual/development/bootspec.chapter.md b/nixos/doc/manual/development/bootspec.chapter.md
-index b33d8ceaf277..5c662c4f5aa3 100644
+index 5c662c4f5aa3..eb307c43088e 100644
 --- a/nixos/doc/manual/development/bootspec.chapter.md
 +++ b/nixos/doc/manual/development/bootspec.chapter.md
-@@ -1,7 +1,7 @@
- # Bootspec {#sec-bootspec}
+@@ -33,4 +33,5 @@ To reduce incompatibility and prevent names from clashing between applications,
  
--Bootspec is a feature, introduced in the [RFC-0125 proposal](https://github.com/NixOS/rfcs/pull/125), the reference implementation can be found [there](https://github.com/NixOS/nixpkgs/pull/172237) in order to standardize bootloader support
--and advanced boot workflows such as SecureBoot and potentially more.
-+Bootspec is a feature introduced in [RFC-0125](https://github.com/NixOS/rfcs/pull/125) in order to standardize bootloader support and advanced boot workflows such as SecureBoot and potentially more.
-+The reference implementation can be found [here](https://github.com/NixOS/nixpkgs/pull/172237).
+ It is possible to enable your own bootloader through [`boot.loader.external.installHook`](options.html#opt-boot.loader.external.installHook) which can wrap an existing bootloader.
  
- The creation of bootspec documents is enabled by default.
- 
+-Currently, there is no good story to compose existing bootloaders to enrich their features, e.g. SecureBoot, etc. It will be necessary to reimplement or reuse existing parts.
++Currently, there is no good story to compose existing bootloaders to enrich their features, e.g. SecureBoot, etc.
++It will be necessary to reimplement or reuse existing parts.

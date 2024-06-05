@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codux: 15.27.0 -> 15.28.0
-Date: Wed, 05 Jun 2024 19:34:03 +0000
-Message-ID: <317435.r2100132769@nixpkgs.nixlore.dev>
-In-Reply-To: <317435@nixpkgs.nixlore.dev>
-References: <317435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] tera-cli: 0.3.0 -> 0.4.0
+Date: Wed, 05 Jun 2024 19:34:04 +0000
+Message-ID: <317538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317435#pullrequestreview-2100132769
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317538
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #317449.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317538
+base-commit: 812a26a9212786aa62c92da4c233bb7ae3f92d27

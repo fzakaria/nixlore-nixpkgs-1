@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gluten-lwt: 0.5.0 -> 0.5.1
-Date: Wed, 05 Jun 2024 19:03:37 +0000
-Message-ID: <317328.merged.1717614217@nixpkgs.nixlore.dev>
-In-Reply-To: <317328@nixpkgs.nixlore.dev>
-References: <317328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: use qt5
+Date: Wed, 05 Jun 2024 19:04:45 +0000
+Message-ID: <317321.c2150762765@nixpkgs.nixlore.dev>
+In-Reply-To: <317321@nixpkgs.nixlore.dev>
+References: <317321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317321#issuecomment-2150762765
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 391b084413815d24220615fe236333e61a0638a2.
+Please do this instead:
+```diff
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22217,7 +22217,7 @@ with pkgs;
+
+   libfabric = callPackage ../development/libraries/libfabric { };
+
+-  libfive = qt6Packages.callPackage ../development/libraries/libfive {
++  libfive = libsForQt5.callPackage ../development/libraries/libfive {
+     python = python3;
+   };
+```

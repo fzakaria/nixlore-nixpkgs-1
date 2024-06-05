@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: add gpgme to runtime lib path
-Date: Wed, 05 Jun 2024 05:10:09 +0000
-Message-ID: <317228.r2098046562@nixpkgs.nixlore.dev>
-In-Reply-To: <317228@nixpkgs.nixlore.dev>
-References: <317228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/{ollama,open-webui}: minor service update
+Date: Wed, 05 Jun 2024 05:11:02 +0000
+Message-ID: <317286.rc1626960359@nixpkgs.nixlore.dev>
+In-Reply-To: <317286.rc1626948643@nixpkgs.nixlore.dev>
+References: <317286@nixpkgs.nixlore.dev> <317286.rc1626948643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317228#pullrequestreview-2098046562
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317286#discussion_r1626960359
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -116,6 +116,13 @@ in
+> [...]
+>          '';
+>        };
+> +      openFirewall = lib.mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Whether to open the default ports in the firewall for the Ollama server.
+> +        '';
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Updated, thanks!

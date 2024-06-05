@@ -1,49 +1,220 @@
-From: "fred21O4" <fred21O4@users.noreply.github.com>
+From: "fred21O4" <67189813+fred21O4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/systemd-tmpfiles: add systemd.user.tmpfiles.settings and systemd.user.tmpfiles.users.<name>.settings
-Date: Wed, 05 Jun 2024 08:15:52 +0000
-Message-ID: <317383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add tmpfiles.settings to systemd.user.tmpfiles
+Date: Wed, 05 Jun 2024 08:15:53 +0000
+Message-ID: <317383.patch.aef86b28f388@nixpkgs.nixlore.dev>
+In-Reply-To: <317383@nixpkgs.nixlore.dev>
+References: <317383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317383/commits/aef86b28f388b6cda67ddaab28d2c1aa169cbcd9
 X-GitHub-Login: fred21O4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add the settings attribute to systemd.user.tmpfiles and systemd.user.tmpfiles.user.<name>
-This is to match systemd.tmpfiles and uses the same implementation with minor changes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd/user.nix | 155 ++++++++++++++++++++-
+ 1 file changed, 151 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317383
-base-commit: 093b4823ac40311d0b25b52c22218f45c0db6b6a
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 53fca631678c..b40938d6fbc3 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -53,7 +53,105 @@ let
+         ${concatStringsSep "\n" rules}
+       '';
+     };
+-in {
++
++  writeTmpfilesSettings = {settings, user ? null }:
++    let
++      suffix = optionalString (user != null) "-${user}";
++    in
++    mapAttrsToList (name: paths:
++      pkgs.writeTextFile {
++        name = "nixos-user-tmpfiles.d${suffix}-settings";
++        destination = "/etc/xdg/user-tmpfiles.d/${name}${suffix}.conf";
++        text = ''
++          # This file is created automatically and should not be modified.
++          # Please change the options ‘systemd.user.tmpfiles’ instead.
++          ${(concatStrings (mapAttrsToList (path: types:
++            concatStrings (mapAttrsToList (_type: entry: ''
++              '${entry.type}' '${path}' '${entry.mode}' '${entry.user}' '${entry.group}' '${entry.age}' ${entry.argument}
++            '') types)
++          ) paths ))}
++        '';
++      }
++    ) settings;
++
++  tmpfilesSettingsType = types.attrsOf (types.attrsOf (types.attrsOf (types.submodule ({ name, config, ... }: {
++    options.type = mkOption {
++      type = types.str;
++      default = name;
++      example = "d";
++      description = ''
++        The type of operation to perform on the file.
++
++        The type consists of a single letter and optionally one or more
++        modifier characters.
++
++        Please see the upstream documentation for the available types and
++        more details:
++        <https://www.freedesktop.org/software/systemd/man/tmpfiles.d>
++      '';
++    };
++    options.mode = mkOption {
++      type = types.str;
++      default = "-";
++      example = "0755";
++      description = ''
++        The file access mode to use when creating this file or directory.
++      '';
++    };
++    options.user = mkOption {
++      type = types.str;
++      default = "-";
++      example = "root";
++      description = ''
++        The user of the file.
++
++        This may either be a numeric ID or a user/group name.
++
++        If omitted or when set to `"-"`, the user and group of the user who
++        invokes systemd-tmpfiles is used.
++      '';
++    };
++    options.group = mkOption {
++      type = types.str;
++      default = "-";
++      example = "root";
++      description = ''
++        The group of the file.
++
++        This may either be a numeric ID or a user/group name.
++
++        If omitted or when set to `"-"`, the user and group of the user who
++        invokes systemd-tmpfiles is used.
++      '';
++    };
++    options.age = mkOption {
++      type = types.str;
++      default = "-";
++      example = "10d";
++      description = ''
++        Delete a file when it reaches a certain age.
++
++        If a file or directory is older than the current time minus the age
++        field, it is deleted.
++
++        If set to `"-"` no automatic clean-up is done.
++      '';
++    };
++    options.argument = mkOption {
++      type = types.str;
++      default = "";
++      example = "";
++      description = ''
++        An argument whose meaning depends on the type of operation.
++
++        Please see the upstream documentation for the meaning of this
++        parameter in different situations:
++        <https://www.freedesktop.org/software/systemd/man/tmpfiles.d>
++      '';
++    };
++  }))));
++in
++{
+   options = {
+     systemd.user.extraConfig = mkOption {
+       default = "";
+@@ -120,6 +218,26 @@ in {
+         '';
+       };
+ 
++      settings = mkOption {
++        default = {};
++        description = ''
++          Global user rules to create, delete, and clean up volatile
++          and temporary files and directories.
++
++          Even though the service is called `*tmp*files` you can also create
++          persistent files.
++        '';
++        example = {
++          "10-mypackage" = {
++            "%h/.config/configfile".d = {
++              mode = "0755";
++              text = "example";
++            };
++          };
++        };
++        type = tmpfilesSettingsType;
++      };
++
+       users = mkOption {
+         description = ''
+           Per-user rules for creation, deletion and cleaning of volatile and
+@@ -139,6 +257,26 @@ in {
+                 for the exact format.
+               '';
+             };
++
++            settings = mkOption {
++              default = {};
++              description = ''
++                Per-user rules to create, delete, and clean up volatile
++                and temporary files and directories.
++
++                Even though the service is called `*tmp*files` you can also create
++                persistent files.
++              '';
++              example = {
++                "10-mypackage" = {
++                  "%h/.config/configfile".d = {
++                    mode = "0755";
++                    text = "example";
++                  };
++                };
++              };
++              type = tmpfilesSettingsType;
++            };
+           };
+         });
+       };
+@@ -221,7 +359,7 @@ in {
+     # enable systemd user tmpfiles
+     systemd.user.services.systemd-tmpfiles-setup.wantedBy =
+       optional
+-        (cfg.tmpfiles.rules != [] || any (cfg': cfg'.rules != []) (attrValues cfg.tmpfiles.users))
++        (cfg.tmpfiles.rules != [] || cfg.tmpfiles.settings != {} || any (cfg': cfg'.rules != [] || cfg'.settings != {}) (attrValues cfg.tmpfiles.users))
+         "basic.target";
+ 
+     # /run/current-system/sw/etc/xdg is in systemd's $XDG_CONFIG_DIRS so we can
+@@ -229,16 +367,25 @@ in {
+     environment.systemPackages =
+       optional
+         (cfg.tmpfiles.rules != [])
+-        (writeTmpfiles { inherit (cfg.tmpfiles) rules; });
++        (writeTmpfiles { inherit (cfg.tmpfiles) rules; }) ++
++      optionals
++        (cfg.tmpfiles.settings != {})
++        (writeTmpfilesSettings { inherit (cfg.tmpfiles) settings; }
++      );
+ 
+     # /etc/profiles/per-user/$USER/etc/xdg is in systemd's $XDG_CONFIG_DIRS so
+     # we can write a single user's tmpfiles.d rules there
+     users.users =
+       mapAttrs
+         (user: cfg': {
+-          packages = optional (cfg'.rules != []) (writeTmpfiles {
++          packages =
++          optional (cfg'.rules != []) (writeTmpfiles {
+             inherit (cfg') rules;
+             inherit user;
++          }) ++
++          optionals (cfg'.settings != {}) (writeTmpfilesSettings {
++              inherit (cfg') settings;
++              inherit user;
+           });
+         })
+         cfg.tmpfiles.users;

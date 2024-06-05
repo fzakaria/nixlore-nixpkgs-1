@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Wed, 05 Jun 2024 07:53:22 +0000
-Message-ID: <303849.c2149125578@nixpkgs.nixlore.dev>
-In-Reply-To: <303849@nixpkgs.nixlore.dev>
-References: <303849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyperscan: 0.2.2 -> 0.3.0
+Date: Wed, 05 Jun 2024 12:23:56 +0000
+Message-ID: <303857.merged.1717590236@nixpkgs.nixlore.dev>
+In-Reply-To: <303857@nixpkgs.nixlore.dev>
+References: <303857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2149125578
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303857
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest push just a tiny change in one of the commit messages adding #212494, which is covered by the fix as well.
+Merged into master as cbfb6f1e126515feb7a04b5b54235999b5e25884.

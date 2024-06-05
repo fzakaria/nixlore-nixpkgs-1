@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlterm: Make it more intuitive to disable mlimgloader
-Date: Wed, 05 Jun 2024 08:57:25 +0000
-Message-ID: <316949.closed.1717577845@nixpkgs.nixlore.dev>
-In-Reply-To: <316949@nixpkgs.nixlore.dev>
-References: <316949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-grub: init at 1.0.0
+Date: Wed, 05 Jun 2024 08:59:18 +0000
+Message-ID: <316752.r2098474234@nixpkgs.nixlore.dev>
+In-Reply-To: <316752@nixpkgs.nixlore.dev>
+References: <316752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316949
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752#pullrequestreview-2098474234
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

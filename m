@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xfce.xfmpc: init at 0.3.1-2024-05-29
-Date: Wed, 05 Jun 2024 11:34:14 +0000
-Message-ID: <316510.rc1627581300@nixpkgs.nixlore.dev>
-In-Reply-To: <316510.rc1627441465@nixpkgs.nixlore.dev>
-References: <316510@nixpkgs.nixlore.dev> <316510.rc1627441465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwalarmctl: init at 0.1.0
+Date: Wed, 05 Jun 2024 12:35:58 +0000
+Message-ID: <316279.rc1627678911@nixpkgs.nixlore.dev>
+In-Reply-To: <316279.rc1623947848@nixpkgs.nixlore.dev>
+References: <316279@nixpkgs.nixlore.dev> <316279.rc1623947848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316510#discussion_r1627581300
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316279#discussion_r1627678911
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/applications/xfmpc/default.nix b/pkgs/desktops/xfce/applications/xfmpc/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/by-name/pw/pwalarmctl/package.nix b/pkgs/by-name/pw/pwalarmctl/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    owner = "apps";
-> +    repo = "xfmpc";
-> +    rev = "cf40dffec6e9b80abb1f1aa6d7dceef4790173dc";
-> +    hash = "sha256-moCWSLGBJuWM4/lRJi6D3w38iJeCntLo3Vl/eVfu7lw=";
+> +    repo = "pwalarmd";
+> +    rev = "v${version}";
+> +    hash = "sha256-xoC1PtDQjkvoWb9x8A43ITo6xyYOv9hxH2pxiZBBvKI=";
 > +  };
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    xfce4-dev-tools
+> +
+> +  configurePhase = ''
+> +    cargo check
+> +  '';
 
-> In `xdtAutogenPhase` I would [expect](https://gitlab.xfce.org/xfce/xfce4-dev-tools/-/blob/4bd037dbe567d9161e7a65108e31f955194a570b/scripts/xdt-autogen.in#L437) xdt-autogen to trigger autoreconf, do we have to keep `autoreconfHook` here triggering autoreconf twice?
-
-You were right! Ended up using only `xdtAutogenPhase`.
+Oh, okay. Does `preBuild` work here instead of `configurePhase`? Otherwise, you need to add `runHook preConfigure` and `runHook postConfigure` in it.

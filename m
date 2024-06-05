@@ -1,17 +1,21 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jonochang" <jonochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option request: LACT systemd service
-Date: Wed, 05 Jun 2024 21:52:40 +0000
-Message-ID: <317544.c2151021636@nixpkgs.nixlore.dev>
-In-Reply-To: <317544@nixpkgs.nixlore.dev>
-References: <317544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 3070 -> 3089
+Date: Wed, 05 Jun 2024 21:53:48 +0000
+Message-ID: <317412.c2151022980@nixpkgs.nixlore.dev>
+In-Reply-To: <317412@nixpkgs.nixlore.dev>
+References: <317412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544#issuecomment-2151021636
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317412#issuecomment-2151022980
+X-GitHub-Login: jonochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note someone did this in their own config: https://github.com/paschoal/dotfiles/blob/5728450b8d4390776b4d6f0506fc980f95e67c7c/hardware/radeon/default.nix
+> Body
 
-Note, if upstream package includes a unit, it would be better to just include the package in the right systemd option instead.
+
+
+> Please rewrite the PR title and the commit log message. It's not `lama.cpp` but `lama-cpp`.
+
+Updated PR title and commit log message to `llama-cpp`

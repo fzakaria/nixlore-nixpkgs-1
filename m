@@ -1,70 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/37] python312Packages.hassil: 1.6.1 -> 1.7.1
-Date: Wed, 05 Jun 2024 21:54:08 +0000
-Message-ID: <317573.patch.b51a63759f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/37] python312Packages.hdate: 0.10.4 -> 0.10.8
+Date: Wed, 05 Jun 2024 21:54:09 +0000
+Message-ID: <317573.patch.19f8ee540d27@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/b51a63759f2b86775b5c94494a419c1061357c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/19f8ee540d27f6ce0ba537da2310b1372e180b7b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/hassil/blob/v1.7.1/CHANGELOG.md
+https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.5
+https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.6
+https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.7
+https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.8
 ---
- .../python-modules/hassil/default.nix         | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .../python-modules/hdate/default.nix          | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index ff5c2f108e1a..42c46fc3383a 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -1,10 +1,13 @@
- {
-   lib,
+diff --git a/pkgs/development/python-modules/hdate/default.nix b/pkgs/development/python-modules/hdate/default.nix
+index a725414ece47..0a005cba2ac6 100644
+--- a/pkgs/development/python-modules/hdate/default.nix
++++ b/pkgs/development/python-modules/hdate/default.nix
+@@ -4,6 +4,7 @@
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+   fetchFromGitHub,
+   poetry-core,
++  pythonRelaxDepsHook,
+   pytestCheckHook,
    pythonOlder,
+   pytz,
+@@ -11,8 +12,8 @@
  
--  # propagates
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   pyyaml,
-   unicode-rbnf,
- 
-@@ -14,20 +17,24 @@
- 
- let
-   pname = "hassil";
--  version = "1.6.1";
-+  version = "1.7.1";
- in
- buildPythonPackage {
-   inherit pname version;
--  format = "setuptools";
+ buildPythonPackage rec {
+   pname = "hdate";
+-  version = "0.10.4";
+-  format = "pyproject";
++  version = "0.10.8";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.7";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-jkPo02Jy6UqyC5YvwMw+DDkT8rG5Xe4EiNVED/JHzKc=";
-+  src = fetchFromGitHub {
-+    owner = "home-assistant";
-+    repo = "hassil";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-yrjzsJzyUFqTauEcNEOCQx2YxomkNS4J0JfQEQQ5m3E=";
+@@ -20,18 +21,20 @@ buildPythonPackage rec {
+     owner = "py-libhdate";
+     repo = "py-libhdate";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-NF2ZA9ruW7sL2tLY11VAtyPRxGg2o5/mpv3ZsH/Zxb8=";
++    hash = "sha256-SANCZl+1ghUuuxZAl6oycvo7hB7mIagjVEmwzarsspk=";
    };
  
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'pytz = ">= 2020.0"' 'pytz = "*"' \
+-      --replace 'astral = {version = "^2.2", python = "^3.6"}' 'astral = "*"'
+-  '';
++  build-system = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  pythonRelaxDeps = [
++    "astral"
++    "pytz"
++  ];
+ 
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
 +  dependencies = [
-     pyyaml
-     unicode-rbnf
+     astral
+     pytz
    ];

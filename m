@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Tue, 04 Jun 2024 22:09:31 +0000
-Message-ID: <309551.r2097472777@nixpkgs.nixlore.dev>
-In-Reply-To: <309551@nixpkgs.nixlore.dev>
-References: <309551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-wenkai-screen: init at version 1.330
+Date: Wed, 05 Jun 2024 08:58:29 +0000
+Message-ID: <309468.c2149260153@nixpkgs.nixlore.dev>
+In-Reply-To: <309468@nixpkgs.nixlore.dev>
+References: <309468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309551#pullrequestreview-2097472777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309468#issuecomment-2149260153
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+would this PR be accepted?

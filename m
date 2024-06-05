@@ -1,134 +1,62 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "Kaukov" <Kaukov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansible-cmdb: init at 1.31
-Date: Wed, 05 Jun 2024 10:05:31 +0000
-Message-ID: <317405.patch.909af8cf75be@nixpkgs.nixlore.dev>
-In-Reply-To: <317405@nixpkgs.nixlore.dev>
-References: <317405@nixpkgs.nixlore.dev>
+Subject: XIVLauncher doesn't have access to GameMode
+Date: Wed, 05 Jun 2024 10:10:39 +0000
+Message-ID: <317406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317405/commits/909af8cf75be15449b2dc0d79568bfb14c354a4d
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317406
+X-GitHub-Login: Kaukov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansible-cmdb/package.nix | 60 ++++++++++++++++++++++++
- pkgs/by-name/an/ansible-cmdb/setup.patch | 41 ++++++++++++++++
- 2 files changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/an/ansible-cmdb/package.nix
- create mode 100644 pkgs/by-name/an/ansible-cmdb/setup.patch
+### Describe the bug
+I'm using XIVLauncher and tested versions from `nixos-23.11`, `nixos-24.05`, and `nixos-unstable`. In all cases XIVLauncher fails to register that GameMode is installed.
 
-diff --git a/pkgs/by-name/an/ansible-cmdb/package.nix b/pkgs/by-name/an/ansible-cmdb/package.nix
-new file mode 100644
-index 000000000000..f23da79053c6
---- /dev/null
-+++ b/pkgs/by-name/an/ansible-cmdb/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  substituteAll,
-+  python3Packages,
-+  testers,
-+  ansible-cmdb,
-+}:
-+let
-+  inherit (python3Packages)
-+    setuptools
-+    mako
-+    pyyaml
-+    jsonxs
-+    buildPythonApplication
-+    ;
-+
-+  pname = "ansible-cmdb";
-+  version = "1.31";
-+in
-+buildPythonApplication {
-+  inherit pname version;
-+
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fboender";
-+    repo = "ansible-cmdb";
-+    rev = version;
-+    hash = "sha256-HOFLX8fiid+xJOVYNyVbz5FunrhteAUPlvS3ctclVHo=";
-+  };
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./setup.patch;
-+      inherit version;
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    mako
-+    pyyaml
-+    jsonxs
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = ansible-cmdb;
-+    version = "v${version}";
-+  };
-+
-+  meta = {
-+    description = "Generate host overview from ansible fact gathering output";
-+    homepage = "https://github.com/fboender/ansible-cmdb";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.tie ];
-+    mainProgram = "ansible-cmdb";
-+  };
-+}
-diff --git a/pkgs/by-name/an/ansible-cmdb/setup.patch b/pkgs/by-name/an/ansible-cmdb/setup.patch
-new file mode 100644
-index 000000000000..b951122000aa
---- /dev/null
-+++ b/pkgs/by-name/an/ansible-cmdb/setup.patch
-@@ -0,0 +1,41 @@
-+diff --git a/src/ansible-cmdb.py b/bin/ansible-cmdb
-+similarity index 100%
-+rename from src/ansible-cmdb.py
-+rename to bin/ansible-cmdb
-+diff --git a/setup.py b/setup.py
-+index a8db25d..c1670f1 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -42,17 +42,16 @@ setup(
-+     package_dir={'': 'src'},
-+     packages=find_packages('src'),
-+     include_package_data=True,
-+-    data_files=\
-+-        get_data_files(
-+-            'src/ansiblecmdb/data',
-+-            strip='src',
-+-            prefix='lib'
-+-        ) +
-+-        [['lib/ansiblecmdb/', ['src/ansible-cmdb.py']]],
-++    data_files=get_data_files(
-++        'src/ansiblecmdb/data',
-++        strip='src',
-++        prefix='lib',
-++    ),
-+     zip_safe=False,
-+-    install_requires=['mako', 'pyyaml', 'ushlex', 'jsonxs'],
-++    install_requires=['mako', 'pyyaml'],
-++    extras_require={'jsonxs_templates': ['jsonxs']},
-+     scripts=[
-+-        'src/ansible-cmdb',
-++        'bin/ansible-cmdb',
-+     ],
-+ 
-+     classifiers=[
-+diff --git a/src/ansiblecmdb/data/VERSION b/src/ansiblecmdb/data/VERSION
-+index 79d94e6..14d2ff6 100644
-+--- a/src/ansiblecmdb/data/VERSION
-++++ b/src/ansiblecmdb/data/VERSION
-+@@ -1 +1 @@
-+-MASTER
-++@version@
+When I run it via terminal with `gamemoderun XIVLauncher.Core`, GameMode is registered and XIVLauncher uses it.
+
+I'm also using Lutris and Lutris works with GameMode out of the box. Both Lutris and XIVLauncher are user-defined pkgs.
+
+GameMode is only enabled in a specialisation in my case. However, I don't think this is the issue since it works with Lutris.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Define `xivlauncher` in any of the pkgs declarations in `configuration.nix`
+2. Enable GameMode with `programs.gamemode.enable = true`
+3. XIVLauncher says GameMode is not installed
+
+### Expected behavior
+XIVLauncher sees that GameMode is installed and successfully uses it without the need to run it via the terminal with `gamemoderun XIVLauncher.Core`
+
+### Screenshots
+When I run it via the .desktop entry:
+![Screenshot from 2024-06-05 13-08-55](https://github.com/NixOS/nixpkgs/assets/20661820/223595ae-28f0-45b2-a7c1-e01e09f49a88)
+
+When I run it via `gamemoderun XIVLauncher.Core`
+![Screenshot from 2024-06-05 13-09-16](https://github.com/NixOS/nixpkgs/assets/20661820/b07bce80-33ca-4d1e-ad76-a94bcb96edfc)
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.2, NixOS, 24.11 (Vicuña), 24.11pre632549.ad57eef4ef06`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317406

@@ -1,27 +1,22 @@
-From: "RMT" <d.rong@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add nvim-window-picker
-Date: Wed, 05 Jun 2024 06:41:11 +0000
-Message-ID: <317364.patch.ea3d62cfa1e2@nixpkgs.nixlore.dev>
-In-Reply-To: <317364@nixpkgs.nixlore.dev>
-References: <317364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.6 -> 4.8.7
+Date: Wed, 05 Jun 2024 06:49:51 +0000
+Message-ID: <317363.c2149012130@nixpkgs.nixlore.dev>
+In-Reply-To: <317363@nixpkgs.nixlore.dev>
+References: <317363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317364/commits/ea3d62cfa1e27c395bdb70fcafade78f04dd91c3
-X-GitHub-Login: RMTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317363#issuecomment-2149012130
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 317363` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 7c6479d41553..2038fc18fbbb 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1445,3 +1445,4 @@ https://github.com/ziglang/zig.vim/,,
- https://github.com/mickael-menu/zk-nvim/,HEAD,
- https://github.com/troydm/zoomwintab.vim/,,
- https://github.com/nanotee/zoxide.vim/,,
-+https://github.com/s1n7ax/nvim-window-picker,,
+  4 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

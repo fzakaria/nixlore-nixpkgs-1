@@ -1,36 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 0.10.0.20240601 -> 0.10.1.20240605
-Date: Wed, 05 Jun 2024 18:39:49 +0000
-Message-ID: <317525.c2150716470@nixpkgs.nixlore.dev>
-In-Reply-To: <317525@nixpkgs.nixlore.dev>
-References: <317525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nvdlib: 0.7.6 -> 0.7.7
+Date: Wed, 05 Jun 2024 18:39:53 +0000
+Message-ID: <317524.c2150716586@nixpkgs.nixlore.dev>
+In-Reply-To: <317524@nixpkgs.nixlore.dev>
+References: <317524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317525#issuecomment-2150716470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317524#issuecomment-2150716586
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317524` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  8 packages built:
 
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-
-  13 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+- python311Packages.avidtools
+- python311Packages.avidtools.dist
+- python311Packages.nvdlib
+- python311Packages.nvdlib.dist
+- python312Packages.avidtools
+- python312Packages.avidtools.dist
+- python312Packages.nvdlib
+- python312Packages.nvdlib.dist

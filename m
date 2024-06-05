@@ -1,26 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.import-expression: 1.1.5 -> 2.0.0; python312Packages.jishaku: 2.5.2 -> 2.5.1-unstable-2024-05-29
-Date: Wed, 05 Jun 2024 05:13:27 +0000
-Message-ID: <316734.c2148871075@nixpkgs.nixlore.dev>
-In-Reply-To: <316734@nixpkgs.nixlore.dev>
-References: <316734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-grub: init at 1.0.0
+Date: Wed, 05 Jun 2024 05:17:15 +0000
+Message-ID: <316752.c2148874917@nixpkgs.nixlore.dev>
+In-Reply-To: <316752@nixpkgs.nixlore.dev>
+References: <316752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316734#issuecomment-2148871075
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752#issuecomment-2148874917
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The x86_64-linux and aarch64-linux build tests broke after I removed `${src}` and `rec`.
 
-  8 packages built:
+You also have to remove the leading `/` from the path.
 
-- python311Packages.import-expression
-- python311Packages.import-expression.dist
-- python311Packages.jishaku
-- python311Packages.jishaku.dist
-- python312Packages.import-expression
-- python312Packages.import-expression.dist
-- python312Packages.jishaku
-- python312Packages.jishaku.dist
+Were you testing if it builds locally?

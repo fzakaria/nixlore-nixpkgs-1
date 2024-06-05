@@ -1,51 +1,66 @@
-From: "asbish" <asbish@users.noreply.github.com>
+From: "Yu Ishii" <asbish@hobbyhorsemodels.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prometheus-snmp-exporter: add environmentFile option
-Date: Wed, 05 Jun 2024 16:00:20 +0000
-Message-ID: <317488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prometheus-snmp-exporter: add environmentFile option
+Date: Wed, 05 Jun 2024 16:00:21 +0000
+Message-ID: <317488.patch.839bbc170052@nixpkgs.nixlore.dev>
+In-Reply-To: <317488@nixpkgs.nixlore.dev>
+References: <317488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317488/commits/839bbc17005282555430aee82e2e8f454649cb2a
 X-GitHub-Login: asbish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Prometheus snmp-exporter has support to pass sensitive data as environment variables. Since other exporter configurations for NixOS have `environmentFile` option, the same option is added to snmp-exporter.
-
-As `services.prometheus.exporters.snmp.configurationPath` option can no longer accept paths that are not on the build host in NixOS 24.05, I think this `environmentFile` option would be a substitute for passing sensitive data.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prometheus snmp-exporter has support to pass sensitive data as environment
+variables. Since other exporter configurations for NixOS have
+environmentFile option, the same option is added to snmp-exporter.
 ---
+ .../monitoring/prometheus/exporters/snmp.nix  | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317488
-base-commit: 09f040f1ec65d6838650dd8054ac6fcb82003072
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
+index dc10a9a2f92e..804fa6fdaceb 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
+@@ -81,6 +81,32 @@ in
+         Only log messages with the given severity or above.
+       '';
+     };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = "/root/prometheus-snmp-exporter.env";
++      description = ''
++        EnvironmentFile as defined in {manpage}`systemd.exec(5)`.
++
++        Secrets may be passed to the service without adding them to the
++        world-readable Nix store, by specifying placeholder variables as
++        the option value in Nix and setting these variables accordingly in the
++        environment file.
++
++        Environment variables from this file will be interpolated into the
++        config file using envsubst with this syntax:
++        `$ENVIRONMENT ''${VARIABLE}`
++
++        For variables to use see [Prometheus Configuration](https://github.com/prometheus/snmp_exporter#prometheus-configuration).
++
++        Besides setting the filepath for this option, you also need to add
++        flag `--config.expand-environment-variables` to `extraFlags`.
++
++        Note that this file needs to be available on the host on which
++        this exporter is running.
++      '';
++    };
+   };
+   serviceOpts = let
+     uncheckedConfigFile = if cfg.configurationPath != null
+@@ -92,6 +118,7 @@ in
+       uncheckedConfigFile;
+     in {
+     serviceConfig = {
++      EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+       ExecStart = ''
+         ${pkgs.prometheus-snmp-exporter}/bin/snmp_exporter \
+           --config.file=${escapeShellArg configFile} \

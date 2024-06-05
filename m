@@ -1,49 +1,100 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/nextcloud: Cleanup old deprecation warnings
-Date: Wed, 05 Jun 2024 09:24:45 +0000
-Message-ID: <317397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/nextcloud: Cleanup migration warnings
+Date: Wed, 05 Jun 2024 09:24:46 +0000
+Message-ID: <317397.patch.b00e0d0cc041@nixpkgs.nixlore.dev>
+In-Reply-To: <317397@nixpkgs.nixlore.dev>
+References: <317397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397/commits/b00e0d0cc041eff3cd0f846ede40165b68650fac
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Remove old deprecation and migration warnings
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../web-apps/nextcloud-notify_push.nix        |  1 -
+ nixos/modules/services/web-apps/nextcloud.nix | 44 ++-----------------
+ 2 files changed, 3 insertions(+), 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317397
-base-commit: 9f4f3d8f6aacdc1b01a80bbdb6894b6a9a5dec37
+diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+index 4da5aff0c83e..70e1ee2d2975 100644
+--- a/nixos/modules/services/web-apps/nextcloud-notify_push.nix
++++ b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+@@ -43,7 +43,6 @@ in
+       "dbuser"
+       "dbpassFile"
+       "dbhost"
+-      "dbport"
+       "dbtableprefix"
+     ] (
+       opt: options.services.nextcloud.config.${opt} // {
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index bfb3e73e6510..096479fa84f8 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -205,30 +205,6 @@ in {
+     (mkRenamedOptionModule
+       [ "services" "nextcloud" "cron" "memoryLimit" ]
+       [ "services" "nextcloud" "cli" "memoryLimit" ])
+-    (mkRemovedOptionModule [ "services" "nextcloud" "enableBrokenCiphersForSSE" ] ''
+-      This option has no effect since there's no supported Nextcloud version packaged here
+-      using OpenSSL for RC4 SSE.
+-    '')
+-    (mkRemovedOptionModule [ "services" "nextcloud" "config" "dbport" ] ''
+-      Add port to services.nextcloud.config.dbhost instead.
+-    '')
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "logLevel" ] [ "services" "nextcloud" "settings" "loglevel" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "logType" ] [ "services" "nextcloud" "settings" "log_type" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "config" "defaultPhoneRegion" ] [ "services" "nextcloud" "settings" "default_phone_region" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "config" "overwriteProtocol" ] [ "services" "nextcloud" "settings" "overwriteprotocol" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "skeletonDirectory" ] [ "services" "nextcloud" "settings" "skeletondirectory" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "globalProfiles" ] [ "services" "nextcloud" "settings" "profile.enabled" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "config" "extraTrustedDomains" ] [ "services" "nextcloud" "settings" "trusted_domains" ])
+-    (mkRenamedOptionModule
+-      [ "services" "nextcloud" "config" "trustedProxies" ] [ "services" "nextcloud" "settings" "trusted_proxies" ])
+-    (mkRenamedOptionModule ["services" "nextcloud" "extraOptions" ] [ "services" "nextcloud" "settings" ])
+   ];
+ 
+   options.services.nextcloud = {
+@@ -836,22 +812,8 @@ in {
+             `services.nextcloud.package`.
+           '';
+ 
+-      in (optional (cfg.poolConfig != null) ''
+-          Using config.services.nextcloud.poolConfig is deprecated and will become unsupported in a future release.
+-          Please migrate your configuration to config.services.nextcloud.poolSettings.
+-        '')
+-        ++ (optional (cfg.config.dbtableprefix != null) ''
+-          Using `services.nextcloud.config.dbtableprefix` is deprecated. Fresh installations with this
+-          option set are not allowed anymore since v20.
+-
+-          If you have an existing installation with a custom table prefix, make sure it is
+-          set correctly in `config.php` and remove the option from your NixOS config.
+-        '')
+-        ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
+-        ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
+-        ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
+-        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"))
+-        ++ (optional (versionOlder cfg.package.version "29") (upgradeWarning 28 "24.11"));
++      in optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05")
++        ++ optional (versionOlder cfg.package.version "29") (upgradeWarning 28 "24.11");
+ 
+       services.nextcloud.package = with pkgs;
+         mkDefault (
+@@ -861,7 +823,7 @@ in {
+               nextcloud defined in an overlay, please set `services.nextcloud.package` to
+               `pkgs.nextcloud`.
+             ''
+-          else if versionOlder stateVersion "24.05" then nextcloud27
++          else if versionOlder stateVersion "24.05" then nextcloud28
+           else nextcloud29
+         );
+ 

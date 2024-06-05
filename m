@@ -1,49 +1,71 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libeduvpn-common: 1.2.1 -> 2.0.1 and eduvpn-client: 4.2.1 -> 4.3.0
-Date: Wed, 05 Jun 2024 08:27:46 +0000
-Message-ID: <317385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eduvpn-client: 4.2.1 -> 4.3.1
+Date: Wed, 05 Jun 2024 08:27:47 +0000
+Message-ID: <317385.patch.a0840027a1a6@nixpkgs.nixlore.dev>
+In-Reply-To: <317385@nixpkgs.nixlore.dev>
+References: <317385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317385/commits/a0840027a1a6bec2cb14094aa58b262ddba2a3a8
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging of upstream changed and needed some manual tweaks, replaces https://github.com/NixOS/nixpkgs/pull/317353
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ed/eduvpn-client/nix-python-prefix.patch        | 13 -------------
+ pkgs/by-name/ed/eduvpn-client/package.nix           | 11 +++--------
+ 2 files changed, 3 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317385
-base-commit: 0538b69494d17c75765b5096c4f9d94825fa4ace
+diff --git a/pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch b/pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch
+deleted file mode 100644
+index 4d5fc53b0993..000000000000
+--- a/pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/eduvpn/utils.py b/eduvpn/utils.py
+-index db0bf0c..76fc52a 100644
+---- a/eduvpn/utils.py
+-+++ b/eduvpn/utils.py
+-@@ -69,7 +69,7 @@ def get_prefix() -> str:
+-     """
+-     target = "share/eduvpn/builder/mainwindow.ui"
+-     local = path.dirname(path.dirname(path.abspath(__file__)))
+--    options = [local, path.expanduser("~/.local"), "/usr/local", prefix]
+-+    options = ["@out@"]
+-     for option in options:
+-         logger.debug(f"looking for '{target}' in '{option}'")
+-         if path.isfile(path.join(option, target)):
+diff --git a/pkgs/by-name/ed/eduvpn-client/package.nix b/pkgs/by-name/ed/eduvpn-client/package.nix
+index 8a4fd7db89e8..3211636b8440 100644
+--- a/pkgs/by-name/ed/eduvpn-client/package.nix
++++ b/pkgs/by-name/ed/eduvpn-client/package.nix
+@@ -12,11 +12,12 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "eduvpn-client";
+-  version = "4.2.1";
++  version = "4.3.1";
++  format = "pyproject";
+ 
+   src = fetchurl {
+     url = "https://github.com/eduvpn/python-${pname}/releases/download/${version}/python-${pname}-${version}.tar.xz";
+-    hash = "sha256-57EKWOzGfA4ihVYTyfLF2yoe7hN/7OnEkG+zLz7QtxI=";
++    hash = "sha256-8k5ZbbN2OvoFFq0nn+fftQfQJbGhb2MEvZNokMXegr0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -38,12 +39,6 @@ python3Packages.buildPythonApplication rec {
+     setuptools
+   ];
+ 
+-  patches = [ ./nix-python-prefix.patch ];
+-
+-  postPatch = ''
+-    substituteInPlace eduvpn/utils.py --subst-var-by out $out
+-  '';
+-
+   checkInputs = with python3Packages; [
+     pytestCheckHook
+   ];

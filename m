@@ -1,27 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ydotool: Make group configurable
-Date: Wed, 05 Jun 2024 20:17:49 +0000
-Message-ID: <317138.rc1628384198@nixpkgs.nixlore.dev>
-In-Reply-To: <317138.rc1625945774@nixpkgs.nixlore.dev>
-References: <317138@nixpkgs.nixlore.dev> <317138.rc1625945774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] payloadsallthethings: init at 3.0-unstable-2024-01-21
+Date: Wed, 05 Jun 2024 20:18:24 +0000
+Message-ID: <317327.merged.1717618704@nixpkgs.nixlore.dev>
+In-Reply-To: <317327@nixpkgs.nixlore.dev>
+References: <317327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138#discussion_r1628384198
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317327
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ydotool.nix b/nixos/tests/ydotool.nix
-> @@ -1,115 +1,171 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    maintainers = with lib.maintainers; [
-> +      OPNA2608
-> +      quantenzitrone
-> +    ];
-> +  };
-
-Fixed, thanks!
+Merged into release-23.11 as 3603f3ed7c4442e467b8f5064836b4445cac6f4d.

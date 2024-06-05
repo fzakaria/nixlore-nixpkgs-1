@@ -1,15 +1,22 @@
-From: "tscherf" <tscherf@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Error: vfkit exited unexpectedly with exit code 1" with latest Podman 5.1.0 on macOS
-Date: Wed, 05 Jun 2024 19:35:48 +0000
-Message-ID: <317145.c2150815923@nixpkgs.nixlore.dev>
-In-Reply-To: <317145@nixpkgs.nixlore.dev>
-References: <317145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cartopy: disable tests requiring network access
+Date: Wed, 05 Jun 2024 19:36:17 +0000
+Message-ID: <317069.c2150816735@nixpkgs.nixlore.dev>
+In-Reply-To: <317069@nixpkgs.nixlore.dev>
+References: <317069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317145#issuecomment-2150815923
-X-GitHub-Login: tscherf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317069#issuecomment-2150816735
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened by accident in wrong project. Closing again.
+Result of `nixpkgs-review pr 317069` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist

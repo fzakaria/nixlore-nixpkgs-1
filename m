@@ -1,17 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python/hooks/python-imports-check-hook: use $python output if existing
-Date: Tue, 04 Jun 2024 14:49:32 +0000
-Message-ID: <304741.c2147733797@nixpkgs.nixlore.dev>
-In-Reply-To: <304741@nixpkgs.nixlore.dev>
-References: <304741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-uml: init at 0.5.1
+Date: Wed, 05 Jun 2024 08:39:06 +0000
+Message-ID: <304749.merged.1717576746@nixpkgs.nixlore.dev>
+In-Reply-To: <304749@nixpkgs.nixlore.dev>
+References: <304749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304741#issuecomment-2147733797
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304749
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we'd add a default output to the import check hook it should probably be python, not py. And then packages with the py output should probably be normalized, if they want to use the hook.
-
-Did so.
+Merged into master as 999b26a083e47d6d77352c05617fa0dae2fe8c0e.

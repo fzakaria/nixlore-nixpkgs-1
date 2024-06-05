@@ -1,45 +1,17 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 21.0.0 -> 21.0.1
-Date: Wed, 05 Jun 2024 13:41:26 +0000
-Message-ID: <317458.patch.ebf78adbd034@nixpkgs.nixlore.dev>
-In-Reply-To: <317458@nixpkgs.nixlore.dev>
-References: <317458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: install shell completions
+Date: Wed, 05 Jun 2024 13:41:46 +0000
+Message-ID: <317432.r2099247464@nixpkgs.nixlore.dev>
+In-Reply-To: <317432@nixpkgs.nixlore.dev>
+References: <317432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317458/commits/ebf78adbd034947ddf411d8f4b4baf7f26850b38
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317432#pullrequestreview-2099247464
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index f880cf81a721..c9123773b137 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "21.0.0";
-+  version = "21.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-2iCtAgOhO7ydmaSKFFdiMMImrJHv53EtVeJ6tn3F7/Y=";
-+    hash = "sha256-KmxjZZC31n1gtuT89sc9Tpo9hmDivA8p4YK1L0/HFoM=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-vYOSX01jYJ4x6QaGazYXA1QJiR501zlaV3QZfeDDUdw=";
-+  cargoHash = "sha256-TSk3EljqUdSydXUdRftWar9Ss81N/WMNvSTvM0JUk98=";
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
-   outputs = [ "out" "dev" ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

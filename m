@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nostr console
-Date: Fri, 31 May 2024 14:43:27 +0000
-Message-ID: <264427.c2142417365@nixpkgs.nixlore.dev>
-In-Reply-To: <264427@nixpkgs.nixlore.dev>
-References: <264427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wifi4wofi: Init at unstable-2023-08-24
+Date: Wed, 05 Jun 2024 23:19:22 +0000
+Message-ID: <264511.rc1628552970@nixpkgs.nixlore.dev>
+In-Reply-To: <264511.patch.ac16795ebb08@nixpkgs.nixlore.dev>
+References: <264511@nixpkgs.nixlore.dev> <264511.patch.ac16795ebb08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264427#issuecomment-2142417365
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264511#discussion_r1628552970
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  "is this still under development? seems like last commit was over half a year ago, and still alpha-quality"
+> diff --git a/pkgs/applications/misc/wifi4wofi/default.nix b/pkgs/applications/misc/wifi4wofi/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-a3nLCYZhXcW9dKdPUBp7z98tM7jaCSk1AaebfIde2tg=";
+> +  };
+> +
+> +  buildInputs = [ iw networkmanager wofi yad ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp $src/${pname} $out/bin/${pname}
 
-Yes. Look at the commit history (https://github.com/vishalxl/nostr_console/commits/main/).
+```suggestion
+    cp $src/wifi4wofi $out/bin/wifi4wofi
+```

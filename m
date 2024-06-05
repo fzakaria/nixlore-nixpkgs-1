@@ -1,24 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.35.0 -> 0.35.1
-Date: Wed, 05 Jun 2024 07:41:03 +0000
-Message-ID: <316125.c2149100076@nixpkgs.nixlore.dev>
-In-Reply-To: <316125@nixpkgs.nixlore.dev>
-References: <316125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/systemd: link user-generators
+Date: Wed, 05 Jun 2024 07:59:17 +0000
+Message-ID: <316168.rc1627199495@nixpkgs.nixlore.dev>
+In-Reply-To: <316168.rc1623645484@nixpkgs.nixlore.dev>
+References: <316168@nixpkgs.nixlore.dev> <316168.rc1623645484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316125#issuecomment-2149100076
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316168#discussion_r1627199495
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
+> @@ -1,5 +1,22 @@
+>  import ../make-test-python.nix (
+> -  { pkgs, lib, ... }: {
+> +  { pkgs, lib, ... }:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-316125-to-release-24.05 origin/release-24.05
-cd .worktree/backport-316125-to-release-24.05
-git switch --create backport-316125-to-release-24.05
-git cherry-pick -x 9f83bd8ca3c55511c117e21df2c275aa74937f50
-```
+In any case, this is a strict improvement, so let's get it in!

@@ -1,88 +1,53 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/37] python312Packages.pylaunches: 1.4.0 -> 2.0.0 (#315806)
-Date: Wed, 05 Jun 2024 21:54:14 +0000
-Message-ID: <317573.patch.529336d27580@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/37] python311Packages.python-homewizard-energy: 5.0.0 -> 6.0.0 (#313937)
+Date: Wed, 05 Jun 2024 21:54:15 +0000
+Message-ID: <317573.patch.b82b920da276@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/529336d27580f2aa3d297d4ed5881ae1065d2424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/b82b920da276ee624b857e2ca7284de7e015cda5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ludeeus/pylaunches/compare/refs/tags/1.4.0...2.0.0
-
-Changelog: https://github.com/ludeeus/pylaunches/releases/tag/2.0.0
+https://github.com/homewizard/python-homewizard-energy/releases/tag/v6.0.0
 ---
- .../python-modules/pylaunches/default.nix     | 31 ++++++++++---------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ .../python-modules/python-homewizard-energy/default.nix   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylaunches/default.nix b/pkgs/development/python-modules/pylaunches/default.nix
-index f044593ef558..106ea7a99888 100644
---- a/pkgs/development/python-modules/pylaunches/default.nix
-+++ b/pkgs/development/python-modules/pylaunches/default.nix
-@@ -4,6 +4,7 @@
-   aresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  poetry-core,
-   pytestCheckHook,
-   pytest-asyncio,
-   pythonOlder,
-@@ -11,19 +12,27 @@
+diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+index 7a79c8648a5c..a25cae986a2d 100644
+--- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
++++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pylaunches";
--  version = "1.4.0";
--  format = "setuptools";
-+  version = "2.0.0";
-+  pyproject = true;
+   pname = "python-homewizard-energy";
+-  version = "5.0.0";
++  version = "6.0.0";
+   pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "ludeeus";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-bIcnYcbfAwjet3cg97y+ujFfY2916ANk4sw0sZoU59g=";
-+    repo = "pylaunches";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-NewzzZuiXwaWU59bu+M2QcSfydL1khvw/YJkbZ58W2Q=";
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "DCSBL";
+     repo = "python-homewizard-energy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-z9JJHS7w/lugV23xJjWHBWVQp38J3CKtj4IuDvpPQJw=";
++    hash = "sha256-tOoNC9MysL5PcIa1N/GjzNy+4+ovZGQznYYDt1o6f4c=";
    };
  
--  propagatedBuildInputs = [ aiohttp ];
-+  postPatch = ''
-+    # Upstream doesn't set version in the repo
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0"' 'version = "${version}"'
-+  '';
-+
+   postPatch = ''
+@@ -31,9 +31,9 @@ buildPythonPackage rec {
+       --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
 +  build-system = [ poetry-core ];
-+
-+  dependencies = [ aiohttp ];
  
-   nativeCheckInputs = [
-     aresponses
-@@ -31,18 +40,12 @@ buildPythonPackage rec {
-     pytest-asyncio
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     async-timeout
    ];
- 
--  postPatch = ''
--    # Upstream doesn't set version in the repo
--    substituteInPlace setup.py \
--      --replace 'version="main",' 'version="${version}",' \
--      --replace ', "pytest-runner"' ""
--  '';
--
-   pythonImportsCheck = [ "pylaunches" ];
- 
-   meta = with lib; {
-     description = "Python module to get information about upcoming space launches";
-     homepage = "https://github.com/ludeeus/pylaunches";
-+    changelog = "https://github.com/ludeeus/pylaunches/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };

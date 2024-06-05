@@ -1,17 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` (or `nixos-rebuild switch`) fails to start kanata when enabling `services.kanata` for the first time, a second run of `nixos-rebuild switch` succeeds
-Date: Wed, 05 Jun 2024 01:21:54 +0000
-Message-ID: <317282.c2148687764@nixpkgs.nixlore.dev>
-In-Reply-To: <317282@nixpkgs.nixlore.dev>
-References: <317282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] erlang: limited upkeep
+Date: Wed, 05 Jun 2024 01:23:11 +0000
+Message-ID: <317311.r2097692798@nixpkgs.nixlore.dev>
+In-Reply-To: <317311@nixpkgs.nixlore.dev>
+References: <317311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317282#issuecomment-2148687764
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317311#pullrequestreview-2097692798
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you provide a minimal reproducible nixos config
+Approved.
 
-FYI, [nixos tests](https://nixos.org/manual/nixos/stable/#sec-nixos-tests) is a good fit for things like this.
+Reviewed-by: ankhers <ankhers@users.noreply.github.com>

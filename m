@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easyaudiosync: init at 1.1.1
-Date: Wed, 05 Jun 2024 14:52:40 +0000
-Message-ID: <316606.merged.1717599160@nixpkgs.nixlore.dev>
-In-Reply-To: <316606@nixpkgs.nixlore.dev>
-References: <316606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Wed, 05 Jun 2024 15:05:28 +0000
+Message-ID: <316975.c2150307179@nixpkgs.nixlore.dev>
+In-Reply-To: <316975@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316606
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2150307179
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27841e1cfcdc1ecfd2230906e97d81c47552c22c.
+Actually, might it make sense to patch `wivrn` to use the latest version of `monado` instead?

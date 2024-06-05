@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.solax: 3.1.0 -> 3.1.1
-Date: Wed, 05 Jun 2024 17:37:45 +0000
-Message-ID: <317513.c2150605464@nixpkgs.nixlore.dev>
-In-Reply-To: <317513@nixpkgs.nixlore.dev>
-References: <317513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.20.2 -> 1.20.3
+Date: Wed, 05 Jun 2024 17:39:43 +0000
+Message-ID: <317503.r2099851178@nixpkgs.nixlore.dev>
+In-Reply-To: <317503@nixpkgs.nixlore.dev>
+References: <317503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317513#issuecomment-2150605464
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317503#pullrequestreview-2099851178
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- home-assistant-component-tests.solax
-- python311Packages.solax
-- python311Packages.solax.dist
-- python312Packages.solax
-- python312Packages.solax.dist
+Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>

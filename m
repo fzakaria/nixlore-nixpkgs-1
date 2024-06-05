@@ -1,45 +1,30 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.12.4 -> 1.12.5
-Date: Wed, 05 Jun 2024 09:59:44 +0000
-Message-ID: <317403.c2149390472@nixpkgs.nixlore.dev>
-In-Reply-To: <317403@nixpkgs.nixlore.dev>
-References: <317403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nextcloud: Cleanup old deprecation warnings
+Date: Wed, 05 Jun 2024 10:03:56 +0000
+Message-ID: <317397.rc1627417929@nixpkgs.nixlore.dev>
+In-Reply-To: <317397.patch.9e03c08fc7ff@nixpkgs.nixlore.dev>
+References: <317397@nixpkgs.nixlore.dev> <317397.patch.9e03c08fc7ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317403#issuecomment-2149390472
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397#discussion_r1627417929
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
- nix-shell maintainers/scripts/update.nix --argstr package basedpyright
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -811,31 +777,9 @@ in {
+> [...]
+> -          Please migrate your configuration to config.services.nextcloud.poolSettings.
+> -        '')
+> -        ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
+> -        ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
+> -        ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
+> -        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"))
+> +      in (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"))
+>          ++ (optional (versionOlder cfg.package.version "29") (upgradeWarning 28 "24.11"));
 
-Going to be running update for following packages:
- - basedpyright-1.12.5
-
-Press Enter key to continue...
-
-Running update for:
- - basedpyright-1.12.5: UPDATING ...
- - basedpyright-1.12.5: DONE.
-
-Packages updated!
-
-kiike  …/nixpkgs    pkgs/basedpyright $!? 
- nix shell .#basedpyright -L
-warning: Git tree '/home/kiike/projects/nixpkgs' is dirty
-
-kiike  …/nixpkgs    pkgs/basedpyright $!? 
- cat << EOF > test.py; basedpyright --version; basedpyright test.py
-import sys
-
-if sys.platform == "win32":
-    a = "a" + 1
-EOF
-basedpyright 1.12.5
-based on pyright 1.1.366
-/home/kiike/projects/nixpkgs/test.py
-  /home/kiike/projects/nixpkgs/test.py:4:9 - error: Operator "+" not supported for types "Literal['a']" and "Literal[1]" (reportOperatorIssue)
-1 error, 0 warnings, 0 notes
+```suggestion
+      in optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05")
+        ++ optional (versionOlder cfg.package.version "29") (upgradeWarning 28 "24.11");
 ```

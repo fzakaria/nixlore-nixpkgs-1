@@ -1,15 +1,22 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron: 8.2.3 -> 8.2.4; fixup
-Date: Wed, 05 Jun 2024 19:32:01 +0000
-Message-ID: <317310.merged.1717615921@nixpkgs.nixlore.dev>
-In-Reply-To: <317310@nixpkgs.nixlore.dev>
-References: <317310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cartopy: disable tests requiring network access
+Date: Wed, 05 Jun 2024 19:34:44 +0000
+Message-ID: <317069.c2150814278@nixpkgs.nixlore.dev>
+In-Reply-To: <317069@nixpkgs.nixlore.dev>
+References: <317069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317069#issuecomment-2150814278
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4adc42b9d0ab9c6eb374e4e0978bd78d736dfc95.
+Result of `nixpkgs-review pr 317069` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist

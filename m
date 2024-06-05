@@ -1,19 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk22: add updateScript
-Date: Wed, 05 Jun 2024 06:39:30 +0000
-Message-ID: <306616.r2098167174@nixpkgs.nixlore.dev>
-In-Reply-To: <306616@nixpkgs.nixlore.dev>
-References: <306616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drawpile: 2.1.20 -> 2.2.1, cleanup
+Date: Wed, 05 Jun 2024 07:54:31 +0000
+Message-ID: <306734.rc1627191171@nixpkgs.nixlore.dev>
+In-Reply-To: <306734.rc1623662113@nixpkgs.nixlore.dev>
+References: <306734@nixpkgs.nixlore.dev> <306734.rc1623662113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306616#pullrequestreview-2098167174
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306734#discussion_r1627191171
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+> @@ -105,7 +105,7 @@ in mkDerivation rec {
+>  
+>    meta = {
+>      description = "A collaborative drawing program that allows multiple users to sketch on the same canvas simultaneously";
+> -    mainProgram = "drawpile-srv";
+> +    mainProgram = if buildClient then "drawpile" else if buildServer then "drawpile-srv" else null;
 
-Diff LGTM. I trust the author to have tested the update script and that he will maintain it properly. I will merge in a week or so if no body else has any comments.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Fixed

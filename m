@@ -1,84 +1,25 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.7 -> 0.4.8
-Date: Wed, 05 Jun 2024 22:32:45 +0000
-Message-ID: <317565.c2151066168@nixpkgs.nixlore.dev>
-In-Reply-To: <317565@nixpkgs.nixlore.dev>
-References: <317565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyter-nbextensions-configurator: 0.6.3 -> 0.6.4
+Date: Wed, 05 Jun 2024 22:36:10 +0000
+Message-ID: <317578.c2151073600@nixpkgs.nixlore.dev>
+In-Reply-To: <317578@nixpkgs.nixlore.dev>
+References: <317578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317565#issuecomment-2151066168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317578#issuecomment-2151073600
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317565` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317578` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyter-contrib-nbextensions.dist
 
-  40 packages failed to build:
+  2 packages built:
 
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- maigret
-- maigret.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- sasview
-- sasview.dist
-- shell-gpt
-- shell-gpt.dist
-
-  16 packages built:
-
-- emacsPackages.lsp-bridge
-- nbqa
-- nbqa.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- vunnel
-- vunnel.dist
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-nbextensions-configurator.dist

@@ -1,49 +1,81 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dialect: 2.3.0 -> 2.4.1
-Date: Wed, 05 Jun 2024 07:37:55 +0000
-Message-ID: <317371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dialect: 2.3.0 -> 2.4.1
+Date: Wed, 05 Jun 2024 07:37:56 +0000
+Message-ID: <317371.patch.ac8e61947ffa@nixpkgs.nixlore.dev>
+In-Reply-To: <317371@nixpkgs.nixlore.dev>
+References: <317371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317371/commits/ac8e61947ffaf49efad4ed409cb44f2158020c9d
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested. Not tested DeepL as I don't have api key
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dialect/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317371
-base-commit: 093b4823ac40311d0b25b52c22218f45c0db6b6a
+diff --git a/pkgs/applications/misc/dialect/default.nix b/pkgs/applications/misc/dialect/default.nix
+index 9eb7db6212cc..87c2ded56d85 100644
+--- a/pkgs/applications/misc/dialect/default.nix
++++ b/pkgs/applications/misc/dialect/default.nix
+@@ -2,7 +2,6 @@
+ , fetchFromGitHub
+ , wrapGAppsHook4
+ , python3
+-, appstream-glib
+ , blueprint-compiler
+ , desktop-file-utils
+ , meson
+@@ -15,21 +14,21 @@
+ , libsoup_3
+ , glib-networking
+ , libadwaita
++, libsecret
+ , nix-update-script
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dialect";
+-  version = "2.3.0";
+-
+-  format = "other";
++  version = "2.4.1";
++  pyproject = false; # built with meson
+ 
+   src = fetchFromGitHub {
+     owner = "dialect-app";
+     repo = "dialect";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-A6jZHcSzHSmHLvyegyzxjQ6+jL6rLb7oefhryXoSrH4=";
++    hash = "sha256-WEeTdUdhDSfStu+rBYcuk6miuh5e0AsodbyF93Mg4mo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,6 +50,7 @@ python3.pkgs.buildPythonApplication rec {
+     libsoup_3
+     glib-networking
+     libadwaita
++    libsecret
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -74,12 +74,12 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/dialect-app/dialect";
+     description = "A translation app for GNOME";
+-    maintainers = with maintainers; [ aleksana ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ aleksana ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
+     mainProgram = "dialect";
+   };
+ }

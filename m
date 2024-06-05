@@ -1,84 +1,88 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/37] python312Packages.pyefergy: 22.1.1 -> 22.5.0
-Date: Wed, 05 Jun 2024 21:54:13 +0000
-Message-ID: <317573.patch.f3578becf836@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/37] python312Packages.pylaunches: 1.4.0 -> 2.0.0 (#315806)
+Date: Wed, 05 Jun 2024 21:54:14 +0000
+Message-ID: <317573.patch.529336d27580@nixpkgs.nixlore.dev>
 In-Reply-To: <317573@nixpkgs.nixlore.dev>
 References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/f3578becf836c5e1237ff5b8d046052eb0fa50ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573/commits/529336d27580f2aa3d297d4ed5881ae1065d2424
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tkdrob/pyefergy/releases/tag/v22.5.0
----
- .../python-modules/pyefergy/default.nix       | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+Diff: https://github.com/ludeeus/pylaunches/compare/refs/tags/1.4.0...2.0.0
 
-diff --git a/pkgs/development/python-modules/pyefergy/default.nix b/pkgs/development/python-modules/pyefergy/default.nix
-index 847c595d5ef5..2370bd7e6278 100644
---- a/pkgs/development/python-modules/pyefergy/default.nix
-+++ b/pkgs/development/python-modules/pyefergy/default.nix
-@@ -3,33 +3,40 @@
-   aiohttp,
+Changelog: https://github.com/ludeeus/pylaunches/releases/tag/2.0.0
+---
+ .../python-modules/pylaunches/default.nix     | 31 ++++++++++---------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylaunches/default.nix b/pkgs/development/python-modules/pylaunches/default.nix
+index f044593ef558..106ea7a99888 100644
+--- a/pkgs/development/python-modules/pylaunches/default.nix
++++ b/pkgs/development/python-modules/pylaunches/default.nix
+@@ -4,6 +4,7 @@
+   aresponses,
    buildPythonPackage,
    fetchFromGitHub,
 +  poetry-core,
-+  poetry-dynamic-versioning,
-+  pythonRelaxDepsHook,
-   iso4217,
--  pytest-asyncio,
+   pytestCheckHook,
+   pytest-asyncio,
    pythonOlder,
-   pytz,
- }:
+@@ -11,19 +12,27 @@
  
  buildPythonPackage rec {
-   pname = "pyefergy";
--  version = "22.1.1";
+   pname = "pylaunches";
+-  version = "1.4.0";
 -  format = "setuptools";
-+  version = "22.5.0";
++  version = "2.0.0";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.11";
  
    src = fetchFromGitHub {
-     owner = "tkdrob";
+     owner = "ludeeus";
 -    repo = pname;
 -    rev = version;
--    hash = "sha256-AdoM+PcVoajxhnEfkyN9UuNufChu8XGmZDLNC3mjrps=";
-+    repo = "pyefergy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-4M3r/+C42X95/7BGZAJbkXKKFEkGzLlvX0Ynv+eL8qc=";
+-    sha256 = "sha256-bIcnYcbfAwjet3cg97y+ujFfY2916ANk4sw0sZoU59g=";
++    repo = "pylaunches";
++    rev = "refs/tags/${version}";
++    hash = "sha256-NewzzZuiXwaWU59bu+M2QcSfydL1khvw/YJkbZ58W2Q=";
    };
  
--  postPatch = ''
--    # setuptools.extern.packaging.version.InvalidVersion: Invalid version: 'master'
--    substituteInPlace setup.py \
--      --replace 'version="master",' 'version="${version}",'
--  '';
-+  build-system = [
-+    poetry-core
-+    poetry-dynamic-versioning
-+    pythonRelaxDepsHook
-+  ];
+-  propagatedBuildInputs = [ aiohttp ];
++  postPatch = ''
++    # Upstream doesn't set version in the repo
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0"' 'version = "${version}"'
++  '';
 +
-+  pythonRemoveDeps = [
-+    "codecov"
-+    "types-pytz"
-+  ];
++  build-system = [ poetry-core ];
++
++  dependencies = [ aiohttp ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     iso4217
-     pytz
-@@ -41,6 +48,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pyefergy" ];
+   nativeCheckInputs = [
+     aresponses
+@@ -31,18 +40,12 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
+-  postPatch = ''
+-    # Upstream doesn't set version in the repo
+-    substituteInPlace setup.py \
+-      --replace 'version="main",' 'version="${version}",' \
+-      --replace ', "pytest-runner"' ""
+-  '';
+-
+   pythonImportsCheck = [ "pylaunches" ];
  
    meta = with lib; {
-+    changelog = "https://github.com/tkdrob/pyefergy/releases/tag/v${version}";
-     description = "Python API library for Efergy energy meters";
-     homepage = "https://github.com/tkdrob/pyefergy";
-     license = with licenses; [ mit ];
+     description = "Python module to get information about upcoming space launches";
+     homepage = "https://github.com/ludeeus/pylaunches";
++    changelog = "https://github.com/ludeeus/pylaunches/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

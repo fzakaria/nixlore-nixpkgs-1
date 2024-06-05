@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_quickwit:_0.8.0_=E2=86=92_0.8.1,_init_module?=
-Date: Wed, 05 Jun 2024 22:09:04 +0000
-Message-ID: <317152.c2151041321@nixpkgs.nixlore.dev>
-In-Reply-To: <317152@nixpkgs.nixlore.dev>
-References: <317152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stanc: 2.34.0 -> 2.35.0
+Date: Wed, 05 Jun 2024 22:11:57 +0000
+Message-ID: <317077.c2151044586@nixpkgs.nixlore.dev>
+In-Reply-To: <317077@nixpkgs.nixlore.dev>
+References: <317077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317152#issuecomment-2151041321
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317077#issuecomment-2151044586
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be some merge conflicts, otherwise this looks good to me
+cmdstanpy 1.2.3 is still not good, needs at least patches from https://github.com/stan-dev/cmdstanpy/commit/c72acd0b8123c02b47d5d583bdd7d8408b04562c...

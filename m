@@ -1,23 +1,24 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] drawpile: 2.1.20 -> 2.2.1, cleanup
-Date: Wed, 05 Jun 2024 07:54:31 +0000
-Message-ID: <306734.rc1627191171@nixpkgs.nixlore.dev>
-In-Reply-To: <306734.rc1623662113@nixpkgs.nixlore.dev>
-References: <306734@nixpkgs.nixlore.dev> <306734.rc1623662113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk22: add updateScript
+Date: Wed, 05 Jun 2024 08:47:59 +0000
+Message-ID: <306616.c2149237596@nixpkgs.nixlore.dev>
+In-Reply-To: <306616@nixpkgs.nixlore.dev>
+References: <306616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306734#discussion_r1627191171
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306616#issuecomment-2149237596
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
-> @@ -105,7 +105,7 @@ in mkDerivation rec {
->  
->    meta = {
->      description = "A collaborative drawing program that allows multiple users to sketch on the same canvas simultaneously";
-> -    mainProgram = "drawpile-srv";
-> +    mainProgram = if buildClient then "drawpile" else if buildServer then "drawpile-srv" else null;
+thanks @doronbehar 
+I did indeed test the script and plan to maintain it. Also, I intentionally didn't bump openjdk22 to the latest version. This way, once it gets merged, the update bot should create a PR.
 
-Fixed
+For future reference, if anyone wants to test it locally, in the root directory of your `nixpkgs` copy run 
+```
+nix build .#openjdk22.updateScript --print-out-paths
+```
+ (or `nix-build . --attr openjdk22.updateScript --no-out-link` if you don't use flakes). 
+
+Then you can inspect the generated update script and run it if you want.

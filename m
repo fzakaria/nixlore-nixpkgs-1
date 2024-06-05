@@ -1,15 +1,16 @@
-From: "FuZzledd" <FuZzledd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Davis default configuration doesn't typecheck / nginx config can't be disabled
-Date: Wed, 05 Jun 2024 17:57:48 +0000
-Message-ID: <317303.c2150639189@nixpkgs.nixlore.dev>
-In-Reply-To: <317303@nixpkgs.nixlore.dev>
-References: <317303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-combined: fix eval
+Date: Wed, 05 Jun 2024 18:07:43 +0000
+Message-ID: <317172.c2150656998@nixpkgs.nixlore.dev>
+In-Reply-To: <317172@nixpkgs.nixlore.dev>
+References: <317172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317303#issuecomment-2150639189
-X-GitHub-Login: FuZzledd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317172#issuecomment-2150656998
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I'd be happy to, as soon as I can get my own configuration actually working (500 error anywhere except the dashboard and no visible logs anywhere 😅)
+The big release also needed this: PR  #317485
+Now we got a trunk-combined eval again.

@@ -1,31 +1,39 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] doc/stdenv: hardening flags: add note on conditional support for some flags
-Date: Wed, 05 Jun 2024 22:14:53 +0000
-Message-ID: <317575.patch.a8062e526cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] doc/stdenv: hardening flags: add section on fortify3
+Date: Wed, 05 Jun 2024 22:14:54 +0000
+Message-ID: <317575.patch.65cc6d3cf151@nixpkgs.nixlore.dev>
 In-Reply-To: <317575@nixpkgs.nixlore.dev>
 References: <317575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317575/commits/a8062e526cb6448373b95028c4f91800ba108662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317575/commits/65cc6d3cf151552de1a5ed2868daea3c8e4aa5bc
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/stdenv.chapter.md | 2 ++
- 1 file changed, 2 insertions(+)
+ doc/stdenv/stdenv.chapter.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index f3cdb1f2dc0c..368e7be93825 100644
+index 368e7be93825..a331ceb689ec 100644
 --- a/doc/stdenv/stdenv.chapter.md
 +++ b/doc/stdenv/stdenv.chapter.md
-@@ -1558,6 +1558,8 @@ Both parameters take a list of flags as strings. The special `"all"` flag can be
+@@ -1609,6 +1609,16 @@ installwatch.c:3751:5: error: conflicting types for '__open_2'
+ fcntl2.h:50:4: error: call to '__open_missing_mode' declared with attribute error: open with O_CREAT or O_TMPFILE in second argument needs 3 arguments
+ ```
  
- For more in-depth information on these hardening flags and hardening in general, refer to the [Debian Wiki](https://wiki.debian.org/Hardening), [Ubuntu Wiki](https://wiki.ubuntu.com/Security/Features), [Gentoo Wiki](https://wiki.gentoo.org/wiki/Project:Hardened), and the [Arch Wiki](https://wiki.archlinux.org/title/Security).
- 
-+Note that support for some hardening flags varies by compiler, CPU architecture, target OS and libc. Combinations of these that don't support a particular hardening flag will silently ignore attempts to enable it. To see exactly which hardening flags are being employed in any invocation, the `NIX_DEBUG` environment variable can be used.
++Disabling `fortify` implies disablement of `fortify3`
 +
- ### Hardening flags enabled by default {#sec-hardening-flags-enabled-by-default}
++#### `fortify3` {#fortify3}
++
++Adds the `-O2 -D_FORTIFY_SOURCE=3` compiler options. This expands the cases that can be protected by fortify-checks to include some situations with dynamic-length buffers whose length can be inferred at runtime using compiler hints.
++
++Enabling this flag implies enablement of `fortify`. Disabling this flag does not imply disablement of `fortify`.
++
++This flag can sometimes conflict with a build-system's own attempts at enabling fortify support and result in errors complaining about `redefinition of _FORTIFY_SOURCE`.
++
+ #### `pic` {#pic}
  
- The following flags are enabled by default and might require disabling with `hardeningDisable` if the program to package is incompatible.
+ Adds the `-fPIC` compiler options. This options adds support for position independent code in shared libraries and thus making ASLR possible.

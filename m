@@ -1,33 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.10.0 -> 7.11.1
-Date: Wed, 05 Jun 2024 12:43:55 +0000
-Message-ID: <317437.patch.39f228414afe@nixpkgs.nixlore.dev>
-In-Reply-To: <317437@nixpkgs.nixlore.dev>
-References: <317437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] signal-desktop: 7.10.0 -> 7.11.1
+Date: Wed, 05 Jun 2024 12:44:07 +0000
+Message-ID: <317438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317437/commits/39f228414afe85de0885ac10490abb44c4f6a254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317438
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e691b261844d9b8661304709e5f493ffea8e66f)
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #317422.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index c27ee939ee4f..4e1797127b24 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.10.0";
-+  version = "7.11.1";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-CAofRnG9BWaNtP8zL5YfE9+ofc5+sgniTbPGsnEtlVY=";
-+  hash = "sha256-ROJ2aQY0NPZD2GcjdQ1OxbeXKC+60n791Nxs93CyJ/Y=";
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317438
+base-commit: 9055ba0188efc6f8609e40bc4d89bc2aa365592e

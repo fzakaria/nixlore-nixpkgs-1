@@ -1,104 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cyclopts: init at 2.6.2
+Subject: [PATCH 0/4] doc/stdenv: hardening flags: update, add sections on `fortify3`, `zerocallusedregs`, `trivialautovarinit`
 Date: Wed, 05 Jun 2024 22:14:52 +0000
-Message-ID: <317574.patch.cede15570ada@nixpkgs.nixlore.dev>
-In-Reply-To: <317574@nixpkgs.nixlore.dev>
-References: <317574@nixpkgs.nixlore.dev>
+Message-ID: <317575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317574/commits/cede15570ada8cf83053ebe39d896c33d6365e5f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317575
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to create CLIs based on Python type hints
+## Description of changes
+Did the best I can on three otherwise-unmentioned flags.
 
-https://github.com/BrianPugh/cyclopts
+Note I have recently enabled `zerocallusedregs` by default in staging, once this is merged staging is updated, I'll create another PR to move it "over the line" in the staging branch.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/cyclopts/default.nix       | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/cyclopts/default.nix
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-new file mode 100644
-index 000000000000..0e89c528057b
---- /dev/null
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  attrs,
-+  buildPythonPackage,
-+  docstring-parser,
-+  fetchFromGitHub,
-+  importlib-metadata,
-+  poetry-core,
-+  poetry-dynamic-versioning,
-+  pydantic,
-+  pytest-mock,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rich,
-+  rich-rst,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cyclopts";
-+  version = "2.6.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "BrianPugh";
-+    repo = "cyclopts";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-GWUD9Qu2EKrT7nwlmSpJ31LWSvv6mASxsXGznumusdw=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
-+
-+  dependencies = [
-+    attrs
-+    docstring-parser
-+    importlib-metadata
-+    rich
-+    rich-rst
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pydantic
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "cyclopts" ];
-+
-+  meta = with lib; {
-+    description = "Module to create CLIs based on Python type hints";
-+    homepage = "https://github.com/BrianPugh/cyclopts";
-+    changelog = "https://github.com/BrianPugh/cyclopts/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 061b75dfcffe..cbf82dbbccca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2672,6 +2672,8 @@ self: super: with self; {
- 
-   cyclonedx-python-lib = callPackage ../development/python-modules/cyclonedx-python-lib { };
- 
-+  cyclopts = callPackage ../development/python-modules/cyclopts { };
-+
-   cymem = callPackage ../development/python-modules/cymem { };
- 
-   cypari2 = callPackage ../development/python-modules/cypari2 { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317575
+base-commit: 1d6a7e4e59914f0f883af2559a6c4b3c761e7415

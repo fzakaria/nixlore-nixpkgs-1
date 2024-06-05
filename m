@@ -1,25 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: use upstream's default cryptographic algorithms
-Date: Wed, 05 Jun 2024 12:29:43 +0000
-Message-ID: <316934.c2149714320@nixpkgs.nixlore.dev>
-In-Reply-To: <316934@nixpkgs.nixlore.dev>
-References: <316934@nixpkgs.nixlore.dev>
+Subject: Re: Scrutiny tries to start before influxdb has started
+Date: Wed, 05 Jun 2024 13:01:51 +0000
+Message-ID: <317017.c2149817676@nixpkgs.nixlore.dev>
+In-Reply-To: <317017@nixpkgs.nixlore.dev>
+References: <317017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316934#issuecomment-2149714320
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317017#issuecomment-2149817676
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should document in the options that null means upstreams defaults. Also we should add a release note entry.
+Ideally scrutiny would be somewhat more robust to not have issues starting when the db isn't up yet. 
 
-Done.
-
-> Did you do a comparison which algorithms are now enabled again?
-
-I see you've commented with the new selections, thanks for that!
-
-> Is there maybe some upstream guidance we could use instead like those algorithms are soon to be disabled by default and if you can, you should already disable them?
-
-https://www.openssh.com/releasenotes.html includes "Future deprecation notices". The only current such notice is the future removal of DSA support, which we recently expedited: https://github.com/NixOS/nixpkgs/pull/300716 :+1:
+But there's also an issue with the influxdb service itself not properly notifying when its external endpoints are up - currently the service uses the `simple` type, which is clearly wrong. See https://github.com/influxdata/influxdb/pull/21850 for a related upstream fix in the past (though they've since removed the service file upstream). Of course I'm not suggesting we simply use that script directly, as it caused other issues - see https://github.com/influxdata/influxdb/issues/21967.

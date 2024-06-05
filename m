@@ -1,32 +1,34 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] doc/stdenv: hardening flags: add section on zerocallusedregs
-Date: Wed, 05 Jun 2024 22:14:55 +0000
-Message-ID: <317575.patch.39f39b5568c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doc/stdenv: hardening flags: add section on trivialautovarinit
+Date: Wed, 05 Jun 2024 22:14:56 +0000
+Message-ID: <317575.patch.062f1fa52a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <317575@nixpkgs.nixlore.dev>
 References: <317575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317575/commits/39f39b5568c34b2b40681cdb021c04cd6ae3bbef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317575/commits/062f1fa52a8aaf303889bda44c57b4fdba2911b1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/stdenv.chapter.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ doc/stdenv/stdenv.chapter.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index a331ceb689ec..93ddeff7d016 100644
+index 93ddeff7d016..f2bc7f71de38 100644
 --- a/doc/stdenv/stdenv.chapter.md
 +++ b/doc/stdenv/stdenv.chapter.md
-@@ -1667,6 +1667,10 @@ Adds the `-fPIE` compiler and `-pie` linker options. Position Independent Execut
- Static libraries need to be compiled with `-fPIE` so that executables can link them in with the `-pie` linker option.
- If the libraries lack `-fPIE`, you will get the error `recompile with -fPIE`.
+@@ -1671,6 +1671,12 @@ If the libraries lack `-fPIE`, you will get the error `recompile with -fPIE`.
  
-+#### `zerocallusedregs` {#zerocallusedregs}
+ Adds the `-fzero-call-used-regs=used-gpr` compiler option. This causes the general-purpose registers that an architecture's calling convention considers "call-used" to be zeroed on return from the function. This can make it harder for attackers to construct useful ROP gadgets and also reduces the chance of data leakage from a function call.
+ 
++#### `trivialautovarinit` {#trivialautovarinit}
 +
-+Adds the `-fzero-call-used-regs=used-gpr` compiler option. This causes the general-purpose registers that an architecture's calling convention considers "call-used" to be zeroed on return from the function. This can make it harder for attackers to construct useful ROP gadgets and also reduces the chance of data leakage from a function call.
++Adds the `-ftrivial-auto-var-init=pattern` compiler option. This causes "trivially-initializable" uninitialized stack variables to be forcibly initialized with a nonzero value that is likely to cause a crash (and therefore be noticed). Uninitialized variables generally take on their values based on fragments of previous program state, and attackers can carefully manipulate that state to craft malicious initial values for these variables.
++
++Use of this flag is controversial as it can prevent tools that detect uninitialized variable use (such as valgrind) from operating correctly.
 +
  [^footnote-stdenv-ignored-build-platform]: The build platform is ignored because it is a mere implementation detail of the package satisfying the dependency: As a general programming principle, dependencies are always *specified* as interfaces, not concrete implementation.
  [^footnote-stdenv-native-dependencies-in-path]: Currently, this means for native builds all dependencies are put on the `PATH`. But in the future that may not be the case for sake of matching cross: the platforms would be assumed to be unique for native and cross builds alike, so only the `depsBuild*` and `nativeBuildInputs` would be added to the `PATH`.

@@ -1,36 +1,17 @@
-From: "Quantenzitrone" <nix@dev.quantenzitrone.eu>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] added linux_{default,latest} to linuxKernel.kernels
-Date: Wed, 05 Jun 2024 16:31:14 +0000
-Message-ID: <317498.patch.a7e4ae9c8c48@nixpkgs.nixlore.dev>
-In-Reply-To: <317498@nixpkgs.nixlore.dev>
-References: <317498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: 1.30.1 -> 1.30.2
+Date: Wed, 05 Jun 2024 16:32:24 +0000
+Message-ID: <317476.c2150490257@nixpkgs.nixlore.dev>
+In-Reply-To: <317476@nixpkgs.nixlore.dev>
+References: <317476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317498/commits/a7e4ae9c8c483e57c87d99efb526ecd5f6cf2826
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317476#issuecomment-2150490257
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this improves discoverability, as many users (including me) have been confused why only custom kernels are available
+> Building from your branch instead of nixpkgs-review works.
 
-fixes #260636
----
- pkgs/top-level/linux-kernels.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 24eadff372f1..ea747650f21d 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -221,6 +221,10 @@ in {
-        then latest
-        else testing;
- 
-+    linux_default = packageAliases.linux_default.kernel;
-+
-+    linux_latest = packageAliases.linux_latest.kernel;
-+
-     # Using zenKernels like this due lqx&zen came from one source, but may have different base kernel version
-     # https://github.com/NixOS/nixpkgs/pull/161773#discussion_r820134708
-     zenKernels = callPackage ../os-specific/linux/kernel/zen-kernels.nix;
+In the last update PR this was also sort of flaky. We just have to use the most likely of the observed hashes for now 😔

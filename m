@@ -1,27 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor texinfo and update 7.0.3 -> 7.1
-Date: Wed, 05 Jun 2024 07:46:44 +0000
-Message-ID: <289690.rc1627178333@nixpkgs.nixlore.dev>
-In-Reply-To: <289690.rc1623432923@nixpkgs.nixlore.dev>
-References: <289690@nixpkgs.nixlore.dev> <289690.rc1623432923@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 10:52:24 +0000
+Message-ID: <289690.rc1627505803@nixpkgs.nixlore.dev>
+In-Reply-To: <289690.rc1623427698@nixpkgs.nixlore.dev>
+References: <289690@nixpkgs.nixlore.dev> <289690.rc1623427698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1627178333
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1627505803
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texinfo/default.nix b/pkgs/development/tools/misc/texinfo/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +      procps
-> +      meta
-> +      interactive
-> +      ;
-> +  };
-> +in
-> +{
-> +  texinfo_4_13 = stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/tools/misc/texinfo/4.13a.nix b/pkgs/development/tools/misc/texinfo/4.13a.nix
+> @@ -12,12 +19,14 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ ncurses ];
+>    nativeBuildInputs = [ xz ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [
+> -    "-Wno-error=implicit-function-declaration"
+> -  ]);
+> +  env.NIX_CFLAGS_COMPILE = toString (
+> +    lib.optionals stdenv.cc.isClang [ "-Wno-error=implicit-function-declaration" ]
 
-I think the `texinfo-4.13` files was re-created when I rebased this PRs branch onto staging again… I'll have another go at this PR and will delete the file from git in the process
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#code-conventions

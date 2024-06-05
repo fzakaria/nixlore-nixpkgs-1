@@ -1,27 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor texinfo and update 7.0.3 -> 7.1
-Date: Wed, 05 Jun 2024 11:21:40 +0000
-Message-ID: <289690.rc1627562041@nixpkgs.nixlore.dev>
-In-Reply-To: <289690.rc1623434179@nixpkgs.nixlore.dev>
-References: <289690@nixpkgs.nixlore.dev> <289690.rc1623434179@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 12:34:55 +0000
+Message-ID: <289690.c2149730221@nixpkgs.nixlore.dev>
+In-Reply-To: <289690@nixpkgs.nixlore.dev>
+References: <289690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1627562041
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#issuecomment-2149730221
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19677,14 +19677,21 @@ with pkgs;
-> [...]
-> -  texinfo413 = callPackage ../development/tools/misc/texinfo/4.13a.nix { };
-> -  texinfo4 = texinfo413;
-> -  texinfo5 = callPackage ../development/tools/misc/texinfo/5.2.nix { };
-> -  texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
-> -  texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
-> -  texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
-> -  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
-> +  texinfo-versions = callPackages ../development/tools/misc/texinfo { };
+Thank you for your detailed feedback, @oxij, much appreciated! I'll rework this PR accordingly…
 
-Well, you have a point with there being a difference, but why does this difference matter? `firefoxPackages`, for example, is a set of `firefox` versions. Sure, I would not be against using `texinfoVersions` for this (but not `texinfo-versions` or some such since https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax rules apply, and thus it should be `texinfoVersions`, since it is not a package). But why make the distinction?
+Regarding a separate PR for the update to texinfo 7.1 please see #262276, which [fails the `pkgs/by-name` check](https://github.com/NixOS/nixpkgs/actions/runs/9384098593/job/25839165922?pr=262276) for new packages / package versions, hence the introduction of this PR to include the refactoring and the version update.
+
+Do you know of a way how to introduce texinfo 7.1 and pass the `pkgs/by-name` check?

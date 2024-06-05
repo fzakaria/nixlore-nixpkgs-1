@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use Podman Quadlets at the user level
-Date: Wed, 05 Jun 2024 07:59:30 +0000
-Message-ID: <315158.closed.1717574370@nixpkgs.nixlore.dev>
-In-Reply-To: <315158@nixpkgs.nixlore.dev>
-References: <315158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] nixos/no-x-libs: fix some gst plugins
+Date: Wed, 05 Jun 2024 10:09:59 +0000
+Message-ID: <315067.merged.1717582199@nixpkgs.nixlore.dev>
+In-Reply-To: <315067@nixpkgs.nixlore.dev>
+References: <315067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315158
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-24.05 as a802a5dfdd981af32d56574aa418ce4bc7109340.

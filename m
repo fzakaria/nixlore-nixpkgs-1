@@ -1,27 +1,84 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] home-assistant: 2024.5.5 -> 2024.6.0
-Date: Wed, 05 Jun 2024 22:45:49 +0000
-Message-ID: <317573.rc1628529073@nixpkgs.nixlore.dev>
-In-Reply-To: <317573.patch.cf36eedc49af@nixpkgs.nixlore.dev>
-References: <317573@nixpkgs.nixlore.dev> <317573.patch.cf36eedc49af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.7 -> 0.4.8
+Date: Wed, 05 Jun 2024 22:47:34 +0000
+Message-ID: <317565.c2151084370@nixpkgs.nixlore.dev>
+In-Reply-To: <317565@nixpkgs.nixlore.dev>
+References: <317565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573#discussion_r1628529073
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317565#issuecomment-2151084370
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
-> @@ -19,17 +19,9 @@ buildPythonPackage rec {
-> [...]
->      repo = "govee-local-api";
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-kmIuo/e3eLJTgmI+2Oq9Y0jov/133jXwgoBayGv33r4=";
-> +    hash = "sha256-L9c/58B50E5Kk44j9tvtDZ0+ncJZ4KubTz/U9FI71+E=";
->    };
->  
-> -  patches = [
-> -    (fetchpatch2 {
+Result of `nixpkgs-review pr 317565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please remove the unused fetchpatch from inputs.
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  8 packages failed to build:
+
+- maigret
+- maigret.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- sasview
+- sasview.dist
+
+  50 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

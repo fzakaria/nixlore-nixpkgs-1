@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build OpenJDK with Clang (and for darwin)
-Date: Wed, 05 Jun 2024 08:54:57 +0000
-Message-ID: <313213.c2149252291@nixpkgs.nixlore.dev>
-In-Reply-To: <313213@nixpkgs.nixlore.dev>
-References: <313213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: fix darwin build
+Date: Wed, 05 Jun 2024 10:01:22 +0000
+Message-ID: <313471.merged.1717581682@nixpkgs.nixlore.dev>
+In-Reply-To: <313471@nixpkgs.nixlore.dev>
+References: <313471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313213#issuecomment-2149252291
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313471
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nessdoor I tried to build it for Darwin, but it wasn't successful. The derivation requires quite some updates. For anyone curious, my quick (and broken) approach is here: https://github.com/jlesquembre/nixpkgs/tree/jl/wip-jdk-darwin
+Merged into master as 60cb7c56a0bce673166fc353560984822131da0e.

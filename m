@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] raycast: 1.75.1 -> 1.75.2; raycast: remove pipefail
-Date: Wed, 05 Jun 2024 16:38:27 +0000
-Message-ID: <317500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] raycast: 1.75.1 -> 1.75.2
+Date: Wed, 05 Jun 2024 16:38:28 +0000
+Message-ID: <317500.patch.4da15d9bb607@nixpkgs.nixlore.dev>
+In-Reply-To: <317500@nixpkgs.nixlore.dev>
+References: <317500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317500/commits/4da15d9bb6071056de1f478e02cc3aca5845f4a3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316378.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 504995307c78439ad0e5ab0e05051d6f2e2972ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/317500
-base-commit: 040366804791492b27e52f06a135748fd1f608f8
+ pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+index bcb3b93c21ae..bb6948c42110 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ b/pkgs/os-specific/darwin/raycast/default.nix
+@@ -11,12 +11,12 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.75.1";
++  version = "1.75.2";
+ 
+   src = fetchurl {
+     name = "Raycast.dmg";
+     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
+-    hash = "sha256-lHGKWj4nn0GsviV83MKgCaQ6HW/CfeP8gg4VXlVXaXg=";
++    hash = "sha256-P9lbIU8IBdowy8vkv+PHITBUpRNTI9t0j8Vm1DjYXnQ=";
+   };
+ 
+   dontPatch = true;

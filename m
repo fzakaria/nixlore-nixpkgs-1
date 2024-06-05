@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glance: 0.4.0 -> 0.5.0
-Date: Wed, 05 Jun 2024 22:50:17 +0000
-Message-ID: <317583.patch.a856823804dd@nixpkgs.nixlore.dev>
-In-Reply-To: <317583@nixpkgs.nixlore.dev>
-References: <317583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mypy: run nixos-test-driver test in passthru
+Date: Wed, 05 Jun 2024 22:50:18 +0000
+Message-ID: <317582.patch.6791c1a7178d@nixpkgs.nixlore.dev>
+In-Reply-To: <317582@nixpkgs.nixlore.dev>
+References: <317582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317583/commits/a856823804dd7f6563c3ae46798df6338a6e6ba0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317582/commits/6791c1a7178d00be55532c0e07a2d5311521fba1
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Failing typing checks on the test-driver result in channel blockers.
 ---
- pkgs/by-name/gl/glance/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mypy/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
-index 1e36360311b0..9c23b973a737 100644
---- a/pkgs/by-name/gl/glance/package.nix
-+++ b/pkgs/by-name/gl/glance/package.nix
-@@ -6,13 +6,13 @@ nix-update-script
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index b81f46a10808..5dad7136d271 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -26,6 +26,7 @@
+   filelock,
+   pytest-xdist,
+   pytestCheckHook,
++  nixosTests,
+ }:
  
- buildGoModule rec {
-   pname = "glance";
--  version = "0.4.0";
-+  version = "0.5.0";
+ buildPythonPackage rec {
+@@ -118,6 +119,10 @@ buildPythonPackage rec {
+       "mypyc/test/test_run.py"
+     ];
  
-   src = fetchFromGitHub {
-     owner = "glanceapp";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vcK8AW+B/YK4Jor86SRvJ8XFWvzeAUX5mVbXwrgxGlA=";
-+    hash = "sha256-37DmLZ8ESJwB2R8o5WjeypKsCQwarF3x8UYz1OQT/tM=";
-   };
- 
-   vendorHash = "sha256-Okme73vLc3Pe9+rNlmG8Bj1msKaVb5PaIBsAAeTer6s=";
++  passthru.tests = {
++    inherit (nixosTests) nixos-test-driver;
++  };
++
+   meta = with lib; {
+     description = "Optional static typing for Python";
+     homepage = "https://www.mypy-lang.org";

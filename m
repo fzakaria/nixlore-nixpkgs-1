@@ -1,36 +1,25 @@
-From: "asandikci" <asandikci@users.noreply.github.com>
+From: "rcmlz" <rcmlz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson_201601w: init at 1.0.1
-Date: Thu, 06 Jun 2024 06:27:20 +0000
-Message-ID: <316496.c2151502982@nixpkgs.nixlore.dev>
-In-Reply-To: <316496@nixpkgs.nixlore.dev>
-References: <316496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tigerjython: init at 2.39
+Date: Thu, 06 Jun 2024 08:47:46 +0000
+Message-ID: <316431.c2151747056@nixpkgs.nixlore.dev>
+In-Reply-To: <316431@nixpkgs.nixlore.dev>
+References: <316431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316496#issuecomment-2151502982
-X-GitHub-Login: asandikci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316431#issuecomment-2151747056
+X-GitHub-Login: rcmlz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it work for your printer?
+That is a good idea. However, I am not sure if that approach is a stable enough solution for a 150MB download file.
 
-Short answer: Yes.
+However, I took your advice and automated the creation of the archive using Github Actions and put the docs for that on the front page of [https://github.com/zero-overhead/tj](https://github.com/zero-overhead/tj).
 
-1. Builded package with `nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix { }'` command manually
-2. Imported package in nix.conf file with:
-```nix
-services.printing = {
-    enable = true;
-    drivers = [/nix/store/xbh5h59ykagh5h528ndfp06mgx26i28n-epson_201601w-1.0.1];
-  };
+That way we get booth a.) simple way to create an archive, b.) high availability and bandwidth in case a whole class of e.g. 24 pupils is running a ```nix-shell -p tigerjython``` simultaneously or, even better, uses the home-manager config supplied by the teacher ;-)
 
-```
-3. `sudo nixos-rebuild switch`
-4. Done! Now I can see printer drivers in system-config-printer/KDE (or any other printer setup) GUI
-![image](https://github.com/NixOS/nixpkgs/assets/94538585/85a27026-5cc8-45ca-9d8d-907d9864af7b)
+What do you think? Is that a way forward?
 
-"Print Test Page"
-https://github.com/NixOS/nixpkgs/assets/94538585/73340dab-0c2e-4763-bf1e-c5d09f898268
-https://github.com/NixOS/nixpkgs/assets/94538585/7367f001-6faf-4a90-bbc9-1d1d2e8cb8ab
+PS: I recon I could even extend this GH action to update the package.nix, test it and send a pull request. But that would be an optimization I would only consider later, and for sources that release frequently new versions and were it is important to be up to date.
 
-Note: Is the way that I use in first step to build package right? Is it enough to be sure that package could be build without any other dependency? @heisfer
+TigerJython is very mature (and I assume mostly used in schools in the DACH area anyway). Using an older version is not a security risk - pupils just might not be able to connect the latest Robot or Platform or use the new actor X on model Y.

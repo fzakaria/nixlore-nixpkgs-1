@@ -1,15 +1,28 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] bazarr: fix unpackPhase error
-Date: Thu, 06 Jun 2024 11:42:19 +0000
-Message-ID: <316551.c2152168745@nixpkgs.nixlore.dev>
-In-Reply-To: <316551@nixpkgs.nixlore.dev>
-References: <316551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: fix espanso options
+Date: Thu, 06 Jun 2024 11:55:31 +0000
+Message-ID: <316519.c2152211677@nixpkgs.nixlore.dev>
+In-Reply-To: <316519@nixpkgs.nixlore.dev>
+References: <316519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551#issuecomment-2152168745
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316519#issuecomment-2152211677
+X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change your PR to merge into `NixOS:master` instead of `NixOS:nixos-24.05` and reword your commit and PR title to: `bazarr: fix unpackPhase error`
+LGTM.
+
+This fixes the current error:
+
+```
+       error: attribute 'wayland' missing
+
+       at /nix/store/axfhzzkixwwdmxlrma7k8f65214acvml-source/nixos/modules/services/desktops/espanso.nix:18:37:
+
+           17|   config = mkIf cfg.enable {
+           18|     services.espanso.package = mkIf cfg.wayland pkgs.espanso-wayland;
+             |                                     ^
+           19|     systemd.user.services.espanso = {
+```

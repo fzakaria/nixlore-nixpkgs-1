@@ -1,27 +1,24 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metacubexd: init at 1.140.0
-Date: Thu, 06 Jun 2024 11:49:45 +0000
-Message-ID: <297721.c2152192669@nixpkgs.nixlore.dev>
-In-Reply-To: <297721@nixpkgs.nixlore.dev>
-References: <297721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apacheHttpdPackages.mod_jk: 1.2.48 -> 1.2.49, rename from tomcat_connectors
+Date: Thu, 06 Jun 2024 14:20:44 +0000
+Message-ID: <297826.rc1629651271@nixpkgs.nixlore.dev>
+In-Reply-To: <297826.patch.e0a905ef96e5@nixpkgs.nixlore.dev>
+References: <297826@nixpkgs.nixlore.dev> <297826.patch.e0a905ef96e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297721#issuecomment-2152192669
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297826#discussion_r1629651271
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I saw that got mergred a bit earlier. I'll try to do it when I got home
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1289,6 +1289,7 @@ mapAliases ({
+>    tokodon = plasma5Packages.tokodon;
+>    tokyo-night-gtk = tokyonight-gtk-theme; # Added 2024-01-28
+>    tootle = throw "'tootle' has been removed as it is not maintained upstream. Consider using 'tuba' instead"; # Added 2024-02-11
+> +  tomcat_connectors = throw "'tomcat_connectors' has been renamed to 'apacheHttpdPackages.mod_jk'"; # Added 2024-03-21
 
-于 2024年6月6日 UTC 11:47:03，Sandro ***@***.***> 写道：
->> _sigh_, bun and pnpm.
->
->With #290715 merged, does that make things easier and we can build from source?
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/297721#issuecomment-2152182561
->You are receiving this because you authored the thread.
->
->Message ID: ***@***.***>
+```suggestion
+  tomcat_connectors = apacheHttpdPackages.mod_jk; # Added 2024-03-21
+```

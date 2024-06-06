@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nix-index-unwrapped: 0.1.7 -> 0.1.8
-Date: Thu, 06 Jun 2024 09:53:31 +0000
-Message-ID: <317701.merged.1717667611@nixpkgs.nixlore.dev>
-In-Reply-To: <317701@nixpkgs.nixlore.dev>
-References: <317701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 24.02.2 -> 24.05
+Date: Thu, 06 Jun 2024 09:55:59 +0000
+Message-ID: <317693.c2151880682@nixpkgs.nixlore.dev>
+In-Reply-To: <317693@nixpkgs.nixlore.dev>
+References: <317693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317701
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317693#issuecomment-2151880682
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d1930fa7524da1d320d00eecba84e81810477f3a.
+Yes, the whole point of me requesting a new PR was updating the package.

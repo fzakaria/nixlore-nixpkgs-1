@@ -1,49 +1,41 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] switch-to-configuration-ng followup
-Date: Thu, 06 Jun 2024 03:26:54 +0000
-Message-ID: <317623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/perlless: enable switch-to-configuration-ng for perlless profile
+Date: Thu, 06 Jun 2024 03:26:55 +0000
+Message-ID: <317623.patch.a7e1ea970b92@nixpkgs.nixlore.dev>
+In-Reply-To: <317623@nixpkgs.nixlore.dev>
+References: <317623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317623/commits/a7e1ea970b92794c98c3a40c331144fc61bd7aff
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Some followup to stc-ng to allow people to stumble across this and understand how to interact with it and what to do when making future changes. Also make the perlless profile use it by default.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The switch-to-configuration-ng program provides a perl-free way of
+switching nixos systems, we can use it for the perlless profile.
 ---
+ nixos/modules/profiles/perlless.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317623
-base-commit: 165dfa10e2983708c5eae03a1f02674b5d03208a
+diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+index 010e4f8f2a28..f75c2f558b94 100644
+--- a/nixos/modules/profiles/perlless.nix
++++ b/nixos/modules/profiles/perlless.nix
+@@ -6,10 +6,12 @@
+ 
+ {
+ 
+-  # Disable switching to a new configuration. This is not a necessary
+-  # limitation of a perlless system but just a current one. In the future,
+-  # perlless switching might be possible.
+-  system.switch.enable = lib.mkDefault false;
++  # switch-to-configuration-ng reimplements switch-to-configuration, but
++  # without perl.
++  system.switch = lib.mkDefault {
++    enable = false;
++    enableNg = true;
++  };
+ 
+   # Remove perl from activation
+   boot.initrd.systemd.enable = lib.mkDefault true;

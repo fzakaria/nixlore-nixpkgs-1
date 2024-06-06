@@ -1,318 +1,51 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geos: 3.12.1 -> 3.12.2 + 3.11.2 -> 3.11.4
-Date: Thu, 06 Jun 2024 13:02:31 +0000
-Message-ID: <317722.c2152388841@nixpkgs.nixlore.dev>
-In-Reply-To: <317722@nixpkgs.nixlore.dev>
-References: <317722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pytensor: 2.22.1 -> 2.23.0
+Date: Thu, 06 Jun 2024 13:03:19 +0000
+Message-ID: <317743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317722#issuecomment-2152388841
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317743
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  6 packages marked as broken and skipped:
+Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.23.0
 
-- khoj
-- khoj.dist
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
+cc  @bcdarwin @ferrine
 
-  54 packages failed to build:
+## Things done
 
-- apacheHttpdPackages.mod_tile
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- python311Packages.shapely_1_8
-- python311Packages.shapely_1_8.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.gdal
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.opensfm
-- python312Packages.opensfm.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.shapely_1_8
-- python312Packages.shapely_1_8.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- python312Packages.wrf-python
-- python312Packages.wrf-python.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  234 packages built:
+---
 
-- authentik
-- cloudcompare
-- cura
-- easyocr (python311Packages.easyocr)
-- easyocr.dist (python311Packages.easyocr.dist)
-- entwine
-- gdal (python311Packages.gdal)
-- gdalMinimal
-- geos
-- geos_3_11
-- gmt
-- gplates
-- grass
-- imposm
-- librasterlite2
-- librttopo
-- librttopo.dev
-- libspatialite
-- libspatialite.dev
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- mokuro
-- mokuro.dist
-- moonraker
-- mysql-workbench
-- nominatim
-- octavePackages.mapping
-- openorienteering-mapper
-- osm2pgsql
-- osmscout-server
-- paraview
-- pdal
-- perl536Packages.Tirex
-- perl536Packages.Tirex.devdoc
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pgcli (python311Packages.pgcli)
-- pgcli.dist (python311Packages.pgcli.dist)
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15JitPackages.postgis
-- postgresql15JitPackages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16JitPackages.postgis
-- postgresql16JitPackages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- private-gpt
-- private-gpt.dist
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.asf-search
-- python311Packages.asf-search.dist
-- python311Packages.avwx-engine
-- python311Packages.avwx-engine.dist
-- python311Packages.basemap
-- python311Packages.basemap.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.cf-xarray
-- python311Packages.cf-xarray.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.flask-admin
-- python311Packages.flask-admin.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.geoalchemy2
-- python311Packages.geoalchemy2.dist
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.labelbox
-- python311Packages.labelbox.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.mayim
-- python311Packages.mayim.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.opensfm
-- python311Packages.opensfm.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.owslib
-- python311Packages.owslib.dist
-- python311Packages.pgspecial
-- python311Packages.pgspecial.dist
-- python311Packages.pgvector
-- python311Packages.pgvector.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.preprocess-cancellation
-- python311Packages.preprocess-cancellation.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.psycopg
-- python311Packages.psycopg.dist
-- python311Packages.psycopg.doc
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.pyosmium
-- python311Packages.pyosmium.dist
-- python311Packages.pyproj
-- python311Packages.pyproj.dist
-- python311Packages.pytest-postgresql
-- python311Packages.pytest-postgresql.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.shapely
-- python311Packages.shapely.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python311Packages.uranium
-- python311Packages.visions
-- python311Packages.visions.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python311Packages.wrf-python
-- python311Packages.wrf-python.dist
-- python311Packages.ydata-profiling
-- python311Packages.ydata-profiling.dist
-- python312Packages.aplpy
-- python312Packages.aplpy.dist
-- python312Packages.asf-search
-- python312Packages.asf-search.dist
-- python312Packages.avwx-engine
-- python312Packages.avwx-engine.dist
-- python312Packages.basemap
-- python312Packages.basemap.dist
-- python312Packages.cf-xarray
-- python312Packages.cf-xarray.dist
-- python312Packages.easyocr
-- python312Packages.easyocr.dist
-- python312Packages.flask-admin
-- python312Packages.flask-admin.dist
-- python312Packages.geoalchemy2
-- python312Packages.geoalchemy2.dist
-- python312Packages.labelbox
-- python312Packages.labelbox.dist
-- python312Packages.mayim
-- python312Packages.mayim.dist
-- python312Packages.owslib
-- python312Packages.owslib.dist
-- python312Packages.pgcli
-- python312Packages.pgcli.dist
-- python312Packages.pgspecial
-- python312Packages.pgspecial.dist
-- python312Packages.pgvector
-- python312Packages.pgvector.dist
-- python312Packages.preprocess-cancellation
-- python312Packages.preprocess-cancellation.dist
-- python312Packages.psycopg
-- python312Packages.psycopg.dist
-- python312Packages.psycopg.doc
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pyosmium
-- python312Packages.pyosmium.dist
-- python312Packages.pyproj
-- python312Packages.pyproj.dist
-- python312Packages.pytest-postgresql
-- python312Packages.pytest-postgresql.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python312Packages.shapely
-- python312Packages.shapely.dist
-- python312Packages.visions
-- python312Packages.visions.dist
-- python312Packages.ydata-profiling
-- python312Packages.ydata-profiling.dist
-- pytrainer
-- pytrainer.dist
-- qgis
-- qgis-ltr
-- qmapshack
-- saga
-- spatialite_gui
-- spatialite_tools
-- sumo
-- t-rex
-- udig
-- valhalla
-- vpv
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317743
+base-commit: d5afab55a1235f16dd91222e7c0ef44fa8fe9ce2

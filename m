@@ -1,37 +1,36 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/32] python311Packages.pytest-annotate: unbreak on Darwin
-Date: Thu, 06 Jun 2024 20:57:43 +0000
-Message-ID: <317828.patch.c5bbefb0d813@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/32] python311Packages.python3-application: unbreak on Darwin
+Date: Thu, 06 Jun 2024 20:57:44 +0000
+Message-ID: <317828.patch.afd4c442b1ad@nixpkgs.nixlore.dev>
 In-Reply-To: <317828@nixpkgs.nixlore.dev>
 References: <317828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317828/commits/c5bbefb0d813ccaa2472dd07ddd86a125a1d0170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317828/commits/afd4c442b1ad714906d70c88854f30a185297bb9
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-annotate/default.nix | 2 --
+ pkgs/development/python-modules/python3-application/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-annotate/default.nix b/pkgs/development/python-modules/pytest-annotate/default.nix
-index a7802b2cb716..0064ba62fc71 100644
---- a/pkgs/development/python-modules/pytest-annotate/default.nix
-+++ b/pkgs/development/python-modules/pytest-annotate/default.nix
-@@ -1,6 +1,5 @@
+diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+index b761430a270e..b61ff595564f 100644
+--- a/pkgs/development/python-modules/python3-application/default.nix
++++ b/pkgs/development/python-modules/python3-application/default.nix
+@@ -1,5 +1,4 @@
  {
-   lib,
 -  stdenv,
+   lib,
+   isPy3k,
    buildPythonPackage,
-   fetchPypi,
-   pyannotate,
-@@ -32,7 +31,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pytest_annotate" ];
+@@ -30,7 +29,6 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "application" ];
  
    meta = with lib; {
 -    broken = stdenv.isDarwin;
-     description = "Generate PyAnnotate annotations from your pytest tests";
-     homepage = "https://github.com/kensho-technologies/pytest-annotate";
-     license = licenses.asl20;
+     description = "Collection of modules that are useful when building python applications";
+     homepage = "https://github.com/AGProjects/python3-application";
+     license = licenses.lgpl21Plus;

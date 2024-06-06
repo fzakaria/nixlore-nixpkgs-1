@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] OVMF: fix eval/build on i686
-Date: Thu, 06 Jun 2024 18:43:51 +0000
-Message-ID: <317807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] OVMF: fix eval/build on i686
+Date: Thu, 06 Jun 2024 18:43:52 +0000
+Message-ID: <317807.patch.d1cfd3dd1d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <317807@nixpkgs.nixlore.dev>
+References: <317807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317807/commits/d1cfd3dd1d7f6cb3e9f05d0b6695f0096d40a6a8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #317091.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3933d4a0da6036bdb9b92669aa779fe4da1adb42)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/317807
-base-commit: 9b5328b7f761a7bbdc0e332ac4cf076a3eedb89b
+ pkgs/applications/virtualization/OVMF/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 79df60253ff5..60eaa6428d62 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -44,6 +44,10 @@
+ let
+ 
+   platformSpecific = {
++    i686.msVarsArgs = {
++      flavor = "OVMF";
++      archDir = "Ia32";
++    };
+     x86_64.msVarsArgs = {
+       flavor = "OVMF_4M";
+       archDir = "X64";

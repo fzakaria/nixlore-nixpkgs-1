@@ -1,29 +1,17 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] grafana-alloy: init at 1.1.1
-Date: Thu, 06 Jun 2024 18:58:03 +0000
-Message-ID: <317741.rc1630066771@nixpkgs.nixlore.dev>
-In-Reply-To: <317741.patch.255eb15db319@nixpkgs.nixlore.dev>
-References: <317741@nixpkgs.nixlore.dev> <317741.patch.255eb15db319@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 19:00:06 +0000
+Message-ID: <317741.r2102969779@nixpkgs.nixlore.dev>
+In-Reply-To: <317741@nixpkgs.nixlore.dev>
+References: <317741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317741#discussion_r1630066771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317741#pullrequestreview-2102969779
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    repo = "alloy";
-> +    hash = "sha256-jaOQG+QkVi10lUp6izvSGE9j76ULc4yKbxdDhLHykYI=";
-> +  };
-> +
-> +  proxyVendor = true;
-> +  vendorHash = "sha256-6Xc2siImM1Dl716uGhtAGcn+PO2OLuYLxanzg8Ho6SA=";
-> +
-> +  nativeBuildInputs = [ fixup-yarn-lock yarn nodejs ];
+Changes requested.
 
-```suggestion
-  nativeBuildInputs = [ fixup-yarn-lock yarn nodejs installShellFiles ];
-```
+And we could format this with /new package/ with `nixfmt-rfc-style`.

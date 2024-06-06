@@ -1,17 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pkgsLinux: set crossSystem instead of localSystem
-Date: Thu, 06 Jun 2024 14:37:03 +0000
-Message-ID: <317651.r2102179883@nixpkgs.nixlore.dev>
-In-Reply-To: <317651@nixpkgs.nixlore.dev>
-References: <317651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler.yml: add pnpm to nodejs
+Date: Thu, 06 Jun 2024 14:39:31 +0000
+Message-ID: <317753.merged.1717684771@nixpkgs.nixlore.dev>
+In-Reply-To: <317753@nixpkgs.nixlore.dev>
+References: <317753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317651#pullrequestreview-2102179883
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317753
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gabriella439 <Gabriella439@users.noreply.github.com>
+Merged into master as f3d425d36fad9a095eee5853167fe80c97b112f0.

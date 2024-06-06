@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pex: 2.3.1 -> 2.3.2
-Date: Thu, 06 Jun 2024 06:14:55 +0000
-Message-ID: <317648.merged.1717654495@nixpkgs.nixlore.dev>
-In-Reply-To: <317648@nixpkgs.nixlore.dev>
-References: <317648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] switch-to-configuration-ng followup
+Date: Thu, 06 Jun 2024 06:17:02 +0000
+Message-ID: <317623.c2151491166@nixpkgs.nixlore.dev>
+In-Reply-To: <317623@nixpkgs.nixlore.dev>
+References: <317623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317648
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317623#issuecomment-2151491166
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c06dbd0faae5548e59c99354997938e3c523b140.
+Hm..the new stc implementation shouldn't depend on perl, still some work to do there! Moving to draft

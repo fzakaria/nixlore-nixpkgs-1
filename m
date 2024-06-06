@@ -1,49 +1,96 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: 24.0.8 -> 24.1.1
-Date: Thu, 06 Jun 2024 04:07:18 +0000
-Message-ID: <317633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: 24.0.8 -> 24.1.1
+Date: Thu, 06 Jun 2024 04:07:19 +0000
+Message-ID: <317633.patch.ec3f6b346481@nixpkgs.nixlore.dev>
+In-Reply-To: <317633@nixpkgs.nixlore.dev>
+References: <317633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317633/commits/ec3f6b34648134fa452f4102a3853b1af7892c53
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New mesa update, requires #317639.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317633
-base-commit: c05b6cffb5c94f76a2885204496db9a6be7e8dbd
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index a68518932af6..53f541cf8fca 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -46,7 +46,7 @@
+ , withLibunwind ? lib.meta.availableOn stdenv.hostPlatform libunwind
+ , enableGalliumNine ? stdenv.isLinux
+ , enableOSMesa ? stdenv.isLinux
+-, enableOpenCL ? stdenv.isLinux && stdenv.isx86_64
++, enableOpenCL ? stdenv.isLinux && (stdenv.isx86_64 || stdenv.isAarch64) && stdenv.buildPlatform == stdenv.hostPlatform
+ , enablePatentEncumberedCodecs ? true
+ 
+ , galliumDrivers ?
+@@ -68,6 +68,7 @@
+     "lima" # ARM Mali 4xx
+     "panfrost" # ARM Mali Midgard and up (T/G series)
+     "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
++    "asahi" # Apple Silicon GPU
+   ] ++ lib.optionals stdenv.isAarch64 [
+     "tegra" # Nvidia Tegra SoCs
+     "v3d" # Broadcom VC5 (Raspberry Pi 4)
+@@ -82,7 +83,7 @@
+   then [
+     "amd" # AMD (aka RADV)
+     "microsoft-experimental" # WSL virtualized GPU (aka DZN/Dozen)
+-    "nouveau-experimental" # Nouveau (aka NVK)
++    "nouveau" # Nouveau (aka NVK)
+     "swrast" # software renderer (aka Lavapipe)
+   ] ++ lib.optionals (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") [
+     # QEMU virtualized GPU (aka VirGL)
+@@ -110,8 +111,8 @@
+ # nix build .#mesa .#pkgsi686Linux.mesa .#pkgsCross.aarch64-multiplatform.mesa .#pkgsMusl.mesa
+ 
+ let
+-  version = "24.0.8";
+-  hash = "sha256-0e2GombVt7jBNq5YfvVhjtGpg3pDRA83E2Ir8BI79cE=";
++  version = "24.1.1";
++  hash = "sha256-ADiCbG9+iNkLTOb3GRkvpYyn3t9O3KoRdM972SDvieo=";
+ 
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+@@ -233,6 +234,7 @@ self = stdenv.mkDerivation {
+     (lib.mesonBool "gallium-nine" enableGalliumNine) # Direct3D in Wine
+     (lib.mesonBool "osmesa" enableOSMesa) # used by wine
+     (lib.mesonEnable "microsoft-clc" false) # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
++    (lib.mesonEnable "intel-rt" stdenv.hostPlatform.isx86_64)
+ 
+     # To enable non-mesa gbm backends to be found (e.g. Nvidia)
+     (lib.mesonOption "gbm-backends-path" "${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm")
+@@ -240,7 +242,7 @@ self = stdenv.mkDerivation {
+     # meson auto_features enables these features, but we do not want them
+     (lib.mesonEnable "android-libbacktrace" false)
+   ] ++ lib.optionals stdenv.isLinux [
+-    (lib.mesonBool "glvnd" true)
++    (lib.mesonEnable "glvnd" true)
+ 
+     # Enable RT for Intel hardware
+     # https://gitlab.freedesktop.org/mesa/mesa/-/issues/9080
+@@ -344,6 +346,7 @@ self = stdenv.mkDerivation {
+     python3Packages.python
+     python3Packages.mako
+     python3Packages.ply
++    python3Packages.pycparser
+     jdupes
+     glslang
+     rustc
+@@ -351,6 +354,11 @@ self = stdenv.mkDerivation {
+     rustPlatform.bindgenHook
+   ] ++ lib.optionals haveWayland [
+     wayland-scanner
++  ] ++ lib.optionals enableOpenCL [
++    llvmPackages.libclc
++    llvmPackages.clang
++    llvmPackages.clang-unwrapped
++    spirv-llvm-translator
+   ];
+ 
+   propagatedBuildInputs = (with xorg; [

@@ -1,15 +1,15 @@
-From: "nalves599" <nalves599@users.noreply.github.com>
+From: "pvelati" <pvelati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tinyproxy fails to parse Filter file
-Date: Tue, 04 Jun 2024 17:51:56 +0000
-Message-ID: <288907.c2148092320@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 21:08:48 +0000
+Message-ID: <288907.closed.1717708128@nixpkgs.nixlore.dev>
 In-Reply-To: <288907@nixpkgs.nixlore.dev>
 References: <288907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288907#issuecomment-2148092320
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288907
+X-GitHub-Login: pvelati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solved in NixOS 24.05
+Closed.

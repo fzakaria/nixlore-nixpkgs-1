@@ -1,52 +1,67 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vacuum-go: init at 0.10.0
-Date: Thu, 06 Jun 2024 11:09:36 +0000
-Message-ID: <317713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vacuum-go: init at 0.10.0
+Date: Thu, 06 Jun 2024 11:09:37 +0000
+Message-ID: <317713.patch.7f470209e87c@nixpkgs.nixlore.dev>
+In-Reply-To: <317713@nixpkgs.nixlore.dev>
+References: <317713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317713/commits/7f470209e87c9abd53aced76469aa33a77fd252f
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Quoting from the github:
-"vacuum is the worlds fastest OpenAPI 3, OpenAPI 2 / Swagger linter and quality analysis tool. Built in go, it tears through API specs faster than you can think. vacuum is compatible with Spectral rulesets and generates compatible reports."
-
-homepage: https://quobix.com/vacuum
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/va/vacuum-go/package.nix | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/va/vacuum-go/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317713
-base-commit: c183504f354d0c3d22f9745dec1ed8dc56766040
+diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
+new file mode 100644
+index 000000000000..3f5d41a9a3c5
+--- /dev/null
++++ b/pkgs/by-name/va/vacuum-go/package.nix
+@@ -0,0 +1,42 @@
++{ lib, buildGoModule, fetchFromGitHub, testers, vacuum-go }:
++
++buildGoModule rec {
++  pname = "vacuum-go";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "daveshanley";
++    repo = "vacuum";
++    # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
++    rev = "refs/tags/v${version}";
++    hash = "sha256-YQJKmLhxBnU6gKbhnzVAF53N1qS0/DQjjuOj8g6y+vo=";
++  };
++
++  vendorHash = "sha256-OhdN4/fNbXa5ZMakdf370rqyDlCVYjJ1IfeV6hEwcv4=";
++
++  CGO_ENABLED = 0;
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${version}"
++  ];
++
++  subPackages = [ "./vacuum.go" ];
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = vacuum-go;
++      command = "vacuum version";
++      version = "v${version}";
++    };
++  };
++
++  meta = {
++    description = "The world's fastest OpenAPI & Swagger linter";
++    homepage = "https://quobix.com/vacuum";
++    changelog = "https://github.com/daveshanley/vacuum/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    mainProgram = "vacuum";
++    maintainers = with lib.maintainers; [ konradmalik ];
++  };
++}

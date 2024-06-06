@@ -1,53 +1,35 @@
-From: "obreitwi" <obreitwi@users.noreply.github.com>
+From: "Oliver Breitwieser" <oliver@breitwieser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] azure-cli-extensions.rdbms-connect: init at 1.0.6
-Date: Thu, 06 Jun 2024 21:37:22 +0000
-Message-ID: <317841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add obreitwi
+Date: Thu, 06 Jun 2024 21:37:23 +0000
+Message-ID: <317841.patch.508182bd81d1@nixpkgs.nixlore.dev>
+In-Reply-To: <317841@nixpkgs.nixlore.dev>
+References: <317841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317841/commits/508182bd81d1d09e11fb6697484ecb25ea654114
 X-GitHub-Login: obreitwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Added the [azure-cli-extensions.rdbms-connect](https://github.com/Azure/azure-cli-extensions/tree/main/src/rdbms-connect) at `v1.0.6`.
-* As drive-by, applied `nixfmt-rfc-style` to
-  * `pkgs/tools/admin/azure-cli/default.nix` (in a [separate commit](https://github.com/NixOS/nixpkgs/commit/ae557fe541d6a7c230169c92480d01ad9c4764f3))
-  * `pkgs/tools/admin/azure-cli/extensions-manual.nix`
-* Since `rdbms-connect` has its [own dependencies](https://github.com/Azure/azure-cli-extensions/blob/a8a793eb4a88a7045233733573e4ee338fdc0f6d/src/rdbms-connect/setup.py#L38C1-L43C2), this required [forwarding](https://github.com/NixOS/nixpkgs/commit/c06c1b780ae96d3c15e1f840e5cdb0ca3e0e0b78) of `propagatedBuildInputs` of extensions to the base derivation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317841
-base-commit: e2efed58f1ad7114822ea72045f718a89fd1d254
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58679702e21d..ccf56235a522 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15346,6 +15346,12 @@
+       fingerprint = "D5E4 A51D F8D2 55B9 FAC6  A9BB 2F96 07F0 9B36 0F2D";
+     }];
+   };
++  obreitwi = {
++    email = "oliver@breitwieser.eu";
++    github = "obreitwi";
++    githubId = 123140;
++    name = "Oliver Breitwieser";
++  };
+   obsidian-systems-maintenance = {
+     name = "Obsidian Systems Maintenance";
+     email = "maintainer@obsidian.systems";

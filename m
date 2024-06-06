@@ -1,30 +1,17 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyssa: init at 0-unstable-2024-06-01
-Date: Thu, 06 Jun 2024 19:22:14 +0000
-Message-ID: <317793.rc1630103980@nixpkgs.nixlore.dev>
-In-Reply-To: <317793.patch.55a075d9a613@nixpkgs.nixlore.dev>
-References: <317793@nixpkgs.nixlore.dev> <317793.patch.55a075d9a613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ascii: 3.20 -> 3.30, refactor
+Date: Thu, 06 Jun 2024 19:23:15 +0000
+Message-ID: <317794.r2103033024@nixpkgs.nixlore.dev>
+In-Reply-To: <317794@nixpkgs.nixlore.dev>
+References: <317794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317793#discussion_r1630103980
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317794#pullrequestreview-2103033024
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ly/lyssa/package.nix b/pkgs/by-name/ly/lyssa/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ exiftool stb glfw miniaudio yt-dlp jq ffmpeg cglm libclipboard libxcb libGL ];
-> +  nativeBuildInputs = [ pkg-config taglib makeWrapper ];
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/lyssa \
-> +      --prefix PATH ${python3Packages.glad}/bin/glad
+Approved.
 
-I'm pretty sure you want to put the directory in PATH not the binary?
-```suggestion
-      --prefix PATH ${python3Packages.glad}/bin
-```
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

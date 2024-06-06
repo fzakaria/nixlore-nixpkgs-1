@@ -1,27 +1,21 @@
-From: "vincenzopalazzo" <vincenzopalazzo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 24.02.2 -> 24.05
-Date: Thu, 06 Jun 2024 12:10:26 +0000
-Message-ID: <317693.rc1629408918@nixpkgs.nixlore.dev>
-In-Reply-To: <317693.rc1629380021@nixpkgs.nixlore.dev>
-References: <317693@nixpkgs.nixlore.dev> <317693.rc1629380021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: patch sh path
+Date: Thu, 06 Jun 2024 12:10:40 +0000
+Message-ID: <317646.c2152252345@nixpkgs.nixlore.dev>
+In-Reply-To: <317646@nixpkgs.nixlore.dev>
+References: <317646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317693#discussion_r1629408918
-X-GitHub-Login: vincenzopalazzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317646#issuecomment-2152252345
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
-> @@ -16,17 +16,18 @@
-> [...]
->    pname = "clightning";
-> -  version = "24.02.2";
-> +  version = "24.05";
->  
->    src = fetchurl {
->      url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
-> -    sha256 = "sha256-KQS/4VmUxJkNpvPcxL5Up9f25leiPzvi2AiKuzRQmDo=";
-> +    sha256 = "sha256-FD7JFM80wrruqBWjYnJHZh2f2GZJ6XDQmUQ0XetnWBg=";
+> I've changed `${stdenv.shell}/bin/sh` to `${bash}/bin/sh`, since it is run on the host and isn't related to the build environment.
 
-I can ask what I am missing? Why I need this change?
+When I attempted to use NixNG (which uses nixpkgs) [a Nix distribution for containers, like alpine], one important goal was to replace `bash` with `busybox ash` because it is much smaller. I think, using it with default shell makes sense. But I'm also not certain of the nuanced consequences of this. I hear you want to think of the `host` but I saw this as the build of the `erlang` package.
+
+Why is it a problem to keep `${stdenv.shell}/bin/sh`? Wouldn't it offer better compatibility for other shells like `ash`?
+
+Please notice, I don't know the correct answer here. I'm seeking to understand.

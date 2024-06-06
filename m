@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mrmagic223325" <mrmagic223325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyperscan: 0.2.2 -> 0.3.0
-Date: Wed, 05 Jun 2024 12:23:56 +0000
-Message-ID: <303857.merged.1717590236@nixpkgs.nixlore.dev>
-In-Reply-To: <303857@nixpkgs.nixlore.dev>
-References: <303857@nixpkgs.nixlore.dev>
+Subject: Re: Unable to compile Ada code with Alire and GPRbuild
+Date: Thu, 06 Jun 2024 06:58:34 +0000
+Message-ID: <303886.closed.1717657114@nixpkgs.nixlore.dev>
+In-Reply-To: <303886@nixpkgs.nixlore.dev>
+References: <303886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303857
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303886
+X-GitHub-Login: mrmagic223325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbfb6f1e126515feb7a04b5b54235999b5e25884.
+Closed.

@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hoppscotch-community-edition: init at 2024.3.3, add nixos module
-Date: Thu, 06 Jun 2024 11:46:01 +0000
-Message-ID: <317162.rc1629367743@nixpkgs.nixlore.dev>
-In-Reply-To: <317162.patch.804e513a5567@nixpkgs.nixlore.dev>
-References: <317162@nixpkgs.nixlore.dev> <317162.patch.804e513a5567@nixpkgs.nixlore.dev>
+Subject: Re: k3s: using tailscale vpn option fails
+Date: Thu, 06 Jun 2024 12:29:50 +0000
+Message-ID: <317223.c2152287606@nixpkgs.nixlore.dev>
+In-Reply-To: <317223@nixpkgs.nixlore.dev>
+References: <317223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317162#discussion_r1629367743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317223#issuecomment-2152287606
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hoppscotch-community-edition/package.nix b/pkgs/by-name/ho/hoppscotch-community-edition/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    '';
-> +    homepage = "https://hoppscotch.com";
-> +    downloadPage = "https://hoppscotch.com/downloads";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ getpsyched ];
-> +    mainProgram = "hoppscotch";
-> +    platforms = lib.platforms.all;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Thanks for reporting the issue and workarounds you found!
 
-If it has binary native code, can it be all platforms?
+Adding bash as a runtime dependency of k3s makes sense to me, happy to review/approve a PR for that!
+
+I think the "tailscale in the k8s service path" being the user's responsibility is fine, and if we ever add a specific module option for tailscale, that could add it automatically.
+
+I'd rather not pull in the tailscale binary by default for everyone if we can avoid it, and having the user add it to the service path themselves seems like a decent compromise there.

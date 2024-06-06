@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redpanda-client: 24.1.4 -> 24.1.6
-Date: Thu, 06 Jun 2024 22:38:11 +0000
-Message-ID: <317851.patch.c54e9b19936c@nixpkgs.nixlore.dev>
-In-Reply-To: <317851@nixpkgs.nixlore.dev>
-References: <317851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_nexusmods-app_0.4.1_=E2=86=92_0.5.2?=
+Date: Thu, 06 Jun 2024 22:41:53 +0000
+Message-ID: <317852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317851/commits/c54e9b19936c72091e949f90167933603b707ffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317852
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/redpanda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: nexusmods-app
+- Latest released version: 0.5.2
 
-diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
-index d50b879fa018..0d23d6e4a701 100644
---- a/pkgs/servers/redpanda/default.nix
-+++ b/pkgs/servers/redpanda/default.nix
-@@ -7,12 +7,12 @@
- , stdenv
- }:
- let
--  version = "24.1.4";
-+  version = "24.1.6";
-   src = fetchFromGitHub {
-     owner = "redpanda-data";
-     repo = "redpanda";
-     rev = "v${version}";
--    sha256 = "sha256-8N4Ig1IorKYe2ehKCeRNxVWmxLajaaDNvEgH/pSSVJE=";
-+    sha256 = "sha256-zLqeokN84LrthNOg2wRmCy324sk4cMDPaTcdDbdhIoY=";
-   };
-   server = callPackage ./server.nix { inherit src version; };
- in
+- Current version on the unstable channel: N/A
+- Current version on the stable/release channel: N/A
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Make sure to follow [upstream package maintainers documentation](https://github.com/Nexus-Mods/NexusMods.App/blob/main/docs/Contributing.md#for-package-maintainers).
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317852

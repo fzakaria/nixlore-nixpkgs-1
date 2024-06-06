@@ -1,46 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grafana-alloy: init at 1.1.1
-Date: Thu, 06 Jun 2024 19:17:21 +0000
-Message-ID: <317741.rc1630097309@nixpkgs.nixlore.dev>
-In-Reply-To: <317741.rc1630020484@nixpkgs.nixlore.dev>
-References: <317741@nixpkgs.nixlore.dev> <317741.rc1630020484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-24.05] Revert "Revert "neovim: 0.9.5 -> 0.10.0""
+Date: Thu, 06 Jun 2024 19:17:30 +0000
+Message-ID: <317812.c2153243581@nixpkgs.nixlore.dev>
+In-Reply-To: <317812@nixpkgs.nixlore.dev>
+References: <317812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317741#discussion_r1630097309
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317812#issuecomment-2153243581
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +
-> +  tags = [
-> +    "nonetwork" # disable network tests
-> +    "nodocker" # disable docker tests
-> +    "netgo"
-> +    "builtinassets"
-> +    "promtail_journal_enabled"
-> +  ];
-
-i grepped the repo, there's still a bunch of build flags in various files:
-
-```
-
-internal/component/remote/vault/vault_test.go
-1://go:build !nodocker
-
-internal/static/integrations/cadvisor/cadvisor_test.go
-1://go:build !nonetwork && !nodocker && linux
-
-internal/tools/packaging_test/environment_test.go
-1://go:build !nonetwork && !nodocker && !race && packaging
-2:// +build !nonetwork,!nodocker,!race,packaging
-
-internal/tools/packaging_test/alloy_linux_packages_test.go
-1://go:build !nonetwork && !nodocker && !race && packaging
-2:// +build !nonetwork,!nodocker,!race,packaging
-```
-
-so it's probably intentional?
+umm, the change was reverted because it was considered a breaking change and thus not suitable for the 24.05 release.

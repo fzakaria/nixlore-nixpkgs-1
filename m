@@ -1,101 +1,39 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lua-language-server: format with nixfmt-rfc-style
-Date: Thu, 06 Jun 2024 08:13:10 +0000
-Message-ID: <317684.patch.16c3b052e282@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lua-language-server: add update script
+Date: Thu, 06 Jun 2024 08:13:11 +0000
+Message-ID: <317684.patch.d1c82d0dfcdf@nixpkgs.nixlore.dev>
 In-Reply-To: <317684@nixpkgs.nixlore.dev>
 References: <317684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317684/commits/16c3b052e282112f2a0695d9ce43cff32de10b73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317684/commits/d1c82d0dfcdf2af29f2b5326fdbf2e4f71de0c3a
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lua-language-server/default.nix           | 59 +++++++++++--------
- 1 file changed, 36 insertions(+), 23 deletions(-)
+ .../tools/language-servers/lua-language-server/default.nix     | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/tools/language-servers/lua-language-server/default.nix b/pkgs/development/tools/language-servers/lua-language-server/default.nix
-index 7b9ad09191d0..53419ee4023f 100644
+index 53419ee4023f..d8ab54d9384b 100644
 --- a/pkgs/development/tools/language-servers/lua-language-server/default.nix
 +++ b/pkgs/development/tools/language-servers/lua-language-server/default.nix
-@@ -1,4 +1,13 @@
--{ lib, stdenv, fetchFromGitHub, ninja, makeWrapper, CoreFoundation, Foundation, ditto }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ninja,
-+  makeWrapper,
-+  CoreFoundation,
-+  Foundation,
-+  ditto,
-+}:
+@@ -7,6 +7,7 @@
+   CoreFoundation,
+   Foundation,
+   ditto,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lua-language-server";
-@@ -23,29 +32,29 @@ stdenv.mkDerivation (finalAttrs: {
-     ditto
-   ];
+@@ -84,6 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # some tests require local networking
+   __darwinAllowLocalNetworking = true;
  
--  postPatch = ''
--    # filewatch tests are failing on darwin
--    # this feature is not used in lua-language-server
--    sed -i /filewatch/d 3rd/bee.lua/test/test.lua
-+  postPatch =
-+    ''
-+      # filewatch tests are failing on darwin
-+      # this feature is not used in lua-language-server
-+      sed -i /filewatch/d 3rd/bee.lua/test/test.lua
- 
--    pushd 3rd/luamake
--  '' + lib.optionalString stdenv.isDarwin ''
--    # This package uses the program clang for C and C++ files. The language
--    # is selected via the command line argument -std, but this do not work
--    # in combination with the nixpkgs clang wrapper. Therefor we have to
--    # find all c++ compiler statements and replace $cc (which expands to
--    # clang) with clang++.
--    sed -i compile/ninja/macos.ninja \
--      -e '/c++/s,$cc,clang++,' \
--      -e '/test.lua/s,= .*,= true,' \
--      -e '/ldl/s,$cc,clang++,'
--    sed -i scripts/compiler/gcc.lua \
--      -e '/cxx_/s,$cc,clang++,'
--  '';
-+      pushd 3rd/luamake
-+    ''
-+    + lib.optionalString stdenv.isDarwin ''
-+      # This package uses the program clang for C and C++ files. The language
-+      # is selected via the command line argument -std, but this do not work
-+      # in combination with the nixpkgs clang wrapper. Therefor we have to
-+      # find all c++ compiler statements and replace $cc (which expands to
-+      # clang) with clang++.
-+      sed -i compile/ninja/macos.ninja \
-+        -e '/c++/s,$cc,clang++,' \
-+        -e '/test.lua/s,= .*,= true,' \
-+        -e '/ldl/s,$cc,clang++,'
-+      sed -i scripts/compiler/gcc.lua \
-+        -e '/cxx_/s,$cc,clang++,'
-+    '';
- 
--  ninjaFlags = [
--    "-fcompile/ninja/${if stdenv.isDarwin then "macos" else "linux"}.ninja"
--  ];
-+  ninjaFlags = [ "-fcompile/ninja/${if stdenv.isDarwin then "macos" else "linux"}.ninja" ];
- 
-   postBuild = ''
-     popd
-@@ -80,7 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "A language server that offers Lua language support";
      homepage = "https://github.com/luals/lua-language-server";
-     changelog = "https://github.com/LuaLS/lua-language-server/blob/${finalAttrs.version}/changelog.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ figsoda gepbird sei40kr ];
-+    maintainers = with maintainers; [
-+      figsoda
-+      gepbird
-+      sei40kr
-+    ];
-     mainProgram = "lua-language-server";
-     platforms = platforms.linux ++ platforms.darwin;
-   };

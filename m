@@ -1,19 +1,19 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: make deriv options overridable attributes
-Date: Thu, 06 Jun 2024 22:17:31 +0000
-Message-ID: <317746.c2153492490@nixpkgs.nixlore.dev>
-In-Reply-To: <317746@nixpkgs.nixlore.dev>
-References: <317746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgrok: migrate to pnpm.fetchDeps
+Date: Thu, 06 Jun 2024 22:19:02 +0000
+Message-ID: <317819.r2103303988@nixpkgs.nixlore.dev>
+In-Reply-To: <317819@nixpkgs.nixlore.dev>
+References: <317819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317746#issuecomment-2153492490
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317819#pullrequestreview-2103303988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SO perhaps a reason is to keep overrideAttrs for attrs specific to mkDerivation , and use override for customizations on top of that. But it's hard to find the one true convention in nixpkgs (-:
+Approved.
 
-> Feels like we want the opposite for these values, right? Definitely trigger a rebuild--that's kinda the point. Fundamentally different derivation.
+LGTM
 
-I think it's for cases with `.pkgs` style sets, so as not to cause havoc. In the case if it's referenced inside mkDerivation it will re-build correctly.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

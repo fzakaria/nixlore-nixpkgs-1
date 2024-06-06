@@ -1,17 +1,15 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_27: remove
-Date: Thu, 06 Jun 2024 15:14:55 +0000
-Message-ID: <316456.r2102280922@nixpkgs.nixlore.dev>
-In-Reply-To: <316456@nixpkgs.nixlore.dev>
-References: <316456@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xdg-utils with mimiSupport
+Date: Thu, 06 Jun 2024 15:57:58 +0000
+Message-ID: <316399.c2152880131@nixpkgs.nixlore.dev>
+In-Reply-To: <316399@nixpkgs.nixlore.dev>
+References: <316399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316456#pullrequestreview-2102280922
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316399#issuecomment-2152880131
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Maybe we should just rip it out then.

@@ -1,27 +1,27 @@
-From: "piqoni" <piqoni@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hn-text: init at 0.1.4
-Date: Thu, 06 Jun 2024 10:48:05 +0000
-Message-ID: <316883.rc1629276644@nixpkgs.nixlore.dev>
-In-Reply-To: <316883.patch.069a42726adc@nixpkgs.nixlore.dev>
-References: <316883@nixpkgs.nixlore.dev> <316883.patch.069a42726adc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl_fm_streamer: init at unstable-2021-06-08
+Date: Thu, 06 Jun 2024 11:26:50 +0000
+Message-ID: <316841.rc1629338917@nixpkgs.nixlore.dev>
+In-Reply-To: <316841.rc1626671788@nixpkgs.nixlore.dev>
+References: <316841@nixpkgs.nixlore.dev> <316841.rc1626671788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316883#discussion_r1629276644
-X-GitHub-Login: piqoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316841#discussion_r1629338917
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hn/hn-text/package.nix b/pkgs/by-name/hn/hn-text/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/rt/rtl_fm_streamer/package.nix b/pkgs/by-name/rt/rtl_fm_streamer/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
+> +  ];
 > +
-> +buildGoModule rec {
-> +  pname = "hn-text";
-> +  version = "0.1.0";
+> +  buildInputs = [
+> +    libusb1
+> +    libev
+> +  ];
+> +
+> +  cmakeFlags = lib.optional stdenv.isLinux [
 
-just letting you know that latest version is 0.1.2 which has some important bugfixes :)
+Seems to fail on `x86_64-darwin`.

@@ -1,36 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fmway" <fmway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-awscrt: 0.20.9 -> 0.20.11
-Date: Thu, 06 Jun 2024 09:14:56 +0000
-Message-ID: <317659.c2151800019@nixpkgs.nixlore.dev>
-In-Reply-To: <317659@nixpkgs.nixlore.dev>
-References: <317659@nixpkgs.nixlore.dev>
+Subject: Package request: keypunch
+Date: Thu, 06 Jun 2024 09:15:58 +0000
+Message-ID: <317697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317659#issuecomment-2151800019
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317697
+X-GitHub-Login: fmway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  18 packages built:
+[Monkeytype](https://monkeytype.com/) alternative for GNOME (I guess)
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python311Packages.types-awscrt
-- python311Packages.types-awscrt.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python312Packages.types-awscrt
-- python312Packages.types-awscrt.dist
+**Metadata**
+
+* homepage URL:  https://github.com/bragefuglseth/keypunch
+* source URL: https://github.com/bragefuglseth/keypunch
+* license: gpl3Only
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317697

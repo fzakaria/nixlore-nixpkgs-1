@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/hardware/printers: fix `ppdOptions` of ensured printers
-Date: Thu, 06 Jun 2024 15:08:45 +0000
-Message-ID: <316696.c2152776728@nixpkgs.nixlore.dev>
-In-Reply-To: <316696@nixpkgs.nixlore.dev>
-References: <316696@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.plasma-workspace: wrapQtApp hook broke libexec/plasma-sourceenv.sh
+Date: Thu, 06 Jun 2024 15:58:34 +0000
+Message-ID: <316784.c2152881349@nixpkgs.nixlore.dev>
+In-Reply-To: <316784@nixpkgs.nixlore.dev>
+References: <316784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316696#issuecomment-2152776728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316784#issuecomment-2152881349
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/printer-ppdoptions-have-no-effect-printer-works-though/43170/6
+@natsukagami are you interested in looking into this further? I probably won't have the spoons to write up a patch for the next few days at least.

@@ -1,15 +1,39 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
-Date: Thu, 06 Jun 2024 22:04:03 +0000
-Message-ID: <317805.c2153477035@nixpkgs.nixlore.dev>
-In-Reply-To: <317805@nixpkgs.nixlore.dev>
-References: <317805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: make deriv options overridable attributes
+Date: Thu, 06 Jun 2024 22:10:52 +0000
+Message-ID: <317746.c2153484532@nixpkgs.nixlore.dev>
+In-Reply-To: <317746@nixpkgs.nixlore.dev>
+References: <317746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#issuecomment-2153477035
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317746#issuecomment-2153484532
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm lets keep that one them
+It's only my taste :-)
+
+We could make all assertions at the start (kind of like check-type/declare in lisp) - which feels more "organized" - assertions are separate from build logic. For example:
+
+```
+{
+
+...
+
+# Build options  
+, threadSupport ? (stdenv.hostPlatform.isx86 || "aarch64-linux" == stdenv.hostPlatform.system || "aarch64-darwin" == stdenv.hostPlatform.system)
+, linkableRuntime ? stdenv.hostPlatform.isx86
+, disableImmobileSpace ? false
+, purgeNixReferences ? false
+, coreCompression ? true
+, markRegionGC ? threadSupport
+}:
+
+assert coreCompression -> !purgeNixReferences;
+assert markRegionGC -> threadSupport;
+
+let ...
+```
+
+Similarly - build-time env variables inside mkDerivation  are separate from build options. These options can be used to decide on those flags/vars, but themselves are "metadata". Then it's more immediately visible, what is build-internal and what is "exported". (in passthru attrset).

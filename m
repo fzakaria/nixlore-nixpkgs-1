@@ -1,102 +1,23 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "kranurag7" <kranurag7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: debase
-Date: Thu, 06 Jun 2024 00:28:40 +0000
-Message-ID: <317240.c2151166490@nixpkgs.nixlore.dev>
-In-Reply-To: <317240@nixpkgs.nixlore.dev>
-References: <317240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.28.1 -> 0.29.0
+Date: Thu, 06 Jun 2024 00:52:39 +0000
+Message-ID: <317096.r2100543525@nixpkgs.nixlore.dev>
+In-Reply-To: <317096@nixpkgs.nixlore.dev>
+References: <317096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317240#issuecomment-2151166490
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317096#pullrequestreview-2100543525
+X-GitHub-Login: kranurag7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been playing around with packaging it.
+Approved.
 
-Here's what I have so far:
-
-```nix
-
-{ darwin
-, fetchFromGitHub
-, iconv
-, lib
-, libgit2
-, ncurses
-, stdenv
-, cmake
-, python3
-, zlib
-, useNixDeps ? true
-}:
-stdenv.mkDerivation rec {
-  pname = "debase";
-  version = "2";
-
-  src = (fetchFromGitHub {
-    owner = "toasterllc";
-    repo = "debase";
-    rev = "v${version}";
-    hash = "sha256-b1JbIwiSJxqpKiIexEZc2X0TDHxtFPcw95qCUxjFFUc=";
-    fetchSubmodules = true;
-    leaveDotGit = true;
-  }).overrideAttrs {
-    GIT_CONFIG_COUNT = 1;
-    GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf";
-    GIT_CONFIG_VALUE_0 = "git@github.com:";
-  };
-
-  patches = [
-    ./debase-no-git.patch
-    ./debase-no-xcrun.patch
-  ] ++ lib.optionals useNixDeps [
-    ./debase-no-vendored-deps.patch
-  ];
-
-  buildInputs = (if useNixDeps then [
-    libgit2
-    ncurses
-  ] else [
-    iconv
-    zlib
-  ]) ++ lib.optionals stdenv.isDarwin [
-    darwin.apple_sdk.frameworks.Foundation
-  ];
-
-  nativeBuildInputs = lib.optionals (!useNixDeps) [
-    cmake
-    python3
-  ];
-
-  dontUseCmakeConfigure = true;
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp build-${if stdenv.isDarwin then "mac" else "linux"}/release/debase $out/bin
-  '';
-
-  enableParallelBuilding = true;
-
-  makeFlags = [
-    "ARCHS=${
-    if stdenv.isx86_64 then
-      "x86_64"
-    else if stdenv.isAarch64 then
-      "arm64"
-    else
-      abort "unsupported system: ${stdenv.system}"
-    }"
-  ];
-}
-
+```bash
+[root@nixos:~]# /nix/store/ypdd2msy1c97b26g8lkfj8ri4rybrrvy-kubectl-gadget-0.29.0/bin/kubectl-gadget version
+Client version: v0.29.0
+Error: searching for running Inspektor Gadget instances: Get "http://localhost:8080/apis/apps/v1/daemonsets?fieldSelector=metadata.name%3Dgadget&labelSelector=k8s-app%3Dgadget": dial tcp [::1]:8080: connect: connection refused
 ```
-[debase-no-vendored-deps.patch](https://github.com/user-attachments/files/15597974/debase-no-vendored-deps.patch)
-[debase-no-xcrun.patch](https://github.com/user-attachments/files/15597976/debase-no-xcrun.patch)
-[debase-no-git.patch](https://github.com/user-attachments/files/15597980/debase-no-git.patch)
 
-This packages debase two different ways: one with debase's vendored `ncurses` and `libgit2`, and one with nix's `ncurses` and `libgit2`. The parameter `useNixDeps` switches between them.
-
-Both versions are building and running for me on my aarch64-darwin laptop.
-
-Using the nix deps seems better, but debase has made a few patches to its copy of ncurses that are necessary to support its drag-and-drop features. I'm looking into that now to see if there is a good way to use nix's ncurses while still supporting those features. Using nix's libgit2 just seems to be a straightforward win, though.
+Reviewed-by: kranurag7 <kranurag7@users.noreply.github.com>

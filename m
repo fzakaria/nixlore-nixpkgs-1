@@ -1,17 +1,15 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "apekros" <apekros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb: add avxSupport override
-Date: Thu, 06 Jun 2024 05:55:47 +0000
-Message-ID: <299603.r2100856733@nixpkgs.nixlore.dev>
-In-Reply-To: <299603@nixpkgs.nixlore.dev>
-References: <299603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
+Date: Thu, 06 Jun 2024 06:10:07 +0000
+Message-ID: <299777.c2151482663@nixpkgs.nixlore.dev>
+In-Reply-To: <299777@nixpkgs.nixlore.dev>
+References: <299777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299603#pullrequestreview-2100856733
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#issuecomment-2151482663
+X-GitHub-Login: apekros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: farcaller <farcaller@users.noreply.github.com>
+@msanft Do you have a similar setup for IDA Pro? I've been trying to adopt this for that installer but Lumina/PDBs don't work as it cannot find libcurl.so / libcrypto.so, even with openssl/curl as runtime dependencies

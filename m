@@ -1,29 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spatial-shell: init at 7
-Date: Thu, 06 Jun 2024 05:12:27 +0000
-Message-ID: <317394.rc1628783725@nixpkgs.nixlore.dev>
-In-Reply-To: <317394.patch.e8b10438a697@nixpkgs.nixlore.dev>
-References: <317394@nixpkgs.nixlore.dev> <317394.patch.e8b10438a697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ydotool: Make group configurable
+Date: Thu, 06 Jun 2024 05:33:31 +0000
+Message-ID: <317138.c2151445367@nixpkgs.nixlore.dev>
+In-Reply-To: <317138@nixpkgs.nixlore.dev>
+References: <317138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317394#discussion_r1628783725
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138#issuecomment-2151445367
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ezjsonm-encoding/default.nix b/pkgs/development/ocaml-modules/ezjsonm-encoding/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, fetchurl, buildDunePackage, ezjsonm }:
-> +
-> +buildDunePackage rec {
-> +  pname = "ezjsonm-encoding";
-> +  version = "2.0.0";
-> +
-> +  duneVersion = "3";
-> +
+> Also would you mind keeping the reformating of the tests as a separate commit from any changes to it? Makes it abit harder to grok.
 
-```suggestion
-```
-
-This line is not needed.
+I did the refactoring in the first commit. Did you mean a separate PR?

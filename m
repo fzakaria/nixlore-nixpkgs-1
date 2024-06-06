@@ -1,34 +1,62 @@
-From: =?utf-8?b?QWzDoW4gRi4gTXXDsW96?= <afer.mg@gmail.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazarr: fix unpackPhase error
-Date: Thu, 06 Jun 2024 15:52:03 +0000
-Message-ID: <317780.patch.5384c5a05f36@nixpkgs.nixlore.dev>
-In-Reply-To: <317780@nixpkgs.nixlore.dev>
-References: <317780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librandombytes: init at 20240318
+Date: Thu, 06 Jun 2024 15:52:07 +0000
+Message-ID: <317781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317780/commits/5384c5a05f36dd5e3bbb6fbdd29ac3576e1eb294
-X-GitHub-Login: afermg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317781
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resubmitting https://github.com/NixOS/nixpkgs/pull/316551/commits/aed55c862eed74c90c347dfdae995378a8357da4 on master with title fixed.
----
- pkgs/servers/bazarr/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
-index 04c5954e1863..662340a74763 100644
---- a/pkgs/servers/bazarr/default.nix
-+++ b/pkgs/servers/bazarr/default.nix
-@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-1OqbCyQmA33ZvyCE11ZSyVwEgyym0Y0EX6qx3g71lnQ=";
-   };
- 
-+  unpackPhase = ''
-+   unzip -o $src
-+  '';
-+
-   nativeBuildInputs = [ unzip makeWrapper ];
- 
-   buildInputs = [
+This work was done for Summer of Nix, packaging the NLNet project [lib25519 for ARM](https://nlnet.nl/project/lib25519-ARM/).
+[librandombytes](https://randombytes.cr.yp.to/index.html
+) this is the first of two dependencies towards lib25519, see also:
+- #319608
+- #319618
+
+## Things done
+
+we tested 6 native and cross-compiled builds:
+
+- x86 to x86 gcc
+- x86 to x86 clang
+- aarch64 to aarch64 gcc
+- aarch64 to aarch64 clang
+- x86 to aarch64 gcc
+- x86 to aarch64 clang
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317781
+base-commit: 501b1b1f5a4ac76ede46abbcc64723763c6bb630

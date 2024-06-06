@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/opengl: use systemd.tmpfiles.settings
-Date: Thu, 06 Jun 2024 16:41:38 +0000
-Message-ID: <317585.merged.1717692098@nixpkgs.nixlore.dev>
-In-Reply-To: <317585@nixpkgs.nixlore.dev>
-References: <317585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: init at 37.393.0
+Date: Thu, 06 Jun 2024 16:43:22 +0000
+Message-ID: <317764.r2102497314@nixpkgs.nixlore.dev>
+In-Reply-To: <317764@nixpkgs.nixlore.dev>
+References: <317764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317585
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317764#pullrequestreview-2102497314
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b02badf4fdc8a5a951284106892c9e97a5630bbd.
+Approved.
+
+successfully built on x86_64-linux and tested against a forgejo instance
+edit: also built successfully on aarch64-linux
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

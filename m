@@ -1,67 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.xapp: 2.4.1 -> 2.4.2
-Date: Thu, 06 Jun 2024 14:52:20 +0000
-Message-ID: <317770.patch.65ad7bd2c294@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] cinnamon.xapp: 2.8.2 -> 2.8.3
+Date: Thu, 06 Jun 2024 14:52:21 +0000
+Message-ID: <317770.patch.e0d69e6ba699@nixpkgs.nixlore.dev>
 In-Reply-To: <317770@nixpkgs.nixlore.dev>
 References: <317770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317770/commits/65ad7bd2c294e8a91613fdb21d91bd2690f6e799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317770/commits/e0d69e6ba699dd527c8c870035722537b23e814e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/python3-xapp/compare/2.4.1...2.4.2
+https://github.com/linuxmint/xapp/compare/2.8.2...2.8.3
 ---
- pkgs/development/python-modules/xapp/default.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/desktops/cinnamon/xapp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
-index ba55391ca66f..631857b89d5b 100644
---- a/pkgs/development/python-modules/xapp/default.nix
-+++ b/pkgs/development/python-modules/xapp/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/desktops/cinnamon/xapp/default.nix b/pkgs/desktops/cinnamon/xapp/default.nix
+index 14b706fbd4c3..b55830b56c45 100644
+--- a/pkgs/desktops/cinnamon/xapp/default.nix
++++ b/pkgs/desktops/cinnamon/xapp/default.nix
+@@ -22,7 +22,7 @@
  
- buildPythonPackage rec {
+ stdenv.mkDerivation rec {
    pname = "xapp";
--  version = "2.4.1";
-+  version = "2.4.2";
+-  version = "2.8.2";
++  version = "2.8.3";
  
-   format = "other";
+   outputs = [ "out" "dev" ];
  
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
-     repo = "python-xapp";
+     repo = pname;
      rev = version;
--    hash = "sha256-Kvhp+biZ+KK9FYma/8cUEaQCHPKMLjOO909kbyMLQ3o=";
-+    hash = "sha256-Gbm4YT9ZyrROOAbKz5xYd9J9YG9cUL2Oo6dDCPciaBs=";
+-    hash = "sha256-n600mc8/4+bYUtYaHUnmr90ThVkngcu8Ft02iuSrWWQ=";
++    hash = "sha256-uWBHCsKcW0vP2HYHQWXPrCSr5NsN2nYWAzBByxJBVrY=";
    };
  
-   nativeBuildInputs = [
-@@ -42,14 +42,8 @@ buildPythonPackage rec {
-   ];
- 
-   postPatch = ''
--    substituteInPlace "xapp/os.py" --replace "/usr/bin/pkexec" "${polkit}/bin/pkexec"
--  '';
--
--  postInstall = ''
--    # This is typically set by pipInstallHook/eggInstallHook,
--    # so we have to do so manually when using meson.
--    # https://github.com/NixOS/nixpkgs/issues/175227
--    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
-+    substituteInPlace "xapp/os.py" \
-+      --replace-fail "/usr/bin/pkexec" "${polkit}/bin/pkexec"
-   '';
- 
-   doCheck = false;
-@@ -63,7 +57,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/linuxmint/python-xapp";
-     description = "Cross-desktop libraries and common resources for python";
--    license = licenses.lgpl2;
-+    license = licenses.lgpl2Plus;
-     platforms = platforms.linux;
-     maintainers = teams.cinnamon.members;
-   };
+   # Recommended by upstream, which enables the build of xapp-debug.

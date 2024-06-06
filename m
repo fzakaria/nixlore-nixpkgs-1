@@ -1,32 +1,15 @@
-From: "fmway" <fmway@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: keypunch
-Date: Thu, 06 Jun 2024 09:15:58 +0000
-Message-ID: <317697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-requests: 2.32.0.20240523 -> 2.32.0.20240602
+Date: Thu, 06 Jun 2024 09:16:43 +0000
+Message-ID: <317687.r2101374210@nixpkgs.nixlore.dev>
+In-Reply-To: <317687@nixpkgs.nixlore.dev>
+References: <317687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317697
-X-GitHub-Login: fmway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317687#pullrequestreview-2101374210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-[Monkeytype](https://monkeytype.com/) alternative for GNOME (I guess)
-
-**Metadata**
-
-* homepage URL:  https://github.com/bragefuglseth/keypunch
-* source URL: https://github.com/bragefuglseth/keypunch
-* license: gpl3Only
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/317697
+Duplicate of #317660

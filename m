@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack segfaults during startup after upgrading (4.37.101 -> 4.38.121)
-Date: Thu, 06 Jun 2024 11:10:00 +0000
-Message-ID: <317708.c2152059170@nixpkgs.nixlore.dev>
-In-Reply-To: <317708@nixpkgs.nixlore.dev>
-References: <317708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.26.0 -> 1.28.0
+Date: Thu, 06 Jun 2024 11:10:24 +0000
+Message-ID: <317690.c2152060523@nixpkgs.nixlore.dev>
+In-Reply-To: <317690@nixpkgs.nixlore.dev>
+References: <317690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317708#issuecomment-2152059170
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317690#issuecomment-2152060523
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting. Should be fixed by https://github.com/NixOS/nixpkgs/pull/317712.
+There is already an open PR for updating just: https://github.com/NixOS/nixpkgs/pull/316156

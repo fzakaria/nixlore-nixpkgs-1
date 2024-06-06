@@ -1,26 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-cmdb: init at 1.31, python3Packages.jsonxs: init at 0.6
-Date: Thu, 06 Jun 2024 06:48:55 +0000
-Message-ID: <317405.c2151531494@nixpkgs.nixlore.dev>
-In-Reply-To: <317405@nixpkgs.nixlore.dev>
-References: <317405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.6.0 -> 11.7.1
+Date: Thu, 06 Jun 2024 07:23:59 +0000
+Message-ID: <317535.r2101050047@nixpkgs.nixlore.dev>
+In-Reply-To: <317535@nixpkgs.nixlore.dev>
+References: <317535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317405#issuecomment-2151531494
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317535#pullrequestreview-2101050047
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can also be build on `x86_64-linux`
+Approved.
 
-Result of `nixpkgs-review pr 317405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM
 
-  6 packages built:
-
-- ansible-cmdb
-- ansible-cmdb.dist
-- python311Packages.jsonxs
-- python311Packages.jsonxs.dist
-- python312Packages.jsonxs
-- python312Packages.jsonxs.dist
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

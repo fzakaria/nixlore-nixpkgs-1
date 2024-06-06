@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_110{,-bin}: 1.10.3 -> 1.10.4
-Date: Thu, 06 Jun 2024 11:31:33 +0000
-Message-ID: <317316.merged.1717673493@nixpkgs.nixlore.dev>
-In-Reply-To: <317316@nixpkgs.nixlore.dev>
-References: <317316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages: update to latest
+Date: Thu, 06 Jun 2024 11:40:01 +0000
+Message-ID: <317229.r2101709536@nixpkgs.nixlore.dev>
+In-Reply-To: <317229@nixpkgs.nixlore.dev>
+References: <317229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317316
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317229#pullrequestreview-2101709536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b86c70c66a11a96e49344234505a1f28b55fc0f.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

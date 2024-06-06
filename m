@@ -1,49 +1,65 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osmo-[bsc,bts,ggsn,sgsn,hlr]: add mainProgram to meta
-Date: Thu, 06 Jun 2024 15:24:53 +0000
-Message-ID: <317778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osmo-[bsc,ggsn,sgsn,hlr]: add mainProgram to meta
+Date: Thu, 06 Jun 2024 15:24:54 +0000
+Message-ID: <317778.patch.96609c3a5602@nixpkgs.nixlore.dev>
+In-Reply-To: <317778@nixpkgs.nixlore.dev>
+References: <317778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317778/commits/96609c3a56020c706fe4f2ed8c60a8a6b8a169f6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Minor cleanup to for consistency.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/osmocom/osmo-bsc/default.nix  | 1 +
+ pkgs/servers/osmocom/osmo-ggsn/default.nix | 1 +
+ pkgs/servers/osmocom/osmo-hlr/default.nix  | 1 +
+ pkgs/servers/osmocom/osmo-sgsn/default.nix | 1 +
+ 4 files changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317778
-base-commit: 240648a162860672cd64b714944747e12d70741d
+diff --git a/pkgs/servers/osmocom/osmo-bsc/default.nix b/pkgs/servers/osmocom/osmo-bsc/default.nix
+index 1f9a6cabbf18..1df6e7dd4c3b 100644
+--- a/pkgs/servers/osmocom/osmo-bsc/default.nix
++++ b/pkgs/servers/osmocom/osmo-bsc/default.nix
+@@ -51,5 +51,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ janik ];
+     platforms = lib.platforms.linux;
++    mainProgram = "osmo-bsc";
+   };
+ }
+diff --git a/pkgs/servers/osmocom/osmo-ggsn/default.nix b/pkgs/servers/osmocom/osmo-ggsn/default.nix
+index ce902e29c256..51615fdb1b3c 100644
+--- a/pkgs/servers/osmocom/osmo-ggsn/default.nix
++++ b/pkgs/servers/osmocom/osmo-ggsn/default.nix
+@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ janik ];
+     platforms = lib.platforms.linux;
++    mainProgram = "osmo-ggsn";
+   };
+ }
+diff --git a/pkgs/servers/osmocom/osmo-hlr/default.nix b/pkgs/servers/osmocom/osmo-hlr/default.nix
+index 6dce9cd84d40..112e3c873902 100644
+--- a/pkgs/servers/osmocom/osmo-hlr/default.nix
++++ b/pkgs/servers/osmocom/osmo-hlr/default.nix
+@@ -47,5 +47,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ janik ];
+     platforms = lib.platforms.linux;
++    mainProgram = "osmo-hlr";
+   };
+ }
+diff --git a/pkgs/servers/osmocom/osmo-sgsn/default.nix b/pkgs/servers/osmocom/osmo-sgsn/default.nix
+index d74ca535e140..9529c4f50cad 100644
+--- a/pkgs/servers/osmocom/osmo-sgsn/default.nix
++++ b/pkgs/servers/osmocom/osmo-sgsn/default.nix
+@@ -53,5 +53,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ janik ];
+     platforms = lib.platforms.linux;
++    mainProgram = "osmo-sgsn";
+   };
+ }

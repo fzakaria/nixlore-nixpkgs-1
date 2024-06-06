@@ -1,51 +1,89 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keypunch: init at 1.0
-Date: Thu, 06 Jun 2024 13:17:38 +0000
-Message-ID: <317749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keypunch: init at 1.0
+Date: Thu, 06 Jun 2024 13:17:39 +0000
+Message-ID: <317749.patch.9c49e7821f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <317749@nixpkgs.nixlore.dev>
+References: <317749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317749/commits/9c49e7821f8b974b45eaea0f7e51e4736d75447e
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/317697
-
-(probably doesn't build on darwin, but I guess we'll see if the CI fails)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ke/keypunch/package.nix | 64 ++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ke/keypunch/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317749
-base-commit: a9e4bf3fc1cf0b3fa74ff9cefd8c49a51626d26b
+diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
+new file mode 100644
+index 000000000000..b903a4d2d1a2
+--- /dev/null
++++ b/pkgs/by-name/ke/keypunch/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo,
++  rustc,
++  meson,
++  ninja,
++  pkg-config,
++  appstream,
++  blueprint-compiler,
++  desktop-file-utils,
++  gettext,
++  wrapGAppsHook4,
++  libadwaita,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "keypunch";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "bragefuglseth";
++    repo = "keypunch";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-S4RckHwrVVQrxy9QngTisNM4+cMM+1dXucwEDnM98Rg=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    name = "${finalAttrs.pname}-${finalAttrs.version}";
++    inherit (finalAttrs) src;
++    hash = "sha256-YzENAGy7zEu1dyuhme+x+gJQlE74Vw0JZvRso0vNQXs=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++
++    meson
++    ninja
++
++    pkg-config
++    appstream
++    blueprint-compiler
++    desktop-file-utils
++    gettext
++
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [ libadwaita ];
++
++  meta = {
++    description = "Practice your typing skills";
++    homepage = "https://github.com/bragefuglseth/keypunch";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "keypunch";
++    maintainers = with lib.maintainers; [ tomasajt ];
++  };
++})

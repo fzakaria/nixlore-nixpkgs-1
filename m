@@ -1,32 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: patch sh path
-Date: Thu, 06 Jun 2024 13:25:30 +0000
-Message-ID: <317646.rc1629535827@nixpkgs.nixlore.dev>
-In-Reply-To: <317646.patch.6ae361cbd244@nixpkgs.nixlore.dev>
-References: <317646@nixpkgs.nixlore.dev> <317646.patch.6ae361cbd244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytensor: 2.22.1 -> 2.23.0
+Date: Thu, 06 Jun 2024 13:25:48 +0000
+Message-ID: <317743.c2152487404@nixpkgs.nixlore.dev>
+In-Reply-To: <317743@nixpkgs.nixlore.dev>
+References: <317743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317646#discussion_r1629535827
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317743#issuecomment-2152487404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-> @@ -47,6 +48,7 @@
->  , odbcPackages ? [ unixODBC ]
->  , opensslPackage ? openssl
->  , wxPackages ? [ libGL libGLU wxGTK xorg.libX11 wrapGAppsHook3 ]
-> +, patchShell ? true
+Result of `nixpkgs-review pr 317743` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
-Sorry, I did not mean this.
-I don't think the user needs to tweak this. (So this kind of optionality doesn't make sense.)
-I meant just to check for versions directly.
+  2 packages marked as broken and skipped:
 
-Something like:
+- python311Packages.bambi
+- python311Packages.bambi.dist
 
-> lib.versionOlder "25" version
+  2 packages failed to build:
 
-Needs testing.
+- python311Packages.pymc
+- python311Packages.pymc.dist
+
+  2 packages built:
+
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

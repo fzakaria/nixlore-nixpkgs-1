@@ -1,12 +1,12 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pizauth: init at 1.0.4
-Date: Thu, 06 Jun 2024 20:51:30 +0000
-Message-ID: <316937.r2103187055@nixpkgs.nixlore.dev>
-In-Reply-To: <316937@nixpkgs.nixlore.dev>
-References: <316937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.11.0 -> 7.12.0
+Date: Thu, 06 Jun 2024 20:52:03 +0000
+Message-ID: <316887.r2103187900@nixpkgs.nixlore.dev>
+In-Reply-To: <316887@nixpkgs.nixlore.dev>
+References: <316887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316937#pullrequestreview-2103187055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316887#pullrequestreview-2103187900
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

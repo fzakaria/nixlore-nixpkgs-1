@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surrealdb: 1.5.1 -> 1.5.2
-Date: Thu, 06 Jun 2024 18:44:33 +0000
-Message-ID: <317808.patch.145900ec1adb@nixpkgs.nixlore.dev>
-In-Reply-To: <317808@nixpkgs.nixlore.dev>
-References: <317808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
+Date: Thu, 06 Jun 2024 18:45:35 +0000
+Message-ID: <317805.c2153176729@nixpkgs.nixlore.dev>
+In-Reply-To: <317805@nixpkgs.nixlore.dev>
+References: <317805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317808/commits/145900ec1adb9fb6f271b3dbaba02a61255d12a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#issuecomment-2153176729
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surrealdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I would just have kept the commit history as follows:
+- `maintainers: add denperidge`
+- `leftwm-theme: init at 0.1.2`
+- `leftwm-config: init at 0-unstable-2024-03-23`
 
-diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
-index 0e598094c57c..b2042b70c833 100644
---- a/pkgs/by-name/su/surrealdb/package.nix
-+++ b/pkgs/by-name/su/surrealdb/package.nix
-@@ -16,16 +16,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "surrealdb";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "surrealdb";
-     repo = "surrealdb";
-     rev = "v${version}";
--    hash = "sha256-piLanhc59jfsXHoaY217nqPahuyV2xtvlT4aqFNjaxM=";
-+    hash = "sha256-yXC1qlZTR5qWcbyfQ2jR2QlEnaxlNn0U3VGHdh2har0=";
-   };
- 
--  cargoHash = "sha256-dqbq7irajpDWsxCt1B8W6G+ulPJowpu2ykXMqQoT1Sw=";
-+  cargoHash = "sha256-npo/tlqnq8vzFeOfpVryzwJkFaDJ9WG1iwMgcv3tRCQ=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+or if you really want to keeps yanganto's commits:
+- (`leftwm-config: init at 0.1.0` from yanganto)
+- (`leftwm-theme: init at unstable-2022-12-24` from yanganto)
+- `maintainers: add denperidge`
+- `leftwm-{config,theme}: update, migrate to by-name, refactor`

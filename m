@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2024-05-31 -> 0-unstable-2024-06-03
-Date: Thu, 06 Jun 2024 17:39:35 +0000
-Message-ID: <317703.merged.1717695575@nixpkgs.nixlore.dev>
-In-Reply-To: <317703@nixpkgs.nixlore.dev>
-References: <317703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rotary-embedding-torch: 0.6.1 -> 0.6.2
+Date: Thu, 06 Jun 2024 17:41:15 +0000
+Message-ID: <317700.r2102706555@nixpkgs.nixlore.dev>
+In-Reply-To: <317700@nixpkgs.nixlore.dev>
+References: <317700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317700#pullrequestreview-2102706555
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dad490c7b3d74a0e39f6c0cfc437f4591173e21.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

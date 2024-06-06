@@ -1,19 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-whiskers: init at 2.4.0
-Date: Thu, 06 Jun 2024 07:47:12 +0000
-Message-ID: <317021.r2101131445@nixpkgs.nixlore.dev>
-In-Reply-To: <317021@nixpkgs.nixlore.dev>
-References: <317021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] massdns: init at version 1.1.0
+Date: Thu, 06 Jun 2024 07:54:06 +0000
+Message-ID: <317046.c2151640903@nixpkgs.nixlore.dev>
+In-Reply-To: <317046@nixpkgs.nixlore.dev>
+References: <317046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317021#pullrequestreview-2101131445
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317046#issuecomment-2151640903
+X-GitHub-Login: GeoffreyFrogeye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Welcome!
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Thanks for the review and the explaination! I applied your comments.

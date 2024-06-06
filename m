@@ -1,38 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2024.05.21.16.09.stable_02 -> 0.2024.06.04.08.02.stable_02
-Date: Thu, 06 Jun 2024 21:09:17 +0000
-Message-ID: <317831.patch.402045960476@nixpkgs.nixlore.dev>
-In-Reply-To: <317831@nixpkgs.nixlore.dev>
-References: <317831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: make deriv options overridable attributes
+Date: Thu, 06 Jun 2024 21:09:49 +0000
+Message-ID: <317746.c2153413632@nixpkgs.nixlore.dev>
+In-Reply-To: <317746@nixpkgs.nixlore.dev>
+References: <317746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317831/commits/4020459604761af3a9d85c522b3d1a5af75bca42
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317746#issuecomment-2153413632
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.06.06-v0.2024.06.04.08.02
----
- pkgs/by-name/wa/warp-terminal/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 5fc74e0d01d0..04e8175bba60 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,10 +1,10 @@
- {
-   "darwin": {
--    "hash": "sha256-cK82M7vOjtDdfWbaYzbHHkcqwF8L3crVA9jJotnPpX4=",
--    "version": "0.2024.05.21.16.09.stable_02"
-+    "hash": "sha256-PWcsgYnq8dCyAPJPPWeWXi1HpEgpKBt8OS4VH7XcLFM=",
-+    "version": "0.2024.06.04.08.02.stable_02"
-   },
-   "linux": {
--    "hash": "sha256-chIrRzsxjFYS4UFYCTy04cdwSyCq/+/WiKBAmV9OdLs=",
--    "version": "0.2024.05.21.16.09.stable_02"
-+    "hash": "sha256-65H9SVcsco282MA//URP6gBuFjDc3R5elL2oZ0ae4W4=",
-+    "version": "0.2024.06.04.08.02.stable_02"
-   }
- }
+Hmm - I would put the options in passthru - this is how the Emacs package does it for checking "withNativeCompilation".

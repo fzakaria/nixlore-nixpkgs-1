@@ -1,15 +1,15 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.latex2pydata: 0.3.0 -> 0.4.0
-Date: Thu, 06 Jun 2024 20:09:19 +0000
-Message-ID: <317759.merged.1717704559@nixpkgs.nixlore.dev>
-In-Reply-To: <317759@nixpkgs.nixlore.dev>
-References: <317759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.qtermwidget: add prior version 1.4.0 for compatibility with qt5; virt-manager-qt: 0.72.97 -> 0.72.99
+Date: Thu, 06 Jun 2024 20:10:07 +0000
+Message-ID: <317748.merged.1717704607@nixpkgs.nixlore.dev>
+In-Reply-To: <317748@nixpkgs.nixlore.dev>
+References: <317748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317748
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1c62141cd8b7c9f81bb2289860ee90cc966f8e3.
+Merged into master as ae55155c149cb3e4274f9cfd404292085e279ebe.

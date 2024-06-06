@@ -1,49 +1,54 @@
-From: "therishidesai" <therishidesai@users.noreply.github.com>
+From: "Rishi Desai" <rishi@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: add copy_to_tmp_dir to machines helper functions
-Date: Thu, 06 Jun 2024 18:41:04 +0000
-Message-ID: <317806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: add copy_to_tmp_dir to machines helper functions
+Date: Thu, 06 Jun 2024 18:41:05 +0000
+Message-ID: <317806.patch.7a3e6521602a@nixpkgs.nixlore.dev>
+In-Reply-To: <317806@nixpkgs.nixlore.dev>
+References: <317806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317806/commits/7a3e6521602af68a9533c2f29d78be84f77588e0
 X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added a new `copy_to_tmp_dir` method for test `Machines`. This allows one to copy files/directories to the temporary build directory. This is particularly useful when trying to save build artifacts when a test fails and you use the `--keep-failed` flag.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/test-driver/test_driver/machine.py | 25 ++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317806
-base-commit: 5e838227e322f93e44c3a27ee517baaa1e230581
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index 3a1d5bc1be76..887c72f39f76 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -938,6 +938,31 @@ class Machine:
+             else:
+                 shutil.copy(intermediate, abs_target)
+ 
++    def copy_to_tmp_dir(self, source: str, target_dir: str = "") -> None:
++        """Copy a file from the VM (specified by an in-VM source path) to a path
++        relative to `$TMPDIR`. This can be used for saving artifacts in the build
++        directory that will persist when using the `--keep-failed` flag. The file
++        is copied via the `shared_dir` shared among all the VMs (using a temporary directory).
++        """
++        # Compute the source, target, and intermediate shared file names
++        vm_src = Path(source)
++        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
++            shared_temp = Path(shared_td)
++            vm_shared_temp = Path("/tmp/shared") / shared_temp.name
++            vm_intermediate = vm_shared_temp / vm_src.name
++            intermediate = shared_temp / vm_src.name
++            # Copy the file to the shared directory inside VM
++            self.succeed(make_command(["mkdir", "-p", vm_shared_temp]))
++            self.succeed(make_command(["cp", "-r", vm_src, vm_intermediate]))
++            abs_target = self.tmp_dir / target_dir / vm_src.name
++            print("f{}", abs_target)
++            abs_target.parent.mkdir(exist_ok=True, parents=True)
++            # Copy the file from the state directory outside VM
++            if intermediate.is_dir():
++                shutil.copytree(intermediate, abs_target)
++            else:
++                shutil.copy(intermediate, abs_target)
++
+     def dump_tty_contents(self, tty: str) -> None:
+         """Debugging: Dump the contents of the TTY<n>"""
+         self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")

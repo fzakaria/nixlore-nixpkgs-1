@@ -1,55 +1,50 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: patch sh path
-Date: Thu, 06 Jun 2024 16:51:45 +0000
-Message-ID: <317646.c2152982020@nixpkgs.nixlore.dev>
-In-Reply-To: <317646@nixpkgs.nixlore.dev>
-References: <317646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.rapidfuzz: 3.9.2 -> 3.9.3
+Date: Thu, 06 Jun 2024 16:55:56 +0000
+Message-ID: <317792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317646#issuecomment-2152982020
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317792
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v3.9.2...v3.9.3
 
-  37 packages built:
+Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v3.9.3/CHANGELOG.rst
 
-- akkoma
-- cl
-- couchdb3
-- elixir
-- elixir-ls
-- elixir_1_10
-- elixir_1_11
-- elixir_1_12
-- elixir_1_13
-- elixir_1_14
-- elixir_1_15
-- elvis-erlang
-- erlang
-- erlang-ls
-- erlang_26
-- erlang_27
-- erlang_nox
-- erlfmt
-- ex_doc
-- lexical
-- lfe
-- livebook
-- mercury
-- mix2nix
-- mobilizon
-- notmuch-bower
-- plausible
-- pleroma
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- rebar
-- rebar3
-- sonic-pi
-- tsung
-- wings
-- yaws
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317792
+base-commit: 3bb3372f4ab8751730b4f045d1c80a8a9574fbbe

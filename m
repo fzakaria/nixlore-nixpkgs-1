@@ -1,31 +1,19 @@
-From: "Basti" <mail@sebastian-sellmeier.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proton-pass: add SebTM as maintainer
-Date: Thu, 06 Jun 2024 20:59:38 +0000
-Message-ID: <317829.patch.585a46a7db7c@nixpkgs.nixlore.dev>
-In-Reply-To: <317829@nixpkgs.nixlore.dev>
-References: <317829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
+Date: Thu, 06 Jun 2024 21:01:17 +0000
+Message-ID: <317772.r2103196204@nixpkgs.nixlore.dev>
+In-Reply-To: <317772@nixpkgs.nixlore.dev>
+References: <317772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317829/commits/585a46a7db7c9d3acc39e9a16488940b0a639fc3
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#pullrequestreview-2103196204
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-pass/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pr/proton-pass/package.nix b/pkgs/by-name/pr/proton-pass/package.nix
-index 6b4c28fe4660..960eb6c64a93 100644
---- a/pkgs/by-name/pr/proton-pass/package.nix
-+++ b/pkgs/by-name/pr/proton-pass/package.nix
-@@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Desktop application for Proton Pass";
-     homepage = "https://proton.me/pass";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ massimogengarelli ];
-+    maintainers = with lib.maintainers; [ massimogengarelli sebtm ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     mainProgram = "proton-pass";
+LGTM! I like the removal of the `system` hardcoded value and abstract it away.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

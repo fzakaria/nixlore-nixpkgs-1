@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mini-calc: 3.1.0 -> 3.2.0
-Date: Thu, 06 Jun 2024 17:27:50 +0000
-Message-ID: <317627.r2102651531@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 17:27:53 +0000
+Message-ID: <317627.merged.1717694873@nixpkgs.nixlore.dev>
 In-Reply-To: <317627@nixpkgs.nixlore.dev>
 References: <317627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317627#pullrequestreview-2102651531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317627
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as aa278ebfe753b9aae0363057aa90b4301647f5e5.

@@ -1,66 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] oterm: 0.2.8 -> 0.2.9
-Date: Thu, 06 Jun 2024 07:17:45 +0000
-Message-ID: <317678.patch.317340ce6876@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.textual-dev: disable tests
+Date: Thu, 06 Jun 2024 07:17:46 +0000
+Message-ID: <317678.patch.6ce9e91371b4@nixpkgs.nixlore.dev>
 In-Reply-To: <317678@nixpkgs.nixlore.dev>
 References: <317678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317678/commits/317340ce68765066bc0b82568be0910c9f3303c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317678/commits/6ce9e91371b49a54d43411124f7222b4c049525c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ggozad/oterm/releases/tag/0.2.9
+Tests require a running textual WS server
 ---
- pkgs/by-name/ot/oterm/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/textual-dev/default.nix      | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 12d096690e34..9651b8d9cf3b 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
+index 41fcf67a5404..0e2b1c4884be 100644
+--- a/pkgs/development/python-modules/textual-dev/default.nix
++++ b/pkgs/development/python-modules/textual-dev/default.nix
+@@ -6,11 +6,8 @@
+   fetchFromGitHub,
+   msgpack,
+   poetry-core,
+-  pytest-aiohttp,
+-  pytestCheckHook,
+   pythonOlder,
+   textual,
+-  time-machine,
+   typing-extensions,
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "oterm";
--  version = "0.2.8";
-+  version = "0.2.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggozad";
-     repo = "oterm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-6UFNsEc6bYBrBYfCbeiDfemueeRMEXHGCT8junZVFtk=";
-+    hash = "sha256-UOZxktgpuTxkE1+DVnd5T1Fye+2SS2hUDmWtCaGEol0=";
+@@ -28,9 +25,9 @@ buildPythonPackage rec {
+     hash = "sha256-QnMKVt1WxnwGnZFNb7Gbus7xewGvyG5xJ0hIKKK5hug=";
    };
  
-   pythonRelaxDeps = [
-@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication rec {
-     "ollama"
-     "packaging"
-     "pillow"
-+    "textual"
-     "typer"
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     click
+     msgpack
+@@ -38,19 +35,17 @@ buildPythonPackage rec {
+     typing-extensions
    ];
  
-@@ -29,7 +30,7 @@ python3Packages.buildPythonApplication rec {
+-  nativeCheckInputs = [
+-    pytest-aiohttp
+-    pytestCheckHook
+-    time-machine
+-  ];
++  # Tests require a running textual WS server
++  doCheck = false;
  
-   nativeBuildInputs = with python3Packages; [ pythonRelaxDepsHook ];
+   pythonImportsCheck = [ "textual_dev" ];
  
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     aiohttp
-     aiosql
-     aiosqlite
-@@ -54,7 +55,7 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/ggozad/oterm";
-     changelog = "https://github.com/ggozad/oterm/releases/tag/${version}";
-     license = lib.licenses.mit;
--    mainProgram = "oterm";
-     maintainers = with lib.maintainers; [ suhr ];
-+    mainProgram = "oterm";
+   meta = with lib; {
+     description = "Development tools for Textual";
+-    mainProgram = "textual";
+     homepage = "https://github.com/Textualize/textual-dev";
++    changelog = "https://github.com/Textualize/textual-dev/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ yannip ];
++    mainProgram = "textual";
    };
  }

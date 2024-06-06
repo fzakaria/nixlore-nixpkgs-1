@@ -1,27 +1,27 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dewduct: init at 0.2.3
-Date: Thu, 06 Jun 2024 18:10:26 +0000
-Message-ID: <317265.rc1630004675@nixpkgs.nixlore.dev>
-In-Reply-To: <317265.rc1628913553@nixpkgs.nixlore.dev>
-References: <317265@nixpkgs.nixlore.dev> <317265.rc1628913553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] leftwm-theme: init at 0.1.2, leftwm-config: init at a9f2f21ece3a01d6c36610295ae3163644d3f99e
+Date: Thu, 06 Jun 2024 18:11:53 +0000
+Message-ID: <317279.rc1630006229@nixpkgs.nixlore.dev>
+In-Reply-To: <317279.rc1629814864@nixpkgs.nixlore.dev>
+References: <317279@nixpkgs.nixlore.dev> <317279.rc1629814864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317265#discussion_r1630004675
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317279#discussion_r1630006229
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dewduct/package.nix b/pkgs/by-name/de/dewduct/package.nix
-> @@ -0,0 +1,94 @@
+> diff --git a/pkgs/by-name/le/leftwm-theme/package.nix b/pkgs/by-name/le/leftwm-theme/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    ln -s ${finalAttrs.desktopItem}/share/applications $out/share/
 > +
-> +    runHook postInstall
-> +  '';
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "leftwm-theme";
+> +  version = "0.1.2";
 > +
-> +  desktopItem = makeDesktopItem {
-> +    name = finalAttrs.pname;
-> +    exec = finalAttrs.pname;
+> +  src = fetchFromGitHub {
+> +    owner = "leftwm";
+> +    repo = pname;
 
-Thanks for this :slightly_smiling_face:
+- https://github.com/NixOS/nixpkgs/issues/277994

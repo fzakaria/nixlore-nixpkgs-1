@@ -1,24 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] leftwm-theme: init at 0.1.2, leftwm-config: init at a9f2f21ece3a01d6c36610295ae3163644d3f99e
-Date: Thu, 06 Jun 2024 18:47:48 +0000
-Message-ID: <317279.c2153180179@nixpkgs.nixlore.dev>
-In-Reply-To: <317279@nixpkgs.nixlore.dev>
-References: <317279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: init at 2.0.5
+Date: Thu, 06 Jun 2024 18:49:07 +0000
+Message-ID: <317309.rc1630049656@nixpkgs.nixlore.dev>
+In-Reply-To: <317309.rc1630041967@nixpkgs.nixlore.dev>
+References: <317309@nixpkgs.nixlore.dev> <317309.rc1630041967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317279#issuecomment-2153180179
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317309#discussion_r1630049656
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would just have kept the commit history as follows:
-- `maintainers: add denperidge`
-- `leftwm-theme: init at 0.1.2`
-- `leftwm-config: init at 0-unstable-2024-03-23`
+> diff --git a/pkgs/by-name/yt/ytmdesktop/package.nix b/pkgs/by-name/yt/ytmdesktop/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    ];
+> +    startupNotify = true;
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    asar
+> +    binutils
+> +    electron_30
 
-or if you really want to keeps yanganto's commits:
-- (`leftwm-config: init at 0.1.0` from yanganto)
-- (`leftwm-theme: init at unstable-2022-12-24` from yanganto)
-- `maintainers: add denperidge`
-- `leftwm-{config,theme}: update, migrate to by-name, refactor`
+Oops, yeah my bad. I'll drop it back to 29.

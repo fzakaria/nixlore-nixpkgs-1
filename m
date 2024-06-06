@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.39.3 -> 2.40.1
-Date: Thu, 06 Jun 2024 11:53:44 +0000
-Message-ID: <309805.c2152205581@nixpkgs.nixlore.dev>
-In-Reply-To: <309805@nixpkgs.nixlore.dev>
-References: <309805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
+Date: Thu, 06 Jun 2024 20:44:20 +0000
+Message-ID: <309937.r2103174160@nixpkgs.nixlore.dev>
+In-Reply-To: <309937@nixpkgs.nixlore.dev>
+References: <309937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309805#issuecomment-2152205581
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#pullrequestreview-2103174160
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixos-24-05-upgrade-no-boot-device/46335/3
+Reviewed-by: drupol <drupol@users.noreply.github.com>

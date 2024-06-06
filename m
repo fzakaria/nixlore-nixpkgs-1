@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox is unable to do 3D acceleration
-Date: Thu, 06 Jun 2024 15:38:51 +0000
-Message-ID: <313372.closed.1717688331@nixpkgs.nixlore.dev>
-In-Reply-To: <313372@nixpkgs.nixlore.dev>
-References: <313372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDicts.ro-ro: init at 3.3.10
+Date: Thu, 06 Jun 2024 20:22:42 +0000
+Message-ID: <313374.c2153345169@nixpkgs.nixlore.dev>
+In-Reply-To: <313374@nixpkgs.nixlore.dev>
+References: <313374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313372
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#issuecomment-2153345169
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you !

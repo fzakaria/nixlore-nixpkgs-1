@@ -1,55 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "shahinism" <shahinism@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pnpm.fetchDeps: error if lockfile version has a mismatch
-Date: Thu, 06 Jun 2024 12:46:01 +0000
-Message-ID: <317739.patch.7a1cd1fcf17e@nixpkgs.nixlore.dev>
-In-Reply-To: <317739@nixpkgs.nixlore.dev>
-References: <317739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowsql: 1.2.26 -> 1.3.0
+Date: Thu, 06 Jun 2024 12:46:04 +0000
+Message-ID: <317740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317739/commits/7a1cd1fcf17e10c910d805104fa93f9ffd728e34
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317740
+X-GitHub-Login: shahinism
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/fetch-deps/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-index 41c322013877..eb8b847960c5 100644
---- a/pkgs/development/tools/pnpm/fetch-deps/default.nix
-+++ b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenvNoCC,
-   callPackage,
-   jq,
-@@ -6,6 +7,7 @@
-   cacert,
-   makeSetupHook,
-   pnpm,
-+  yq,
- }:
- {
-   fetchDeps =
-@@ -38,11 +40,18 @@
-           jq
-           moreutils
-           pnpm
-+          yq
-         ];
- 
-         installPhase = ''
-           runHook preInstall
- 
-+          lockfileVersion="$(yq -r .lockfileVersion pnpm-lock.yaml)"
-+          if [[ ''${lockfileVersion:0:1} -gt ${lib.versions.major pnpm.version} ]]; then
-+            echo "ERROR: lockfileVersion $lockfileVersion in pnpm-lock.yaml is too new for the provided pnpm version ${lib.versions.major pnpm.version}!"
-+            exit 1
-+          fi
-+
-           export HOME=$(mktemp -d)
-           pnpm config set store-dir $out
-           # Some packages produce platform dependent outputs. We do not want to cache those in the global store
+There are multiple versions between latest package available on Nix till this one (changelog can be found [here](https://docs.snowflake.com/en/release-notes/clients-drivers/snowsql-2024#version-1-3-0-may-03-2024)). The most important update is it fixes the issue reported in #199622.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317740
+base-commit: d5afab55a1235f16dd91222e7c0ef44fa8fe9ce2

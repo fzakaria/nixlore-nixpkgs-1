@@ -1,15 +1,15 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dwarf-fortress on darwin
-Date: Thu, 06 Jun 2024 19:48:19 +0000
-Message-ID: <305141.c2153288070@nixpkgs.nixlore.dev>
-In-Reply-To: <305141@nixpkgs.nixlore.dev>
-References: <305141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmltoman: init at 0.6
+Date: Thu, 06 Jun 2024 20:23:39 +0000
+Message-ID: <305096.merged.1717705419@nixpkgs.nixlore.dev>
+In-Reply-To: <305096@nixpkgs.nixlore.dev>
+References: <305096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305141#issuecomment-2153288070
-X-GitHub-Login: fmoda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305096
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@numinit Just posted a comment on your PR with info.  It passes eval, but fails at build (seems to be looking for a windows executable).
+Merged into master as 272d7433da344d569523ef21d28c4eaa3a5502c4.

@@ -1,15 +1,15 @@
-From: "vincenzopalazzo" <vincenzopalazzo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 24.02.2 -> 24.05
-Date: Thu, 06 Jun 2024 13:37:39 +0000
-Message-ID: <317693.c2152534922@nixpkgs.nixlore.dev>
-In-Reply-To: <317693@nixpkgs.nixlore.dev>
-References: <317693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kickoff: 0.7.2 -> 0.7.3
+Date: Thu, 06 Jun 2024 13:37:41 +0000
+Message-ID: <317609.merged.1717681061@nixpkgs.nixlore.dev>
+In-Reply-To: <317609@nixpkgs.nixlore.dev>
+References: <317609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317693#issuecomment-2152534922
-X-GitHub-Login: vincenzopalazzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317609
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help guys!
+Merged into master as d633dee1a013231510ec4f80d14e9ddd2655d9d9.

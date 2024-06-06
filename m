@@ -1,15 +1,30 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-sysusers: silently ignores password and hashedPassword
-Date: Wed, 05 Jun 2024 09:26:10 +0000
-Message-ID: <307159.c2149318264@nixpkgs.nixlore.dev>
-In-Reply-To: <307159@nixpkgs.nixlore.dev>
-References: <307159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moodle-dl: 2.2.2.4 -> 2.3.7, add update script
+Date: Thu, 06 Jun 2024 14:06:48 +0000
+Message-ID: <307421.rc1629623138@nixpkgs.nixlore.dev>
+In-Reply-To: <307421.patch.a406a5c66e6a@nixpkgs.nixlore.dev>
+References: <307421@nixpkgs.nixlore.dev> <307421.patch.a406a5c66e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307159#issuecomment-2149318264
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421#discussion_r1629623138
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Princemachiavelli Hi do you mind creating a separate issue for the UID issue? These are orthogonal and I think are better off tracked separately.
+> diff --git a/pkgs/development/python-modules/xmpppy/default.nix b/pkgs/development/python-modules/xmpppy/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, gitUpdater
+> +, six
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "xmpppy";
+> +  version = "0.7.1";
+> +  format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```
+does that work after adding setuptools to build-system?

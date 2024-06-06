@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] llvmPackages_18: 18.1.6 -> 18.1.7
-Date: Thu, 06 Jun 2024 10:30:04 +0000
-Message-ID: <317707.merged.1717669804@nixpkgs.nixlore.dev>
-In-Reply-To: <317707@nixpkgs.nixlore.dev>
-References: <317707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.langcodes: 3.3.0 -> 3.4.0
+Date: Thu, 06 Jun 2024 10:32:40 +0000
+Message-ID: <317702.c2151946780@nixpkgs.nixlore.dev>
+In-Reply-To: <317702@nixpkgs.nixlore.dev>
+References: <317702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317707
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317702#issuecomment-2151946780
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 09a83e806bed6135e4212420e6dca369e865f289.
+python 3.8 was dropped from nixpkgs.  python 3.11 and python 3.12 are the ones built on hydra so those are the versions used in the commit messages.

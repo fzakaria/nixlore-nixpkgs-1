@@ -1,17 +1,27 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm: add top-level attribute
-Date: Thu, 06 Jun 2024 12:55:08 +0000
-Message-ID: <306796.c2152359603@nixpkgs.nixlore.dev>
-In-Reply-To: <306796@nixpkgs.nixlore.dev>
-References: <306796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xevd: 0.4.1 -> 0.5.0
+Date: Thu, 06 Jun 2024 14:07:27 +0000
+Message-ID: <306584.rc1629624117@nixpkgs.nixlore.dev>
+In-Reply-To: <306584.patch.0790af3209ea@nixpkgs.nixlore.dev>
+References: <306584@nixpkgs.nixlore.dev> <306584.patch.0790af3209ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306796#issuecomment-2152359603
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306584#discussion_r1629624117
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I think this PR is unecessary. nodejs itself already contains npm and we can just use that.
+> diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
+> @@ -9,28 +9,15 @@
+> [...]
+>      repo = "xevd";
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-+qC/BnP8o/kfl5ax+g1PohvXIJBL2gin/QZ9Gkvi0WU=";
+> +    hash = "sha256-Dc2V77t+DrZo9252FAL0eczrmikrseU02ob2RLBdVvU=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch2 {
 
-But that's what the thread in [the other PR](https://github.com/NixOS/nixpkgs/pull/245993) is about? The closure size becomes smaller if you don't need the entirety of nodejs and it becomes easier to maintain. So this PR still seems useful, I guess?
+Please remove the unused fetchpatch2 from inputs.

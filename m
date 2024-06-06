@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg_7: 7.0 -> 7.0.1
-Date: Thu, 06 Jun 2024 17:48:44 +0000
-Message-ID: <316998.r2102734374@nixpkgs.nixlore.dev>
-In-Reply-To: <316998@nixpkgs.nixlore.dev>
-References: <316998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hn-text: init at 0.1.4
+Date: Thu, 06 Jun 2024 18:26:01 +0000
+Message-ID: <316883.r2102868396@nixpkgs.nixlore.dev>
+In-Reply-To: <316883@nixpkgs.nixlore.dev>
+References: <316883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316998#pullrequestreview-2102734374
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316883#pullrequestreview-2102868396
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This still breaks handbrake's ffmpeg because they use overrideAttrs to pass the version which ffmpeg does not use anymore.
-
-I'll create a patch for that.
+Reviewed-by: zebreus <zebreus@users.noreply.github.com>

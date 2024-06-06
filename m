@@ -1,15 +1,15 @@
-From: "xenofem" <xenofem@users.noreply.github.com>
+From: "klinger" <klinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Actual
-Date: Mon, 03 Jun 2024 20:08:15 +0000
-Message-ID: <269069.c2146027081@nixpkgs.nixlore.dev>
-In-Reply-To: <269069@nixpkgs.nixlore.dev>
-References: <269069@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xorg.lib.libxcb-cursor
+Date: Thu, 06 Jun 2024 16:09:12 +0000
+Message-ID: <269138.c2152902667@nixpkgs.nixlore.dev>
+In-Reply-To: <269138@nixpkgs.nixlore.dev>
+References: <269138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269069#issuecomment-2146027081
-X-GitHub-Login: xenofem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269138#issuecomment-2152902667
+X-GitHub-Login: klinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it's useful to anyone in the meantime, here's a flake for actual-server based on the hacky approach documented in the fetchYarnDeps issue: https://git.xeno.science/xenofem/actual-nix
+It is needed by the the linux version (its an AppImage) of https://github.com/xpilot-project/xpilot (a VATSIM client for voice communication in flight simulators)

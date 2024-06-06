@@ -1,39 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "victorhooi" <victorhooi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pex: 2.3.1 -> 2.3.2
-Date: Thu, 06 Jun 2024 05:15:33 +0000
-Message-ID: <317648.patch.ecd4391b3b62@nixpkgs.nixlore.dev>
-In-Reply-To: <317648@nixpkgs.nixlore.dev>
-References: <317648@nixpkgs.nixlore.dev>
+Subject: urh package unable to be installed with uhd support
+Date: Thu, 06 Jun 2024 05:20:14 +0000
+Message-ID: <317649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317648/commits/ecd4391b3b6274fd378c8753702f22a91d8d4293
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317649
+X-GitHub-Login: victorhooi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I'm getting collision errors when trying to install the urh package with uhd support.
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 3ef394f9bb34..0d063c06eaf5 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.3.1";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0SZMkRYcIRObRUdEyAU+Jbiq0tFdqJIyGBtPOPP1RXU=";
-+    hash = "sha256-X3tbTh1bK34QYmDz0oxAoMTs6kGWFPLNjfW+jyfEYAw=";
-   };
- 
-   build-system = [ hatchling ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. I'm on macOS 14.4.1, and using [this template](https://github.com/dustinlyons/nixos-config) as my starter template (uses nix-darwin, home-manager etc.)
+2. I've added the following to ~/nixos-config/modules/shared/packages.nix:
+```
+urh
+(urh.override { USRPSupport = true; })
+]
+```
+4. I then run `nix run ./#build-switch`
+
+### Expected behavior
+The `urh` package should install with `uhd` support enabled.
+
+### Screenshots
+I get the following error when running build-switch:
+```
+❯ nix run ./#build-switch
+warning: Git tree '/Users/foo/nixos-config' is dirty
+Running build-switch for aarch64-darwin
+Starting build...
+warning: Git tree '/Users/foo/nixos-config' is dirty
+error: builder for '/nix/store/p28jhkibpj822j660dgb27w2vxkf5dyw-system-path.drv' failed with exit code 255;
+       last 1 log lines:
+       > error: collision between `/nix/store/fz61idkkjgk4bnyjpk9vn3yvbvvcp7d1-urh-2.9.6/bin/.urh_cli-wrapped' and `/nix/store/c8nps5q2z4cv3wd9nspashz5prwg6v04-urh-2.9.6/bin/.urh_cli-wrapped'
+       For full logs, run 'nix log /nix/store/p28jhkibpj822j660dgb27w2vxkf5dyw-system-path.drv'.
+error: 1 dependencies of derivation '/nix/store/b1cwid91iv61dwcrjg4abzpbghns1hh4-darwin-system-24.11.20240529.ad57eef+darwin4.c0d5b8c.drv' failed to build
+```
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@r-ryantm @sikmir @AndersonTorres
+
+### Metadata
+I'm sorry - this command doesn't seem to be working for me =(:
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+error:
+       … while calling the 'import' builtin
+         at «string»:1:18:
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (nix-info) ]; } ""
+             |                  ^
+
+       … while realising the context of a path
+
+       … while calling the 'findFile' builtin
+         at «string»:1:25:
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (nix-info) ]; } ""
+             |                         ^
+
+       error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317649

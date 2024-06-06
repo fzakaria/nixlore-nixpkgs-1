@@ -1,27 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 24.02.2 -> 24.05
-Date: Thu, 06 Jun 2024 12:35:09 +0000
-Message-ID: <317693.rc1629453790@nixpkgs.nixlore.dev>
-In-Reply-To: <317693.rc1629380021@nixpkgs.nixlore.dev>
-References: <317693@nixpkgs.nixlore.dev> <317693.rc1629380021@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virt-manager-qt
+Date: Thu, 06 Jun 2024 12:35:20 +0000
+Message-ID: <317729.c2152298148@nixpkgs.nixlore.dev>
+In-Reply-To: <317729@nixpkgs.nixlore.dev>
+References: <317729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317693#discussion_r1629453790
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317729#issuecomment-2152298148
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
-> @@ -16,17 +16,18 @@
-> [...]
->    pname = "clightning";
-> -  version = "24.02.2";
-> +  version = "24.05";
->  
->    src = fetchurl {
->      url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
-> -    sha256 = "sha256-KQS/4VmUxJkNpvPcxL5Up9f25leiPzvi2AiKuzRQmDo=";
-> +    sha256 = "sha256-FD7JFM80wrruqBWjYnJHZh2f2GZJ6XDQmUQ0XetnWBg=";
-
-This is the canonical way to specify SRI hashes, it's just a cosmetic change.
+Relevant upstream commit: https://github.com/lxqt/qtermwidget/commit/b1fa777750627dc746cd4fc6ef9758cc3f160ffa

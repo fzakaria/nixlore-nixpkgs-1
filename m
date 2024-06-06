@@ -1,27 +1,33 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dub: 1.33.0 -> 1.38.0
-Date: Thu, 06 Jun 2024 07:57:19 +0000
-Message-ID: <293624.rc1628962240@nixpkgs.nixlore.dev>
-In-Reply-To: <293624.rc1628943852@nixpkgs.nixlore.dev>
-References: <293624@nixpkgs.nixlore.dev> <293624.rc1628943852@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 08:54:59 +0000
+Message-ID: <293624.c2151760434@nixpkgs.nixlore.dev>
+In-Reply-To: <293624@nixpkgs.nixlore.dev>
+References: <293624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293624#discussion_r1628962240
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293624#issuecomment-2151760434
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/dub/package.nix b/pkgs/by-name/du/dub/package.nix
-> @@ -1,56 +1,45 @@
-> [...]
-> -    done
-> -    if [ "$dc" == "" ]; then
-> -      exit "Error: could not find D compiler"
-> -    fi
-> -    echo "$dc_ found and used as D compiler to build $pname"
-> -    $dc ./build.d
-> -    ./build
-> +    runHook preBuild
+Result of `nixpkgs-review pr 293624` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done, for all phases
+  1 package marked as broken and skipped:
+
+- inochi-session
+
+  7 packages failed to build:
+
+- Literate
+- btdu
+- dstep
+- dub
+- inochi-creator
+- luneta
+- serve-d
+
+on master dub builds for me on aarch64-linux
+
+EDIT: lets see what ofborg says

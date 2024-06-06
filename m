@@ -1,17 +1,22 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Thu, 06 Jun 2024 19:42:06 +0000
-Message-ID: <299309.c2153279166@nixpkgs.nixlore.dev>
-In-Reply-To: <299309@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 3.1.0 -> 3.2.2
+Date: Thu, 06 Jun 2024 19:50:21 +0000
+Message-ID: <299269.c2153291296@nixpkgs.nixlore.dev>
+In-Reply-To: <299269@nixpkgs.nixlore.dev>
+References: <299269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2153279166
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299269#issuecomment-2153291296
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- Use the upstream `pnpm-lock.json` instead of creating and vendoring a `package-lock.json`
-- Move the Released Notes sections from 24.05 to 24.11
+> I'm getting a failure to build `discourseAllPlugins` on nixos x86_64:
+> 
+> ```
+> rake aborted!
+> Gem::LoadError: can't activate ffi-1.15.5, already activated ffi-1.16.3 (Gem::LoadError)
+> ```
+
+Has this been fixed yet? If not, shouldn't we revert this PR ?

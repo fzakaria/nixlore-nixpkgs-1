@@ -1,47 +1,27 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "vincenzopalazzo" <vincenzopalazzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ase: fix darwin build
-Date: Thu, 06 Jun 2024 12:07:45 +0000
-Message-ID: <317726.patch.0a0534b46b77@nixpkgs.nixlore.dev>
-In-Reply-To: <317726@nixpkgs.nixlore.dev>
-References: <317726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 24.02.2 -> 24.05
+Date: Thu, 06 Jun 2024 12:10:26 +0000
+Message-ID: <317693.rc1629408918@nixpkgs.nixlore.dev>
+In-Reply-To: <317693.rc1629380021@nixpkgs.nixlore.dev>
+References: <317693@nixpkgs.nixlore.dev> <317693.rc1629380021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317726/commits/0a0534b46b77854ea1487449610403ab7d2ac3a7
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317693#discussion_r1629408918
+X-GitHub-Login: vincenzopalazzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ase requires tkinter in gui/tests.
----
- pkgs/development/python-modules/ase/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
+> @@ -16,17 +16,18 @@
+> [...]
+>    pname = "clightning";
+> -  version = "24.02.2";
+> +  version = "24.05";
+>  
+>    src = fetchurl {
+>      url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
+> -    sha256 = "sha256-KQS/4VmUxJkNpvPcxL5Up9f25leiPzvi2AiKuzRQmDo=";
+> +    sha256 = "sha256-FD7JFM80wrruqBWjYnJHZh2f2GZJ6XDQmUQ0XetnWBg=";
 
-diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
-index 6bd5f58b4203..b6b020c07121 100644
---- a/pkgs/development/python-modules/ase/default.nix
-+++ b/pkgs/development/python-modules/ase/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchPypi,
-   buildPythonPackage,
-   isPy27,
-@@ -11,6 +12,7 @@
-   flask,
-   pillow,
-   psycopg2,
-+  tkinter,
-   pytestCheckHook,
-   pytest-mock,
-   pytest-xdist,
-@@ -37,6 +39,8 @@ buildPythonPackage rec {
-     flask
-     pillow
-     psycopg2
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    tkinter
-   ];
- 
-   nativeCheckInputs = [
+I can ask what I am missing? Why I need this change?

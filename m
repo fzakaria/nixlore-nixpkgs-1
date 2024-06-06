@@ -1,19 +1,15 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: make deriv options overridable attributes
-Date: Thu, 06 Jun 2024 20:34:24 +0000
-Message-ID: <317746.r2103156902@nixpkgs.nixlore.dev>
-In-Reply-To: <317746@nixpkgs.nixlore.dev>
-References: <317746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun: 2.3.0 -> 1.97.14
+Date: Thu, 06 Jun 2024 20:34:29 +0000
+Message-ID: <317824.closed.1717706069@nixpkgs.nixlore.dev>
+In-Reply-To: <317824@nixpkgs.nixlore.dev>
+References: <317824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317746#pullrequestreview-2103156902
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317824
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: kini <kini@users.noreply.github.com>
+Closed without merging.

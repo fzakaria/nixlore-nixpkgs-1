@@ -1,17 +1,29 @@
-From: "JoaquinTrinanes" <JoaquinTrinanes@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nu_plugin_polars: init at 0.94.1
-Date: Thu, 06 Jun 2024 17:54:07 +0000
-Message-ID: <317269.c2153093232@nixpkgs.nixlore.dev>
-In-Reply-To: <317269@nixpkgs.nixlore.dev>
-References: <317269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zope-testbrowser: 6.0 -> 7.0
+Date: Thu, 06 Jun 2024 17:59:44 +0000
+Message-ID: <317276.rc1629993416@nixpkgs.nixlore.dev>
+In-Reply-To: <317276.patch.05e21c94d713@nixpkgs.nixlore.dev>
+References: <317276@nixpkgs.nixlore.dev> <317276.patch.05e21c94d713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317269#issuecomment-2153093232
-X-GitHub-Login: JoaquinTrinanes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317276#discussion_r1629993416
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's try that again. I managed to get my computer to stop crashing, and turns out `lockFile = "${src}/Cargo.lock"` was causing IFD. I use `cargoHash` now.
+> diff --git a/pkgs/development/python-modules/zope-testbrowser/default.nix b/pkgs/development/python-modules/zope-testbrowser/default.nix
+> @@ -20,14 +20,14 @@
+> [...]
+>  
+>    format = "setuptools";
+>  
+>    src = fetchPypi {
+>      pname = "zope.testbrowser";
+>      inherit version;
+> -    sha256 = "sha256-RLd6XpA3q+3DZHai6j3H6XTWE85Sk913zAL4iO4x+ho=";
+> +    sha256 = "sha256-WTbSoNd9h4HQATWP0LEUYShbAtxuOzJLhMHtkyax/z8=";
 
-Sadly, I still can't build it because the builder is running out of space (probably due to using tmp on tmpfs? I'll try to get that sorted)
+```suggestion
+    hash = "sha256-WTbSoNd9h4HQATWP0LEUYShbAtxuOzJLhMHtkyax/z8=";
+```

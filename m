@@ -1,13 +1,13 @@
-From: "masozzi" <masozzi@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lxc: added option for unprivileged containers
-Date: Thu, 06 Jun 2024 09:33:27 +0000
-Message-ID: <310088.rc1629132406@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 11:21:40 +0000
+Message-ID: <310088.rc1629331138@nixpkgs.nixlore.dev>
 In-Reply-To: <310088.rc1628255710@nixpkgs.nixlore.dev>
 References: <310088@nixpkgs.nixlore.dev> <310088.rc1628255710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310088#discussion_r1629132406
-X-GitHub-Login: masozzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310088#discussion_r1629331138
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-#define LXC_USERNIC_PATH LIBEXECDIR "/lxc/lxc-user-nic"
 > ++#define LXC_USERNIC_PATH "lxc-user-nic"
 
-These needs to point to the `lxc-user-nic` with the SUID set, otherwise it won't work. the one in `$out/libexec` does not have the SUID and so it won't create the lxc bridge.
-
-Would it be better to set it to `/run/wrappers/bin/lxc-user-nic`?
+Makes sense. Yes we should explicitly use the wrappers path.

@@ -1,27 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxc: added option for unprivileged containers
-Date: Thu, 06 Jun 2024 11:21:40 +0000
-Message-ID: <310088.rc1629331138@nixpkgs.nixlore.dev>
-In-Reply-To: <310088.rc1628255710@nixpkgs.nixlore.dev>
-References: <310088@nixpkgs.nixlore.dev> <310088.rc1628255710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-find-repos: init at 2.1.0
+Date: Thu, 06 Jun 2024 11:30:12 +0000
+Message-ID: <310098.merged.1717673412@nixpkgs.nixlore.dev>
+In-Reply-To: <310098@nixpkgs.nixlore.dev>
+References: <310098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310088#discussion_r1629331138
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310098
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lx/lxc/user-nic.diff b/pkgs/by-name/lx/lxc/user-nic.diff
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/lxc/network.c
-> ++++ b/src/lxc/network.c
-> +@@ -2940,7 +2940,7 @@ int lxc_find_gateway_addresses(struct lxc_handler *handler)
-> + 
-> + #ifdef IN_LIBLXC
-> + 
-> +-#define LXC_USERNIC_PATH LIBEXECDIR "/lxc/lxc-user-nic"
-> ++#define LXC_USERNIC_PATH "lxc-user-nic"
-
-Makes sense. Yes we should explicitly use the wrappers path.
+Merged into master as 1dbbb9be05a13df566e00daae95b07c9805c0d4e.

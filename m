@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hid-t150: init at 0.8a
-Date: Thu, 06 Jun 2024 15:05:24 +0000
-Message-ID: <316148.c2152769491@nixpkgs.nixlore.dev>
-In-Reply-To: <316148@nixpkgs.nixlore.dev>
-References: <316148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_27: remove
+Date: Thu, 06 Jun 2024 15:14:55 +0000
+Message-ID: <316456.r2102280922@nixpkgs.nixlore.dev>
+In-Reply-To: <316456@nixpkgs.nixlore.dev>
+References: <316456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316148#issuecomment-2152769491
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316456#pullrequestreview-2102280922
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4043
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

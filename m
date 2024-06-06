@@ -1,15 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.16.8 -> 0.16.9
-Date: Thu, 06 Jun 2024 22:46:44 +0000
-Message-ID: <317815.merged.1717714004@nixpkgs.nixlore.dev>
-In-Reply-To: <317815@nixpkgs.nixlore.dev>
-References: <317815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox guest module: `draganddrop` became `dragAndDrop`
+Date: Thu, 06 Jun 2024 22:51:18 +0000
+Message-ID: <317756.rc1630362016@nixpkgs.nixlore.dev>
+In-Reply-To: <317756.rc1629685058@nixpkgs.nixlore.dev>
+References: <317756@nixpkgs.nixlore.dev> <317756.rc1629685058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317815
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317756#discussion_r1630362016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e262235d01fcca0385879659811a5049b2758e6b.
+> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+> @@ -32,6 +32,12 @@ let
+>  in
+>  {
+>    ###### interface
+> +  imports = [
+> +    (mkRenamedOptionModule
+> +      [ "virtualisation" "virtualbox" "guest" "draganddrop" ]
+> +      [ "virtualisation" "virtualbox" "guest" "dragAndDrop" ]
+> +    )
+
+probably :)

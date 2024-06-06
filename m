@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: use upstream's default cryptographic algorithms
-Date: Thu, 06 Jun 2024 04:14:26 +0000
-Message-ID: <316934.closed.1717647266@nixpkgs.nixlore.dev>
-In-Reply-To: <316934@nixpkgs.nixlore.dev>
-References: <316934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-drivers: 3.2.14 -> 4.5.0
+Date: Thu, 06 Jun 2024 05:23:45 +0000
+Message-ID: <316708.c2151436102@nixpkgs.nixlore.dev>
+In-Reply-To: <316708@nixpkgs.nixlore.dev>
+References: <316708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316934
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316708#issuecomment-2151436102
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can confirm that this works on my Aura Gen1, using `tuxedo-rs`

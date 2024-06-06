@@ -1,39 +1,65 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pkgsLinux: set crossSystem instead of localSystem
-Date: Thu, 06 Jun 2024 05:28:59 +0000
-Message-ID: <317651.patch.f58717bb0b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] tpm2-tss: remove shadow dependency
+Date: Thu, 06 Jun 2024 05:29:00 +0000
+Message-ID: <317651.patch.c1b197dd5c92@nixpkgs.nixlore.dev>
 In-Reply-To: <317651@nixpkgs.nixlore.dev>
 References: <317651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317651/commits/f58717bb0b6a86c0a8685dbf096649a6bffbcccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317651/commits/c1b197dd5c92ffd2590917b3a87fd527b25252b5
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the doc implies, we should be using crossSystem to build *for* the
-Linux platform natively instead of hoping that the system has a remote
-builder or substituer with the right set of packages.
-
-While this could be considered a breaking change, pkgsLinux attribute is
-used exclusively for nixosTests and is a relatively new addition so
-there shouldn’t be many external users that would be affected by this
-change.
+Fixes pkgsLinux.tpm2-tss build on macOS since shadow package is
+Linux-specific.
 ---
- pkgs/top-level/stage.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/tpm2-tss/default.nix            | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 087b43c3cb14..764f2b747afa 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -249,7 +249,7 @@ let
-       if stdenv.hostPlatform.isLinux
-       then self
-       else nixpkgsFun {
--        localSystem = lib.systems.elaborate "${stdenv.hostPlatform.parsed.cpu.name}-linux";
-+        crossSystem = lib.systems.elaborate "${stdenv.hostPlatform.parsed.cpu.name}-linux";
-       };
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 354ab06d26b2..7d98ed89ce92 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, lib, fetchFromGitHub
++{ stdenv, lib, fetchFromGitHub, runCommand
+ , autoreconfHook, autoconf-archive, pkg-config, doxygen, perl
+ , openssl, json_c, curl, libgcrypt
+ , cmocka, uthash, ibm-sw-tpm2, iproute2, procps, which
+-, shadow, libuuid
++, libuuid
+ }:
+ let
+   # Avoid a circular dependency on Linux systems (systemd depends on tpm2-tss,
+@@ -11,6 +11,20 @@ let
+   # might not support the withSystemd option.
+   procpsWithoutSystemd = procps.override { withSystemd = false; };
+   procps_pkg = if stdenv.isLinux then procpsWithoutSystemd else procps;
++
++  # Configure script expects tools from shadow but we are not actually using
++  # them. Instead of patching the build scripts, just add fake executables
++  # to native build inputs. These would fail the build if called from both POSIX
++  # shell and via native exec system call (albeit for different reasons).
++  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/configure.ac#L666-L675
++  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/Makefile.am#L880-L898
++  fakeShadow = runCommand "fake-shadow" { } ''
++    mkdir -p -- "$out"/bin
++    for executable in "$out"/bin/{useradd,groupadd}; do
++      printf '#!/bin/sh -\nexit 1' >"$executable"
++      chmod +x -- "$executable"
++    done
++  '';
+ in
  
-     # Extend the package set with zero or more overlays. This preserves
+ stdenv.mkDerivation rec {
+@@ -28,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     autoreconfHook autoconf-archive pkg-config doxygen perl
+-    shadow
++    fakeShadow
+   ];
+ 
+   buildInputs = [

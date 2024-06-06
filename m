@@ -1,31 +1,31 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] acl2: update SBCL override to overrideAttrs
-Date: Thu, 06 Jun 2024 13:10:12 +0000
-Message-ID: <317746.patch.ee7cf64d9054@nixpkgs.nixlore.dev>
-In-Reply-To: <317746@nixpkgs.nixlore.dev>
-References: <317746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm.fetchDeps: error if lockfile version has a mismatch
+Date: Thu, 06 Jun 2024 13:11:31 +0000
+Message-ID: <317739.rc1629510487@nixpkgs.nixlore.dev>
+In-Reply-To: <317739.patch.7a1cd1fcf17e@nixpkgs.nixlore.dev>
+References: <317739@nixpkgs.nixlore.dev> <317739.patch.7a1cd1fcf17e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317746/commits/ee7cf64d90544e1de0ebc65d777cd3c925a10eaf
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317739#discussion_r1629510487
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/acl2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -36,15 +36,22 @@
+> [...]
+>  
+>          installPhase = ''
+>            runHook preInstall
+>  
+> +          lockfileVersion="$(yq -r .lockfileVersion pnpm-lock.yaml)"
+> +          if [[ ''${lockfileVersion:0:1} != ${lib.versions.major pnpm.version} ]]; then
+> +            echo "ERROR: lockfileVersion in pnpm-lock.yaml is not matching the provided pnpm major version!"
+> +            exit 1
 
-diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
-index bbb02e2fabc9..2060ace9833b 100644
---- a/pkgs/development/interpreters/acl2/default.nix
-+++ b/pkgs/development/interpreters/acl2/default.nix
-@@ -9,7 +9,7 @@ let
-   # supply 2GB of dynamic space to avoid exhausting the heap while building the
-   # ACL2 system itself; see
-   # https://www.cs.utexas.edu/users/moore/acl2/current/HTML/installation/requirements.html#Obtaining-SBCL
--  sbcl' = args.sbcl.override { disableImmobileSpace = true; };
-+  sbcl' = args.sbcl.overrideAttrs { disableImmobileSpace = true; };
-   sbcl = runCommandLocal args.sbcl.name { nativeBuildInputs = [ makeWrapper ]; } ''
-     makeWrapper ${sbcl'}/bin/sbcl $out/bin/sbcl \
-       --add-flags "--dynamic-space-size 2000"
+Some packages have older pnpm lockfile versions, but build just fine with pnpm_9. Maybe lockfile version mismatch should be only a warning?
+
+An example is stylelint-lsp:
+
+https://github.com/bmatcuk/stylelint-lsp/blob/3f9290571efd4f52bb1751587c9bce68fc182c16/pnpm-lock.yaml#L1

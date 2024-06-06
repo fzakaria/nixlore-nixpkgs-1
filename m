@@ -1,27 +1,19 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buffer: init at 0.9.2
-Date: Thu, 06 Jun 2024 07:30:13 +0000
-Message-ID: <317262.rc1628915695@nixpkgs.nixlore.dev>
-In-Reply-To: <317262.patch.b0ed5ce2fc88@nixpkgs.nixlore.dev>
-References: <317262@nixpkgs.nixlore.dev> <317262.patch.b0ed5ce2fc88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: init at 2.0.5
+Date: Thu, 06 Jun 2024 08:45:02 +0000
+Message-ID: <317309.c2151740976@nixpkgs.nixlore.dev>
+In-Reply-To: <317309@nixpkgs.nixlore.dev>
+References: <317309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317262#discussion_r1628915695
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317309#issuecomment-2151740976
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buffer/package.nix b/pkgs/by-name/bu/buffer/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    )
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Minimal editing space for all those things that don't need keeping";
-> +    homepage = "https://gitlab.gnome.org/cheywood/buffer";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ michaelgrahamevans ];
+Result of `nixpkgs-review pr 317309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good for the most part, but please add a mainProgram attribute here
+  1 package built:
+
+- ytmdesktop

@@ -1,38 +1,67 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Cinnamon updates 2024-06-06
-Date: Thu, 06 Jun 2024 14:52:19 +0000
-Message-ID: <317770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.xapp: 2.4.1 -> 2.4.2
+Date: Thu, 06 Jun 2024 14:52:20 +0000
+Message-ID: <317770.patch.65ad7bd2c294@nixpkgs.nixlore.dev>
+In-Reply-To: <317770@nixpkgs.nixlore.dev>
+References: <317770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317770/commits/65ad7bd2c294e8a91613fdb21d91bd2690f6e799
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/linuxmint/python3-xapp/compare/2.4.1...2.4.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/317770
-base-commit: 2389f5fdc31fc0f6a6a52e2f97e98a79f1c4cda3
+ pkgs/development/python-modules/xapp/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
+index ba55391ca66f..631857b89d5b 100644
+--- a/pkgs/development/python-modules/xapp/default.nix
++++ b/pkgs/development/python-modules/xapp/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "xapp";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   format = "other";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "linuxmint";
+     repo = "python-xapp";
+     rev = version;
+-    hash = "sha256-Kvhp+biZ+KK9FYma/8cUEaQCHPKMLjOO909kbyMLQ3o=";
++    hash = "sha256-Gbm4YT9ZyrROOAbKz5xYd9J9YG9cUL2Oo6dDCPciaBs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,14 +42,8 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace "xapp/os.py" --replace "/usr/bin/pkexec" "${polkit}/bin/pkexec"
+-  '';
+-
+-  postInstall = ''
+-    # This is typically set by pipInstallHook/eggInstallHook,
+-    # so we have to do so manually when using meson.
+-    # https://github.com/NixOS/nixpkgs/issues/175227
+-    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
++    substituteInPlace "xapp/os.py" \
++      --replace-fail "/usr/bin/pkexec" "${polkit}/bin/pkexec"
+   '';
+ 
+   doCheck = false;
+@@ -63,7 +57,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = "https://github.com/linuxmint/python-xapp";
+     description = "Cross-desktop libraries and common resources for python";
+-    license = licenses.lgpl2;
++    license = licenses.lgpl2Plus;
+     platforms = platforms.linux;
+     maintainers = teams.cinnamon.members;
+   };

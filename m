@@ -1,37 +1,23 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_cosmic-files_2024-02-28_=E2=86=92_master=3F?=
-Date: Thu, 06 Jun 2024 13:33:45 +0000
-Message-ID: <317752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfind: init at 0.4.0
+Date: Thu, 06 Jun 2024 13:35:33 +0000
+Message-ID: <317742.r2101977606@nixpkgs.nixlore.dev>
+In-Reply-To: <317742@nixpkgs.nixlore.dev>
+References: <317742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317752
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317742#pullrequestreview-2101977606
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: cosmic-files
-- Latest released version: Does not really have releases (yet), so presumably latest master?
-- Current version on the unstable channel: 2024-02-28
-- Current version on the stable/release channel: 2024-02-28
+Approved.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 317742` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  1 package built:
 
-@ahoneybun 
-@nyabinary
+- zfind
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/317752
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

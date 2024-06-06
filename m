@@ -1,17 +1,21 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] massdns: init at version 1.1.0
-Date: Thu, 06 Jun 2024 07:44:33 +0000
-Message-ID: <317046.r2101104676@nixpkgs.nixlore.dev>
-In-Reply-To: <317046@nixpkgs.nixlore.dev>
-References: <317046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-whiskers: init at 2.4.0
+Date: Thu, 06 Jun 2024 07:45:55 +0000
+Message-ID: <317021.rc1628940427@nixpkgs.nixlore.dev>
+In-Reply-To: <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
+References: <317021@nixpkgs.nixlore.dev> <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317046#pullrequestreview-2101104676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317021#discussion_r1628940427
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ca/catppuccin-whiskers/package.nix b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, fetchFromGitHub, rustPlatform, }:
 
-Hey thanks for taking your time to contribute! Currently this looks awesome but I just have a few notes.
+```suggestion
+{ lib, fetchFromGitHub, rustPlatform }:
+```

@@ -1,27 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugins-aws: init at 0.132.0
-Date: Thu, 06 Jun 2024 09:46:09 +0000
-Message-ID: <299274.rc1629159032@nixpkgs.nixlore.dev>
-In-Reply-To: <299274.rc1628441145@nixpkgs.nixlore.dev>
-References: <299274@nixpkgs.nixlore.dev> <299274.rc1628441145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
+Date: Thu, 06 Jun 2024 11:49:57 +0000
+Message-ID: <299309.rc1629374438@nixpkgs.nixlore.dev>
+In-Reply-To: <299309@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299274#discussion_r1629159032
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1629374438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -36,6 +36,12 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - `julia` environments can now be built with arbitrary packages from the ecosystem using the `.withPackages` function. For example: `julia.withPackages ["Plots"]`.
+>  
+> +- `authelia` has been upgraded to version 4.38. This version brings several features and improvements which are detailed in the [release blog post](https://www.authelia.com/blog/4.38-release-notes/).
 > +
-> +  doCheck = true;
+> +  This release also depreciates some configuration keys, which are likely to be removed in future version 5.0, but they are still supported and expected to be working in the current version.
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-> +    cp $GOPATH/bin/${pname} $out/${pname}.plugin
 
-Thanks for the review! I replaced pname by steampipe-plugin-aws.
+```suggestion
+  This release also depreciates some configuration keys, which are likely to be removed in future version 5.0, but they are still supported and expected to be working in the current version.
+```

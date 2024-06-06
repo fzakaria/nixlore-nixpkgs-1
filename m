@@ -1,68 +1,47 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_18: 18.1.6 -> 18.1.7
-Date: Thu, 06 Jun 2024 10:21:13 +0000
-Message-ID: <317626.r2101556693@nixpkgs.nixlore.dev>
-In-Reply-To: <317626@nixpkgs.nixlore.dev>
-References: <317626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frankenphp: 1.1.5 -> 1.2.0
+Date: Thu, 06 Jun 2024 10:22:57 +0000
+Message-ID: <317706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317626#pullrequestreview-2101556693
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317706
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Result of `nixpkgs-review pr 317626` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  46 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- clang-tools_18
-- clang_18 (llvmPackages_18.clang ,llvmPackages_18.libstdcxxClang)
-- include-what-you-use
-- lld_18 (llvmPackages_18.lld)
-- lld_18.dev (llvmPackages_18.lld.dev)
-- lld_18.lib (llvmPackages_18.lld.lib)
-- lldb_18 (llvmPackages_18.lldb)
-- lldb_18.dev (llvmPackages_18.lldb.dev)
-- lldb_18.lib (llvmPackages_18.lldb.lib)
-- llvmPackages_18.bintools
-- llvmPackages_18.bintools-unwrapped
-- llvmPackages_18.bintoolsNoLibc
-- llvmPackages_18.clang-manpages
-- llvmPackages_18.libclang (llvmPackages_18.clang-unwrapped)
-- llvmPackages_18.libclang.dev (llvmPackages_18.clang-unwrapped.dev)
-- llvmPackages_18.libclang.lib (llvmPackages_18.clang-unwrapped.lib)
-- llvmPackages_18.libclang.python (llvmPackages_18.clang-unwrapped.python)
-- llvmPackages_18.clangNoCompilerRt
-- llvmPackages_18.clangNoCompilerRtWithLibc
-- llvmPackages_18.clangNoLibc
-- llvmPackages_18.clangNoLibcxx
-- llvmPackages_18.clangUseLLVM
-- llvmPackages_18.compiler-rt (llvmPackages_18.compiler-rt-libc ,llvmPackages_18.compiler-rt-no-libc)
-- llvmPackages_18.compiler-rt.dev (llvmPackages_18.compiler-rt-libc.dev)
-- llvmPackages_18.libclc
-- llvmPackages_18.libclc.dev
-- llvmPackages_18.libcxx
-- llvmPackages_18.libcxx.dev
-- llvmPackages_18.libcxxClang
-- llvmPackages_18.libcxxStdenv
-- llvm_18 (llvmPackages_18.llvm)
-- llvm_18.dev (llvmPackages_18.llvm.dev)
-- llvm_18.lib (llvmPackages_18.llvm.lib)
-- llvm_18.python (llvmPackages_18.llvm.python)
-- llvmPackages_18.libunwind
-- llvmPackages_18.libunwind.dev
-- llvmPackages_18.lldb-manpages
-- llvmPackages_18.llvm-manpages
-- llvmPackages_18.mlir
-- llvmPackages_18.mlir.dev
-- llvmPackages_18.openmp
-- llvmPackages_18.openmp.dev
-- llvmPackages_18.stdenv
-- tests.cc-wrapper.llvmTests.llvmPackages_18.clang
-- tests.cc-wrapper.llvmTests.llvmPackages_18.libcxx
-- tests.cc-wrapper.supported
+---
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317706
+base-commit: 2d9a250ed8d57750384abcdc3373cc5b6e7183e6

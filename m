@@ -1,15 +1,15 @@
-From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules: make `apply` mergeable
-Date: Fri, 24 May 2024 13:52:58 +0000
-Message-ID: <301472.c2129596279@nixpkgs.nixlore.dev>
-In-Reply-To: <301472@nixpkgs.nixlore.dev>
-References: <301472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update to latest
+Date: Thu, 06 Jun 2024 11:39:24 +0000
+Message-ID: <301509.c2152159357@nixpkgs.nixlore.dev>
+In-Reply-To: <301509@nixpkgs.nixlore.dev>
+References: <301509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301472#issuecomment-2129596279
-X-GitHub-Login: physics-enthusiast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301509#issuecomment-2152159357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, I had misunderstood `apply` as something the option *setter* supplied, rather than the option *provider*. I still think the ability to pass a magic value that essentially says "give me whatever value this would have been, and let me modify it" as a module *user* would be cool, but that's something for perhaps a different issue another day (if I ever get around to raising it), so please do disregard my earlier comment.
+pnpm now got a fetcher #290715, closing this PR

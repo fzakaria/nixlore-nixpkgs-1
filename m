@@ -1,15 +1,15 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Thu, 06 Jun 2024 19:26:14 +0000
-Message-ID: <316731.c2153256191@nixpkgs.nixlore.dev>
-In-Reply-To: <316731@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
+Date: Thu, 06 Jun 2024 19:58:19 +0000
+Message-ID: <317026.c2153307189@nixpkgs.nixlore.dev>
+In-Reply-To: <317026@nixpkgs.nixlore.dev>
+References: <317026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#issuecomment-2153256191
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#issuecomment-2153307189
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @AndersonTorres ! Is there any problem preventing the merge?
+Ready for review

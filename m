@@ -1,59 +1,34 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pkgs/top-level/release{,-lib}.nix: remove hardcoded system
-Date: Thu, 06 Jun 2024 15:04:27 +0000
-Message-ID: <317772.patch.d2adfad3bdb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lib/tests/release.nix: make pure
+Date: Thu, 06 Jun 2024 15:04:28 +0000
+Message-ID: <317772.patch.013e398b0fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <317772@nixpkgs.nixlore.dev>
 References: <317772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772/commits/d2adfad3bdb649679d40b79d8bc61169dd643714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772/commits/013e398b0fbd51ef36930a91284156241300d38c
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-lib.nix | 3 ++-
- pkgs/top-level/release.nix     | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ lib/tests/release.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index 9f2886895689..a1dcc3e9f334 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -1,4 +1,5 @@
- { supportedSystems
-+, system ? builtins.currentSystem
- , packageSet ? (import ../..)
- , scrubJobs ? true
- , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
-@@ -33,7 +34,7 @@ let
-     systems
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index 1447e8817091..ea6263ebf014 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -24,7 +24,10 @@ in
+       #
+       #   https://github.com/NixOS/nixpkgs/issues/272591
+       #
+-      [(import ../../pkgs/test/release {})]
++      [(import ../../pkgs/test/release {
++        inherit pkgs;
++        pkgs-path = pkgs.path;
++      })]
      ;
  
--  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-+  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
- 
-   hydraJob' = if scrubJobs then hydraJob else id;
- 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index d11d1d1dbd43..4f95c7d084ef 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -9,6 +9,7 @@
-    $ nix-build pkgs/top-level/release.nix -A coreutils.x86_64-linux
- */
- { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
-+, system ? builtins.currentSystem
- , officialRelease ? false
-   # The platform doubles for which we build Nixpkgs.
- , supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-@@ -54,7 +55,7 @@
- 
- let
-   release-lib = import ./release-lib.nix {
--    inherit supportedSystems scrubJobs nixpkgsArgs;
-+    inherit supportedSystems scrubJobs nixpkgsArgs system;
-   };
- 
-   inherit (release-lib) mapTestOn pkgs;
+   }

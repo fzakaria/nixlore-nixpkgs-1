@@ -1,20 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua: 0.11.0 -> 0.11.1
-Date: Thu, 06 Jun 2024 20:40:44 +0000
-Message-ID: <317825.c2153371097@nixpkgs.nixlore.dev>
-In-Reply-To: <317825@nixpkgs.nixlore.dev>
-References: <317825@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Proton Pass Linux client
+Date: Thu, 06 Jun 2024 20:44:19 +0000
+Message-ID: <317799.c2153377429@nixpkgs.nixlore.dev>
+In-Reply-To: <317799@nixpkgs.nixlore.dev>
+References: <317799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317825#issuecomment-2153371097
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317799#issuecomment-2153377429
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Unfortunately, building from source doesn't seem like a viable option right now — the Yarn infrastructure in Nixpkgs currently is very shoddy and frankly, nobody knows Yarn well enough to make it work reliably. Upstream uses both a monorepo structure and v2 lockfiles, neither of which are really natively supported in Nixpkgs right now (see #254369). Unpacking the upstream .deb file seems like the only way forward
 
-  2 packages built:
-
-- uiua
-- uiua386
+EDIT: Unpacking the .deb was just... so much easier. Making a PR now

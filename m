@@ -1,51 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ray: 2.23.0 -> 2.24.0
-Date: Thu, 06 Jun 2024 21:25:06 +0000
-Message-ID: <317838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.rye: 2.23.0 -> 2.24.0
+Date: Thu, 06 Jun 2024 21:25:07 +0000
+Message-ID: <317838.patch.ae2d3e6823f9@nixpkgs.nixlore.dev>
+In-Reply-To: <317838@nixpkgs.nixlore.dev>
+References: <317838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317838/commits/ae2d3e6823f98b55dfa064fff5a81ed26be9343c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.24.0
-
-cc @BillHuang2001
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/ray/binary-hashes.nix |  4 ++--
+ pkgs/development/python-modules/ray/default.nix       | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317838
-base-commit: b8b2a78273ca50b9818a933836370a1a189ced95
+diff --git a/pkgs/development/python-modules/ray/binary-hashes.nix b/pkgs/development/python-modules/ray/binary-hashes.nix
+index 10f3e946bdf8..45e06d9caff8 100644
+--- a/pkgs/development/python-modules/ray/binary-hashes.nix
++++ b/pkgs/development/python-modules/ray/binary-hashes.nix
+@@ -1,8 +1,8 @@
+ {
+   cp310 = {
+-    hash = "sha256-VWEPjq5lzlaGvedaV4LOY+KgESzNImK4rNcHJk2m2+o=";
++    hash = "sha256-e0B3uGc5Yp4BC8bQAaiQCaouH+qUxAjA7jB2f8DA6m0=";
+   };
+   cp311 = {
+-    hash = "sha256-FcEJ/ZlpMmMjyL2wcBzZryHIX0ZQAvdJUGIvmlgOxOU=";
++    hash = "sha256-cZX0rjCgfyGqAM99lFZI7WlotjyksCpb3H/DCFP0lBA=";
+   };
+ }
+diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
+index 412dffc4925f..e169a6a66f10 100644
+--- a/pkgs/development/python-modules/ray/default.nix
++++ b/pkgs/development/python-modules/ray/default.nix
+@@ -53,7 +53,7 @@
+ 
+ let
+   pname = "ray";
+-  version = "2.23.0";
++  version = "2.24.0";
+ in
+ buildPythonPackage rec {
+   inherit pname version;
+@@ -122,7 +122,7 @@ buildPythonPackage rec {
+     "virtualenv"
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     attrs
+     aiohttp
+     aiohttp-cors
+@@ -158,12 +158,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "ray" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A unified framework for scaling AI and Python applications";
+     homepage = "https://github.com/ray-project/ray";
+     changelog = "https://github.com/ray-project/ray/releases/tag/ray-${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ billhuang ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ billhuang ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }

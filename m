@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Proton Pass Linux client
-Date: Thu, 06 Jun 2024 19:56:26 +0000
-Message-ID: <317799.c2153304564@nixpkgs.nixlore.dev>
-In-Reply-To: <317799@nixpkgs.nixlore.dev>
-References: <317799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-x: 1.1 -> 1.2
+Date: Thu, 06 Jun 2024 20:01:16 +0000
+Message-ID: <317769.merged.1717704076@nixpkgs.nixlore.dev>
+In-Reply-To: <317769@nixpkgs.nixlore.dev>
+References: <317769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317799#issuecomment-2153304564
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Hmmm... looks like they use Yarn but don't ship their own yarn.lock file. We might have to vendor that, which is *annoying* but not impossible to do~~ Actually the have a global lockfile for the entire monorepo
+Merged into master as 2143f337b21d9293a801424c54a56424e4510324.

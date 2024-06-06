@@ -1,17 +1,29 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aseprite: 1.3.6 -> 1.3.7
-Date: Thu, 06 Jun 2024 07:21:28 +0000
-Message-ID: <317258.r2101041368@nixpkgs.nixlore.dev>
-In-Reply-To: <317258@nixpkgs.nixlore.dev>
-References: <317258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dewduct: init at 0.2.3
+Date: Thu, 06 Jun 2024 07:24:16 +0000
+Message-ID: <317265.rc1628908257@nixpkgs.nixlore.dev>
+In-Reply-To: <317265.patch.230ea80a39ae@nixpkgs.nixlore.dev>
+References: <317265@nixpkgs.nixlore.dev> <317265.patch.230ea80a39ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317258#pullrequestreview-2101041368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317265#discussion_r1628908257
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/de/dewduct/package.nix b/pkgs/by-name/de/dewduct/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    )
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp target/release/dewduct $out/bin/
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+```suggestion
+    install -Dm755 target/release/dewduct $out/bin/dewduct
+```

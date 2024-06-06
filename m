@@ -1,93 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.rich-pixels: 2.2.0 -> 3.0.1
-Date: Thu, 06 Jun 2024 07:17:44 +0000
-Message-ID: <317678.patch.475e3c538c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] oterm: 0.2.8 -> 0.2.9
+Date: Thu, 06 Jun 2024 07:17:45 +0000
+Message-ID: <317678.patch.317340ce6876@nixpkgs.nixlore.dev>
 In-Reply-To: <317678@nixpkgs.nixlore.dev>
 References: <317678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317678/commits/475e3c538c44634a92bb153e94ca644d14dbd124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317678/commits/317340ce68765066bc0b82568be0910c9f3303c6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/darrenburns/rich-pixels/compare/refs/tags/2.2.0...3.0.1
-
-Changelog: https://github.com/darrenburns/rich-pixels/releases/tag/refs/tags/3.0.1
+Changelog: https://github.com/ggozad/oterm/releases/tag/0.2.9
 ---
- .../python-modules/rich-pixels/default.nix    | 43 ++++++++-----------
- 1 file changed, 18 insertions(+), 25 deletions(-)
+ pkgs/by-name/ot/oterm/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich-pixels/default.nix b/pkgs/development/python-modules/rich-pixels/default.nix
-index f54d5bb66eb9..cda87a534fc4 100644
---- a/pkgs/development/python-modules/rich-pixels/default.nix
-+++ b/pkgs/development/python-modules/rich-pixels/default.nix
-@@ -3,49 +3,42 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
--  poetry-core,
--  pytestCheckHook,
--  syrupy,
-+  hatchling,
-   pillow,
--  rich,
-+  pytestCheckHook,
-+  pythonOlder,
-   pythonRelaxDepsHook,
-+  rich,
-+  syrupy,
- }:
+diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
+index 12d096690e34..9651b8d9cf3b 100644
+--- a/pkgs/by-name/ot/oterm/package.nix
++++ b/pkgs/by-name/ot/oterm/package.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "rich-pixels";
--  version = "2.2.0";
--  format = "pyproject";
-+  version = "3.0.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
+ python3Packages.buildPythonApplication rec {
+   pname = "oterm";
+-  version = "0.2.8";
++  version = "0.2.9";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "darrenburns";
-     repo = "rich-pixels";
--    rev = version;
--    hash = "sha256-fbpnHEfBPWLSYhgETqKbdmmzt7Lu/4oKgetjgNvv04c=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Sqs0DOyxJBfZmm/SVSTMSmaaeRlusiSp6VBnJjKYjgQ=";
+     owner = "ggozad";
+     repo = "oterm";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-6UFNsEc6bYBrBYfCbeiDfemueeRMEXHGCT8junZVFtk=";
++    hash = "sha256-UOZxktgpuTxkE1+DVnd5T1Fye+2SS2hUDmWtCaGEol0=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-version.patch";
--      url = "https://github.com/darrenburns/rich-pixels/commit/ff1cc3fef789321831f29e9bf282ae6b337eddb2.patch";
--      hash = "sha256-58ZHBNg1RCuOfuE034qF1SbAgoiWMNlSG3c5pCSLUyI=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    poetry-core
--    pythonRelaxDepsHook
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonRelaxDeps = [ "pillow" ];
- 
--  checkInputs = [ syrupy ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pillow
-     rich
+   pythonRelaxDeps = [
+@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication rec {
+     "ollama"
+     "packaging"
+     "pillow"
++    "textual"
+     "typer"
    ];
  
--  pythonRelaxDeps = [ "pillow" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    syrupy
-+  ];
+@@ -29,7 +30,7 @@ python3Packages.buildPythonApplication rec {
  
-   pythonImportsCheck = [ "rich_pixels" ];
+   nativeBuildInputs = with python3Packages; [ pythonRelaxDepsHook ];
  
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     aiohttp
+     aiosql
+     aiosqlite
+@@ -54,7 +55,7 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://github.com/ggozad/oterm";
+     changelog = "https://github.com/ggozad/oterm/releases/tag/${version}";
+     license = lib.licenses.mit;
+-    mainProgram = "oterm";
+     maintainers = with lib.maintainers; [ suhr ];
++    mainProgram = "oterm";
+   };
+ }

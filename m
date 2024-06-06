@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: 0-unstable-2024-05-29 -> 0-unstable-2024-06-05
-Date: Thu, 06 Jun 2024 12:22:07 +0000
-Message-ID: <317728.patch.3d3d8735419c@nixpkgs.nixlore.dev>
-In-Reply-To: <317728@nixpkgs.nixlore.dev>
-References: <317728@nixpkgs.nixlore.dev>
+Subject: Build failure: virt-manager-qt
+Date: Thu, 06 Jun 2024 12:22:09 +0000
+Message-ID: <317729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317728/commits/3d3d8735419c1521285dd3ebf66cead8dc6b2b7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317729
+X-GitHub-Login: LogicalOverflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index a3b7bc51f2b6..d9ca511141f8 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "0-unstable-2024-05-29";
-+  version = "0-unstable-2024-06-05";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "23654b9be71b59bbffd156ecedc663bd152d123c";
--    hash = "sha256-ZTLMqDAmyojvET6qp1ziMNQgk2c+45z2UB3yFMhTmUQ=";
-+    rev = "1ad0ec1ad235dd00bbd6bfdb27e24f3dcd610da4";
-+    hash = "sha256-1Xb4Jdw04E2xTg/93zsGse3Yao8h51kDcJpbvx41yp0=";
-   };
- 
-   nativeBuildInputs = [
+Steps to reproduce the behavior:
+1. build *virt-manager-qt* on 24.05 (or, I assume, unstable)
+
+### Build log
+
+Full log: https://hydra.nixos.org/build/260898426/nixlog/4
+```
+-- Checking for module 'qtermwidget5'
+--   No package 'qtermwidget5' found
+CMake Error at /nix/store/pb69k0zwhxg6kf9ifz13x1wjs6a9vmf0-cmake-3.29.2/share/cmake-3.29/Modules/FindPkgConfig.cmake:634 (message):
+  The following required packages were not found:
+
+   - qtermwidget5
+```
+### Additional context
+
+Bisecting the build yields 9ee17ce743b4ba53878fcad5639f6b3ee057177a from #313122  as the first bad commit. It updates `lxqt.qtermwidget` from `1.4.0` to `2.0.0`.
+
+### Notify maintainers
+
+@peterhoeg @romildo
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317729

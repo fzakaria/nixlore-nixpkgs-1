@@ -1,19 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
-Date: Thu, 06 Jun 2024 19:22:01 +0000
-Message-ID: <317805.c2153250093@nixpkgs.nixlore.dev>
-In-Reply-To: <317805@nixpkgs.nixlore.dev>
-References: <317805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyssa: init at 0-unstable-2024-06-01
+Date: Thu, 06 Jun 2024 19:22:14 +0000
+Message-ID: <317793.rc1630103980@nixpkgs.nixlore.dev>
+In-Reply-To: <317793.patch.55a075d9a613@nixpkgs.nixlore.dev>
+References: <317793@nixpkgs.nixlore.dev> <317793.patch.55a075d9a613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#issuecomment-2153250093
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317793#discussion_r1630103980
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Not sure why force pushing would have autoclosed #317279 as it's a pretty common thing in nixpkgs prs May we keep things in the previous pr to keep previous records?
-> 
-> Sure thing! I'll try to push to there. Do I remove the comment in the git commit as well?
+> diff --git a/pkgs/by-name/ly/lyssa/package.nix b/pkgs/by-name/ly/lyssa/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ exiftool stb glfw miniaudio yt-dlp jq ffmpeg cglm libclipboard libxcb libGL ];
+> +  nativeBuildInputs = [ pkg-config taglib makeWrapper ];
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/lyssa \
+> +      --prefix PATH ${python3Packages.glad}/bin/glad
 
-Comments are fine ig
+I'm pretty sure you want to put the directory in PATH not the binary?
+```suggestion
+      --prefix PATH ${python3Packages.glad}/bin
+```

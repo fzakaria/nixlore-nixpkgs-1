@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
-Date: Thu, 06 Jun 2024 13:52:35 +0000
-Message-ID: <315409.rc1629600064@nixpkgs.nixlore.dev>
-In-Reply-To: <315409@nixpkgs.nixlore.dev>
-References: <315409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexminted: init at 0.1.0b2
+Date: Thu, 06 Jun 2024 15:12:14 +0000
+Message-ID: <315336.merged.1717686734@nixpkgs.nixlore.dev>
+In-Reply-To: <315336@nixpkgs.nixlore.dev>
+References: <315336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#discussion_r1629600064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315336
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ossia-score/default.nix b/pkgs/applications/audio/ossia-score/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    "-llilv-0"
-> +    "-lsuil-0"
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    cmake -DCMAKE_INSTALL_DO_STRIP=1 -DCOMPONENT=OssiaScore -P cmake_install.cmake
-
-We cannot use cmakeFlags here?
+Merged into master as 18ef700441c3c8be247c1310444e08e7ef48a54a.

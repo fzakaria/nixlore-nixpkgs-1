@@ -1,43 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1162 -> 3.0.1163
-Date: Thu, 06 Jun 2024 06:20:25 +0000
-Message-ID: <317662.patch.c271f79ca611@nixpkgs.nixlore.dev>
-In-Reply-To: <317662@nixpkgs.nixlore.dev>
-References: <317662@nixpkgs.nixlore.dev>
+Subject: Detecting version in derivation based on source rev.
+Date: Thu, 06 Jun 2024 06:21:41 +0000
+Message-ID: <317663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317662/commits/c271f79ca6113bd203a532beea1d857820352736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317663
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1162...3.0.1163
+Just recently, I had an idea that fetchers could provide version information. The benefit of this is with the `finalAttrs` strategy of updates, it could be less boilerplate work to specify the new version. It may be possible that a source URL could be automatically figured out so only the hash, version, pname, various build inputs, and the metadata could be provided. This would also allow for a simpler fetching interface for new derivations.
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1163/CHANGELOG.md
+## Examples
+
+### Overlaying
+
+```nix
+prev.hello.overrideAttrs (final: prev: {
+  src = prev.src.overrideAttrs (f: p: {
+    rev = "ref/tags/1.2.3";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  });
+})
+```
+
+This would use a fetcher from the previous version of `hello`. The `src` would be updated in such a way that `ref/tags/1.2.3` would become `1.2.3` in the version. Git based updates could provide the version like `0-git+AAAAAAA`.
+
+#### Simplified derivation
+
+```nix
+stdenv.mkDerivation (finalAttrs: {
+  pname = "hello";
+  version = "1.2.3";
+  hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
+  meta = {
+    description = "Hello, world";
+    homepage = "https://example.com";
+    license = with lib.licenses; [ AnAwesomeLicense ];
+    maintainers = with lib.maintainers; [ Me ];
+    source = lib.sources.github "example-org/hello";
+  };
+})
+```
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index c6835dd7c565..2e8518013be4 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1162";
-+  version = "3.0.1163";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bWO/GO1atnOzfjaUhTt/1zU5lywVyOKceK7nNHJHmXs=";
-+    hash = "sha256-b+b9z+UK0juhQW55mwTTY/j73Aio7N2aTYHEcwvX5RE=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/317663

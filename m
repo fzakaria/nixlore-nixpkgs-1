@@ -1,26 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Liamolucko" <Liamolucko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualbox guest module: `draganddrop` became `dragAndDrop`
-Date: Thu, 06 Jun 2024 22:34:35 +0000
-Message-ID: <317756.rc1630346943@nixpkgs.nixlore.dev>
-In-Reply-To: <317756.rc1629685058@nixpkgs.nixlore.dev>
-References: <317756@nixpkgs.nixlore.dev> <317756.rc1629685058@nixpkgs.nixlore.dev>
+Subject: Re: abc-verifier should use `MIT-Modern-Variant` license
+Date: Thu, 06 Jun 2024 22:38:00 +0000
+Message-ID: <317725.c2153511888@nixpkgs.nixlore.dev>
+In-Reply-To: <317725@nixpkgs.nixlore.dev>
+References: <317725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317756#discussion_r1630346943
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317725#issuecomment-2153511888
+X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-> @@ -32,6 +32,12 @@ let
->  in
->  {
->    ###### interface
-> +  imports = [
-> +    (mkRenamedOptionModule
-> +      [ "virtualisation" "virtualbox" "guest" "draganddrop" ]
-> +      [ "virtualisation" "virtualbox" "guest" "dragAndDrop" ]
-> +    )
+> It's licensed under MIT.
+> 
+> https://fedoraproject.org/wiki/Licensing:MIT#Modern_Variants
 
-A matter of taste I suppose.
+Ah, sorry, I didn't realise that MIT had multiple variants; my bad.

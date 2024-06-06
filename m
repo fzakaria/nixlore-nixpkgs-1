@@ -1,34 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prosody: don't wrap prosodyctl
-Date: Thu, 06 Jun 2024 23:44:24 +0000
-Message-ID: <317860.patch.f2a6d8af8b36@nixpkgs.nixlore.dev>
-In-Reply-To: <317860@nixpkgs.nixlore.dev>
-References: <317860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] home-assistant: 2024.5.5 -> 2024.6.0
+Date: Thu, 06 Jun 2024 23:45:29 +0000
+Message-ID: <317573.c2153579296@nixpkgs.nixlore.dev>
+In-Reply-To: <317573@nixpkgs.nixlore.dev>
+References: <317573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317860/commits/f2a6d8af8b365e4823c5e251eb080e99ebb0c1cb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573#issuecomment-2153579296
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This overwrites the PROSODY_CONFIG and breaks other --config args
-
-(cherry picked from commit 59530dbdbce1133173e8e1c18bec7b9572629dd2)
----
- pkgs/servers/xmpp/prosody/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 4f4e349fe09c..c9e606c5128b 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -75,8 +75,6 @@ stdenv.mkDerivation rec {
-       ${concatMapStringsSep "\n" (module: ''
-         cp -r $communityModules/mod_${module} $out/lib/prosody/modules/
-       '') (lib.lists.unique(nixosModuleDeps ++ withCommunityModules ++ withOnlyInstalledCommunityModules))}
--      wrapProgram $out/bin/prosodyctl \
--        --add-flags '--config "/etc/prosody/prosody.cfg.lua"'
-       make -C tools/migration install
-     '';
- 
+Noticed lots of mime-types are off, since for example mailcap uses `audio/x-flac` instead of `audio/flac`, and we lack `audio/mp3`. Need to investigate where they source their mimetypes and potentially check the impact of substituting them.

@@ -1,45 +1,36 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/32] python311Packages.mouseinfo: unbreak on Darwin
-Date: Thu, 06 Jun 2024 20:57:29 +0000
-Message-ID: <317828.patch.27c7d52f1df4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/32] python311Packages.netutils: unbreak on Darwin
+Date: Thu, 06 Jun 2024 20:57:30 +0000
+Message-ID: <317828.patch.292a31846d00@nixpkgs.nixlore.dev>
 In-Reply-To: <317828@nixpkgs.nixlore.dev>
 References: <317828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317828/commits/27c7d52f1df4d3c27afc6250c57eaf3e62eb69dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317828/commits/292a31846d006c9888cfb24f3d21ac6d1cf0ee11
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mouseinfo/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/netutils/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mouseinfo/default.nix b/pkgs/development/python-modules/mouseinfo/default.nix
-index d33527b1ec54..9691fc36680b 100644
---- a/pkgs/development/python-modules/mouseinfo/default.nix
-+++ b/pkgs/development/python-modules/mouseinfo/default.nix
-@@ -1,5 +1,4 @@
+diff --git a/pkgs/development/python-modules/netutils/default.nix b/pkgs/development/python-modules/netutils/default.nix
+index 50473f84651d..e86e0c625573 100644
+--- a/pkgs/development/python-modules/netutils/default.nix
++++ b/pkgs/development/python-modules/netutils/default.nix
+@@ -1,6 +1,5 @@
  {
--  stdenv,
    lib,
+-  stdenv,
    buildPythonPackage,
-   pyperclip,
-@@ -7,7 +6,7 @@
-   xlib,
-   pillow,
- }:
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "mouseinfo";
-   version = "0.1.3";
- 
-@@ -34,7 +33,6 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
+   fetchFromGitHub,
+   jinja2,
+@@ -66,6 +65,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/networktocode/netutils/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
 -    broken = stdenv.isDarwin;
-     description = "Application to display XY position and RGB color information for the pixel currently under the mouse. Works on Python 2 and 3";
-     homepage = "https://github.com/asweigart/mouseinfo";
-     license = licenses.gpl3;
+   };
+ }

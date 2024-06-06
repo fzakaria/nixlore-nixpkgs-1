@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 13.10.2 -> 13.11.0
+Subject: [PATCH 1/1] findex: 0.8.1 -> 0.8.2
 Date: Thu, 06 Jun 2024 01:05:28 +0000
-Message-ID: <317604.patch.973d4e65af28@nixpkgs.nixlore.dev>
-In-Reply-To: <317604@nixpkgs.nixlore.dev>
-References: <317604@nixpkgs.nixlore.dev>
+Message-ID: <317605.patch.3087f2aa3026@nixpkgs.nixlore.dev>
+In-Reply-To: <317605@nixpkgs.nixlore.dev>
+References: <317605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317604/commits/973d4e65af289288f1ab71ebbc9dde96c7d6157c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317605/commits/3087f2aa30265440ddda02078df1fe6c2d5305d1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/firebase-tools/default.nix | 6 +++---
+ pkgs/applications/misc/findex/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/firebase-tools/default.nix b/pkgs/development/tools/firebase-tools/default.nix
-index 92838fc02f03..e0ba4242aeda 100644
---- a/pkgs/development/tools/firebase-tools/default.nix
-+++ b/pkgs/development/tools/firebase-tools/default.nix
+diff --git a/pkgs/applications/misc/findex/default.nix b/pkgs/applications/misc/findex/default.nix
+index 8af4fc35d7de..679b94ea0db9 100644
+--- a/pkgs/applications/misc/findex/default.nix
++++ b/pkgs/applications/misc/findex/default.nix
 @@ -8,16 +8,16 @@
  
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "13.10.2";
-+  version = "13.11.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "findex";
+-  version = "0.8.1";
++  version = "0.8.2";
  
    src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
+     owner = "mdgaziur";
+     repo = "findex";
      rev = "v${version}";
--    hash = "sha256-UpURKUt+/6149B4o3noy8atrKBRnfpp7YEO/Ed/dPjU=";
-+    hash = "sha256-q1ud4Aowbgpl8CHLWB055nvvMTAdY/USmeRKgOIa8WU=";
+-    hash = "sha256-rxOVrl2Q27z5oo1J6D4ft4fKaOMOadmidflD0jK0+3k=";
++    hash = "sha256-IpgmeH5oREstud0nw4i2xYeZcJYG6eCWyw3hhid/DfU=";
    };
  
--  npmDepsHash = "sha256-S69NnVqAgw3LiLCKhpzChih52FsxLSoenYHUA0RY0uU=";
-+  npmDepsHash = "sha256-WTMC8yv2KeJKcttVXk4tAXghyzkfSO7/Y3ALEKlO/Bk=";
+-  cargoHash = "sha256-MiD96suB88NZWg7Ay/ACZfOeE66WOe9dLsvtOhCQgGo=";
++  cargoHash = "sha256-wsqsPh1kevkIz235qnkLkp47CnCh6qi56sZP95Upymc=";
  
    postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
+     # failing rust documentation tests and faulty quotes "`README.md`"

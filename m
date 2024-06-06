@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.17.2 -> 1.17.6
-Date: Thu, 06 Jun 2024 13:07:21 +0000
-Message-ID: <314932.merged.1717679241@nixpkgs.nixlore.dev>
-In-Reply-To: <314932@nixpkgs.nixlore.dev>
-References: <314932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelpwnr: init at untable-2023-12-30, pixelpwner-server: init at 2024-03-13
+Date: Thu, 06 Jun 2024 16:21:49 +0000
+Message-ID: <314867.rc1629833362@nixpkgs.nixlore.dev>
+In-Reply-To: <314867.patch.ce20ec33f37d@nixpkgs.nixlore.dev>
+References: <314867@nixpkgs.nixlore.dev> <314867.patch.ce20ec33f37d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314932
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314867#discussion_r1629833362
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e4bf3fc1cf0b3fa74ff9cefd8c49a51626d26b.
+> diff --git a/pkgs/by-name/pi/pixelpwnr-server/package.nix b/pkgs/by-name/pi/pixelpwnr-server/package.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv, rustPlatform, fetchFromGitHub, cmake, freetype, libX11
+> +, libXcursor, libXrandr, libXi, libGL, pkg-config }:
+
+While I think it is optional for now, it would be nice to format the file with nixfmt-rfc-style
+
+```
+nix run nixpkgs#nixfmt-rfc-style -- pkgs/by-name/pi/pixelpwnr/package.nix
+```

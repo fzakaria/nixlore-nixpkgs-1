@@ -1,30 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytensor: 2.22.1 -> 2.23.0
-Date: Thu, 06 Jun 2024 13:20:48 +0000
-Message-ID: <317743.c2152465700@nixpkgs.nixlore.dev>
-In-Reply-To: <317743@nixpkgs.nixlore.dev>
-References: <317743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: patch sh path
+Date: Thu, 06 Jun 2024 13:22:30 +0000
+Message-ID: <317646.c2152474126@nixpkgs.nixlore.dev>
+In-Reply-To: <317646@nixpkgs.nixlore.dev>
+References: <317646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317743#issuecomment-2152465700
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317646#issuecomment-2152474126
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Since bash is probably already loaded, maybe it's still efficient?
 
-  2 packages marked as broken and skipped:
+As it is runtime, I think we should use then: `runtimeShell`
 
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  2 packages failed to build:
-
-- python311Packages.pymc
-- python311Packages.pymc.dist
-
-  2 packages built:
-
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/9426eb03-d680-449e-aa70-523a9a459900)

@@ -1,40 +1,19 @@
-From: "Nicolas Lenz" <nicolas@eisfunke.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pretix: fix defaultText for celery options
-Date: Thu, 06 Jun 2024 19:45:26 +0000
-Message-ID: <317814.patch.0b8fdfd917b4@nixpkgs.nixlore.dev>
-In-Reply-To: <317814@nixpkgs.nixlore.dev>
-References: <317814@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Proton Pass Linux client
+Date: Thu, 06 Jun 2024 19:52:42 +0000
+Message-ID: <317799.c2153296498@nixpkgs.nixlore.dev>
+In-Reply-To: <317799@nixpkgs.nixlore.dev>
+References: <317799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317814/commits/0b8fdfd917b4994325312c1b5e7ad24e34a6b997
-X-GitHub-Login: Eisfunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317799#issuecomment-2153296498
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/pretix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I see repos for iOS, Android and Web builds, but not for the Windows/macOS/Linux ones. Are you sure these are actually open-source? Building from the provided .deb is an option but is discouraged if building from source is viable
 
-diff --git a/nixos/modules/services/web-apps/pretix.nix b/nixos/modules/services/web-apps/pretix.nix
-index 498face7456d..9786b6116026 100644
---- a/nixos/modules/services/web-apps/pretix.nix
-+++ b/nixos/modules/services/web-apps/pretix.nix
-@@ -310,7 +310,7 @@ in
-               type = types.str;
-               default = "redis+socket://${config.services.redis.servers.pretix.unixSocket}?virtual_host=1";
-               defaultText = literalExpression ''
--                optionalString config.services.pretix.celery.enable "redis+socket://''${config.services.redis.servers.pretix.unixSocket}?virtual_host=1"
-+                redis+socket://''${config.services.redis.servers.pretix.unixSocket}?virtual_host=1
-               '';
-               description = ''
-                 URI to the celery backend used for the asynchronous job queue.
-@@ -321,7 +321,7 @@ in
-               type = types.str;
-               default = "redis+socket://${config.services.redis.servers.pretix.unixSocket}?virtual_host=2";
-               defaultText = literalExpression ''
--                optionalString config.services.pretix.celery.enable "redis+socket://''${config.services.redis.servers.pretix.unixSocket}?virtual_host=2"
-+                redis+socket://''${config.services.redis.servers.pretix.unixSocket}?virtual_host=2
-               '';
-               description = ''
-                 URI to the celery broker used for the asynchronous job queue.
+[According to Proton](https://old.reddit.com/r/ProtonPass/comments/1d9gyvj/proton_pass_is_now_available_on_macos_safari_and/l7e07sh/) the source code for the Proton Pass linux client is here:
+
+https://github.com/ProtonMail/WebClients/tree/main/applications/pass-desktop

@@ -1,30 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytensor: 2.22.1 -> 2.23.0
-Date: Thu, 06 Jun 2024 13:25:48 +0000
-Message-ID: <317743.c2152487404@nixpkgs.nixlore.dev>
-In-Reply-To: <317743@nixpkgs.nixlore.dev>
-References: <317743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: patch sh path
+Date: Thu, 06 Jun 2024 13:28:55 +0000
+Message-ID: <317646.rc1629541613@nixpkgs.nixlore.dev>
+In-Reply-To: <317646@nixpkgs.nixlore.dev>
+References: <317646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317743#issuecomment-2152487404
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317646#discussion_r1629541613
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317743` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/erlang/24.nix b/pkgs/development/interpreters/erlang/24.nix
+> @@ -3,4 +3,5 @@
+>  mkDerivation {
+>    version = "24.3.4.17";
+>    sha256 = "sha256-V26pZEyFo+c+ztDDkjDNFK6LTw5xzF8gQYepWGNlGKg=";
+> +  patchShell = false;
 
-  2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  2 packages failed to build:
-
-- python311Packages.pymc
-- python311Packages.pymc.dist
-
-  2 packages built:
-
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+```suggestion
+```

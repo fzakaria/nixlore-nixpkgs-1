@@ -1,29 +1,27 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: documentation updates
-Date: Thu, 06 Jun 2024 12:37:00 +0000
-Message-ID: <314395.rc1629457844@nixpkgs.nixlore.dev>
-In-Reply-To: <314395.rc1627932489@nixpkgs.nixlore.dev>
-References: <314395@nixpkgs.nixlore.dev> <314395.rc1627932489@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 12:39:11 +0000
+Message-ID: <314395.rc1629462627@nixpkgs.nixlore.dev>
+In-Reply-To: <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
+References: <314395@nixpkgs.nixlore.dev> <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1629457844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1629462627
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/docs/PKG_UPKEEP.md b/pkgs/applications/networking/cluster/k3s/docs/PKG_UPKEEP.md
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/applications/networking/cluster/k3s/docs/VERSIONING.md b/pkgs/applications/networking/cluster/k3s/docs/VERSIONING.md
+> @@ -0,0 +1,46 @@
 > [...]
-> +To update another version, just replace the `"30"` with the appropriate minor revision.
+> +Within nixpkgs, we strive to maintain a valid "upgrade path" that does not run
+> +afoul of the upstream version skew policy.
 > +
-> +If the script should fail, the first goal would be to fix the script. If you are unable to fix the script, open an issue reporting the update script failure with the exact command used and the failure observed.
+> +## Patch Release Support Lifecycle
 > +
-> +RyanTM bot can automatically do patch upgrades. Update logs are available at versioned urls, e.g. for 1.30.x: https://r.ryantm.com/log/k3s_1_30
+> +K3s is built on top of K8s and typically provides a similar release cadence and support window (simply by cherry-picking over k8s patches). As such, we assume k3s's support lifecycle is identical to upstream K8s. The upstream K8s release and support lifecycle is documented [here](https://kubernetes.io/releases/patch-releases/#support-period).
 > +
-> +## Package Removal Process
-> +
+> +In short, a new Kubernetes version is released roughly every 4 months and each release is supported for a little over 1 year.
 
-I think it's worth linking the upstream EOL page (https://endoflife.date/kubernetes) and mentioning that we can consult that.
-
-Since we can link to that, I think it's nicer to avoid duplicating the table here, since it'll just get stale.
+I think a link to https://endoflife.date/kubernetes in this section would be helpful!

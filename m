@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ytmdesktop: init at 2.0.5
-Date: Thu, 06 Jun 2024 22:48:02 +0000
-Message-ID: <317309.rc1630359380@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jun 2024 22:48:20 +0000
+Message-ID: <317309.rc1630359640@nixpkgs.nixlore.dev>
 In-Reply-To: <317309.patch.7d429676efe6@nixpkgs.nixlore.dev>
 References: <317309@nixpkgs.nixlore.dev> <317309.patch.7d429676efe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317309#discussion_r1630359380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317309#discussion_r1630359640
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/yt/ytmdesktop/package.nix b/pkgs/by-name/yt/ytmdesktop/package.nix
 > @@ -0,0 +1,97 @@
-> [...]
-> +  stdenvNoCC,
-> +  zstd,
-> +}:
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "ytmdesktop";
-> +  version = "2.0.5";
-> +
-> +  meta = {
+> +{
+> +  lib,
+> +  asar,
+> +  binutils,
+> +  commandLineArgs ? "",
 
-Meta goes last in the derivation
+```suggestion
+```
+Rebuilding the derivation just to change that, is kinda wasteful

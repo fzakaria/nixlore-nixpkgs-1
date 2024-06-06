@@ -1,64 +1,49 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grafana-alloy: init at 1.1.1
-Date: Thu, 06 Jun 2024 18:25:54 +0000
-Message-ID: <317741.rc1630020484@nixpkgs.nixlore.dev>
-In-Reply-To: <317741.patch.255eb15db319@nixpkgs.nixlore.dev>
-References: <317741@nixpkgs.nixlore.dev> <317741.patch.255eb15db319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
+Date: Thu, 06 Jun 2024 18:32:32 +0000
+Message-ID: <317805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317741#discussion_r1630020484
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +
-> +  tags = [
-> +    "nonetwork" # disable network tests
-> +    "nodocker" # disable docker tests
-> +    "netgo"
-> +    "builtinassets"
-> +    "promtail_journal_enabled"
-> +  ];
+## Description of changes
+Implements leftwm-theme and leftwm-config. Based on #211955 , re-do of #317279 !
+Due to the original PR being about a year old, I've temporarily removed him from the maintainers meta for lightwm-theme & config. If he still has an interest in that'd be great! And if he doesn't, thanks for putting the original PR up!
 
-`nonetwork` and `nodocker` are test-only tags and should be moved to `checkFlags`, as they would otherwise show up in `alloy --version`:
+## Things done
 
-```shell
-# before:
-# result/bin/alloy --version
-alloy, version v1.1.1 (branch: v1.1.1, revision: v1.1.1)
-  build user:       nix
-  build date:       1980-01-01T00:00:00Z
-  go version:       go1.22.3
-  platform:         linux/amd64
-  tags:             nonetwork,nodocker,netgo,builtinassets,promtail_journal_enabled
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-# after:
-# result/bin/alloy --version
-alloy, version v1.1.1 (branch: v1.1.1, revision: v1.1.1)
-  build user:       nix
-  build date:       1980-01-01T00:00:00Z
-  go version:       go1.22.3
-  platform:         linux/amd64
-  tags:             netgo,builtinassets,promtail_journal_enabled
-```
+---
 
-```suggestion
-  tags = [
-    "netgo"
-    "builtinassets"
-    "promtail_journal_enabled"
-  ];
+Add a :+1: [reaction] to [pull requests you find important].
 
-  checkFlags = [
-    "-tags nonetwork" # disable network tests
-    "-tags nodocker" # disable docker tests
-  ];
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-`nonetwork` and `nodocker` looks mostly like a leftover from `grafana-agent` tbh.
-The checkPhase runs with and without those flags successfully and don't /actually/ require network nor docker (yet?).
-But since upstream has them in their CI as well, and they don't do harm, we should probably just keep them.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317805
+base-commit: 6a55e4c26a10a84564dc96733bf3cfc467faa3b7

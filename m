@@ -1,36 +1,32 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/switch-to-configuration: add a note for future modifications
-Date: Thu, 06 Jun 2024 03:26:57 +0000
-Message-ID: <317623.patch.0144b6a270f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/perlless: fix perl showing up!
+Date: Thu, 06 Jun 2024 03:26:58 +0000
+Message-ID: <317623.patch.6f1f3c810dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <317623@nixpkgs.nixlore.dev>
 References: <317623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317623/commits/0144b6a270f25097d0db2f2b773de1d8862eafea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317623/commits/6f1f3c810dc147ae3dfa07265f3ed6e27b2c3ff0
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any future behavioral modifications to switch-to-configuration should
-also be made to switch-to-configuration-ng. Leave a note at the top of
-the script to ensure people don't forget.
+The install-grub script is perl, so the perlless profile should disable
+it by default.
 ---
- nixos/modules/system/activation/switch-to-configuration.pl | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/profiles/perlless.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index cabc1dcc2d65..4beca4f0a42a 100755
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -1,5 +1,10 @@
- #! @perl@/bin/perl
+diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+index f75c2f558b94..6257589ef9eb 100644
+--- a/nixos/modules/profiles/perlless.nix
++++ b/nixos/modules/profiles/perlless.nix
+@@ -23,6 +23,7 @@
+   programs.less.lessopen = lib.mkDefault null;
+   programs.command-not-found.enable = lib.mkDefault false;
+   boot.enableContainers = lib.mkDefault false;
++  boot.loader.grub.enable = lib.mkDefault false;
+   environment.defaultPackages = lib.mkDefault [ ];
+   documentation.info.enable = lib.mkDefault false;
  
-+# NOTE: This script has an alternative implementation at
-+# <nixpkgs/pkgs/by-name/sw/switch-to-configuration-ng>. Any behavioral
-+# modifications to this script should also be made to that implementation.
-+
-+
- # Issue #166838 uncovered a situation in which a configuration not suitable
- # for the target architecture caused a cryptic error message instead of
- # a clean failure. Due to this mismatch, the perl interpreter in the shebang

@@ -1,65 +1,43 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tpm2-tss: remove shadow dependency
-Date: Thu, 06 Jun 2024 05:29:00 +0000
-Message-ID: <317651.patch.c1b197dd5c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] procps: use systemdLibs instead of full systemd
+Date: Thu, 06 Jun 2024 05:29:01 +0000
+Message-ID: <317651.patch.ab8001f387a6@nixpkgs.nixlore.dev>
 In-Reply-To: <317651@nixpkgs.nixlore.dev>
 References: <317651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317651/commits/c1b197dd5c92ffd2590917b3a87fd527b25252b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317651/commits/ab8001f387a6ff416d2f685666e5eadd54d1e3e4
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes pkgsLinux.tpm2-tss build on macOS since shadow package is
-Linux-specific.
+Fixes build on Darwin.
 ---
- .../libraries/tpm2-tss/default.nix            | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/procps-ng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index 354ab06d26b2..7d98ed89ce92 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, lib, fetchFromGitHub
-+{ stdenv, lib, fetchFromGitHub, runCommand
- , autoreconfHook, autoconf-archive, pkg-config, doxygen, perl
- , openssl, json_c, curl, libgcrypt
- , cmocka, uthash, ibm-sw-tpm2, iproute2, procps, which
--, shadow, libuuid
-+, libuuid
- }:
- let
-   # Avoid a circular dependency on Linux systems (systemd depends on tpm2-tss,
-@@ -11,6 +11,20 @@ let
-   # might not support the withSystemd option.
-   procpsWithoutSystemd = procps.override { withSystemd = false; };
-   procps_pkg = if stdenv.isLinux then procpsWithoutSystemd else procps;
-+
-+  # Configure script expects tools from shadow but we are not actually using
-+  # them. Instead of patching the build scripts, just add fake executables
-+  # to native build inputs. These would fail the build if called from both POSIX
-+  # shell and via native exec system call (albeit for different reasons).
-+  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/configure.ac#L666-L675
-+  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/Makefile.am#L880-L898
-+  fakeShadow = runCommand "fake-shadow" { } ''
-+    mkdir -p -- "$out"/bin
-+    for executable in "$out"/bin/{useradd,groupadd}; do
-+      printf '#!/bin/sh -\nexit 1' >"$executable"
-+      chmod +x -- "$executable"
-+    done
-+  '';
- in
+diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+index e4d245fdc7ce..41dcc7902d2a 100644
+--- a/pkgs/os-specific/linux/procps-ng/default.nix
++++ b/pkgs/os-specific/linux/procps-ng/default.nix
+@@ -7,8 +7,8 @@
  
- stdenv.mkDerivation rec {
-@@ -28,7 +42,7 @@ stdenv.mkDerivation rec {
+   # `ps` with systemd support is able to properly report different
+   # attributes like unit name, so we want to have it on linux.
+-, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+-, systemd
++, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs
++, systemdLibs
  
-   nativeBuildInputs = [
-     autoreconfHook autoconf-archive pkg-config doxygen perl
--    shadow
-+    fakeShadow
+   # procps is mostly Linux-only. Most commands require a running Linux
+   # system (or very similar like that found in Cygwin). The one
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
    ];
  
-   buildInputs = [
+   buildInputs = [ ncurses ]
+-    ++ lib.optional withSystemd systemd;
++    ++ lib.optional withSystemd systemdLibs;
+   nativeBuildInputs = [ pkg-config ];
+ 
+   makeFlags = [ "usrbin_execdir=$(out)/bin" ]

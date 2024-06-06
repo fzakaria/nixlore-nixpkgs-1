@@ -1,27 +1,15 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: fix wayland option
-Date: Thu, 06 Jun 2024 15:22:47 +0000
-Message-ID: <317457.rc1629747292@nixpkgs.nixlore.dev>
-In-Reply-To: <317457.rc1628740043@nixpkgs.nixlore.dev>
-References: <317457@nixpkgs.nixlore.dev> <317457.rc1628740043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] {yubioath-flutter, flet-client-flutter, fluffychat}: pin to flutter 3.19
+Date: Thu, 06 Jun 2024 16:13:02 +0000
+Message-ID: <317531.merged.1717690382@nixpkgs.nixlore.dev>
+In-Reply-To: <317531@nixpkgs.nixlore.dev>
+References: <317531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317457#discussion_r1629747292
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317531
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
-> @@ -8,6 +8,13 @@ in {
-> [...]
->      services.espanso = {
->        enable = mkEnableOption "Espanso";
-> +      wayland = mkOption {
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Use the Wayland compatible espanso package
-> +        '';
-
-The module already uses this option and is currently broken because of it. I could have also removed the `mkIf` and we could allow people to set the wayland package manually, but there is a growing convention across other packages to support the wayland option.
+Merged into release-24.05 as c532fb15751edb2156bc81774c711a549f1d54dc.

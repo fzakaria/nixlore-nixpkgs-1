@@ -1,27 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zope-testbrowser: 6.0 -> 7.0
-Date: Thu, 06 Jun 2024 17:38:04 +0000
-Message-ID: <317276.rc1629967024@nixpkgs.nixlore.dev>
-In-Reply-To: <317276.patch.05e21c94d713@nixpkgs.nixlore.dev>
-References: <317276@nixpkgs.nixlore.dev> <317276.patch.05e21c94d713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: fix eval/build on i686
+Date: Thu, 06 Jun 2024 17:39:37 +0000
+Message-ID: <317091.c2153070067@nixpkgs.nixlore.dev>
+In-Reply-To: <317091@nixpkgs.nixlore.dev>
+References: <317091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317276#discussion_r1629967024
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317091#issuecomment-2153070067
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zope-testbrowser/default.nix b/pkgs/development/python-modules/zope-testbrowser/default.nix
-> @@ -20,14 +20,14 @@
->  
->  buildPythonPackage rec {
->    pname = "zope-testbrowser";
-> -  version = "6.0";
-> +  version = "7.0";
->  
->    format = "setuptools";
+Sorry I didn't get around to review this quickly. I had an issue trying to build some python dependency of the tests and didn't find the time to look into that yet.
 
-```suggestion
-  pyproject = true;
-```
+For now, we've disabled our only `i686-linux` VM test because of that.
+Nonetheless, your quick responses are much appreciated :heart:

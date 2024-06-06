@@ -1,129 +1,49 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AMS21" <AMS21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.26.0 -> 1.28.0
-Date: Thu, 06 Jun 2024 09:11:52 +0000
-Message-ID: <317690.c2151794059@nixpkgs.nixlore.dev>
-In-Reply-To: <317690@nixpkgs.nixlore.dev>
-References: <317690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_18: 18.1.6 -> 18.1.7
+Date: Thu, 06 Jun 2024 09:12:23 +0000
+Message-ID: <317695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317690#issuecomment-2151794059
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317695
+X-GitHub-Login: AMS21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  94 packages failed to build:
+Updating LLVM to the latest version.
 
-- aba
-- catppuccin-cursors
-- catppuccin-cursors.frappeBlue
-- catppuccin-cursors.frappeDark
-- catppuccin-cursors.frappeFlamingo
-- catppuccin-cursors.frappeGreen
-- catppuccin-cursors.frappeLavender
-- catppuccin-cursors.frappeLight
-- catppuccin-cursors.frappeMaroon
-- catppuccin-cursors.frappeMauve
-- catppuccin-cursors.frappePeach
-- catppuccin-cursors.frappePink
-- catppuccin-cursors.frappeRed
-- catppuccin-cursors.frappeRosewater
-- catppuccin-cursors.frappeSapphire
-- catppuccin-cursors.frappeSky
-- catppuccin-cursors.frappeTeal
-- catppuccin-cursors.frappeYellow
-- catppuccin-cursors.latteBlue
-- catppuccin-cursors.latteDark
-- catppuccin-cursors.latteFlamingo
-- catppuccin-cursors.latteGreen
-- catppuccin-cursors.latteLavender
-- catppuccin-cursors.latteLight
-- catppuccin-cursors.latteMaroon
-- catppuccin-cursors.latteMauve
-- catppuccin-cursors.lattePeach
-- catppuccin-cursors.lattePink
-- catppuccin-cursors.latteRed
-- catppuccin-cursors.latteRosewater
-- catppuccin-cursors.latteSapphire
-- catppuccin-cursors.latteSky
-- catppuccin-cursors.latteTeal
-- catppuccin-cursors.latteYellow
-- catppuccin-cursors.macchiatoBlue
-- catppuccin-cursors.macchiatoDark
-- catppuccin-cursors.macchiatoFlamingo
-- catppuccin-cursors.macchiatoGreen
-- catppuccin-cursors.macchiatoLavender
-- catppuccin-cursors.macchiatoLight
-- catppuccin-cursors.macchiatoMaroon
-- catppuccin-cursors.macchiatoMauve
-- catppuccin-cursors.macchiatoPeach
-- catppuccin-cursors.macchiatoPink
-- catppuccin-cursors.macchiatoRed
-- catppuccin-cursors.macchiatoRosewater
-- catppuccin-cursors.macchiatoSapphire
-- catppuccin-cursors.macchiatoSky
-- catppuccin-cursors.macchiatoTeal
-- catppuccin-cursors.macchiatoYellow
-- catppuccin-cursors.mochaBlue
-- catppuccin-cursors.mochaDark
-- catppuccin-cursors.mochaFlamingo
-- catppuccin-cursors.mochaGreen
-- catppuccin-cursors.mochaLavender
-- catppuccin-cursors.mochaLight
-- catppuccin-cursors.mochaMaroon
-- catppuccin-cursors.mochaMauve
-- catppuccin-cursors.mochaPeach
-- catppuccin-cursors.mochaPink
-- catppuccin-cursors.mochaRed
-- catppuccin-cursors.mochaRosewater
-- catppuccin-cursors.mochaSapphire
-- catppuccin-cursors.mochaSky
-- catppuccin-cursors.mochaTeal
-- catppuccin-cursors.mochaYellow
-- catppuccin-sddm
-- celeste
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-panel
-- cosmic-randr
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-store
-- cosmic-term
-- dogdns
-- dogdns.man
-- find-billy
-- just
-- just.doc
-- just.man
-- kabeljau
-- ssh-openpgp-auth
-- sshd-openpgp-auth
-```
-error: builder for '/nix/store/alxx0zy0zwsc5plm4zjcka297y1wn9ji-just-1.28.0.drv' failed with exit code 101;
-       last 10 log lines:
-       > called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-       >
-       >
-       > failures:
-       >     backticks::trailing_newlines_are_stripped
-       >     completions::bash
-       >
-       > test result: FAILED. 708 passed; 2 failed; 7 ignored; 0 measured; 10 filtered out; finished in 0.20s
-       >
-       > error: test failed, to rerun pass `--test integration`
+## Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317695
+base-commit: e319c6190493fab78072d35bd224109ddbee0339

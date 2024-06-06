@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mdformat-mkdocs: 2.0.11 -> 2.1.0
-Date: Thu, 06 Jun 2024 10:41:01 +0000
-Message-ID: <317709.patch.acf3038897f6@nixpkgs.nixlore.dev>
-In-Reply-To: <317709@nixpkgs.nixlore.dev>
-References: <317709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.langcodes: 3.3.0 -> 3.4.0
+Date: Thu, 06 Jun 2024 10:42:01 +0000
+Message-ID: <317702.c2151963228@nixpkgs.nixlore.dev>
+In-Reply-To: <317702@nixpkgs.nixlore.dev>
+References: <317702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317709/commits/acf3038897f6458fa19a7f7845b9d9a4a76f10ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317702#issuecomment-2151963228
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mdformat-mkdocs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm not quite sure about the meaning of this line:
+> 
+> ```nix
+> disabled = pythonOlder "3.8";
+> ```
+> 
+> If >= 3.11 is available, is this line meaningful?
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index f3b06888b6cb..f787faacd2c9 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "mdformat-mkdocs";
--  version = "2.0.11";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "KyleKing";
-     repo = "mdformat-mkdocs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wx95Lsqgi7fM/1s6fSHxXOs396mIR9S9yCRebC2VFpI=";
-+    hash = "sha256-vJdkPNUW7d+H6hEgsAV7L0dV09+mq0Nvzih8aKoU8F8=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+I am not quite sure why `disabled = pythonOlder "3.8";` is added. i think we just try to match what is listed in the `pyproject.toml` as the python lower bound even if that python version is no longer in nixpkgs. some people add it and some don't.

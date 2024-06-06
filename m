@@ -1,27 +1,27 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] leftwm-theme: init at 0.1.2, leftwm-config: init at a9f2f21ece3a01d6c36610295ae3163644d3f99e
-Date: Thu, 06 Jun 2024 18:09:12 +0000
-Message-ID: <317279.rc1630003395@nixpkgs.nixlore.dev>
-In-Reply-To: <317279.rc1629815351@nixpkgs.nixlore.dev>
-References: <317279@nixpkgs.nixlore.dev> <317279.rc1629815351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dewduct: init at 0.2.3
+Date: Thu, 06 Jun 2024 18:10:26 +0000
+Message-ID: <317265.rc1630004675@nixpkgs.nixlore.dev>
+In-Reply-To: <317265.rc1628913553@nixpkgs.nixlore.dev>
+References: <317265@nixpkgs.nixlore.dev> <317265.rc1628913553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317279#discussion_r1630003395
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317265#discussion_r1630004675
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/leftwm-theme/package.nix b/pkgs/by-name/le/leftwm-theme/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/de/dewduct/package.nix b/pkgs/by-name/de/dewduct/package.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +  pname = "leftwm-theme";
-> +  version = "0.1.2";
+> +    ln -s ${finalAttrs.desktopItem}/share/applications $out/share/
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "leftwm";
-> +    repo = pname;
-> +    rev = "v" + version;
-> +    sha256 = "sha256-JCNpgdV4v0DzRmELAv+UwPAZ7O2V0KI4t8zirhhQshA";
+> +    runHook postInstall
+> +  '';
+> +
+> +  desktopItem = makeDesktopItem {
+> +    name = finalAttrs.pname;
+> +    exec = finalAttrs.pname;
 
-Ah, old notation mistake! On it
+Thanks for this :slightly_smiling_face:

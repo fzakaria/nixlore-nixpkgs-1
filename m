@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2023.Q4.2 -> 2024.Q2.1
-Date: Wed, 05 Jun 2024 20:37:14 +0000
-Message-ID: <298096.merged.1717619834@nixpkgs.nixlore.dev>
-In-Reply-To: <298096@nixpkgs.nixlore.dev>
-References: <298096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint-lsp: init at 2.0.0
+Date: Thu, 06 Jun 2024 11:58:22 +0000
+Message-ID: <298407.c2152221376@nixpkgs.nixlore.dev>
+In-Reply-To: <298407@nixpkgs.nixlore.dev>
+References: <298407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298096
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298407#issuecomment-2152221376
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21e4b430284e92b4919185d25c47b9eac2846f33.
+> Depends on #290715 (I copied over the commits for now).
+
+That got merged, please rebase

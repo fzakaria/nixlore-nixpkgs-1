@@ -1,16 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Cinnamon updates 2024-06-06
-Date: Thu, 06 Jun 2024 14:56:44 +0000
-Message-ID: <317770.c2152750404@nixpkgs.nixlore.dev>
-In-Reply-To: <317770@nixpkgs.nixlore.dev>
-References: <317770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox guest module: `draganddrop` became `dragAndDrop`
+Date: Thu, 06 Jun 2024 14:59:51 +0000
+Message-ID: <317756.rc1629713005@nixpkgs.nixlore.dev>
+In-Reply-To: <317756.rc1629685058@nixpkgs.nixlore.dev>
+References: <317756@nixpkgs.nixlore.dev> <317756.rc1629685058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317770#issuecomment-2152750404
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317756#discussion_r1629713005
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test cinnamon
-@ofborg build timeshift
+> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+> @@ -32,6 +32,12 @@ let
+>  in
+>  {
+>    ###### interface
+> +  imports = [
+> +    (mkRenamedOptionModule
+> +      [ "virtualisation" "virtualbox" "guest" "draganddrop" ]
+> +      [ "virtualisation" "virtualbox" "guest" "dragAndDrop" ]
+> +    )
+
+why did you change this? `nixpkgs-fmt` was happy with it, and having the old and new options aligned seems easier to read.

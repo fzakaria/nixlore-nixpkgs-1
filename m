@@ -1,23 +1,46 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "jonas-w" <jonas-w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Document all supported builder flags in manpage
-Date: Thu, 06 Jun 2024 09:56:16 +0000
-Message-ID: <316301.rc1629179065@nixpkgs.nixlore.dev>
-In-Reply-To: <316301.rc1625301192@nixpkgs.nixlore.dev>
-References: <316301@nixpkgs.nixlore.dev> <316301.rc1625301192@nixpkgs.nixlore.dev>
+Subject: Re: Unable to add / run packages with pixi
+Date: Thu, 06 Jun 2024 10:42:06 +0000
+Message-ID: <316443.c2151963505@nixpkgs.nixlore.dev>
+In-Reply-To: <316443@nixpkgs.nixlore.dev>
+References: <316443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316301#discussion_r1629179065
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316443#issuecomment-2151963505
+X-GitHub-Login: jonas-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-> @@ -390,18 +401,34 @@ even if the current NixOS systems uses flakes.
->  .Pp
->  In addition,
->  .Nm
-> -accepts various Nix-related flags, including
-> +accepts following builder flags:
+> It seems to me that pixi requires a similar workflow as conda with nix, therefore expecting an FHS user environment created with a pixi-shell command (or similar, since it's a bit confusing). Inside this environment, it should be possible to add / execute packages.
 
-I have addressed and added flake-related options in new commit.
+Yes, correct. I just solved this by first creating a nix FHS shell, with the following `flake.nix`:
+```nix
+{
+  description = "pixi env";
+  inputs = {
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+  outputs =
+    { flake-utils, nixpkgs, ... }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+        fhs = pkgs.buildFHSUserEnv {
+          name = "pixi-env";
+
+          targetPkgs = _: [ pkgs.pixi ];
+        };
+      in
+      {
+        devShell = fhs.env;
+      }
+    );
+}
+```
+
+Drop this in your python project, and then execute `nix develop`. (You'll need flake support activated)
+This is the same way I use conda/micromamba.
+
+I also have not that much experience with NixOS, but I don't think that this can be solved in the pixi package itself.

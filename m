@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apkinspector: 1.2.3 -> 1.2.4
-Date: Thu, 06 Jun 2024 17:32:00 +0000
-Message-ID: <317671.merged.1717695120@nixpkgs.nixlore.dev>
-In-Reply-To: <317671@nixpkgs.nixlore.dev>
-References: <317671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyssa: init at 0-unstable-2024-06-01
+Date: Thu, 06 Jun 2024 17:32:08 +0000
+Message-ID: <317793.c2153057556@nixpkgs.nixlore.dev>
+In-Reply-To: <317793@nixpkgs.nixlore.dev>
+References: <317793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317671
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317793#issuecomment-2153057556
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77d6f9fc5852db018b3dfc4f001a4d95ef3ef5e2.
+Getting this output, it seems there is something missing, but I can't seem to find out what...
+```
+*** buffer overflow detected ***: terminated
+fish: Job 1, 'bash -c result/bin/lyssa' terminated by signal SIGABRT (Abort)
+```

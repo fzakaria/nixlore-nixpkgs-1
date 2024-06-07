@@ -1,17 +1,22 @@
-From: "jonochang" <jonochang@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackql: 0.5.643 -> 0.5.652
-Date: Fri, 07 Jun 2024 02:29:15 +0000
-Message-ID: <317784.r2103515310@nixpkgs.nixlore.dev>
-In-Reply-To: <317784@nixpkgs.nixlore.dev>
-References: <317784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
+Date: Fri, 07 Jun 2024 02:31:28 +0000
+Message-ID: <317772.rc1630550475@nixpkgs.nixlore.dev>
+In-Reply-To: <317772.patch.d2adfad3bdb6@nixpkgs.nixlore.dev>
+References: <317772@nixpkgs.nixlore.dev> <317772.patch.d2adfad3bdb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317784#pullrequestreview-2103515310
-X-GitHub-Login: jonochang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630550475
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+> @@ -55,6 +56,7 @@
+>  let
+>    release-lib = import ./release-lib.nix {
+>      inherit supportedSystems scrubJobs nixpkgsArgs;
+> +    packageSet = nixpkgs.legacyPackages.${system};
 
-Reviewed-by: jonochang <jonochang@users.noreply.github.com>
+This intermediate commit is not correct because of this (which you're undoing again in the next commit).

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] libxmi: fix darwin build
-Date: Fri, 07 Jun 2024 19:08:07 +0000
-Message-ID: <317912.merged.1717787287@nixpkgs.nixlore.dev>
-In-Reply-To: <317912@nixpkgs.nixlore.dev>
-References: <317912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfmvoice: 0-unstable-2024-05-30 -> 0-unstable-2024-06-06
+Date: Fri, 07 Jun 2024 19:09:04 +0000
+Message-ID: <317908.r2105212492@nixpkgs.nixlore.dev>
+In-Reply-To: <317908@nixpkgs.nixlore.dev>
+References: <317908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317908#pullrequestreview-2105212492
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 851e9e53e794317dbd7c92077c07d2b34984d1b2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

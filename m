@@ -1,30 +1,19 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lrcget: init at 0.4.0
-Date: Fri, 07 Jun 2024 19:23:23 +0000
-Message-ID: <318068.rc1631607338@nixpkgs.nixlore.dev>
-In-Reply-To: <318068.rc1631604423@nixpkgs.nixlore.dev>
-References: <318068@nixpkgs.nixlore.dev> <318068.rc1631604423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: update to unstable 4.0.8 to fix tests on aarch64
+Date: Fri, 07 Jun 2024 19:25:43 +0000
+Message-ID: <318070.c2155394260@nixpkgs.nixlore.dev>
+In-Reply-To: <318070@nixpkgs.nixlore.dev>
+References: <318070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#discussion_r1631607338
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318070#issuecomment-2155394260
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +    # packageJSON = ./package.json;
-> +    postBuild = ''
-> +      cp -r dist/ $out
-> +    '';
-> +  };
-> +in
-> +rustPlatform.buildRustPackage rec {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-because i've referred to `meta.description` in:
-https://github.com/NixOS/nixpkgs/pull/318068/files#diff-6bf7fa407f2247d7cc22d3d04be98921b759885fe3021e2bf5ead3abbf75aa5eR85
+Result of `nixpkgs-review pr 318070` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-which is declared in the same (block)
+EDIT: Nothing to build, since it doesn't change `x86_64-linux`

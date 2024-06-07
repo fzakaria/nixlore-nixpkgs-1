@@ -1,120 +1,50 @@
-From: "James Robinson" <james.robinson@raspberrypi.org>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brickstore: init at 0-unstable-2024-05-02
-Date: Fri, 07 Jun 2024 13:27:34 +0000
-Message-ID: <318006.patch.031bbe1dbb1b@nixpkgs.nixlore.dev>
-In-Reply-To: <318006@nixpkgs.nixlore.dev>
-References: <318006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.mathcomp-analysis:_1.0.0_=E2=86=92_1.1.?= =?utf-8?q?0?=
+Date: Fri, 07 Jun 2024 13:29:32 +0000
+Message-ID: <318007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318006/commits/031bbe1dbb1b6218d21867a7479821aeb7c63972
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318007
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing redundant comments
+## Description of changes
 
-(cherry picked from commit 73616685c5cc3209b38fe86f40cda03249415b07)
+https://raw.githubusercontent.com/math-comp/analysis/1.1.0/CHANGELOG.md
+Tested there: https://github.com/coq-community/coq-nix-toolbox/pull/222
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/br/brickstore/package.nix | 92 ++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/br/brickstore/package.nix
 
-diff --git a/pkgs/by-name/br/brickstore/package.nix b/pkgs/by-name/br/brickstore/package.nix
-new file mode 100644
-index 000000000000..03d3dd06c6c5
---- /dev/null
-+++ b/pkgs/by-name/br/brickstore/package.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  stdenv,
-+  qt6,
-+  libsForQt5,
-+  fetchFromGitHub,
-+  gst_all_1,
-+  cmake,
-+  libglvnd,
-+  tbb,
-+  ninja,
-+  pkg-config,
-+}:
-+let
-+  inherit (libsForQt5) qcoro;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "brickstore";
-+  version = "0-unstable-2024-05-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "rgriebl";
-+    repo = "brickstore";
-+    rev = "v2024.5.2";
-+    hash = "sha256-Bu9oNbZm3lx/CfYAReHyWe/kW+kaefDWeBtWLHOCORU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    libglvnd
-+    ninja
-+    pkg-config
-+    qcoro
-+    qt6.qtdoc
-+    qt6.qtdeclarative
-+    qt6.qtimageformats
-+    qt6.qtmultimedia
-+    qt6.qtquick3d
-+    qt6.qtquicktimeline
-+    qt6.qtshadertools
-+    qt6.qttools
-+    qt6.qtwayland
-+    qt6.wrapQtAppsHook
-+    tbb
-+  ];
-+
-+  preConfigure = ''
-+    sed -i '/^)$/d' cmake/BuildQCoro.cmake
-+
-+    substituteInPlace cmake/BuildQCoro.cmake \
-+      --replace-fail 'FetchContent_Declare(' ' ' \
-+      --replace-fail '    qcoro' ' ' \
-+      --replace-fail '    GIT_REPOSITORY https://github.com/danvratil/qcoro.git' ' ' \
-+      --replace-fail '    GIT_TAG        v''${QCORO_VERSION}' ' ' \
-+      --replace-fail 'FetchContent_GetProperties(qcoro)' ' ' \
-+      --replace-fail 'FetchContent_Populate(qcoro)' ' ' \
-+      --replace-fail \
-+        'add_subdirectory(''${qcoro_SOURCE_DIR} ''${qcoro_BINARY_DIR} EXCLUDE_FROM_ALL)' \
-+        'add_subdirectory(${qcoro.src} ${qcoro}bin/qcoro)'
-+  '';
-+
-+  qtWrapperArgs = [
-+    ''
-+      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${
-+        lib.makeLibraryPath [
-+          gst_all_1.gstreamer
-+          gst_all_1.gst-plugins-base
-+          gst_all_1.gst-plugins-good
-+          gst_all_1.gst-plugins-bad
-+          gst_all_1.gst-plugins-ugly
-+          gst_all_1.gst-libav
-+        ]
-+      }
-+    ''
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/rgriebl/brickstore/blob/main/CHANGELOG.md";
-+    description = "BrickLink offline management tool";
-+    homepage = "https://www.brickstore.dev/";
-+    license = lib.licenses.gpl3Plus;
-+    longDescription = ''
-+      BrickStore is a BrickLink offline management tool.
-+      It is multi-platform (Windows, macOS and Linux as well as iOS and Android),
-+      multilingual (currently English, German, Spanish, Swedish and French), fast and stable.
-+    '';
-+    maintainers = with lib.maintainers; [ legojames ];
-+    mainProgram = "brickstore";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318007
+base-commit: de986200b9cb45d2210d7b760ec31a317d20933c

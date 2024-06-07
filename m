@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.89.1 -> 1.90.0
-Date: Fri, 07 Jun 2024 13:22:59 +0000
-Message-ID: <317569.merged.1717766579@nixpkgs.nixlore.dev>
-In-Reply-To: <317569@nixpkgs.nixlore.dev>
-References: <317569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] brickstore: init at 0-unstable-2024-05-02
+Date: Fri, 07 Jun 2024 13:27:32 +0000
+Message-ID: <318006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317569
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318006
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4236961145e11031b0d14bfc16dd97e3d6741072.
+Bot-based backport to `release-24.05`, triggered by a label in #309937.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318006
+base-commit: 4984dd33b2b489065500233eae7defc4659c3c59

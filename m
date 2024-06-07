@@ -1,50 +1,127 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] modrinth-app: use `pnpm.fetchDeps`
-Date: Fri, 07 Jun 2024 22:39:28 +0000
-Message-ID: <318117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] modrinth-app: use `pnpm.fetchDeps`
+Date: Fri, 07 Jun 2024 22:39:29 +0000
+Message-ID: <318117.patch.d18da92d0093@nixpkgs.nixlore.dev>
+In-Reply-To: <318117@nixpkgs.nixlore.dev>
+References: <318117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318117/commits/d18da92d00931fe82823049ea11916474f5175e2
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adopts the new tooling from #290715
-Follows advice from #312345
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mo/modrinth-app-unwrapped/package.nix     | 64 +++----------------
+ 1 file changed, 9 insertions(+), 55 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318117
-base-commit: 4f74d5e6d413b9599f90f91771fb58bb757d3663
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+index 7814ec363dce..de85c96eb5a4 100644
+--- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
++++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+@@ -1,27 +1,23 @@
+ {
+   lib,
+   stdenv,
+-  stdenvNoCC,
+   fetchFromGitHub,
+   rustPlatform,
+   buildGoModule,
+   nix-update-script,
+   modrinth-app-unwrapped,
+-  cacert,
+   cargo-tauri,
+   desktop-file-utils,
+   esbuild,
+   darwin,
+-  jq,
+   libsoup,
+-  moreutils,
+-  pnpm_8,
+   nodejs,
+   openssl,
+   pkg-config,
++  pnpm_8,
+   webkitgtk,
+ }:
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "modrinth-app-unwrapped";
+   version = "0.7.1";
+ 
+@@ -39,47 +35,18 @@ rustPlatform.buildRustPackage {
+     };
+   };
+ 
+-  pnpm-deps = stdenvNoCC.mkDerivation (finalAttrs: {
+-    pname = "${modrinth-app-unwrapped.pname}-pnpm-deps";
+-    inherit (modrinth-app-unwrapped) version src;
+-    sourceRoot = "${finalAttrs.src.name}/theseus_gui";
+-
+-    dontConfigure = true;
+-    dontBuild = true;
+-    doCheck = false;
+-
+-    nativeBuildInputs = [
+-      cacert
+-      jq
+-      moreutils
+-      pnpm_8
+-    ];
+-
+-    # https://github.com/NixOS/nixpkgs/blob/763e59ffedb5c25774387bf99bc725df5df82d10/pkgs/applications/misc/pot/default.nix#L56
+-    installPhase = ''
+-      export HOME=$(mktemp -d)
+-
+-      pnpm config set store-dir "$out"
+-      pnpm install --frozen-lockfile --ignore-script --force
+-
+-      # remove timestamp and sort json files
+-      rm -rf "$out"/v3/tmp
+-      for f in $(find "$out" -name "*.json"); do
+-        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
+-        jq --sort-keys . "$f" | sponge "$f"
+-      done
+-    '';
+-
+-    dontFixup = true;
+-    outputHashMode = "recursive";
+-    outputHash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
+-  });
++  pnpmDeps = pnpm_8.fetchDeps {
++    inherit pname version src;
++    sourceRoot = "${src.name}/theseus_gui";
++    hash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
++  };
++  pnpmRoot = "theseus_gui";
+ 
+   nativeBuildInputs = [
+     cargo-tauri
+     desktop-file-utils
+-    pnpm_8
+     nodejs
++    pnpm_8.configHook
+     pkg-config
+   ];
+ 
+@@ -124,19 +91,6 @@ rustPlatform.buildRustPackage {
+     );
+   };
+ 
+-  postPatch = ''
+-    export HOME=$(mktemp -d)
+-    export STORE_PATH=$(mktemp -d)
+-
+-    pushd theseus_gui
+-    cp -rT ${modrinth-app-unwrapped.pnpm-deps} "$STORE_PATH"
+-    chmod -R +w "$STORE_PATH"
+-
+-    pnpm config set store-dir "$STORE_PATH"
+-    pnpm install --offline --frozen-lockfile --ignore-script
+-    popd
+-  '';
+-
+   buildPhase = ''
+     runHook preBuild
+ 

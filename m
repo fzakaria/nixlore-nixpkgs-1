@@ -1,27 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbox-reorder-rack: init at 1.0.0
-Date: Thu, 06 Jun 2024 07:47:51 +0000
-Message-ID: <311657.rc1628944537@nixpkgs.nixlore.dev>
-In-Reply-To: <311657.rc1627955696@nixpkgs.nixlore.dev>
-References: <311657@nixpkgs.nixlore.dev> <311657.rc1627955696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-multiversion: init at version 0.2.4
+Date: Fri, 07 Jun 2024 09:49:52 +0000
+Message-ID: <311589.rc1630959553@nixpkgs.nixlore.dev>
+In-Reply-To: <311589.rc1623658433@nixpkgs.nixlore.dev>
+References: <311589@nixpkgs.nixlore.dev> <311589.rc1623658433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311657#discussion_r1628944537
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311589#discussion_r1630959553
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netbox-reorder-rack/default.nix b/pkgs/development/python-modules/netbox-reorder-rack/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/sphinx-multiversion/default.nix b/pkgs/development/python-modules/sphinx-multiversion/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
+> +, sphinx
+> +, unittestCheckHook
+> +}:
 > +
-> +  checkInputs = [ netbox ];
+> +buildPythonPackage rec {
+> +  pname = "sphinx-multiversion";
+> +  version = "0.2.4";
 > +
-> +  preFixup = ''
-> +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-> +  '';
-> +
-> +  dontUsePythonImportsCheck = python.pythonVersion != netbox.pythonVersion;
 
-NetBox itself is a python "application", so it's only built for one version of Python, in my opinion it doesn't make much sense to build it multiple times.
+I can specify the format. I can't use `pyproject` because the project doesn't actually specify build in it.

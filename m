@@ -1,27 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 02:02:47 +0000
-Message-ID: <317772.rc1630528930@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.patch.d2adfad3bdb6@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.patch.d2adfad3bdb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: upgrade .net 9 to preview 4
+Date: Fri, 07 Jun 2024 02:04:45 +0000
+Message-ID: <317856.c2153722895@nixpkgs.nixlore.dev>
+In-Reply-To: <317856@nixpkgs.nixlore.dev>
+References: <317856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630528930
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317856#issuecomment-2153722895
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -8,7 +8,16 @@
-> [...]
-> +  outPath = (import ../../lib).cleanSource ../..;
-> +  revCount = 1234;
-> +  shortRev = "abcdef";
-> +  revision = "0000000000000000000000000000000000000000";
-> +  legacyPackages.${system} = import ../.. {
-> +    inherit system;
-> +  };
-> +}
+Result of `nixpkgs-review pr 317856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This change doesn't seem to be necessary anymore (I see you used it only for an intermediate commit)
+  15 packages built:
+
+- dotnetCorePackages.aspnetcore_9_0
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.artifacts
+- dotnetCorePackages.dotnet_8.sdk.packages
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.artifacts
+- dotnetCorePackages.dotnet_9.sdk.packages
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.runtime_9_0
+- dotnetCorePackages.sdk_9_0 (dotnetCorePackages.sdk_9_0_1xx)

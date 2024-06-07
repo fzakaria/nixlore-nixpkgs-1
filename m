@@ -1,17 +1,16 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: fix plugins dir not apply correctly.
-Date: Thu, 06 Jun 2024 21:03:26 +0000
-Message-ID: <316337.c2153404706@nixpkgs.nixlore.dev>
-In-Reply-To: <316337@nixpkgs.nixlore.dev>
-References: <316337@nixpkgs.nixlore.dev>
+Subject: Re: Package request: 2ship2harkinian
+Date: Fri, 07 Jun 2024 02:45:28 +0000
+Message-ID: <316326.c2153751204@nixpkgs.nixlore.dev>
+In-Reply-To: <316326@nixpkgs.nixlore.dev>
+References: <316326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316337#issuecomment-2153404706
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2153751204
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the issue for me as well on 24.11
-
-Thanks a lot @VergeDX 😄
+2ship doesn't segfault when built with  `hardeningEnable = [ "pie" ];` :satisfied:
+Please test https://github.com/NixOS/nixpkgs/pull/317889

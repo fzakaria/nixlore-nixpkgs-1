@@ -1,51 +1,93 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.grad-cam: 1.5.0 -> 1.5.2
-Date: Fri, 07 Jun 2024 08:28:54 +0000
-Message-ID: <317960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.grad-cam: 1.5.0 -> 1.5.2
+Date: Fri, 07 Jun 2024 08:28:55 +0000
+Message-ID: <317960.patch.8de8190ee783@nixpkgs.nixlore.dev>
+In-Reply-To: <317960@nixpkgs.nixlore.dev>
+References: <317960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317960/commits/8de8190ee7836666e0eb338bad7f7cb0057f0342
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix build of grad-cam.
-
-cc @bcdarwin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/grad-cam/default.nix       | 29 +++++++++++++------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317960
-base-commit: ec6dd23a30fc2f764622a2d259c0c8f42415ce4b
+diff --git a/pkgs/development/python-modules/grad-cam/default.nix b/pkgs/development/python-modules/grad-cam/default.nix
+index b069f3300164..261f636fb319 100644
+--- a/pkgs/development/python-modules/grad-cam/default.nix
++++ b/pkgs/development/python-modules/grad-cam/default.nix
+@@ -1,14 +1,15 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+   pythonOlder,
++  fetchPypi,
++  pythonRelaxDepsHook,
++  setuptools,
+   matplotlib,
+   numpy,
+   opencv4,
+   pillow,
+   scikit-learn,
+-  setuptools,
+   torch,
+   torchvision,
+   ttach,
+@@ -17,14 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "grad-cam";
+-  version = "1.5.0";
++  version = "1.5.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-aw7Z/6/AMKH2PVBcOr8HxsmRDa6c3v8Xd4xa8HTiFGA=";
++    hash = "sha256-WhC3QjMDh4E8NnO8SyCtg9rFgDJkYP6/xdWNcTvlKFU=";
+   };
+ 
+   postPatch = ''
+@@ -32,9 +33,19 @@ buildPythonPackage rec {
+       --replace "opencv-python" "opencv"
+   '';
+ 
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "torchvision"
++  ];
++
++  build-system = [
++    setuptools
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     matplotlib
+     numpy
+     opencv4
+@@ -60,10 +71,10 @@ buildPythonPackage rec {
+     "pytorch_grad_cam.utils.model_targets"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Advanced AI explainability for computer vision.";
+     homepage = "https://jacobgil.github.io/pytorch-gradcam-book";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+ }

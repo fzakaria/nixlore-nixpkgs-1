@@ -1,29 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "opdavies" <opdavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensordict: disable flaky test
-Date: Fri, 07 Jun 2024 22:43:47 +0000
-Message-ID: <318111.c2155663109@nixpkgs.nixlore.dev>
-In-Reply-To: <318111@nixpkgs.nixlore.dev>
-References: <318111@nixpkgs.nixlore.dev>
+Subject: Package request: stimulus-language-server
+Date: Fri, 07 Jun 2024 22:54:45 +0000
+Message-ID: <318120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318111#issuecomment-2155663109
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318120
+X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318111` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  6 packages marked as broken and skipped:
+A language server for working with Stimulus.js.
 
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+**Metadata**
 
-  2 packages built:
+* homepage URL: https://www.npmjs.com/package/stimulus-language-server
+* source URL: https://github.com/marcoroth/stimulus-lsp
+* license: mit
+* platforms: unix, linux, darwin, ...
 
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318120

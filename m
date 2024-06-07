@@ -1,19 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron: 28.3.1 -> 28.3.3, 29.4.0 -> 29.4.2, 30.0.6 -> 30.1.1
-Date: Fri, 07 Jun 2024 22:32:47 +0000
-Message-ID: <317044.r2105466531@nixpkgs.nixlore.dev>
-In-Reply-To: <317044@nixpkgs.nixlore.dev>
-References: <317044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 9.1.4 -> 9.12.0
+Date: Fri, 07 Jun 2024 23:27:57 +0000
+Message-ID: <317052.c2155691908@nixpkgs.nixlore.dev>
+In-Reply-To: <317052@nixpkgs.nixlore.dev>
+References: <317052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317044#pullrequestreview-2105466531
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317052#issuecomment-2155691908
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 317052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, do you want to bump electron_30 to [30.1.0](https://github.com/electron/electron/releases/tag/v30.1.0) here as well?
+  1 package failed to build:
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+- mark

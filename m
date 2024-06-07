@@ -1,40 +1,44 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] just: genereate man pages and shell completions dynamically
-Date: Fri, 07 Jun 2024 13:36:53 +0000
-Message-ID: <318014.patch.4e0f7076f1d4@nixpkgs.nixlore.dev>
-In-Reply-To: <318014@nixpkgs.nixlore.dev>
-References: <318014@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Create yarnBuildHook and yarnConfigHook
+Date: Fri, 07 Jun 2024 13:37:17 +0000
+Message-ID: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318014/commits/4e0f7076f1d48c0458c4ecc1b41c104fe33ce73f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These assets are no longer present in the repository
+###### Motivation for this change
 
-(cherry picked from commit 669bc7294960d973f43dfee3e200ca06186aee29)
+Many packages that use `fetchYarnDeps` (104 according to `git grep`), need to run the commands introduced by these new hooks, or variants of them. Any project with a `yarn.lock` a contributor may wish to package, essentially will need to run some variant of these commands. It'd be better to share this functionality, document it, and hence expose it.
+
+Further more, as discussed with @yu-re-ka at https://github.com/NixOS/nixpkgs/issues/296856 , `mkYarnPackage` has issues, and should be replaced by hooks.
+
+Other people who may be interested in this:
+
+@SuperSandro2000 @lilyinstarlight @Scrumplex ( :heart: )
+
+###### Things done / TODO
+
+- [x] Fix TODOs in hooks.
+- [x] Documentation.
+- [x] Release notes.
+external source.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ju/just/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 1a24bd46d8fc..c598c2d1ed5a 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -56,6 +56,14 @@ rustPlatform.buildRustPackage rec {
-   postBuild = ''
-     cargo run --package generate-book
- 
-+    mkdir -p completions man
-+
-+    cargo run -- --man > man/just.1
-+
-+    for shell in bash fish zsh; do
-+        cargo run -- --completions $shell > completions/just.$shell
-+    done
-+
-     # No linkcheck in sandbox
-     echo 'optional = true' >> book/en/book.toml
-     mdbook build book/en
+GitHub: https://github.com/NixOS/nixpkgs/pull/318015
+base-commit: e691f848a29bb0e156f08450d7b2604971b91f92

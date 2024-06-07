@@ -1,23 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
+Subject: Re: [PATCH 0/2] proton-pass: init at 1.17.5
 Date: Fri, 07 Jun 2024 04:14:39 +0000
-Message-ID: <317772.rc1630625317@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
+Message-ID: <317829.rc1630625314@nixpkgs.nixlore.dev>
+In-Reply-To: <317829.rc1630249756@nixpkgs.nixlore.dev>
+References: <317829@nixpkgs.nixlore.dev> <317829.rc1630249756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630625317
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317829#discussion_r1630625314
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -33,7 +34,7 @@ let
->      systems
->      ;
->  
-> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+> diff --git a/pkgs/by-name/pr/proton-pass/package.nix b/pkgs/by-name/pr/proton-pass/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +      --inherit-argv0
+> +  '';
+> +
+> +  meta = {
+> +    description = "Desktop application for Proton Pass";
+> +    homepage = "https://proton.me/pass";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ ];
 
-It definitely doesn't fit into any "make pure" commit, because it's arguably the complete opposite of that, since it removes a hardcoded value and replacing it with something that could be different on everybody's system. So yeah if you don't mind, I think it really deserves its own commit.
+Hey, I am an avid user of ProtonPass myself, I can pick up the maintainance 🫡 `lib.maintainers.massimogengarelli`

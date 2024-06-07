@@ -1,40 +1,55 @@
-From: "Robert Krahn" <robert.krahn@gmail.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: add bash to runtime deps for tailscale
-Date: Fri, 07 Jun 2024 19:50:15 +0000
-Message-ID: <318078.patch.0e7f783fa24c@nixpkgs.nixlore.dev>
-In-Reply-To: <318078@nixpkgs.nixlore.dev>
-References: <318078@nixpkgs.nixlore.dev>
+Subject: gnome-boxes: can't create a VM with UEFI firmware
+Date: Fri, 07 Jun 2024 19:50:27 +0000
+Message-ID: <318079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318078/commits/0e7f783fa24c32067bd7886acc13f461f4d44570
-X-GitHub-Login: rksm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318079
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When setting up k3s to use tailscale as a network backend, the flannel go
-library (used by k3s by default) depends on the `sh` binary to execute commands,
-in particular to run `PostStartupCommand` and `ShutdownCommand` commands.
-Without having bash/sh available, the network setup process will fail with:
+### Describe the bug
 
-```
-flannel exited: failed to register flannel network: failed to run command: tailscale set --accept-routes --advertise-routes=$SUBNET Err: exec: \"sh\": executable file not found in $PATH
-```
+When I try to create a simple Ubuntu 24.04 VM from official ISO image with UEFI firmware, I get this error:
 
-This fixes that. ref #317223
+![Screenshot from 2024-06-07 21-44-06](https://github.com/NixOS/nixpkgs/assets/9713907/16f3879b-bb72-4ed4-a081-91f1d219e2fa)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install gnome.gnome-boxes package
+2. Run gnome-boxes
+3. Try to create a VM with UEFI firmware
+
+### Expected behavior
+
+VM is created and boots just fine.
+
+### Screenshots
+
+Shown above.
+
+### Notify maintainers
+
+@NixOS/gnome
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240531.805a384`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/i1aw9jjgxcvyd642s12kw3iasmarwd42-source`
+```
 ---
- pkgs/applications/networking/cluster/k3s/builder.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index 247ab0f339da..9f2909802f91 100644
---- a/pkgs/applications/networking/cluster/k3s/builder.nix
-+++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -338,6 +338,7 @@ buildGoModule rec {
-     util-linux # kubelet wants 'nsenter' from util-linux: https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-705994388
-     conntrack-tools
-     runc
-+    bash
-   ];
- 
-   k3sKillallDeps = [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318079

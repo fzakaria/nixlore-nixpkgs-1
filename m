@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.14 -> 2.0.15
-Date: Fri, 07 Jun 2024 00:33:34 +0000
-Message-ID: <317864.patch.494c099b9e75@nixpkgs.nixlore.dev>
-In-Reply-To: <317864@nixpkgs.nixlore.dev>
-References: <317864@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cosmic-files_2024-02-28_=E2=86=92_master=3F?=
+Date: Fri, 07 Jun 2024 00:34:23 +0000
+Message-ID: <317752.c2153638691@nixpkgs.nixlore.dev>
+In-Reply-To: <317752@nixpkgs.nixlore.dev>
+References: <317752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317864/commits/494c099b9e7534ffe0b0fc29c79a2ca53b506552
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317752#issuecomment-2153638691
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
-index 5cdedcffd1f4..5c09ebf70253 100644
---- a/pkgs/tools/system/automatic-timezoned/default.nix
-+++ b/pkgs/tools/system/automatic-timezoned/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "2.0.14";
-+  version = "2.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6jHuN3Ojswhh7dVODlcPWttBxin3kpPn74h88o6QuoM=";
-+    sha256 = "sha256-iYsZSWWgapKj5EwGdAsv4YR2sEqGEol3VsZsOPFHAtA=";
-   };
- 
--  cargoHash = "sha256-EvBinuz3/a4IXLEHin9szng+PvDkf0nu5HWGgrb6G6A=";
-+  cargoHash = "sha256-ZlKG+KU1CjxSMA+hZ+kWrJ68kuJjDLJF8dAU/BHCBRw=";
- 
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+It's updated a few times but not every time since development is still being done on it.

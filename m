@@ -1,47 +1,20 @@
-From: "emilylange" <git@emilylange.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-agent: 0.41.0 -> 0.41.1
-Date: Fri, 07 Jun 2024 18:20:25 +0000
-Message-ID: <318063.patch.e3e25fdfbab6@nixpkgs.nixlore.dev>
-In-Reply-To: <318063@nixpkgs.nixlore.dev>
-References: <318063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] go_1_22: 1.22.3 -> 1.22.4
+Date: Fri, 07 Jun 2024 18:32:25 +0000
+Message-ID: <318064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318063/commits/e3e25fdfbab6c24fa1e4336b7c3aaebfced8a525
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318064
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/agent/releases/tag/v0.41.1
+Bot-based backport to `staging-24.05`, triggered by a label in #317326.
 
-https://github.com/grafana/agent/blob/v0.41.1/CHANGELOG.md
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-diff: https://github.com/grafana/agent/compare/v0.41.0...v0.41.1
 ---
- pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index a1738695604b..ec0729b2717f 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -15,16 +15,16 @@
- 
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.41.0";
-+  version = "0.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-I763iHBMWnfGzh6KyGGzZekafseEIetnflnVVvro/cE=";
-+    hash = "sha256-A/h8Mwtor4VUT7e7TsNiE/0OOXCSq38GAf9j7c8ZDKk=";
-   };
- 
--  vendorHash = "sha256-ueU9n57KUiUe2kXcxDsxpidjwmDLN8eoFO9nQRkZyKY=";
-+  vendorHash = "sha256-W29GZoZfgjdSwGiFz4udGA9gXgmM0xIDEGld7ZE1ycQ=";
-   proxyVendor = true; # darwin/linux hash mismatch
- 
-   frontendYarnOfflineCache = fetchYarnDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/318064
+base-commit: a6bb5262cd5514a931140640b092405556c12a5c

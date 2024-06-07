@@ -1,142 +1,168 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] vim-language-server: use to yarn{Build,Config}Hook
-Date: Fri, 07 Jun 2024 13:37:22 +0000
-Message-ID: <318015.patch.64facc446ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] xplorer: use yarn{Build,Config}Hook for frontend-build
+Date: Fri, 07 Jun 2024 13:37:23 +0000
+Message-ID: <318015.patch.9fbd21c5d506@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/64facc446ad247091120939856bf23a3a8b441da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/9fbd21c5d5069c75be6716e098a27fe9a6b97244
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vi/vim-language-server/package.json       | 49 -------------------
- .../vi/vim-language-server/package.nix        | 35 +++++++------
- 2 files changed, 19 insertions(+), 65 deletions(-)
- delete mode 100644 pkgs/by-name/vi/vim-language-server/package.json
+ .../file-managers/xplorer/default.nix         | 28 +++---
+ .../file-managers/xplorer/package.json        | 88 -------------------
+ 2 files changed, 14 insertions(+), 102 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/xplorer/package.json
 
-diff --git a/pkgs/by-name/vi/vim-language-server/package.json b/pkgs/by-name/vi/vim-language-server/package.json
-deleted file mode 100644
-index bbc996c8302a..000000000000
---- a/pkgs/by-name/vi/vim-language-server/package.json
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  "name": "vim-language-server",
--  "version": "2.3.1",
--  "description": "vim language server",
--  "keywords": [
--    "viml",
--    "vim",
--    "lsp",
--    "language",
--    "server",
--    "autocomplete"
--  ],
--  "main": "./out/index.js",
--  "repository": "https://github.com/iamcco/vim-language-server",
--  "author": "iamcco <ooiss@qq.com>",
--  "license": "MIT",
--  "scripts": {
--    "build-docs": "rm ./src/docs/builtin-docs.json && ./bin/build-docs.js",
--    "build": "rm -rf ./out && webpack",
--    "watch": "webpack -w",
--    "test": "mocha test/src/**/*.ts --require ts-node/register",
--    "lint": "tslint -c tslint.json --format verbose {.,test}/src/**/*.ts src/index.ts",
--    "fix": "tslint -c tslint.json --fix {.,test}/src/**/*.ts src/index.ts"
--  },
--  "bin": {
--    "vim-language-server": "./bin/index.js"
--  },
--  "devDependencies": {
--    "@types/mocha": "^7.0.2",
--    "@types/node": "^11.13.6",
--    "chai": "^4.2.0",
--    "chai-as-promised": "^7.1.1",
--    "fast-glob": "^3.2.4",
--    "findup": "^0.1.5",
--    "mocha": "^7.1.2",
--    "rxjs": "^6.6.7",
--    "rxjs-operators": "^1.1.3",
--    "shvl": "^2.0.0",
--    "ts-loader": "^8.1.0",
--    "ts-node": "^9.1.1",
--    "tslint": "^6.1.3",
--    "typescript": "^4.2.3",
--    "vscode-languageserver": "^7.0.0",
--    "vscode-languageserver-textdocument": "^1.0.1",
--    "vscode-uri": "^3.0.2",
--    "webpack": "^5.30.0",
--    "webpack-cli": "^4.6.0"
--  }
--}
-diff --git a/pkgs/by-name/vi/vim-language-server/package.nix b/pkgs/by-name/vi/vim-language-server/package.nix
-index 5e085d0f6d71..3d60dd1ca5fb 100644
---- a/pkgs/by-name/vi/vim-language-server/package.nix
-+++ b/pkgs/by-name/vi/vim-language-server/package.nix
-@@ -1,38 +1,41 @@
- { lib
+diff --git a/pkgs/applications/file-managers/xplorer/default.nix b/pkgs/applications/file-managers/xplorer/default.nix
+index 027c051fef79..9c3a04e8dde3 100644
+--- a/pkgs/applications/file-managers/xplorer/default.nix
++++ b/pkgs/applications/file-managers/xplorer/default.nix
+@@ -6,7 +6,10 @@
+ , freetype
+ , gtk3
+ , libsoup
 -, mkYarnPackage
-+, stdenv
- , fetchFromGitHub
- , fetchYarnDeps
++, stdenvNoCC
 +, yarnConfigHook
 +, yarnBuildHook
 +, nodejs
-+, npmHooks
- }:
- 
--mkYarnPackage rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "vim-language-server";
-   version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "iamcco";
-     repo = "vim-language-server";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-NfBKNCTvCMIJrSiTlCG+LtVoMBMdCc3rzpDb9Vp2CGM=";
+ , openssl
+ , pkg-config
+ , rustPlatform
+@@ -25,7 +28,7 @@ let
+     sha256 = "sha256-VFRdkSfe2mERaYYtZlg9dvH1loGWVBGwiTRj4AoNEAo=";
    };
  
--  packageJSON = ./package.json;
-   offlineCache = fetchYarnDeps {
--    yarnLock = src + "/yarn.lock";
-+    yarnLock = finalAttrs.src + "/yarn.lock";
-     hash = "sha256-mo8urQaWIHu33+r0Y7mL9mJ/aSe/5CihuIetTeDHEUQ=";
-   };
+-  frontend-build = mkYarnPackage {
++  frontend-build = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit version src;
+     pname = "xplorer-ui";
  
--  buildPhase = ''
--    runHook preBuild
+@@ -33,19 +36,16 @@ let
+       yarnLock = src + "/yarn.lock";
+       sha256 = "sha256-H37vD0GTSsWV5UH7C6UANDWnExTGh8yqajLn3y7P2T8=";
+     };
 -
--    export HOME=$(mktemp -d)
--    # https://stackoverflow.com/a/69699772/4935114
--    env NODE_OPTIONS=--openssl-legacy-provider yarn --offline build
+-    packageJSON = ./package.json;
 -
--    runHook postBuild
-+  nativeBuildInputs = [
-+    yarnConfigHook
-+    yarnBuildHook
-+    # Needed for executing package.json scripts
-+    nodejs
-+    npmHooks.npmInstallHook
-+  ];
-+  # https://stackoverflow.com/a/69699772/4935114
-+  preBuild = ''
-+    export NODE_OPTIONS=--openssl-legacy-provider
-   '';
+-    buildPhase = ''
+-      export HOME=$(mktemp -d)
+-      yarn --offline run prebuild
+-
+-      cp -r deps/xplorer/out $out
++    nativeBuildInputs = [
++      yarnConfigHook
++      yarnBuildHook
++      nodejs
++    ];
++    yarnBuildScript = "prebuild";
++    installPhase = ''
++      cp -r out $out
+     '';
+-
+-    distPhase = "true";
+-    dontInstall = true;
+-  };
++  });
+ in
  
--  doDist = false;
--
-   meta = with lib; {
-     description = "VImScript language server, LSP for vim script";
-     homepage = "https://github.com/iamcco/vim-language-server";
-@@ -40,4 +43,4 @@ mkYarnPackage rec {
-     maintainers = with maintainers; [ doronbehar ];
-     mainProgram = "vim-language-server";
-   };
+ rustPlatform.buildRustPackage {
+diff --git a/pkgs/applications/file-managers/xplorer/package.json b/pkgs/applications/file-managers/xplorer/package.json
+deleted file mode 100644
+index fd381eb347d9..000000000000
+--- a/pkgs/applications/file-managers/xplorer/package.json
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  "name": "xplorer",
+-  "description": "Xplorer, a customizable, modern file manager",
+-  "version": "0.3.1",
+-  "author": "Justin Maximillian Kimlim <kimlimjustin@gmail.com>",
+-  "icon": "build/icon.icns",
+-  "private": true,
+-  "homepage": "https://xplorer.space",
+-  "repository": {
+-    "type": "git",
+-    "url": "https://github.com/kimlimjustin/xplorer.git"
+-  },
+-  "os": ["darwin", "win32", "linux"],
+-  "scripts": {
+-    "start": "yarn dev",
+-    "web": "concurrently \"cd api/web && cargo run\" \"live-server ./out/src --no-browser\"",
+-    "dev": "yarn compile && concurrently --kill-others \"yarn compile:watch\" \"yarn sass:watch\" \"yarn web\" \"tauri dev\"",
+-    "clean": "rimraf out",
+-    "sass": "sass src/Public/style.scss out/src/Public/style.css",
+-    "sass:watch": "node scripts/sass-watcher.js",
+-    "docs": "yarn --cwd ./docs start",
+-    "pretest": "yarn compile",
+-    "test": "jest",
+-    "copyfiles": "node scripts/copyfiles",
+-    "compile": "webpack && yarn sass && yarn copyfiles",
+-    "compile:watch": "webpack --watch",
+-    "crowdin": "crowdin",
+-    "crowdin:pull": "crowdin pull",
+-    "postcrowdin:pull": "node scripts/post_crowdin_pull.js",
+-    "crowdin:sync": "yarn --cwd ./docs write-translations && crowdin upload && crowdin download",
+-    "lint": "eslint -c .eslintrc.yml --ext .ts ./src",
+-    "prettier": "prettier --write src",
+-    "grunt": "grunt",
+-    "css:minify": "cleancss --batch --batch-suffix \"\" out/**/*.css ",
+-    "prebuild": "yarn compile && yarn grunt && yarn css:minify",
+-    "build": "tauri build",
+-    "postinstall": "husky install",
+-    "fakefiles": "python scripts/generate-fake-files.py 1000"
+-  },
+-  "workspaces": ["packages/*"],
+-  "keywords": [
+-    "Xplorer",
+-    "File explorer",
+-    "File",
+-    "File manager",
+-    "Folders",
+-    "Directory"
+-  ],
+-  "license": "Apache-2.0",
+-  "devDependencies": {
+-    "@crowdin/cli": "^3.6.5",
+-    "@tauri-apps/cli": "^1.1.1",
+-    "@types/jest": "^27.0.2",
+-    "@types/marked": "^4.0.1",
+-    "@typescript-eslint/eslint-plugin": "^5.4.0",
+-    "@typescript-eslint/parser": "^5.4.0",
+-    "buffer": "^6.0.3",
+-    "clean-css-cli": "^5.3.3",
+-    "concurrently": "^6.2.1",
+-    "cpy": "^8.1.2",
+-    "eslint": "^8.2.0",
+-    "grunt": "^1.4.1",
+-    "grunt-cli": "^1.4.3",
+-    "grunt-contrib-uglify": "^5.0.1",
+-    "grunt-contrib-watch": "^1.1.0",
+-    "husky": "^7.0.2",
+-    "jest": "^27.1.0",
+-    "live-server": "^1.2.1",
+-    "node-watch": "^0.7.1",
+-    "postinstall-postinstall": "^2.1.0",
+-    "prettier": "2.5.1",
+-    "rimraf": "^3.0.2",
+-    "sass": "1.45.2",
+-    "ts-jest": "^27.0.7",
+-    "ts-loader": "^9.2.6",
+-    "typescript": "^4.4.2",
+-    "webpack": "^5.58.2",
+-    "webpack-cli": "^4.9.0"
+-  },
+-  "dependencies": {
+-    "@tauri-apps/api": "^1.1.0",
+-    "highlight.js": "^11.2.0",
+-    "mammoth": "^1.4.18",
+-    "marked": "^4.0.15",
+-    "xlsx": "^0.17.1"
+-  },
+-  "optionalDependencies": {}
 -}
-+})

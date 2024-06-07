@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bcachefs: skip loading key if we already have it
-Date: Fri, 07 Jun 2024 04:28:43 +0000
-Message-ID: <316695.c2153916556@nixpkgs.nixlore.dev>
-In-Reply-To: <316695@nixpkgs.nixlore.dev>
-References: <316695@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Ollama in 24.05 Stable
+Date: Fri, 07 Jun 2024 04:42:39 +0000
+Message-ID: <316919.c2153953739@nixpkgs.nixlore.dev>
+In-Reply-To: <316919@nixpkgs.nixlore.dev>
+References: <316919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316695#issuecomment-2153916556
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316919#issuecomment-2153953739
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, well there we go. I was about to say that you *can* actually check with `keyctl`, but it seemed frustrating to parse out and all that so I'd rather just fix it upstream. But we don't have to! Nice.
+I did try building ollama with rocm from nixpkgs revision `805a384895c696f802a9bf5bf4720f37385df547`, and it built fine for me, so it does seem likely that system/hardware constraints are the cause of these build failures.
 
-@JohnRTitor Any chance of getting a subcommand or `unlock` flag to do this check? It'd be great to have that in the `ExecCondition`. As is we'll still needlessly re-invoke clevis, which might be troublesome. Maybe `-c` should exit non-zero when the key is already loaded?
+Thus, the only possible fix that I can think of is enabling the nix cache for the rocm and cuda builds. I'll try to figure that out as soon as I can, but it'll probably take some time, I'd guess at least a week. Thank you for your patience and understanding.

@@ -1,255 +1,270 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] spectral-language-server: use yarnConfigHook instead of mkYarnPackage
-Date: Fri, 07 Jun 2024 13:37:32 +0000
-Message-ID: <318015.patch.f04b63bda3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] your_spotify: use yarn{Config,Build}Hook instead of mkYarnPackage
+Date: Fri, 07 Jun 2024 13:37:33 +0000
+Message-ID: <318015.patch.fdcf1d1b8a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/f04b63bda3d7a73aa645b865801efa8810c261af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/fdcf1d1b8a1a956f2bfa6c2a2518bbe061b9c0ff
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sp/spectral-language-server/package.json  | 159 ------------------
- .../sp/spectral-language-server/package.nix   |  21 +--
- 2 files changed, 9 insertions(+), 171 deletions(-)
- delete mode 100644 pkgs/by-name/sp/spectral-language-server/package.json
+ pkgs/by-name/yo/your_spotify/client.nix   |  59 ++++------
+ pkgs/by-name/yo/your_spotify/package.json |  10 --
+ pkgs/by-name/yo/your_spotify/package.nix  | 125 ++++++++++------------
+ 3 files changed, 80 insertions(+), 114 deletions(-)
+ delete mode 100644 pkgs/by-name/yo/your_spotify/package.json
 
-diff --git a/pkgs/by-name/sp/spectral-language-server/package.json b/pkgs/by-name/sp/spectral-language-server/package.json
-deleted file mode 100644
-index 1f3651349c62..000000000000
---- a/pkgs/by-name/sp/spectral-language-server/package.json
-+++ /dev/null
-@@ -1,159 +0,0 @@
--{
--  "activationEvents": [
--    "onStartupFinished"
--  ],
--  "author": "Stoplight <support@stoplight.io>",
--  "bugs": {
--    "url": "https://github.com/stoplightio/vscode-spectral/issues"
--  },
--  "categories": [
--    "Linters"
--  ],
--  "contributes": {
--    "configuration": {
--      "properties": {
--        "spectral.enable": {
--          "default": true,
--          "description": "Controls whether or not Spectral is enabled.",
--          "scope": "resource",
--          "type": "boolean"
--        },
--        "spectral.rulesetFile": {
--          "description": "Location of the ruleset file to use when validating. If omitted, the default is a .spectral.yml/.spectral.json in the same folder as the document being validated. Paths are relative to the workspace. This can also be a remote HTTP url.",
--          "scope": "resource",
--          "type": "string"
--        },
--        "spectral.run": {
--          "default": "onType",
--          "description": "Run the linter on save (onSave) or as you type (onType).",
--          "enum": [
--            "onSave",
--            "onType"
--          ],
--          "scope": "resource",
--          "type": "string"
--        },
--        "spectral.trace.server": {
--          "default": "off",
--          "description": "Traces the communication between VS Code and the language server.",
--          "enum": [
--            "off",
--            "messages",
--            "verbose"
--          ],
--          "scope": "window",
--          "type": "string"
--        },
--        "spectral.validateFiles": {
--          "description": "An array of file globs (e.g., `**/*.yaml`) in minimatch glob format which should be validated by Spectral. If language identifiers are also specified, the file must match both in order to be validated. You can also use negative file globs (e.g., `!**/package.json`) here to exclude files.",
--          "items": {
--            "type": "string"
--          },
--          "scope": "resource",
--          "type": "array"
--        },
--        "spectral.validateLanguages": {
--          "default": [
--            "json",
--            "yaml"
--          ],
--          "description": "An array of language IDs which should be validated by Spectral. If file globs are also specified, the file must match both in order to be validated.",
--          "items": {
--            "type": "string"
--          },
--          "scope": "resource",
--          "type": "array"
--        }
--      },
--      "title": "Spectral",
--      "type": "object"
--    },
--    "commands": [
--      {
--        "title": "Show Output Channel",
--        "category": "Spectral",
--        "command": "spectral.showOutputChannel"
--      }
--    ]
--  },
--  "description": "JSON/YAML linter with OpenAPI and custom ruleset support.",
--  "devDependencies": {
--    "@types/chai": "^4.3.1",
--    "@types/chai-jest-snapshot": "^1.3.6",
--    "@types/glob": "^7.2.0",
--    "@types/mocha": "^9.1.0",
--    "@types/node": "^18.11.18",
--    "@types/vscode": "^1.48.0",
--    "@typescript-eslint/eslint-plugin": "^4.33.0",
--    "@typescript-eslint/parser": "^4.1.0",
--    "chai": "^4.2.0",
--    "chai-jest-snapshot": "^2.0.0",
--    "copyfiles": "^2.4.1",
--    "cross-env": "^7.0.3",
--    "eslint": "^7.8.1",
--    "eslint-config-google": "^0.14.0",
--    "glob": "^8.0.3",
--    "http-test-servers": "^2.0.0",
--    "merge-options": "^3.0.0",
--    "mocha": "^8.1.3",
--    "rimraf": "^3.0.2",
--    "semver": "^7.3.2",
--    "shelljs": "^0.8.5",
--    "ts-loader": "^9.2.8",
--    "ts-node": "^8.10.2",
--    "typescript": "beta",
--    "vsce": "^1.103.1",
--    "vscode-test": "^1.5.0",
--    "webpack": "^5.72.0",
--    "webpack-cli": "^4.9.2"
--  },
--  "displayName": "Spectral",
--  "engines": {
--    "vscode": "^1.48.0",
--    "node": "^12.20 || >= 14.13"
--  },
--  "homepage": "https://github.com/stoplightio/vscode-spectral",
--  "icon": "icon.png",
--  "keywords": [
--    "linter",
--    "validator",
--    "OpenAPI",
--    "Swagger",
--    "API",
--    "style guide",
--    "API description",
--    "API specification",
--    "OAS",
--    "OAS2",
--    "OAS3",
--    "AsyncAPI",
--    "json",
--    "yaml"
--  ],
--  "license": "Apache-2.0",
--  "main": "./client/index.js",
--  "name": "spectral",
--  "private": true,
--  "publisher": "stoplight",
--  "repository": {
--    "type": "git",
--    "url": "https://github.com/stoplightio/vscode-spectral"
--  },
--  "scripts": {
--    "clean": "rimraf dist && rimraf \"{server,client}/dist\"",
--    "lint": "eslint --ext .ts,.js .",
--    "test": "mocha -r ts-node/register \"./+(client|server)/__tests__/unit/**/*.test.ts\"",
--    "test:e2e": "cross-env CI=true CHAI_JEST_SNAPSHOT_UPDATE_ALL=false ts-node ./client/src/__tests__/e2e/index.ts"
--  },
--  "version": "1.1.2",
--  "workspaces": {
--    "packages": [
--      "client",
--      "server"
--    ],
--    "nohoist": [
--      "client/**",
--      "server/**"
--    ]
--  }
--}
-diff --git a/pkgs/by-name/sp/spectral-language-server/package.nix b/pkgs/by-name/sp/spectral-language-server/package.nix
-index 8193ff3acebd..9c895e171f7a 100644
---- a/pkgs/by-name/sp/spectral-language-server/package.nix
-+++ b/pkgs/by-name/sp/spectral-language-server/package.nix
-@@ -1,7 +1,10 @@
- { lib
- , buildNpmPackage
--, mkYarnPackage
-+, stdenv
- , fetchYarnDeps
-+, yarnConfigHook
-+, yarnBuildHook
-+, nodejs
- , fetchFromGitHub
- , typescript
- , jq
-@@ -10,33 +13,29 @@
- let
-   # Instead of the build script that spectral-language-server provides (ref: https://github.com/luizcorreia/spectral-language-server/blob/master/script/vscode-spectral-build.sh), we build vscode-spectral manually.
-   # This is because the script must go through the network and will not work under the Nix sandbox environment.
--  vscodeSpectral = mkYarnPackage rec {
-+  vscodeSpectral = stdenv.mkDerivation (finalAttrs: {
-     pname = "vscode-spectral";
-     version = "1.1.2";
- 
-     src = fetchFromGitHub {
-       owner = "stoplightio";
-       repo = "vscode-spectral";
--      rev = "v${version}";
-+      rev = "v${finalAttrs.version}";
-       hash = "sha256-TWy+bC6qhTKDY874ORTBbvCIH8ycpmBiU8GLYxBIiAs=";
-     };
- 
--    packageJSON = ./package.json;
--
-     offlineCache = fetchYarnDeps {
--      yarnLock = src + "/yarn.lock";
-+      yarnLock = finalAttrs.src + "/yarn.lock";
-       hash = "sha256-am27A9VyFoXuOlgG9mnvNqV3Q7Bi7GJzDqqVFGDVWIA=";
-     };
- 
--    nativeBuildInputs = [ typescript jq ];
-+    nativeBuildInputs = [ typescript jq yarnConfigHook ];
- 
-     postPatch = ''
-       cp server/tsconfig.json server/tsconfig.json.bak
-       jq '.compilerOptions += {"module": "NodeNext", "moduleResolution": "NodeNext"}' server/tsconfig.json.bak > server/tsconfig.json
-     '';
- 
--    dontConfigure = true;
--
-     buildPhase = ''
-       runHook preBuild
-       # FIXME: vscode-spactral depends on @rollup/pluginutils, but it may have a bug that doesn't provide the type definitions for NodeNext module resolution. (ref: https://github.com/rollup/plugins/issues/1192)
-@@ -53,14 +52,12 @@ let
-       runHook postInstall
-     '';
- 
--    doDist = false;
--
-     meta = with lib; {
-       homepage = "https://github.com/stoplightio/vscode-spectral";
-       description = "VS Code extension bringing the awesome Spectral JSON/YAML linter with OpenAPI/AsyncAPI support";
-       license = licenses.asl20;
-     };
+diff --git a/pkgs/by-name/yo/your_spotify/client.nix b/pkgs/by-name/yo/your_spotify/client.nix
+index 420498821bf9..4453d3988621 100644
+--- a/pkgs/by-name/yo/your_spotify/client.nix
++++ b/pkgs/by-name/yo/your_spotify/client.nix
+@@ -1,49 +1,36 @@
+ {
+-  apiEndpoint ? "http://localhost:3000",
+-  fetchYarnDeps,
+-  your_spotify,
+-  mkYarnPackage,
+-  fixup-yarn-lock,
++  stdenv,
+   src,
+   version,
+-  yarn,
++  meta,
++  offlineCache,
++  apiEndpoint ? "http://localhost:3000",
++  yarnConfigHook,
++  yarnBuildHook,
++  nodejs
+ }:
+-mkYarnPackage rec {
+-  inherit version src;
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "your_spotify_client";
+-  name = "your_spotify_client-${version}";
+-  packageJSON = ./package.json;
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = src + "/yarn.lock";
+-    hash = "sha256-5SgknaRVzgO2Dzc8MhAaM8UERWMv+PrItzevoWHbWnA=";
 -  };
-+  });
- in
- buildNpmPackage rec {
-   pname = "spectral-language-server";
+-  configurePhase = ''
+-    runHook preConfigure
++  inherit version src offlineCache;
+ 
+-    export HOME=$(mktemp -d)
+-    yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup-yarn-lock yarn.lock
+-    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+-    patchShebangs node_modules/
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    nodejs
++  ];
+ 
+-    runHook postConfigure
+-  '';
+-  buildPhase = ''
+-    runHook preBuild
++  API_ENDPOINT="${apiEndpoint}";
++  preBuild = ''
+     pushd ./apps/client/
+-    yarn --offline run build
+-    export API_ENDPOINT="${apiEndpoint}"
++  '';
++  postBuild = ''
+     substituteInPlace scripts/run/variables.sh --replace-quiet '/app/apps/client/' "./"
+-
+     chmod +x ./scripts/run/variables.sh
+     patchShebangs --build ./scripts/run/variables.sh
+-
+     ./scripts/run/variables.sh
+-
+     popd
+-    runHook postBuild
+   '';
+-  nativeBuildInputs = [yarn fixup-yarn-lock];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -51,8 +38,6 @@ mkYarnPackage rec {
+     cp -r ./apps/client/build/* $out
+     runHook postInstall
+   '';
+-  doDist = false;
+-  meta = {
+-    inherit (your_spotify.meta) homepage changelog description license maintainers;
+-  };
+-}
++
++  inherit meta;
++})
+diff --git a/pkgs/by-name/yo/your_spotify/package.json b/pkgs/by-name/yo/your_spotify/package.json
+deleted file mode 100644
+index 8c10988ffb6d..000000000000
+--- a/pkgs/by-name/yo/your_spotify/package.json
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{
+-  "name": "@your_spotify/root",
+-  "version": "1.10.1",
+-  "repository": "git@github.com:Yooooomi/your_spotify.git",
+-  "author": "Timothee <timothee.boussus@gmail.com>",
+-  "private": true,
+-  "workspaces": [
+-    "apps/*"
+-  ]
+-}
+diff --git a/pkgs/by-name/yo/your_spotify/package.nix b/pkgs/by-name/yo/your_spotify/package.nix
+index 0296b9d22c02..738d1aefa248 100644
+--- a/pkgs/by-name/yo/your_spotify/package.nix
++++ b/pkgs/by-name/yo/your_spotify/package.nix
+@@ -1,85 +1,76 @@
+ {
+-  callPackage,
++  lib,
++  stdenv,
+   fetchFromGitHub,
+   fetchYarnDeps,
+-  lib,
+-  makeWrapper,
+-  mkYarnPackage,
++  yarnConfigHook,
++  yarnBuildHook,
+   nodejs,
+-  fixup-yarn-lock,
+-  yarn,
+-}: let
++  makeWrapper,
++  callPackage,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "your_spotify_server";
+   version = "1.10.1";
++
+   src = fetchFromGitHub {
+     owner = "Yooooomi";
+     repo = "your_spotify";
+-    rev = "refs/tags/${version}";
++    rev = "refs/tags/${finalAttrs.version}";
+     hash = "sha256-e82j2blGxQLWAlBNuAnFvlD9vwMk4/mRI0Vf7vuaPA0=";
+   };
+-  client = callPackage ./client.nix {inherit src version;};
+-in
+-  mkYarnPackage rec {
+-    inherit version src;
+-    pname = "your_spotify_server";
+-    name = "your_spotify_server-${version}";
+-    packageJSON = ./package.json;
+-    offlineCache = fetchYarnDeps {
+-      yarnLock = src + "/yarn.lock";
+-      hash = "sha256-5SgknaRVzgO2Dzc8MhAaM8UERWMv+PrItzevoWHbWnA=";
+-    };
+ 
+-    configurePhase = ''
+-      runHook preConfigure
+-
+-      export HOME=$(mktemp -d)
+-      yarn config --offline set yarn-offline-mirror $offlineCache
+-      fixup-yarn-lock yarn.lock
+-
+-      runHook postConfigure
+-    '';
+-
+-    buildPhase = ''
+-      runHook preBuild
++  offlineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-5SgknaRVzgO2Dzc8MhAaM8UERWMv+PrItzevoWHbWnA=";
++  };
+ 
+-      yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+-      patchShebangs node_modules/
++  nativeBuildInputs = [
++    makeWrapper
++    yarnConfigHook
++    yarnBuildHook
++    nodejs
++  ];
+ 
+-      pushd ./apps/server/
+-      yarn --offline run build
+-      popd
++  preBuild = ''
++    pushd ./apps/server/
++  '';
++  postBuild = ''
++    popd
++    rm -r node_modules
++    export NODE_ENV="production"
++    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++    patchShebangs node_modules/
++  '';
+ 
+-      rm -r node_modules
+-      export NODE_ENV="production"
+-      yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+-      patchShebangs node_modules/
++  installPhase = ''
++    runHook preInstall
+ 
+-      runHook postBuild
+-    '';
+-    nativeBuildInputs = [makeWrapper yarn fixup-yarn-lock];
+-    installPhase = ''
+-      runHook preInstall
++    mkdir -p $out/share/your_spotify
++    cp -r node_modules $out/share/your_spotify/node_modules
++    cp -r ./apps/server/{lib,package.json} $out
++    mkdir -p $out/bin
++    makeWrapper ${lib.escapeShellArg (lib.getExe nodejs)} "$out/bin/your_spotify_migrate" \
++      --add-flags "$out/lib/migrations.js" --set NODE_PATH "$out/share/your_spotify/node_modules"
++    makeWrapper ${lib.escapeShellArg (lib.getExe nodejs)} "$out/bin/your_spotify_server" \
++      --add-flags "$out/lib/index.js" --set NODE_PATH "$out/share/your_spotify/node_modules"
+ 
+-      mkdir -p $out/share/your_spotify
+-      cp -r node_modules $out/share/your_spotify/node_modules
+-      cp -r ./apps/server/{lib,package.json} $out
+-      mkdir -p $out/bin
+-      makeWrapper ${lib.escapeShellArg (lib.getExe nodejs)} "$out/bin/your_spotify_migrate" \
+-        --add-flags "$out/lib/migrations.js" --set NODE_PATH "$out/share/your_spotify/node_modules"
+-      makeWrapper ${lib.escapeShellArg (lib.getExe nodejs)} "$out/bin/your_spotify_server" \
+-        --add-flags "$out/lib/index.js" --set NODE_PATH "$out/share/your_spotify/node_modules"
++    runHook postInstall
++  '';
+ 
+-      runHook postInstall
+-    '';
+-    doDist = false;
+-    passthru = {
+-      inherit client;
++  passthru = {
++    client = callPackage ./client.nix {
++      inherit (finalAttrs) src version offlineCache meta;
+     };
+-    meta = with lib; {
+-      homepage = "https://github.com/Yooooomi/your_spotify";
+-      changelog = "https://github.com/Yooooomi/your_spotify/releases/tag/${version}";
+-      description = "Self-hosted application that tracks what you listen and offers you a dashboard to explore statistics about it";
+-      license = licenses.gpl3Only;
+-      maintainers = with maintainers; [patrickdag];
+-      mainProgram = "your_spotify_server";
+-    };
+-  }
++  };
++
++  meta = {
++    homepage = "https://github.com/Yooooomi/your_spotify";
++    changelog = "https://github.com/Yooooomi/your_spotify/releases/tag/${finalAttrs.version}";
++    description = "Self-hosted application that tracks what you listen and offers you a dashboard to explore statistics about it";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ patrickdag ];
++    mainProgram = "your_spotify_server";
++  };
++})

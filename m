@@ -1,31 +1,42 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/text/markdownlint-cli2/default.nix
-Date: Fri, 07 Jun 2024 08:54:12 +0000
-Message-ID: <317966.patch.9f87bb6e5b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <317966@nixpkgs.nixlore.dev>
-References: <317966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.35.5 -> 0.36.0
+Date: Fri, 07 Jun 2024 08:54:27 +0000
+Message-ID: <317862.r2104017760@nixpkgs.nixlore.dev>
+In-Reply-To: <317862@nixpkgs.nixlore.dev>
+References: <317862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317966/commits/9f87bb6e5b9fee15d0907587baecac8bf39ec5a4
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317862#pullrequestreview-2104017760
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/markdownlint-cli2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/text/markdownlint-cli2/default.nix b/pkgs/tools/text/markdownlint-cli2/default.nix
-index fae42601357e..90a4b871cbc1 100644
---- a/pkgs/tools/text/markdownlint-cli2/default.nix
-+++ b/pkgs/tools/text/markdownlint-cli2/default.nix
-@@ -47,7 +47,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    changelog = "https://github.com/DavidAnson/markdownlint-cli2/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/DavidAnson/markdownlint-cli2/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Fast, flexible, configuration-based command-line interface for linting Markdown/CommonMark files with the markdownlint library";
-     homepage = "https://github.com/DavidAnson/markdownlint-cli2";
-     license = lib.licenses.mit;
+It works.
+
+```sh
+└❯ ./results/proto/bin/proto list node
+No versions installed
+
+└❯ ./results/proto/bin/proto install node lts
+Node.js 20.14.0 has been installed to ~/.proto/tools/node/20.14.0!
+npm 10.7.0 has already been installed at ~/.proto/tools/npm/10.7.0
+
+└❯ ./results/proto/bin/proto list node
+20.14.0
+
+└❯ ./results/proto/bin/proto list npm
+10.7.0
+
+└❯ ./results/proto/bin/proto uninstall node
+✔ Purge all of Node.js at ~/.proto/tools/node? · yes
+
+Purged Node.js
+
+└❯ ./results/proto/bin/proto list node
+No versions installed
+```
+
+Reviewed-by: nokazn <nokazn@users.noreply.github.com>

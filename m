@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfind: init at 0.4.0
-Date: Fri, 07 Jun 2024 08:31:21 +0000
-Message-ID: <317742.c2154355809@nixpkgs.nixlore.dev>
-In-Reply-To: <317742@nixpkgs.nixlore.dev>
-References: <317742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.grad-cam: 1.5.0 -> 1.5.2
+Date: Fri, 07 Jun 2024 08:33:13 +0000
+Message-ID: <317960.c2154358973@nixpkgs.nixlore.dev>
+In-Reply-To: <317960@nixpkgs.nixlore.dev>
+References: <317960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317742#issuecomment-2154355809
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317960#issuecomment-2154358973
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 317960` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1720
+  4 packages built:
+
+- python311Packages.grad-cam
+- python311Packages.grad-cam.dist
+- python312Packages.grad-cam
+- python312Packages.grad-cam.dist

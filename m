@@ -1,27 +1,18 @@
-From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
-Date: Fri, 07 Jun 2024 08:09:07 +0000
-Message-ID: <317900.rc1630816499@nixpkgs.nixlore.dev>
-In-Reply-To: <317900.rc1630684187@nixpkgs.nixlore.dev>
-References: <317900@nixpkgs.nixlore.dev> <317900.rc1630684187@nixpkgs.nixlore.dev>
+Subject: Re: Add `pnpmInstallHook`?
+Date: Fri, 07 Jun 2024 08:09:15 +0000
+Message-ID: <317927.c2154318849@nixpkgs.nixlore.dev>
+In-Reply-To: <317927@nixpkgs.nixlore.dev>
+References: <317927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#discussion_r1630816499
-X-GitHub-Login: MilesCranmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317927#issuecomment-2154318849
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch b/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch
-> @@ -0,0 +1,27 @@
-> [...]
-> ++++ b/base/Makefile
-> +@@ -89,8 +89,8 @@ else
-> + 	@echo "const DARWIN_FRAMEWORK = false" >> $@
-> + endif
-> + ifeq ($(OS), Darwin)
-> +-	@echo "const MACOS_PRODUCT_VERSION = \"$(shell sw_vers -productVersion)\"" >> $@
-> +-	@echo "const MACOS_PLATFORM_VERSION = \"$(shell xcrun --show-sdk-version)\"" >> $@
-> ++	@echo "const MACOS_PRODUCT_VERSION = \"14.1.2\"" >> $@
+i don't think anything speaks against having a buildPnpmPackage function as long as the hooks are also usable in more complex scenarios outside of buildPnpmPackage (just like with the current hooks for npm)
 
-Okay added it. Let me know if that's good.
+also maybe `pnpm.buildPackage` would be a better name and more consistent with `pnpm.fetchDeps`?
+just a suggestion let me know what you think

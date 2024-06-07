@@ -1,50 +1,38 @@
-From: "vegamink" <vegamink@users.noreply.github.com>
+From: "vegamink" <mike@vegamink.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msieve: 1050 -> 1052
-Date: Fri, 07 Jun 2024 23:02:07 +0000
-Message-ID: <318125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msieve: 1050 -> 1052
+Date: Fri, 07 Jun 2024 23:02:08 +0000
+Message-ID: <318125.patch.e71dd6a296ca@nixpkgs.nixlore.dev>
+In-Reply-To: <318125@nixpkgs.nixlore.dev>
+References: <318125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318125/commits/e71dd6a296cad2830769057b893c64122a41e6a9
 X-GitHub-Login: vegamink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add VBITS info to output.
-update to CUDA 12.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/msieve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318125
-base-commit: 9b5328b7f761a7bbdc0e332ac4cf076a3eedb89b
+diff --git a/pkgs/applications/science/math/msieve/default.nix b/pkgs/applications/science/math/msieve/default.nix
+index 1de6d416a0e6..756fb6abd91c 100644
+--- a/pkgs/applications/science/math/msieve/default.nix
++++ b/pkgs/applications/science/math/msieve/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "msieve";
+-  version = "r1050";
++  version = "1052";
+ 
+   src = fetchsvn {
+     url = "svn://svn.code.sf.net/p/msieve/code/trunk";
+-    rev = "1050";
+-    hash = "sha256-cn6OhE4zhrpB7BFrRdOnucjATbfo5mLkK7O0Usx1quE=";
++    rev = version;
++    hash = "sha256-kQJOXbA6XZi1p3gS20fVlNiHoFpks6YceyLFL5I9paY=";
+   };
+ 
+   buildInputs = [ zlib gmp ecm ];

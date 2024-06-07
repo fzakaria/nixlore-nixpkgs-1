@@ -1,40 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.gradio: 4.33.0 -> 4.36.0
-Date: Fri, 07 Jun 2024 08:46:23 +0000
-Message-ID: <317964.patch.dc70b622d17f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.gradio-pdf: 0.0.9 -> 0.0.11
+Date: Fri, 07 Jun 2024 08:46:24 +0000
+Message-ID: <317964.patch.23cc719bf37e@nixpkgs.nixlore.dev>
 In-Reply-To: <317964@nixpkgs.nixlore.dev>
 References: <317964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317964/commits/dc70b622d17f3e4faac8973f6dfecd224860e2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317964/commits/23cc719bf37e51ea46779f1ea69ee05d144749c9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gradio/default.nix | 4 ++--
+ pkgs/development/python-modules/gradio-pdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index 4328c8dfbc3c..039f21168f68 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -63,7 +63,7 @@
+diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
+index 440b9dd861f2..fc32e80a8c1b 100644
+--- a/pkgs/development/python-modules/gradio-pdf/default.nix
++++ b/pkgs/development/python-modules/gradio-pdf/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage rec {
-   pname = "gradio";
--  version = "4.33.0";
-+  version = "4.36.0";
+   pname = "gradio-pdf";
+-  version = "0.0.9";
++  version = "0.0.11";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -71,7 +71,7 @@ buildPythonPackage rec {
-   # We use the Pypi release, since it provides prebuilt webui assets
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zPBTUAHpPvNUzb+2MtdqEvIARU6f1r9PpZOUTXQBZWI=";
-+    hash = "sha256-gcHwR9eiou6HKBI4ab06+5CtOa3OtfdvB/sPL35dt2w=";
+     pname = "gradio_pdf";
+     inherit version;
+-    hash = "sha256-3mua+cZBzseXp5jONIy2OSmNpqz4s0Uvx5oW/eKgP1Y=";
++    hash = "sha256-HCfjJdd9DIRqm/dS00xlU9AYGM7U/b3zNo2IgZHtasc=";
    };
  
-   # fix packaging.ParserSyntaxError, which can't handle comments
+   nativeBuildInputs = [

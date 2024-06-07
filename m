@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geesefs: 0.41.0 -> 0.41.1
-Date: Fri, 07 Jun 2024 16:31:35 +0000
-Message-ID: <318020.merged.1717777895@nixpkgs.nixlore.dev>
-In-Reply-To: <318020@nixpkgs.nixlore.dev>
-References: <318020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julius: darwin build, add maintainer
+Date: Fri, 07 Jun 2024 16:31:40 +0000
+Message-ID: <318047.c2155168175@nixpkgs.nixlore.dev>
+In-Reply-To: <318047@nixpkgs.nixlore.dev>
+References: <318047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318020
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#issuecomment-2155168175
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb6fc28ccc4d7b3f0fcdd3d150086673ca5b9a1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4049

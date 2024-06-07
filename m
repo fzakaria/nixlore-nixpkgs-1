@@ -1,53 +1,165 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nchat:_3.67_=E2=86=92_4.86?=
-Date: Fri, 07 Jun 2024 21:01:07 +0000
-Message-ID: <318096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nchat:_3.67_=E2=86=92_4.86?=
+Date: Fri, 07 Jun 2024 21:01:08 +0000
+Message-ID: <318096.patch.90beba850d28@nixpkgs.nixlore.dev>
+In-Reply-To: <318096@nixpkgs.nixlore.dev>
+References: <318096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318096/commits/90beba850d2886073116f5271142d2435b150728
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #318085
-
-Updated also location of the program
-
-+ [Release notes](https://github.com/d99kris/nchat/releases/tag/v4.86)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/nchat/default.nix      | 45 ------------
+ pkgs/by-name/nc/nchat/package.nix             | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 71 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/nchat/default.nix
+ create mode 100644 pkgs/by-name/nc/nchat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318096
-base-commit: 7d916e720af6b2ca355e4d0cfb8e4f742c172239
+diff --git a/pkgs/applications/networking/instant-messengers/nchat/default.nix b/pkgs/applications/networking/instant-messengers/nchat/default.nix
+deleted file mode 100644
+index 0e3c7f6803fb..000000000000
+--- a/pkgs/applications/networking/instant-messengers/nchat/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, stdenv,  fetchFromGitHub, cmake, gperf
+-, file, ncurses, openssl, readline, sqlite, zlib
+-, AppKit, Cocoa, Foundation
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "nchat";
+-  version = "3.67";
+-
+-  src = fetchFromGitHub {
+-    owner = "d99kris";
+-    repo = "nchat";
+-    rev = "v${version}";
+-    hash = "sha256-PhvZejtSoDptzoMP5uIe6T0Ws/bQQXVuYH9uoZo3JsI=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace lib/tgchat/ext/td/CMakeLists.txt \
+-      --replace "get_git_head_revision" "#get_git_head_revision"
+-  '';
+-
+-  nativeBuildInputs = [ cmake gperf ];
+-
+-  buildInputs = [
+-    file # for libmagic
+-    ncurses
+-    openssl
+-    readline
+-    sqlite
+-    zlib
+-  ] ++ lib.optionals stdenv.isDarwin [ AppKit Cocoa Foundation ];
+-
+-  cmakeFlags = [
+-    "-DHAS_WHATSAPP=OFF" # go module build required
+-  ];
+-
+-  meta = with lib; {
+-    description = "Terminal-based chat client with support for Telegram and WhatsApp";
+-    mainProgram = "nchat";
+-    homepage = "https://github.com/d99kris/nchat";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ sikmir ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/by-name/nc/nchat/package.nix b/pkgs/by-name/nc/nchat/package.nix
+new file mode 100644
+index 000000000000..639aeef25d41
+--- /dev/null
++++ b/pkgs/by-name/nc/nchat/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  fetchFromGitHub,
++  file, # for libmagic
++  ncurses,
++  openssl,
++  readline,
++  sqlite,
++  zlib,
++  cmake,
++  gperf,
++  stdenv,
++  darwin,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "nchat";
++  version = "4.86";
++
++  src = fetchFromGitHub {
++    owner = "d99kris";
++    repo = "nchat";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ju9FabCxh/OvEFZee6ZzJEG5RpaCwR297SFk7leKnhA=";
++  };
++
++  postPatch = ''
++    substituteInPlace lib/tgchat/ext/td/CMakeLists.txt \
++      --replace "get_git_head_revision" "#get_git_head_revision"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    gperf
++  ];
++
++  buildInputs =
++    [
++      file # for libmagic
++      ncurses
++      openssl
++      readline
++      sqlite
++      zlib
++    ]
++    ++ lib.optionals stdenv.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        AppKit
++        Cocoa
++        Foundation
++      ]
++    );
++
++  cmakeFlags = [
++    "-DHAS_WHATSAPP=OFF" # go module build required
++  ];
++
++  meta = with lib; {
++    description = "Terminal-based chat client with support for Telegram and WhatsApp";
++    changelog = "https://github.com/d99kris/nchat/releases/tag/v${version}";
++    homepage = "https://github.com/d99kris/nchat";
++    license = licenses.mit;
++    mainProgram = "nchat";
++    maintainers = with maintainers; [
++      luftmensch-luftmensch
++      sikmir
++    ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 67c3c0e2bf76..63eead577efa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33336,10 +33336,6 @@ with pkgs;
+ 
+   ngt = callPackage ../development/libraries/ngt { };
+ 
+-  nchat = callPackage ../applications/networking/instant-messengers/nchat {
+-    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa Foundation;
+-  };
+-
+   nheko = libsForQt5.callPackage ../applications/networking/instant-messengers/nheko { };
+ 
+   notepad-next = libsForQt5.callPackage ../applications/editors/notepad-next { };

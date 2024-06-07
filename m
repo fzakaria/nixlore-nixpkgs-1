@@ -1,15 +1,29 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: install proper session .desktop files for both xorg and wayland
-Date: Fri, 07 Jun 2024 19:13:58 +0000
-Message-ID: <316239.c2155380149@nixpkgs.nixlore.dev>
-In-Reply-To: <316239@nixpkgs.nixlore.dev>
-References: <316239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metal-stack-metalctl: init at 0.16.2
+Date: Fri, 07 Jun 2024 19:15:51 +0000
+Message-ID: <316080.rc1631601744@nixpkgs.nixlore.dev>
+In-Reply-To: <316080.patch.daf5cd3e99e3@nixpkgs.nixlore.dev>
+References: <316080@nixpkgs.nixlore.dev> <316080.patch.daf5cd3e99e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316239#issuecomment-2155380149
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316080#discussion_r1631601744
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to draft, because after testing I found that the logic regarding the wrapper and `systemPackages` isn't right. I'll have to dive deeper to get to a point where it just works.
+> diff --git a/pkgs/by-name/me/metal-stack-metalctl/package.nix b/pkgs/by-name/me/metal-stack-metalctl/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  gitsha = "f9c3071b";                     # git rev-parse --short=8 HEAD
+> +  gittime = "2024-05-17T19:05:41+02:00";   # date --iso-8601=seconds
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "metal-stack";
+> +    repo = "metalctl";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-0Di9k00uziLZEvM3TxXuFPYojJNUye+v0cN3WMw7meM=";
+
+```suggestion
+    hash = "sha256-0Di9k00uziLZEvM3TxXuFPYojJNUye+v0cN3WMw7meM=";
+```

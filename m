@@ -1,17 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.19 -> 0.5.20
-Date: Fri, 07 Jun 2024 13:19:43 +0000
-Message-ID: <318002.r2104534357@nixpkgs.nixlore.dev>
-In-Reply-To: <318002@nixpkgs.nixlore.dev>
-References: <318002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.89.1 -> 1.90.0
+Date: Fri, 07 Jun 2024 13:22:59 +0000
+Message-ID: <317569.merged.1717766579@nixpkgs.nixlore.dev>
+In-Reply-To: <317569@nixpkgs.nixlore.dev>
+References: <317569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318002#pullrequestreview-2104534357
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317569
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Merged into master as 4236961145e11031b0d14bfc16dd97e3d6741072.

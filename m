@@ -1,86 +1,92 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "lcoogan" <lcoogan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snicat: migrate to buildGoModule
-Date: Fri, 07 Jun 2024 20:16:38 +0000
-Message-ID: <318084.patch.87934e2ea73f@nixpkgs.nixlore.dev>
-In-Reply-To: <318084@nixpkgs.nixlore.dev>
-References: <318084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_nchat_3.67_=E2=86=92_4.86?=
+Date: Fri, 07 Jun 2024 20:16:57 +0000
+Message-ID: <318085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318084/commits/87934e2ea73f06cd23f673f477655648347db778
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318085
+X-GitHub-Login: lcoogan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- pkgs/by-name/sn/snicat/deps.nix    | 12 ------------
- pkgs/by-name/sn/snicat/package.nix | 26 +++++++++++++++-----------
- 2 files changed, 15 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/by-name/sn/snicat/deps.nix
+- Package name: nchat
+- Latest released version: 4.86
 
-diff --git a/pkgs/by-name/sn/snicat/deps.nix b/pkgs/by-name/sn/snicat/deps.nix
-deleted file mode 100644
-index dca575f88344..000000000000
---- a/pkgs/by-name/sn/snicat/deps.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--[
--  {
--    goPackagePath = "github.com/therootcompany/sclient";
--    fetch = {
--      type = "FromGitHub";
--      owner = "therootcompany";
--      repo = "sclient";
--      rev = "v1.5.0";
--      sha256 = "sha256-NAFTOx2sm92K+d746Z5UpB1HGsJI6cJgmh+YTyVkJ0w=";
--    };
--  }
--]
-diff --git a/pkgs/by-name/sn/snicat/package.nix b/pkgs/by-name/sn/snicat/package.nix
-index bbc3fded5b2f..d38a45f59389 100644
---- a/pkgs/by-name/sn/snicat/package.nix
-+++ b/pkgs/by-name/sn/snicat/package.nix
-@@ -1,8 +1,9 @@
- { lib
--, buildGoPackage
-+, buildGoModule
- , fetchFromGitHub
-+, fetchpatch
- }:
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "snicat";
-   version = "0.0.1";
- 
-@@ -13,18 +14,21 @@ buildGoPackage rec {
-     hash = "sha256-fFlTBOz127le2Y7F9KKhbcldcyFEpAU5QiJ4VCAPs9Y=";
-   };
- 
--  goPackagePath = "github.com/CTFd/snicat";
-+  patches = [
-+    # Migrate to Go modules
-+    (fetchpatch {
-+      url = "https://github.com/CTFd/snicat/commit/098a5ce3141bae5d2e188338d78517d710d10f70.patch";
-+      hash = "sha256-pIdXViUz14nkvL1H3u3oFkm308XA2POtKIGZOKDO6p8=";
-+    })
-+  ];
- 
--  goDeps = ./deps.nix;
-+  vendorHash = "sha256-27ykI9HK1jFanxwa6QrN6ZS548JbFNSZHaXr4ciCVOE=";
-+  proxyVendor = true;
- 
--  ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
-+  ldflags = [ "-s" "-X main.version=v${version}" ];
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm555 go/bin/snicat $out/bin/sc
--
--    runHook postInstall
-+  postInstall = ''
-+    mv $out/bin/snicat $out/bin/sc
-   '';
- 
-   meta = with lib; {
+- Current version on the unstable channel: 3.67
+- Current version on the stable/release channel: 3.67
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+The only PR open is a bot update for an outdated version that was never merged.
+
+**Notify maintainers**
+
+@sikmir
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+I've gotten the newest package to build with this config and command:
+```nix
+{ lib, stdenv,  fetchFromGitHub, cmake, gperf
+, file, ncurses, openssl, readline, sqlite, zlib
+, AppKit ? null, Cocoa ? null, Foundation ? null
+}:
+
+stdenv.mkDerivation rec {
+  pname = "nchat";
+  version = "4.86";
+
+  src = fetchFromGitHub {
+    owner = "d99kris";
+    repo = "nchat";
+    rev = "v${version}";
+    hash = "sha256-ju9FabCxh/OvEFZee6ZzJEG5RpaCwR297SFk7leKnhA=";
+  };
+
+  postPatch = ''
+    substituteInPlace lib/tgchat/ext/td/CMakeLists.txt \
+      --replace "get_git_head_revision" "#get_git_head_revision"
+  '';
+
+  nativeBuildInputs = [ cmake gperf ];
+
+  buildInputs = [
+    file # for libmagic
+    ncurses
+    openssl
+    readline
+    sqlite
+    zlib
+  ] ++ lib.optionals stdenv.isDarwin [ AppKit Cocoa Foundation ];
+
+  cmakeFlags = [
+    "-DHAS_WHATSAPP=OFF" # go module build required
+  ];
+
+  meta = with lib; {
+    description = "Terminal-based chat client with support for Telegram and WhatsApp";
+    mainProgram = "nchat";
+    homepage = "https://github.com/d99kris/nchat";
+    license = licenses.mit;
+    maintainers = with maintainers; [ sikmir ];
+    platforms = platforms.unix;
+  };
+}
+```
+```sh
+$ nix-build -E "with import <nixpkgs> {}; callPackage ./default.nix {}"
+```
+I don't know nix yet. I'm just hacking my way around
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318085

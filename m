@@ -1,17 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: upgrade .net 9 to preview 4
-Date: Fri, 07 Jun 2024 21:01:43 +0000
-Message-ID: <317856.r2105352673@nixpkgs.nixlore.dev>
-In-Reply-To: <317856@nixpkgs.nixlore.dev>
-References: <317856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ijhttp: init at 241.14494.240
+Date: Fri, 07 Jun 2024 21:02:36 +0000
+Message-ID: <317995.r2105356138@nixpkgs.nixlore.dev>
+In-Reply-To: <317995@nixpkgs.nixlore.dev>
+References: <317995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317856#pullrequestreview-2105352673
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317995#pullrequestreview-2105356138
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

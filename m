@@ -1,12 +1,12 @@
 From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fedimint: init at 0.3.2-rc.0
-Date: Fri, 07 Jun 2024 22:28:32 +0000
-Message-ID: <316309.rc1631753512@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 22:32:44 +0000
+Message-ID: <316309.rc1631755346@nixpkgs.nixlore.dev>
 In-Reply-To: <316309.rc1631684068@nixpkgs.nixlore.dev>
 References: <316309@nixpkgs.nixlore.dev> <316309.rc1631684068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316309#discussion_r1631753512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316309#discussion_r1631755346
 X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  FEDIMINT_BUILD_FORCE_GIT_HASH = gitRev;
 
-Our build system can detect it automatically, but only if `git` is available. If that's OK, I'll just add `git` to `buildInputs`
+Oh. Actually, it seems like the way this is downloaded, it's no longer git repository. OK. Will mock with 0oes.

@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-lint: init at 1.4.3
-Date: Fri, 07 Jun 2024 20:58:20 +0000
-Message-ID: <317455.rc1631680249@nixpkgs.nixlore.dev>
-In-Reply-To: <317455.patch.d13628ee2bde@nixpkgs.nixlore.dev>
-References: <317455@nixpkgs.nixlore.dev> <317455.patch.d13628ee2bde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.20.0 -> 0.23.0
+Date: Fri, 07 Jun 2024 21:31:33 +0000
+Message-ID: <317417.merged.1717795893@nixpkgs.nixlore.dev>
+In-Reply-To: <317417@nixpkgs.nixlore.dev>
+References: <317417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317455#discussion_r1631680249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317417
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake-lint/package.nix b/pkgs/by-name/cm/cmake-lint/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ python3Packages.setuptools ];
-> +
-> +  pythonImportsCheck = [ "cmakelint" ];
-> +
-> +  nativeCheckInputs = with python3Packages; [
-> +    pytest-cov
-
-```suggestion
-```
-we don't care about cov at all. Please patch out the requirement
+Merged into master as 3e35e22691ecfc1389ad640ee057b8f273c162e8.

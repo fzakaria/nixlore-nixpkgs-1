@@ -1,15 +1,17 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: 2ship2harkinian
-Date: Fri, 07 Jun 2024 03:31:59 +0000
-Message-ID: <316326.c2153783814@nixpkgs.nixlore.dev>
-In-Reply-To: <316326@nixpkgs.nixlore.dev>
-References: <316326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metal-stack-metalctl: init at 0.16.2
+Date: Fri, 07 Jun 2024 05:16:29 +0000
+Message-ID: <316080.c2154044967@nixpkgs.nixlore.dev>
+In-Reply-To: <316080@nixpkgs.nixlore.dev>
+References: <316080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2153783814
-X-GitHub-Login: boomshroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316080#issuecomment-2154044967
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just built the pull request. Appears to run flawlessly.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/editorconfig-mode-doesnt-change-the-source-now-what/46626/1

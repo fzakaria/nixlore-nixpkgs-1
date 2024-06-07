@@ -1,41 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.std-uritemplate: 0.0.57 -> 0.0.59
-Date: Fri, 07 Jun 2024 15:56:24 +0000
-Message-ID: <318043.patch.eaaf18bedb48@nixpkgs.nixlore.dev>
-In-Reply-To: <318043@nixpkgs.nixlore.dev>
-References: <318043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu: do not use native Wayland even when NIXOS_OZONE_WL is set
+Date: Fri, 07 Jun 2024 15:58:39 +0000
+Message-ID: <318039.rc1631416808@nixpkgs.nixlore.dev>
+In-Reply-To: <318039.patch.1fb71839a2fe@nixpkgs.nixlore.dev>
+References: <318039@nixpkgs.nixlore.dev> <318039.patch.1fb71839a2fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318043/commits/eaaf18bedb484006c7a02ef33045a47b39609bf0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318039#discussion_r1631416808
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/std-uritemplate/std-uritemplate/releases/tag/0.0.59
----
- pkgs/development/python-modules/std-uritemplate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/feishu/default.nix b/pkgs/applications/networking/instant-messengers/feishu/default.nix
+> @@ -179,7 +179,11 @@ stdenv.mkDerivation {
+>        wrapProgram $executable \
+>          --prefix XDG_DATA_DIRS    :  "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
+>          --prefix LD_LIBRARY_PATH  :  ${rpath}:$out/opt/bytedance/feishu:${addOpenGLRunpath.driverLink}/share \
+> -        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+> +        ${
+> +          # FIXME: Feishu currently crashes under native Wayland (see #318035)
+> +          # --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
 
-diff --git a/pkgs/development/python-modules/std-uritemplate/default.nix b/pkgs/development/python-modules/std-uritemplate/default.nix
-index 5b5d2faa301c..d0dbb244299d 100644
---- a/pkgs/development/python-modules/std-uritemplate/default.nix
-+++ b/pkgs/development/python-modules/std-uritemplate/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "std-uritemplate";
--  version = "0.0.57";
-+  version = "0.0.59";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "std_uritemplate";
-     inherit version;
--    hash = "sha256-9K3HF67BOFYuZSuV2nT8aBWpQiMdlxMUhWuB9DTBuUw=";
-+    hash = "sha256-LZHniQNIEP2p1iIigmLokse7P7PFyqbjF+xi4EOwnLc=";
-   };
- 
-   build-system = [ poetry-core ];
+```suggestion
+          # --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+```
+Probably should keep the trailing ` \`, so when we want to re-enable Wayland, it is as easy as un-comment it.

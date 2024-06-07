@@ -1,49 +1,71 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplehttp2server: migrate to buildGoModule
-Date: Fri, 07 Jun 2024 20:58:15 +0000
-Message-ID: <318095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplehttp2server: migrate to buildGoModule
+Date: Fri, 07 Jun 2024 20:58:16 +0000
+Message-ID: <318095.patch.7058dccca5b6@nixpkgs.nixlore.dev>
+In-Reply-To: <318095@nixpkgs.nixlore.dev>
+References: <318095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318095/commits/7058dccca5b62d2d2dc8c260bef220fd1364c856
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Migrating to `buildGoModule` so `buildGoPackage` can be deprecated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/servers/simplehttp2server/default.nix | 36 +++++++++++++---------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318095
-base-commit: 224c1952085bd30f980271ee80a86c91caa09f8d
+diff --git a/pkgs/servers/simplehttp2server/default.nix b/pkgs/servers/simplehttp2server/default.nix
+index b14056f5adca..3ec200a1d201 100644
+--- a/pkgs/servers/simplehttp2server/default.nix
++++ b/pkgs/servers/simplehttp2server/default.nix
+@@ -1,26 +1,32 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "simplehttp2server";
+   version = "3.1.3";
+ 
+-  goPackagePath = "github.com/GoogleChromeLabs/simplehttp2server";
+-
+   src = fetchFromGitHub {
+-     owner = "GoogleChromeLabs";
+-     repo = "simplehttp2server";
+-     rev = version;
+-     sha256 = "113mcfvy1m91wask5039mhr0187nlw325ac32785yl4bb4igi8aw";
++    owner = "GoogleChromeLabs";
++    repo = "simplehttp2server";
++    rev = version;
++    sha256 = "113mcfvy1m91wask5039mhr0187nlw325ac32785yl4bb4igi8aw";
+   };
+ 
+-  goDeps = ./deps.nix;
++  patches = [
++    # Migrate to Go modules
++    (fetchpatch {
++      url = "https://github.com/GoogleChromeLabs/simplehttp2server/commit/7090b4af33846c48b336335f6a19514b7c1d4392.patch";
++      hash = "sha256-xGBPNdAmOAUkr7j2VDfTi3Bm13y/b3nuqDLf1jiGct4=";
++    })
++  ];
++
++  vendorHash = "sha256-PcDy+46Pz6xOxxwkSjojsbKZyR1yHdbWAJT+HFAEKkA=";
++  proxyVendor = true;
+ 
+   meta = with lib; {
+-     homepage = "https://github.com/GoogleChromeLabs/simplehttp2server";
+-     description = "HTTP/2 server for development purposes";
+-     license = licenses.asl20;
+-     maintainers = with maintainers; [ yrashk ];
+-     mainProgram = "simplehttp2server";
++    homepage = "https://github.com/GoogleChromeLabs/simplehttp2server";
++    description = "HTTP/2 server for development purposes";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ yrashk ];
++    mainProgram = "simplehttp2server";
+   };
+-
+ }

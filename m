@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon: 1.25.1 -> 1.25.6
-Date: Fri, 07 Jun 2024 01:16:24 +0000
-Message-ID: <317876.patch.d97b752ae136@nixpkgs.nixlore.dev>
-In-Reply-To: <317876@nixpkgs.nixlore.dev>
-References: <317876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] home-assistant: 2024.5.5 -> 2024.6.0
+Date: Fri, 07 Jun 2024 01:17:58 +0000
+Message-ID: <317573.rc1630494988@nixpkgs.nixlore.dev>
+In-Reply-To: <317573.patch.5ebff117f5a7@nixpkgs.nixlore.dev>
+References: <317573@nixpkgs.nixlore.dev> <317573.patch.5ebff117f5a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317876/commits/d97b752ae136452187c116569748a3e420767832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317573#discussion_r1630494988
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/moon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+> @@ -56,7 +56,7 @@ in
+>  
+>  buildPythonPackage rec {
+>    pname = "python-matter-server";
+> -  version = "5.10.0";
+> +  version = "6.1.0";
+>    format = "pyproject";
 
-diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
-index 4923ea23da1c..5e6ad1c1e16f 100644
---- a/pkgs/development/tools/build-managers/moon/default.nix
-+++ b/pkgs/development/tools/build-managers/moon/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "moon";
--  version = "1.25.1";
-+  version = "1.25.6";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-LPQuP2OsR1TYnt7Qm8XRO0Ne7xliglJgQrMHNWnsYhM=";
-+    hash = "sha256-DFBQryGbanytawHtD3ygSL9ypzM9hoxVoVB1H9ruPu4=";
-   };
- 
--  cargoHash = "sha256-EWwUlKxsf0rZegxk1m11ZPIcfjwZKQ7C95l5UyGVFD0=";
-+  cargoHash = "sha256-6Ipfz4649vf7qsavkif/zNbElMiZPEi/2ZXHbRcxRTw=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+```suggestion
+  pyproject = true;
+```

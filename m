@@ -1,23 +1,29 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_13: init
+Subject: Re: [PATCH 0/4] Treewide cleanup meta description
 Date: Fri, 07 Jun 2024 16:32:17 +0000
-Message-ID: <317861.rc1631451497@nixpkgs.nixlore.dev>
-In-Reply-To: <317861.rc1631444144@nixpkgs.nixlore.dev>
-References: <317861@nixpkgs.nixlore.dev> <317861.rc1631444144@nixpkgs.nixlore.dev>
+Message-ID: <317959.rc1631451502@nixpkgs.nixlore.dev>
+In-Reply-To: <317959.patch.fd6ca8d0f59a@nixpkgs.nixlore.dev>
+References: <317959@nixpkgs.nixlore.dev> <317959.patch.fd6ca8d0f59a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317861#discussion_r1631451497
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317959#discussion_r1631451502
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.13/default.nix b/pkgs/development/compilers/zig/0.13/default.nix
-> @@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/applications/audio/moc/default.nix b/pkgs/applications/audio/moc/default.nix
+> @@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+>    ];
 >  
->      for file in ../doc/langref/*.zig; do
->        stage3/bin/zig run ../tools/doctest.zig -- --zig $PWD/stage3/bin/zig --cache-root cache-root -i "$file" -o "codedir/$(basename "$file").out"
-> +      cp "$file" codedir/
+>    meta = with lib; {
+> -    description = "An ncurses console audio player designed to be powerful and easy to use";
+> +    description = "Ncurses console audio player designed to be powerful and easy to use";
 
-1. Not sure, I've been trying to get Zig working with little success
-2. I thought I squashed it but must've forgot
+ncurses does some effort to have its name written in the same capitalization here: https://invisible-island.net/ncurses/announce.html
+
+Since this is not an option how it's done there, maybe better to leave it lower case:
+
+```suggestion
+    description = "ncurses console audio player designed to be powerful and easy to use";
+```

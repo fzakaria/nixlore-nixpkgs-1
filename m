@@ -1,15 +1,44 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Treewide cleanup meta description
-Date: Fri, 07 Jun 2024 17:07:39 +0000
-Message-ID: <317959.c2155217340@nixpkgs.nixlore.dev>
-In-Reply-To: <317959@nixpkgs.nixlore.dev>
-References: <317959@nixpkgs.nixlore.dev>
+Subject: Re: mujoco: improve derivations
+Date: Fri, 07 Jun 2024 17:08:20 +0000
+Message-ID: <317947.c2155218165@nixpkgs.nixlore.dev>
+In-Reply-To: <317947@nixpkgs.nixlore.dev>
+References: <317947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317959#issuecomment-2155217340
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317947#issuecomment-2155218165
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hear you, @K900. As I'm digging deeper to find what is causing the rebuilds, do you or anyone else, have ideas where these remaining 11-100 rebuilds could come from?
+> some kind of cmake-fu
+
+```
+$ cmake .. -LA | grep MUJOCO
+MUJOCO_BUILD_EXAMPLES:BOOL=ON
+MUJOCO_BUILD_MACOS_FRAMEWORKS:BOOL=OFF
+MUJOCO_BUILD_SIMULATE:BOOL=ON
+MUJOCO_BUILD_TESTS:BOOL=ON
+MUJOCO_DEP_VERSION_Eigen3:STRING=454f89af9d6f3525b1df5f9ef9c86df58bf2d4d3
+MUJOCO_DEP_VERSION_MarchingCubeCpp:STRING=5b79e5d6bded086a0abe276a4b5a69fc17ae9bf1
+MUJOCO_DEP_VERSION_abseil:STRING=fb3621f4f897824c0dbe0615fa94543df6192f30
+MUJOCO_DEP_VERSION_benchmark:STRING=e45585a4b8e75c28479fa4107182c28172799640
+MUJOCO_DEP_VERSION_ccd:STRING=7931e764a19ef6b21b443376c699bbc9c6d4fba8
+MUJOCO_DEP_VERSION_glfw3:STRING=7482de6071d21db77a7236155da44c172a7f6c9e
+MUJOCO_DEP_VERSION_gtest:STRING=f8d7d77c06936315286eb55f8de22cd23c188571
+MUJOCO_DEP_VERSION_lodepng:STRING=b4ed2cd7ecf61d29076169b49199371456d4f90b
+MUJOCO_DEP_VERSION_qhull:STRING=0c8fc90d2037588024d9964515c1e684f6007ecc
+MUJOCO_DEP_VERSION_sdflib:STRING=7c49cfba9bbec763b5d0f7b90b26555f3dde8088
+MUJOCO_DEP_VERSION_tinyobjloader:STRING=1421a10d6ed9742f5b2c1766d22faa6cfbc56248
+MUJOCO_DEP_VERSION_tinyxml2:STRING=9a89766acc42ddfa9e7133c7d81a5bda108a0ade
+MUJOCO_ENABLE_AVX:BOOL=ON
+MUJOCO_ENABLE_AVX_INTRINSICS:BOOL=ON
+MUJOCO_ENABLE_RPATH:BOOL=ON
+MUJOCO_EXTRAS_STATIC_GLFW:BOOL=ON
+MUJOCO_HARDEN:BOOL=OFF
+MUJOCO_SIMULATE_USE_SYSTEM_GLFW:BOOL=OFF
+MUJOCO_SIMULATE_USE_SYSTEM_MUJOCO:BOOL=OFF
+MUJOCO_TEST_PYTHON_UTIL:BOOL=ON
+```
+seems like the sanest approach. Good idea.

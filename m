@@ -1,34 +1,52 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 03:45:34 +0000
-Message-ID: <317772.rc1630603747@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
+Date: Fri, 07 Jun 2024 03:48:47 +0000
+Message-ID: <317737.rc1630610630@nixpkgs.nixlore.dev>
+In-Reply-To: <317737.rc1630569660@nixpkgs.nixlore.dev>
+References: <317737@nixpkgs.nixlore.dev> <317737.rc1630569660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630603747
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#discussion_r1630610630
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -33,7 +34,7 @@ let
->      systems
->      ;
->  
-> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+> diff --git a/pkgs/development/libraries/gstreamer/good/souploader.diff b/pkgs/development/libraries/gstreamer/good/souploader.diff
+> @@ -1,13 +1,164 @@
+> [...]
+> +      * If so use that. Otherwise we will try to load our own version to use preferring 3. */
+> + 
+> +-    if ((handle = dlopen (LIBSOUP_3_SONAME, RTLD_NOW | RTLD_NOLOAD))) {
+> +-      libsoup_sonames[0] = LIBSOUP_3_SONAME;
+> +-      GST_DEBUG ("LibSoup 3 found");
+> +-    } else if ((handle = dlopen (LIBSOUP_2_SONAME, RTLD_NOW | RTLD_NOLOAD))) {
+> +-      libsoup_sonames[0] = LIBSOUP_2_SONAME;
+> ++    if ((handle = dlopen ("@nixLibSoup2Path@/" LIBSOUP_2_SONAME, RTLD_NOW | RTLD_NOLOAD))) {
 
-Since my system has bintfmt set up, a better look into this issue is on a system without binfmt that is also ARM. Using the hardcode, I get this error:
-```
-error: a 'x86_64-linux' with features {} is required to build '/nix/store/lmx4147d1l51j1qvwhy7wh3kll5ssyq7-maintainer-teams.json.drv', but I am a 'aarch64-linux' with features {benchmark, big-parallel, gccarch-armv8-a, kvm, nixos-test}
-```
+which libsoup the testcode is linking is irrelevant as the same issue happens when linking to libsoup_3 and then trying to dlopen libsoup_3 using the fullpath of a copy.
 
-Upstream only does:
+dlopen tests with libsoup_3
+```console
+$ $CC -Wall main.c -L$PWD/result/lib -Wl,-R$PWD/result/lib -lsoup-3.0 -o test -DSOUP3_PATH=\"$PWD/result/lib\" -DSOUP2_PATH=\"$PWD/result-2/lib\"
+$ ./test
+opened succeeded: libsoup-3.0.so.0
+opened succeeded: libsoup-3.0.so
+open failed:      libsoup-2.4.so.1
+open failed:      libsoup-2.4.so
+opened succeeded: /home/anna/src/dlopen/result/lib/libsoup-3.0.so.0
+opened succeeded: /home/anna/src/dlopen/result/lib/libsoup-3.0.so
+open failed:      /home/anna/src/dlopen/result-2/lib/libsoup-2.4.so.1
+open failed:      /home/anna/src/dlopen/result-2/lib/libsoup-2.4.so
+$ cp -r result/ libsoup3-copy
+$ $CC -Wall main.c -L$PWD/result/lib -Wl,-R$PWD/result/lib -lsoup-3.0 -o test -DSOUP3_PATH=\"$PWD/libsoup3-copy/lib\" -DSOUP2_PATH=\"$PWD/result-2/lib\"
+$ ./test
+opened succeeded: libsoup-3.0.so.0
+opened succeeded: libsoup-3.0.so
+open failed:      libsoup-2.4.so.1
+open failed:      libsoup-2.4.so
+open failed:      /home/anna/src/dlopen/libsoup3-copy/lib/libsoup-3.0.so.0
+open failed:      /home/anna/src/dlopen/libsoup3-copy/lib/libsoup-3.0.so
+open failed:      /home/anna/src/dlopen/result-2/lib/libsoup-2.4.so.1
+open failed:      /home/anna/src/dlopen/result-2/lib/libsoup-2.4.so
 ```
-warning: The check omitted these incompatible systems: aarch64-darwin, armv5tel-linux, armv6l-linux, armv7l-linux, i686-linux, mipsel-linux, powerpc64le-linux, riscv64-linux, x86_64-darwin, x86_64-linux
-Use '--all-systems' to check all.
-```
-
-While with my PR builds the checks.

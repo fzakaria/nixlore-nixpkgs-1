@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "max-ishere" <max-ishere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
-Date: Sun, 02 Jun 2024 17:52:59 +0000
-Message-ID: <298944.r2092570586@nixpkgs.nixlore.dev>
-In-Reply-To: <298944@nixpkgs.nixlore.dev>
-References: <298944@nixpkgs.nixlore.dev>
+Subject: Re: Contributors for catppucin, why cant you just agree on a default across packages?
+Date: Fri, 07 Jun 2024 09:28:12 +0000
+Message-ID: <298926.c2154457227@nixpkgs.nixlore.dev>
+In-Reply-To: <298926@nixpkgs.nixlore.dev>
+References: <298926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#pullrequestreview-2092570586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298926#issuecomment-2154457227
+X-GitHub-Login: max-ishere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please cleanup the commit history
+@keenanweaver Thanks for mentioning it, catppuccin-nix is gonna make my config so much simpler.

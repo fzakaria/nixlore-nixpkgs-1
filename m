@@ -1,168 +1,263 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] xplorer: use yarn{Build,Config}Hook for frontend-build
-Date: Fri, 07 Jun 2024 13:37:23 +0000
-Message-ID: <318015.patch.9fbd21c5d506@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] kuro: use yarn{Build,Config}Hook
+Date: Fri, 07 Jun 2024 13:37:24 +0000
+Message-ID: <318015.patch.48030a2806fa@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/9fbd21c5d5069c75be6716e098a27fe9a6b97244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/48030a2806fa9c2400a3d37974bb620413b0814a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../file-managers/xplorer/default.nix         | 28 +++---
- .../file-managers/xplorer/package.json        | 88 -------------------
- 2 files changed, 14 insertions(+), 102 deletions(-)
- delete mode 100644 pkgs/applications/file-managers/xplorer/package.json
+ pkgs/applications/misc/kuro/default.nix  |  35 +++---
+ pkgs/applications/misc/kuro/package.json | 149 -----------------------
+ 2 files changed, 16 insertions(+), 168 deletions(-)
+ delete mode 100644 pkgs/applications/misc/kuro/package.json
 
-diff --git a/pkgs/applications/file-managers/xplorer/default.nix b/pkgs/applications/file-managers/xplorer/default.nix
-index 027c051fef79..9c3a04e8dde3 100644
---- a/pkgs/applications/file-managers/xplorer/default.nix
-+++ b/pkgs/applications/file-managers/xplorer/default.nix
-@@ -6,7 +6,10 @@
- , freetype
- , gtk3
- , libsoup
--, mkYarnPackage
-+, stdenvNoCC
+diff --git a/pkgs/applications/misc/kuro/default.nix b/pkgs/applications/misc/kuro/default.nix
+index 55a2e04c9326..02911f312122 100644
+--- a/pkgs/applications/misc/kuro/default.nix
++++ b/pkgs/applications/misc/kuro/default.nix
+@@ -1,17 +1,20 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , fetchYarnDeps
 +, yarnConfigHook
 +, yarnBuildHook
 +, nodejs
- , openssl
- , pkg-config
- , rustPlatform
-@@ -25,7 +28,7 @@ let
-     sha256 = "sha256-VFRdkSfe2mERaYYtZlg9dvH1loGWVBGwiTRj4AoNEAo=";
+ , makeWrapper
+ , makeDesktopItem
+ , copyDesktopItems
+-, mkYarnPackage
+ , electron_29
+ }:
+ 
+ let
+   electron = electron_29;
+ in
+-mkYarnPackage rec {
++stdenv.mkDerivation rec {
+   pname = "kuro";
+   version = "9.0.0";
+ 
+@@ -22,8 +25,6 @@ mkYarnPackage rec {
+     hash = "sha256-9Z/r5T5ZI5aBghHmwiJcft/x/wTRzDlbIupujN2RFfU=";
    };
  
--  frontend-build = mkYarnPackage {
-+  frontend-build = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit version src;
-     pname = "xplorer-ui";
+-  packageJSON = ./package.json;
+-
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+     hash = "sha256-GTiNv7u1QK/wjQgpka7REuoLn2wjZG59kYJQaZZPycI=";
+@@ -32,30 +33,29 @@ mkYarnPackage rec {
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
  
-@@ -33,19 +36,16 @@ let
-       yarnLock = src + "/yarn.lock";
-       sha256 = "sha256-H37vD0GTSsWV5UH7C6UANDWnExTGh8yqajLn3y7P2T8=";
-     };
--
--    packageJSON = ./package.json;
--
--    buildPhase = ''
--      export HOME=$(mktemp -d)
--      yarn --offline run prebuild
--
--      cp -r deps/xplorer/out $out
-+    nativeBuildInputs = [
-+      yarnConfigHook
-+      yarnBuildHook
-+      nodejs
-+    ];
-+    yarnBuildScript = "prebuild";
-+    installPhase = ''
-+      cp -r out $out
-     '';
--
--    distPhase = "true";
--    dontInstall = true;
--  };
-+  });
- in
+   nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    nodejs
+     makeWrapper
+     copyDesktopItems
+   ];
  
- rustPlatform.buildRustPackage {
-diff --git a/pkgs/applications/file-managers/xplorer/package.json b/pkgs/applications/file-managers/xplorer/package.json
+-  postBuild = ''
+-    pushd deps/kuro
+-
+-    yarn --offline run electron-builder \
+-      --dir \
+-      -c.electronDist=${electron}/libexec/electron \
+-      -c.electronVersion=${electron.version}
+-
+-    popd
+-  '';
++  yarnBuildScript = "electron-builder";
++  yarnBuildFlags = [
++    "--dir"
++    "-c.electronDist=${electron}/libexec/electron"
++    "-c.electronVersion=${electron.version}"
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     # resources
+     mkdir -p "$out/share/lib/kuro"
+-    cp -r ./deps/kuro/dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/kuro"
++    cp -r ./dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/kuro"
+ 
+     # icons
+-    install -Dm644 ./deps/kuro/static/Icon.png $out/share/icons/hicolor/1024x1024/apps/kuro.png
++    install -Dm644 ./static/Icon.png $out/share/icons/hicolor/1024x1024/apps/kuro.png
+ 
+     # executable wrapper
+     makeWrapper '${electron}/bin/electron' "$out/bin/kuro" \
+@@ -65,9 +65,6 @@ mkYarnPackage rec {
+ 
+     runHook postInstall
+   '';
+-  # Do not attempt generating a tarball for contents again.
+-  # note: `doDist = false;` does not work.
+-  distPhase = "true";
+ 
+   desktopItems = [
+     (makeDesktopItem {
+diff --git a/pkgs/applications/misc/kuro/package.json b/pkgs/applications/misc/kuro/package.json
 deleted file mode 100644
-index fd381eb347d9..000000000000
---- a/pkgs/applications/file-managers/xplorer/package.json
+index 0ae2f22c08db..000000000000
+--- a/pkgs/applications/misc/kuro/package.json
 +++ /dev/null
-@@ -1,88 +0,0 @@
+@@ -1,149 +0,0 @@
 -{
--  "name": "xplorer",
--  "description": "Xplorer, a customizable, modern file manager",
--  "version": "0.3.1",
--  "author": "Justin Maximillian Kimlim <kimlimjustin@gmail.com>",
--  "icon": "build/icon.icns",
--  "private": true,
--  "homepage": "https://xplorer.space",
--  "repository": {
--    "type": "git",
--    "url": "https://github.com/kimlimjustin/xplorer.git"
+-  "name": "kuro",
+-  "productName": "Kuro",
+-  "version": "9.0.0",
+-  "description": "Elegant Microsoft To-Do desktop app (Ao fork)",
+-  "license": "MIT",
+-  "repository": "davidsmorais/kuro",
+-  "author": {
+-    "name": "davidsmorais",
+-    "email": "david@dsmorais.com",
+-    "url": "https://github.com/davidsmorais"
 -  },
--  "os": ["darwin", "win32", "linux"],
--  "scripts": {
--    "start": "yarn dev",
--    "web": "concurrently \"cd api/web && cargo run\" \"live-server ./out/src --no-browser\"",
--    "dev": "yarn compile && concurrently --kill-others \"yarn compile:watch\" \"yarn sass:watch\" \"yarn web\" \"tauri dev\"",
--    "clean": "rimraf out",
--    "sass": "sass src/Public/style.scss out/src/Public/style.css",
--    "sass:watch": "node scripts/sass-watcher.js",
--    "docs": "yarn --cwd ./docs start",
--    "pretest": "yarn compile",
--    "test": "jest",
--    "copyfiles": "node scripts/copyfiles",
--    "compile": "webpack && yarn sass && yarn copyfiles",
--    "compile:watch": "webpack --watch",
--    "crowdin": "crowdin",
--    "crowdin:pull": "crowdin pull",
--    "postcrowdin:pull": "node scripts/post_crowdin_pull.js",
--    "crowdin:sync": "yarn --cwd ./docs write-translations && crowdin upload && crowdin download",
--    "lint": "eslint -c .eslintrc.yml --ext .ts ./src",
--    "prettier": "prettier --write src",
--    "grunt": "grunt",
--    "css:minify": "cleancss --batch --batch-suffix \"\" out/**/*.css ",
--    "prebuild": "yarn compile && yarn grunt && yarn css:minify",
--    "build": "tauri build",
--    "postinstall": "husky install",
--    "fakefiles": "python scripts/generate-fake-files.py 1000"
--  },
--  "workspaces": ["packages/*"],
--  "keywords": [
--    "Xplorer",
--    "File explorer",
--    "File",
--    "File manager",
--    "Folders",
--    "Directory"
+-  "maintainers": [
+-    {
+-      "name": "davidsmorais",
+-      "email": "david@dsmorais.com",
+-      "url": "https://github.com/davidsmorais"
+-    }
 -  ],
--  "license": "Apache-2.0",
--  "devDependencies": {
--    "@crowdin/cli": "^3.6.5",
--    "@tauri-apps/cli": "^1.1.1",
--    "@types/jest": "^27.0.2",
--    "@types/marked": "^4.0.1",
--    "@typescript-eslint/eslint-plugin": "^5.4.0",
--    "@typescript-eslint/parser": "^5.4.0",
--    "buffer": "^6.0.3",
--    "clean-css-cli": "^5.3.3",
--    "concurrently": "^6.2.1",
--    "cpy": "^8.1.2",
--    "eslint": "^8.2.0",
--    "grunt": "^1.4.1",
--    "grunt-cli": "^1.4.3",
--    "grunt-contrib-uglify": "^5.0.1",
--    "grunt-contrib-watch": "^1.1.0",
--    "husky": "^7.0.2",
--    "jest": "^27.1.0",
--    "live-server": "^1.2.1",
--    "node-watch": "^0.7.1",
--    "postinstall-postinstall": "^2.1.0",
--    "prettier": "2.5.1",
--    "rimraf": "^3.0.2",
--    "sass": "1.45.2",
--    "ts-jest": "^27.0.7",
--    "ts-loader": "^9.2.6",
--    "typescript": "^4.4.2",
--    "webpack": "^5.58.2",
--    "webpack-cli": "^4.9.0"
+-  "scripts": {
+-    "postinstall": "electron-builder install-app-deps",
+-    "icons": "electron-icon-maker --input=./static/Icon.png --output=./build/",
+-    "test": "xo && stylelint 'src/style/*.css'",
+-    "release": "yarn version && rm -rf dist build && yarn icons && electron-builder --publish never",
+-    "build-snap": "electron-builder --linux snap",
+-    "build-win": "electron-builder --win",
+-    "start": "electron ."
 -  },
 -  "dependencies": {
--    "@tauri-apps/api": "^1.1.0",
--    "highlight.js": "^11.2.0",
--    "mammoth": "^1.4.18",
--    "marked": "^4.0.15",
--    "xlsx": "^0.17.1"
+-    "auto-launch": "^5.0.1",
+-    "electron-context-menu": "^3.6.1",
+-    "electron-debug": "^1.4.0",
+-    "electron-dl": "^2.0.0",
+-    "electron-store": "^8.1.0",
+-    "lodash": "^4.17.21"
 -  },
--  "optionalDependencies": {}
+-  "devDependencies": {
+-    "electron": "^22.1.0",
+-    "electron-builder": "^23.6.0",
+-    "electron-icon-maker": "^0.0.5",
+-    "stylelint": "^14.9.1",
+-    "xo": "^0.53.1"
+-  },
+-  "xo": {
+-    "envs": [
+-      "browser",
+-      "node"
+-    ],
+-    "rules": {
+-      "n/prefer-global/process": 0,
+-      "unicorn/prefer-module": 0,
+-      "unicorn/no-for-loop": 0,
+-      "unicorn/no-array-for-each": 0,
+-      "import/extensions": 0,
+-      "object-curly-spacing": 0,
+-      "quote-props": 0,
+-      "unicorn/prefer-query-selector": 0,
+-      "quotes": [
+-        "error",
+-        "double"
+-      ]
+-    },
+-    "space": 2
+-  },
+-  "stylelint": {
+-    "rules": {
+-      "block-closing-brace-empty-line-before": "never",
+-      "block-closing-brace-newline-after": "always",
+-      "block-no-empty": true,
+-      "block-opening-brace-space-before": "always",
+-      "color-hex-case": "upper",
+-      "color-hex-length": "long",
+-      "color-no-invalid-hex": true,
+-      "comment-no-empty": true,
+-      "declaration-block-semicolon-space-before": "never",
+-      "indentation": 2,
+-      "max-empty-lines": 0,
+-      "no-duplicate-selectors": true
+-    }
+-  },
+-  "build": {
+-    "appId": "com.davidsmorais.kuro",
+-    "snap": {
+-      "title": "Kuro"
+-    },
+-    "files": [
+-      "**/*",
+-      "!media${/*}",
+-      "!docs${/*}"
+-    ],
+-    "win": {
+-      "target": [
+-        {
+-          "target": "nsis",
+-          "arch": [
+-            "x64"
+-          ]
+-        }
+-      ],
+-      "icon": "icons/win/icon.ico",
+-      "publish": {
+-        "provider": "github",
+-        "releaseType": "release"
+-      }
+-    },
+-    "linux": {
+-      "category": "Office",
+-      "icon": "icons/png",
+-      "description": "Kuro is an unofficial, featureful, open source, community-driven, free Microsoft To-Do app, used by people in more than 120 countries. (Ao fork)",
+-      "synopsis": "Elegant Microsoft To-Do desktop app (Ao fork)",
+-      "publish": {
+-        "provider": "github",
+-        "releaseType": "release"
+-      },
+-      "target": [
+-        {
+-          "target": "AppImage",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "deb",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "pacman",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "rpm",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "snap",
+-          "arch": [
+-            "x64"
+-          ]
+-        }
+-      ]
+-    }
+-  }
 -}

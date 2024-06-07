@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.tensordict: disable flaky test
-Date: Fri, 07 Jun 2024 22:42:55 +0000
-Message-ID: <318111.c2155662051@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 22:43:07 +0000
+Message-ID: <318111.c2155662153@nixpkgs.nixlore.dev>
 In-Reply-To: <318111@nixpkgs.nixlore.dev>
 References: <318111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318111#issuecomment-2155662051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318111#issuecomment-2155662153
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318111` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 318111` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 

@@ -1,18 +1,19 @@
-From: "betalars" <betalars@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome collides with pipewire
-Date: Fri, 07 Jun 2024 10:41:00 +0000
-Message-ID: <317754.c2154573454@nixpkgs.nixlore.dev>
-In-Reply-To: <317754@nixpkgs.nixlore.dev>
-References: <317754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.75.2 -> 1.76.0
+Date: Fri, 07 Jun 2024 10:41:15 +0000
+Message-ID: <317767.c2154573838@nixpkgs.nixlore.dev>
+In-Reply-To: <317767@nixpkgs.nixlore.dev>
+References: <317767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317754#issuecomment-2154573454
-X-GitHub-Login: betalars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317767#issuecomment-2154573838
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyways ... I think a slightly better error message could help here.
+Result of `nixpkgs-review pr 317767` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I think it is counter intuitive that you have to explicitly disable pulse to enable pipewire in gnome.
-That is also not needed for plasma.
+  1 package built:
+
+- raycast

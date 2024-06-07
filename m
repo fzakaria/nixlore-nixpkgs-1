@@ -1,29 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 03:39:37 +0000
-Message-ID: <317772.rc1630596158@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
+Date: Fri, 07 Jun 2024 03:43:28 +0000
+Message-ID: <317737.rc1630598041@nixpkgs.nixlore.dev>
+In-Reply-To: <317737.rc1630569660@nixpkgs.nixlore.dev>
+References: <317737@nixpkgs.nixlore.dev> <317737.rc1630569660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630596158
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#discussion_r1630598041
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -33,7 +34,7 @@ let
->      systems
->      ;
->  
-> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+> diff --git a/pkgs/development/libraries/gstreamer/good/souploader.diff b/pkgs/development/libraries/gstreamer/good/souploader.diff
+> @@ -1,13 +1,164 @@
+> [...]
+> +      * If so use that. Otherwise we will try to load our own version to use preferring 3. */
+> + 
+> +-    if ((handle = dlopen (LIBSOUP_3_SONAME, RTLD_NOW | RTLD_NOLOAD))) {
+> +-      libsoup_sonames[0] = LIBSOUP_3_SONAME;
+> +-      GST_DEBUG ("LibSoup 3 found");
+> +-    } else if ((handle = dlopen (LIBSOUP_2_SONAME, RTLD_NOW | RTLD_NOLOAD))) {
+> +-      libsoup_sonames[0] = LIBSOUP_2_SONAME;
+> ++    if ((handle = dlopen ("@nixLibSoup2Path@/" LIBSOUP_2_SONAME, RTLD_NOW | RTLD_NOLOAD))) {
 
-> And I'm specifically asking whether removing the _hardcoded_ part here actually helps making any command work.
-
-Both commands seem to work until Darwin fails with the `stdenv.isLinux` assert fails. I've pushed a fix to not include the NixOS stuff outside on Darwin (using `--all-systems`). With the hardcoded value (and removing `--all-systems`), it tries calling a binfmt I have set up for x86. On NixOS on Apple Silicon, getting x86 emulation working is a pain. Making it `inherit system` makes the build work for the Flake check.
-
-> So unless you noticed something else that was broken, it doesn't seem to be necessary to remove the hardcoded value.
-
-Why do we even need hardcoded values in the first place? Imo, it's better to abstract that out to `builtins.currentSystem` or whatever system-specific attribute set something is a part of.
+Linux doesn’t use the full path for libsoup 2.4. It only uses it for libsoup3, which is duplicating the behavior of https://github.com/NixOS/nixpkgs/pull/276408 (though I wonder if the trailing `/` should be included in the substitution rather than in the patch).

@@ -1,55 +1,52 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdcm, or-tools: improve darwin build
-Date: Fri, 07 Jun 2024 06:35:34 +0000
-Message-ID: <317930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdcm: improve darwin build
+Date: Fri, 07 Jun 2024 06:35:35 +0000
+Message-ID: <317930.patch.dc2c1730866e@nixpkgs.nixlore.dev>
+In-Reply-To: <317930@nixpkgs.nixlore.dev>
+References: <317930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317930/commits/dc2c1730866ed40d16fb375919d5fc49cf8510fd
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Inspecting the build logs the following error message appeared several times during the `cmakeConfigurePhase`:
-```
-* Error: Could not run sw_vers:
-  No such file or directory
-```
-This PR adds `DarwinTools` to the `nativeBuildInputs` for darwin builds to provide the `sw_vers` command during builds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-ℹ️ 2 packages marked as broken and skipped: **c3d ezminc**
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gdcm/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317930
-base-commit: 4f4846ed59f5c171ffdc6e17cb690e0010d0d12e
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index 18058af21cb1..84e0686d5937 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -6,6 +6,7 @@
+ , vtk
+ , ApplicationServices
+ , Cocoa
++, DarwinTools # sw_vers
+ , libiconv
+ , enablePython ? false
+ , python ? null
+@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-  ];
++  ] ++ lib.optional stdenv.isDarwin DarwinTools;
+ 
+   buildInputs = [
+     expat
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06a9b63930ae..c7ec8896d1a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20897,6 +20897,7 @@ with pkgs;
+   };
+ 
+   gdcm = callPackage ../development/libraries/gdcm {
++    inherit (darwin) DarwinTools;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Cocoa;
+   };
+ 

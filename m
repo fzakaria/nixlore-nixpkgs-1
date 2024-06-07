@@ -1,19 +1,22 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.41.0 -> 0.41.1
-Date: Fri, 07 Jun 2024 20:10:31 +0000
-Message-ID: <318063.c2155481228@nixpkgs.nixlore.dev>
-In-Reply-To: <318063@nixpkgs.nixlore.dev>
-References: <318063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.coffea: 2024.5.0 -> 2024.6.0
+Date: Fri, 07 Jun 2024 20:16:05 +0000
+Message-ID: <318081.c2155488088@nixpkgs.nixlore.dev>
+In-Reply-To: <318081@nixpkgs.nixlore.dev>
+References: <318081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318063#issuecomment-2155481228
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318081#issuecomment-2155488088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen you added the backport label, but this cannot be backported.
+Result of `nixpkgs-review pr 318081` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`24.05` is on `0.40.5` and `0.41.0` had breaking changes.
+  4 packages built:
 
-We could cherry-pick the upstream OpenTelemetry version bump commit on top of `0.40.5` though.
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

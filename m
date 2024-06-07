@@ -1,22 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apacheHttpdPackages.mod_jk: 1.2.48 -> 1.2.49, rename from tomcat_connectors
-Date: Fri, 07 Jun 2024 06:42:18 +0000
-Message-ID: <297826.rc1630721133@nixpkgs.nixlore.dev>
-In-Reply-To: <297826.rc1629651271@nixpkgs.nixlore.dev>
-References: <297826@nixpkgs.nixlore.dev> <297826.rc1629651271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metacubexd: init at 1.140.0
+Date: Fri, 07 Jun 2024 07:45:06 +0000
+Message-ID: <297721.c2154280459@nixpkgs.nixlore.dev>
+In-Reply-To: <297721@nixpkgs.nixlore.dev>
+References: <297721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297826#discussion_r1630721133
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297721#issuecomment-2154280459
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1289,6 +1289,7 @@ mapAliases ({
->    tokodon = plasma5Packages.tokodon;
->    tokyo-night-gtk = tokyonight-gtk-theme; # Added 2024-01-28
->    tootle = throw "'tootle' has been removed as it is not maintained upstream. Consider using 'tuba' instead"; # Added 2024-02-11
-> +  tomcat_connectors = throw "'tomcat_connectors' has been renamed to 'apacheHttpdPackages.mod_jk'"; # Added 2024-03-21
-
-Thanks for the review! I changed the alias to not to throw.
+I haven't figured out lockfile errors while trying to build yacd, so I think I'm dropping it in this pr.

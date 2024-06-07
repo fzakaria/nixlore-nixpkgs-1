@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri: Try to consider services.xserver.xkb.layout
-Date: Fri, 07 Jun 2024 17:50:03 +0000
-Message-ID: <316275.c2155270484@nixpkgs.nixlore.dev>
-In-Reply-To: <316275@nixpkgs.nixlore.dev>
-References: <316275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: install proper session .desktop files for both xorg and wayland
+Date: Fri, 07 Jun 2024 19:13:58 +0000
+Message-ID: <316239.c2155380149@nixpkgs.nixlore.dev>
+In-Reply-To: <316239@nixpkgs.nixlore.dev>
+References: <316239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316275#issuecomment-2155270484
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316239#issuecomment-2155380149
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #318060
+Converted to draft, because after testing I found that the logic regarding the wrapper and `systemPackages` isn't right. I'll have to dive deeper to get to a point where it just works.

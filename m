@@ -1,52 +1,123 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radare2,iaito: 5.9.0 -> 5.9.2
-Date: Fri, 07 Jun 2024 20:18:11 +0000
-Message-ID: <318086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radare2: 5.9.0 -> 5.9.2
+Date: Fri, 07 Jun 2024 20:18:12 +0000
+Message-ID: <318086.patch.c0381f6b72e6@nixpkgs.nixlore.dev>
+In-Reply-To: <318086@nixpkgs.nixlore.dev>
+References: <318086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318086/commits/c0381f6b72e648e894617a34881d77490e6359ce
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-- **radare2: 5.9.0 -> 5.9.2**
-- **iaito: 5.9.0 -> 5.9.2**
-- A small code refactor.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/radare2/default.nix        | 53 ++++++++++++-------
+ 1 file changed, 33 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318086
-base-commit: ec6dd23a30fc2f764622a2d259c0c8f42415ce4b
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index 0efbd75773ff..8d75f994aee6 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -29,8 +29,8 @@
+ }:
+ 
+ let
+-  # FIXME: Compare revision with
+-  # https://github.com/radareorg/radare2/blob/master/libr/arch/p/arm/v35/Makefile#L26-L27
++  # NOTE: Check these revision changes when updating the package.
++  # https://github.com/radareorg/radare2/blob/master/libr/arch/p/arm/v35/Makefile#L25-L26
+   arm64 = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "vector35-arch-arm64";
+@@ -44,15 +44,15 @@ let
+     hash = "sha256-YhfgJ7M8ys53jh1clOzj0I2yfJshXQm5zP0L9kMYsmk=";
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "radare2";
+-  version = "5.9.0";
++  version = "5.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "radare";
+     repo = "radare2";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-h2IYOGr+yCgCJR1gB4jibcUt1A+8IuNVoTUcJ83lKHw=";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-smsjGfTvSTVwd7nhWhptYpkus2fEQ2EVdT5bDt/rHZE=";
+   };
+ 
+   preBuild = ''
+@@ -66,30 +66,27 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = lib.optionalString stdenv.isDarwin ''
+-    install_name_tool -add_rpath $out/lib $out/lib/libr_io.${version}.dylib
++    install_name_tool -add_rpath $out/lib $out/lib/libr_io.${finalAttrs.version}.dylib
+   '';
+ 
+   mesonFlags = [
++   "-Dr2_gittap=${finalAttrs.version}"
+    "-Duse_sys_capstone=true"
++   "-Duse_sys_lz4=true"
+    "-Duse_sys_magic=true"
+-   "-Duse_sys_zip=true"
++   "-Duse_sys_openssl=true"
+    "-Duse_sys_xxhash=true"
+-   "-Duse_sys_lz4=true"
+-   "-Dr2_gittap=${version}"
++   "-Duse_sys_zip=true"
+   ];
+ 
+-  # TODO: remove when upstream fixes the issue
+-  # https://github.com/radareorg/radare2/issues/22793
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
+-     "-DTHREAD_CONVERT_THREAD_STATE_TO_SELF=1"
+-  ]);
+-
+   enableParallelBuilding = true;
++
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   strictDeps = true;
+ 
+   nativeBuildInputs = [ pkg-config meson ninja python3 ];
++
+   buildInputs = [
+     capstone
+     file
+@@ -113,11 +110,27 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "UNIX-like reverse engineering framework and command-line tools";
++    description = "UNIX-like reverse engineering framework and command-line toolset";
++    longDescription = ''
++      r2 is a complete rewrite of radare. It provides a set of libraries, tools
++      and plugins to ease reverse engineering tasks. Distributed mostly under
++      LGPLv3, each plugin can have different licenses.
++
++      The radare project started as a simple command-line hexadecimal editor
++      focused on forensics. Today, r2 is a featureful low-level command-line
++      tool with support for scripting with the embedded JavaScript interpreter
++      or via r2pipe.
++
++      r2 can edit files on local hard drives, view kernel memory, and debug
++      programs locally or via a remote gdb/windbg servers. r2's wide
++      architecture support allows you to analyze, emulate, debug, modify, and
++      disassemble any binary.
++    '';
+     homepage = "https://radare.org";
+-    changelog = "https://github.com/radareorg/radare2/releases/tag/${version}";
+-    license = licenses.gpl2Plus;
++    changelog = "https://github.com/radareorg/radare2/releases/tag/${finalAttrs.version}";
++    license = with licenses; [ gpl3Only lgpl3Only ];
+     maintainers = with maintainers; [ azahi raskin makefu mic92 arkivm ];
++    mainProgram = "radare2";
+     platforms = platforms.unix;
+   };
+-}
++})

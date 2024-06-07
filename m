@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpremote: 1.22.2 -> 1.23.0
-Date: Fri, 07 Jun 2024 02:06:19 +0000
-Message-ID: <317885.patch.ba7460839468@nixpkgs.nixlore.dev>
-In-Reply-To: <317885@nixpkgs.nixlore.dev>
-References: <317885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
+Date: Fri, 07 Jun 2024 02:08:18 +0000
+Message-ID: <317772.rc1630532783@nixpkgs.nixlore.dev>
+In-Reply-To: <317772.rc1630528930@nixpkgs.nixlore.dev>
+References: <317772@nixpkgs.nixlore.dev> <317772.rc1630528930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317885/commits/ba74608394685674aaf981b3f95e93748958c2b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630532783
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mpremote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+> @@ -8,7 +8,16 @@
+> [...]
+> +  outPath = (import ../../lib).cleanSource ../..;
+> +  revCount = 1234;
+> +  shortRev = "abcdef";
+> +  revision = "0000000000000000000000000000000000000000";
+> +  legacyPackages.${system} = import ../.. {
+> +    inherit system;
+> +  };
+> +}
 
-diff --git a/pkgs/tools/misc/mpremote/default.nix b/pkgs/tools/misc/mpremote/default.nix
-index 149e3c9686ac..5776bb5a05f5 100644
---- a/pkgs/tools/misc/mpremote/default.nix
-+++ b/pkgs/tools/misc/mpremote/default.nix
-@@ -9,13 +9,13 @@
- }:
- buildPythonApplication rec {
-   pname = "mpremote";
--  version = "1.22.2";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "micropython";
-     repo = "micropython";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-67CAR34VrMOzvNkukDeGRnUfoOLO66R37wsrRHjpp5E=";
-+    hash = "sha256-TEW9aDXodPYWlm7xxodaG/2sXOCPpDUKtYVzYZgAzf4=";
-   };
-   sourceRoot = "${src.name}/tools/mpremote";
-   format = "pyproject";
+Not sure what you mean, I just tested `nix-build pkgs/top-level/release.nix -A manual` and it works fine without this change (removing the `legacyPackages`). It doesn't appear to be used anywhere

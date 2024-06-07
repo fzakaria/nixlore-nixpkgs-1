@@ -1,22 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uv: 0.2.6 -> 0.2.9
-Date: Fri, 07 Jun 2024 12:00:16 +0000
-Message-ID: <317984.c2154691678@nixpkgs.nixlore.dev>
-In-Reply-To: <317984@nixpkgs.nixlore.dev>
-References: <317984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
+Date: Fri, 07 Jun 2024 12:00:42 +0000
+Message-ID: <317900.rc1631100233@nixpkgs.nixlore.dev>
+In-Reply-To: <317900.rc1630684187@nixpkgs.nixlore.dev>
+References: <317900@nixpkgs.nixlore.dev> <317900.rc1630684187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317984#issuecomment-2154691678
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#discussion_r1631100233
+X-GitHub-Login: MilesCranmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317984` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch b/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch
+> @@ -0,0 +1,27 @@
+> [...]
+> ++++ b/base/Makefile
+> +@@ -89,8 +89,8 @@ else
+> + 	@echo "const DARWIN_FRAMEWORK = false" >> $@
+> + endif
+> + ifeq ($(OS), Darwin)
+> +-	@echo "const MACOS_PRODUCT_VERSION = \"$(shell sw_vers -productVersion)\"" >> $@
+> +-	@echo "const MACOS_PLATFORM_VERSION = \"$(shell xcrun --show-sdk-version)\"" >> $@
+> ++	@echo "const MACOS_PRODUCT_VERSION = \"14.1.2\"" >> $@
 
-  4 packages built:
-
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+`sw_vers` is apparently provided by `darwin` another nixpkg (which is how LLVM gets it). I think the current solution (see updated code) is fine?

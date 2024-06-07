@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dm-control: 1.0.19 -> 1.0.20
-Date: Fri, 07 Jun 2024 08:04:08 +0000
-Message-ID: <317952.c2154310043@nixpkgs.nixlore.dev>
-In-Reply-To: <317952@nixpkgs.nixlore.dev>
-References: <317952@nixpkgs.nixlore.dev>
+Subject: Re: abc-verifier should use `MIT-Modern-Variant` license
+Date: Fri, 07 Jun 2024 08:04:33 +0000
+Message-ID: <317725.c2154310733@nixpkgs.nixlore.dev>
+In-Reply-To: <317725@nixpkgs.nixlore.dev>
+References: <317725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317952#issuecomment-2154310043
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317725#issuecomment-2154310733
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.dm-control
-- python311Packages.dm-control.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
+We can keep this open until the variant is added, since it has a different SPDX ID, it's probably considered distinct

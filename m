@@ -1,17 +1,22 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: 0.12.0 -> 0.12.1
-Date: Fri, 07 Jun 2024 17:34:02 +0000
-Message-ID: <317896.c2155252444@nixpkgs.nixlore.dev>
-In-Reply-To: <317896@nixpkgs.nixlore.dev>
-References: <317896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_13: init
+Date: Fri, 07 Jun 2024 17:38:01 +0000
+Message-ID: <317861.rc1631513791@nixpkgs.nixlore.dev>
+In-Reply-To: <317861.rc1631444144@nixpkgs.nixlore.dev>
+References: <317861@nixpkgs.nixlore.dev> <317861.rc1631444144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317896#issuecomment-2155252444
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317861#discussion_r1631513791
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> darwin / clang are broken due to https://github.com/NixOS/nixpkgs/issues/317055 (seems to be an issue with cmake getting libclang in the bin search path and trying to build with unwrapped clang when strictDeps = true)
+> diff --git a/pkgs/development/compilers/zig/0.13/default.nix b/pkgs/development/compilers/zig/0.13/default.nix
+> @@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      for file in ../doc/langref/*.zig; do
+>        stage3/bin/zig run ../tools/doctest.zig -- --zig $PWD/stage3/bin/zig --cache-root cache-root -i "$file" -o "codedir/$(basename "$file").out"
+> +      cp "$file" codedir/
 
-Does this change affect that breakage or otherwise negatively influence it? I would think not if it is also broken on 0.12.0
+Got as far as `./doc/langref.html.in:2878:14: error: unable to open 'handle_error_with_catch_block.zig.out': FileNotFound`. I think this next build I try might work.

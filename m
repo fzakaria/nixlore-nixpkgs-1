@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.29.3 -> 3.29.6
-Date: Fri, 07 Jun 2024 20:57:54 +0000
-Message-ID: <317127.r2105348526@nixpkgs.nixlore.dev>
-In-Reply-To: <317127@nixpkgs.nixlore.dev>
-References: <317127@nixpkgs.nixlore.dev>
+Subject: Re: Module option request: configuring weston for SDDM
+Date: Fri, 07 Jun 2024 21:04:02 +0000
+Message-ID: <317253.c2155544301@nixpkgs.nixlore.dev>
+In-Reply-To: <317253@nixpkgs.nixlore.dev>
+References: <317253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317127#pullrequestreview-2105348526
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317253#issuecomment-2155544301
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This is not a good way to interact with developers from the NixOS project, consider changing your ways or we can close the issue here, to be honest.

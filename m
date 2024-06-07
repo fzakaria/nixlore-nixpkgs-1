@@ -1,28 +1,30 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishu: do not use native Wayland even when NIXOS_OZONE_WL is set
-Date: Fri, 07 Jun 2024 15:58:39 +0000
-Message-ID: <318039.rc1631416808@nixpkgs.nixlore.dev>
-In-Reply-To: <318039.patch.1fb71839a2fe@nixpkgs.nixlore.dev>
-References: <318039@nixpkgs.nixlore.dev> <318039.patch.1fb71839a2fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.requests-pkcs12: 1.24 -> 1.25
+Date: Fri, 07 Jun 2024 15:59:33 +0000
+Message-ID: <318042.c2155119469@nixpkgs.nixlore.dev>
+In-Reply-To: <318042@nixpkgs.nixlore.dev>
+References: <318042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318039#discussion_r1631416808
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318042#issuecomment-2155119469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/feishu/default.nix b/pkgs/applications/networking/instant-messengers/feishu/default.nix
-> @@ -179,7 +179,11 @@ stdenv.mkDerivation {
->        wrapProgram $executable \
->          --prefix XDG_DATA_DIRS    :  "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
->          --prefix LD_LIBRARY_PATH  :  ${rpath}:$out/opt/bytedance/feishu:${addOpenGLRunpath.driverLink}/share \
-> -        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-> +        ${
-> +          # FIXME: Feishu currently crashes under native Wayland (see #318035)
-> +          # --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+Result of `nixpkgs-review pr 318042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-          # --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-```
-Probably should keep the trailing ` \`, so when we want to re-enable Wayland, it is as easy as un-comment it.
+  12 packages built:
+
+- audiness
+- audiness.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- python311Packages.pytenable
+- python311Packages.pytenable.dist
+- python311Packages.requests-pkcs12
+- python311Packages.requests-pkcs12.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist
+- python312Packages.requests-pkcs12
+- python312Packages.requests-pkcs12.dist

@@ -1,22 +1,26 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.kexec-tools
-Date: Fri, 07 Jun 2024 05:27:02 +0000
-Message-ID: <317526.c2154073620@nixpkgs.nixlore.dev>
-In-Reply-To: <317526@nixpkgs.nixlore.dev>
-References: <317526@nixpkgs.nixlore.dev>
+Subject: Re: Option request: LACT systemd service
+Date: Fri, 07 Jun 2024 06:14:32 +0000
+Message-ID: <317544.c2154154336@nixpkgs.nixlore.dev>
+In-Reply-To: <317544@nixpkgs.nixlore.dev>
+References: <317544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317526#issuecomment-2154073620
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544#issuecomment-2154154336
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will get past configure but fails at link step for a different reason
+Is adding a new service module necessary? I checked the PR. as it doesn't have any new options, I think just installing the unit from the `lact` module accomplishes the same thing. 
 
-Looks like clang doesn't understand the assembly syntax kexec-tools uses which appears to be the GNU/GCC style. I see pixman has had a similar problem before which the solution for them is to disable assembly. We don't have that luxury here. We have two solutions but both requires patches:
+I have this on my `configurations.nix` file:
 
-1. Change the assembly files to use a syntax clang accepts
-2. Use a different assembler
-
-With the first one, it sounds like ARM has something called UAL (Unified Assembly Language) so we might be able to use that. With the second one, it looks like kexec-tools just uses the CC for the assembler so we would have to patch the Makefiles. Personally, I think the 2nd option is the best here but it looks like this is a part of the Linux kernel git server I think inquiring upstream to look into this is not a bad idea.
+```
+  environment.systemPackages = with pkgs; [                                                                                                                                            
+    lact                                                                                                                                                                                                                                                                     
+  ];                                                                                                                                                                                                                                                                                                                                           
+  systemd.packages = with pkgs; [ lact ];                                                                                                                                                    
+  systemd.services.lact.enable = true; 
+```
+afterward you should have `systemctl status lactd.service`

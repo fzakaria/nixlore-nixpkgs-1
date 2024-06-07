@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.tinygrad: fan out the cache during check phase
-Date: Fri, 07 Jun 2024 20:56:36 +0000
-Message-ID: <318001.c2155531421@nixpkgs.nixlore.dev>
-In-Reply-To: <318001@nixpkgs.nixlore.dev>
-References: <318001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: upgrade .net 9 to preview 4
+Date: Fri, 07 Jun 2024 21:01:43 +0000
+Message-ID: <317856.r2105352673@nixpkgs.nixlore.dev>
+In-Reply-To: <317856@nixpkgs.nixlore.dev>
+References: <317856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318001#issuecomment-2155531421
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317856#pullrequestreview-2105352673
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It didn't work anyway, so I re-drafted the PR /shrug.
+Approved.
 
-Trying something new now...
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>

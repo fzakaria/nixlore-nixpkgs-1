@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedimint: init at 0.3.2-rc.0
-Date: Fri, 07 Jun 2024 21:02:11 +0000
-Message-ID: <316309.rc1631684068@nixpkgs.nixlore.dev>
-In-Reply-To: <316309.patch.bd36b3a05a1a@nixpkgs.nixlore.dev>
-References: <316309@nixpkgs.nixlore.dev> <316309.patch.bd36b3a05a1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-genghis: init at 2024-05-21
+Date: Fri, 07 Jun 2024 21:08:03 +0000
+Message-ID: <316135.c2155555244@nixpkgs.nixlore.dev>
+In-Reply-To: <316135@nixpkgs.nixlore.dev>
+References: <316135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316309#discussion_r1631684068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316135#issuecomment-2155555244
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fedimint/package.nix b/pkgs/by-name/fe/fedimint/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +    cp -a $releaseDir/gatewayd $gateway/bin/
-> +    cp -a $releaseDir/gateway-cln-extension $gateway/bin/
-> +
-> +    cp -a $releaseDir/devimint $devimint/bin/
-> +  '';
-> +
-> +  FEDIMINT_BUILD_FORCE_GIT_HASH = gitRev;
+yeahhh I'll fix it...
 
-We should just mock that to make things easier
+I'll put all of them in the same PR next time so this doesn't happen.

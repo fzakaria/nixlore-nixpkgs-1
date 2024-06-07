@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prosody: point prosodyctl by default to correct directories, remove wrapper
-Date: Thu, 06 Jun 2024 23:44:23 +0000
-Message-ID: <314050.c2153578196@nixpkgs.nixlore.dev>
-In-Reply-To: <314050@nixpkgs.nixlore.dev>
-References: <314050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "Revert "neovim: 0.9.5 -> 0.10.0""
+Date: Fri, 07 Jun 2024 02:35:40 +0000
+Message-ID: <313725.c2153744626@nixpkgs.nixlore.dev>
+In-Reply-To: <313725@nixpkgs.nixlore.dev>
+References: <313725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314050#issuecomment-2153578196
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313725#issuecomment-2153744626
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #317860
+@thefossguy 
+Please don't backport. See the comments for why the original commits were reverted.
+https://github.com/NixOS/nixpkgs/pull/313359

@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] php: June 2024 Bumps - Security update
-Date: Fri, 07 Jun 2024 05:16:24 +0000
-Message-ID: <317916.merged.1717737384@nixpkgs.nixlore.dev>
-In-Reply-To: <317916@nixpkgs.nixlore.dev>
-References: <317916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.phpstan: 1.11.2 -> 1.11.4
+Date: Fri, 07 Jun 2024 05:17:06 +0000
+Message-ID: <317854.merged.1717737426@nixpkgs.nixlore.dev>
+In-Reply-To: <317854@nixpkgs.nixlore.dev>
+References: <317854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317854
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4bc1bbad5e9d6dbc2179f05cbb58c65787e63cb0.
+Merged into master as 44d76163dbbfd5b1c5ae99ad0534719655e981c2.

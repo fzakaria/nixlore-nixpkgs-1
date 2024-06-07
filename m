@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 02:04:50 +0000
-Message-ID: <317772.rc1630530443@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630528930@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630528930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] lxqt.qtermwidget: add prior version 1.4.0 for compatibility with qt5; virt-manager-qt: 0.72.97 -> 0.72.99
+Date: Fri, 07 Jun 2024 02:05:12 +0000
+Message-ID: <317818.merged.1717725912@nixpkgs.nixlore.dev>
+In-Reply-To: <317818@nixpkgs.nixlore.dev>
+References: <317818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630530443
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317818
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -8,7 +8,16 @@
-> [...]
-> +  outPath = (import ../../lib).cleanSource ../..;
-> +  revCount = 1234;
-> +  shortRev = "abcdef";
-> +  revision = "0000000000000000000000000000000000000000";
-> +  legacyPackages.${system} = import ../.. {
-> +    inherit system;
-> +  };
-> +}
-
-It's necessary to evaluate with the `nix-build` tool. I added `legacyPackages` to help retain compatibility.
+Merged into release-24.05 as 0fb2b0d264ecce3a9262a7a04bc25adfc7ddd6f9.

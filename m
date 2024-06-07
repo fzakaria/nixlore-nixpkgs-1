@@ -1,70 +1,89 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsimd: disable test_error_gamma failing on darwin
-Date: Fri, 07 Jun 2024 09:07:24 +0000
-Message-ID: <317969.patch.2df040eee129@nixpkgs.nixlore.dev>
-In-Reply-To: <317969@nixpkgs.nixlore.dev>
-References: <317969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: disable function subdirs
+Date: Fri, 07 Jun 2024 09:08:53 +0000
+Message-ID: <317970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317969/commits/2df040eee1291756ee5813d2bfd7ca4a11a451f8
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317970
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xsimd/default.nix  |  3 ++
- .../xsimd/disable-test_error_gamma.patch      | 30 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/xsimd/disable-test_error_gamma.patch
+## Description of changes
 
-diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-index db761aae7094..019b3afbefc8 100644
---- a/pkgs/development/libraries/xsimd/default.nix
-+++ b/pkgs/development/libraries/xsimd/default.nix
-@@ -23,6 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/xtensor-stack/xsimd/commit/c8a87ed6e04b6782f48f94713adfb0cad6c11ddf.patch";
-       hash = "sha256-2/FvBGdqTPcayD7rdHPSzL+F8IYKAfMW0WBJ0cW9EZ0=";
-     })
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # https://github.com/xtensor-stack/xsimd/issues/1030
-+    ./disable-test_error_gamma.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/xsimd/disable-test_error_gamma.patch b/pkgs/development/libraries/xsimd/disable-test_error_gamma.patch
-new file mode 100644
-index 000000000000..49957ea62ed7
---- /dev/null
-+++ b/pkgs/development/libraries/xsimd/disable-test_error_gamma.patch
-@@ -0,0 +1,30 @@
-+diff --git i/test/test_error_gamma.cpp w/test/test_error_gamma.cpp
-+index 214cbb5..299e5b8 100644
-+--- i/test/test_error_gamma.cpp
-++++ w/test/test_error_gamma.cpp
-+@@ -131,25 +131,6 @@ struct error_gamma_test
-+             INFO("lgamma");
-+             CHECK_EQ(diff, 0);
-+         }
-+-#if !(XSIMD_WITH_AVX && !XSIMD_WITH_AVX2)
-+-
-+-        // tgamma (negative input)
-+-        {
-+-            std::transform(gamma_neg_input.cbegin(), gamma_neg_input.cend(), expected.begin(),
-+-                           [](const value_type& v)
-+-                           { return std::lgamma(v); });
-+-            batch_type in, out;
-+-            for (size_t i = 0; i < nb_input; i += size)
-+-            {
-+-                detail::load_batch(in, gamma_neg_input, i);
-+-                out = lgamma(in);
-+-                detail::store_batch(out, res, i);
-+-            }
-+-            size_t diff = detail::get_nb_diff(res, expected);
-+-            INFO("lgamma (negative input)");
-+-            CHECK_EQ(diff, 0);
-+-        }
-+-#endif
-+     }
-+ };
-+ 
+Partial revert of #242678, since it can make Zsh very slow to start, which I think happens when you have a big `/nix/store`.
+
+On my encrypted nvme SSD partition, and with my zsh config, zsh with subdirs takes ~20 seconds to start. Zsh without subdirs takes ~1 second to start
+
+cc @Artturin
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  29 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.prettybat
+- direnv
+- edid-generator
+- getoptions
+- gitstatus
+- grml-zsh-config
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+- mise
+- nix-direnv
+- passExtensions.pass-tomb
+- tomb
+- vimPlugins.cmp-zsh
+- vimPlugins.direnv-vim
+- zsh
+- zsh-autosuggestions
+- zsh-powerlevel10k
+- zsh-syntax-highlighting
+- zsh.doc
+- zsh.info
+- zsh.man
+- zthrottle
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317970
+base-commit: ed61e2bd1b21a2afadc6ac57c5429f555cf77fdc

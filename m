@@ -1,24 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.1.0 -> 9.1.1
-Date: Fri, 07 Jun 2024 07:21:02 +0000
-Message-ID: <317937.c2154245298@nixpkgs.nixlore.dev>
-In-Reply-To: <317937@nixpkgs.nixlore.dev>
-References: <317937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1163 -> 3.0.1164
+Date: Fri, 07 Jun 2024 07:21:06 +0000
+Message-ID: <317936.c2154245372@nixpkgs.nixlore.dev>
+In-Reply-To: <317936@nixpkgs.nixlore.dev>
+References: <317936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317937#issuecomment-2154245298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317936#issuecomment-2154245372
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  4 packages built:
 
-- authentik
-- home-assistant-component-tests.twilio
-- python311Packages.twilio
-- python311Packages.twilio.dist
-- python312Packages.twilio
-- python312Packages.twilio.dist
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

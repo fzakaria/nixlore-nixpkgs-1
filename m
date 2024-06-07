@@ -1,199 +1,130 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] codefresh: use yarnConfigHook
-Date: Fri, 07 Jun 2024 13:37:25 +0000
-Message-ID: <318015.patch.6b55dfe835d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] powerdns-admin: use yarnConfigHook in assets derivation
+Date: Fri, 07 Jun 2024 13:37:26 +0000
+Message-ID: <318015.patch.98794c24db80@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/6b55dfe835d61408145f7b7dc5ea84429c1d5633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/98794c24db803a2164d484592a1e5686196cdf2b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codefresh/package.json | 118 -------------------------
- pkgs/by-name/co/codefresh/package.nix  |  24 ++---
- 2 files changed, 14 insertions(+), 128 deletions(-)
- delete mode 100644 pkgs/by-name/co/codefresh/package.json
+ .../networking/powerdns-admin/default.nix     | 41 +++++++------------
+ .../networking/powerdns-admin/package.json    | 24 -----------
+ 2 files changed, 14 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/networking/powerdns-admin/package.json
 
-diff --git a/pkgs/by-name/co/codefresh/package.json b/pkgs/by-name/co/codefresh/package.json
+diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
+index 6028f0e1a1ae..7029dd054165 100644
+--- a/pkgs/applications/networking/powerdns-admin/default.nix
++++ b/pkgs/applications/networking/powerdns-admin/default.nix
+@@ -1,6 +1,7 @@
+-{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, mkYarnPackage, nixosTests, writeText, python3 }:
++{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, yarnConfigHook, nixosTests, writeText, python3 }:
+ 
+ let
++  pname = "powerdns-admin";
+   version = "0.4.2";
+   src = fetchFromGitHub {
+     owner = "PowerDNS-Admin";
+@@ -23,44 +24,32 @@ let
+     ./0001-Fix-flask-2.3-issue.patch
+   ];
+ 
+-  assets = mkYarnPackage {
+-    inherit src version;
+-    packageJSON = ./package.json;
++  assets = stdenv.mkDerivation {
++    pname = "${pname}-assets";
++    inherit version src;
+ 
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/yarn.lock";
+       hash = "sha256-rXIts+dgOuZQGyiSke1NIG7b4lFlR/Gfu3J6T3wP3aY=";
+     };
+ 
+-    # Copied from package.json, see also
+-    # https://github.com/NixOS/nixpkgs/pull/214952
+-    packageResolutions = {
+-      "@fortawesome/fontawesome-free" = "6.3.0";
+-    };
+-
+-    nativeBuildInputs = pythonDeps;
++    nativeBuildInputs = [
++      yarnConfigHook
++    ] ++ pythonDeps;
+     patches = all_patches ++ [
+       ./0002-Remove-cssrewrite-filter.patch
+     ];
+     buildPhase = ''
+-      # The build process expects the directory to be writable
+-      # with node_modules at a specific path
+-      # https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/.yarnrc
+-
+-      approot=deps/powerdns-admin-assets
+-
+-      ln -s $node_modules $approot/powerdnsadmin/static/node_modules
+-      SESSION_TYPE=filesystem FLASK_APP=$approot/powerdnsadmin/__init__.py flask assets build
++      SESSION_TYPE=filesystem FLASK_APP=./powerdnsadmin/__init__.py flask assets build
+     '';
+     installPhase = ''
+       # https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/54b257768f600c5548a1c7e50eac49c40df49f92/docker/Dockerfile#L43
+       mkdir $out
+-      cp -r $approot/powerdnsadmin/static/{generated,assets,img} $out
+-      find $node_modules -name webfonts -exec cp -r {} $out \;
+-      find $node_modules -name fonts -exec cp -r {} $out \;
+-      find $node_modules/icheck/skins/square -name '*.png' -exec cp {} $out/generated \;
++      cp -r powerdnsadmin/static/{generated,assets,img} $out
++      find powerdnsadmin/static/node_modules -name webfonts -exec cp -r {} $out \; -printf "Copying %P\n"
++      find powerdnsadmin/static/node_modules -name fonts -exec cp -r {} $out \; -printf "Copying %P\n"
++      find powerdnsadmin/static/node_modules/icheck/skins/square -name '*.png' -exec cp {} $out/generated \;
+     '';
+-    distPhase = "true";
+   };
+ 
+   assetsPy = writeText "assets.py" ''
+@@ -73,9 +62,7 @@ let
+     assets.register('css_main', 'generated/main.css')
+   '';
+ in stdenv.mkDerivation {
+-  pname = "powerdns-admin";
+-
+-  inherit src version;
++  inherit pname version src;
+ 
+   nativeBuildInputs = [ python.pkgs.wrapPython ];
+ 
+diff --git a/pkgs/applications/networking/powerdns-admin/package.json b/pkgs/applications/networking/powerdns-admin/package.json
 deleted file mode 100644
-index e0e82b3bcdd4..000000000000
---- a/pkgs/by-name/co/codefresh/package.json
+index 0fb58f9c544c..000000000000
+--- a/pkgs/applications/networking/powerdns-admin/package.json
 +++ /dev/null
-@@ -1,118 +0,0 @@
+@@ -1,24 +0,0 @@
 -{
--  "name": "codefresh",
--  "version": "0.87.3",
--  "description": "Codefresh command line utility",
--  "main": "index.js",
--  "preferGlobal": true,
--  "scripts": {
--    "generate-completion": "node ./lib/interface/cli/completion/generate",
--    "test": "jest .spec.js --coverage",
--    "e2e": "bash e2e/e2e.spec.sh",
--    "eslint": "eslint --fix lib/logic/**",
--    "pkg": "pkg . -t node16-alpine-x64,node16-macos-x64,node16-linux-x64,node16-win-x64,node16-linux-arm64 --out-path ./dist",
--    "serve-docs": "yarn build-local-docs && cd temp && hugo server -D",
--    "serve-docs-beta": "ALLOW_BETA_COMMANDS=true yarn build-local-docs && cd temp && hugo server -D",
--    "build-local-docs": "node ./docs/index.js",
--    "build-public-docs": "node ./docs/index.js && cd temp && hugo",
--    "postinstall": "node run-check-version.js"
--  },
--  "bin": {
--    "codefresh": "lib/interface/cli/codefresh"
--  },
--  "repository": "git+https://github.com/codefresh-io/cli.git",
--  "keywords": [
--    "command line"
--  ],
--  "pkg": {
--    "scripts": [
--      "lib/**/*.js",
--      "node_modules/codefresh-sdk/lib/**/*.js",
--      "node_modules/kubernetes-client/**/*.js"
--    ],
--    "assets": "lib/**/*.hbs"
+-  "dependencies": {
+-    "@fortawesome/fontawesome-free": "6.3.0",
+-    "admin-lte": "3.2.0",
+-    "bootstrap": "4.6.2",
+-    "bootstrap-datepicker": "^1.9.0",
+-    "bootstrap-validator": "^0.11.9",
+-    "datatables.net-plugins": "^1.13.1",
+-    "icheck": "^1.0.2",
+-    "jquery-slimscroll": "^1.3.8",
+-    "jquery-sparkline": "^2.4.0",
+-    "jquery-ui-dist": "^1.13.2",
+-    "jquery.quicksearch": "^2.4.0",
+-    "jquery-validation": "^1.19.5",
+-    "jtimeout": "^3.2.0",
+-    "knockout": "^3.5.1",
+-    "multiselect": "^0.9.12"
 -  },
 -  "resolutions": {
--    "websocket-extensions": "^0.1.4",
--    "lodash": "^4.17.21",
--    "json-schema": "^0.4.0",
--    "ajv": "^6.12.6",
--    "normalize-url": "^4.5.1",
--    "ansi-regex": "^5.0.1",
--    "y18n": "^4.0.1",
--    "shelljs": "^0.8.5",
--    "codefresh-sdk/swagger-client/qs": "6.9.7",
--    "kubernetes-client/qs": "6.9.7",
--    "**/request/qs": "6.5.3"
+-    "admin-lte/@fortawesome/fontawesome-free": "6.3.0"
 -  },
--  "dependencies": {
--    "@codefresh-io/docker-reference": "^0.0.5",
--    "adm-zip": "^0.5.5",
--    "ajv": "^6.12.6",
--    "bluebird": "^3.5.1",
--    "cf-errors": "^0.1.16",
--    "chalk": "^4.1.0",
--    "cli-progress": "3.10.0",
--    "codefresh-sdk": "^1.12.0",
--    "colors": "1.4.0",
--    "columnify": "^1.6.0",
--    "compare-versions": "^3.4.0",
--    "copy-dir": "^0.3.0",
--    "debug": "^3.1.0",
--    "diff": "^3.5.0",
--    "dockerode": "^2.5.7",
--    "draftlog": "^1.0.12",
--    "figlet": "^1.4.0",
--    "filesize": "^3.5.11",
--    "firebase": "git+https://github.com/codefresh-io/firebase.git#80b2ed883ff281cd67b53bd0f6a0bbd6f330fed5",
--    "flat": "^4.1.1",
--    "inquirer": "^7.1.0",
--    "js-yaml": "^3.10.0",
--    "kefir": "^3.8.1",
--    "kubernetes-client": "^9.0.0",
--    "lodash": "^4.17.21",
--    "mkdirp": "^0.5.1",
--    "moment": "^2.29.4",
--    "mongodb": "^4.17.2",
--    "node-forge": "^1.3.0",
--    "ora": "^5.4.1",
--    "prettyjson": "^1.2.5",
--    "promise-retry": "^2.0.1",
--    "recursive-readdir": "^2.2.3",
--    "request": "^2.88.0",
--    "request-promise": "^4.2.2",
--    "requestretry": "^7.0.2",
--    "rimraf": "^2.6.2",
--    "semver": "^7.5.4",
--    "tar-stream": "^2.2.0",
--    "uuid": "^3.1.0",
--    "yaml": "^1.10.0",
--    "yargs": "^15.4.1",
--    "yargs-parser": "^13.0.0",
--    "zip": "^1.2.0"
--  },
--  "devDependencies": {
--    "@types/node-forge": "^1.0.1",
--    "eslint": "^7.32.0",
--    "eslint-config-airbnb-base": "^15.0.0",
--    "eslint-plugin-import": "^2.25.4",
--    "eslint-plugin-jest": "^27.6.3",
--    "hugo-cli": "^0.5.4",
--    "jest": "^29.7.0",
--    "pkg": "5.5.2"
--  },
--  "bugs": {
--    "url": "https://github.com/codefresh-io/cli/issues"
--  },
--  "homepage": "https://github.com/codefresh-io/cli#readme",
--  "author": "Codefresh",
--  "license": "ISC",
--  "engines": {
--    "node": ">=14.0.0"
--  },
--  "jest": {
--    "testEnvironment": "node",
--    "setupFiles": [
--      "./test-setup.js"
--    ]
--  }
+-  "name": "powerdns-admin-assets",
+-  "version": "0.4.1"
 -}
-diff --git a/pkgs/by-name/co/codefresh/package.nix b/pkgs/by-name/co/codefresh/package.nix
-index 604ca4a83e95..36792f48dfaa 100644
---- a/pkgs/by-name/co/codefresh/package.nix
-+++ b/pkgs/by-name/co/codefresh/package.nix
-@@ -1,36 +1,40 @@
--{ lib, mkYarnPackage, fetchFromGitHub, fetchYarnDeps, testers, codefresh }:
-+{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, yarnConfigHook, npmHooks, nodejs, testers }:
- 
--mkYarnPackage rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "codefresh";
-   version = "0.87.3";
- 
-   src = fetchFromGitHub {
-     owner = "codefresh-io";
-     repo = "cli";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-SUwt0oWls823EeLxT4CW+LDdsjAtSxxxKkllhMJXCtM=";
-   };
- 
-   offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/yarn.lock";
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-     hash = "sha256-tzsHbvoQ59MwE4TYdPweLaAv9r4V8oyTQyvdeyPCsHY=";
-   };
--  packageJSON = ./package.json;
--
--  doDist = false;
-+  nativeBuildInputs = [
-+    yarnConfigHook
-+    npmHooks.npmInstallHook
-+    nodejs
-+  ];
-+  # Tries to fetch stuff from the internet
-+  dontNpmPrune = true;
- 
-   passthru.tests.version = testers.testVersion {
--    package = codefresh;
-+    package = finalAttrs.finalPackage;
-     # codefresh needs to read a config file, this is faked out with a subshell
-     command = "codefresh --cfconfig <(echo 'contexts:') version";
-   };
- 
-   meta = {
--    changelog = "https://github.com/codefresh-io/cli/releases/tag/v${version}";
-+    changelog = "https://github.com/codefresh-io/cli/releases/tag/v${finalAttrs.version}";
-     description = "Codefresh CLI tool to interact with Codefresh services";
-     homepage = "https://github.com/codefresh-io/cli";
-     license = lib.licenses.mit;
-     mainProgram = "codefresh";
-     maintainers = [ lib.maintainers.takac ];
-   };
--}
-+})

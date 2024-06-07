@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 5.1.2 -> 5.1.5
-Date: Fri, 07 Jun 2024 18:50:31 +0000
-Message-ID: <318066.patch.7408825124b6@nixpkgs.nixlore.dev>
-In-Reply-To: <318066@nixpkgs.nixlore.dev>
-References: <318066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.41.0 -> 0.41.1
+Date: Fri, 07 Jun 2024 18:52:26 +0000
+Message-ID: <318063.r2105190116@nixpkgs.nixlore.dev>
+In-Reply-To: <318063@nixpkgs.nixlore.dev>
+References: <318063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318066/commits/7408825124b6d847e84addaa2e55eb9c7f601eff
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318063#pullrequestreview-2105190116
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bebf27e522546756fce284903f8038c6ac5f0f23)
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index cf1f41d563bb..5da59f94e567 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "5.1.2";
-+  version = "5.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-KTgID7pd0QSFi5t9cdIVEi4/oQirDgsf7tTcEEtRdY0=";
-+    hash = "sha256-dlPt87SKP17v9QFiRZSSUtSLVGTGbeo05G/p05l2zVc=";
-   };
- 
-   patches = [
+Result of `nixpkgs-review pr 318063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- grafana-agent
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

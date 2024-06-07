@@ -1,186 +1,130 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/sozu: init module
-Date: Fri, 07 Jun 2024 17:32:56 +0000
-Message-ID: <318057.patch.af4d33ded46c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/sozu: Added test
+Date: Fri, 07 Jun 2024 17:32:57 +0000
+Message-ID: <318057.patch.3ac675326a48@nixpkgs.nixlore.dev>
 In-Reply-To: <318057@nixpkgs.nixlore.dev>
 References: <318057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318057/commits/af4d33ded46c7a331739f45e9b869bf555276121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318057/commits/3ac675326a484c14e1ffb1f8410a3798d12dfbf8
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |   1 +
- nixos/modules/services/web-servers/sozu.nix | 148 ++++++++++++++++++++
- 2 files changed, 149 insertions(+)
- create mode 100644 nixos/modules/services/web-servers/sozu.nix
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/web-servers/sozu.nix | 92 ++++++++++++++++++++++++++++++++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 nixos/tests/web-servers/sozu.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c8d485f694cc..a5afc3443bd2 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1476,6 +1476,7 @@
-   ./services/web-servers/phpfpm/default.nix
-   ./services/web-servers/pomerium.nix
-   ./services/web-servers/rustus.nix
-+  ./services/web-servers/sozu.nix
-   ./services/web-servers/stargazer.nix
-   ./services/web-servers/static-web-server.nix
-   ./services/web-servers/tomcat.nix
-diff --git a/nixos/modules/services/web-servers/sozu.nix b/nixos/modules/services/web-servers/sozu.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ddeeeb298c35..36df2cb253f1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -853,6 +853,7 @@ in {
+   soft-serve = handleTest ./soft-serve.nix {};
+   sogo = handleTest ./sogo.nix {};
+   soju = handleTest ./soju.nix {};
++  sozu = handleTest ./web-servers/sozu.nix {};
+   solanum = handleTest ./solanum.nix {};
+   sonarr = handleTest ./sonarr.nix {};
+   sonic-server = handleTest ./sonic-server.nix {};
+diff --git a/nixos/tests/web-servers/sozu.nix b/nixos/tests/web-servers/sozu.nix
 new file mode 100644
-index 000000000000..880a98505abf
+index 000000000000..3fc1033ee5bf
 --- /dev/null
-+++ b/nixos/modules/services/web-servers/sozu.nix
-@@ -0,0 +1,148 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/web-servers/sozu.nix
+@@ -0,0 +1,92 @@
++import ../make-test-python.nix ({ lib, pkgs, ... }:
 +
-+with lib;
-+
-+let
-+  cfg = config.services.sozu;
-+
-+  settingsFormat = pkgs.formats.toml {};
-+  sozuToml = settingsFormat.generate "sozu.toml" cfg.settings;
-+
-+  usingDefaultDataDir = cfg.dataDir == "/var/lib/sozu";
-+  usingDefaultUserAndGroup = cfg.user == "sozu" && cfg.group == "sozu";
-+in
 +{
++  name = "sozu";
++  meta.maintainers = with pkgs.lib.maintainers; [ Br1ght0ne gaelreyrol ];
 +
-+  options.services.sozu = {
-+    enable = mkEnableOption "Sozu";
++  nodes = {
++    backend = { config, pkgs, ... }: {
++      networking.firewall.allowedTCPPorts = [ 8080 ];
 +
-+    package = lib.mkPackageOption pkgs "Sozu" {
-+      default = [ "sozu" ];
-+    };
++      networking.interfaces.eth1.ipv6.addresses = lib.mkForce [
++        { address = "fd21::1"; prefixLength = 64; }
++      ];
 +
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = settingsFormat.type;
-+
-+        options."command_socket" = lib.mkOption {
-+          type = lib.types.str;
-+          default = "/run/sozu/sozu.sock";
-+          description = ''
-+            Command socket for Sozu.
-+          '';
-+        };
-+
-+        options."pid_file_path" = lib.mkOption {
-+          type = lib.types.str;
-+          default = "/run/sozu/sozu.pid";
-+          description = ''
-+            PID file path for Sozu.
-+          '';
-+        };
-+
-+        options."saved_state" = lib.mkOption {
-+          type = lib.types.str;
-+          default = "/var/lib/sozu/state.json";
-+          description = ''
-+            Path from which Sozu tries to load its state at startup.
-+          '';
++      services.static-web-server = {
++        enable = true;
++        listen = "[::]:8080";
++        root = toString (pkgs.writeTextDir "nixos-test.html" ''
++          <h1>Hello NixOS!</h1>
++        '');
++        configuration = {
++          general = { directory-listing = true; };
 +        };
 +      };
-+
-+      default = {};
-+
-+      description = ''
-+        Sozu configuration.
-+      '';
 +    };
 +
-+    dataDir = lib.mkOption {
-+      type = lib.types.path;
-+      default = "/var/lib/sozu";
-+      apply = converge (removeSuffix "/");
-+      description = ''
-+        Data directory for Sozu. If you change this, you need to
-+        manually create the directory. You also need to create the
-+        `sozu` user and group, or change
-+        [](#opt-services.sozu.user) and
-+        [](#opt-services.sozu.group) to existing ones with
-+        access to the directory.
-+      '';
-+    };
++    sozu = { config, pkgs, ... }: {
++      networking.firewall.allowedTCPPorts = [ 80 ];
 +
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = "sozu";
-+      description = ''
-+        The user Sozu runs as. Should be left at default unless
-+        you have very specific needs.
-+      '';
-+    };
++      networking.interfaces.eth1.ipv6.addresses = lib.mkForce [
++        { address = "fd21::2"; prefixLength = 64; }
++      ];
 +
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "sozu";
-+      description = ''
-+        The group Sozu runs as. Should be left at default unless
-+        you have very specific needs.
-+      '';
-+    };
++      services.sozu = {
++        enable = true;
++        settings = {
++          clusters = {
++            "TestCluster" = {
++              protocol = "http";
 +
-+    extraFlags = lib.mkOption {
-+      description = "Extra command line options to pass to Sozu.";
-+      default = [ ];
-+      type = lib.types.listOf lib.types.str;
-+    };
++              frontends = [
++                {
++                  address = "[::]:80";
++                  hostname = "sozu";
++                }
++              ];
 +
-+    restartIfChanged = lib.mkOption {
-+      type = lib.types.bool;
-+      description = ''
-+        Automatically restart the service on config change.
-+        This can be set to false to defer restarts on a server or cluster.
-+        Please consider the security implications of inadvertently running an older version,
-+        and the possibility of unexpected behavior caused by inconsistent versions across a cluster when disabling this option.
-+      '';
-+      default = true;
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.sozu = {
-+      description = "Sozu";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      inherit (cfg) restartIfChanged;
-+      environment = {
++              backends = [
++                { address = "[fd21::1]:8080"; }
++              ];
++            };
++           };
++          listeners = [
++            {
++              protocol = "http";
++              address = "[::]:80";
++            }
++          ];
++        };
 +      };
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${cfg.package}/bin/sozu start --config ${sozuToml} \
-+          ${escapeShellArgs cfg.extraFlags}
-+        '';
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Restart = "on-failure";
-+        DynamicUser = usingDefaultUserAndGroup && usingDefaultDataDir;
-+        RuntimeDirectory = "sozu";
-+        PIDFile = cfg.settings."pid_file_path";
-+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+        ProtectSystem = "strict";
-+        ReadWritePaths = [
-+          "/var/lib/sozu"
-+        ];
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+      } // (optionalAttrs (usingDefaultDataDir) {
-+        StateDirectory = "sozu";
-+        StateDirectoryMode = "0700";
-+      });
 +    };
 +
-+    environment.systemPackages = [ cfg.package ];
++    client = { config, pkgs, ... }: { };
 +  };
-+}
++
++  testScript =
++  ''
++    backend.wait_for_unit("static-web-server.socket")
++    backend.wait_for_open_port(8080)
++
++    sozu.wait_for_unit("sozu")
++    sozu.wait_for_open_port(80)
++    sozu.wait_for_file("/run/sozu/sozu.pid")
++
++    sozu.wait_until_succeeds(
++      "journalctl -o cat -u sozu.service | grep 'Successfully loaded the config'"
++    )
++
++    response = client.wait_until_succeeds(
++      "curl -sSf http://sozu/nixos-test.html"
++    )
++    assert "Hello NixOS!" in response
++
++    sozu.wait_until_succeeds(
++      "journalctl -o cat -u sozu.service | grep 'HTTP sozu GET /nixos-test.html 200'"
++    )
++
++    sozu.log(sozu.succeed(
++      "systemd-analyze security sozu.service | grep -v '✓'"
++    ))
++  '';
++})

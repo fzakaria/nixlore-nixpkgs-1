@@ -1,36 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mailcap: 2.1.53 -> 2.1.54
-Date: Fri, 07 Jun 2024 10:36:21 +0000
-Message-ID: <317980.patch.bdb5db0942bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mailcap: add update script
+Date: Fri, 07 Jun 2024 10:36:22 +0000
+Message-ID: <317980.patch.f44584d4dedc@nixpkgs.nixlore.dev>
 In-Reply-To: <317980@nixpkgs.nixlore.dev>
 References: <317980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317980/commits/bdb5db0942bc37bd2e6423c9cd95a738ad519843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317980/commits/f44584d4dedc7f7a83318aa68f3a5a2dd37a0235
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/mailcap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/misc/mailcap/default.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-index 06c8047e1cab..e2270d76bbab 100644
+index e2270d76bbab..b3560ecc505c 100644
 --- a/pkgs/data/misc/mailcap/default.nix
 +++ b/pkgs/data/misc/mailcap/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,15 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchurl
++
++# updater
++, git
++, coreutils
++, gawk
++, gnused
++, writeScript
++, nix-update
++}:
  
  stdenv.mkDerivation rec {
    pname = "mailcap";
--  version = "2.1.53";
-+  version = "2.1.54";
+@@ -22,6 +33,17 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   src = fetchurl {
-     url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
--    sha256 = "sha256-Xuou8XswSXe6PsuHr61DGfoEQPgl5Pb7puj6L/64h4U=";
-+    hash = "sha256-mkAyIC/A0rCFj0GxZzianP5SrCTsKC5kebkHZTGd4RM=";
-   };
- 
-   installPhase = ''
++  passthru.updateScript = writeScript "update-mailcap" ''
++    export PATH=${lib.makeBinPath [ git coreutils gawk gnused nix-update ]}:$PATH
++    VERSION="$(git ls-remote --tags --sort="v:refname" https://pagure.io/mailcap.git | \
++      awk '{ print $2 }' | \
++      grep "refs/tags/r" | \
++      sed -E -e "s,refs/tags/r(.*)$,\1," -e "s/-/./g" | \
++      sort --version-sort --reverse | \
++      head -n1)"
++    exec nix-update --version "$VERSION" "$@"
++  '';
++
+   meta = with lib; {
+     description = "Helper application and MIME type associations for file types";
+     homepage = "https://pagure.io/mailcap";

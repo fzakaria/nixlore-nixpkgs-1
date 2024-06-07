@@ -1,53 +1,26 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 02:58:02 +0000
-Message-ID: <317772.rc1630569831@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.notify-py: 0.3.42 -> 0.3.43
+Date: Fri, 07 Jun 2024 02:59:11 +0000
+Message-ID: <317882.rc1630570635@nixpkgs.nixlore.dev>
+In-Reply-To: <317882.patch.205302af9015@nixpkgs.nixlore.dev>
+References: <317882@nixpkgs.nixlore.dev> <317882.patch.205302af9015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630569831
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317882#discussion_r1630570635
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -33,7 +34,7 @@ let
->      systems
->      ;
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -19,7 +19,7 @@
 >  
-> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+>  buildPythonPackage rec {
+>    pname = "notify-py";
+> -  version = "0.3.42";
+> +  version = "0.3.43";
+>    format = "pyproject";
 
-```
-error:
-       … while checking flake output 'checks'
-
-         at /nix/store/k4bwf1ilnd60pv7vz294ghgrzmazm1am-source/flake.nix:47:7:
-
-           46|
-           47|       checks = forAllSystems (system: {
-             |       ^
-           48|         inherit (jobs.${system}) tarball;
-
-       … while checking the derivation 'checks.x86_64-darwin.nixosSystemAcceptsLib'
-
-         at /nix/store/k4bwf1ilnd60pv7vz294ghgrzmazm1am-source/flake.nix:52:9:
-
-           51|         #       alternatives include: `import` a file, or put a custom library in an option or in `_module.args.<libname>`
-           52|         nixosSystemAcceptsLib = (self.lib.nixosSystem {
-             |         ^
-           53|           pkgs = self.legacyPackages.${system};
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: assertion '(stdenv).isLinux' failed
-
-       at /nix/store/k4bwf1ilnd60pv7vz294ghgrzmazm1am-source/pkgs/os-specific/linux/kernel/generic.nix:87:1:
-
-           86|
-           87| assert stdenv.isLinux;
-             | ^
-           88|
+```suggestion
+  pyproject = true;
 ```

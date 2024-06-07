@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtypec: init at 0.6.1
-Date: Fri, 31 May 2024 20:26:39 +0000
-Message-ID: <270763.c2142933714@nixpkgs.nixlore.dev>
-In-Reply-To: <270763@nixpkgs.nixlore.dev>
-References: <270763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mir: 2.15.0 -> 2.17.0
+Date: Fri, 07 Jun 2024 09:42:09 +0000
+Message-ID: <270760.c2154480383@nixpkgs.nixlore.dev>
+In-Reply-To: <270760@nixpkgs.nixlore.dev>
+References: <270760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270763#issuecomment-2142933714
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270760#issuecomment-2154480383
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.5.1 is out, does it work?
+Looks like the qtmir issue isn't getting fixed just yet. I'll change this to include an init of a held-back `mir_2_15` for qtmir, just so we're not eternally held back by this.

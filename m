@@ -1,49 +1,86 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snicat: migrate to buildGoModule
-Date: Fri, 07 Jun 2024 20:16:37 +0000
-Message-ID: <318084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snicat: migrate to buildGoModule
+Date: Fri, 07 Jun 2024 20:16:38 +0000
+Message-ID: <318084.patch.87934e2ea73f@nixpkgs.nixlore.dev>
+In-Reply-To: <318084@nixpkgs.nixlore.dev>
+References: <318084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318084/commits/87934e2ea73f06cd23f673f477655648347db778
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Patching in Go module support so it can be build with `buildGoModule` and `buildGoPackage` can be deprecated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/sn/snicat/deps.nix    | 12 ------------
+ pkgs/by-name/sn/snicat/package.nix | 26 +++++++++++++++-----------
+ 2 files changed, 15 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/by-name/sn/snicat/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318084
-base-commit: ec6dd23a30fc2f764622a2d259c0c8f42415ce4b
+diff --git a/pkgs/by-name/sn/snicat/deps.nix b/pkgs/by-name/sn/snicat/deps.nix
+deleted file mode 100644
+index dca575f88344..000000000000
+--- a/pkgs/by-name/sn/snicat/deps.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-[
+-  {
+-    goPackagePath = "github.com/therootcompany/sclient";
+-    fetch = {
+-      type = "FromGitHub";
+-      owner = "therootcompany";
+-      repo = "sclient";
+-      rev = "v1.5.0";
+-      sha256 = "sha256-NAFTOx2sm92K+d746Z5UpB1HGsJI6cJgmh+YTyVkJ0w=";
+-    };
+-  }
+-]
+diff --git a/pkgs/by-name/sn/snicat/package.nix b/pkgs/by-name/sn/snicat/package.nix
+index bbc3fded5b2f..d38a45f59389 100644
+--- a/pkgs/by-name/sn/snicat/package.nix
++++ b/pkgs/by-name/sn/snicat/package.nix
+@@ -1,8 +1,9 @@
+ { lib
+-, buildGoPackage
++, buildGoModule
+ , fetchFromGitHub
++, fetchpatch
+ }:
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "snicat";
+   version = "0.0.1";
+ 
+@@ -13,18 +14,21 @@ buildGoPackage rec {
+     hash = "sha256-fFlTBOz127le2Y7F9KKhbcldcyFEpAU5QiJ4VCAPs9Y=";
+   };
+ 
+-  goPackagePath = "github.com/CTFd/snicat";
++  patches = [
++    # Migrate to Go modules
++    (fetchpatch {
++      url = "https://github.com/CTFd/snicat/commit/098a5ce3141bae5d2e188338d78517d710d10f70.patch";
++      hash = "sha256-pIdXViUz14nkvL1H3u3oFkm308XA2POtKIGZOKDO6p8=";
++    })
++  ];
+ 
+-  goDeps = ./deps.nix;
++  vendorHash = "sha256-27ykI9HK1jFanxwa6QrN6ZS548JbFNSZHaXr4ciCVOE=";
++  proxyVendor = true;
+ 
+-  ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
++  ldflags = [ "-s" "-X main.version=v${version}" ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm555 go/bin/snicat $out/bin/sc
+-
+-    runHook postInstall
++  postInstall = ''
++    mv $out/bin/snicat $out/bin/sc
+   '';
+ 
+   meta = with lib; {

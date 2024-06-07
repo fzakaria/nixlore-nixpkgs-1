@@ -1,25 +1,30 @@
-From: "opdavies" <opdavies@users.noreply.github.com>
+From: "meirisoda" <meirisoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: stimulus-language-server
-Date: Fri, 07 Jun 2024 22:54:45 +0000
-Message-ID: <318120@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jellyfin-media-player_1.10.1_=E2=86=92_jellyfin?= =?utf-8?q?-media-player_1.11.0?=
+Date: Fri, 07 Jun 2024 22:56:14 +0000
+Message-ID: <318121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318120
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318121
+X-GitHub-Login: meirisoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+- Package name: `jellyfin-media-player`
+- Latest released version: `1.11.0`
 
-A language server for working with Stimulus.js.
+- Current version on the unstable channel: `1.10.1`
+- Current version on the stable/release channel: `1.10.1`
 
-**Metadata**
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-* homepage URL: https://www.npmjs.com/package/stimulus-language-server
-* source URL: https://github.com/marcoroth/stimulus-lsp
-* license: mit
-* platforms: unix, linux, darwin, ...
+**Notify maintainers**
+@jojosch
+@Kranzes
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
 
@@ -29,4 +34,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/318120
+GitHub: https://github.com/NixOS/nixpkgs/issues/318121

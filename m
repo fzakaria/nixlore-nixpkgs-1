@@ -1,18 +1,17 @@
-From: "AlexLJordan" <AlexLJordan@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify failed to start
-Date: Fri, 07 Jun 2024 12:35:55 +0000
-Message-ID: <316216.c2154747668@nixpkgs.nixlore.dev>
-In-Reply-To: <316216@nixpkgs.nixlore.dev>
-References: <316216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-lsp: 0.1.8 -> 0.1.9
+Date: Fri, 07 Jun 2024 13:05:04 +0000
+Message-ID: <316196.r2104496760@nixpkgs.nixlore.dev>
+In-Reply-To: <316196@nixpkgs.nixlore.dev>
+References: <316196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2154747668
-X-GitHub-Login: AlexLJordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316196#pullrequestreview-2104496760
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change after `rm -rf ~/.cache/spotify` for me
+Approved.
 
-EDIT: `rm -rf ~/.config/spotify` as well
-Same logs on the terminal too.
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>

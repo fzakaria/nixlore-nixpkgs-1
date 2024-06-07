@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-dock-hyprland: 0.1.8 -> 0.1.9
-Date: Fri, 07 Jun 2024 13:26:48 +0000
-Message-ID: <316847.merged.1717766808@nixpkgs.nixlore.dev>
-In-Reply-To: <316847@nixpkgs.nixlore.dev>
-References: <316847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-whiskers: init at 2.4.0
+Date: Fri, 07 Jun 2024 16:00:03 +0000
+Message-ID: <317021.rc1631418203@nixpkgs.nixlore.dev>
+In-Reply-To: <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
+References: <317021@nixpkgs.nixlore.dev> <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316847
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317021#discussion_r1631418203
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05d712fa45f2be46dd80db0029960819325d7117.
+> diff --git a/pkgs/by-name/ca/catppuccin-whiskers/package.nix b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
+
+Should be updated to fetch from https://github.com/catppuccin/whiskers instead, now that the migration is complete.

@@ -1,32 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.120 -> 1.34.121, python312Packages.botocore-stubs: 1.34.120 -> 1.34.121
-Date: Fri, 07 Jun 2024 07:20:54 +0000
-Message-ID: <317938.c2154245128@nixpkgs.nixlore.dev>
-In-Reply-To: <317938@nixpkgs.nixlore.dev>
-References: <317938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.1.0 -> 9.1.1
+Date: Fri, 07 Jun 2024 07:21:02 +0000
+Message-ID: <317937.c2154245298@nixpkgs.nixlore.dev>
+In-Reply-To: <317937@nixpkgs.nixlore.dev>
+References: <317937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317938#issuecomment-2154245128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317937#issuecomment-2154245298
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages built:
+  6 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+- authentik
+- home-assistant-component-tests.twilio
+- python311Packages.twilio
+- python311Packages.twilio.dist
+- python312Packages.twilio
+- python312Packages.twilio.dist

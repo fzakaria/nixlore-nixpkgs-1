@@ -1,229 +1,529 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] element-call: use yarn{Config,Build}Hook instead of mkYarnPackage
-Date: Fri, 07 Jun 2024 13:37:27 +0000
-Message-ID: <318015.patch.deace1dcd720@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] koodo-reader: 1.6.6 -> 1.6.7; use yarn{Config,Build}Hook
+Date: Fri, 07 Jun 2024 13:37:28 +0000
+Message-ID: <318015.patch.5403387f87a0@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/deace1dcd720397ba7f8151bae4d51d6eb6a5576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/5403387f87a0d4e908114478066b77f7458a8232
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/element-call/package.json | 129 ----------------------
- pkgs/by-name/el/element-call/package.nix  |  36 +++---
- 2 files changed, 17 insertions(+), 148 deletions(-)
- delete mode 100644 pkgs/by-name/el/element-call/package.json
+ pkgs/by-name/ko/koodo-reader/package.json     | 312 ------------------
+ pkgs/by-name/ko/koodo-reader/package.nix      |  60 ++--
+ .../koodo-reader/update-react-i18next.patch   |  58 ----
+ 3 files changed, 20 insertions(+), 410 deletions(-)
+ delete mode 100644 pkgs/by-name/ko/koodo-reader/package.json
+ delete mode 100644 pkgs/by-name/ko/koodo-reader/update-react-i18next.patch
 
-diff --git a/pkgs/by-name/el/element-call/package.json b/pkgs/by-name/el/element-call/package.json
+diff --git a/pkgs/by-name/ko/koodo-reader/package.json b/pkgs/by-name/ko/koodo-reader/package.json
 deleted file mode 100644
-index 173927845525..000000000000
---- a/pkgs/by-name/el/element-call/package.json
+index 5c8f5140d1ba..000000000000
+--- a/pkgs/by-name/ko/koodo-reader/package.json
 +++ /dev/null
-@@ -1,129 +0,0 @@
+@@ -1,312 +0,0 @@
 -{
--  "name": "element-call",
--  "version": "0.0.0",
--  "type": "module",
--  "scripts": {
--    "dev": "vite",
--    "build": "NODE_OPTIONS=--max-old-space-size=16384 vite build",
--    "serve": "vite preview",
--    "prettier:check": "prettier -c .",
--    "prettier:format": "prettier -w .",
--    "lint": "yarn lint:types && yarn lint:eslint",
--    "lint:eslint": "eslint --max-warnings 0 src",
--    "lint:eslint-fix": "eslint --max-warnings 0 src --fix",
--    "lint:types": "tsc",
--    "i18n": "node_modules/i18next-parser/bin/cli.js",
--    "i18n:check": "node_modules/i18next-parser/bin/cli.js --fail-on-warnings --fail-on-update",
--    "test": "vitest",
--    "test:coverage": "vitest run --coverage",
--    "backend": "docker-compose -f backend-docker-compose.yml up"
+-  "name": "koodo-reader",
+-  "main": "main.js",
+-  "version": "1.6.6",
+-  "description": "A cross-platform ebook reader",
+-  "author": {
+-    "name": "App by Troye",
+-    "email": "support@960960.xyz"
+-  },
+-  "engines": {
+-    "node": ">=18.0.0",
+-    "npm": ">=6.0.0"
+-  },
+-  "repository": "https://github.com/koodo-reader/koodo-reader",
+-  "private": false,
+-  "resolutions": {
+-    "//": "See https://github.com/facebook/create-react-app/issues/11773",
+-    "react-error-overlay": "6.0.9"
 -  },
 -  "dependencies": {
--    "@juggle/resize-observer": "^3.3.1",
--    "@livekit/components-core": "^0.10.0",
--    "@livekit/components-react": "^2.0.0",
--    "@matrix-org/olm": "https://gitlab.matrix.org/api/v4/projects/27/packages/npm/@matrix-org/olm/-/@matrix-org/olm-3.2.14.tgz",
--    "@opentelemetry/api": "^1.4.0",
--    "@opentelemetry/context-zone": "^1.9.1",
--    "@opentelemetry/exporter-jaeger": "^1.9.1",
--    "@opentelemetry/exporter-trace-otlp-http": "^0.48.0",
--    "@opentelemetry/instrumentation-document-load": "^0.36.0",
--    "@opentelemetry/instrumentation-user-interaction": "^0.36.0",
--    "@opentelemetry/sdk-trace-web": "^1.9.1",
--    "@radix-ui/react-dialog": "^1.0.4",
--    "@radix-ui/react-slider": "^1.1.2",
--    "@radix-ui/react-visually-hidden": "^1.0.3",
--    "@react-aria/button": "^3.3.4",
--    "@react-aria/focus": "^3.5.0",
--    "@react-aria/menu": "^3.3.0",
--    "@react-aria/overlays": "^3.7.3",
--    "@react-aria/select": "^3.6.0",
--    "@react-aria/tabs": "^3.1.0",
--    "@react-aria/tooltip": "^3.1.3",
--    "@react-aria/utils": "^3.10.0",
--    "@react-rxjs/core": "^0.10.7",
--    "@react-spring/web": "^9.4.4",
--    "@react-stately/collections": "^3.3.4",
--    "@react-stately/select": "^3.1.3",
--    "@react-stately/tooltip": "^3.0.5",
--    "@react-stately/tree": "^3.2.0",
--    "@sentry/react": "^7.0.0",
--    "@sentry/tracing": "^7.0.0",
--    "@types/lodash": "^4.14.199",
--    "@use-gesture/react": "^10.2.11",
--    "@vector-im/compound-design-tokens": "^1.0.0",
--    "@vector-im/compound-web": "^3.0.0",
--    "@vitejs/plugin-basic-ssl": "^1.0.1",
--    "@vitejs/plugin-react": "^4.0.1",
+-    "@aws-sdk/client-s3": "^3.485.0",
+-    "adm-zip": "^0.5.2",
+-    "axios": "^0.19.2",
 -    "buffer": "^6.0.3",
--    "classnames": "^2.3.1",
--    "events": "^3.3.0",
--    "i18next": "^23.0.0",
--    "i18next-browser-languagedetector": "^7.0.0",
--    "i18next-http-backend": "^2.0.0",
--    "livekit-client": "^2.0.2",
--    "lodash": "^4.17.21",
--    "matrix-js-sdk": "github:matrix-org/matrix-js-sdk#d55c6a36df539f6adacc335efe5b9be27c9cee4a",
--    "matrix-widget-api": "^1.3.1",
--    "normalize.css": "^8.0.1",
--    "pako": "^2.0.4",
--    "postcss-preset-env": "^9.0.0",
--    "posthog-js": "^1.29.0",
--    "react": "18",
--    "react-dom": "18",
--    "react-i18next": "^14.0.0",
--    "react-router-dom": "^5.2.0",
--    "react-use-clipboard": "^1.0.7",
--    "react-use-measure": "^2.1.1",
--    "rxjs": "^7.8.1",
--    "sdp-transform": "^2.14.1",
--    "tinyqueue": "^2.0.3",
--    "unique-names-generator": "^4.6.0",
--    "uuid": "9",
--    "vaul": "^0.9.0"
+-    "copy-text-to-clipboard": "^2.2.0",
+-    "dompurify": "^3.0.1",
+-    "electron-is-dev": "^1.1.0",
+-    "electron-store": "^8.0.1",
+-    "font-list": "^1.4.5",
+-    "fs-extra": "^9.1.0",
+-    "ftp": "^0.3.10",
+-    "howler": "^2.2.3",
+-    "iconv-lite": "^0.6.3",
+-    "qs": "^6.11.2",
+-    "react-hot-toast": "^2.1.1",
+-    "react-tooltip": "^5.26.3",
+-    "ssh2-sftp-client": "^9.1.0",
+-    "webdav": "^3.6.2",
+-    "wink-lemmatizer": "^3.0.4",
+-    "ws": "^8.13.0",
+-    "zip-a-folder": "^0.0.12"
 -  },
 -  "devDependencies": {
--    "@babel/core": "^7.16.5",
--    "@babel/preset-env": "^7.22.20",
--    "@babel/preset-react": "^7.22.15",
--    "@babel/preset-typescript": "^7.23.0",
--    "@react-spring/rafz": "^9.7.3",
--    "@react-types/dialog": "^3.5.5",
--    "@sentry/vite-plugin": "^2.0.0",
--    "@testing-library/react": "^14.0.0",
--    "@testing-library/user-event": "^14.5.1",
--    "@types/content-type": "^1.1.5",
--    "@types/dom-screen-wake-lock": "^1.0.1",
--    "@types/dompurify": "^3.0.2",
--    "@types/grecaptcha": "^3.0.4",
--    "@types/node": "^20.0.0",
--    "@types/react-router-dom": "^5.3.3",
--    "@types/request": "^2.48.8",
--    "@types/sdp-transform": "^2.4.5",
--    "@types/uuid": "9",
--    "@typescript-eslint/eslint-plugin": "^7.0.0",
--    "@typescript-eslint/parser": "^7.0.0",
--    "babel-loader": "^9.0.0",
--    "babel-plugin-transform-vite-meta-env": "^1.0.3",
--    "eslint": "^8.14.0",
--    "eslint-config-google": "^0.14.0",
--    "eslint-config-prettier": "^9.0.0",
--    "eslint-plugin-deprecate": "^0.8.2",
--    "eslint-plugin-import": "^2.26.0",
--    "eslint-plugin-jsx-a11y": "^6.5.1",
--    "eslint-plugin-matrix-org": "^1.2.1",
--    "eslint-plugin-react": "^7.29.4",
--    "eslint-plugin-react-hooks": "^4.5.0",
--    "eslint-plugin-unicorn": "^51.0.0",
--    "i18next-parser": "^8.0.0",
--    "jsdom": "^24.0.0",
--    "prettier": "^3.0.0",
--    "sass": "^1.42.1",
--    "typescript": "^5.1.6",
--    "typescript-eslint-language-service": "^5.0.5",
--    "vite": "^5.0.0",
--    "vite-plugin-html-template": "^1.1.0",
--    "vite-plugin-svgr": "^4.0.0",
--    "vitest": "^1.2.2"
+-    "@types/i18next": "^13.0.0",
+-    "@types/iconv-lite": "^0.0.1",
+-    "@types/node": "^13.13.2",
+-    "@types/react": "17.0.2",
+-    "@types/react-dom": "17.0.2",
+-    "@types/react-i18next": "^8.1.0",
+-    "@types/react-lottie": "^1.2.5",
+-    "@types/react-redux": "^7.1.7",
+-    "@types/react-router-dom": "^5.1.6",
+-    "@types/spark-md5": "^3.0.2",
+-    "@types/ws": "^8.5.5",
+-    "classnames": "^2.2.6",
+-    "concurrently": "^5.0.1",
+-    "cross-env": "^6.0.3",
+-    "electron": "14.1.1",
+-    "electron-builder": "^23.6.0",
+-    "hard-source-webpack-plugin": "^0.13.1",
+-    "html-react-parser": "^0.13.0",
+-    "i18next": "^20.2.4",
+-    "node-sass": "^9.0.0",
+-    "nodemon": "^2.0.6",
+-    "rc-color-picker": "^1.2.6",
+-    "react": "^17.0.2",
+-    "react-device-detect": "^1.12.1",
+-    "react-dom": "^17.0.2",
+-    "react-dropzone": "^11.3.0",
+-    "react-i18next": "^13.2.2",
+-    "react-lottie": "^1.2.3",
+-    "react-redux": "^7.2.0",
+-    "react-router-dom": "^5.2.0",
+-    "react-scripts": "^5.0.1",
+-    "redux": "^4.0.5",
+-    "redux-thunk": "^2.3.0",
+-    "sass-loader": "^13.3.2",
+-    "source-map-explorer": "^2.5.2",
+-    "spark-md5": "^3.0.1",
+-    "typescript": "3.8.3",
+-    "wait-on": "^7.0.1"
+-  },
+-  "scripts": {
+-    "analyze": "source-map-explorer 'build/static/js/*.js'",
+-    "start": "react-scripts start",
+-    "build": "react-scripts build",
+-    "test": "react-scripts test",
+-    "eject": "react-scripts eject",
+-    "ele": "electron .",
+-    "dev": "concurrently \"cross-env BROWSER=none npm start\" \"wait-on http://127.0.0.1:3000/ && nodemon --watch main.js --exec electron .\"",
+-    "release": "electron-builder",
+-    "prerelease": "react-scripts build"
+-  },
+-  "homepage": "./",
+-  "build": {
+-    "appId": "xyz.960960.koodo",
+-    "productName": "Koodo Reader",
+-    "copyright": "Copyright (c) 2021-2022 ${author}",
+-    "files": [
+-      "build/**/*",
+-      "node_modules/**/*",
+-      "package.json",
+-      "main.js",
+-      "edge-tts.js"
+-    ],
+-    "directories": {
+-      "buildResources": "assets"
+-    },
+-    "publish": {
+-      "provider": "github",
+-      "repo": "koodo-reader",
+-      "owner": "koodo-reader"
+-    },
+-    "buildDependenciesFromSource": false,
+-    "nodeGypRebuild": false,
+-    "fileAssociations": [
+-      {
+-        "ext": "epub",
+-        "icon": "assets/icons/epub",
+-        "role": "Viewer",
+-        "mimeType": "application/epub+zip"
+-      },
+-      {
+-        "ext": "pdf",
+-        "icon": "assets/icons/pdf",
+-        "role": "Viewer",
+-        "mimeType": "application/pdf"
+-      },
+-      {
+-        "ext": "mobi",
+-        "icon": "assets/icons/mobi",
+-        "role": "Viewer",
+-        "mimeType": "application/x-mobipocket-ebook"
+-      },
+-      {
+-        "ext": "azw3",
+-        "icon": "assets/icons/azw3",
+-        "role": "Viewer",
+-        "mimeType": "application/vnd.amazon.ebook"
+-      },
+-      {
+-        "ext": "azw",
+-        "icon": "assets/icons/azw3",
+-        "role": "Viewer",
+-        "mimeType": "application/vnd.amazon.ebook"
+-      },
+-      {
+-        "ext": "cbz",
+-        "icon": "assets/icons/comic",
+-        "role": "Viewer",
+-        "mimeType": "application/x-cbz"
+-      },
+-      {
+-        "ext": "cbr",
+-        "icon": "assets/icons/comic",
+-        "role": "Viewer",
+-        "mimeType": "application/x-cbr"
+-      },
+-      {
+-        "ext": "cbt",
+-        "icon": "assets/icons/comic",
+-        "role": "Viewer",
+-        "mimeType": "application/x-cbt"
+-      },
+-      {
+-        "ext": "cb7",
+-        "icon": "assets/icons/comic",
+-        "role": "Viewer",
+-        "mimeType": "application/x-cb7"
+-      },
+-      {
+-        "ext": "fb2",
+-        "icon": "assets/icons/fb2",
+-        "role": "Viewer",
+-        "mimeType": "application/x-fictionbook+xml"
+-      }
+-    ],
+-    "extends": null,
+-    "dmg": {
+-      "contents": [
+-        {
+-          "x": 410,
+-          "y": 150,
+-          "type": "link",
+-          "path": "/Applications"
+-        },
+-        {
+-          "x": 130,
+-          "y": 150,
+-          "type": "file"
+-        }
+-      ]
+-    },
+-    "mac": {
+-      "target": [
+-        {
+-          "target": "dmg",
+-          "arch": [
+-            "x64",
+-            "arm64"
+-          ]
+-        }
+-      ],
+-      "icon": "assets/icons/icon.icns",
+-      "category": "public.app-category.productivity",
+-      "artifactName": "${productName}-${version}-${arch}.${ext}"
+-    },
+-    "win": {
+-      "target": [
+-        {
+-          "target": "nsis",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "zip",
+-          "arch": [
+-            "x64",
+-            "ia32",
+-            "arm64"
+-          ]
+-        },
+-        {
+-          "target": "portable",
+-          "arch": [
+-            "x64"
+-          ]
+-        }
+-      ],
+-      "icon": "assets/icons/icon.ico",
+-      "artifactName": "${productName}-${version}-${arch}-Win.${ext}",
+-      "publisherName": "App by Troye"
+-    },
+-    "linux": {
+-      "icon": "assets/icons",
+-      "category": "Office",
+-      "target": [
+-        {
+-          "target": "snap",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "deb",
+-          "arch": [
+-            "arm64",
+-            "ia32",
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "rpm",
+-          "arch": [
+-            "x64"
+-          ]
+-        },
+-        {
+-          "target": "AppImage",
+-          "arch": [
+-            "arm64",
+-            "ia32",
+-            "x64"
+-          ]
+-        }
+-      ],
+-      "artifactName": "${productName}-${version}-${arch}.${ext}"
+-    },
+-    "portable": {
+-      "artifactName": "${productName}-${version}-Portable.${ext}"
+-    },
+-    "nsis": {
+-      "artifactName": "${productName}-${version}.${ext}",
+-      "oneClick": false,
+-      "allowToChangeInstallationDirectory": true,
+-      "include": "assets/windows/installer.nsh"
+-    },
+-    "snap": {
+-      "publish": [
+-        {
+-          "provider": "github"
+-        }
+-      ]
+-    }
+-  },
+-  "eslintConfig": {
+-    "extends": "react-app"
+-  },
+-  "browserslist": {
+-    "production": [
+-      ">0.2%",
+-      "not dead",
+-      "not op_mini all"
+-    ],
+-    "development": [
+-      "last 1 chrome version",
+-      "last 1 firefox version",
+-      "last 1 safari version"
+-    ]
+-  },
+-  "babel": {
+-    "presets": [
+-      "react-app"
+-    ],
+-    "plugins": [
+-      [
+-        "react-hot-loader/babel"
+-      ]
+-    ]
 -  }
 -}
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index da7f41222c16..835329fef295 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -1,8 +1,11 @@
- { lib
- , stdenv
--, mkYarnPackage
- , fetchFromGitHub
- , fetchYarnDeps
-+, yarnConfigHook
-+, yarnBuildHook
-+, nodejs
-+, npmHooks
- }:
- 
+diff --git a/pkgs/by-name/ko/koodo-reader/package.nix b/pkgs/by-name/ko/koodo-reader/package.nix
+index 5a53af807eea..9fa8ce626b9a 100644
+--- a/pkgs/by-name/ko/koodo-reader/package.nix
++++ b/pkgs/by-name/ko/koodo-reader/package.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
+   stdenv,
+-  mkYarnPackage,
+   fetchFromGitHub,
+-  applyPatches,
+   fetchYarnDeps,
++  yarnConfigHook,
++  yarnBuildHook,
++  nodejs,
+   makeDesktopItem,
+   copyDesktopItems,
+   makeWrapper,
+@@ -15,31 +16,28 @@
  let
-@@ -15,38 +18,33 @@ let
-     aarch64-darwin = "sha256-G4doEnZORJqcl3bWaKZPuQmBeXNXud06nLO12Afr9kM=";
-   }.${system} or throwSystem;
+   electronDist = electron + (if stdenv.isDarwin then "/Applications" else "/libexec/electron");
  in
 -mkYarnPackage rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
-   version = "0.5.16";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-GTHM27i716RZk+kDELMg/lYy355/SZoQLXGPQ90M4xg=";
-   };
- 
--  packageJSON = ./package.json;
+   pname = "koodo-reader";
+-  version = "1.6.6";
 -
-   patches = [ ./name.patch ];
+-  src = applyPatches {
+-    src = fetchFromGitHub {
+-      owner = "troyeguo";
+-      repo = "koodo-reader";
+-      rev = "v${version}";
+-      hash = "sha256-g2bVm8LFeEIPaWlaxzMI0SrpM+79zQFzJ7Vs5CbWBT4=";
+-    };
+-    patches = [ ./update-react-i18next.patch ]; # Could be upstreamed
+-  };
++  version = "1.6.7";
+ 
+-  # should be copied from `koodo-reader.src`
+-  packageJSON = ./package.json;
++  src = fetchFromGitHub {
++    owner = "troyeguo";
++    repo = "koodo-reader";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-ZHRU8dJjKQFLIB1t2VK/COy6a3nShUeWR8iAM9YJdto=";
++  };
  
    offlineCache = fetchYarnDeps {
 -    yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-VvYkotVb74zR9+/IWiQwOX/6RJf+xukpi7okRovfVzc=";
 +    yarnLock = "${finalAttrs.src}/yarn.lock";
-     hash = offlineCacheHash;
++    hash = "sha256-58mxYt2wD6SGzhvo9c44CPmdX+/tLnbJCMPafo4txbY=";
    };
  
+   nativeBuildInputs =
+     [
+       makeWrapper
++      yarnConfigHook
++      yarnBuildHook
++      nodejs
+     ]
+     ++ lib.optionals (!stdenv.isDarwin) [
+       copyDesktopItems
+@@ -53,28 +51,12 @@ mkYarnPackage rec {
+   # disable code signing on Darwin
+   env.CSC_IDENTITY_AUTO_DISCOVERY = "false";
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    cp -r $node_modules node_modules
+-    chmod +w node_modules
+-
+-    runHook postConfigure
+-  '';
+-
 -  buildPhase = ''
 -    runHook preBuild
--    yarn --offline run build
+-
+-    export HOME=$(mktemp -d)
+-    yarn --offline build
+-
++  postBuild = ''
+     cp -r ${electronDist} electron-dist
+     chmod -R u+w electron-dist
+     yarn --offline run electron-builder --dir \
+       -c.electronDist=electron-dist \
+       -c.electronVersion=${electron.version}
+-
 -    runHook postBuild
--  '';
--
--  preInstall = ''
--    mkdir $out
--    cp -R ./deps/element-call/dist $out
--  '';
--
--  doDist = false;
-+  nativeBuildInputs = [
-+    yarnConfigHook
-+    yarnBuildHook
-+    nodejs
-+    npmHooks.npmInstallHook
-+  ];
-+  # From some reason causes the build to fail due to dependencies not available
-+  # offline
-+  dontNpmPrune = true;
+   '';
  
-   meta = with lib; {
-     homepage = "https://github.com/element-hq/element-call";
-@@ -55,4 +53,4 @@ mkYarnPackage rec {
-     maintainers = with maintainers; [ kilimnik ];
-     mainProgram = "element-call";
+   installPhase = ''
+@@ -107,15 +89,13 @@ mkYarnPackage rec {
+       --inherit-argv0
+   '';
+ 
+-  doDist = false;
+-
+   desktopItems = [
+     (makeDesktopItem {
+       name = "koodo-reader";
+       desktopName = "Koodo Reader";
+       exec = "koodo-reader %U";
+       icon = "koodo-reader";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       categories = [ "Office" ];
+       mimeTypes = [
+         "application/epub+zip"
+@@ -136,7 +116,7 @@ mkYarnPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/troyeguo/koodo-reader/releases/tag/v${version}";
++    changelog = "https://github.com/troyeguo/koodo-reader/releases/tag/v${finalAttrs.version}";
+     description = "A cross-platform ebook reader";
+     longDescription = ''
+       A modern ebook manager and reader with sync and backup capacities
+@@ -148,4 +128,4 @@ mkYarnPackage rec {
+     maintainers = with lib.maintainers; [ tomasajt ];
+     platforms = electron.meta.platforms;
    };
 -}
 +})
+diff --git a/pkgs/by-name/ko/koodo-reader/update-react-i18next.patch b/pkgs/by-name/ko/koodo-reader/update-react-i18next.patch
+deleted file mode 100644
+index 6d71460ee38d..000000000000
+--- a/pkgs/by-name/ko/koodo-reader/update-react-i18next.patch
++++ /dev/null
+@@ -1,58 +0,0 @@
+-diff --git a/package.json b/package.json
+-index c71b04a1..a4b4b3ef 100644
+---- a/package.json
+-+++ b/package.json
+-@@ -67,7 +67,7 @@
+-     "react-device-detect": "^1.12.1",
+-     "react-dom": "^17.0.2",
+-     "react-dropzone": "^11.3.0",
+--    "react-i18next": "^11.8.15",
+-+    "react-i18next": "^13.2.2",
+-     "react-lottie": "^1.2.3",
+-     "react-redux": "^7.2.0",
+-     "react-router-dom": "^5.2.0",
+-diff --git a/yarn.lock b/yarn.lock
+-index 881db5b2..2df4d362 100644
+---- a/yarn.lock
+-+++ b/yarn.lock
+-@@ -1828,7 +1828,7 @@
+-   resolved "https://registry.yarnpkg.com/@babel/regjsgen/-/regjsgen-0.8.0.tgz#f0ba69b075e1f05fb2825b7fad991e7adbb18310"
+-   integrity sha512-x/rqGMdzj+fWZvCOYForTghzbtqPDZ5gPwaoNGHdgDfF2QA/XZbCBp4Moo5scrkAMPhB7z26XM/AaHuIJdgauA==
+- 
+--"@babel/runtime@^7.1.2", "@babel/runtime@^7.12.0", "@babel/runtime@^7.12.13", "@babel/runtime@^7.12.5", "@babel/runtime@^7.14.5", "@babel/runtime@^7.15.4", "@babel/runtime@^7.16.3", "@babel/runtime@^7.20.6", "@babel/runtime@^7.20.7", "@babel/runtime@^7.8.4", "@babel/runtime@^7.9.2":
+-+"@babel/runtime@^7.1.2", "@babel/runtime@^7.12.0", "@babel/runtime@^7.12.13", "@babel/runtime@^7.12.5", "@babel/runtime@^7.15.4", "@babel/runtime@^7.16.3", "@babel/runtime@^7.20.6", "@babel/runtime@^7.20.7", "@babel/runtime@^7.8.4", "@babel/runtime@^7.9.2":
+-   version "7.21.0"
+-   resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.21.0.tgz#5b55c9d394e5fcf304909a8b00c07dc217b56673"
+-   integrity sha512-xwII0//EObnq89Ji5AKYQaRYiW/nZ3llSv29d49IuxPhKbtJoLP+9QUUZ4nVragQVtaVGeZrpB+ZtG/Pdy/POw==
+-@@ -1842,6 +1842,13 @@
+-   dependencies:
+-     regenerator-runtime "^0.14.0"
+- 
+-+"@babel/runtime@^7.22.5":
+-+  version "7.23.1"
+-+  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.23.1.tgz#72741dc4d413338a91dcb044a86f3c0bc402646d"
+-+  integrity sha512-hC2v6p8ZSI/W0HUzh3V8C5g+NwSKzKPtJwSpTjwl0o297GP9+ZLQSkdvHz46CM3LqyoXxq+5G9komY+eSqSO0g==
+-+  dependencies:
+-+    regenerator-runtime "^0.14.0"
+-+
+- "@babel/template@^7.18.10", "@babel/template@^7.20.7", "@babel/template@^7.3.3":
+-   version "7.20.7"
+-   resolved "https://registry.yarnpkg.com/@babel/template/-/template-7.20.7.tgz#a15090c2839a83b02aa996c0b4994005841fd5a8"
+-@@ -10951,12 +10958,12 @@ react-i18next@*:
+-     "@babel/runtime" "^7.20.6"
+-     html-parse-stringify "^3.0.1"
+- 
+--react-i18next@^11.8.15:
+--  version "11.18.6"
+--  resolved "https://registry.yarnpkg.com/react-i18next/-/react-i18next-11.18.6.tgz#e159c2960c718c1314f1e8fcaa282d1c8b167887"
+--  integrity sha512-yHb2F9BiT0lqoQDt8loZ5gWP331GwctHz9tYQ8A2EIEUu+CcEdjBLQWli1USG3RdWQt3W+jqQLg/d4rrQR96LA==
+-+react-i18next@^13.2.2:
+-+  version "13.2.2"
+-+  resolved "https://registry.yarnpkg.com/react-i18next/-/react-i18next-13.2.2.tgz#b1e78ed66a54f4bc819616f68b98221e1b1a1936"
+-+  integrity sha512-+nFUkbRByFwnrfDcYqvzBuaeZb+nACHx+fAWN/pZMddWOCJH5hoc21+Sa/N/Lqi6ne6/9wC/qRGOoQhJa6IkEQ==
+-   dependencies:
+--    "@babel/runtime" "^7.14.5"
+-+    "@babel/runtime" "^7.22.5"
+-     html-parse-stringify "^3.0.1"
+- 
+- react-is@^16.12.0, react-is@^16.13.1, react-is@^16.6.0, react-is@^16.7.0:

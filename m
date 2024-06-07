@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.120 -> 1.34.121, python312Packages.botocore-stubs: 1.34.120 -> 1.34.121
-Date: Fri, 07 Jun 2024 09:00:18 +0000
-Message-ID: <317938.merged.1717750818@nixpkgs.nixlore.dev>
-In-Reply-To: <317938@nixpkgs.nixlore.dev>
-References: <317938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sr2t: init at 0.0.26
+Date: Fri, 07 Jun 2024 09:00:21 +0000
+Message-ID: <317967.c2154404765@nixpkgs.nixlore.dev>
+In-Reply-To: <317967@nixpkgs.nixlore.dev>
+References: <317967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317967#issuecomment-2154404765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a8280290c96d43f6e422edc6dfa5412b813f148.
+Result of `nixpkgs-review pr 317967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- sr2t
+- sr2t.dist

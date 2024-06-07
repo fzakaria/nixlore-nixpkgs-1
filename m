@@ -1,263 +1,199 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] kuro: use yarn{Build,Config}Hook
-Date: Fri, 07 Jun 2024 13:37:24 +0000
-Message-ID: <318015.patch.48030a2806fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] codefresh: use yarnConfigHook
+Date: Fri, 07 Jun 2024 13:37:25 +0000
+Message-ID: <318015.patch.6b55dfe835d6@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/48030a2806fa9c2400a3d37974bb620413b0814a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/6b55dfe835d61408145f7b7dc5ea84429c1d5633
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kuro/default.nix  |  35 +++---
- pkgs/applications/misc/kuro/package.json | 149 -----------------------
- 2 files changed, 16 insertions(+), 168 deletions(-)
- delete mode 100644 pkgs/applications/misc/kuro/package.json
+ pkgs/by-name/co/codefresh/package.json | 118 -------------------------
+ pkgs/by-name/co/codefresh/package.nix  |  24 ++---
+ 2 files changed, 14 insertions(+), 128 deletions(-)
+ delete mode 100644 pkgs/by-name/co/codefresh/package.json
 
-diff --git a/pkgs/applications/misc/kuro/default.nix b/pkgs/applications/misc/kuro/default.nix
-index 55a2e04c9326..02911f312122 100644
---- a/pkgs/applications/misc/kuro/default.nix
-+++ b/pkgs/applications/misc/kuro/default.nix
-@@ -1,17 +1,20 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , fetchYarnDeps
-+, yarnConfigHook
-+, yarnBuildHook
-+, nodejs
- , makeWrapper
- , makeDesktopItem
- , copyDesktopItems
--, mkYarnPackage
- , electron_29
- }:
- 
- let
-   electron = electron_29;
- in
--mkYarnPackage rec {
-+stdenv.mkDerivation rec {
-   pname = "kuro";
-   version = "9.0.0";
- 
-@@ -22,8 +25,6 @@ mkYarnPackage rec {
-     hash = "sha256-9Z/r5T5ZI5aBghHmwiJcft/x/wTRzDlbIupujN2RFfU=";
-   };
- 
--  packageJSON = ./package.json;
--
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
-     hash = "sha256-GTiNv7u1QK/wjQgpka7REuoLn2wjZG59kYJQaZZPycI=";
-@@ -32,30 +33,29 @@ mkYarnPackage rec {
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-   nativeBuildInputs = [
-+    yarnConfigHook
-+    yarnBuildHook
-+    nodejs
-     makeWrapper
-     copyDesktopItems
-   ];
- 
--  postBuild = ''
--    pushd deps/kuro
--
--    yarn --offline run electron-builder \
--      --dir \
--      -c.electronDist=${electron}/libexec/electron \
--      -c.electronVersion=${electron.version}
--
--    popd
--  '';
-+  yarnBuildScript = "electron-builder";
-+  yarnBuildFlags = [
-+    "--dir"
-+    "-c.electronDist=${electron}/libexec/electron"
-+    "-c.electronVersion=${electron.version}"
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
- 
-     # resources
-     mkdir -p "$out/share/lib/kuro"
--    cp -r ./deps/kuro/dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/kuro"
-+    cp -r ./dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/kuro"
- 
-     # icons
--    install -Dm644 ./deps/kuro/static/Icon.png $out/share/icons/hicolor/1024x1024/apps/kuro.png
-+    install -Dm644 ./static/Icon.png $out/share/icons/hicolor/1024x1024/apps/kuro.png
- 
-     # executable wrapper
-     makeWrapper '${electron}/bin/electron' "$out/bin/kuro" \
-@@ -65,9 +65,6 @@ mkYarnPackage rec {
- 
-     runHook postInstall
-   '';
--  # Do not attempt generating a tarball for contents again.
--  # note: `doDist = false;` does not work.
--  distPhase = "true";
- 
-   desktopItems = [
-     (makeDesktopItem {
-diff --git a/pkgs/applications/misc/kuro/package.json b/pkgs/applications/misc/kuro/package.json
+diff --git a/pkgs/by-name/co/codefresh/package.json b/pkgs/by-name/co/codefresh/package.json
 deleted file mode 100644
-index 0ae2f22c08db..000000000000
---- a/pkgs/applications/misc/kuro/package.json
+index e0e82b3bcdd4..000000000000
+--- a/pkgs/by-name/co/codefresh/package.json
 +++ /dev/null
-@@ -1,149 +0,0 @@
+@@ -1,118 +0,0 @@
 -{
--  "name": "kuro",
--  "productName": "Kuro",
--  "version": "9.0.0",
--  "description": "Elegant Microsoft To-Do desktop app (Ao fork)",
--  "license": "MIT",
--  "repository": "davidsmorais/kuro",
--  "author": {
--    "name": "davidsmorais",
--    "email": "david@dsmorais.com",
--    "url": "https://github.com/davidsmorais"
--  },
--  "maintainers": [
--    {
--      "name": "davidsmorais",
--      "email": "david@dsmorais.com",
--      "url": "https://github.com/davidsmorais"
--    }
--  ],
+-  "name": "codefresh",
+-  "version": "0.87.3",
+-  "description": "Codefresh command line utility",
+-  "main": "index.js",
+-  "preferGlobal": true,
 -  "scripts": {
--    "postinstall": "electron-builder install-app-deps",
--    "icons": "electron-icon-maker --input=./static/Icon.png --output=./build/",
--    "test": "xo && stylelint 'src/style/*.css'",
--    "release": "yarn version && rm -rf dist build && yarn icons && electron-builder --publish never",
--    "build-snap": "electron-builder --linux snap",
--    "build-win": "electron-builder --win",
--    "start": "electron ."
+-    "generate-completion": "node ./lib/interface/cli/completion/generate",
+-    "test": "jest .spec.js --coverage",
+-    "e2e": "bash e2e/e2e.spec.sh",
+-    "eslint": "eslint --fix lib/logic/**",
+-    "pkg": "pkg . -t node16-alpine-x64,node16-macos-x64,node16-linux-x64,node16-win-x64,node16-linux-arm64 --out-path ./dist",
+-    "serve-docs": "yarn build-local-docs && cd temp && hugo server -D",
+-    "serve-docs-beta": "ALLOW_BETA_COMMANDS=true yarn build-local-docs && cd temp && hugo server -D",
+-    "build-local-docs": "node ./docs/index.js",
+-    "build-public-docs": "node ./docs/index.js && cd temp && hugo",
+-    "postinstall": "node run-check-version.js"
+-  },
+-  "bin": {
+-    "codefresh": "lib/interface/cli/codefresh"
+-  },
+-  "repository": "git+https://github.com/codefresh-io/cli.git",
+-  "keywords": [
+-    "command line"
+-  ],
+-  "pkg": {
+-    "scripts": [
+-      "lib/**/*.js",
+-      "node_modules/codefresh-sdk/lib/**/*.js",
+-      "node_modules/kubernetes-client/**/*.js"
+-    ],
+-    "assets": "lib/**/*.hbs"
+-  },
+-  "resolutions": {
+-    "websocket-extensions": "^0.1.4",
+-    "lodash": "^4.17.21",
+-    "json-schema": "^0.4.0",
+-    "ajv": "^6.12.6",
+-    "normalize-url": "^4.5.1",
+-    "ansi-regex": "^5.0.1",
+-    "y18n": "^4.0.1",
+-    "shelljs": "^0.8.5",
+-    "codefresh-sdk/swagger-client/qs": "6.9.7",
+-    "kubernetes-client/qs": "6.9.7",
+-    "**/request/qs": "6.5.3"
 -  },
 -  "dependencies": {
--    "auto-launch": "^5.0.1",
--    "electron-context-menu": "^3.6.1",
--    "electron-debug": "^1.4.0",
--    "electron-dl": "^2.0.0",
--    "electron-store": "^8.1.0",
--    "lodash": "^4.17.21"
+-    "@codefresh-io/docker-reference": "^0.0.5",
+-    "adm-zip": "^0.5.5",
+-    "ajv": "^6.12.6",
+-    "bluebird": "^3.5.1",
+-    "cf-errors": "^0.1.16",
+-    "chalk": "^4.1.0",
+-    "cli-progress": "3.10.0",
+-    "codefresh-sdk": "^1.12.0",
+-    "colors": "1.4.0",
+-    "columnify": "^1.6.0",
+-    "compare-versions": "^3.4.0",
+-    "copy-dir": "^0.3.0",
+-    "debug": "^3.1.0",
+-    "diff": "^3.5.0",
+-    "dockerode": "^2.5.7",
+-    "draftlog": "^1.0.12",
+-    "figlet": "^1.4.0",
+-    "filesize": "^3.5.11",
+-    "firebase": "git+https://github.com/codefresh-io/firebase.git#80b2ed883ff281cd67b53bd0f6a0bbd6f330fed5",
+-    "flat": "^4.1.1",
+-    "inquirer": "^7.1.0",
+-    "js-yaml": "^3.10.0",
+-    "kefir": "^3.8.1",
+-    "kubernetes-client": "^9.0.0",
+-    "lodash": "^4.17.21",
+-    "mkdirp": "^0.5.1",
+-    "moment": "^2.29.4",
+-    "mongodb": "^4.17.2",
+-    "node-forge": "^1.3.0",
+-    "ora": "^5.4.1",
+-    "prettyjson": "^1.2.5",
+-    "promise-retry": "^2.0.1",
+-    "recursive-readdir": "^2.2.3",
+-    "request": "^2.88.0",
+-    "request-promise": "^4.2.2",
+-    "requestretry": "^7.0.2",
+-    "rimraf": "^2.6.2",
+-    "semver": "^7.5.4",
+-    "tar-stream": "^2.2.0",
+-    "uuid": "^3.1.0",
+-    "yaml": "^1.10.0",
+-    "yargs": "^15.4.1",
+-    "yargs-parser": "^13.0.0",
+-    "zip": "^1.2.0"
 -  },
 -  "devDependencies": {
--    "electron": "^22.1.0",
--    "electron-builder": "^23.6.0",
--    "electron-icon-maker": "^0.0.5",
--    "stylelint": "^14.9.1",
--    "xo": "^0.53.1"
+-    "@types/node-forge": "^1.0.1",
+-    "eslint": "^7.32.0",
+-    "eslint-config-airbnb-base": "^15.0.0",
+-    "eslint-plugin-import": "^2.25.4",
+-    "eslint-plugin-jest": "^27.6.3",
+-    "hugo-cli": "^0.5.4",
+-    "jest": "^29.7.0",
+-    "pkg": "5.5.2"
 -  },
--  "xo": {
--    "envs": [
--      "browser",
--      "node"
--    ],
--    "rules": {
--      "n/prefer-global/process": 0,
--      "unicorn/prefer-module": 0,
--      "unicorn/no-for-loop": 0,
--      "unicorn/no-array-for-each": 0,
--      "import/extensions": 0,
--      "object-curly-spacing": 0,
--      "quote-props": 0,
--      "unicorn/prefer-query-selector": 0,
--      "quotes": [
--        "error",
--        "double"
--      ]
--    },
--    "space": 2
+-  "bugs": {
+-    "url": "https://github.com/codefresh-io/cli/issues"
 -  },
--  "stylelint": {
--    "rules": {
--      "block-closing-brace-empty-line-before": "never",
--      "block-closing-brace-newline-after": "always",
--      "block-no-empty": true,
--      "block-opening-brace-space-before": "always",
--      "color-hex-case": "upper",
--      "color-hex-length": "long",
--      "color-no-invalid-hex": true,
--      "comment-no-empty": true,
--      "declaration-block-semicolon-space-before": "never",
--      "indentation": 2,
--      "max-empty-lines": 0,
--      "no-duplicate-selectors": true
--    }
+-  "homepage": "https://github.com/codefresh-io/cli#readme",
+-  "author": "Codefresh",
+-  "license": "ISC",
+-  "engines": {
+-    "node": ">=14.0.0"
 -  },
--  "build": {
--    "appId": "com.davidsmorais.kuro",
--    "snap": {
--      "title": "Kuro"
--    },
--    "files": [
--      "**/*",
--      "!media${/*}",
--      "!docs${/*}"
--    ],
--    "win": {
--      "target": [
--        {
--          "target": "nsis",
--          "arch": [
--            "x64"
--          ]
--        }
--      ],
--      "icon": "icons/win/icon.ico",
--      "publish": {
--        "provider": "github",
--        "releaseType": "release"
--      }
--    },
--    "linux": {
--      "category": "Office",
--      "icon": "icons/png",
--      "description": "Kuro is an unofficial, featureful, open source, community-driven, free Microsoft To-Do app, used by people in more than 120 countries. (Ao fork)",
--      "synopsis": "Elegant Microsoft To-Do desktop app (Ao fork)",
--      "publish": {
--        "provider": "github",
--        "releaseType": "release"
--      },
--      "target": [
--        {
--          "target": "AppImage",
--          "arch": [
--            "x64"
--          ]
--        },
--        {
--          "target": "deb",
--          "arch": [
--            "x64"
--          ]
--        },
--        {
--          "target": "pacman",
--          "arch": [
--            "x64"
--          ]
--        },
--        {
--          "target": "rpm",
--          "arch": [
--            "x64"
--          ]
--        },
--        {
--          "target": "snap",
--          "arch": [
--            "x64"
--          ]
--        }
--      ]
--    }
+-  "jest": {
+-    "testEnvironment": "node",
+-    "setupFiles": [
+-      "./test-setup.js"
+-    ]
 -  }
 -}
+diff --git a/pkgs/by-name/co/codefresh/package.nix b/pkgs/by-name/co/codefresh/package.nix
+index 604ca4a83e95..36792f48dfaa 100644
+--- a/pkgs/by-name/co/codefresh/package.nix
++++ b/pkgs/by-name/co/codefresh/package.nix
+@@ -1,36 +1,40 @@
+-{ lib, mkYarnPackage, fetchFromGitHub, fetchYarnDeps, testers, codefresh }:
++{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, yarnConfigHook, npmHooks, nodejs, testers }:
+ 
+-mkYarnPackage rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "codefresh";
+   version = "0.87.3";
+ 
+   src = fetchFromGitHub {
+     owner = "codefresh-io";
+     repo = "cli";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-SUwt0oWls823EeLxT4CW+LDdsjAtSxxxKkllhMJXCtM=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+-    yarnLock = "${src}/yarn.lock";
++    yarnLock = "${finalAttrs.src}/yarn.lock";
+     hash = "sha256-tzsHbvoQ59MwE4TYdPweLaAv9r4V8oyTQyvdeyPCsHY=";
+   };
+-  packageJSON = ./package.json;
+-
+-  doDist = false;
++  nativeBuildInputs = [
++    yarnConfigHook
++    npmHooks.npmInstallHook
++    nodejs
++  ];
++  # Tries to fetch stuff from the internet
++  dontNpmPrune = true;
+ 
+   passthru.tests.version = testers.testVersion {
+-    package = codefresh;
++    package = finalAttrs.finalPackage;
+     # codefresh needs to read a config file, this is faked out with a subshell
+     command = "codefresh --cfconfig <(echo 'contexts:') version";
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/codefresh-io/cli/releases/tag/v${version}";
++    changelog = "https://github.com/codefresh-io/cli/releases/tag/v${finalAttrs.version}";
+     description = "Codefresh CLI tool to interact with Codefresh services";
+     homepage = "https://github.com/codefresh-io/cli";
+     license = lib.licenses.mit;
+     mainProgram = "codefresh";
+     maintainers = [ lib.maintainers.takac ];
+   };
+-}
++})

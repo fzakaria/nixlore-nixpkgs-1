@@ -1,44 +1,191 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] Create yarnBuildHook and yarnConfigHook
-Date: Fri, 07 Jun 2024 13:37:17 +0000
-Message-ID: <318015@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] fetch-yarn-deps: format with nixfmt (RFC166)
+Date: Fri, 07 Jun 2024 13:37:18 +0000
+Message-ID: <318015.patch.1151b39c246c@nixpkgs.nixlore.dev>
+In-Reply-To: <318015@nixpkgs.nixlore.dev>
+References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/1151b39c246cdf3c3f780a695b89a5d2528bf4a5
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Many packages that use `fetchYarnDeps` (104 according to `git grep`), need to run the commands introduced by these new hooks, or variants of them. Any project with a `yarn.lock` a contributor may wish to package, essentially will need to run some variant of these commands. It'd be better to share this functionality, document it, and hence expose it.
-
-Further more, as discussed with @yu-re-ka at https://github.com/NixOS/nixpkgs/issues/296856 , `mkYarnPackage` has issues, and should be replaced by hooks.
-
-Other people who may be interested in this:
-
-@SuperSandro2000 @lilyinstarlight @Scrumplex ( :heart: )
-
-###### Things done / TODO
-
-- [x] Fix TODOs in hooks.
-- [x] Documentation.
-- [x] Release notes.
-external source.
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/318015
-base-commit: e691f848a29bb0e156f08450d7b2604971b91f92
+ .../node/fetch-yarn-deps/default.nix          | 140 ++++++++++++------
+ 1 file changed, 95 insertions(+), 45 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+index 4ef74c0cab88..433dc17a75e3 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+@@ -1,4 +1,16 @@
+-{ stdenv, lib, makeWrapper, coreutils, nix-prefetch-git, fetchurl, nodejs-slim, prefetch-yarn-deps, cacert, callPackage, nix }:
++{
++  stdenv,
++  lib,
++  makeWrapper,
++  coreutils,
++  nix-prefetch-git,
++  fetchurl,
++  nodejs-slim,
++  prefetch-yarn-deps,
++  cacert,
++  callPackage,
++  nix,
++}:
+ 
+ let
+   yarnpkg-lockfile-tar = fetchurl {
+@@ -6,9 +18,9 @@ let
+     hash = "sha512-GpSwvyXOcOOlV70vbnzjj4fW5xW/FdUF6nQEt1ENy7m4ZCczi1+/buVUPAqmGfqznsORNFzUMjctTIp8a9tuCQ==";
+   };
+ 
+-  tests = callPackage ./tests {};
+-
+-in {
++  tests = callPackage ./tests { };
++in
++{
+   prefetch-yarn-deps = stdenv.mkDerivation {
+     name = "prefetch-yarn-deps";
+ 
+@@ -30,12 +42,20 @@ in {
+ 
+       patchShebangs $out/libexec
+       makeWrapper $out/libexec/index.js $out/bin/prefetch-yarn-deps \
+-        --prefix PATH : ${lib.makeBinPath [ coreutils nix-prefetch-git nix ]}
++        --prefix PATH : ${
++          lib.makeBinPath [
++            coreutils
++            nix-prefetch-git
++            nix
++          ]
++        }
+ 
+       runHook postInstall
+     '';
+ 
+-    passthru = { inherit tests; };
++    passthru = {
++      inherit tests;
++    };
+   };
+ 
+   fixup-yarn-lock = stdenv.mkDerivation {
+@@ -63,45 +83,75 @@ in {
+       runHook postInstall
+     '';
+ 
+-    passthru = { inherit tests; };
++    passthru = {
++      inherit tests;
++    };
+   };
+ 
+-  fetchYarnDeps = let
+-    f = {
+-      name ? "offline",
+-      src ? null,
+-      hash ? "",
+-      sha256 ? "",
+-      ...
+-    }@args: let
+-      hash_ =
+-        if hash != "" then { outputHashAlgo = null; outputHash = hash; }
+-        else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
+-        else { outputHashAlgo = "sha256"; outputHash = lib.fakeSha256; };
+-    in stdenv.mkDerivation ({
+-      inherit name;
+-
+-      dontUnpack = src == null;
+-      dontInstall = true;
+-
+-      nativeBuildInputs = [ prefetch-yarn-deps cacert ];
+-      GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-      NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-      buildPhase = ''
+-        runHook preBuild
+-
+-        yarnLock=''${yarnLock:=$PWD/yarn.lock}
+-        mkdir -p $out
+-        (cd $out; prefetch-yarn-deps --verbose --builder $yarnLock)
+-
+-        runHook postBuild
+-      '';
+-
+-      outputHashMode = "recursive";
+-    } // hash_ // (removeAttrs args (["name" "hash" "sha256"] ++ (lib.optional (src == null) "src"))));
+-
+-  in lib.setFunctionArgs f (lib.functionArgs f) // {
+-    inherit tests;
+-  };
++  fetchYarnDeps =
++    let
++      f =
++        {
++          name ? "offline",
++          src ? null,
++          hash ? "",
++          sha256 ? "",
++          ...
++        }@args:
++        let
++          hash_ =
++            if hash != "" then
++              {
++                outputHashAlgo = null;
++                outputHash = hash;
++              }
++            else if sha256 != "" then
++              {
++                outputHashAlgo = "sha256";
++                outputHash = sha256;
++              }
++            else
++              {
++                outputHashAlgo = "sha256";
++                outputHash = lib.fakeSha256;
++              };
++        in
++        stdenv.mkDerivation (
++          {
++            inherit name;
++
++            dontUnpack = src == null;
++            dontInstall = true;
++
++            nativeBuildInputs = [
++              prefetch-yarn-deps
++              cacert
++            ];
++            GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++            NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++            buildPhase = ''
++              runHook preBuild
++
++              yarnLock=''${yarnLock:=$PWD/yarn.lock}
++              mkdir -p $out
++              (cd $out; prefetch-yarn-deps --verbose --builder $yarnLock)
++
++              runHook postBuild
++            '';
++
++            outputHashMode = "recursive";
++          }
++          // hash_
++          // (removeAttrs args (
++            [
++              "name"
++              "hash"
++              "sha256"
++            ]
++            ++ (lib.optional (src == null) "src")
++          ))
++        );
++    in
++    lib.setFunctionArgs f (lib.functionArgs f) // { inherit tests; };
+ }

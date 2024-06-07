@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] telegram-desktop: 5.1.2 -> 5.1.5
-Date: Fri, 07 Jun 2024 21:49:20 +0000
-Message-ID: <318066.merged.1717796960@nixpkgs.nixlore.dev>
-In-Reply-To: <318066@nixpkgs.nixlore.dev>
-References: <318066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.trivial: add examples for importJSON and importTOML
+Date: Fri, 07 Jun 2024 21:58:28 +0000
+Message-ID: <318102.c2155626203@nixpkgs.nixlore.dev>
+In-Reply-To: <318102@nixpkgs.nixlore.dev>
+References: <318102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318066
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318102#issuecomment-2155626203
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8e0a5f16b7bf7f212be068dd302c49888c6ad68f.
+Check out e.g. https://github.com/NixOS/nixpkgs/blob/a1bed629290567ff73afbef2e81bceccd083cb72/lib/trivial.nix#L95-L126 for the conventional example syntax :)

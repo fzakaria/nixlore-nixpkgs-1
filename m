@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l-monninger" <l-monninger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starpls-bin: init at 0.1.14
-Date: Fri, 07 Jun 2024 02:13:11 +0000
-Message-ID: <312120.c2153728747@nixpkgs.nixlore.dev>
-In-Reply-To: <312120@nixpkgs.nixlore.dev>
-References: <312120@nixpkgs.nixlore.dev>
+Subject: Re: `include_bytes` does not work as expected with`buildRustPackage` for git dependencies
+Date: Fri, 07 Jun 2024 14:08:36 +0000
+Message-ID: <312122.c2154925783@nixpkgs.nixlore.dev>
+In-Reply-To: <312122@nixpkgs.nixlore.dev>
+References: <312122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312120#issuecomment-2153728747
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312122#issuecomment-2154925783
+X-GitHub-Login: l-monninger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Yeah, that's the error! Thanks for taking a closer look! 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4045
+We had hypothesized that this was because of a source filter being applied to vendored dependencies. I believe @andyjsbell had actually found the particular spot in Crane where that appeared to occur. But, if this is down to Cargo Vendor behavior, that would make sense and prevent us running that fools errand. 
+
+I'm going to leave open until I have time to confirm.

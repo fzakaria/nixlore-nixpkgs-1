@@ -1,21 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swig4: 4.0.2 -> 4.2.1
-Date: Fri, 07 Jun 2024 07:30:44 +0000
-Message-ID: <277049.c2154259246@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 08:51:43 +0000
+Message-ID: <277049.c2154389802@nixpkgs.nixlore.dev>
 In-Reply-To: <277049@nixpkgs.nixlore.dev>
 References: <277049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277049#issuecomment-2154259246
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277049#issuecomment-2154389802
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't worry about packages that are already broken on hydra, like kicad, txtai and pytorch-metric-learning. You can check so by inserting the attribute path into urls like
+> * `kicad-base` fails with `Could NOT find ngspice (missing: NGSPICE_INCLUDE_DIR NGSPICE_LIBRARY NGSPICE_DLL)`. The package provides a `withNgspice` option. Has `ngspice` become a non-optional requirement or is different way to en- or disable support during build needed?
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.kicad-unstable.x86_64-linux
+I'm sure it is non-optional now. In particular, `python311Packages.kicad` builds fine on Linux, but not on Darwin for the same error.
 
-For new breakages you need to determine whether the failure is due to flakyness/impurity or due to the change in swig4
+> * `or-tools` fails with `Error: Syntax error in input(3).` Would `or-tools` need an update to work with the updated swig?
+> 
+> ```
+>      [  5%] Generate C++ protocol buffer for ortools/scheduling/rcpsp.proto
+> * /tmp/nix-build-or-tools-9.4.drv-0/source/ortools/linear_solver/linear_solver.h:802: Error: Syntax error in input(3).
+>   make[2]: *** [ortools/linear_solver/python/CMakeFiles/pywraplp_swig_compilation.dir/build.make:76: ortools/linear_solver/python/CMakeFiles/* pywraplp.dir/linear_solverPYTHON.stamp] Error 
+> ```
 
-I'm running nixpkgs-review on x86_64-linux now
+Yes, but I think my #272425 is no longer working from a certain date this year, I'll try to bump the package again in that PR this weekend.

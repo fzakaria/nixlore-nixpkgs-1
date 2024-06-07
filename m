@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/samba: migrate to structural settings (RFC42)
-Date: Thu, 06 Jun 2024 14:20:06 +0000
-Message-ID: <302681.c2152665488@nixpkgs.nixlore.dev>
-In-Reply-To: <302681@nixpkgs.nixlore.dev>
-References: <302681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: only create /etc/samba/smb.conf when samba is enabled
+Date: Fri, 07 Jun 2024 06:45:36 +0000
+Message-ID: <302645.rc1630724012@nixpkgs.nixlore.dev>
+In-Reply-To: <302645.rc1623586768@nixpkgs.nixlore.dev>
+References: <302645@nixpkgs.nixlore.dev> <302645.rc1623586768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#issuecomment-2152665488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302645#discussion_r1630724012
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks already pretty solid
+> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+> @@ -201,14 +201,10 @@ in
+> [...]
+> -        environment.etc."samba/smb.conf".source = mkOptionDefault (
+> -          if cfg.enable then configFile
+> -          else pkgs.writeText "smb-dummy.conf" "# Samba is disabled."
+> -        );
+>        }
+>  
+>        (mkIf cfg.enable {
+> +        environment.etc."samba/smb.conf".source = mkOptionDefault configFile;
+
+Thanks for the review! I removed `mkOptionDefault` here.

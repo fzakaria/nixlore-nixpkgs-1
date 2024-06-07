@@ -1,24 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk22: add updateScript
-Date: Fri, 07 Jun 2024 20:38:24 +0000
-Message-ID: <306616.rc1631665246@nixpkgs.nixlore.dev>
-In-Reply-To: <306616.rc1627615873@nixpkgs.nixlore.dev>
-References: <306616@nixpkgs.nixlore.dev> <306616.rc1627615873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: respect boot java runtime settings
+Date: Fri, 07 Jun 2024 20:48:07 +0000
+Message-ID: <306712.c2155522908@nixpkgs.nixlore.dev>
+In-Reply-To: <306712@nixpkgs.nixlore.dev>
+References: <306712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306616#discussion_r1631665246
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306712#issuecomment-2155522908
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/22.nix b/pkgs/development/compilers/openjdk/22.nix
-> @@ -144,9 +148,7 @@ let
->      # https://openjdk.org/groups/build/doc/building.html
->      configureFlags = [
->        "--with-boot-jdk=${openjdk-bootstrap.home}"
-> -      "--with-version-build=${version.build}"
-> -      "--with-version-opt=nixos"
-> -      "--with-version-pre="
-
-done, added `"--with-vendor-version-string=(nix)"`
+@liff I am sorry to bother you. Could you please take a look at this PR as well? Many thanks!

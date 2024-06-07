@@ -1,15 +1,15 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyssa: init at 0-unstable-2024-06-01
-Date: Fri, 07 Jun 2024 03:13:35 +0000
-Message-ID: <317793.c2153771616@nixpkgs.nixlore.dev>
-In-Reply-To: <317793@nixpkgs.nixlore.dev>
-References: <317793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic-wayland: 0.10.1 -> 0.11.0
+Date: Fri, 07 Jun 2024 03:15:07 +0000
+Message-ID: <317621.c2153772644@nixpkgs.nixlore.dev>
+In-Reply-To: <317621@nixpkgs.nixlore.dev>
+References: <317621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317793#issuecomment-2153771616
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317621#issuecomment-2153772644
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although, the issue still persists for some reason
+@ofborg build supersonic supersonic-wayland

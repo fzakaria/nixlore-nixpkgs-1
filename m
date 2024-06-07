@@ -1,51 +1,43 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] taler: 0.10 -> 0.11
-Date: Fri, 07 Jun 2024 13:45:24 +0000
-Message-ID: <318016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gnunet: add patch for taler-merchant
+Date: Fri, 07 Jun 2024 13:45:25 +0000
+Message-ID: <318016.patch.f1502c49c8bd@nixpkgs.nixlore.dev>
+In-Reply-To: <318016@nixpkgs.nixlore.dev>
+References: <318016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318016/commits/f1502c49c8bd9f3916560f4d6c4228e278bc1308
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://taler.net/en/news/2024-11.html
-
-`taler-merchant` actually requires `libgnunetpq >= 0.21.2 (API v7)`, while the latest release of `gnunet` is 0.21.1. Consequently, a patch is applied for the missing methods.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/p2p/gnunet/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318016
-base-commit: 40c8f52338f5b02232b80a063ff05dd70bd7079b
+diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
+index 3f5e2f7c58a2..127ef4ffab3d 100644
+--- a/pkgs/applications/networking/p2p/gnunet/default.nix
++++ b/pkgs/applications/networking/p2p/gnunet/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, adns, curl, gettext, gmp, gnutls, libextractor
++{ lib, stdenv, fetchurl, fetchpatch, adns, curl, gettext, gmp, gnutls, libextractor
+ , libgcrypt, libgnurl, libidn, libmicrohttpd, libtool, libunistring
+ , makeWrapper, ncurses, pkg-config, libxml2, sqlite, zlib
+ , libpulseaudio, libopus, libogg, jansson, libsodium
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-k+aLPqynCHJz49doX+auOLLoBV5MnnANNg3UBVJJeFw=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "add-pq-result-and-query-helpers-for-blind-sign-keys.patch";
++      url = "https://git.gnunet.org/gnunet.git/patch/?id=ca828a0edb853ef841620253c8e56ad5eae16014";
++      hash = "sha256-6CiEm2CRIhmK1jgTpSEfUwqZNfldokeGoo4fl9AcBcQ=";
++    })
++  ];
++
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ pkg-config libtool makeWrapper ];

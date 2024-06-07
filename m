@@ -1,49 +1,59 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: fix build on Darwin
-Date: Fri, 07 Jun 2024 06:27:09 +0000
-Message-ID: <317928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: fix build on Darwin
+Date: Fri, 07 Jun 2024 06:27:10 +0000
+Message-ID: <317928.patch.01587e33aec7@nixpkgs.nixlore.dev>
+In-Reply-To: <317928@nixpkgs.nixlore.dev>
+References: <317928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317928/commits/01587e33aec78bd4c511c0a914341eadda85401e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ughhh. #290421 pls.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/darwin.patch | 17 +++++++++++++++++
+ pkgs/development/libraries/mesa/default.nix  |  5 +++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/mesa/darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/317928
-base-commit: e7fb1ff4be15edfacb9e7ed43f071cd2ee798498
+diff --git a/pkgs/development/libraries/mesa/darwin.patch b/pkgs/development/libraries/mesa/darwin.patch
+new file mode 100644
+index 000000000000..4649e09afb5f
+--- /dev/null
++++ b/pkgs/development/libraries/mesa/darwin.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/glx/glxext.c b/src/glx/glxext.c
++index 8770863eb7c..537f0af112c 100644
++--- a/src/glx/glxext.c
+++++ b/src/glx/glxext.c
++@@ -886,10 +886,11 @@ __glXInitialize(Display * dpy)
++    Bool zink = False;
++    Bool try_zink = False;
++ 
+++   const char *env = getenv("MESA_LOADER_DRIVER_OVERRIDE");
+++
++ #if defined(GLX_DIRECT_RENDERING) && (!defined(GLX_USE_APPLEGL) || defined(GLX_USE_APPLE))
++    Bool glx_direct = !debug_get_bool_option("LIBGL_ALWAYS_INDIRECT", false);
++    Bool glx_accel = !debug_get_bool_option("LIBGL_ALWAYS_SOFTWARE", false);
++-   const char *env = getenv("MESA_LOADER_DRIVER_OVERRIDE");
++ 
++    zink = env && !strcmp(env, "zink");
++    try_zink = False;
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index ce0e442e7ae6..a408ef193b55 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -179,6 +179,11 @@ self = stdenv.mkDerivation {
+ 
+   patches = [
+     ./opencl.patch
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Reorder things to make it build on Darwin again
++    # Submitted upstream: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/29592
++    # FIXME: remove when merged or otherwise addressed
++    ./darwin.patch
+   ];
+ 
+   postPatch = ''

@@ -1,27 +1,17 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] doc/meta: Mention --version as a good usecase for installCheckPhase
-Date: Fri, 07 Jun 2024 09:41:06 +0000
-Message-ID: <315616.rc1630949066@nixpkgs.nixlore.dev>
-In-Reply-To: <315616.rc1620624960@nixpkgs.nixlore.dev>
-References: <315616@nixpkgs.nixlore.dev> <315616.rc1620624960@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 09:41:23 +0000
+Message-ID: <315616.r2104109067@nixpkgs.nixlore.dev>
+In-Reply-To: <315616@nixpkgs.nixlore.dev>
+References: <315616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616#discussion_r1630949066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616#pullrequestreview-2104109067
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -125,17 +125,38 @@ $ cd path/to/nixpkgs
-> [...]
->  #### Package tests {#var-meta-tests-packages}
->  
-> -Tests that are part of the source package are often executed in the `installCheckPhase`.
-> +Tests that are part of the source package are often executed in the `installCheckPhase`. This phase is also suitable for performing a `--version` test for packages that support such flag. Here's an example:
-> +
-> +```nix
-> +# Say the package is git
-> +stdenv.mkDerivation(finalAttrs: {
+Approved.
 
-Some more ongoing discussion on this in #315337
+Reviewed-by: raboof <raboof@users.noreply.github.com>

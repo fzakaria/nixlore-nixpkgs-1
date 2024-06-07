@@ -1,23 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apl386: unstable-2022-03-07 -> 0-unstable-2024-01-10
-Date: Fri, 07 Jun 2024 21:33:07 +0000
-Message-ID: <317378.rc1631714344@nixpkgs.nixlore.dev>
-In-Reply-To: <317378.rc1631714238@nixpkgs.nixlore.dev>
-References: <317378@nixpkgs.nixlore.dev> <317378.rc1631714238@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mattermost:_9.5.5_=E2=86=92_9.5.6?=
+Date: Fri, 07 Jun 2024 21:54:16 +0000
+Message-ID: <317284.c2155622730@nixpkgs.nixlore.dev>
+In-Reply-To: <317284@nixpkgs.nixlore.dev>
+References: <317284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317378#discussion_r1631714344
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317284#issuecomment-2155622730
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apl386/package.nix b/pkgs/by-name/ap/apl386/package.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenvNoCC.mkDerivation {
->    pname = "apl386";
-> -  version = "unstable-2022-03-07";
-> +  version = "unstable-2024-01-10";
-
-please also update the commit msg
+Oops, must have missed the merge window. Thank you!

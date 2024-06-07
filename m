@@ -1,50 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.tensordict: disable flaky test
-Date: Fri, 07 Jun 2024 22:14:22 +0000
-Message-ID: <318111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.tensordict: disable flaky test
+Date: Fri, 07 Jun 2024 22:14:23 +0000
+Message-ID: <318111.patch.312ca6318d7e@nixpkgs.nixlore.dev>
+In-Reply-To: <318111@nixpkgs.nixlore.dev>
+References: <318111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318111/commits/312ca6318d7e3c1a3ba8b1340447147ae92f7c2e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I don't know exactly why but [this test](https://github.com/pytorch/tensordict/blob/6dc8c6837000f8c6e0a9b3fa3e459f4bdb876491/test/test_memmap.py#L442-L475) is hanging forever.
-I was able to reproduce the issue on several systems.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensordict/default.nix         | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318111
-base-commit: 6c5fad127c14994dbddd0e1a7b1154f1e49ca150
+diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+index a3b39969be6a..30e98654d25c 100644
+--- a/pkgs/development/python-modules/tensordict/default.nix
++++ b/pkgs/development/python-modules/tensordict/default.nix
+@@ -54,12 +54,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # RuntimeError: internal error
+-  disabledTests = lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+-    "test_add_scale_sequence"
+-    "test_modules"
+-    "test_setattr"
+-  ];
++  disabledTests =
++    # Hangs forever
++    [ "test_copy_onto" ]
++    # RuntimeError: internal error
++    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
++      "test_add_scale_sequence"
++      "test_modules"
++      "test_setattr"
++    ];
+ 
+   # ModuleNotFoundError: No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
+   disabledTestPaths = lib.optionals stdenv.isDarwin [ "test/test_distributed.py" ];

@@ -1,27 +1,54 @@
-From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
-Date: Fri, 07 Jun 2024 12:00:42 +0000
-Message-ID: <317900.rc1631100233@nixpkgs.nixlore.dev>
-In-Reply-To: <317900.rc1630684187@nixpkgs.nixlore.dev>
-References: <317900@nixpkgs.nixlore.dev> <317900.rc1630684187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.chromadb: disable flaky test
+Date: Fri, 07 Jun 2024 12:01:48 +0000
+Message-ID: <317994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#discussion_r1631100233
-X-GitHub-Login: MilesCranmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317994
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch b/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch
-> @@ -0,0 +1,27 @@
-> [...]
-> ++++ b/base/Makefile
-> +@@ -89,8 +89,8 @@ else
-> + 	@echo "const DARWIN_FRAMEWORK = false" >> $@
-> + endif
-> + ifeq ($(OS), Darwin)
-> +-	@echo "const MACOS_PRODUCT_VERSION = \"$(shell sw_vers -productVersion)\"" >> $@
-> +-	@echo "const MACOS_PLATFORM_VERSION = \"$(shell xcrun --show-sdk-version)\"" >> $@
-> ++	@echo "const MACOS_PRODUCT_VERSION = \"14.1.2\"" >> $@
+## Description of changes
+```
+FAILED chromadb/test/auth/test_token_authn.py::test_fastapi_server_token_authn_allows_when_it_should_allow - hypothesis.errors.Flaky: Hypothesis test_fastapi_server_token_authn_allows_...
+```
+```
+Unreliable test timings! On an initial run, this test took 57202.82ms, which exceeded the deadline of 45000.00ms, but on a subsequent run it took 36508.69 ms
+```
+Tangentially, this old hydra run also fail on the same test: https://hydra.nixos.org/build/258461675
 
-`sw_vers` is apparently provided by `darwin` another nixpkg (which is how LLVM gets it). I think the current solution (see updated code) is fine?
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317994
+base-commit: dfec583872cf7ae087a5ff8659e6480798f16ba9

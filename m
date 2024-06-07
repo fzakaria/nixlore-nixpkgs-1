@@ -1,42 +1,53 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.35.5 -> 0.36.0
-Date: Fri, 07 Jun 2024 08:54:27 +0000
-Message-ID: <317862.r2104017760@nixpkgs.nixlore.dev>
-In-Reply-To: <317862@nixpkgs.nixlore.dev>
-References: <317862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sr2t: init at 0.0.26
+Date: Fri, 07 Jun 2024 08:55:31 +0000
+Message-ID: <317967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317862#pullrequestreview-2104017760
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-It works.
+Tool to convert scanning reports to a tabular format
 
-```sh
-└❯ ./results/proto/bin/proto list node
-No versions installed
+https://gitlab.com/0bs1d1an/sr2t
 
-└❯ ./results/proto/bin/proto install node lts
-Node.js 20.14.0 has been installed to ~/.proto/tools/node/20.14.0!
-npm 10.7.0 has already been installed at ~/.proto/tools/npm/10.7.0
+Related to https://github.com/NixOS/nixpkgs/issues/81418
 
-└❯ ./results/proto/bin/proto list node
-20.14.0
+## Things done
 
-└❯ ./results/proto/bin/proto list npm
-10.7.0
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-└❯ ./results/proto/bin/proto uninstall node
-✔ Purge all of Node.js at ~/.proto/tools/node? · yes
+---
 
-Purged Node.js
+Add a :+1: [reaction] to [pull requests you find important].
 
-└❯ ./results/proto/bin/proto list node
-No versions installed
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: nokazn <nokazn@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317967
+base-commit: e3f2789500b858ef36e7cee8f84b201231b0d5bd

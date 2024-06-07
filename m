@@ -1,50 +1,29 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jetbrains.{idea,pycharm}-community-src: 2023.3.2 -> 2024.1.2
-Date: Fri, 07 Jun 2024 23:51:20 +0000
-Message-ID: <318135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jetbrains: fix build_maven.py shebang
+Date: Fri, 07 Jun 2024 23:51:21 +0000
+Message-ID: <318135.patch.0c62bf350d54@nixpkgs.nixlore.dev>
+In-Reply-To: <318135@nixpkgs.nixlore.dev>
+References: <318135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318135/commits/0c62bf350d5430afc52ad14a3c6c147efb703159
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the from source builds of IntelliJ IDEA and PyCharm Community to 2024.1.2.
-They have been not in sync with the binaries for some time, and the code currently is structured to always show the (wrong) version of the binary package, not the source build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/source/build_maven.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318135
-base-commit: 89844b58a89d540fa56027436b605883b7006f89
+diff --git a/pkgs/applications/editors/jetbrains/source/build_maven.py b/pkgs/applications/editors/jetbrains/source/build_maven.py
+index 37e051ad8578..1af2cdb3ab70 100755
+--- a/pkgs/applications/editors/jetbrains/source/build_maven.py
++++ b/pkgs/applications/editors/jetbrains/source/build_maven.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-# ! nix-shell -i python3 -p python3 python3.pkgs.xmltodict
++#! nix-shell -i python3 -p python3 python3.pkgs.xmltodict
+ import os
+ from argparse import ArgumentParser
+ from xmltodict import parse

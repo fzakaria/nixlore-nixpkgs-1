@@ -1,67 +1,122 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] doc/javascript: document yarn{Config,Build}Hook
-Date: Fri, 07 Jun 2024 13:37:21 +0000
-Message-ID: <318015.patch.ee7cfec5aa18@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] vim-language-server: use to yarn{Build,Config}Hook
+Date: Fri, 07 Jun 2024 13:37:22 +0000
+Message-ID: <318015.patch.64facc446ad2@nixpkgs.nixlore.dev>
 In-Reply-To: <318015@nixpkgs.nixlore.dev>
 References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/ee7cfec5aa180eddef403c71b78a1245d39c8a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015/commits/64facc446ad247091120939856bf23a3a8b441da
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../javascript.section.md                     | 66 +++++++++++++++++++
- .../node/fetch-yarn-deps/yarn-build-hook.sh   |  3 +-
- 2 files changed, 67 insertions(+), 2 deletions(-)
+ .../vi/vim-language-server/package.json       | 49 -------------------
+ .../vi/vim-language-server/package.nix        | 35 +++++++------
+ 2 files changed, 19 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/by-name/vi/vim-language-server/package.json
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 76db9d0007ce..80d61816acb4 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -375,8 +375,74 @@ Assuming the following directory structure, we can define `sourceRoot` and `pnpm
-   pnpmRoot = "frontend";
- ```
+diff --git a/pkgs/by-name/vi/vim-language-server/package.json b/pkgs/by-name/vi/vim-language-server/package.json
+deleted file mode 100644
+index bbc996c8302a..000000000000
+--- a/pkgs/by-name/vi/vim-language-server/package.json
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  "name": "vim-language-server",
+-  "version": "2.3.1",
+-  "description": "vim language server",
+-  "keywords": [
+-    "viml",
+-    "vim",
+-    "lsp",
+-    "language",
+-    "server",
+-    "autocomplete"
+-  ],
+-  "main": "./out/index.js",
+-  "repository": "https://github.com/iamcco/vim-language-server",
+-  "author": "iamcco <ooiss@qq.com>",
+-  "license": "MIT",
+-  "scripts": {
+-    "build-docs": "rm ./src/docs/builtin-docs.json && ./bin/build-docs.js",
+-    "build": "rm -rf ./out && webpack",
+-    "watch": "webpack -w",
+-    "test": "mocha test/src/**/*.ts --require ts-node/register",
+-    "lint": "tslint -c tslint.json --format verbose {.,test}/src/**/*.ts src/index.ts",
+-    "fix": "tslint -c tslint.json --fix {.,test}/src/**/*.ts src/index.ts"
+-  },
+-  "bin": {
+-    "vim-language-server": "./bin/index.js"
+-  },
+-  "devDependencies": {
+-    "@types/mocha": "^7.0.2",
+-    "@types/node": "^11.13.6",
+-    "chai": "^4.2.0",
+-    "chai-as-promised": "^7.1.1",
+-    "fast-glob": "^3.2.4",
+-    "findup": "^0.1.5",
+-    "mocha": "^7.1.2",
+-    "rxjs": "^6.6.7",
+-    "rxjs-operators": "^1.1.3",
+-    "shvl": "^2.0.0",
+-    "ts-loader": "^8.1.0",
+-    "ts-node": "^9.1.1",
+-    "tslint": "^6.1.3",
+-    "typescript": "^4.2.3",
+-    "vscode-languageserver": "^7.0.0",
+-    "vscode-languageserver-textdocument": "^1.0.1",
+-    "vscode-uri": "^3.0.2",
+-    "webpack": "^5.30.0",
+-    "webpack-cli": "^4.6.0"
+-  }
+-}
+diff --git a/pkgs/by-name/vi/vim-language-server/package.nix b/pkgs/by-name/vi/vim-language-server/package.nix
+index 5e085d0f6d71..3d60dd1ca5fb 100644
+--- a/pkgs/by-name/vi/vim-language-server/package.nix
++++ b/pkgs/by-name/vi/vim-language-server/package.nix
+@@ -1,38 +1,41 @@
+ { lib
+-, mkYarnPackage
++, stdenv
+ , fetchFromGitHub
+ , fetchYarnDeps
++, yarnConfigHook
++, yarnBuildHook
++, nodejs
++, npmHooks
+ }:
  
-+### Yarn {#javascript-yarn}
-+
-+Yarn based projects use a `yarn.lock` file instead of a `package-lock.json` to pin dependencies. Nixpkgs provides the Nix function `fetchYarnDeps` which fetches an offline cache suitable for running `yarn install` before building the project. In addition, Nixpkgs provides the hooks:
-+
-+- `yarnConfigHook`: Fetches the dependencies from the offline cache and installs them into `node_modules`.
-+- `yarnBuildHook`: Runs `yarn build` or a specified `yarn` command that builds the project.
-+
-+An example usage of the above attributes is:
-+
-+```nix
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  yarnConfigHook,
-+  yarnBuildHook,
-+  nodejs,
-+  npmHooks,
-+}:
-+
+-mkYarnPackage rec {
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "...";
-+  version = "...";
-+
-+  src = fetchFromGitHub {
-+    owner = "...";
-+    repo = "...";
+   pname = "vim-language-server";
+   version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "iamcco";
+     repo = "vim-language-server";
+-    rev = "v${version}";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-+  };
-+
-+  yarnOfflineCache = fetchYarnDeps {
+     hash = "sha256-NfBKNCTvCMIJrSiTlCG+LtVoMBMdCc3rzpDb9Vp2CGM=";
+   };
+ 
+-  packageJSON = ./package.json;
+   offlineCache = fetchYarnDeps {
+-    yarnLock = src + "/yarn.lock";
 +    yarnLock = finalAttrs.src + "/yarn.lock";
-+    hash = "sha256-mo8urQaWIHu33+r0Y7mL9mJ/aSe/5CihuIetTeDHEUQ=";
-+  };
-+
+     hash = "sha256-mo8urQaWIHu33+r0Y7mL9mJ/aSe/5CihuIetTeDHEUQ=";
+   };
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    export HOME=$(mktemp -d)
+-    # https://stackoverflow.com/a/69699772/4935114
+-    env NODE_OPTIONS=--openssl-legacy-provider yarn --offline build
+-
+-    runHook postBuild
 +  nativeBuildInputs = [
 +    yarnConfigHook
 +    yarnBuildHook
@@ -69,44 +124,19 @@ index 76db9d0007ce..80d61816acb4 100644
 +    nodejs
 +    npmHooks.npmInstallHook
 +  ];
-+
-+  meta = {
-+    # ...
-+  };
++  # https://stackoverflow.com/a/69699772/4935114
++  preBuild = ''
++    export NODE_OPTIONS=--openssl-legacy-provider
+   '';
+ 
+-  doDist = false;
+-
+   meta = with lib; {
+     description = "VImScript language server, LSP for vim script";
+     homepage = "https://github.com/iamcco/vim-language-server";
+@@ -40,4 +43,4 @@ mkYarnPackage rec {
+     maintainers = with maintainers; [ doronbehar ];
+     mainProgram = "vim-language-server";
+   };
+-}
 +})
-+```
-+
-+Note that there is no setup hook for installing yarn based packages - `npmHooks.npmInstallHook` should fit most cases, but sometimes you may need to override the `installPhase` completely.
-+
-+#### `yarnConfigHook` arguments {#javascript-yarnconfighook}
-+
-+By default, `yarnConfigHook` relies upon the attribute `${yarnOfflineCache}` (or `${offlineCache}` if the former is not set) to find the location of the offline cache produced by `fetchYarnDeps`. To disable this phase, you can set `dontYarnInstallDeps = true` or override the `configurePhase`.
-+
-+#### `yarnBuildHook` arguments {#javascript-yarnbuildhook}
-+
-+This script by default runs `yarn --offline build`, and it relies upon the project's dependencies installed at `node_modules`. Below is a list of additional `mkDerivation` arguments read by this hook:
-+
-+- `yarnBuildScript`: Sets a different `yarn --offline` subcommand (defaults to `build`).
-+- `yarnBuildFlags`: Single string list of additional flags to pass the above command, or a Nix list of such additional flags.
-+
- ### yarn2nix {#javascript-yarn2nix}
- 
-+WARNING: The `yarn2nix` functions have been deprecated in favor of the new `yarnConfigHook` and `yarnBuildHook`. Documentation for them still appears here for the sake of the packages that still use them. See also a tracking issue [#324246](https://github.com/NixOS/nixpkgs/issues/324246).
-+
- #### Preparation {#javascript-yarn2nix-preparation}
- 
- You will need at least a `yarn.lock` file. If upstream does not have one you need to generate it and reference it in your package definition.
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh
-index 914cf4b6f852..947aa1736b6f 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh
-+++ b/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh
-@@ -13,8 +13,7 @@ yarnBuildHook() {
-             for Nodejs related tools.
-     fi
- 
--    yarn --offline "$yarnBuildScript" \
--        $yarnBuildFlags "${yarnBuildFlagsArray[@]}"
-+    yarn --offline "$yarnBuildScript" $yarnBuildFlags
- 
-     echo "finished yarnBuildHook"
-     runHook postBuild

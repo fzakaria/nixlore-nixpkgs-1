@@ -1,26 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 03:09:44 +0000
-Message-ID: <317772.rc1630577724@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xapp: 2.4.1 -> 2.4.2
+Date: Fri, 07 Jun 2024 03:12:44 +0000
+Message-ID: <317883.c2153771059@nixpkgs.nixlore.dev>
+In-Reply-To: <317883@nixpkgs.nixlore.dev>
+References: <317883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630577724
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317883#issuecomment-2153771059
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -33,7 +34,7 @@ let
->      systems
->      ;
->  
-> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-
-But it also makes it where the checks that are in the Flake get executed on Garnix since I use Garnix for CI. Before, I would get the `builtins.currentSystem` missing error and now there is no error.
-
-Before: https://github.com/ExpidusOS/nixpkgs/runs/25856439218
-After: https://github.com/ExpidusOS/nixpkgs/runs/25922994504
+[Slower](https://github.com/NixOS/nixpkgs/pulls?q=Cinnamon+updates+2024-06-06) than me :-) We will have that merged before the bot opens another one I think.

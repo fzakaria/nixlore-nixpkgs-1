@@ -1,38 +1,20 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php83: 8.3.7 -> 8.3.8
-Date: Fri, 07 Jun 2024 05:15:21 +0000
-Message-ID: <317916.patch.43ec6c89b4cc@nixpkgs.nixlore.dev>
-In-Reply-To: <317916@nixpkgs.nixlore.dev>
-References: <317916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] php: June 2024 Bumps - Security update
+Date: Fri, 07 Jun 2024 05:15:32 +0000
+Message-ID: <317917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317916/commits/43ec6c89b4cc4a5e9b07e307e9b6a883dc801271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317917
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/php/php-src/compare/php-8.3.7..php-8.3.8
-changelog: https://github.com/php/php-src/blob/PHP-8.3.8/NEWS
+Bot-based backport to `release-24.05`, triggered by a label in #317830.
 
-Fix: CVE-2024-4577, CVE-2024-5458, CVE-2024-2408, CVE-2024-5585
-(cherry picked from commit 3b58ac5892203e264d7d66bbf866615b90762cf2)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index 1da9841f7894..ae4ad6e949b1 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.7";
--    hash = "sha256-AcIM3hxaVpZlGHXtIvUHhJZ5+6dA+MQhYWt9Q9f3l9o=";
-+    version = "8.3.8";
-+    hash = "sha256-9KbLAFrhF6uobCBEkyz1Y4maLpd6wJeBqnSyFh3cVjs=";
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+GitHub: https://github.com/NixOS/nixpkgs/pull/317917
+base-commit: 0fb2b0d264ecce3a9262a7a04bc25adfc7ddd6f9

@@ -1,25 +1,215 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] package overrides using a mini module system
-Date: Fri, 07 Jun 2024 01:34:54 +0000
-Message-ID: <312432.c2153697530@nixpkgs.nixlore.dev>
-In-Reply-To: <312432@nixpkgs.nixlore.dev>
-References: <312432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK32: 3.2.4 -> 3.2.5
+Date: Fri, 07 Jun 2024 07:35:33 +0000
+Message-ID: <312372.c2154266591@nixpkgs.nixlore.dev>
+In-Reply-To: <312372@nixpkgs.nixlore.dev>
+References: <312372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#issuecomment-2153697530
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312372#issuecomment-2154266591
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What part do you expect to be hard to teach to newcomers? 
+Result of `nixpkgs-review pr 312372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Any part not well documented, to begin with.
+  7 packages marked as broken and skipped:
 
-https://nixos.org/manual/nixpkgs/stable/#module-system
+- erlang_27-rc3
+- erlang_javac
+- erlang_odbc
+- erlang_odbc_javac
+- slade
+- sladeUnstable
+- springLobby
 
-> Note
-> 
-> This chapter **is new and not complete yet**. For a gentle introduction to the module system, in the context of NixOS, see [Writing NixOS Modules](https://nixos.org/manual/nixos/unstable/#sec-writing-modules) in the NixOS manual.
+  2 packages failed to build:
 
-(bold mine)
+- phd2
+- ut1999
+
+  182 packages built:
+
+- aegisub
+- akkoma
+- amule
+- amule-daemon
+- amule-gui
+- amule-web
+- asc
+- asn1editor
+- asn1editor.dist
+- audacity
+- bochs
+- boinc
+- bossa
+- bossa-arduino
+- cemu
+- chirp
+- chirp.dist
+- cl
+- codeblocks
+- codeblocksFull
+- comical
+- couchdb3
+- cqrlog
+- cubicsdr
+- diff-pdf
+- digikam
+- displaycal
+- displaycal.dist
+- dvdstyler
+- easyabc
+- ejabberd
+- electricsheep
+- elixir (elixir_1_16)
+- elixir-ls
+- elixir_1_10
+- elixir_1_11
+- elixir_1_12
+- elixir_1_13
+- elixir_1_14
+- elixir_1_15
+- elvis-erlang
+- erlang (erlang_25)
+- erlang-ls
+- erlang_24
+- erlang_26
+- erlfmt
+- espanso
+- espanso-wayland
+- espeakedit
+- ex_doc
+- far2l
+- filezilla
+- fityk
+- flamerobin
+- freedv
+- freefilesync
+- freqtweak
+- fsg
+- gnudatalanguage
+- golly
+- grandorgue
+- grass
+- hugin
+- inkscape-extensions.silhouette
+- inkscape-extensions.silhouette.dist
+- kicad
+- kicad-small
+- kicad-testing
+- kicad-testing-small
+- kicad-unstable
+- kicad-unstable-small
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- klipper-firmware
+- klipper-flash
+- lenmus
+- lexical
+- lfe (lfe_2_1)
+- limesuiteWithGui
+- livebook
+- loxodo
+- loxodo.dist
+- mavproxy
+- mavproxy.dist
+- mediainfo-gui
+- meerk40t
+- meerk40t.dist
+- megaglest
+- mercury
+- metamorphose2
+- mix2nix
+- mmex
+- mobilizon
+- mymcplus
+- mymcplus.dist
+- notmuch-bower
+- odamex
+- opencpn
+- pcem
+- perl536Packages.AlienWxWidgets
+- perl536Packages.AlienWxWidgets.devdoc
+- perl536Packages.AppMusicChordPro
+- perl536Packages.AppMusicChordPro.devdoc
+- perl536Packages.Wx
+- perl536Packages.Wx.devdoc
+- perl536Packages.WxGLCanvas
+- perl536Packages.WxGLCanvas.devdoc
+- perl538Packages.AlienWxWidgets
+- perl538Packages.AlienWxWidgets.devdoc
+- perl538Packages.AppMusicChordPro
+- perl538Packages.AppMusicChordPro.devdoc
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- plausible
+- playonlinux
+- pleroma
+- poedit
+- printrun
+- printrun.dist
+- pterm
+- pwsafe
+- python311Packages.humblewx
+- python311Packages.humblewx.dist
+- python311Packages.kicad
+- python311Packages.pcbnewtransition
+- python311Packages.pcbnewtransition.dist
+- python311Packages.wxpython
+- qgis
+- qgis-ltr
+- quisk
+- quisk.dist
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- radiotray-ng
+- rapidsvn
+- rebar
+- rebar3
+- rehex
+- saga
+- scorched3d
+- slic3r
+- sonic-pi
+- sooperlooper
+- sound-of-sorting
+- spatialite_gui
+- spek
+- survex
+- tenacity
+- therion
+- timeline
+- tqsl (trustedqsl)
+- treesheets
+- tsung
+- tunnelx
+- ucblogo
+- urbackup-client
+- vbam
+- veracrypt
+- wings
+- woeusb-ng
+- woeusb-ng.dist
+- wxGTK32
+- wxSVG
+- wxformbuilder
+- wxhexeditor
+- wxmacmolplt
+- wxmaxima
+- wxsqlite3
+- wxsqliteplus
+- xchm
+- xmlcopyeditor
+- xylib
+- yaws
+- yt-dlg
+- yt-dlg.dist
+- zeroadPackages.zeroad-unwrapped
+- zod

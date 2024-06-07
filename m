@@ -1,19 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdcm, or-tools: improve darwin build
-Date: Fri, 07 Jun 2024 12:32:37 +0000
-Message-ID: <317930.r2104429274@nixpkgs.nixlore.dev>
-In-Reply-To: <317930@nixpkgs.nixlore.dev>
-References: <317930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] lomiri.lomiri-filemanager-app: init at 1.0.4
+Date: Fri, 07 Jun 2024 12:34:08 +0000
+Message-ID: <317999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317930#pullrequestreview-2104429274
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317999
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #316240.
 
-Although `or-tools` is not maintained by me...
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317999
+base-commit: ca3a72b763f0b6de2c713ac240f7be6a20c66ed0

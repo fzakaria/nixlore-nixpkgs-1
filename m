@@ -1,27 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Fri, 07 Jun 2024 04:08:36 +0000
-Message-ID: <317772.rc1630622478@nixpkgs.nixlore.dev>
-In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
+Subject: bcachefs: unlock-bcachefs-*.service fails with `device = "UUID=..."`
+Date: Fri, 07 Jun 2024 04:09:48 +0000
+Message-ID: <317901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630622478
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317901
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -33,7 +34,7 @@ let
->      systems
->      ;
->  
-> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
-> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+When you specify the device with `UUID=...`, the `unlock-bcachefs-` service [attempts to wait on a device](https://github.com/NixOS/nixpkgs/blob/6e5c9a8064826812096631ff364eb3622fa7efa6/nixos/modules/tasks/filesystems/bcachefs.nix#L83-L85) called `UUID=...`. This doesn't work, because systemd does not translate this into a device path; it just expects a literal file named `UUID=...`. This has been fixed *specifically* for the `What=` directive in mount units, but this fix does not apply to device unit names.
 
-> With the hardcoded value (and removing --all-systems), it tries calling a binfmt I have set up for x86
+The result is that you end up waiting on a device that will never exist to run a service that you might not even need if you're not using encryption (which is normally fine because of the `ExecCondition`).
 
-Ah that's great to know, that's what I'm trying to get at. So the hardcoded value _does_ end up causing problem on Darwin. If it wouldn't have caused problems, removing it would be barking up the wrong tree.
+We've really gotta rethink everything about how we're mounting bcachefs file systems, especially given the problems with multi-device ones.
 
-I think removing the hardcoded value and the `optionalAttrs` is a separate enough change that it deserves its own commit, with the commit message saying that it fixes building tests on non-x86_64-linux systems. Arguably this is a change that makes the result _less_ pure even!
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/317901

@@ -1,19 +1,15 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.5.12 -> 1.6.3
-Date: Fri, 07 Jun 2024 20:39:40 +0000
-Message-ID: <318054.c2155513456@nixpkgs.nixlore.dev>
-In-Reply-To: <318054@nixpkgs.nixlore.dev>
-References: <318054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinocchio: deactivate one failing test under aarch64-linux
+Date: Fri, 07 Jun 2024 20:43:59 +0000
+Message-ID: <317869.c2155518119@nixpkgs.nixlore.dev>
+In-Reply-To: <317869@nixpkgs.nixlore.dev>
+References: <317869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318054#issuecomment-2155513456
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317869#issuecomment-2155518119
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- obsidian
+@nim65s second commit doesn't comply commit conventions, can you either update commit message or squash commits ?

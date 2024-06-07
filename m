@@ -1,27 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kexec-tools: fix compiling with llvm
-Date: Fri, 07 Jun 2024 07:25:34 +0000
-Message-ID: <317942.rc1630766279@nixpkgs.nixlore.dev>
-In-Reply-To: <317942.rc1630754201@nixpkgs.nixlore.dev>
-References: <317942@nixpkgs.nixlore.dev> <317942.rc1630754201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gardena-bluetooth: 1.4.1 -> 1.4.2
+Date: Fri, 07 Jun 2024 07:25:58 +0000
+Message-ID: <317945.c2154252273@nixpkgs.nixlore.dev>
+In-Reply-To: <317945@nixpkgs.nixlore.dev>
+References: <317945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317942#discussion_r1630766279
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317945#issuecomment-2154252273
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9494,15 +9494,7 @@ with pkgs;
-> [...]
-> -    #  .arch i386
-> -    #  ^
-> -    # purgatory/arch/i386/entry32-16.S:115:11: error: unknown token in expression
-> -    #  ljmp %cs:*(realdest - entry16)
-> -    #           ^
-> -    # make: *** [Makefile:128: purgatory/arch/i386/entry32-16.o] Error 1
-> -    stdenv = gccStdenv;
-> +    stdenv = if (stdenv.targetPlatform.useLLVM or false) then clangStdenv else gccStdenv;
+Result of `nixpkgs-review pr 317945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  5 packages built:
+
+- home-assistant-component-tests.gardena_bluetooth
+- python311Packages.gardena-bluetooth
+- python311Packages.gardena-bluetooth.dist
+- python312Packages.gardena-bluetooth
+- python312Packages.gardena-bluetooth.dist

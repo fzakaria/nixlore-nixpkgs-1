@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud29: 29.0.1 -> 29.0.2
-Date: Fri, 07 Jun 2024 22:19:15 +0000
-Message-ID: <317797.c2155645596@nixpkgs.nixlore.dev>
-In-Reply-To: <317797@nixpkgs.nixlore.dev>
-References: <317797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tinygrad: fan out the cache during check phase
+Date: Fri, 07 Jun 2024 22:20:08 +0000
+Message-ID: <318001.c2155646244@nixpkgs.nixlore.dev>
+In-Reply-To: <318001@nixpkgs.nixlore.dev>
+References: <318001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317797#issuecomment-2155645596
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318001#issuecomment-2155646244
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+All issues i've able to induce with system load have been addressed

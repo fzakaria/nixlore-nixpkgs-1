@@ -1,60 +1,55 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: feishu now has compatibility issues under some Wayland sessions
-Date: Fri, 07 Jun 2024 15:23:13 +0000
-Message-ID: <318035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jetbrains-jdk: 17.0.11 -> 21.0.3
+Date: Fri, 07 Jun 2024 15:23:30 +0000
+Message-ID: <318036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318035
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318036
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As found by @BillHuang2001 in https://github.com/NixOS/nixpkgs/pull/311904#issuecomment-2151430465, feishu now will crash in Wayland environment.
+## Description of changes
 
-I'm running Hyprland and @pluiedev is likely on KDE due to the usage of [Konsole](https://github.com/NixOS/nixpkgs/pull/311904#issuecomment-2114824442). However, I'm able to run AUR feishu-bin 7.15.13-1 on KDE Plasma 6 on my work computer running Arch, so something is probably wrong on our end.
+Some features of JetBrains IDEs only work with JetBrainsRuntime. For example, Typography Settings in Editor > Font does not work properly with JDK 21, which is the JDK currently used for JetBrains IDEs in unstable. This PR updates JBR to 21.0.3 to fix this issue.
 
-Both pluiedev and I set `$NIXOS_OZONE_WL` so here are some result when messing with arguments passed to .feishu-wrapped:
+Closes #315563
 
-* `--ozone-platform-hint=auto` (which is injected by `$NIXOS_OZONE_WL`) will default to `--ozone-platform=wayland` for Wayland session, and setting the latter argument will cause feishu to crash without any window created.
-* Adding `--ozone-platform=x11` can override `--ozone-platform-hint=auto`, but the program would still crash on Hyprland if:
-  * resizing the window (Segmentation fault)
-  * mouse enter and exit the window once (Segmentation fault)
-  * mouse enter alone does not crash the program (I need to do this so feishu window is active and can be closed by my Hyprland keybind), but closing the window does
-* `--enable-features=WaylandWindowDecorations`, `--enable-features=UseOzonePlatform,WaylandWindowDecorations`, and `--enable-wayland-ime` does not help with the crash (kinda obvious).
+## Things done
 
-So I take a look at the `coredumpctl info`, which is more interesting now:
+JBR is updated from 17.0.11 to 21.0.3.
+JCEF is updated from 767 to 867.
+The inputs `jdk` are changed from specific names like `openjdk17` to the more generic `jdk`. Finally, the bootstrapping JDK is changed to `jdk` as it is defined similarly for OpenJDK 21 in `java-packages.nix`.
 
-```
-                Stack trace of thread 30637:
-                #0  0x00007fe87adee820 wl_proxy_get_version (libwayland-client.so.0 + 0x8820)
-                #1  0x00007fe86800ca65 im_module_init (im-wayland.so + 0x4a65)
-                #2  0x00007fe87bbe5aab gtk_im_module_load (libgtk-3.so.0 + 0x1e5aab)
-```
-
-For some reason, despite we set `--ozone-platform=x11`, it is still trying to read IME from Wayland. I'm using Fcitx5 on both NixOS and my working Arch system.
-
-Just to rule out some obvious possibility, `NIXOS_OZONE_WL= WAYLAND_DISPLAY= .feishu-wrapped" --ozone-platform=x11` does not help with the crash. What works is `GTK_IM_MODULE= .feishu-wrapped" --ozone-platform=x11`. I tried to use the IME and it works fine.
-
-I checked my `$GTK_IM_MODULE` which is set to `wayland` by default. Running feishu with `GTK_IM_MODULE=fcitx` instead is also fine.
-
-So here you have it: `GTK_IM_MODULE=` and `--ozone-platform=x11` are currently needed at least if you are using Hyprland & Fcitx5.
-
-Here is a dirty hack from my own config:
-
-```nix
-    systemPackages = with pkgs; [
-      ((feishu.override (previous: {
-        commandLineArgs = (previous.commandLineArgs or "") +
-          " --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=x11 --enable-wayland-ime";
-      })).overrideAttrs (previous: {
-        installPhase = previous.installPhase + ''
-
-          sed -i "s/export XDG_DATA_DIRS/export XDG_DATA_DIRS; GTK_IM_MODULE=; export GTK_IM_MODULE/" $out/opt/bytedance/feishu/feishu
-        '';
-      }))
-    ];
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/318035
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318036
+base-commit: ed61e2bd1b21a2afadc6ac57c5429f555cf77fdc

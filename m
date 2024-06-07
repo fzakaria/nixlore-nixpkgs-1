@@ -1,29 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vinicius507" <vinicius507@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carburetor: init at 5.0.0
-Date: Fri, 07 Jun 2024 14:12:56 +0000
-Message-ID: <309642.rc1631286133@nixpkgs.nixlore.dev>
-In-Reply-To: <309642.patch.d5af8a049f00@nixpkgs.nixlore.dev>
-References: <309642@nixpkgs.nixlore.dev> <309642.patch.d5af8a049f00@nixpkgs.nixlore.dev>
+Subject: Re: Zed Editor package can't use language servers
+Date: Fri, 07 Jun 2024 16:01:18 +0000
+Message-ID: <309662.c2155122284@nixpkgs.nixlore.dev>
+In-Reply-To: <309662@nixpkgs.nixlore.dev>
+References: <309662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1631286133
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-2155122284
+X-GitHub-Login: vinicius507
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/carburetor/package.nix b/pkgs/by-name/ca/carburetor/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +
-> +  pname = "carburetor";
-> +  version = "4.5.1";
-> +
-> +  format = "pyproject";
+I'm executing Zed in a FHS environment using:
 
-```suggestion
-  pyproject = true;
+```nix
+{pkgs, ...}: let
+  zed-fhs = pkgs.buildFHSUserEnv {
+    name = "zed";
+    targetPkgs = pkgs:
+      with pkgs; [
+        zed-editor
+      ];
+    runScript = "zed";
+  };
+in {
+  home.packages = [zed-fhs];
+};
 ```
+
+And it works quite well. The only problem is that it does not show up in the desktop entries.

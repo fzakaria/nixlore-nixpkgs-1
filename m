@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hakuin: init at 0-unstable-2024-03-31
-Date: Fri, 07 Jun 2024 13:16:19 +0000
-Message-ID: <317974.c2154817903@nixpkgs.nixlore.dev>
-In-Reply-To: <317974@nixpkgs.nixlore.dev>
-References: <317974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.19 -> 0.5.20
+Date: Fri, 07 Jun 2024 13:17:35 +0000
+Message-ID: <318002.c2154820175@nixpkgs.nixlore.dev>
+In-Reply-To: <318002@nixpkgs.nixlore.dev>
+References: <318002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317974#issuecomment-2154817903
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318002#issuecomment-2154820175
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 318002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- python311Packages.hakuin
-- python311Packages.hakuin.dist
-- python312Packages.hakuin
-- python312Packages.hakuin.dist
+- unison-ucm

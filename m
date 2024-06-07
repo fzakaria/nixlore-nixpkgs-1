@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
-Date: Fri, 07 Jun 2024 03:49:01 +0000
-Message-ID: <317737.rc1630610817@nixpkgs.nixlore.dev>
-In-Reply-To: <317737.rc1630555053@nixpkgs.nixlore.dev>
-References: <317737@nixpkgs.nixlore.dev> <317737.rc1630555053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_13: init
+Date: Fri, 07 Jun 2024 03:49:52 +0000
+Message-ID: <317861.rc1630611199@nixpkgs.nixlore.dev>
+In-Reply-To: <317861.patch.55fcb63b2c3c@nixpkgs.nixlore.dev>
+References: <317861@nixpkgs.nixlore.dev> <317861.patch.55fcb63b2c3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#discussion_r1630610817
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317861#discussion_r1630611199
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/souploader.diff b/pkgs/development/libraries/gstreamer/good/souploader.diff
-> @@ -1,13 +1,164 @@
+> diff --git a/pkgs/development/compilers/zig/0.13/default.nix b/pkgs/development/compilers/zig/0.13/default.nix
+> @@ -0,0 +1,111 @@
 > [...]
-> +-    gstsouphttpsrc_shared = shared_library('gstsoup',
-> +-      c_args : soup_library_c_args,
-> +-      dependencies : soup_library_deps,
-> +-      kwargs: soup_library_kwargs,
-> +-    )
-> +-  endif
-> ++endif
-> ++if default_library in ['shared', 'both']
+> +      --replace "/usr/bin/env" "${lib.getExe' coreutils "env"}"
+> +  '';
+> +
+> +  postBuild = ''
+> +    mkdir -p codedir
+> +
+> +    for file in ../doc/langref/*.zig; do
+> +      stage3/bin/zig run ../tools/doctest.zig -- --zig $PWD/stage3/bin/zig -i "$file" -o codedir/$(basename "$file").out
 
-It’s set on line 133 of the patch. Might be more obvious if I switch the `if host_system != 'linux'` lines to `if false`.
+Builds appear to be failing here since `-i` doesn't seem to be expecting spaces in the filenames in `doc/langref/`.

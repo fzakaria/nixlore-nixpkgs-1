@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-whiskers: init at 2.4.0
-Date: Fri, 07 Jun 2024 16:00:03 +0000
-Message-ID: <317021.rc1631418203@nixpkgs.nixlore.dev>
-In-Reply-To: <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
-References: <317021@nixpkgs.nixlore.dev> <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_7: 7.0 -> 7.0.1
+Date: Fri, 07 Jun 2024 16:52:56 +0000
+Message-ID: <316998.merged.1717779176@nixpkgs.nixlore.dev>
+In-Reply-To: <316998@nixpkgs.nixlore.dev>
+References: <316998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317021#discussion_r1631418203
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316998
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-whiskers/package.nix b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-
-Should be updated to fetch from https://github.com/catppuccin/whiskers instead, now that the migration is complete.
+Merged into master as 0c11f909d79e6f1485a73c29c21e65f9b2b64294.

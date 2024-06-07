@@ -1,51 +1,23 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pithos: cleanup propagations
-Date: Fri, 07 Jun 2024 16:24:44 +0000
-Message-ID: <318048.patch.e465b64108d4@nixpkgs.nixlore.dev>
-In-Reply-To: <318048@nixpkgs.nixlore.dev>
-References: <318048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_13: init
+Date: Fri, 07 Jun 2024 16:25:09 +0000
+Message-ID: <317861.rc1631444144@nixpkgs.nixlore.dev>
+In-Reply-To: <317861.patch.55fcb63b2c3c@nixpkgs.nixlore.dev>
+References: <317861@nixpkgs.nixlore.dev> <317861.patch.55fcb63b2c3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318048/commits/e465b64108d4d3c9fd37fa6adc84fe981ddc67b8
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317861#discussion_r1631444144
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add glib to not depend on propagation
+> diff --git a/pkgs/development/compilers/zig/0.13/default.nix b/pkgs/development/compilers/zig/0.13/default.nix
+> @@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      for file in ../doc/langref/*.zig; do
+>        stage3/bin/zig run ../tools/doctest.zig -- --zig $PWD/stage3/bin/zig --cache-root cache-root -i "$file" -o "codedir/$(basename "$file").out"
+> +      cp "$file" codedir/
 
-https://www.github.com/pithos/pithos/blob/0c5ca80c67ed18d292827f7582e2a9c935d50bea/pithos/util.py#L21-L26
----
- pkgs/applications/audio/pithos/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/audio/pithos/default.nix b/pkgs/applications/audio/pithos/default.nix
-index 933d17361459..dbcc99d7de56 100644
---- a/pkgs/applications/audio/pithos/default.nix
-+++ b/pkgs/applications/audio/pithos/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, meson, ninja, pkg-config, appstream-glib
-+{ stdenv, lib, fetchFromGitHub, meson, ninja, pkg-config, appstream-glib, glib
- , wrapGAppsHook3, pythonPackages, gtk3, adwaita-icon-theme, gobject-introspection
- , libnotify, libsecret, gst_all_1 }:
- 
-@@ -20,15 +20,13 @@ pythonPackages.buildPythonApplication rec {
-     patchShebangs meson_post_install.py
-   '';
- 
--  nativeBuildInputs = [ meson ninja pkg-config appstream-glib wrapGAppsHook3 ];
-+  nativeBuildInputs = [ meson ninja pkg-config appstream-glib wrapGAppsHook3 gobject-introspection ];
- 
--  propagatedNativeBuildInputs = [
--    gobject-introspection
--  ];
-+  buildInputs = [ gtk3 libnotify libsecret glib ]
-+    ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-ugly gst-plugins-bad ]);
- 
-   propagatedBuildInputs =
--    [ gtk3 gobject-introspection libnotify libsecret adwaita-icon-theme ] ++
--    (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-ugly gst-plugins-bad ]) ++
-+    [ adwaita-icon-theme ] ++
-     (with pythonPackages; [ pygobject3 pylast ]);
- 
-   meta = with lib; {
+1. Why this copy? Can't this file be generated already inside codedir in the previous command?
+2. this should be squashed with the other commit.

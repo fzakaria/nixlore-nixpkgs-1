@@ -1,13 +1,13 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Use libXNVCtrl purely
-Date: Fri, 07 Jun 2024 20:46:45 +0000
-Message-ID: <318092.rc1631671830@nixpkgs.nixlore.dev>
-In-Reply-To: <318092.patch.19960c426dc6@nixpkgs.nixlore.dev>
-References: <318092@nixpkgs.nixlore.dev> <318092.patch.19960c426dc6@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 20:52:09 +0000
+Message-ID: <318092.rc1631675839@nixpkgs.nixlore.dev>
+In-Reply-To: <318092.rc1631671830@nixpkgs.nixlore.dev>
+References: <318092@nixpkgs.nixlore.dev> <318092.rc1631671830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318092#discussion_r1631671830
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318092#discussion_r1631675839
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >            hardware.opengl = {
 > -            extraPackages = [ nvidia_x11.out ] ++ (lib.optional (builtins.hasAttr "libXNVCtrl" nvidia_x11.settings) nvidia_x11.settings.libXNVCtrl);
 
-This seems redundant since it was added in https://github.com/NixOS/nixpkgs/pull/316516.
+It was actually added in #312811 and then fixed in #316516, and then I realised this is not necessary, which is the reason for this PR.

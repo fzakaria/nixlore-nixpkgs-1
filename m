@@ -1,19 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Thu, 06 Jun 2024 21:11:53 +0000
-Message-ID: <290715.c2153416475@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 06:28:11 +0000
+Message-ID: <290715.c2154176559@nixpkgs.nixlore.dev>
 In-Reply-To: <290715@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2153416475
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2154176559
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Dropping in here to ask about monorepo/workspaces support. I'm packaging a monorepo project and noticed from the discussion here that it isn't supported yet.
-> 
-> Is there an issue or, better yet, a draft PR that I can track for this?
+> I'm trying to package renovate using pnpm.fetchDeps, but I get the error `ERR_PNPM_NO_OFFLINE_META` when executing `pnpm deploy`, looks like this is the same problem as in #309100
 
-I believe you're looking for #316908
+@NyCodeGHG since the issue #309100 was diagnosed as a workspaces issue, perhaps your issue with `renovate` is the same? See:
+
+- https://github.com/NixOS/nixpkgs/issues/316908

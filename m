@@ -1,33 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: upgrade .net 9 to preview 4
-Date: Fri, 07 Jun 2024 18:55:01 +0000
-Message-ID: <317856.c2155357231@nixpkgs.nixlore.dev>
-In-Reply-To: <317856@nixpkgs.nixlore.dev>
-References: <317856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: 0.12.0 -> 0.12.1
+Date: Fri, 07 Jun 2024 18:55:42 +0000
+Message-ID: <317896.c2155358046@nixpkgs.nixlore.dev>
+In-Reply-To: <317896@nixpkgs.nixlore.dev>
+References: <317896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317856#issuecomment-2155357231
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317896#issuecomment-2155358046
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > darwin / clang are broken due to #317055 (seems to be an issue with cmake getting libclang in the bin search path and trying to build with unwrapped clang when strictDeps = true)
+> 
+> Does this change affect that breakage or otherwise negatively influence it? I would think not if it is also broken on 0.12.0
 
-  15 packages built:
-
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.sdk.packages
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_9_0 (dotnetCorePackages.sdk_9_0_1xx)
+maybe? https://github.com/NixOS/nixpkgs/pull/317861 uses `strictDeps = !stdenv.cc.isClang;` to work around the issue. unclear if this PR further breaks clang / darwin given the preexisting `strictDeps` issue can masks any further breakages. but ofborg is failing in this PR for darwin and #317055 is likely the cause.

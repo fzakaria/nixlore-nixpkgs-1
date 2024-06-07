@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlog: 0.35.2 -> 0.36.0
-Date: Fri, 07 Jun 2024 15:28:51 +0000
-Message-ID: <318037.patch.82cd5ab3e137@nixpkgs.nixlore.dev>
-In-Reply-To: <318037@nixpkgs.nixlore.dev>
-References: <318037@nixpkgs.nixlore.dev>
+Subject: Re: feishu now has compatibility issues under some Wayland sessions
+Date: Fri, 07 Jun 2024 15:32:12 +0000
+Message-ID: <318035.c2155075848@nixpkgs.nixlore.dev>
+In-Reply-To: <318035@nixpkgs.nixlore.dev>
+References: <318035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318037/commits/82cd5ab3e137738df038e6f27e491be73a0639d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318035#issuecomment-2155075848
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/qlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On KDE, just unsetting `NIXOS_OZONE_WL` worked for me. I think the bug with Fcitx5 on Hyprland is an entirely different problem, down to the fact that somehow GTK3 tries to load an IM module from a null pointer when `GTK_IM_MODULE` is set to `wayland`. I ran into that problem a long time ago when I was still using Hyprland with 1Password, and it's the exact same problem. I think I even filed a bug in Chromium's bug tracker about it, lemme see if I can find it
 
-diff --git a/pkgs/applications/radio/qlog/default.nix b/pkgs/applications/radio/qlog/default.nix
-index 2f14292e6670..7ec6756f20aa 100644
---- a/pkgs/applications/radio/qlog/default.nix
-+++ b/pkgs/applications/radio/qlog/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qlog";
--  version = "0.35.2";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "foldynl";
-     repo = "QLog";
-     rev = "v${version}";
--    hash = "sha256-3ht3/J4uJ7Nyfp0xpVDYa8GnV/EvHjf09XGSEBLRGZU=";
-+    hash = "sha256-YbjtN08zEj8rlRDC5tS/JsBOH70DV98wmL6pFQTehgg=";
-     fetchSubmodules = true;
-   };
- 
+Regardless, Feishu not supporting native Wayland *at all* is a problem that has to be brought up to upstream. Until they could fix it, we should remove the check in the wrapper script that enables `--ozone-platform-hint=auto` so that people who set `NIXOS_OZONE_WL` globally wouldn't just have the app crash on them.
+
+EDIT: Found it: https://issues.chromium.org/issues/40940005

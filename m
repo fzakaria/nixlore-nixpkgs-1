@@ -1,73 +1,63 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexxy: init at 0-unstable-2024-02-24
-Date: Fri, 07 Jun 2024 13:34:17 +0000
-Message-ID: <318012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexxy: init at 0-unstable-2024-02-24
+Date: Fri, 07 Jun 2024 13:34:18 +0000
+Message-ID: <318012.patch.682708ace946@nixpkgs.nixlore.dev>
+In-Reply-To: <318012@nixpkgs.nixlore.dev>
+References: <318012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318012/commits/682708ace946dc0da3c69149f6c87d1da5e7b74a
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a package for [hexxy](https://github.com/sweetbbak/hexxy) at the version
-0-unstable-2024-06-07.
-
-Upstream does not tag, therefore we use the latest revision with a git updater.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking)
-    to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  (or backporting
-  [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md)
-  and
-  [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md)
-  Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-  - [ ] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [x] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/he/hexxy/package.nix | 38 +++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/he/hexxy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318012
-base-commit: b5261a28e4ba62f22fec013ad61b4e4f3994c760
+diff --git a/pkgs/by-name/he/hexxy/package.nix b/pkgs/by-name/he/hexxy/package.nix
+new file mode 100644
+index 000000000000..18baa6d484f0
+--- /dev/null
++++ b/pkgs/by-name/he/hexxy/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++buildGoModule {
++  pname = "hexxy";
++  version = "0-unstable-2024-02-24";
++  src = fetchFromGitHub {
++    owner = "sweetbbak";
++    repo = "hexxy";
++    # upstream does not publish releases, i.e., there are no tags
++    rev = "30e0aa5549bbafeb8204fe34b0d37019f9acc975";
++    hash = "sha256-KBgxZD95UT7i/eYeKLm0LVLliKgK/KiJYXVY9zzwbvk=";
++  };
++
++  vendorHash = "sha256-qkBpSVLWZPRgS9bqOVUWHpyj8z/nheQJON3vJOwPUj4=";
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "branch"
++    ];
++  };
++
++  meta = {
++    description = "A modern and beautiful alternative to xxd and hexdump";
++    homepage = "https://github.com/sweetbbak/hexxy";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.NotAShelf ];
++    mainProgram = "hexxy";
++  };
++}

@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owncloud-client: 5.2.1 -> 5.3.0
-Date: Fri, 07 Jun 2024 03:05:35 +0000
-Message-ID: <317893.patch.60e64677c387@nixpkgs.nixlore.dev>
-In-Reply-To: <317893@nixpkgs.nixlore.dev>
-References: <317893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
+Date: Fri, 07 Jun 2024 03:07:20 +0000
+Message-ID: <317772.rc1630576143@nixpkgs.nixlore.dev>
+In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
+References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317893/commits/60e64677c387835fdd373c08c394af5b5abb714e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630576143
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owncloud-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+> @@ -33,7 +34,7 @@ let
+>      systems
+>      ;
+>  
+> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
 
-diff --git a/pkgs/by-name/ow/owncloud-client/package.nix b/pkgs/by-name/ow/owncloud-client/package.nix
-index e30304fde30b..22666f20b307 100644
---- a/pkgs/by-name/ow/owncloud-client/package.nix
-+++ b/pkgs/by-name/ow/owncloud-client/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "owncloud-client";
--  version = "5.2.1";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "owncloud";
-     repo = "client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yErMHh0QbWVpJhNiXU1IIGpQ5CGARN/4cqELRMoxSac=";
-+    hash = "sha256-2BM5XoblPwI2xr0e9VHiN4ePkyUx+NyMDY7HkWa9uZM=";
-   };
- 
-   nativeBuildInputs = [
+Oh so you're on `aarch64-darwin` I guess. But `nix flake check --system aarch64-darwin` fails evaluation no matter whether the value here is hardcoded to `x86_64-linux` or not (tested it locally, unless `nix flake check` succeeds for you on aarch64 Darwin with this PR?). I'm looking for a command that didn't work previously, but now does because it's not hardcoded anymore.

@@ -1,22 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.adafruit-platformdetect: 3.68.0 -> 3.69.0
-Date: Fri, 07 Jun 2024 07:20:49 +0000
-Message-ID: <317939.c2154245012@nixpkgs.nixlore.dev>
-In-Reply-To: <317939@nixpkgs.nixlore.dev>
-References: <317939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.120 -> 1.34.121, python312Packages.botocore-stubs: 1.34.120 -> 1.34.121
+Date: Fri, 07 Jun 2024 07:20:54 +0000
+Message-ID: <317938.c2154245128@nixpkgs.nixlore.dev>
+In-Reply-To: <317938@nixpkgs.nixlore.dev>
+References: <317938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317939#issuecomment-2154245012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317938#issuecomment-2154245128
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  14 packages built:
 
-- python311Packages.adafruit-platformdetect
-- python311Packages.adafruit-platformdetect.dist
-- python312Packages.adafruit-platformdetect
-- python312Packages.adafruit-platformdetect.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

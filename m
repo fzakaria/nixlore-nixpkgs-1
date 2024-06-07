@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpvacious: 0.34 -> 0.35
-Date: Fri, 07 Jun 2024 16:59:52 +0000
-Message-ID: <318052.patch.872ec3906394@nixpkgs.nixlore.dev>
-In-Reply-To: <318052@nixpkgs.nixlore.dev>
-References: <318052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
+Date: Fri, 07 Jun 2024 16:59:58 +0000
+Message-ID: <317805.rc1631477795@nixpkgs.nixlore.dev>
+In-Reply-To: <317805.rc1630700100@nixpkgs.nixlore.dev>
+References: <317805@nixpkgs.nixlore.dev> <317805.rc1630700100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318052/commits/872ec3906394bed40e177d669264a43ddaf0be38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#discussion_r1631477795
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/mpvacious.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/le/leftwm-config/package.nix b/pkgs/by-name/le/leftwm-config/package.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, lib, fetchFromGitHub, rustPlatform }:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-index 659dc498f0b1..34776679aa25 100644
---- a/pkgs/applications/video/mpv/scripts/mpvacious.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-@@ -10,13 +10,13 @@
- 
- buildLua rec {
-   pname = "mpvacious";
--  version = "0.34";
-+  version = "0.35";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "mpvacious";
-     rev = "v${version}";
--    sha256 = "sha256-YsbeMWGpRi9wUdnrMA2YQXXWQUALxDOTs+gBJ56okkI=";
-+    sha256 = "sha256-LcO17zkGkXWqSjWPTA3cVwRnmSrhTlS3W4RhhYaKgY4=";
-   };
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
+On it!

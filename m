@@ -1,42 +1,39 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] iina: remove `with lib;` from meta
-Date: Fri, 07 Jun 2024 10:50:33 +0000
-Message-ID: <317983.patch.720fa3d9b57c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] iina: refactor stdenv -> stdenvNoCC
+Date: Fri, 07 Jun 2024 10:50:34 +0000
+Message-ID: <317983.patch.c0c00827fc53@nixpkgs.nixlore.dev>
 In-Reply-To: <317983@nixpkgs.nixlore.dev>
 References: <317983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317983/commits/720fa3d9b57cacb454929e4fddc9b123a2e154c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317983/commits/c0c00827fc5380141d13840cdf25cad95d98d192
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff3bced431be3fddbe3514320430de0e0df68a85)
+- Since no C compiler is needed, we should prefer stdenvNoCC
+
+(cherry picked from commit f19a7101dec159bc0efa5fb875fc354272af0338)
 ---
- pkgs/by-name/ii/iina/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ii/iina/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ii/iina/package.nix b/pkgs/by-name/ii/iina/package.nix
-index d1ca49d94ed6..726c28f7d892 100644
+index 726c28f7d892..bb91238521ff 100644
 --- a/pkgs/by-name/ii/iina/package.nix
 +++ b/pkgs/by-name/ii/iina/package.nix
-@@ -26,13 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -1,11 +1,11 @@
+ { lib
+ , fetchurl
+-, stdenv
++, stdenvNoCC
+ , undmg
+ , nix-update-script
+ }:
  
-   passthru.updateScript = nix-update-script { };
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "iina";
+   version = "1.3.5";
  
--  meta = with lib; {
-+  meta = {
-     description = "The modern media player for macOS";
-     homepage = "https://iina.io/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ arkivm donteatoreo stepbrobd ];
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ arkivm donteatoreo stepbrobd ];
-     mainProgram = "iina";
--    platforms = platforms.darwin;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- })

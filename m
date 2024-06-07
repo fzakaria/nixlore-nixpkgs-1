@@ -1,143 +1,49 @@
-From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
-Date: Fri, 07 Jun 2024 10:29:16 +0000
-Message-ID: <317900.c2154555963@nixpkgs.nixlore.dev>
-In-Reply-To: <317900@nixpkgs.nixlore.dev>
-References: <317900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mailcap: 2.1.53 -> 2.1.54
+Date: Fri, 07 Jun 2024 10:36:20 +0000
+Message-ID: <317980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#issuecomment-2154555963
-X-GitHub-Login: MilesCranmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317980
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I get this as output:
-```nix
-nix run --impure --show-trace --expr 'with import ./. {}; ((julia_110.withPackages) ["Plots"])'
-error: builder for '/nix/store/rmjl5q8xxh65w3nlplk73ds11gyb45lh-julia-package-closure.yml.drv' failed with exit code 137;
-       last 25 log lines:
-       >             push!(orig_pkgs, pkg)
-       >             ctx.env.project.deps[name] = uuid
-       >             entry = Pkg.Types.manifest_info(ctx.env.manifest, uuid)
-       >             orig_pkgs[length(orig_pkgs)] = update_package_add(ctx, pkg, entry, false)
-       >         end
-       >
-       >         global pkgs, deps_map = _resolve(ctx.io, ctx.env, ctx.registries, orig_pkgs, PRESERVE_NONE, ctx.julia_version)
-       >     end
-       > end
-       >
-       >
-       > open(ENV["out"], "w") do io
-       >   for spec in pkgs
-       >     println(io, "- name: " * spec.name)
-       >     println(io, "  uuid: " * string(spec.uuid))
-       >     println(io, "  version: " * string(spec.version))
-       >     if endswith(spec.name, "_jll") && haskey(deps_map, spec.uuid)
-       >       println(io, "  depends_on: ")
-       >       for (dep_name, dep_uuid) in pairs(deps_map[spec.uuid])
-       >         println(io, "    \"$(dep_name)\": \"$(dep_uuid)\"")
-       >       end
-       >     end
-       >   end
-       > end
-       > '
-       For full logs, run 'nix log /nix/store/rmjl5q8xxh65w3nlplk73ds11gyb45lh-julia-package-closure.yml.drv'.
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:9:12:
-            8|
-            9|   strict = derivationStrict drvAttrs;
-             |            ^
-           10|
+## Description of changes
 
-       … while evaluating derivation 'julia-1.10.4-env'
-         whose name attribute is located at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:331:7
+https://pagure.io/mailcap/c/9699055a1b4dfb90f7594ee2e8dda705fa56d3b8?branch=master
 
-       … while evaluating attribute 'artifactsNix' of derivation 'julia-1.10.4-env'
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/development/julia-modules/default.nix:181:11:
-          180|   inherit minimalRegistry;
-          181|   inherit artifactsNix;
-             |           ^
-          182|   inherit overridesJson;
+## Things done
 
-       … while calling the 'getAttr' builtin
-         at <nix/derivation-internal.nix>:19:19:
-           18|       value = commonAttrs // {
-           19|         outPath = builtins.getAttr outputName strict;
-             |                   ^
-           20|         drvPath = strict.drvPath;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:9:12:
-            8|
-            9|   strict = derivationStrict drvAttrs;
-             |            ^
-           10|
+---
 
-       … while evaluating derivation 'julia-artifacts.nix'
-         whose name attribute is located at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:331:7
+Add a :+1: [reaction] to [pull requests you find important].
 
-       … while evaluating attribute 'buildCommand' of derivation 'julia-artifacts.nix'
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/build-support/trivial-builders/default.nix:68:17:
-           67|         enableParallelBuilding = true;
-           68|         inherit buildCommand name;
-             |                 ^
-           69|         passAsFile = [ "buildCommand" ]
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       … while calling the 'getAttr' builtin
-         at <nix/derivation-internal.nix>:19:19:
-           18|       value = commonAttrs // {
-           19|         outPath = builtins.getAttr outputName strict;
-             |                   ^
-           20|         drvPath = strict.drvPath;
-
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:9:12:
-            8|
-            9|   strict = derivationStrict drvAttrs;
-             |            ^
-           10|
-
-       … while evaluating derivation 'dependency-uuid-to-repo.yml'
-         whose name attribute is located at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:331:7
-
-       … while evaluating attribute 'text' of derivation 'dependency-uuid-to-repo.yml'
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/build-support/trivial-builders/default.nix:103:17:
-          102|       ({
-          103|         inherit text executable checkPhase allowSubstitutes preferLocalBuild;
-             |                 ^
-          104|         passAsFile = [ "text" ]
-
-       … while calling the 'toJSON' builtin
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/development/julia-modules/default.nix:109:12:
-          108|     name = "dependency-uuid-to-repo.yml";
-          109|     text = lib.generators.toYAML {} dependencyUuidToRepo;
-             |            ^
-          110|   };
-
-       … while calling the 'mapAttrs' builtin
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/development/julia-modules/default.nix:106:26:
-          105|     if lib.hasAttr info.name packageOverrides then (info // { src = lib.getAttr info.name packageOverrides; }) else info;
-          106|   dependencyUuidToRepo = lib.mapAttrs util.repoifyInfo (lib.mapAttrs fillInOverrideSrc dependencyUuidToInfo);
-             |                          ^
-          107|   dependencyUuidToRepoYaml = writeTextFile {
-
-       … while calling the 'mapAttrs' builtin
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/development/julia-modules/default.nix:106:57:
-          105|     if lib.hasAttr info.name packageOverrides then (info // { src = lib.getAttr info.name packageOverrides; }) else info;
-          106|   dependencyUuidToRepo = lib.mapAttrs util.repoifyInfo (lib.mapAttrs fillInOverrideSrc dependencyUuidToInfo);
-             |                                                         ^
-          107|   dependencyUuidToRepoYaml = writeTextFile {
-
-       … while calling the 'import' builtin
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/development/julia-modules/default.nix:103:26:
-          102|   # This is also the point where we apply the packageOverrides.
-          103|   dependencyUuidToInfo = import dependencies { inherit fetchgit; };
-             |                          ^
-          104|   fillInOverrideSrc = uuid: info:
-
-       … while realising the context of path '/nix/store/8wdjspzg69qrqwchz9c3216krradn3gv-julia-sources.nix'
-
-       error: 1 dependencies of derivation '/nix/store/q3qczbxxnb57i6k947lq1l9llr4mxg7y-julia-sources.nix.drv' failed to build
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/317980
+base-commit: da9d22446697971278edcd4af92f63221f7d21f6

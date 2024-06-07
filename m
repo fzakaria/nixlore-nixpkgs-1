@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uv: 0.2.6 -> 0.2.9
-Date: Fri, 07 Jun 2024 11:58:28 +0000
-Message-ID: <317984.c2154688919@nixpkgs.nixlore.dev>
-In-Reply-To: <317984@nixpkgs.nixlore.dev>
-References: <317984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vals: enable proxyVendor to get consistent vendorHash
+Date: Fri, 07 Jun 2024 11:58:40 +0000
+Message-ID: <317990.c2154689235@nixpkgs.nixlore.dev>
+In-Reply-To: <317990@nixpkgs.nixlore.dev>
+References: <317990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317984#issuecomment-2154688919
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317990#issuecomment-2154689235
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+I have no memory of ever touching this package. Are you sure you didn't confuse it with my involvement in the completely unrelated `vale-ls`?

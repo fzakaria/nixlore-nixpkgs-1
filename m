@@ -1,15 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `pnpmInstallHook`?
-Date: Fri, 07 Jun 2024 08:08:47 +0000
-Message-ID: <317927.c2154318143@nixpkgs.nixlore.dev>
-In-Reply-To: <317927@nixpkgs.nixlore.dev>
-References: <317927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
+Date: Fri, 07 Jun 2024 08:09:07 +0000
+Message-ID: <317900.rc1630816499@nixpkgs.nixlore.dev>
+In-Reply-To: <317900.rc1630684187@nixpkgs.nixlore.dev>
+References: <317900@nixpkgs.nixlore.dev> <317900.rc1630684187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317927#issuecomment-2154318143
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#discussion_r1630816499
+X-GitHub-Login: MilesCranmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the steps required to build a pnpm-based package are already convoluted enough to warrant a wrapper  😁 We can certainly expose those hooks for packages that need more fine-grained control, but we should have an equivalent of `buildNpmPackage` for simple use cases
+> diff --git a/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch b/pkgs/development/compilers/julia/patches/1.10/0001-hardcode-macos-SDK.patch
+> @@ -0,0 +1,27 @@
+> [...]
+> ++++ b/base/Makefile
+> +@@ -89,8 +89,8 @@ else
+> + 	@echo "const DARWIN_FRAMEWORK = false" >> $@
+> + endif
+> + ifeq ($(OS), Darwin)
+> +-	@echo "const MACOS_PRODUCT_VERSION = \"$(shell sw_vers -productVersion)\"" >> $@
+> +-	@echo "const MACOS_PLATFORM_VERSION = \"$(shell xcrun --show-sdk-version)\"" >> $@
+> ++	@echo "const MACOS_PRODUCT_VERSION = \"14.1.2\"" >> $@
+
+Okay added it. Let me know if that's good.

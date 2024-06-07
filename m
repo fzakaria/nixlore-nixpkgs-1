@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 0-unstable-2024-05-30 -> 0-unstable-2024-06-04
-Date: Fri, 07 Jun 2024 04:12:47 +0000
-Message-ID: <317902.patch.54693ba6fb7f@nixpkgs.nixlore.dev>
-In-Reply-To: <317902@nixpkgs.nixlore.dev>
-References: <317902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
+Date: Fri, 07 Jun 2024 04:14:39 +0000
+Message-ID: <317772.rc1630625317@nixpkgs.nixlore.dev>
+In-Reply-To: <317772.rc1630468833@nixpkgs.nixlore.dev>
+References: <317772@nixpkgs.nixlore.dev> <317772.rc1630468833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317902/commits/54693ba6fb7f595bb955514aec9da83998931f3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1630625317
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+> @@ -33,7 +34,7 @@ let
+>      systems
+>      ;
+>  
+> -  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+> +  pkgs = packageSet (recursiveUpdate { inherit system; config.allowUnsupportedSystem = true; } nixpkgsArgs);
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index 5131ff7785c5..5bf6a20b5184 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -16,14 +16,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2024-05-30";
-+  version = "0-unstable-2024-06-04";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "0eb314b4f0ba337e88123e0b1e57ef58346aafd9";
--    hash = "sha256-HC5vJ3oYsjwsCaSbkIPv80e4ebJpNvFKQTBOGlHvjLs=";
-+    rev = "a7117efb3725e6197dd95424136f79147aa35e5b";
-+    hash = "sha256-5z2422pzWnPXHgq2ms8lcCfttM0dz+hg+x1pCcNkAws=";
-   };
- 
-   nativeBuildInputs = [
+It definitely doesn't fit into any "make pure" commit, because it's arguably the complete opposite of that, since it removes a hardcoded value and replacing it with something that could be different on everybody's system. So yeah if you don't mind, I think it really deserves its own commit.

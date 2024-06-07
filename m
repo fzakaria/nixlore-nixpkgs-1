@@ -1,16 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drbd: 9.27.0 -> 9.28.0
-Date: Fri, 07 Jun 2024 00:06:59 +0000
-Message-ID: <309777.c2153608792@nixpkgs.nixlore.dev>
-In-Reply-To: <309777@nixpkgs.nixlore.dev>
-References: <309777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
+Date: Fri, 07 Jun 2024 11:41:35 +0000
+Message-ID: <309937.r2104340748@nixpkgs.nixlore.dev>
+In-Reply-To: <309937@nixpkgs.nixlore.dev>
+References: <309937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309777#issuecomment-2153608792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#pullrequestreview-2104340748
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I kinda forgot this, sorry.
-Please rebase it. I think we can just drop the release notes now.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

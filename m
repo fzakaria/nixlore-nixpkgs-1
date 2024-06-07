@@ -1,18 +1,27 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
-Date: Fri, 07 Jun 2024 15:24:41 +0000
-Message-ID: <315909.c2155063369@nixpkgs.nixlore.dev>
-In-Reply-To: <315909@nixpkgs.nixlore.dev>
-References: <315909@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 15:35:21 +0000
+Message-ID: <315909.rc1631390968@nixpkgs.nixlore.dev>
+In-Reply-To: <315909.rc1620846210@nixpkgs.nixlore.dev>
+References: <315909@nixpkgs.nixlore.dev> <315909.rc1620846210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#issuecomment-2155063369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#discussion_r1631390968
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-push to incorporate changes that landed a few hours ago via:
-- #315616
+> diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
+> @@ -0,0 +1,253 @@
+> [...]
+> +Many `passthru` attributes are situational, so this section only attempts to list recurring attributes and patterns.
+> +Very broadly, passthru attributes listed here fall in one of these categories:
+> +
+> +
+> +- Attributes that are (at least in theory) globally relevant--you could find them on any derivation in nixpkgs (generally because they don't entail any special support be built into the derivation they're added to).
+> +  Common examples of this type are `passthru.tests` and `passthru.updateScript`.
+> +- Common patterns for adding extra functionality to a derivation (which do tend to entail building support into the derivation or its passthru).
+> +  Common examples of this type are `passthru.optional-dependencies`, `passthru.withPlugins`, and `passthru.withPackages`.
 
-I did reline the changes there and make some small phrasing/consistency edits.
+@fricklerhandwerk Could use guidance on this implementation of the razor and whether you think it belongs in the primary text or in a comment.

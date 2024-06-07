@@ -1,76 +1,40 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] just: make new bash completion test work from build
-Date: Fri, 07 Jun 2024 13:36:52 +0000
-Message-ID: <318014.patch.76cb04bd708e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] just: genereate man pages and shell completions dynamically
+Date: Fri, 07 Jun 2024 13:36:53 +0000
+Message-ID: <318014.patch.4e0f7076f1d4@nixpkgs.nixlore.dev>
 In-Reply-To: <318014@nixpkgs.nixlore.dev>
 References: <318014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318014/commits/76cb04bd708ef3b4431b4c5f6049cf21b700a6a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318014/commits/4e0f7076f1d48c0458c4ecc1b41c104fe33ce73f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d548d61ec95cc01efa14206f78eb2f8b593aaf8)
----
- .../ju/just/fix-just-path-in-tests.patch      | 20 +++++++++++++++++++
- pkgs/by-name/ju/just/package.nix              |  9 +++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ju/just/fix-just-path-in-tests.patch
+These assets are no longer present in the repository
 
-diff --git a/pkgs/by-name/ju/just/fix-just-path-in-tests.patch b/pkgs/by-name/ju/just/fix-just-path-in-tests.patch
-new file mode 100644
-index 000000000000..63587ebc698a
---- /dev/null
-+++ b/pkgs/by-name/ju/just/fix-just-path-in-tests.patch
-@@ -0,0 +1,20 @@
-+diff --git a/tests/completions/just.bash b/tests/completions/just.bash
-+index 6d5c12c..13bff87 100755
-+--- a/tests/completions/just.bash
-++++ b/tests/completions/just.bash
-+@@ -17,11 +17,13 @@ reply_equals() {
-+   fi
-+ }
-+ 
-++just() {
-++  cargo run -- "$@"
-++}
-++
-+ # --- Initial Setup ---
-+ source "$1"
-+ cd tests/completions
-+-cargo build
-+-PATH="$(git rev-parse --show-toplevel)/target/debug:$PATH"
-+ exit_code=0
-+ 
-+ # --- Tests ---
+(cherry picked from commit 669bc7294960d973f43dfee3e200ca06186aee29)
+---
+ pkgs/by-name/ju/just/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
 diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index a8b66340ec22..1a24bd46d8fc 100644
+index 1a24bd46d8fc..c598c2d1ed5a 100644
 --- a/pkgs/by-name/ju/just/package.nix
 +++ b/pkgs/by-name/ju/just/package.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , rustPlatform
-+, bashInteractive
- , coreutils
- , installShellFiles
- , libiconv
-@@ -42,8 +43,16 @@ rustPlatform.buildRustPackage rec {
- 
-     # Return unchanged string.rs
-     cp $TMPDIR/string.rs tests/string.rs
-+
-+    # For shell completion tests
-+    export PATH=${bashInteractive}/bin:$PATH
-+    patchShebangs tests
-   '';
- 
-+  patches = [
-+    ./fix-just-path-in-tests.patch
-+  ];
-+
+@@ -56,6 +56,14 @@ rustPlatform.buildRustPackage rec {
    postBuild = ''
      cargo run --package generate-book
  
++    mkdir -p completions man
++
++    cargo run -- --man > man/just.1
++
++    for shell in bash fish zsh; do
++        cargo run -- --completions $shell > completions/just.$shell
++    done
++
+     # No linkcheck in sandbox
+     echo 'optional = true' >> book/en/book.toml
+     mdbook build book/en

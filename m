@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-dlp: 3.17.0 -> 3.18.0
-Date: Sat, 08 Jun 2024 15:20:58 +0000
-Message-ID: <316540.merged.1717860058@nixpkgs.nixlore.dev>
-In-Reply-To: <316540@nixpkgs.nixlore.dev>
-References: <316540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aichat: 0.17.0 -> 0.18.0
+Date: Sat, 08 Jun 2024 15:31:46 +0000
+Message-ID: <316412.merged.1717860706@nixpkgs.nixlore.dev>
+In-Reply-To: <316412@nixpkgs.nixlore.dev>
+References: <316412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316540
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316412
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2b71bdb8a4a2ab4d6739216f04972fddaa8c1a1.
+Merged into master as dadca24324d03989333aa1c29deba614ad187a0c.

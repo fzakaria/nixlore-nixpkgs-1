@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
-Date: Sat, 08 Jun 2024 23:47:00 +0000
-Message-ID: <317737.rc1632133495@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 23:56:56 +0000
+Message-ID: <317737.rc1632134724@nixpkgs.nixlore.dev>
 In-Reply-To: <317737.rc1631812938@nixpkgs.nixlore.dev>
 References: <317737@nixpkgs.nixlore.dev> <317737.rc1631812938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#discussion_r1632133495
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#discussion_r1632134724
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > ++    for (uint32_t idx = 0, count = _dyld_image_count(); idx < count; ++idx) {
 > ++      const gchar* image_path = _dyld_get_image_name(idx);
 
-> I chose `soup_uri_new` as the symbol to check because that’s what libsoup checks.
+You’re right. libsoup2 and libsoup3 check different symbols. I’ll change it back to checking `soup_get_major_version`.
 
-i think `soup_uri_new` is only in libsoup-2 https://gitlab.freedesktop.org/gstreamer/gstreamer/-/blob/main/subprojects/gst-plugins-good/ext/soup/gstsouploader.c?ref_type=heads#L199 (it is part of versioned symbols). also not detected on libsoup-3 looking at `nm` output.
+* libsoup2: https://gitlab.gnome.org/GNOME/libsoup/-/blob/0f6c259f5b98dacdffc1e4a35edbba354f5d4518/libsoup/soup-init.c#L30
+* libsoup3: https://gitlab.gnome.org/GNOME/libsoup/-/blob/8afa87883e71fc589b46431df320d1a818433a2f/libsoup/soup-init.c#L30

@@ -1,17 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-24.05] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Sat, 08 Jun 2024 17:07:24 +0000
-Message-ID: <318311.c2156106611@nixpkgs.nixlore.dev>
-In-Reply-To: <318311@nixpkgs.nixlore.dev>
-References: <318311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] rsgain: 3.5 -> 3.5.1
+Date: Sat, 08 Jun 2024 17:09:49 +0000
+Message-ID: <318320.c2156107327@nixpkgs.nixlore.dev>
+In-Reply-To: <318320@nixpkgs.nixlore.dev>
+References: <318320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311#issuecomment-2156106611
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318320#issuecomment-2156107327
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/31388299/87ec3fd4-7309-45cc-95da-8264f4038710)
+> Note: this fixes a critical bug impacting Opus files with 3 or more audio channels.
 
-Tested by cherry picking https://github.com/NixOS/nixpkgs/pull/311362
+(also backwards compatible)

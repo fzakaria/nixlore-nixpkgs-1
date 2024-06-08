@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: add `trash` and `clipboard` as default Build Features for non-darwin
-Date: Sat, 08 Jun 2024 14:03:22 +0000
-Message-ID: <317823.merged.1717855402@nixpkgs.nixlore.dev>
-In-Reply-To: <317823@nixpkgs.nixlore.dev>
-References: <317823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.langcodes: 3.3.0 -> 3.4.0
+Date: Sat, 08 Jun 2024 14:04:34 +0000
+Message-ID: <317702.c2156049215@nixpkgs.nixlore.dev>
+In-Reply-To: <317702@nixpkgs.nixlore.dev>
+References: <317702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317702#issuecomment-2156049215
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f3fa44cc9a6af008c5cb02a280ecd075eece6d.
+Build failing on ofborg:
+```
+       > ERROR Missing dependencies:
+       >    setuptools-scm>=8.0
+```

@@ -1,15 +1,15 @@
-From: "stusmall" <stusmall@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/power-profiles-daemon: Add assertion with auto-cpufreq
-Date: Sat, 08 Jun 2024 19:19:11 +0000
-Message-ID: <318342.c2156147942@nixpkgs.nixlore.dev>
-In-Reply-To: <318342@nixpkgs.nixlore.dev>
-References: <318342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] element-desktop: 1.11.67 -> 1.11.68
+Date: Sat, 08 Jun 2024 19:30:34 +0000
+Message-ID: <318246.c2156150468@nixpkgs.nixlore.dev>
+In-Reply-To: <318246@nixpkgs.nixlore.dev>
+References: <318246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318342#issuecomment-2156147942
-X-GitHub-Login: stusmall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318246#issuecomment-2156150468
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @Technical27 since I think you might be the most relevant maintainer
+It isn't, my bad. Sorry for the noise.

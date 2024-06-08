@@ -1,25 +1,19 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
-Date: Sat, 08 Jun 2024 01:59:35 +0000
-Message-ID: <317900.rc1631816938@nixpkgs.nixlore.dev>
-In-Reply-To: <317900.rc1631107843@nixpkgs.nixlore.dev>
-References: <317900@nixpkgs.nixlore.dev> <317900.rc1631107843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cantata: 2.5.0 -> 3.2.0
+Date: Sat, 08 Jun 2024 02:17:11 +0000
+Message-ID: <317834.c2155760904@nixpkgs.nixlore.dev>
+In-Reply-To: <317834@nixpkgs.nixlore.dev>
+References: <317834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#discussion_r1631816938
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317834#issuecomment-2155760904
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
-> @@ -3,6 +3,10 @@
->  , patches
->  }:
-> 
-> +let
-> +  pkgs = import <nixpkgs> {};
+The package naming sanitizer is [complaining](https://github.com/NixOS/nixpkgs/actions/runs/9425290912/job/25966774857) about adding pkgs/development/libraries/taglib/2.x.nix to pkgs/top-level/all-packages.nix due to the new pkgs/by-name hierarchy despite the [migration guideline](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#manual-migration-guidelines) saying to "Please hold off migrating your maintained packages to this directory"...
 
-You just add `runCommand` as one of the inputs and then it will be available in scope.
+Feedback?
 
-But I definitely think you should try putting the `darwin` input into the `buildInputs` so the Makefile doesn't need patching at all, and also to avoid the IFD @NickCao mentioned.
+p.s. I'm following libpeas' example for multiple versions since it seems mostly compatible with the pkgs/by-name naming conventions.

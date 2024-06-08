@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] retroarchBare: 1.19.0 -> 1.19.1
-Date: Sat, 08 Jun 2024 02:04:16 +0000
-Message-ID: <318080.r2105568597@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 02:04:20 +0000
+Message-ID: <318080.merged.1717812260@nixpkgs.nixlore.dev>
 In-Reply-To: <318080@nixpkgs.nixlore.dev>
 References: <318080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318080#pullrequestreview-2105568597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318080
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as fcd2a881c232c7d8671d23bfe05092b1f6510bd4.

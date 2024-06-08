@@ -1,27 +1,24 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyglot: init at version 3.5.1
-Date: Sat, 08 Jun 2024 22:44:01 +0000
-Message-ID: <316541.rc1632126118@nixpkgs.nixlore.dev>
-In-Reply-To: <316541.rc1630238317@nixpkgs.nixlore.dev>
-References: <316541@nixpkgs.nixlore.dev> <316541.rc1630238317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lomiri.lomiri-filemanager-app: init at 1.0.4
+Date: Sat, 08 Jun 2024 22:49:57 +0000
+Message-ID: <316240.c2156215493@nixpkgs.nixlore.dev>
+In-Reply-To: <316240@nixpkgs.nixlore.dev>
+References: <316240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316541#discussion_r1632126118
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316240#issuecomment-2156215493
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polyglot/package.nix b/pkgs/by-name/po/polyglot/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A conlang construction toolkit";
-> +    homepage = "https://draquet.github.io/PolyGlot/readme.html";
-> +    changelog = "https://github.com/DraqueT/PolyGlot/releases/tag/${version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ lib.maintainers.noodlez1232 ];
-> +    platforms = lib.platforms.linux;
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-I decided to just push it with it set to `.all` and we'll see. I'll debug using CI.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-316240-to-release-24.05 origin/release-24.05
+cd .worktree/backport-316240-to-release-24.05
+git switch --create backport-316240-to-release-24.05
+git cherry-pick -x 7f084b0fe1ec8daef5c77fe76d1407b57e4389bb 4a495ec755c826f6b23147a6a77dd2148c934f18 6477cb49a5fd4e6bd2e15bad2f7e19f953f5d4f9
+```

@@ -1,27 +1,24 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glrnvim: init at 1.4.0
-Date: Sat, 08 Jun 2024 13:05:41 +0000
-Message-ID: <317006.rc1632041322@nixpkgs.nixlore.dev>
-In-Reply-To: <317006.rc1627933179@nixpkgs.nixlore.dev>
-References: <317006@nixpkgs.nixlore.dev> <317006.rc1627933179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poezio: 0.13.1 -> 0.14; add missing dependencies
+Date: Sat, 08 Jun 2024 13:51:54 +0000
+Message-ID: <316582.rc1632047311@nixpkgs.nixlore.dev>
+In-Reply-To: <316582.patch.ab44644f6d29@nixpkgs.nixlore.dev>
+References: <316582@nixpkgs.nixlore.dev> <316582.patch.ab44644f6d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#discussion_r1632041322
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316582#discussion_r1632047311
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glrnvim/package.nix b/pkgs/by-name/gl/glrnvim/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    install -Dm644 glrnvim.desktop -t $out/share/applications
-> +    install -Dm644 glrnvim.svg $out/share/icons/hicolor/scalable/apps/glrnvim.svg
+> diff --git a/pkgs/applications/networking/instant-messengers/poezio/default.nix b/pkgs/applications/networking/instant-messengers/poezio/default.nix
+> @@ -42,10 +42,14 @@ python3.pkgs.buildPythonApplication rec {
+>      "poezio"
+>    ];
+>  
+> +  preCheck = ''
+> +    rm -r poezio
 > +  '';
-> +
-> +  meta = {
-> +    description = "A really fast & stable neovim GUI could be accelerated by GPU.";
 
-done
+why this?

@@ -1,17 +1,27 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.{idea,pycharm}-community-src: 2023.3.2 -> 2024.1.3
-Date: Sat, 08 Jun 2024 13:23:55 +0000
-Message-ID: <316185.c2156036318@nixpkgs.nixlore.dev>
-In-Reply-To: <316185@nixpkgs.nixlore.dev>
-References: <316185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jx: 2.1.155 -> 3.10.146
+Date: Sat, 08 Jun 2024 13:59:20 +0000
+Message-ID: <316368.rc1632048370@nixpkgs.nixlore.dev>
+In-Reply-To: <316368.rc1631998116@nixpkgs.nixlore.dev>
+References: <316368@nixpkgs.nixlore.dev> <316368.rc1631998116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316185#issuecomment-2156036318
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316368#discussion_r1632048370
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2024.1.2 is out: https://blog.jetbrains.com/idea/2024/05/intellij-idea-2024-1-2/ https://blog.jetbrains.com/pycharm/2024/05/pycharm-2024-1-2/
+> diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
+> @@ -1,49 +1,49 @@
+> [...]
+> +  env.COSIGN_EXPERIMENTAL = "true";
+>  
+>    ldflags = [
+> -    "-s -w"
+> -    "-X github.com/jenkins-x/jx/pkg/version.Version=${version}"
+> -    "-X github.com/jenkins-x/jx/pkg/version.Revision=${src.rev}"
+> -    "-X github.com/jenkins-x/jx/pkg/version.GitTreeState=clean"
+> +    "-s"
 
-Updated: https://github.com/NixOS/nixpkgs/commit/21d06554fd51f8bd7b5245a7d1d392ecc4092999
+Fine by me.

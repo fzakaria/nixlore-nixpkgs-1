@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.terminaltexteffects,terminaltexteffects: init at 0.10.1
-Date: Sat, 08 Jun 2024 15:39:39 +0000
-Message-ID: <318038.r2105870203@nixpkgs.nixlore.dev>
-In-Reply-To: <318038@nixpkgs.nixlore.dev>
-References: <318038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexxy: init at 0-unstable-2024-02-24
+Date: Sat, 08 Jun 2024 15:40:58 +0000
+Message-ID: <318012.c2156080613@nixpkgs.nixlore.dev>
+In-Reply-To: <318012@nixpkgs.nixlore.dev>
+References: <318012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318038#pullrequestreview-2105870203
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318012#issuecomment-2156080613
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some git-history rework is needed, please squash the update commit, and separate out the maintainer addition
+not anymore :p

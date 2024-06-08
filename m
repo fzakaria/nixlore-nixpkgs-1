@@ -1,25 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code2prompt: init at 1.1.0
-Date: Sat, 08 Jun 2024 13:57:53 +0000
-Message-ID: <318243.r2105852327@nixpkgs.nixlore.dev>
-In-Reply-To: <318243@nixpkgs.nixlore.dev>
-References: <318243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.courlan: 1.1.0 -> 1.2.0
+Date: Sat, 08 Jun 2024 13:58:22 +0000
+Message-ID: <318286.r2105852372@nixpkgs.nixlore.dev>
+In-Reply-To: <318286@nixpkgs.nixlore.dev>
+References: <318286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318243#pullrequestreview-2105852327
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318286#pullrequestreview-2105852372
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Result of `nixpkgs-review pr 318243` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- code2prompt
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Reviewed-by: jokatzke <jokatzke@users.noreply.github.com>

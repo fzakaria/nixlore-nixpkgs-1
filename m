@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarchBare: 1.19.0 -> 1.19.1
-Date: Sat, 08 Jun 2024 02:04:20 +0000
-Message-ID: <318080.merged.1717812260@nixpkgs.nixlore.dev>
-In-Reply-To: <318080@nixpkgs.nixlore.dev>
-References: <318080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] castxml: unbreak binary by adding llvm to buildInputs
+Date: Sat, 08 Jun 2024 02:19:59 +0000
+Message-ID: <318140.rc1631824868@nixpkgs.nixlore.dev>
+In-Reply-To: <318140.patch.fff1d11f45b7@nixpkgs.nixlore.dev>
+References: <318140@nixpkgs.nixlore.dev> <318140.patch.fff1d11f45b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318080
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318140#discussion_r1631824868
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcd2a881c232c7d8671d23bfe05092b1f6510bd4.
+> diff --git a/pkgs/by-name/ca/castxml/package.nix b/pkgs/by-name/ca/castxml/package.nix
+> @@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      libffi
+>      libxml2
+>      zlib
+> +    llvm
+
+```suggestion
+    llvm
+    zlib
+```
+
+Alphabetical order, since order is relevant in lists.

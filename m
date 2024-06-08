@@ -1,49 +1,107 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.05] haskell.packages.*.ghc-{lib,tags}: pick correct version(s)
-Date: Sat, 08 Jun 2024 23:22:02 +0000
-Message-ID: <318387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskell.packages.ghc98.ghc-lib: downgrade to match ghc-lib-parser*
+Date: Sat, 08 Jun 2024 23:22:03 +0000
+Message-ID: <318387.patch.73aee49b49c6@nixpkgs.nixlore.dev>
+In-Reply-To: <318387@nixpkgs.nixlore.dev>
+References: <318387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318387/commits/73aee49b49c6ba6c6b0aa0e0a2a9248d80168d50
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+I suspect that we'll be able to upgrade to 9.10.* for all three packages
+after the next haskell-language-server update. I'll leave that to
+maralorn.
 
-Backported from #315167.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b30eb6f3db8794aa9cd0283405d9bd697158dcf6)
 ---
+ .../configuration-ghc-9.8.x.nix               |  2 +-
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 22 +++++++++++++++++++
+ pkgs/top-level/release-haskell.nix            |  6 -----
+ 4 files changed, 24 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318387
-base-commit: 920cca0154aca3148c3cd3ac870bf6d52f92220c
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index 551a0ee99bae..a065117aaa08 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -55,7 +55,7 @@ self: super: {
+   th-abstraction = doDistribute self.th-abstraction_0_7_0_0;
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_2_20240223;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_8_0_2;
+-  ghc-lib = doDistribute self.ghc-lib_9_10_1_20240511;
++  ghc-lib = doDistribute self.ghc-lib_9_8_2_20240223;
+   megaparsec = doDistribute self.megaparsec_9_6_1;
+   # TODO: remove when aeson updates or launches a revision
+   # see https://github.com/haskell/aeson/issues/1089 and https://github.com/haskell/aeson/pulls/1088
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 1ed7316a53d7..a6f37d09a66e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -66,6 +66,7 @@ extra-packages:
+   - ghc-exactprint == 1.5.*             # 2023-03-30: needed for GHC == 9.2
+   - ghc-exactprint == 1.6.*             # 2023-03-30: needed for GHC == 9.4
+   - ghc-lib == 9.2.*                    # 2022-02-17: preserve for GHC 9.2
++  - ghc-lib == 9.8.*                    # 2024-05-19: preserve for GHC 9.8
+   - ghc-lib-parser == 9.2.*             # 2022-02-17: preserve for GHC 9.2
+   - ghc-lib-parser == 9.8.*             # 2024-05-19: preserve for GHC 9.8
+   - ghc-lib-parser-ex == 9.2.*          # 2022-07-13: preserve for GHC 9.2
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8e466b1f3c86..de7b600337f9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -119515,6 +119515,28 @@ self: {
+        license = lib.licenses.bsd3;
+      }) {};
+ 
++  "ghc-lib_9_8_2_20240223" = callPackage
++    ({ mkDerivation, alex, array, base, binary, bytestring, containers
++     , deepseq, directory, exceptions, filepath, ghc-lib-parser
++     , ghc-prim, happy, hpc, parsec, pretty, process, rts
++     , semaphore-compat, stm, time, transformers, unix
++     }:
++     mkDerivation {
++       pname = "ghc-lib";
++       version = "9.8.2.20240223";
++       sha256 = "12lmk3ipd1pyiwzmnb0zgbw86yy7mhsy530dnackwidg3ww07nia";
++       enableSeparateDataOutput = true;
++       libraryHaskellDepends = [
++         array base binary bytestring containers deepseq directory
++         exceptions filepath ghc-lib-parser ghc-prim hpc parsec pretty
++         process rts semaphore-compat stm time transformers unix
++       ];
++       libraryToolDepends = [ alex happy ];
++       description = "The GHC API, decoupled from GHC versions";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "ghc-lib_9_10_1_20240511" = callPackage
+     ({ mkDerivation, alex, array, base, binary, bytestring, containers
+      , deepseq, directory, exceptions, filepath, ghc-lib-parser
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index a778583172b2..2db44040679a 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -575,18 +575,12 @@ let
+         compilerNames.ghc8107
+       ];
+       ghc-lib = lib.subtractLists [
+-        compilerNames.ghc981
+-        compilerNames.ghc982
+         compilerNames.ghc9101
+       ] released;
+       ghc-lib-parser = lib.subtractLists [
+-        compilerNames.ghc981
+-        compilerNames.ghc982
+         compilerNames.ghc9101
+       ] released;
+       ghc-lib-parser-ex = lib.subtractLists [
+-        compilerNames.ghc981
+-        compilerNames.ghc982
+         compilerNames.ghc9101
+       ] released;
+       ghc-source-gen = [

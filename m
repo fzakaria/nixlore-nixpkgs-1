@@ -1,31 +1,31 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python311Packages.mkdocs-jupyter: set __darwinAllowLocalNetworking
-Date: Sat, 08 Jun 2024 11:13:46 +0000
-Message-ID: <318251.patch.2561c1684d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python311Packages.nbexec: set __darwinAllowLocalNetworking
+Date: Sat, 08 Jun 2024 11:13:47 +0000
+Message-ID: <318251.patch.9345da9eddde@nixpkgs.nixlore.dev>
 In-Reply-To: <318251@nixpkgs.nixlore.dev>
 References: <318251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318251/commits/2561c1684d6546e05404cd76ab25b29b01593542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318251/commits/9345da9eddde3703c4e836347e5527de15df7325
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mkdocs-jupyter/default.nix | 2 ++
+ pkgs/development/python-modules/nbexec/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mkdocs-jupyter/default.nix b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
-index af9153f32181..9573329d6b59 100644
---- a/pkgs/development/python-modules/mkdocs-jupyter/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
-@@ -53,6 +53,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/nbexec/default.nix b/pkgs/development/python-modules/nbexec/default.nix
+index 05964e464144..961d7046e24a 100644
+--- a/pkgs/development/python-modules/nbexec/default.nix
++++ b/pkgs/development/python-modules/nbexec/default.nix
+@@ -52,6 +52,8 @@ buildPythonPackage {
  
-   pythonImportsCheck = [ "mkdocs_jupyter" ];
+   pythonImportsCheck = [ "nbexec" ];
  
 +  __darwinAllowLocalNetworking = true;
 +
    meta = with lib; {
-     description = "Use Jupyter Notebook in mkdocs";
-     homepage = "https://github.com/danielfrg/mkdocs-jupyter";
+     description = "A dead-simple tool for executing Jupyter notebooks from the command line.";
+     mainProgram = "nbexec";

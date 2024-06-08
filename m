@@ -1,15 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinocchio: deactivate one failing test under aarch64-linux
-Date: Sat, 08 Jun 2024 19:05:09 +0000
-Message-ID: <317869.c2156143021@nixpkgs.nixlore.dev>
-In-Reply-To: <317869@nixpkgs.nixlore.dev>
-References: <317869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findex: orphan package
+Date: Sat, 08 Jun 2024 19:06:26 +0000
+Message-ID: <318028.r2105905730@nixpkgs.nixlore.dev>
+In-Reply-To: <318028@nixpkgs.nixlore.dev>
+References: <318028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317869#issuecomment-2156143021
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318028#pullrequestreview-2105905730
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, done
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_edge: support pre-releases
-Date: Thu, 06 Jun 2024 18:39:08 +0000
-Message-ID: <305251.c2153164911@nixpkgs.nixlore.dev>
-In-Reply-To: <305251@nixpkgs.nixlore.dev>
-References: <305251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mpv_0.37.0_=E2=86=92_0.38.0?=
+Date: Sat, 08 Jun 2024 19:10:09 +0000
+Message-ID: <305164.closed.1717873809@nixpkgs.nixlore.dev>
+In-Reply-To: <305164@nixpkgs.nixlore.dev>
+References: <305164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305251#issuecomment-2153164911
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305164
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarkoMin Can I close this?
+Closed.

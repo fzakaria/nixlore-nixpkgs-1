@@ -1,32 +1,21 @@
-From: "lcoogan" <lcoogan@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: novelWriter
-Date: Sat, 08 Jun 2024 05:51:45 +0000
-Message-ID: <318192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: init at 0.12.2
+Date: Sat, 08 Jun 2024 05:51:49 +0000
+Message-ID: <318101.c2155824561@nixpkgs.nixlore.dev>
+In-Reply-To: <318101@nixpkgs.nixlore.dev>
+References: <318101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318192
-X-GitHub-Login: lcoogan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318101#issuecomment-2155824561
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 318101` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-A markdown-like text editor designed for writing novels and larger projects of many smaller plain text documents.
+  1 package built:
 
-**Metadata**
+- gitbutler
 
-* homepage URL: https://novelwriter.io/
-* source URL: https://github.com/vkbo/novelwriter
-* license: gpl3
-* platforms: linux, win, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/318192
+Works fine on `aarch64-darwin`.

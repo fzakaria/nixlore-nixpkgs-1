@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] package overrides using a mini module system
-Date: Fri, 07 Jun 2024 17:31:03 +0000
-Message-ID: <312432.c2155248486@nixpkgs.nixlore.dev>
-In-Reply-To: <312432@nixpkgs.nixlore.dev>
-References: <312432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgpool: 4.5.1 -> 4.5.2
+Date: Sat, 08 Jun 2024 15:22:10 +0000
+Message-ID: <312334.merged.1717860130@nixpkgs.nixlore.dev>
+In-Reply-To: <312334@nixpkgs.nixlore.dev>
+References: <312334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#issuecomment-2155248486
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312334
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not see how the developer documentation for setting up a module system would be relevant to users merely using a module system that someone else already set up.
-
-As per my previous comment, no newcomer needs to know about the module system's internal mechanisms in order to configure something with it.
+Merged into master as 09397213a3f6922553632dd2eb39943f553a9549.

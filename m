@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: add wolfgangwalther as maintainer
-Date: Sat, 08 Jun 2024 13:49:25 +0000
-Message-ID: <317270.merged.1717854565@nixpkgs.nixlore.dev>
-In-Reply-To: <317270@nixpkgs.nixlore.dev>
-References: <317270@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3Packages.python-logging-loki
+Date: Sat, 08 Jun 2024 13:51:29 +0000
+Message-ID: <317302.c2156044895@nixpkgs.nixlore.dev>
+In-Reply-To: <317302@nixpkgs.nixlore.dev>
+References: <317302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317270
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317302#issuecomment-2156044895
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cf50b438832e0649d99cf6853c5d9f064d5df43.
+@Zygmut no, thanks.
+Just wait for a committer to merge it then.

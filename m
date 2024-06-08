@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome collides with pipewire
-Date: Sat, 08 Jun 2024 07:32:08 +0000
-Message-ID: <317754.c2155855430@nixpkgs.nixlore.dev>
-In-Reply-To: <317754@nixpkgs.nixlore.dev>
-References: <317754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: fix clang build
+Date: Sat, 08 Jun 2024 08:35:09 +0000
+Message-ID: <317981.merged.1717835709@nixpkgs.nixlore.dev>
+In-Reply-To: <317981@nixpkgs.nixlore.dev>
+References: <317981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317754#issuecomment-2155855430
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317981
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem here is that PipeWire is an alternate implementation of PulseAudio, and they can't coexist together without conflicting. [GNOME enables PulseAudio by default](https://github.com/NixOS/nixpkgs/blob/a7049a06b72789e419526a48c3d861c5ae810f62/nixos/modules/services/x11/desktop-managers/gnome.nix#L258) (whereas Plasma doesn't) so to use PipeWire instead of PulseAudio, PulseAudio has to be disabled first. I get that the error message is not that intuitive but I wonder how exactly we could improve it...
+Merged into master as fa8f1bd2520dae61364af6eea29bebbea170974b.

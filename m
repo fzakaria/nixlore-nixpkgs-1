@@ -1,31 +1,35 @@
 From: "Friedrich Altheide" <11352905+FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] virtualboxGuestAdditions: disable more includes
-Date: Sat, 08 Jun 2024 16:21:16 +0000
-Message-ID: <318311.patch.e51e00ddd30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] virtualboxGuestAdditions: ignore more includes when building
+Date: Sat, 08 Jun 2024 16:21:17 +0000
+Message-ID: <318311.patch.153372444b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <318311@nixpkgs.nixlore.dev>
 References: <318311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311/commits/e51e00ddd30be7a8372adbb4375792e92dbd33ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311/commits/153372444b2ed221180065cad38496b1037a5407
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/virtualbox/guest-additions/builder.nix       | 2 ++
- 1 file changed, 2 insertions(+)
+ .../virtualization/virtualbox/guest-additions/builder.nix     | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
-index 2eaaba91d883..6ae59040efc4 100644
+index 6ae59040efc4..943b82e4980d 100644
 --- a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
 +++ b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
-@@ -79,6 +79,8 @@ in stdenv.mkDerivation (finalAttrs: {
-       VBOX_USE_SYSTEM_XORG_HEADERS := 1
-       VBOX_USE_SYSTEM_GL_HEADERS := 1
-       VBOX_NO_LEGACY_XORG_X11 := 1
-+      SDK_VBoxLibPng_INCS :=
-+      SDK_VBoxLibXml2_INCS :=
+@@ -28,8 +28,12 @@ in stdenv.mkDerivation (finalAttrs: {
  
-       SDK_VBoxOpenSslStatic_INCS := ${openssl.dev}/include/ssl
+   prePatch = ''
+     rm -r src/VBox/Additions/x11/x11include/
++    rm -r src/VBox/Additions/3D/mesa/mesa-*/
+     rm -r src/libs/openssl-*/
+     rm -r src/libs/curl-*/
++    rm -r src/libs/libpng-*/
++    rm -r src/libs/libxml2-*/
++    rm -r src/libs/zlib*/
+   '';
  
+   patches = [

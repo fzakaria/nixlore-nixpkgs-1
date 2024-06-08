@@ -1,17 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findex: orphan package
-Date: Sat, 08 Jun 2024 19:06:26 +0000
-Message-ID: <318028.r2105905730@nixpkgs.nixlore.dev>
-In-Reply-To: <318028@nixpkgs.nixlore.dev>
-References: <318028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdcm, or-tools: improve darwin build
+Date: Sat, 08 Jun 2024 19:13:10 +0000
+Message-ID: <317930.c2156146034@nixpkgs.nixlore.dev>
+In-Reply-To: <317930@nixpkgs.nixlore.dev>
+References: <317930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318028#pullrequestreview-2105905730
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317930#issuecomment-2156146034
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1726

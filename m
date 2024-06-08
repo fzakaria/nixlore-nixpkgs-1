@@ -1,15 +1,15 @@
-From: "captainepoch" <captainepoch@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a way to add/modify devices in libratbag
-Date: Sat, 08 Jun 2024 11:18:44 +0000
-Message-ID: <309453.c2155994787@nixpkgs.nixlore.dev>
-In-Reply-To: <309453@nixpkgs.nixlore.dev>
-References: <309453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron: Bump default version to v30
+Date: Sat, 08 Jun 2024 12:11:11 +0000
+Message-ID: <309248.r2105838671@nixpkgs.nixlore.dev>
+In-Reply-To: <309248@nixpkgs.nixlore.dev>
+References: <309248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309453#issuecomment-2155994787
-X-GitHub-Login: captainepoch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309248#pullrequestreview-2105838671
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mvnetbiz Sorry for the doble comment, but in master, the changes of that commit aren't applied.
+Added pins to electron_29 on breitbandmessung and antares. The remaining applications seem to work fine (except for the ones being broken for unrelated reasons)

@@ -1,72 +1,38 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixosTests.alloy: init VM test
-Date: Sat, 08 Jun 2024 15:38:25 +0000
-Message-ID: <318306.patch.c12da487556d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] grafana-alloy: add nixosTests.alloy to passthru
+Date: Sat, 08 Jun 2024 15:38:26 +0000
+Message-ID: <318306.patch.aa52f15fff5e@nixpkgs.nixlore.dev>
 In-Reply-To: <318306@nixpkgs.nixlore.dev>
 References: <318306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306/commits/c12da487556dd0e1dd6e8b98a072932c1f97881a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306/commits/aa52f15fff5ea2e2cd5f2bb2326cf3ec02ade422
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a VM test, starting up Grafana Alloy and ensuring it comes
-up healthy.
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/alloy.nix     | 32 ++++++++++++++++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 nixos/tests/alloy.nix
+ pkgs/by-name/gr/grafana-alloy/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ddeeeb298c35..f9e0c6d1fefc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -115,6 +115,7 @@ in {
-   akkoma = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./akkoma.nix {};
-   akkoma-confined = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./akkoma.nix { confined = true; };
-   alice-lg = handleTest ./alice-lg.nix {};
-+  alloy = handleTest ./alloy.nix {};
-   allTerminfo = handleTest ./all-terminfo.nix {};
-   alps = handleTest ./alps.nix {};
-   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
-diff --git a/nixos/tests/alloy.nix b/nixos/tests/alloy.nix
-new file mode 100644
-index 000000000000..814a21d1e952
---- /dev/null
-+++ b/nixos/tests/alloy.nix
-@@ -0,0 +1,32 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }:
-+
-+  let
-+    nodes = {
-+      machine = {
-+        services.alloy = {
-+          enable = true;
-+        };
-+        environment.etc."alloy/config.alloy".text = "";
-+      };
-+    };
-+  in
-+  {
-+    name = "alloy";
-+
-+    meta = with lib.maintainers; {
-+      maintainers = [ flokli ];
-+    };
-+
-+    inherit nodes;
-+
-+    testScript = ''
-+      start_all()
-+
-+      machine.wait_for_unit("alloy.service")
-+      machine.wait_for_open_port(12345)
-+      machine.succeed(
-+          "curl -sSfN http://127.0.0.1:12345/-/healthy"
-+      )
-+      machine.shutdown()
-+    '';
-+  })
+diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+index 63de413775e6..2ce1bd8f043c 100644
+--- a/pkgs/by-name/gr/grafana-alloy/package.nix
++++ b/pkgs/by-name/gr/grafana-alloy/package.nix
+@@ -8,6 +8,7 @@
+ , fixup-yarn-lock
+ , nodejs
+ , grafana-alloy
++, nixosTests
+ , nix-update-script
+ , installShellFiles
+ , testers
+@@ -103,6 +104,7 @@ buildGoModule rec {
+ 
+   passthru = {
+     tests = {
++      inherit (nixosTests) alloy;
+       version = testers.testVersion {
+         version = "v${version}";
+         command = "${lib.getExe grafana-alloy} --version";

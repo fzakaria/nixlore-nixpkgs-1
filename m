@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ssm-agent: 3.3.131.0 -> 3.3.484.0
-Date: Sat, 08 Jun 2024 18:27:23 +0000
-Message-ID: <318336.patch.aca56b55c9c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] amazon-ssm-agent: 3.3.131.0 -> 3.3.484.0
+Date: Sat, 08 Jun 2024 18:27:46 +0000
+Message-ID: <318336.closed.1717871266@nixpkgs.nixlore.dev>
 In-Reply-To: <318336@nixpkgs.nixlore.dev>
 References: <318336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318336/commits/aca56b55c9c255e8ffe458ad041a73604c55edfe
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318336
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6a98862d0da89cc812fc4d0d8e5182c3671e4de)
----
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index a4b76495c2ed..19728be301a8 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -42,13 +42,13 @@ let
- in
- buildGoModule rec {
-   pname = "amazon-ssm-agent";
--  version = "3.3.131.0";
-+  version = "3.3.484.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "amazon-ssm-agent";
-     rev = "refs/tags/${version}";
--    hash = "sha256-fYFY5HQcArSDdh1qtIo4OzeLt+mIlbwlSr4O1py3MAk=";
-+    hash = "sha256-zWjV56xw4eVHKx3J2DDq6b+RYjU0EL9ShQmb72SVBVk=";
-   };
- 
-   vendorHash = null;
+Closed without merging.

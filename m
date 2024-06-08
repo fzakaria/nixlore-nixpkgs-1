@@ -1,16 +1,15 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
-Date: Tue, 04 Jun 2024 21:33:05 +0000
-Message-ID: <267311.c2148451651@nixpkgs.nixlore.dev>
-In-Reply-To: <267311@nixpkgs.nixlore.dev>
-References: <267311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gdtoolkit_3.3.1_=E2=86=92_4.1.0?=
+Date: Sat, 08 Jun 2024 00:21:54 +0000
+Message-ID: <267249.closed.1717806114@nixpkgs.nixlore.dev>
+In-Reply-To: <267249@nixpkgs.nixlore.dev>
+References: <267249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#issuecomment-2148451651
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267249
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-![detected](https://github.com/NixOS/nixpkgs/assets/13999967/025f8151-02b3-44e0-9cba-7efbabbc1d99)
+Closed.

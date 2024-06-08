@@ -1,19 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] etebase-server: 0.11.0 -> 0.13.1
-Date: Sat, 08 Jun 2024 14:05:11 +0000
-Message-ID: <318264.r2105855341@nixpkgs.nixlore.dev>
-In-Reply-To: <318264@nixpkgs.nixlore.dev>
-References: <318264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol.*: 1.2.2 -> 1.3.0
+Date: Sat, 08 Jun 2024 14:07:13 +0000
+Message-ID: <318077.merged.1717855633@nixpkgs.nixlore.dev>
+In-Reply-To: <318077@nixpkgs.nixlore.dev>
+References: <318077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318264#pullrequestreview-2105855341
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318077
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+Merged into master as 43feca0644679391b5b2b069536834ad8ccd0dff.

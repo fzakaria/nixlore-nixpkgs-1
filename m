@@ -1,53 +1,69 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "Friedrich Altheide" <11352905+FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] [Backport release-24.05] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Sat, 08 Jun 2024 16:21:06 +0000
-Message-ID: <318311@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] virtualbox: remove with lib
+Date: Sat, 08 Jun 2024 16:21:07 +0000
+Message-ID: <318311.patch.170e22577208@nixpkgs.nixlore.dev>
+In-Reply-To: <318311@nixpkgs.nixlore.dev>
+References: <318311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311/commits/170e225772080b46a8d80d0c61c0296b11f72cc7
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Needed for https://github.com/NixOS/nixpkgs/pull/318330 which fixes https://github.com/NixOS/nixpkgs/issues/312336
-
-Backported PRs: https://github.com/NixOS/nixpkgs/pull/303790 + https://github.com/NixOS/nixpkgs/pull/317756
-
-Replaces: https://github.com/NixOS/nixpkgs/pull/316400
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/virtualbox/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318311
-base-commit: 647d649a2bd642a309eaf74028c14c2a93c8b906
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 3a9179b89d06..48bb1a8e43d3 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -28,8 +28,6 @@ assert enableKvm -> !enableHardening;
+ # The web services use Java infrastructure.
+ assert enableWebService -> javaBindings;
+ 
+-with lib;
+-
+ let
+   buildType = "release";
+   # Use maintainers/scripts/update.nix to update the version and all related hashes or
+@@ -41,6 +39,8 @@ let
+   withModsrc = !enableKvm;
+ 
+   virtualboxGuestAdditionsIso = callPackage guest-additions-iso/default.nix { };
++
++  inherit (lib) optional optionals optionalString getDev getLib;
+ in stdenv.mkDerivation {
+   pname = "virtualbox";
+   inherit version;
+@@ -67,14 +67,14 @@ in stdenv.mkDerivation {
+     ++ optional pulseSupport libpulseaudio
+     ++ optionals headless [ libGL ]
+     ++ optionals (!headless) [ qtbase qtx11extras libXinerama SDL2 libGLU ]
+-    ++ optionals enableWebService [ gsoap zlib ];
++    ++ [ gsoap zlib jdk ];
+ 
+   hardeningDisable = [ "format" "fortify" "pic" "stackprotector" ];
+ 
+   prePatch = ''
+     set -x
+     sed -e 's@MKISOFS --version@MKISOFS -version@' \
+-        -e 's@PYTHONDIR=.*@PYTHONDIR=${lib.optionalString pythonBindings python3}@' \
++        -e 's@PYTHONDIR=.*@PYTHONDIR=${optionalString pythonBindings python3}@' \
+         -e 's@CXX_FLAGS="\(.*\)"@CXX_FLAGS="-std=c++11 \1"@' \
+         ${optionalString (!headless) ''
+         -e 's@TOOLQT5BIN=.*@TOOLQT5BIN="${getDev qtbase}/bin"@' \
+@@ -285,9 +285,9 @@ in stdenv.mkDerivation {
+       fromSource
+       binaryNativeCode
+     ];
+-    license = licenses.gpl2;
++    license = lib.licenses.gpl2;
+     homepage = "https://www.virtualbox.org/";
+-    maintainers = with maintainers; [ sander friedrichaltheide blitz ];
++    maintainers = with lib.maintainers; [ sander friedrichaltheide blitz ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "VirtualBox";
+   };

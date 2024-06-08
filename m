@@ -1,31 +1,36 @@
-From: "Sophie Taylor" <sophie@spacekitteh.moe>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] indi-full: 2.0.7 -> 2.0.8
-Date: Sat, 08 Jun 2024 01:45:27 +0000
-Message-ID: <318152.patch.7f8c2cff37a3@nixpkgs.nixlore.dev>
-In-Reply-To: <318152@nixpkgs.nixlore.dev>
-References: <318152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_`lunacy`_9.6.1_=E2=86=92_9.6.2?=
+Date: Sat, 08 Jun 2024 01:46:43 +0000
+Message-ID: <318153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318152/commits/7f8c2cff37a370e21b38e795dcb03a8a1b65c0ba
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318153
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/astronomy/indilib/indi-full.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Package name: lunacy
+- Latest released version: 9.6.2
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
-index 3b512a3976dc..c24388582d36 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
-@@ -6,7 +6,7 @@ let
-     owner = "indilib";
-     repo = "indi-3rdparty";
-     rev = "v${version}";
--    hash = "sha256-u5UpI6ll2TnI02xWSaZRC5v6BOT0EHaQ2md5iY/Ymjs=";
-+    hash = "sha256-0M+k3A2Lw9EU9V5bX9dGztmdcJzc71XQZv8srmY5NmY=";
-   };
-   indi-firmware = callPackage ./indi-firmware.nix {
-     inherit version;
+- Current version on the unstable channel: 9.6.1
+- Current version on the stable/release channel: 9.6.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@eliandoran
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318153

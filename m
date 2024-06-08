@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moodle-dl: 2.3.7 -> 2.3.9
-Date: Sat, 08 Jun 2024 08:17:49 +0000
-Message-ID: <318208.patch.2e0b011b0f47@nixpkgs.nixlore.dev>
-In-Reply-To: <318208@nixpkgs.nixlore.dev>
-References: <318208@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lv_img_conv
+Date: Sat, 08 Jun 2024 08:21:38 +0000
+Message-ID: <318122.c2155870571@nixpkgs.nixlore.dev>
+In-Reply-To: <318122@nixpkgs.nixlore.dev>
+References: <318122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318208/commits/2e0b011b0f477f6294915227a46e8957c97e91f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318122#issuecomment-2155870571
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/moodle-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Do you need this package? The original reason I added it was to support building https://github.com/InfiniTimeOrg/InfiniTime . Recently, that project has deprecated `lv_img_conv` and instead uses their own tooling (https://github.com/InfiniTimeOrg/InfiniTime/releases/tag/1.14.0 , *"Replace the node.js tool that convert the images (lv_img_conv) by a custom re-implementation in Python"*), so my use-case for this package has disappeared.
 
-diff --git a/pkgs/tools/networking/moodle-dl/default.nix b/pkgs/tools/networking/moodle-dl/default.nix
-index df65265127b1..2a71414e5083 100644
---- a/pkgs/tools/networking/moodle-dl/default.nix
-+++ b/pkgs/tools/networking/moodle-dl/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "moodle-dl";
--  version = "2.3.7";
-+  version = "2.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "C0D3D3V";
-     repo = "Moodle-DL";
-     rev = "refs/tags/${version}";
--    hash = "sha256-IBd8cVXxbQ8oR10RXSPmu5cLajn5PuNXomXHOWsXfdM=";
-+    hash = "sha256-GTOeqHWtFsuf5KcklEidjBNJP/9rtMGnQFym3PSp+ss=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+I don't know what is causing this issue, I tried rebuilding the package with the most recent changes from its repo, but no success. I propose to mark this package as broken or remove it.

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.scikit-learn:_don't_propagate?= =?utf-8?q?_library_with_dev_depe=E2=80=A6?=
-Date: Sat, 08 Jun 2024 13:52:34 +0000
-Message-ID: <298686.closed.1717854754@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 16:35:58 +0000
+Message-ID: <298686.reopened.1717864558@nixpkgs.nixlore.dev>
 In-Reply-To: <298686@nixpkgs.nixlore.dev>
 References: <298686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298686
-X-GitHub-Login: drupol
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

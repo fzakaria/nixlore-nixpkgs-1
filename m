@@ -1,43 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] monado: add updateScript
-Date: Sat, 08 Jun 2024 07:43:23 +0000
-Message-ID: <318203.patch.d748c85b585a@nixpkgs.nixlore.dev>
-In-Reply-To: <318203@nixpkgs.nixlore.dev>
-References: <318203@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_monado_2024-01-02_=E2=86=92_2024-06-07?=
+Date: Sat, 08 Jun 2024 07:44:54 +0000
+Message-ID: <318177.c2155858916@nixpkgs.nixlore.dev>
+In-Reply-To: <318177@nixpkgs.nixlore.dev>
+References: <318177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203/commits/d748c85b585a010431788b42db41caf63f1a963b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318177#issuecomment-2155858916
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/mo/monado/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index 72e0df4f13f9..6f420f497e33 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -30,6 +30,7 @@
- , libXdmcp
- , libXext
- , libXrandr
-+, nix-update-script
- , onnxruntime
- , opencv4
- , openhmd
-@@ -141,8 +142,9 @@ stdenv.mkDerivation (finalAttrs: {
-     export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
-   '';
- 
--  passthru.tests = {
--    basic-service = nixosTests.monado;
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.basic-service = nixosTests.monado;
-   };
- 
-   meta = with lib; {
+PR at #318203

@@ -1,15 +1,16 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome openweather extension does not work with Gnome 45 version
-Date: Sat, 08 Jun 2024 05:58:15 +0000
-Message-ID: <282642.closed.1717826295@nixpkgs.nixlore.dev>
-In-Reply-To: <282642@nixpkgs.nixlore.dev>
-References: <282642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urdfdom: 3.3.1 -> 4.0.0
+Date: Sat, 08 Jun 2024 19:05:59 +0000
+Message-ID: <282671.c2156143294@nixpkgs.nixlore.dev>
+In-Reply-To: <282671@nixpkgs.nixlore.dev>
+References: <282671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282642
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282671#issuecomment-2156143294
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+good bot :)
+I'll check what is happening with pinocchio.

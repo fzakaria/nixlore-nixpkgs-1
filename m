@@ -1,40 +1,34 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] doc/stdenv: hardening flags: add section on fortify3
-Date: Sat, 08 Jun 2024 12:49:27 +0000
-Message-ID: <318270.patch.083ccd97bedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] doc/stdenv: hardening flags: add section on zerocallusedregs
+Date: Sat, 08 Jun 2024 12:49:28 +0000
+Message-ID: <318270.patch.c9278a568c95@nixpkgs.nixlore.dev>
 In-Reply-To: <318270@nixpkgs.nixlore.dev>
 References: <318270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318270/commits/083ccd97bedc1fb27710b80afb03f48c5f8ea91f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318270/commits/c9278a568c958643ed9b1d2649ae1ca37217c8b4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65cc6d3cf151552de1a5ed2868daea3c8e4aa5bc)
+(cherry picked from commit 39f39b5568c34b2b40681cdb021c04cd6ae3bbef)
 ---
- doc/stdenv/stdenv.chapter.md | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ doc/stdenv/stdenv.chapter.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 368e7be93825..a331ceb689ec 100644
+index a331ceb689ec..93ddeff7d016 100644
 --- a/doc/stdenv/stdenv.chapter.md
 +++ b/doc/stdenv/stdenv.chapter.md
-@@ -1609,6 +1609,16 @@ installwatch.c:3751:5: error: conflicting types for '__open_2'
- fcntl2.h:50:4: error: call to '__open_missing_mode' declared with attribute error: open with O_CREAT or O_TMPFILE in second argument needs 3 arguments
- ```
+@@ -1667,6 +1667,10 @@ Adds the `-fPIE` compiler and `-pie` linker options. Position Independent Execut
+ Static libraries need to be compiled with `-fPIE` so that executables can link them in with the `-pie` linker option.
+ If the libraries lack `-fPIE`, you will get the error `recompile with -fPIE`.
  
-+Disabling `fortify` implies disablement of `fortify3`
++#### `zerocallusedregs` {#zerocallusedregs}
 +
-+#### `fortify3` {#fortify3}
++Adds the `-fzero-call-used-regs=used-gpr` compiler option. This causes the general-purpose registers that an architecture's calling convention considers "call-used" to be zeroed on return from the function. This can make it harder for attackers to construct useful ROP gadgets and also reduces the chance of data leakage from a function call.
 +
-+Adds the `-O2 -D_FORTIFY_SOURCE=3` compiler options. This expands the cases that can be protected by fortify-checks to include some situations with dynamic-length buffers whose length can be inferred at runtime using compiler hints.
-+
-+Enabling this flag implies enablement of `fortify`. Disabling this flag does not imply disablement of `fortify`.
-+
-+This flag can sometimes conflict with a build-system's own attempts at enabling fortify support and result in errors complaining about `redefinition of _FORTIFY_SOURCE`.
-+
- #### `pic` {#pic}
- 
- Adds the `-fPIC` compiler options. This options adds support for position independent code in shared libraries and thus making ASLR possible.
+ [^footnote-stdenv-ignored-build-platform]: The build platform is ignored because it is a mere implementation detail of the package satisfying the dependency: As a general programming principle, dependencies are always *specified* as interfaces, not concrete implementation.
+ [^footnote-stdenv-native-dependencies-in-path]: Currently, this means for native builds all dependencies are put on the `PATH`. But in the future that may not be the case for sake of matching cross: the platforms would be assumed to be unique for native and cross builds alike, so only the `depsBuild*` and `nativeBuildInputs` would be added to the `PATH`.
+ [^footnote-stdenv-propagated-dependencies]: Nix itself already takes a package’s transitive dependencies into account, but this propagation ensures nixpkgs-specific infrastructure like [setup hooks](#ssec-setup-hooks) also are run as if it were a propagated dependency.

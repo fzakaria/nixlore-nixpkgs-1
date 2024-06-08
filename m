@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_reaction:_1.3.1_=E2=86=92_1.4.1?=
-Date: Sat, 08 Jun 2024 20:37:36 +0000
-Message-ID: <318361.c2156175153@nixpkgs.nixlore.dev>
-In-Reply-To: <318361@nixpkgs.nixlore.dev>
-References: <318361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.14.3 -> 4.14.4
+Date: Sat, 08 Jun 2024 20:38:13 +0000
+Message-ID: <318198.c2156175307@nixpkgs.nixlore.dev>
+In-Reply-To: <318198@nixpkgs.nixlore.dev>
+References: <318198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318361#issuecomment-2156175153
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318198#issuecomment-2156175307
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4057
+ah, sorry about that!

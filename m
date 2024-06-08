@@ -1,21 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-x11: minor cleanups, don't require gtk2 input when it is disabled
-Date: Sat, 08 Jun 2024 11:42:30 +0000
-Message-ID: <317187.c2156001250@nixpkgs.nixlore.dev>
-In-Reply-To: <317187@nixpkgs.nixlore.dev>
-References: <317187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl_3: 3.0.13 -> 3.0.14;openssl_3_2: 3.2.1 -> 3.2.2;openssl_3_3: 3.3.0 -> 3.3.1
+Date: Sat, 08 Jun 2024 12:16:16 +0000
+Message-ID: <317238.r2105839405@nixpkgs.nixlore.dev>
+In-Reply-To: <317238@nixpkgs.nixlore.dev>
+References: <317238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317187#issuecomment-2156001250
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317238#pullrequestreview-2105839405
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [6f193b0](https://github.com/NixOS/nixpkgs/commit/6f193b016287f7cef2f448583888edc081012243)
-> 
-> Is `libXNVCtrl` MIT licensed actually (according to [this](https://github.com/NVIDIA/nvidia-settings/commit/edcf9edad9f52f9b10e63d4480bbe88b22dde884) and [this](https://metadata.ftp-master.debian.org/changelogs//main/libx/libxnvctrl/libxnvctrl_535.171.04-1_copyright))? I landed #316744 a few days ago and this PR marks `libXNVCtrl` as `unfreeRedistributable`, disabling the build [on hydra](https://hydra.nixos.org/job/nixpkgs/trunk/xfce.xfce4-sensors-plugin.x86_64-linux).
+Approved.
 
-I believe you might be correct.
+Built on Linux aarch64 (on top of master) and x86_64. Also built `pkgsStatic` variants.
 
-`nvidia-settings` is another case because although it is licensed as GPL2 license it also includes `nvml.h`, which is licensed as part of the cuda developer license.
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

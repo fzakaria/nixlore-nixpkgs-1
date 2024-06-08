@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] yandex-browser: mark knownVulnerabilities
-Date: Sat, 08 Jun 2024 15:05:16 +0000
-Message-ID: <318298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: mark knownVulnerabilities
+Date: Sat, 08 Jun 2024 15:05:17 +0000
+Message-ID: <318281.c2156068969@nixpkgs.nixlore.dev>
+In-Reply-To: <318281@nixpkgs.nixlore.dev>
+References: <318281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318281#issuecomment-2156068969
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #318281.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318298
-base-commit: 36ec65487951b77e68af78a7e3be31b30c896d3b
+Successfully created backport PR for `release-23.11`:
+- #318298

@@ -1,71 +1,63 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fdnt7" <fdnt7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: fix clang build
-Date: Sat, 08 Jun 2024 08:35:36 +0000
-Message-ID: <318209.patch.2c46f7a938d5@nixpkgs.nixlore.dev>
-In-Reply-To: <318209@nixpkgs.nixlore.dev>
-References: <318209@nixpkgs.nixlore.dev>
+Subject: MuseScore does not detect Muse Sounds Manager
+Date: Sat, 08 Jun 2024 08:39:55 +0000
+Message-ID: <318210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318209/commits/2c46f7a938d5ee1ced9acd6538bc8e1241d7eedd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318210
+X-GitHub-Login: fdnt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Labels always require a statement behind that. GCC permits declarations
-for some reason, but it's against the standard and clang (rightfully)
-rejects this.
+### Describe the bug
+`musescore` (`4.3.1`/`4.3.2`/`4.4.0`/`4.4.1`) packaged in `nixpkgs-unstable` does not detect Muse Sounds Manager. The Muse Sounds profile is greyed out and cannot be used; leaving only MuseScore Basic available to use.
 
-Adding an empty statement to work around this.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `musescore` from `nixpkgs-unstable` (at the time of updating, version `4.3.2`)
+2. Use the unofficially packaged [`muse-sounds-manager-nix`](https://github.com/thilobillerbeck/muse-sounds-manager-nix)) flake.
+3. Open MuseScore either from the desktop entry or via `mscore` in a terminal, visit `View > Playback Setup` in the top bar, to check for available playback sounds to use.
 
-(cherry picked from commit 5b15ea1e00e33223d52c3aabb821de402265b326)
+### Expected behavior
+The Muse Sounds profile should be available to use and not greyed out.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/43757589/7e4fbdc8-772a-4b7d-921f-01490bc2c4fe)
+
+### Additional context
+I have acknowledged the fact that although the mentioned Muse Sounds Manager package is unofficially packaged, **the package works with the AppImage Version of MuseScore** (packaged officially [here](https://musescore.org/en/download)), so I don't think this is the problem with the Muse Sounds Manager flake.
+
+Below is the screenshot of what the Playback Setup window should look like, taken from the AppImage version while opening the same score as the previous screenshot.
+
+![image](https://github.com/NixOS/nixpkgs/assets/43757589/db496538-0d40-4874-a3e8-1dd27ee9f2e8)
+
+I have tried reinstalling Muse Sounds Manager itself and reinstalling each Muse Sounds, but the issue persists.
+
+My entire system configuration files are [here](https://github.com/fdnt7/nix-config).
+
+### Notify maintainers
+
+@vandenoever @doronbehar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.3, NixOS, 24.11 (Vicuña), 24.11.20240605.e8057b6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/8s55w0927lh3mdbkxf434zb0c5hqsz8z-source`
+```
 ---
- pkgs/applications/office/homebank/default.nix |  4 ++++
- .../office/homebank/fix-clang-build.diff      | 23 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/office/homebank/fix-clang-build.diff
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index 99aaa7fa3bfe..000942ff68bd 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-YMNf6v40GuyP7Z3ksKh13A9cFnTF9YBP9xkKbGxT3AE=";
-   };
- 
-+  patches = [
-+    ./fix-clang-build.diff
-+  ];
-+
-   nativeBuildInputs = [ pkg-config wrapGAppsHook3 intltool ];
-   buildInputs = [ gtk libofx libsoup_3 gnome.adwaita-icon-theme];
- 
-diff --git a/pkgs/applications/office/homebank/fix-clang-build.diff b/pkgs/applications/office/homebank/fix-clang-build.diff
-new file mode 100644
-index 000000000000..1b8c7fd359e2
---- /dev/null
-+++ b/pkgs/applications/office/homebank/fix-clang-build.diff
-@@ -0,0 +1,23 @@
-+C Standard says in 6.8.1:
-+
-+    labeled-statement:
-+      identifier : statement
-+      case constant-expression : statement
-+      default : statement
-+
-+Notably, only expressions and no declarations are allowed. A common workaround for this
-+is adding an empty statement.
-+
-+diff --git a/src/rep-budget.c b/src/rep-budget.c
-+index eb5cce6..61e2e77 100644
-+--- a/src/rep-budget.c
-++++ b/src/rep-budget.c
-+@@ -255,7 +255,7 @@ gint tmpmode;
-+ 	}
-+ 	else
-+ 	{
-+-libname:
-++libname: ;
-+ 	gchar *name;
-+ 	
-+ 		gtk_tree_model_get(model, iter, 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318210

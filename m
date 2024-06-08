@@ -1,28 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jx: 2.1.155 -> 3.10.146
-Date: Sat, 08 Jun 2024 11:08:33 +0000
-Message-ID: <316368.rc1632024931@nixpkgs.nixlore.dev>
-In-Reply-To: <316368.rc1632000979@nixpkgs.nixlore.dev>
-References: <316368@nixpkgs.nixlore.dev> <316368.rc1632000979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.{idea,pycharm}-community-src: 2023.3.2 -> 2024.1.3
+Date: Sat, 08 Jun 2024 13:23:55 +0000
+Message-ID: <316185.c2156036318@nixpkgs.nixlore.dev>
+In-Reply-To: <316185@nixpkgs.nixlore.dev>
+References: <316185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316368#discussion_r1632024931
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316185#issuecomment-2156036318
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
-> @@ -1,49 +1,49 @@
-> [...]
->  
-> -  doCheck = false;
-> +  subPackages = [ "cmd" ];
->  
-> -  subPackages = [ "cmd/jx" ];
-> -
-> -  nativeBuildInputs = [ installShellFiles ];
-> +  CGO_ENABLED = 0;
+> 2024.1.2 is out: https://blog.jetbrains.com/idea/2024/05/intellij-idea-2024-1-2/ https://blog.jetbrains.com/pycharm/2024/05/pycharm-2024-1-2/
 
-It is good practice to disable cgo where possible. Just nicer to have a static build. Should be part of buildGoModule, too, but backwards compat...
-Upstream also disables cgo for their release builds: https://github.com/jenkins-x/jx/blob/c297bef1a209dcba111006dfdb68c206912994e2/.goreleaser.yml#L3
+Updated: https://github.com/NixOS/nixpkgs/commit/21d06554fd51f8bd7b5245a7d1d392ecc4092999

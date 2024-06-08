@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brahyerr" <brahyerr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 3.105.2 -> 3.106.2
-Date: Sat, 08 Jun 2024 00:06:20 +0000
-Message-ID: <318136.patch.ffe47019de2f@nixpkgs.nixlore.dev>
-In-Reply-To: <318136@nixpkgs.nixlore.dev>
-References: <318136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 20240529.1009 -> 20240606.457
+Date: Sat, 08 Jun 2024 00:07:17 +0000
+Message-ID: <318090.r2105512356@nixpkgs.nixlore.dev>
+In-Reply-To: <318090@nixpkgs.nixlore.dev>
+References: <318090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318136/commits/ffe47019de2fa12ec46582599b186938013f1f7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318090#pullrequestreview-2105512356
+X-GitHub-Login: brahyerr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/beeper/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index 095acb5a2bda..034817696a77 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -10,11 +10,11 @@
- }:
- let
-   pname = "beeper";
--  version = "3.105.2";
-+  version = "3.106.2";
-   name = "${pname}-${version}";
-   src = fetchurl {
--    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.105.2-build-240521yxdjizhu0-x86_64.AppImage";
--    hash = "sha256-Ov2Kii4f4zg/9OyUfm/qhyiqK6C6CC3DgETTx1HqIZ4=";
-+    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.106.2-build-240604xwl5q01pr-x86_64.AppImage";
-+    hash = "sha256-WbAWJJzk58UVmRN3RHmU/V6zPiLWAb7m7hns4gmP55M=";
-   };
-   appimage = appimageTools.wrapType2 {
-     inherit version pname src;
+Reviewed-by: brahyerr <brahyerr@users.noreply.github.com>

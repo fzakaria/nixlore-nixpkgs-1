@@ -1,49 +1,113 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "Radik Islamov" <mail@vizqq.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.nlpo3: init at 1.3.0
-Date: Sat, 08 Jun 2024 13:33:26 +0000
-Message-ID: <318279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.nlpo3: init at 1.4.0-unstable-2024-11-11
+Date: Sat, 08 Jun 2024 13:33:27 +0000
+Message-ID: <318279.patch.7a26f140f9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <318279@nixpkgs.nixlore.dev>
+References: <318279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318279/commits/7a26f140f9ecdc288bfbb23ca716296f9c02c2cb
 X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/PyThaiNLP/nlpo3
-Thai Natural Language Processing library in Rust, with Python and Node bindings.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/nlpo3/default.nix          | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nlpo3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318279
-base-commit: 0e41c052508f067831212424e7b39c4b35341684
+diff --git a/pkgs/development/python-modules/nlpo3/default.nix b/pkgs/development/python-modules/nlpo3/default.nix
+new file mode 100644
+index 000000000000..a88dceb9f8b4
+--- /dev/null
++++ b/pkgs/development/python-modules/nlpo3/default.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  pythonAtLeast,
++  unittestCheckHook,
++  rustPlatform,
++  fetchFromGitHub,
++  rustc,
++  cargo,
++  libiconv,
++  setuptools,
++  setuptools-rust,
++}:
++
++buildPythonPackage rec {
++  pname = "nlpo3";
++  version = "1.4.0-unstable-2024-11-11";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "PyThaiNLP";
++    repo = "nlpo3";
++    rev = "280c47b7f98e88319c1a4ac2c7a2e5f273c00621";
++    hash = "sha256-bEN2SaINfqvTIPSROXApR3zoLdjZY0h6bdAzbMHrJdM=";
++  };
++
++  postPatch = ''
++    substituteInPlace tests/test_tokenize.py \
++      --replace-fail "data/test_dict.txt" "$src/nlpo3-python/tests/data/test_dict.txt"
++  '';
++
++  sourceRoot = "${src.name}/nlpo3-python";
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src sourceRoot;
++    hash = "sha256-PDDlG5nLedgA+HFZzkrxtfUjTwwioQhpsk5qlbAe3ws=";
++  };
++
++  preCheck = ''
++    rm -r nlpo3
++  '';
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++
++  build-system = [
++    setuptools
++    setuptools-rust
++  ];
++
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  unittestFlagsArray = [
++    "-s"
++    "tests"
++    "-v"
++  ];
++
++  pythonImportsCheck = [ "nlpo3" ];
++
++  meta = {
++    description = "Thai Natural Language Processing library in Rust, with Python and Node bindings";
++    homepage = "https://github.com/PyThaiNLP/nlpo3";
++    changelog = "https://github.com/PyThaiNLP/nlpo3/releases/tag/nlpo3-python-v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ vizid ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8c0fe5e270bd..e15685b8d5a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9117,6 +9117,8 @@ self: super: with self; {
+ 
+   nlpcloud = callPackage ../development/python-modules/nlpcloud { };
+ 
++  nlpo3 =  callPackage ../development/python-modules/nlpo3 { };
++
+   nltk = callPackage ../development/python-modules/nltk { };
+ 
+   nnpdf = toPythonModule (pkgs.nnpdf.override {

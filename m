@@ -1,19 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] leetgo: init at 1.4.1
-Date: Sat, 08 Jun 2024 14:59:14 +0000
-Message-ID: <287833.c2156066892@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 15:01:20 +0000
+Message-ID: <287833.merged.1717858880@nixpkgs.nixlore.dev>
 In-Reply-To: <287833@nixpkgs.nixlore.dev>
 References: <287833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287833#issuecomment-2156066892
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287833
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287833` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- leetgo
+Merged into master as c7a3cfbb890e269032ba47445719edeb8ac7686a.

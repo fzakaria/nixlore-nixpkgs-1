@@ -1,23 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_youtube-music:_3.3.6_->_3.3.12,_add_myself_as_m?= =?utf-8?q?aintainer,_add_meta.ch=E2=80=A6?=
-Date: Sat, 08 Jun 2024 23:39:50 +0000
-Message-ID: <317850.rc1632132748@nixpkgs.nixlore.dev>
-In-Reply-To: <317850.rc1630767645@nixpkgs.nixlore.dev>
-References: <317850@nixpkgs.nixlore.dev> <317850.rc1630767645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
+Date: Sat, 08 Jun 2024 23:47:00 +0000
+Message-ID: <317737.rc1632133495@nixpkgs.nixlore.dev>
+In-Reply-To: <317737.rc1631812938@nixpkgs.nixlore.dev>
+References: <317737@nixpkgs.nixlore.dev> <317737.rc1631812938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317850#discussion_r1632132748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#discussion_r1632133495
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-> @@ -6,27 +6,27 @@
->  , stdenv
->  , copyDesktopItems
->  , nodejs
-> -, pnpm
-> +, pnpm_9
+> diff --git a/pkgs/development/libraries/gstreamer/good/souploader.diff b/pkgs/development/libraries/gstreamer/good/souploader.diff
+> @@ -1,8 +1,83 @@
+> [...]
+> +
+> +-#ifdef HAVE_RTLD_NOLOAD
+> ++#if defined(__APPLE__)
+> ++  {
+> ++    /* Use Darwin’s dyld APIs to check the loaded images for one that matches
+> ++     * since `dlopen` won’t find a match with just a bare soname. */
+> ++    for (uint32_t idx = 0, count = _dyld_image_count(); idx < count; ++idx) {
+> ++      const gchar* image_path = _dyld_get_image_name(idx);
 
-Since youtube-music has a hard requirement on a specific pnpm version through it's lockfile and it took me quite a while to find it but I can move it back.
+> I chose `soup_uri_new` as the symbol to check because that’s what libsoup checks.
+
+i think `soup_uri_new` is only in libsoup-2 https://gitlab.freedesktop.org/gstreamer/gstreamer/-/blob/main/subprojects/gst-plugins-good/ext/soup/gstsouploader.c?ref_type=heads#L199 (it is part of versioned symbols). also not detected on libsoup-3 looking at `nm` output.

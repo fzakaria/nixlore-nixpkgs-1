@@ -1,49 +1,127 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qmllint hook 3: the hookening
-Date: Sat, 08 Jun 2024 05:40:12 +0000
-Message-ID: <318190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdePackages.mkKdeDerivation: qmllint hook v3
+Date: Sat, 08 Jun 2024 05:40:13 +0000
+Message-ID: <318190.patch.3bf79057217f@nixpkgs.nixlore.dev>
+In-Reply-To: <318190@nixpkgs.nixlore.dev>
+References: <318190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318190/commits/3bf79057217fa7d980c04a9fa2745beed87ac3bb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently gets stuck on knewstuff, but I'm keeping this here for posterity, and also because I might just port knewstuff myself.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/lib/mk-kde-derivation.nix | 12 +++++++
+ pkgs/kde/lib/qmllint-hook.sh       | 57 ++++++++++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/kde/lib/qmllint-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318190
-base-commit: 0008eb3def25025997e726dd084a9bbff693e4d7
+diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+index 54f7f922d94e..e013644e6908 100644
+--- a/pkgs/kde/lib/mk-kde-derivation.nix
++++ b/pkgs/kde/lib/mk-kde-derivation.nix
+@@ -8,6 +8,7 @@ self:
+   qt6,
+   python3,
+   python3Packages,
++  jq,
+ }:
+ let
+   dependencies = (lib.importJSON ../generated/dependencies.json).dependencies;
+@@ -77,6 +78,14 @@ let
+     };
+ 
+   moveOutputsHook = makeSetupHook { name = "kf6-move-outputs-hook"; } ./move-outputs-hook.sh;
++
++  qmllintHook = makeSetupHook {
++    name = "qmllint-validate-hook";
++    substitutions = {
++      qmllint = "${qt6.qtdeclarative}/bin/qmllint";
++      jq = lib.getExe jq;
++    };
++  } ./qmllint-hook.sh;
+ in
+ {
+   pname,
+@@ -131,6 +140,7 @@ let
+       ninja
+       qt6.wrapQtAppsHook
+       moveOutputsHook
++      qmllintHook
+     ]
+     ++ lib.optionals hasPythonBindings [
+       python3Packages.shiboken6
+@@ -155,6 +165,8 @@ let
+ 
+     cmakeFlags = [ "-DQT_MAJOR_VERSION=6" ] ++ extraCmakeFlags;
+ 
++    doInstallCheck = true;
++
+     separateDebugInfo = true;
+ 
+     env.LANG = "C.UTF-8";
+diff --git a/pkgs/kde/lib/qmllint-hook.sh b/pkgs/kde/lib/qmllint-hook.sh
+new file mode 100644
+index 000000000000..e42dff126edc
+--- /dev/null
++++ b/pkgs/kde/lib/qmllint-hook.sh
+@@ -0,0 +1,57 @@
++# shellcheck shell=bash
++if [[ -z "${__nix_qmllintHook-}" ]]; then
++  __nix_qmllintHook=1 # Don't run this hook more than once.
++
++  qmlHostPathSeen=()
++  qmlIncludeDirs=()
++
++  qmlUnseenHostPath() {
++      for pkg in "${qmlHostPathSeen[@]}"; do
++          if [ "${pkg:?}" == "$1" ]; then
++              return 1
++          fi
++      done
++
++      qtHostPathSeen+=("$1")
++      return 0
++  }
++
++  qmlHostPathHook() {
++      qmlUnseenHostPath "$1" || return 0
++
++      if ! [ -v qtQmlPrefix ]; then
++          echo "qmlLintHook: qtQmlPrefix is unset. hint: add qt6.qtbase to buildInputs"
++      fi
++
++      local qmlDir="$1/${qtQmlPrefix:?}"
++      if [ -d "$qmlDir" ]; then
++          qmlIncludeDirs+=("-I" "$qmlDir")
++      fi
++  }
++  addEnvHooks "$targetOffset" qmlHostPathHook
++
++  doQmlLint() {
++      LANG=C.UTF-8 @qmllint@ --bare "${qmlIncludeDirs[@]}" -I "${out}/${qtQmlPrefix}" "$@"
++  }
++
++  qmlLintCheck() {
++      echo "Running qmlLintCheck"
++
++      # intentionally scoped to the default QML prefix, as things in $out/share etc
++      # can be used in random weird contexts and will cause spurious errors
++      if [ -d "$out/$qtQmlPrefix" ]; then
++        find "$out/$qtQmlPrefix" -name '*.qml' | while IFS= read -r i; do
++            if [ -n "$(doQmlLint "$i" --json - | @jq@ '.files[] | .warnings[] | select(.id == "import") | select(.message | startswith("Failed to import"))')" ]; then
++                echo "qmllint failed for file $i:"
++
++                doQmlLint "$i"
++                exit 1
++            fi
++        done
++      fi
++  }
++
++  if [ -z "${dontQmlLint-}" ]; then
++      postInstallCheckHooks+=('qmlLintCheck')
++  fi
++fi

@@ -1,15 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustup: addressing a series of issues encountered while using Rust's self-contained `ld.lld`
-Date: Sat, 08 Jun 2024 08:52:18 +0000
-Message-ID: <314268.c2155879686@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 09:03:27 +0000
+Message-ID: <314268.c2155883098@nixpkgs.nixlore.dev>
 In-Reply-To: <314268@nixpkgs.nixlore.dev>
 References: <314268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#issuecomment-2155879686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#issuecomment-2155883098
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the 32bit rustup build is broken anyway... So let's focus on 32-bit rust toolchains instead.
+So far the 32-bit headers still seem to be corrupted:
+
+```
+% file ./rustc
+./rustc: ELF 32-bit LSB pie executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+% ./rustc
+zsh: accessing a corrupted shared library: ./rustc
+
+```
+
+I now actually doubt, this ever worked because we are trying to use the 64-bit link-loader for a 32-bit executable.

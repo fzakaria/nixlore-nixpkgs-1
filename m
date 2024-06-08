@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.lomiri-filemanager-app: init at 1.0.4
-Date: Sat, 08 Jun 2024 22:49:57 +0000
-Message-ID: <316240.c2156215496@nixpkgs.nixlore.dev>
-In-Reply-To: <316240@nixpkgs.nixlore.dev>
-References: <316240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (rPackages.buildRPackage): bypass requireX on darwin (macOS) platforms
+Date: Sat, 08 Jun 2024 22:57:50 +0000
+Message-ID: <316086.c2156217157@nixpkgs.nixlore.dev>
+In-Reply-To: <316086@nixpkgs.nixlore.dev>
+References: <316086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316240#issuecomment-2156215496
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316086#issuecomment-2156217157
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-316240-to-release-24.05 origin/release-24.05
-cd .worktree/backport-316240-to-release-24.05
-git switch --create backport-316240-to-release-24.05
-git cherry-pick -x 7f084b0fe1ec8daef5c77fe76d1407b57e4389bb 4a495ec755c826f6b23147a6a77dd2148c934f18 6477cb49a5fd4e6bd2e15bad2f7e19f953f5d4f9
-```
+XQuartz seems to provide xvfb so resolving this might not be too hard, however I don't have access to a mac so development is difficult. Opening an issue is a great idea.

@@ -1,18 +1,18 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl_3: 3.0.13 -> 3.0.14
-Date: Sat, 08 Jun 2024 17:14:42 +0000
-Message-ID: <318322.patch.b8b3e3bbd9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssl_3_1: 3.1.5 -> 3.1.6
+Date: Sat, 08 Jun 2024 17:14:43 +0000
+Message-ID: <318322.patch.dab206ff1a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <318322@nixpkgs.nixlore.dev>
 References: <318322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318322/commits/b8b3e3bbd9c84c25d7d0c98722da5a341d167cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318322/commits/dab206ff1a2a4854a89d6a7c5d781813014f3586
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md#changes-between-3013-and-3014-4-jun-2024
+Changelog: https://github.com/openssl/openssl/blob/openssl-3.1/CHANGES.md#changes-between-315-and-316-4-jun-2024
 
 CVEs fixed:
 - Fixed potential use after free after SSL_free_buffers() is called.
@@ -31,17 +31,17 @@ Signed-off-by: Markus Theil <theil.markus@gmail.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 2c4c8dd562b8..7deee088bdbd 100644
+index 7deee088bdbd..32d02767705a 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -257,8 +257,8 @@ in {
+@@ -280,8 +280,8 @@ in {
    };
  
-   openssl_3 = common {
--    version = "3.0.13";
--    hash = "sha256-iFJXU/edO+wn0vp8ZqoLkrOqlJja/ZPXz6SzeAza4xM=";
-+    version = "3.0.14";
-+    hash = "sha256-7soDXU3U6E/CWEbZUtpil0hK+gZQpvhMaC453zpBI8o=";
+   openssl_3_1 = common {
+-    version = "3.1.5";
+-    hash = "sha256-auAVRn2r8EabE5rakzGTJ74kuYJR/67O2gIhhI3AkmI=";
++    version = "3.1.6";
++    hash = "sha256-XSvkA2tHjvPLCoVMqbNTByw6DibYpW+PCrn7btMtONc=";
  
      patches = [
        ./3.0/nix-ssl-cert-file.patch

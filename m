@@ -1,67 +1,220 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/zabbixWeb: Add nginx as webserver, add zabbix 6.4
-Date: Sat, 08 Jun 2024 13:49:31 +0000
-Message-ID: <318285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/zabbixWeb: add nginx config
+Date: Sat, 08 Jun 2024 13:49:32 +0000
+Message-ID: <318285.patch.9ca5b84e27db@nixpkgs.nixlore.dev>
+In-Reply-To: <318285@nixpkgs.nixlore.dev>
+References: <318285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318285/commits/9ca5b84e27db0f8d817d81af82f1ad49696d9c49
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The zabbix web module has only an `httpd` (Apache) config part. This forces the user to either use `httpd` for every service on the machine or implement an own solution to serve the php files from zabbix.
-
-This PR now adds a config part to use `nginx` as webserver.
-
-The original config can remain untouched and it will continue to serve `zabbix` files over `httpd`.
-
-To use `nginx` the following config can be used:
-```
-services.zabbixWeb = {
-    enable = true;
-    database.socket = "/run/postgresql";
-    hostname = "monitor.localhost";
-    frontend = "nginx";
-};
-```
-To make reviewing easier, there are two commits. One with the above changes and one with only formatting changes.
-
-This PR also includes the current zabbix version (6.4)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Tested in a fresh VM
-
+Co-authored-by: Aaron Andersen <aaron@fosslib.net>
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ nixos/modules/services/web-apps/zabbix.nix | 140 +++++++++++++++------
+ 1 file changed, 100 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318285
-base-commit: cdcee7a8954bdf8b1b4a7afa6337df74bdd9545c
+diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
+index 2455e676e583..cffec617c73f 100644
+--- a/nixos/modules/services/web-apps/zabbix.nix
++++ b/nixos/modules/services/web-apps/zabbix.nix
+@@ -2,8 +2,8 @@
+ 
+ let
+ 
+-  inherit (lib) mkDefault mkEnableOption mkPackageOption mkForce mkIf mkMerge mkOption types;
+-  inherit (lib) literalExpression mapAttrs optionalString versionAtLeast;
++  inherit (lib) mkDefault mkEnableOption mkPackageOption mkRenamedOptionModule mkForce mkIf mkMerge mkOption types;
++  inherit (lib) literalExpression mapAttrs optionalString optionals versionAtLeast;
+ 
+   cfg = config.services.zabbixWeb;
+   opt = options.services.zabbixWeb;
+@@ -36,6 +36,10 @@ let
+ 
+ in
+ {
++  imports = [
++  (mkRenamedOptionModule
++      [ "services" "zabbixWeb" "virtualHost" ] [ "services" "zabbixWeb" "httpd" "virtualHost" ])
++  ];
+   # interface
+ 
+   options.services = {
+@@ -116,7 +120,17 @@ in
+         };
+       };
+ 
+-      virtualHost = mkOption {
++      frontend = mkOption {
++        type = types.enum [
++          "nginx"
++          "httpd"
++        ];
++        example = "nginx";
++        default = "httpd";
++        description = "Frontend server to use.";
++      };
++
++      httpd.virtualHost = mkOption {
+         type = types.submodule (import ../web-servers/apache-httpd/vhost-options.nix);
+         example = literalExpression ''
+           {
+@@ -126,12 +140,35 @@ in
+             enableACME = true;
+           }
+         '';
++        default = { };
+         description = ''
+           Apache configuration can be done by adapting `services.httpd.virtualHosts.<name>`.
+           See [](#opt-services.httpd.virtualHosts) for further information.
+         '';
+       };
+ 
++      hostname = mkOption {
++          type = types.str;
++          default = "zabbix.local";
++          description = "Hostname for either nginx or httpd.";
++      };
++
++      nginx.virtualHost = mkOption {
++        type = types.submodule (import ../web-servers/nginx/vhost-options.nix);
++        example = literalExpression ''
++          {
++            forceSSL = true;
++            sslCertificateKey = "/etc/ssl/zabbix.key";
++            sslCertificate = "/etc/ssl/zabbix.crt";
++          }
++        '';
++        default = { };
++        description = ''
++          Nginx configuration can be done by adapting `services.nginx.virtualHosts.<name>`.
++          See [](#opt-services.nginx.virtualHosts) for further information.
++        '';
++      };
++
+       poolConfig = mkOption {
+         type = with types; attrsOf (oneOf [ str int bool ]);
+         default = {
+@@ -167,58 +204,81 @@ in
+     '';
+ 
+     systemd.tmpfiles.rules = [
+-      "d '${stateDir}' 0750 ${user} ${group} - -"
++      "d '${stateDir}' 0750 ${user} ${group} - -" ] ++ optionals (cfg.frontend == "httpd") [
+       "d '${stateDir}/session' 0750 ${user} ${config.services.httpd.group} - -"
++    ] ++ optionals (cfg.frontend == "nginx") [
++      "d '${stateDir}/session' 0750 ${user} ${config.services.nginx.group} - -"
+     ];
+ 
+     services.phpfpm.pools.zabbix = {
+       inherit user;
+-      group = config.services.httpd.group;
+-      phpOptions = ''
+-        # https://www.zabbix.com/documentation/current/manual/installation/install
+-        memory_limit = 128M
+-        post_max_size = 16M
+-        upload_max_filesize = 2M
+-        max_execution_time = 300
+-        max_input_time = 300
+-        session.auto_start = 0
+-        mbstring.func_overload = 0
+-        always_populate_raw_post_data = -1
+-        # https://bbs.archlinux.org/viewtopic.php?pid=1745214#p1745214
+-        session.save_path = ${stateDir}/session
+-      '' + optionalString (config.time.timeZone != null) ''
+-        date.timezone = "${config.time.timeZone}"
+-      '' + optionalString (cfg.database.type == "oracle") ''
+-        extension=${pkgs.phpPackages.oci8}/lib/php/extensions/oci8.so
+-      '';
++      group = config.services.${cfg.frontend}.group;
++      phpOptions =
++        ''
++          # https://www.zabbix.com/documentation/current/manual/installation/install
++          memory_limit = 128M
++          post_max_size = 16M
++          upload_max_filesize = 2M
++          max_execution_time = 300
++          max_input_time = 300
++          session.auto_start = 0
++          mbstring.func_overload = 0
++          always_populate_raw_post_data = -1
++          # https://bbs.archlinux.org/viewtopic.php?pid=1745214#p1745214
++          session.save_path = ${stateDir}/session
++        '' + optionalString (config.time.timeZone != null) ''
++          date.timezone = "${config.time.timeZone}"
++        '' + optionalString (cfg.database.type == "oracle") ''
++          extension=${pkgs.phpPackages.oci8}/lib/php/extensions/oci8.so
++        '';
+       phpEnv.ZABBIX_CONFIG = "${zabbixConfig}";
+       settings = {
+-        "listen.owner" = config.services.httpd.user;
+-        "listen.group" = config.services.httpd.group;
++        "listen.owner" = if cfg.frontend == "httpd" then config.services.httpd.user else config.services.nginx.user;
++        "listen.group" = if cfg.frontend == "httpd" then config.services.httpd.group else config.services.nginx.group;
+       } // cfg.poolConfig;
+     };
+ 
+-    services.httpd = {
++    services.httpd = mkIf (cfg.frontend == "httpd") {
+       enable = true;
+-      adminAddr = mkDefault cfg.virtualHost.adminAddr;
++      adminAddr = mkDefault cfg.httpd.virtualHost.adminAddr;
+       extraModules = [ "proxy_fcgi" ];
+-      virtualHosts.${cfg.virtualHost.hostName} = mkMerge [ cfg.virtualHost {
+-        documentRoot = mkForce "${cfg.package}/share/zabbix";
+-        extraConfig = ''
+-          <Directory "${cfg.package}/share/zabbix">
+-            <FilesMatch "\.php$">
+-              <If "-f %{REQUEST_FILENAME}">
+-                SetHandler "proxy:unix:${fpm.socket}|fcgi://localhost/"
+-              </If>
+-            </FilesMatch>
+-            AllowOverride all
+-            Options -Indexes
+-            DirectoryIndex index.php
+-          </Directory>
+-        '';
++      virtualHosts.${cfg.hostname} = mkMerge [
++        cfg.httpd.virtualHost
++        {
++          documentRoot = mkForce "${cfg.package}/share/zabbix";
++          extraConfig = ''
++            <Directory "${cfg.package}/share/zabbix">
++              <FilesMatch "\.php$">
++                <If "-f %{REQUEST_FILENAME}">
++                  SetHandler "proxy:unix:${fpm.socket}|fcgi://localhost/"
++                </If>
++              </FilesMatch>
++              AllowOverride all
++              Options -Indexes
++              DirectoryIndex index.php
++            </Directory>
++          '';
+       } ];
+     };
+ 
++    services.nginx = mkIf (cfg.frontend == "nginx") {
++      enable = true;
++      virtualHosts.${cfg.hostname} = mkMerge [
++        cfg.nginx.virtualHost
++        {
++              root = mkForce "${cfg.package}/share/zabbix";
++              locations."/" = {
++                index = "index.html index.htm index.php";
++                tryFiles = "$uri $uri/ =404";
++              };
++              locations."~ \.php$".extraConfig = ''
++                fastcgi_pass  unix:${fpm.socket};
++                fastcgi_index index.php;
++              '';
++            }
++        ];
++    };
++
+     users.users.${user} = mapAttrs (name: mkDefault) {
+       description = "Zabbix daemon user";
+       uid = config.ids.uids.zabbix;

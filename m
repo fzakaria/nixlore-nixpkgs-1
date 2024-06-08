@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turso-cli: 0.93.8 -> 0.95.0
-Date: Sat, 08 Jun 2024 19:06:49 +0000
-Message-ID: <318343.patch.94002e4d0381@nixpkgs.nixlore.dev>
-In-Reply-To: <318343@nixpkgs.nixlore.dev>
-References: <318343@nixpkgs.nixlore.dev>
+Subject: Re: Deprecation of `buildGoPackage`
+Date: Sat, 08 Jun 2024 19:06:55 +0000
+Message-ID: <318069.c2156143616@nixpkgs.nixlore.dev>
+In-Reply-To: <318069@nixpkgs.nixlore.dev>
+References: <318069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318343/commits/94002e4d0381a854dbe67bd45c5f5632f8e2b394
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318069#issuecomment-2156143616
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/turso-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-index 322d46ac2f56..83fa623cfcbf 100644
---- a/pkgs/development/tools/turso-cli/default.nix
-+++ b/pkgs/development/tools/turso-cli/default.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule rec {
-   pname = "turso-cli";
--  version = "0.93.8";
-+  version = "0.95.0";
- 
-   src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "turso-cli";
-     rev = "v${version}";
--    hash = "sha256-glY1xWu38wZLo9eyPAR4NtGDfLl1BkaN+WICIACHECo=";
-+    hash = "sha256-9QrDtqF9A3UhStKtwkq/FCULoJQz+RjS7yEolZbBLCw=";
-   };
- 
-   vendorHash = "sha256-2NjdjB09WYzHjQEl2hMUWN1/xsj/Hlr8lVYU/pkxTqQ=";
+Software doesn't magically break after a year because no one was adding features. I thought that Go had a stable spec and standard library.

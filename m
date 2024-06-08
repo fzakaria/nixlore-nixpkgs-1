@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytorch-metric-learning: refactor
-Date: Sat, 08 Jun 2024 22:57:55 +0000
-Message-ID: <318385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytorch-metric-learning: refactor
+Date: Sat, 08 Jun 2024 22:57:56 +0000
+Message-ID: <318385.patch.7b8c1b97ddb1@nixpkgs.nixlore.dev>
+In-Reply-To: <318385@nixpkgs.nixlore.dev>
+References: <318385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318385/commits/7b8c1b97ddb10c3b66ac85ad03b50fa4e17edd09
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,151 @@ Content-Transfer-Encoding: 8bit
 - Use PEP517 builder
 - Set up optional dependencies
 - Update disabled tests for CUDA and Darwin
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (with/without cudaSupport)
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytorch-metric-learning/default.nix       | 85 +++++++++++++------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 62 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318385
-base-commit: 33605cdf028a6bfb96ce5d6e6e87d4779555f35f
+diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+index ec57a02f0acd..e667590bf1b7 100644
+--- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
++++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+@@ -4,19 +4,30 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   isPy27,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   numpy,
+   scikit-learn,
+-  pytestCheckHook,
+   torch,
+-  torchvision,
+   tqdm,
++
++  # optional-dependencies
+   faiss,
++  tensorboard,
++
++  # tests
++  cudaSupport,
++  pytestCheckHook,
++  torchvision
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytorch-metric-learning";
+   version = "2.5.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = isPy27;
+ 
+@@ -27,14 +38,30 @@ buildPythonPackage rec {
+     hash = "sha256-1y7VCnzgwFOMeMloVdYyszNhf/zZlBJUjuF4qgA5c0A=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     numpy
+     torch
+     scikit-learn
+-    torchvision
+     tqdm
+   ];
+ 
++  optional-dependencies = {
++    with-hooks = [
++      # TODO: record-keeper
++      faiss
++      tensorboard
++    ];
++    with-hooks-cpu = [
++      # TODO: record-keeper
++      faiss
++      tensorboard
++    ];
++  };
++
+   preCheck = ''
+     export HOME=$TMP
+     export TEST_DEVICE=cpu
+@@ -43,29 +70,35 @@ buildPythonPackage rec {
+ 
+   # package only requires `unittest`, but use `pytest` to exclude tests
+   nativeCheckInputs = [
+-    faiss
+     pytestCheckHook
+-  ];
++    torchvision
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests =
+-    [
+-      # TypeError: setup() missing 1 required positional argument: 'world_size'
+-      "TestDistributedLossWrapper"
+-      # require network access:
+-      "TestInference"
+-      "test_get_nearest_neighbors"
+-      "test_tuplestoweights_sampler"
+-      "test_untrained_indexer"
+-      "test_metric_loss_only"
+-      "test_pca"
+-      # flaky
+-      "test_distributed_classifier_loss_and_miner"
+-    ]
+-    ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
+-      # RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly
+-      "test_global_embedding_space_tester"
+-      "test_with_same_parent_label_tester"
+-    ];
++  disabledTests = [
++    # network access
++    "test_tuplestoweights_sampler"
++    "test_metric_loss_only"
++    "test_add_to_indexer"
++    "test_get_nearest_neighbors"
++    "test_list_of_text"
++    "test_untrained_indexer"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # AttributeError: module 'torch.distributed' has no attribute 'init_process_group'
++    "test_single_proc"
++  ] ++ lib.optionals cudaSupport [
++    # crashes with SIGBART
++    "test_accuracy_calculator_and_faiss_with_torch_and_numpy"
++    "test_accuracy_calculator_large_k"
++    "test_custom_knn"
++    "test_global_embedding_space_tester"
++    "test_global_two_stream_embedding_space_tester"
++    "test_index_type"
++    "test_k_warning"
++    "test_many_tied_distances"
++    "test_query_within_reference"
++    "test_tied_distances"
++    "test_with_same_parent_label_tester"
++  ];
+ 
+   meta = {
+     description = "Metric learning library for PyTorch";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 90a852fc9c91..82e1f74ab501 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12682,7 +12682,9 @@ self: super: with self; {
+ 
+   pytorch-lightning = callPackage ../development/python-modules/pytorch-lightning { };
+ 
+-  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
++  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning {
++    inherit (pkgs.config) cudaSupport;
++  };
+ 
+   pytorch-msssim = callPackage ../development/python-modules/pytorch-msssim { };
+ 

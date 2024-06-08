@@ -1,47 +1,165 @@
-From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
+From: "Mahmoud Ayman" <mahmoudk1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] anki-bin: 24.04.1 -> 24.06.1
-Date: Sat, 08 Jun 2024 10:06:22 +0000
-Message-ID: <318237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] anki-bin: reformat
+Date: Sat, 08 Jun 2024 10:06:23 +0000
+Message-ID: <318237.patch.38babf4bddf1@nixpkgs.nixlore.dev>
+In-Reply-To: <318237@nixpkgs.nixlore.dev>
+References: <318237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318237/commits/38babf4bddf1cd1470b97eefd1185dffd084b763
 X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/anki/bin.nix | 125 +++++++++++++++++++++++++---------------
+ 1 file changed, 80 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318237
-base-commit: 5e9fc51b5be0f0c11cab93f69765f8e6a5e011fc
+diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+index 6af284843e71..2ec8f3202a25 100644
+--- a/pkgs/games/anki/bin.nix
++++ b/pkgs/games/anki/bin.nix
+@@ -1,4 +1,16 @@
+-{ fetchurl, stdenv, lib, buildFHSEnv, appimageTools, writeShellScript, anki, undmg, zstd, cacert, commandLineArgs ? [] }:
++{
++  fetchurl,
++  stdenv,
++  lib,
++  buildFHSEnv,
++  appimageTools,
++  writeShellScript,
++  anki,
++  undmg,
++  zstd,
++  cacert,
++  commandLineArgs ? [ ],
++}:
+ 
+ let
+   pname = "anki-bin";
+@@ -43,57 +55,80 @@ let
+   };
+ 
+   meta = with lib; {
+-    inherit (anki.meta) license homepage description longDescription;
+-    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    inherit (anki.meta)
++      license
++      homepage
++      description
++      longDescription
++      ;
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+     maintainers = with maintainers; [ mahmoudk1000 ];
+   };
+ 
+-  passthru = { inherit sources; };
+-
+-  fhsEnvAnki = buildFHSEnv (appimageTools.defaultFhsEnvArgs // {
+-    inherit pname version;
+-
+-    profile = ''
+-      # anki vendors QT and mixing QT versions usually causes crashes
+-      unset QT_PLUGIN_PATH
+-      # anki uses the system ssl cert, without it plugins do not download/update
+-      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+-    '';
+-
+-    # Dependencies of anki
+-    targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile xcb-util-cursor-HEAD krb5 zstd ]);
+-
+-    runScript = writeShellScript "anki-wrapper.sh" ''
+-      exec ${unpacked}/bin/anki ${ lib.strings.escapeShellArgs commandLineArgs } "$@"
+-    '';
+-
+-    extraInstallCommands = ''
+-      ln -s ${pname} $out/bin/anki
+-
+-      mkdir -p $out/share
+-      cp -R ${unpacked}/share/applications \
+-        ${unpacked}/share/man \
+-        ${unpacked}/share/pixmaps \
+-        $out/share/
+-    '';
++  passthru = {
++    inherit sources;
++  };
+ 
+-    inherit meta passthru;
+-  });
++  fhsEnvAnki = buildFHSEnv (
++    appimageTools.defaultFhsEnvArgs
++    // {
++      inherit pname version;
++
++      profile = ''
++        # anki vendors QT and mixing QT versions usually causes crashes
++        unset QT_PLUGIN_PATH
++        # anki uses the system ssl cert, without it plugins do not download/update
++        export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
++      '';
++
++      # Dependencies of anki
++      targetPkgs =
++        pkgs:
++        (with pkgs; [
++          xorg.libxkbfile
++          xcb-util-cursor-HEAD
++          krb5
++          zstd
++        ]);
++
++      runScript = writeShellScript "anki-wrapper.sh" ''
++        exec ${unpacked}/bin/anki ${lib.strings.escapeShellArgs commandLineArgs} "$@"
++      '';
++
++      extraInstallCommands = ''
++        ln -s ${pname} $out/bin/anki
++
++        mkdir -p $out/share
++        cp -R ${unpacked}/share/applications \
++          ${unpacked}/share/man \
++          ${unpacked}/share/pixmaps \
++          $out/share/
++      '';
++
++      inherit meta passthru;
++    }
++  );
+ in
+ 
+-if stdenv.isLinux then fhsEnvAnki
+-else stdenv.mkDerivation {
+-  inherit pname version passthru;
++if stdenv.isLinux then
++  fhsEnvAnki
++else
++  stdenv.mkDerivation {
++    inherit pname version passthru;
+ 
+-  src = if stdenv.isAarch64 then sources.darwin-aarch64 else sources.darwin-x86_64;
++    src = if stdenv.isAarch64 then sources.darwin-aarch64 else sources.darwin-x86_64;
+ 
+-  nativeBuildInputs = [ undmg ];
+-  sourceRoot = ".";
++    nativeBuildInputs = [ undmg ];
++    sourceRoot = ".";
+ 
+-  installPhase = ''
+-    mkdir -p $out/Applications/
+-    cp -a Anki.app $out/Applications/
+-  '';
++    installPhase = ''
++      mkdir -p $out/Applications/
++      cp -a Anki.app $out/Applications/
++    '';
+ 
+-  inherit meta;
+-}
++    inherit meta;
++  }

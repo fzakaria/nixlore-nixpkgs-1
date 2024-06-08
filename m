@@ -1,15 +1,130 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Sat, 08 Jun 2024 16:40:24 +0000
-Message-ID: <304349.c2156098456@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 17:05:17 +0000
+Message-ID: <304349.c2156105815@nixpkgs.nixlore.dev>
 In-Reply-To: <304349@nixpkgs.nixlore.dev>
 References: <304349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2156098456
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2156105815
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scrumplex I have patched the expression for sublime at https://github.com/NixOS/nixpkgs/pull/318319.  Can you please test it?
+Result of `nixpkgs-review pr 304349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- ki
+- ki.dist
+
+  107 packages built:
+
+- adl
+- ani-cli
+- anilibria-winmaclinux
+- anime-downloader
+- anime-downloader.dist
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- castero
+- castero.dist
+- celluloid
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- deepin.dde-gsettings-schemas
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- invidtui
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jftui
+- kdePackages.mpvqt
+- kdePackages.mpvqt.debug
+- kdePackages.mpvqt.dev
+- kdePackages.mpvqt.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kdePackages.tokodon
+- kdePackages.tokodon.debug
+- kdePackages.tokodon.dev
+- kdePackages.tokodon.devtools
+- klipperscreen
+- libsForQt5.plasmatube
+- libsForQt5.tokodon
+- memento
+- minitube
+- mnemosyne
+- mnemosyne.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.doc
+- mpv-unwrapped.man
+- mpvScripts.acompressor
+- mpvScripts.autocrop
+- mpvScripts.autodeint
+- mpvScripts.autoload
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- python311Packages.flet
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python312Packages.flet
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- qimgv
+- radioboat
+- somafm-cli
+- spotube
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- supersonic
+- supersonic-wayland
+- svp
+- tomato-c
+- wtwitch
+- youtube-tui
+- ytfzf
+- ytui-music

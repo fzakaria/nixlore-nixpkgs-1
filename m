@@ -1,39 +1,62 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] beets-unstable: unstable-2024-03-16 -> 2.0.0-unstable-2024-05-25
-Date: Sat, 08 Jun 2024 18:22:42 +0000
-Message-ID: <318334.patch.5fb83c75ccd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] beetsPackages.alternatives: unstable-2021-02-01 -> 0.11.1
+Date: Sat, 08 Jun 2024 18:22:43 +0000
+Message-ID: <318334.patch.2f947fa39a94@nixpkgs.nixlore.dev>
 In-Reply-To: <318334@nixpkgs.nixlore.dev>
 References: <318334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318334/commits/5fb83c75ccd2fd820257336bfac9f1c548e3d486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318334/commits/2f947fa39a946250f17737b257126701c63f853f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to the correct format specified by pkgs/README.md
 ---
- pkgs/tools/audio/beets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../audio/beets/plugins/alternatives.nix      | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 833b071ba6e4..caa160cf1764 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -42,12 +42,12 @@ lib.makeExtensible (self: {
+diff --git a/pkgs/tools/audio/beets/plugins/alternatives.nix b/pkgs/tools/audio/beets/plugins/alternatives.nix
+index 95740e2d4e42..4b661d896ad6 100644
+--- a/pkgs/tools/audio/beets/plugins/alternatives.nix
++++ b/pkgs/tools/audio/beets/plugins/alternatives.nix
+@@ -2,26 +2,30 @@
  
-   beets-unstable = callPackage ./common.nix {
-     inherit python3Packages;
--    version = "unstable-2024-03-16";
-+    version = "2.0.0-unstable-2024-05-25";
-     src = fetchFromGitHub {
-       owner = "beetbox";
-       repo = "beets";
--      rev = "b09806e0df8f01b9155017d3693764ae7beedcd5";
--      hash = "sha256-jE6nZLOEFufqclT6p1zK7dW+vt69q2ulaRsUldL7cSQ=";
-+      rev = "2130404217684f22f36de00663428602b3f96d84";
-+      hash = "sha256-trqF6YVBcv+i5H4Ez3PKnRQ6mV2Ly/cw3UJC7pl19og=";
-     };
-     extraPatches = [
-       # Bash completion fix for Nix
+ python3Packages.buildPythonApplication rec {
+   pname = "beets-alternatives";
+-  version = "unstable-2021-02-01";
++  version = "0.11.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     repo = "beets-alternatives";
+     owner = "geigerzaehler";
+-    rev = "288299e3aa9a1602717b04c28696fce5ce4259bf";
+-    sha256 = "sha256-Xl7AHr33hXQqQDuFbWuj8HrIugeipJFPmvNXpCkU/mI=";
++    rev = "v${version}";
++    sha256 = "sha256-ORmF7YOQD4LvKiYo4Rzz+mzppOEvLics58aOK/IKcHc=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "addopts = --cov --cov-report=term --cov-report=html" ""
+-  '';
+-
+-  nativeBuildInputs = [ beets ];
++  nativeBuildInputs = [
++    beets
++    python3Packages.poetry-core
++  ];
+ 
+   nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
++    pytest-cov
+     mock
++    typeguard
+   ];
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
+ 
+   meta = with lib; {
+     description = "Beets plugin to manage external files";

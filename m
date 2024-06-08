@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 10.0.7 -> 10.0.8
-Date: Sat, 08 Jun 2024 22:21:51 +0000
-Message-ID: <318379.patch.5f43f4f78abb@nixpkgs.nixlore.dev>
-In-Reply-To: <318379@nixpkgs.nixlore.dev>
-References: <318379@nixpkgs.nixlore.dev>
+Subject: Re: MuseScore does not detect Muse Sounds Manager
+Date: Sat, 08 Jun 2024 22:27:11 +0000
+Message-ID: <318210.c2156209749@nixpkgs.nixlore.dev>
+In-Reply-To: <318210@nixpkgs.nixlore.dev>
+References: <318210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318379/commits/5f43f4f78abbcc0e928b361e10a783b9f53ad3df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318210#issuecomment-2156209749
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hey I'm sorry but I can't reproduce your issue. I Ran `nix run github:thilobillerbeck/muse-sounds-manager-nix` and downloaded an example font, and with both 4.3.0 and 4.3.1 I get:
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index bcb329c8eff8..ba5724d08064 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "10.0.7";
-+  version = "10.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8sC3v59ODNdR3W3spAJi5ZgcQirFVvC3RsfJz9QjRBg=";
-+    hash = "sha256-kfvAJT//ZjhjNhKNbaRGjiXO8fsaZZCVZ03BUdD6V6c=";
-   };
- 
--  vendorHash = "sha256-o/8TFAiee7ANSOFxTCFY9fDS4WOOO4IKQfjiMCXUf8w=";
-+  vendorHash = "sha256-URaU6gy+DOChdbuvUTIWY3cUQTVogD5gUH3p17xmXzE=";
- 
-   subPackages = [ "." ];
- 
+![image](https://github.com/NixOS/nixpkgs/assets/10998835/46ba8609-24a6-46e5-80cb-37d638bcc448)
+
+Before I downloaded the sound fonts I also had that button grayed out. Maybe you simply need to check again?

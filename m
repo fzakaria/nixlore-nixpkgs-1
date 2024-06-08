@@ -1,42 +1,92 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-capnet-assist: 2.4.4 -> 8.0.0
-Date: Sat, 08 Jun 2024 09:38:29 +0000
-Message-ID: <318230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-capnet-assist: 2.4.4 -> 8.0.0
+Date: Sat, 08 Jun 2024 09:38:30 +0000
+Message-ID: <318230.patch.0753d84aa25f@nixpkgs.nixlore.dev>
+In-Reply-To: <318230@nixpkgs.nixlore.dev>
+References: <318230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318230/commits/0753d84aa25f569297e8c50ecd9f3aff15f6e0c3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/capnet-assist/compare/2.4.4...8.0.0
-
-#312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/318230
-base-commit: 74cbe399ba225c00e049f732b1ad879914dffb0a
+ .../elementary-capnet-assist/default.nix      | 37 +++++++------------
+ 1 file changed, 14 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+index 18448fd0b4f0..443111347d5d 100644
+--- a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+@@ -4,54 +4,45 @@
+ , nix-update-script
+ , pkg-config
+ , meson
+-, python3
+ , ninja
+ , vala
+-, desktop-file-utils
+-, gtk3
+-, granite
++, gtk4
++, granite7
++, libadwaita
+ , libgee
+-, libhandy
+-, gcr
+-, webkitgtk_4_1
+-, wrapGAppsHook3
++, gcr_4
++, webkitgtk_6_0
++, wrapGAppsHook4
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-capnet-assist";
+-  version = "2.4.4";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "capnet-assist";
+     rev = version;
+-    sha256 = "sha256-vnFrGHt/rtrDmXokYRoebVpNLfkZPe5IShRsXCWWsXs=";
++    sha256 = "sha256-xYywiI8hFjS7ODEhLGVwrlAY8I0pvUHfg6UkDhUsglU=";
+   };
+ 
+   nativeBuildInputs = [
+-    desktop-file-utils
+     meson
+     ninja
+     pkg-config
+-    python3
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+-    gcr
+-    granite
+-    gtk3
++    gcr_4
++    granite7
++    gtk4
++    libadwaita
+     libgee
+-    libhandy
+-    webkitgtk_4_1
++    webkitgtk_6_0
+   ];
+ 
+-  postPatch = ''
+-    chmod +x meson/post_install.py
+-    patchShebangs meson/post_install.py
+-  '';
+-
+   passthru = {
+     updateScript = nix-update-script { };
+   };

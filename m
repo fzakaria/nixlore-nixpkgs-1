@@ -1,31 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2023.08.06-00.28.06 -> 2024.04.22-11.50.26
-Date: Fri, 07 Jun 2024 23:42:24 +0000
-Message-ID: <310027.rc1631781355@nixpkgs.nixlore.dev>
-In-Reply-To: <310027.patch.190c3792b9bd@nixpkgs.nixlore.dev>
-References: <310027@nixpkgs.nixlore.dev> <310027.patch.190c3792b9bd@nixpkgs.nixlore.dev>
+Subject: Re: nss-cacert fails to build with extra cert
+Date: Sat, 08 Jun 2024 17:59:02 +0000
+Message-ID: <309623.c2156122118@nixpkgs.nixlore.dev>
+In-Reply-To: <309623@nixpkgs.nixlore.dev>
+References: <309623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310027#discussion_r1631781355
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-2156122118
+X-GitHub-Login: SpriteOvO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-> @@ -12,26 +12,27 @@
-> [...]
->    extraNativeImageBuildArgs = [
->      "--no-fallback"
->      "--native-image-info"
-> +    "--features=clj_easy.graal_build_time.InitClojureClasses"
->    ];
->  
-> -  doCheck = true;
-> +  doCheck = false;
+Just a `security.pki.certificateFiles` should reproduce the problem.
 
-Is this still needed if you bump further? If not
-
-```suggestion
-  doCheck = false; # FIXME: re-enable
 ```
+  security.pki.certificateFiles = [
+    "/etc/nixos/secret/headscale/rootCA.crt"
+    "/etc/nixos/secret/headscale/cert.crt"
+  ];
+```
+
+Is there a temporary workaround for it? Due to this problem, I am now unable to upgrade a server that is running an older version of NixOS. :cry:

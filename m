@@ -1,16 +1,27 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bcachefs: skip loading key if we already have it
-Date: Sat, 08 Jun 2024 11:55:38 +0000
-Message-ID: <316695.c2156004750@nixpkgs.nixlore.dev>
-In-Reply-To: <316695@nixpkgs.nixlore.dev>
-References: <316695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poezio: 0.13.1 -> 0.14; add missing dependencies
+Date: Sat, 08 Jun 2024 12:23:12 +0000
+Message-ID: <316582.rc1632035538@nixpkgs.nixlore.dev>
+In-Reply-To: <316582.patch.ab44644f6d29@nixpkgs.nixlore.dev>
+References: <316582@nixpkgs.nixlore.dev> <316582.patch.ab44644f6d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316695#issuecomment-2156004750
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316582#discussion_r1632035538
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I plan to add something like `unlock --dry-run` or as a separate command when I convert the unlock subcommand to Rust.
-(It's not like I am a huge contributor though, just btw. But hoping I'll get to it soon.)
+> diff --git a/pkgs/applications/networking/instant-messengers/poezio/default.nix b/pkgs/applications/networking/instant-messengers/poezio/default.nix
+> @@ -1,27 +1,28 @@
+> [...]
+> +    repo = "poezio";
+> +    rev = "v${version}";
+> +    hash = "sha256-sk+8r+a0CcoB0RidqnE7hJUgt/xvN/MCJMkxiquvdJc=";
+>    };
+>  
+> -  nativeBuildInputs = [
+> +  build-system = [
+>      pkg-config
+
+I think pkg-config should stay in nativeBuildInputs but not sure

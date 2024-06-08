@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnss: init at 0-unstable-2024-03-17
-Date: Sat, 08 Jun 2024 01:38:48 +0000
-Message-ID: <286175.merged.1717810728@nixpkgs.nixlore.dev>
-In-Reply-To: <286175@nixpkgs.nixlore.dev>
-References: <286175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] abduco: add bug/feature patches, add mirror
+Date: Sat, 08 Jun 2024 16:18:25 +0000
+Message-ID: <286124.c2156092076@nixpkgs.nixlore.dev>
+In-Reply-To: <286124@nixpkgs.nixlore.dev>
+References: <286124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286175
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124#issuecomment-2156092076
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e273829b6bcbc0ad2bbcd5d978bb0a5197f5552e.
+That would reduce surprise by being more consistent, but what about when there is no `/run/user/$UID`? Just fall through to `$HOME`/`/tmp`?
+
+The wrapper script must only set `ABDUCO_SOCKET_DIR` if it was not already provided in the environment, otherwise there is no way to set a custom socket location.

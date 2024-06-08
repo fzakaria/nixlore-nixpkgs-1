@@ -1,26 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: `"${pkg}/bin/${pkg.meta.mainProgram}"` -> `"${lib.getExe pkg}"`
-Date: Sat, 08 Jun 2024 15:15:40 +0000
-Message-ID: <318290.rc1632059312@nixpkgs.nixlore.dev>
-In-Reply-To: <318290.r2105866788@nixpkgs.nixlore.dev>
-References: <318290@nixpkgs.nixlore.dev> <318290.r2105866788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.duecredit: 0.10.1 -> 0.10.2
+Date: Sat, 08 Jun 2024 15:18:13 +0000
+Message-ID: <318267.r2105867114@nixpkgs.nixlore.dev>
+In-Reply-To: <318267@nixpkgs.nixlore.dev>
+References: <318267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318290#discussion_r1632059312
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318267#pullrequestreview-2105867114
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aaxtomp3/default.nix b/pkgs/applications/audio/aaxtomp3/default.nix
-> @@ -45,7 +45,7 @@ resholve.mkDerivation rec {
->        "bin/aaxtomp3"
->        "bin/interactiveaaxtomp3"
->      ];
-> -    interpreter = "${bash}/bin/bash";
-> +    interpreter = "${lib.getExe bash}";
+Approved.
 
-```suggestion
-    interpreter = lib.getExe bash;
-```
-Are we going to do something about that, too or not?
+LGTM - according to the changelog the main change was removing `psychopy` from `duecredit[test]` which doesn't affect us.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

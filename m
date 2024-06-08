@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.52.1 -> 0.53.0
-Date: Sat, 08 Jun 2024 23:14:20 +0000
-Message-ID: <317873.merged.1717888460@nixpkgs.nixlore.dev>
-In-Reply-To: <317873@nixpkgs.nixlore.dev>
-References: <317873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Treewide cleanup meta description
+Date: Sat, 08 Jun 2024 23:14:44 +0000
+Message-ID: <317959.c2156221715@nixpkgs.nixlore.dev>
+In-Reply-To: <317959@nixpkgs.nixlore.dev>
+References: <317959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317873
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317959#issuecomment-2156221715
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f07f2b3c4ab2d0a7bbb2f5faa07cc625433a32e1.
+```
+      1 release-checks
+
+release-checks                                                                           /nix/store/5vmlq9q78vp9xlsvf58ncb4p82274wpx-nixpkgs-release-checks

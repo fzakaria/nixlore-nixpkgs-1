@@ -1,25 +1,159 @@
-From: "dianqk" <dianqk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: addressing a series of issues encountered while using Rust's self-contained `ld.lld`
-Date: Sat, 08 Jun 2024 14:41:23 +0000
-Message-ID: <314268.c2156061314@nixpkgs.nixlore.dev>
-In-Reply-To: <314268@nixpkgs.nixlore.dev>
-References: <314268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew110: fix cross compiling
+Date: Sat, 08 Jun 2024 18:00:38 +0000
+Message-ID: <314452.c2156122557@nixpkgs.nixlore.dev>
+In-Reply-To: <314452@nixpkgs.nixlore.dev>
+References: <314452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#issuecomment-2156061314
-X-GitHub-Login: dianqk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314452#issuecomment-2156122557
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we use nix-ld instead of patchelf in rustup for this? 
+Result of `nixpkgs-review pr 314452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think we should remain the behavior of rustc itself. `rust-lld` might perform some proprietary operations, and silently replacing it could cause issues. Additionally, `rustc` offers the option to use an external `ld`.
+  3 packages marked as broken and skipped:
 
-> I've seen some people (from nixos_zhcn) complaining about rustup's toolchains break constantly on each system updates, possibly because it's not added to GC roots?
+- fspy
+- golden-cheetah-bin
+- itch
 
-I think we could add a sub-command like `rustup repatch`.
+  1 package blacklisted:
 
-> I'm not sure if this PR is a good place to discuss it, but this PR does make patchelf in rustup more and more complicated.
+- appimage-run-tests
 
-I don't have any good ideas here.
+  1 package failed to build:
+
+- badlion-client
+
+  125 packages built:
+
+- Sylk
+- altair
+- alvr
+- anki-bin
+- anytype
+- appimage-run
+- arduino-ide
+- bazecor
+- beekeeper-studio
+- beeper
+- betterdiscord-installer
+- bino3d
+- bloomrpc
+- bootstrap-studio
+- buttercup-desktop
+- caido
+- caprine-bin
+- chrysalis
+- cider
+- clockify
+- codux
+- cozy-drive
+- crypto-org-wallet
+- davinci-resolve
+- davinci-resolve-studio
+- deskreen
+- devdocs-desktop
+- electron-mail
+- electronplayer
+- fflogs
+- firefly-desktop
+- flexoptix-app
+- fluent-reader
+- framesh
+- game-rs
+- glew110
+- glew110.dev
+- hamsket
+- hifile
+- hoppscotch
+- httpie-desktop
+- immersed-vr
+- insomnia
+- irccloud
+- jan
+- jbrowse
+- jetbrains-toolbox
+- joplin-desktop
+- kchat
+- keet
+- kmeet
+- kodiPackages.steam-launcher
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- listen1
+- lmstudio
+- losslesscut-bin
+- lunar-client
+- lunatask
+- lutris
+- marktext
+- mathpix-snipping-tool
+- mendeley
+- minigalaxy
+- minigalaxy.dist
+- miru
+- mobilecoin-wallet
+- mockoon
+- molotov
+- motrix
+- mqttx
+- museeks
+- mycrypto
+- neo4j-desktop
+- nosql-workbench
+- notable
+- notesnook
+- notion-app-enhanced
+- nuclear
+- openlens
+- osu-lazer-bin
+- p3x-onenote
+- parsify
+- playonlinux
+- plexamp
+- polypane
+- protontricks
+- protontricks.dist
+- protonup-qt
+- pureref
+- rambox
+- raven-reader
+- remnote
+- requestly
+- saleae-logic-2
+- session-desktop
+- simplex-chat-desktop
+- sonixd
+- spacedrive
+- ssb-patchwork
+- station
+- steam (steamPackages.steam-fhsenv)
+- steam-rom-manager
+- steam-run
+- steam-small (steamPackages.steam-fhsenv-small)
+- steam-tui
+- steamPackages.steam-fhsenv-without-steam
+- steamcmd (steamPackages.steamcmd)
+- timeular
+- todoist-electron
+- trezor-suite
+- tusk
+- tutanota-desktop
+- upscayl
+- via
+- vial
+- wootility
+- wowup-cf
+- xivlauncher
+- xlights
+- zecwallet-lite
+- zettlr
+- zulip
+
+Only failure is an unrelated hash mismatch.

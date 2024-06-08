@@ -1,27 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dianqk" <dianqk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustup: addressing a series of issues encountered while using Rust's self-contained `ld.lld`
-Date: Sat, 08 Jun 2024 09:17:57 +0000
-Message-ID: <314268.rc1631988879@nixpkgs.nixlore.dev>
-In-Reply-To: <314268.patch.198d71292ffa@nixpkgs.nixlore.dev>
-References: <314268@nixpkgs.nixlore.dev> <314268.patch.198d71292ffa@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 10:27:02 +0000
+Message-ID: <314268.c2155979490@nixpkgs.nixlore.dev>
+In-Reply-To: <314268@nixpkgs.nixlore.dev>
+References: <314268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#discussion_r1631988879
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#issuecomment-2155979490
+X-GitHub-Login: dianqk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-> @@ -48,7 +48,12 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +    (runCommand "0001-dynamically-patchelf-binaries.patch"
-> +      {
-> +        CC = stdenv.cc;
-> +        patchelf = patchelf;
-> +        libPath = "${libPath}";
-> +      } ''
->        export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
->        substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
+> So far the 32-bit headers still seem to be corrupted:
+> 
+> ```
+> % file ./rustc
+> ./rustc: ELF 32-bit LSB pie executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+> % ./rustc
+> zsh: accessing a corrupted shared library: ./rustc
+> ```
+> 
+> I now actually doubt, this ever worked because we are trying to use the 64-bit link-loader for a 32-bit executable.
 
-I think 32-bit support never properly worked here, I would leave it to you, if you want to fix this in this pull request or later.
+Is `rustup` used to install `rustc` on the i686 platform? It is not common practice to use `rustup` on the x86-64 platform to install the i686 toolchain. I think we only need to ensure that `rustup` on i686 can successfully install and run rustc.

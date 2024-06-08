@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hterm: init at 0.8.9
-Date: Sat, 08 Jun 2024 11:49:55 +0000
-Message-ID: <315966.r2105836252@nixpkgs.nixlore.dev>
-In-Reply-To: <315966@nixpkgs.nixlore.dev>
-References: <315966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oras: 1.1.0 -> 1.2.0
+Date: Sat, 08 Jun 2024 14:05:20 +0000
+Message-ID: <315911.merged.1717855520@nixpkgs.nixlore.dev>
+In-Reply-To: <315911@nixpkgs.nixlore.dev>
+References: <315911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315966#pullrequestreview-2105836252
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315911
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into master as 3a6a7c08b69338664f2bbc2e23c199284da527ba.

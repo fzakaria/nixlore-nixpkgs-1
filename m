@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/amdvlk: init module
-Date: Sat, 08 Jun 2024 19:37:57 +0000
-Message-ID: <318175.rc1632097168@nixpkgs.nixlore.dev>
-In-Reply-To: <318175.rc1632091264@nixpkgs.nixlore.dev>
-References: <318175@nixpkgs.nixlore.dev> <318175.rc1632091264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialindex: 1.9.3 -> 2.0.0
+Date: Sat, 08 Jun 2024 19:40:00 +0000
+Message-ID: <318245.rc1632097435@nixpkgs.nixlore.dev>
+In-Reply-To: <318245.rc1632038323@nixpkgs.nixlore.dev>
+References: <318245@nixpkgs.nixlore.dev> <318245.rc1632038323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175#discussion_r1632097168
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318245#discussion_r1632097435
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/amdvlk.nix b/nixos/modules/services/hardware/amdvlk.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/development/libraries/libspatialindex/default.nix b/pkgs/development/libraries/libspatialindex/default.nix
+> @@ -1,29 +1,20 @@
 > [...]
-> +        driSupport = lib.mkDefault true;
-> +        extraPackages = [ cfg.package ];
-> +      }
-> +      (lib.mkIf cfg.support32Bit.enable {
-> +        driSupport32Bit = lib.mkDefault true;
-> +        extraPackages32 = [ cfg.support32Bit.package ];
-> +      })
-> +    ];
+> -    })
+> -  ];
+> -
+>    nativeBuildInputs = [ cmake ];
+>  
+>    cmakeFlags = [
+> -    "-DSIDX_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+> +    "-DBUILD_TESTING=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
 
-Done in https://github.com/NixOS/nixpkgs/pull/318175/commits/52e48f6f78cd1c3c5216caac8e58471b2303f213
+Thanks, fixed now.

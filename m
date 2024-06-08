@@ -1,40 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python311Packages.mediapy: 1.2.1 -> 1.2.2
-Date: Sat, 08 Jun 2024 11:13:41 +0000
-Message-ID: <318251.patch.164f03d97108@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python311Packages.nbdev: 2.3.23 -> 2.3.25
+Date: Sat, 08 Jun 2024 11:13:42 +0000
+Message-ID: <318251.patch.ce313f16f1cb@nixpkgs.nixlore.dev>
 In-Reply-To: <318251@nixpkgs.nixlore.dev>
 References: <318251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318251/commits/164f03d97108aec32ffd1988f636351f61239e5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318251/commits/ce313f16f1cb1e0a3f382fe838ed60a24870ce26
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/google/mediapy/releases/tag/v1.2.2
+Changelog: https://github.com/fastai/nbdev/blob/2.3.25/CHANGELOG.md
 ---
- pkgs/development/python-modules/mediapy/default.nix | 4 ++--
+ pkgs/development/python-modules/nbdev/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mediapy/default.nix b/pkgs/development/python-modules/mediapy/default.nix
-index 190685726135..971fc02dda00 100644
---- a/pkgs/development/python-modules/mediapy/default.nix
-+++ b/pkgs/development/python-modules/mediapy/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
+index cd97c4b5380e..e46087b9e524 100644
+--- a/pkgs/development/python-modules/nbdev/default.nix
++++ b/pkgs/development/python-modules/nbdev/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "mediapy";
--  version = "1.2.1";
-+  version = "1.2.2";
+   pname = "nbdev";
+-  version = "2.3.23";
++  version = "2.3.25";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-jINA5J69gPywaVGcOOIrgVwlss4nF4I6qk2W34blxK4=";
-+    hash = "sha256-QtmhqpPBg1ULgk27Tw3l2mGqXITbjwHwY6zR8juQ7wo=";
+-    hash = "sha256-+HbGHyJ2TX6qnBBPNivFVklrf+Ma2QM3u/2a67NxfIs=";
++    hash = "sha256-MntVdZ6LazdFCm+h5FaTxvzEwCtoJjrW/EJPTt2fdnU=";
    };
  
-   nativeBuildInputs = [ flit-core ];
+   nativeBuildInputs = [ pythonRelaxDepsHook ];

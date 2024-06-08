@@ -1,17 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "hbjydev" <hbjydev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-alerts: migrate to buildGoModule
-Date: Sat, 08 Jun 2024 17:47:37 +0000
-Message-ID: <318257.c2156118849@nixpkgs.nixlore.dev>
-In-Reply-To: <318257@nixpkgs.nixlore.dev>
-References: <318257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
+Date: Sat, 08 Jun 2024 17:48:43 +0000
+Message-ID: <318306.rc1632080813@nixpkgs.nixlore.dev>
+In-Reply-To: <318306.r2105895795@nixpkgs.nixlore.dev>
+References: <318306@nixpkgs.nixlore.dev> <318306.r2105895795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318257#issuecomment-2156118849
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#discussion_r1632080813
+X-GitHub-Login: hbjydev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not quite sure if we shouldn't just remove the package tbh. It nor it's forks hadn't seen updates in like 4 years. There aren't even issues in the last 2 years, so i guess the project can be considered pretty dead.
+> diff --git a/nixos/modules/services/monitoring/grafana-alloy.nix b/nixos/modules/services/monitoring/grafana-alloy.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  options.services.grafana-alloy = {
+> +    enable = mkEnableOption "grafana-alloy";
+> +
+> +    package = mkPackageOption pkgs "grafana-alloy" { };
+> +
+> +    configPath = mkOption {
+> +      type = lib.types.path;
+> +      default = "/etc/grafana-alloy";
 
-Fine for me, too. Let's give @nh2 as package maintainer some time to react.
+This should probably be /etc/alloy to keep in line with upstream packaging. Or specifically /etc/alloy/config.alloy

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dillo: 3.1.0 -> 3.1.1
-Date: Sat, 08 Jun 2024 14:35:08 +0000
-Message-ID: <318271.c2156059345@nixpkgs.nixlore.dev>
-In-Reply-To: <318271@nixpkgs.nixlore.dev>
-References: <318271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-ctranslate2: support speaker diarization
+Date: Sat, 08 Jun 2024 14:35:31 +0000
+Message-ID: <318240.r2105862046@nixpkgs.nixlore.dev>
+In-Reply-To: <318240@nixpkgs.nixlore.dev>
+References: <318240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318271#issuecomment-2156059345
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318240#pullrequestreview-2105862046
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>

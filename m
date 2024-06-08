@@ -1,17 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] castxml: unbreak binary by adding llvm to buildInputs
-Date: Sat, 08 Jun 2024 17:54:58 +0000
-Message-ID: <318140.r2105896356@nixpkgs.nixlore.dev>
-In-Reply-To: <318140@nixpkgs.nixlore.dev>
-References: <318140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-ai: init at 2024-06-02
+Date: Sat, 08 Jun 2024 17:56:59 +0000
+Message-ID: <318329.c2156121434@nixpkgs.nixlore.dev>
+In-Reply-To: <318329@nixpkgs.nixlore.dev>
+References: <318329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318140#pullrequestreview-2105896356
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318329#issuecomment-2156121434
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 318329` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+  1 package built:
+
+- vimPlugins.cmp-ai

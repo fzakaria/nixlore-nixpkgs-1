@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to start GNOME Shell on X11 (crash)
-Date: Sat, 08 Jun 2024 10:18:29 +0000
-Message-ID: <317886.c2155975091@nixpkgs.nixlore.dev>
-In-Reply-To: <317886@nixpkgs.nixlore.dev>
-References: <317886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.67 -> 1.11.68
+Date: Sat, 08 Jun 2024 10:25:45 +0000
+Message-ID: <317579.r2105826756@nixpkgs.nixlore.dev>
+In-Reply-To: <317579@nixpkgs.nixlore.dev>
+References: <317579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317886#issuecomment-2155975091
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317579#pullrequestreview-2105826756
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that NixOS or home-manager option? **Edit:** looks like HM:
+Approved.
 
-https://github.com/catppuccin/nix/blob/0cdfa29b902976fc2941468d326325d24e148437/modules/home-manager/gtk.nix#L77-L85
+Working fine on x86_64-linux on wayland, thanks!
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

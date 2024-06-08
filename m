@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] flyctl: 0.2.55 -> 0.2.58
-Date: Sat, 08 Jun 2024 20:37:00 +0000
-Message-ID: <318114.merged.1717879020@nixpkgs.nixlore.dev>
-In-Reply-To: <318114@nixpkgs.nixlore.dev>
-References: <318114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_reaction:_1.3.1_=E2=86=92_1.4.1?=
+Date: Sat, 08 Jun 2024 20:37:36 +0000
+Message-ID: <318361.c2156175153@nixpkgs.nixlore.dev>
+In-Reply-To: <318361@nixpkgs.nixlore.dev>
+References: <318361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318114
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318361#issuecomment-2156175153
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ba9f6922540b86a051d0f41ef44380bd1805fff6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4057

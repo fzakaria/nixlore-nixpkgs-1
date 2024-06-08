@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iroh: 0.17.0 -> 0.18.0
-Date: Sat, 08 Jun 2024 01:26:57 +0000
-Message-ID: <318150.patch.c856eeeae63f@nixpkgs.nixlore.dev>
-In-Reply-To: <318150@nixpkgs.nixlore.dev>
-References: <318150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gnomeExtensions.easyScreenCast_1.7.1_=E2=86=92_?= =?utf-8?q?1.9.0?=
+Date: Sat, 08 Jun 2024 01:27:48 +0000
+Message-ID: <318151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318150/commits/c856eeeae63f287a26dce2b6040c5869859d4de8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318151
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/iroh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: gnome-shell-extension-EasyScreenCast
+- Latest released version: 1.9.0
 
-diff --git a/pkgs/applications/networking/iroh/default.nix b/pkgs/applications/networking/iroh/default.nix
-index 263d5e3342e8..0c42af18dd58 100644
---- a/pkgs/applications/networking/iroh/default.nix
-+++ b/pkgs/applications/networking/iroh/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "iroh";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "n0-computer";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-CemVlw0S4UmKFopWSh1Hv2znMRN3guIBx303esK/gLw=";
-+    hash = "sha256-feH+H/TjZEYVyw4JnIdOkptQ/J0vASouyE7Ctsg0BvE=";
-   };
- 
--  cargoHash = "sha256-LgA6gdBRLsow98nv9A5rYb/v/FGzu/LPQwftyeuKHk4=";
-+  cargoHash = "sha256-tyFuzNkorFvFJ7BMNo2Z+M3EZNniDLKa7cK3UmlEjxg=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (
-     with darwin.apple_sdk.frameworks; [
+- Current version on the unstable channel: 1.7.1
+- Current version on the stable/release channel: 1.7.1
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+The latest version installed from extensions.gnome.org is usable on NixOS. Hopefully it can be unbroken in nixpkgs.
+
+**Notify maintainers**
+
+@doronbehar
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318151

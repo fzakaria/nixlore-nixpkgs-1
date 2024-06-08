@@ -1,25 +1,28 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustup: addressing a series of issues encountered while using Rust's self-contained `ld.lld`
-Date: Sat, 08 Jun 2024 09:03:27 +0000
-Message-ID: <314268.c2155883098@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 09:08:23 +0000
+Message-ID: <314268.c2155885029@nixpkgs.nixlore.dev>
 In-Reply-To: <314268@nixpkgs.nixlore.dev>
 References: <314268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#issuecomment-2155883098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314268#issuecomment-2155885029
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far the 32-bit headers still seem to be corrupted:
-
+What seems to work is `rustup target add i686-unknown-linux-gnu` as opposed to a 32-bit rustc.
 ```
-% file ./rustc
-./rustc: ELF 32-bit LSB pie executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
-% ./rustc
-zsh: accessing a corrupted shared library: ./rustc
-
+with import <nixpkgs> {};
+pkgsi686Linux.stdenv.mkDerivation {
+  name = "hello";
+}
 ```
+```
+% file ./target/i686-unknown-linux-gnu/debug/testlld
+./target/i686-unknown-linux-gnu/debug/testlld: ELF 32-bit LSB pie executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /nix/store/756q2acnjgi6ym709gw1f3jp0ciqwib1-glibc-2.39-52/lib/ld-linux.so.2, for GNU/Linux 3.10.0, with debug_info, not stripped
 
-I now actually doubt, this ever worked because we are trying to use the 64-bit link-loader for a 32-bit executable.
+%  ./target/i686-unknown-linux-gnu/debug/testlld
+1 2 3 4 5 6
+```

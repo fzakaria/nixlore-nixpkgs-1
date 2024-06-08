@@ -1,40 +1,54 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xfce.xfce4-sensors-plugin: Fixups for libXNVCtrl meta changes
-Date: Sat, 08 Jun 2024 16:10:24 +0000
-Message-ID: <318310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia-x11: Fix libXNVCtrl license
+Date: Sat, 08 Jun 2024 16:10:25 +0000
+Message-ID: <318310.patch.1d68a6ff89db@nixpkgs.nixlore.dev>
+In-Reply-To: <318310@nixpkgs.nixlore.dev>
+References: <318310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318310/commits/1d68a6ff89dbdb0e5e6b1cd98b148122cf861bd1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/317187#issuecomment-2156001250
+Assuming neither libXNVCtrl nor its dependencies are nonfree
+we can have this built on Hydra.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also libXNVCtrl does not provide the mainProgram.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/318310
-base-commit: 850535d332ec6cea374de00be4c06132467b8d6d
+ pkgs/os-specific/linux/nvidia-x11/settings.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+index 6db6644d88fe..a26acd144125 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+@@ -32,9 +32,7 @@ let
+ 
+   meta = with lib; {
+     homepage = "https://www.nvidia.com/object/unix.html";
+-    license = licenses.unfreeRedistributable;
+     platforms = nvidia_x11.meta.platforms;
+-    mainProgram = "nvidia-settings";
+     maintainers = with maintainers; [ abbradar aidalgol ];
+   };
+ 
+@@ -73,6 +71,8 @@ let
+ 
+     meta = meta // {
+       description = "NVIDIA NV-CONTROL X extension";
++      # https://github.com/NVIDIA/nvidia-settings/commit/edcf9edad9f52f9b10e63d4480bbe88b22dde884
++      license = lib.licenses.mit;
+     };
+   };
+ 
+@@ -154,5 +154,8 @@ stdenv.mkDerivation {
+ 
+   meta = meta // {
+     description = "Settings application for NVIDIA graphics cards";
++    # nvml.h is licensed as part of the cuda developer license.
++    license = lib.licenses.unfreeRedistributable;
++    mainProgram = "nvidia-settings";
+   };
+ }

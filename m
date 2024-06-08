@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.12.0-unstable-2024-05-27 -> 0.12.0-unstable-2024-06-05
-Date: Sat, 08 Jun 2024 04:37:11 +0000
-Message-ID: <318176.patch.399dc939cb8b@nixpkgs.nixlore.dev>
-In-Reply-To: <318176@nixpkgs.nixlore.dev>
-References: <318176@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_monado_2024-01-02_=E2=86=92_2024-06-07?=
+Date: Sat, 08 Jun 2024 04:37:43 +0000
+Message-ID: <318177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318176/commits/399dc939cb8b78f73ec22f16ba853630d8b48b64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318177
+X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: monado
+- Latest released version: 2024-06-07 (24.0.0)
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 7e98146e924a..97c588025cfa 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.12.0-unstable-2024-05-27";
-+  version = "0.12.0-unstable-2024-06-05";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "6cd174208bd9bbd51dc0d519a26661fb926d038a";
--    sha256 = "sha256-mIBJtrkh+SIGx9s+ZyUcn0343HEkGN8i0N/Ap/AETVs=";
-+    rev = "49c0ad6369670da574f550aa878ce9f6e1899e74";
-+    sha256 = "sha256-9kzOIv5FS0+FqgrMD2rtWoX1ZbidOfrh6pOalru8HWo=";
-   };
- 
-   sourceRoot = "${src.name}/klippy";
+- Current version on the unstable channel: 2024-01-02
+- Current version on the stable/release channel: 2024-01-02
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@Scrumplex
+@expipiplus1
+@prusnak
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318177

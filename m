@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.6.8 -> 1.6.9
-Date: Sat, 08 Jun 2024 12:45:19 +0000
-Message-ID: <318269.patch.8a60bc9b7056@nixpkgs.nixlore.dev>
-In-Reply-To: <318269@nixpkgs.nixlore.dev>
-References: <318269@nixpkgs.nixlore.dev>
+Subject: Re: Deprecation of `buildGoPackage`
+Date: Sat, 08 Jun 2024 12:48:15 +0000
+Message-ID: <318069.c2156025238@nixpkgs.nixlore.dev>
+In-Reply-To: <318069@nixpkgs.nixlore.dev>
+References: <318069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318269/commits/8a60bc9b70569999ef4f17f687551c9567bf4413
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318069#issuecomment-2156025238
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 7391ea07d061..0fa9390bb616 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.6.8";
-+  version = "1.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-VCAoY5bn5hsO+hkPtphDB0keFVsrowtFHivrpnTIcNo=";
-+    hash = "sha256-gByMCbh/RswZFrGY176PcZbBeHRsD0mv8Om4xQ/1wTo=";
-   };
- 
--  cargoHash = "sha256-OQ7l7lqDISH21eZ5JGLdE8+cysptVTv5+EZ3PkMs9vg=";
-+  cargoHash = "sha256-GPDDKFM2dxsjQcrNK7y2lydnqGnFBUMcDJZ420jmzlo=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Sorry, I'm fine with migrating if we keep the packages we have, I just don't want to see packages declared unmaintained and removed because of changes in packaging practices.

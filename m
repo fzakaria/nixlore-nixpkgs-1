@@ -1,28 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code2prompt: init at 1.1.0
-Date: Sat, 08 Jun 2024 13:43:49 +0000
-Message-ID: <318243.c2156042489@nixpkgs.nixlore.dev>
-In-Reply-To: <318243@nixpkgs.nixlore.dev>
-References: <318243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.35 -> 0.2.36
+Date: Sat, 08 Jun 2024 13:44:54 +0000
+Message-ID: <318143.merged.1717854294@nixpkgs.nixlore.dev>
+In-Reply-To: <318143@nixpkgs.nixlore.dev>
+References: <318143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318243#issuecomment-2156042489
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318143
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@heisfer with these changes it builds on `aarch64-darwin`:
-
-```
- nativeBuildInputs = [ pkg-config ];
-
-  buildInputs = 
-  [ openssl ] 
-  ++ lib.optionals stdenv.isDarwin [
-    darwin.apple_sdk_11_0.frameworks.Security
-    darwin.apple_sdk_11_0.frameworks.AppKit
-  ];
-  ```
-  
-Both `pkg-config` and `openssl` are needed by Darwin to have a successful build
+Merged into master as 1999c7106f38398f358eaf38ffb7357605173a2c.

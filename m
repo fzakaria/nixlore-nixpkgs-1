@@ -1,50 +1,29 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-surfboard-exporter: migrate to buildGoModule
-Date: Sat, 08 Jun 2024 12:39:16 +0000
-Message-ID: <318268.patch.7072207806bc@nixpkgs.nixlore.dev>
-In-Reply-To: <318268@nixpkgs.nixlore.dev>
-References: <318268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialindex: 1.9.3 -> 2.0.0
+Date: Sat, 08 Jun 2024 12:43:41 +0000
+Message-ID: <318245.rc1632038323@nixpkgs.nixlore.dev>
+In-Reply-To: <318245.patch.9bea4168bc46@nixpkgs.nixlore.dev>
+References: <318245@nixpkgs.nixlore.dev> <318245.patch.9bea4168bc46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318268/commits/7072207806bc46b122f4c95a105bd9c886dd395f
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318245#discussion_r1632038323
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- .../monitoring/prometheus/surfboard-exporter.nix     | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/libraries/libspatialindex/default.nix b/pkgs/development/libraries/libspatialindex/default.nix
+> @@ -1,29 +1,20 @@
+> [...]
+> -    })
+> -  ];
+> -
+>    nativeBuildInputs = [ cmake ];
+>  
+>    cmakeFlags = [
+> -    "-DSIDX_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+> +    "-DBUILD_TESTING=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
 
-diff --git a/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix b/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
-index d3365fc92bf4..1f215b4ffdc6 100644
---- a/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
-@@ -1,11 +1,9 @@
--{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "surfboard_exporter";
-   version = "2.0.0";
- 
--  goPackagePath = "github.com/ipstatic/surfboard_exporter";
--
-   src = fetchFromGitHub {
-     rev = version;
-     owner = "ipstatic";
-@@ -13,6 +11,12 @@ buildGoPackage rec {
-     sha256 = "11qms26648nwlwslnaflinxcr5rnp55s908rm1qpnbz0jnxf5ipw";
-   };
- 
-+  postPatch = ''
-+    go mod init github.com/ipstatic/surfboard_exporter
-+  '';
-+
-+  vendorHash = null;
-+
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) surfboard; };
- 
-   meta = with lib; {
+```suggestion
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
+```

@@ -1,27 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexxy: init at 0-unstable-2024-02-24
-Date: Sat, 08 Jun 2024 10:08:16 +0000
-Message-ID: <318012.rc1632016836@nixpkgs.nixlore.dev>
-In-Reply-To: <318012.rc1632002508@nixpkgs.nixlore.dev>
-References: <318012@nixpkgs.nixlore.dev> <318012.rc1632002508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.9.3.7 -> 0.9.3.9
+Date: Sat, 08 Jun 2024 10:09:46 +0000
+Message-ID: <317991.c2155960004@nixpkgs.nixlore.dev>
+In-Reply-To: <317991@nixpkgs.nixlore.dev>
+References: <317991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318012#discussion_r1632016836
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317991#issuecomment-2155960004
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hexxy/package.nix b/pkgs/by-name/he/hexxy/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  vendorHash = "sha256-qkBpSVLWZPRgS9bqOVUWHpyj8z/nheQJON3vJOwPUj4=";
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-OK fair enough. I was not understanding your comment, mentioning another potential failing solution that would not help. But OK never mind.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-317991-to-release-23.11 origin/release-23.11
+cd .worktree/backport-317991-to-release-23.11
+git switch --create backport-317991-to-release-23.11
+git cherry-pick -x 3b53fac0206781580718215362ebf045dde4d709
+```

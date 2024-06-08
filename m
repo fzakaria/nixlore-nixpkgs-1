@@ -1,56 +1,67 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libspatialindex: 1.9.3 -> 2.0.0
-Date: Sat, 08 Jun 2024 10:27:40 +0000
-Message-ID: <318245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libspatialindex: 1.9.3 -> 2.0.0
+Date: Sat, 08 Jun 2024 10:27:41 +0000
+Message-ID: <318245.patch.9bea4168bc46@nixpkgs.nixlore.dev>
+In-Reply-To: <318245@nixpkgs.nixlore.dev>
+References: <318245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318245/commits/9bea4168bc46e1ebff1fdb7959f74b1f0f2453cb
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update libspatialindex to the latest major version.
-
-There are no significant major enhancements or refactorings that should change
-any behaviors. It had been a long time (almost 5 years!) since a release and
-2.0.0 was the next version number...
-
-Release notes:
-https://github.com/libspatialindex/libspatialindex/releases/tag/2.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libspatialindex/default.nix     | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318245
-base-commit: 3563397b2f10ffa1891e1a6ce99d13d960d73acd
+diff --git a/pkgs/development/libraries/libspatialindex/default.nix b/pkgs/development/libraries/libspatialindex/default.nix
+index e1f93c822471..0f9d958ab8c9 100644
+--- a/pkgs/development/libraries/libspatialindex/default.nix
++++ b/pkgs/development/libraries/libspatialindex/default.nix
+@@ -1,29 +1,32 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libspatialindex";
+-  version = "1.9.3";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libspatialindex";
+     repo = "libspatialindex";
+     rev = finalAttrs.version;
+-    hash = "sha256-zsvS0IkCXyuNLCQpccKdAsFKoq0l+y66ifXlTHLNTkc=";
++    hash = "sha256-hZyAXz1ddRStjZeqDf4lYkV/g0JLqLy7+GrSUh75k20=";
+   };
+ 
+-  patches = [
+-    # Allow building static libs
+-    (fetchpatch {
+-      name = "fix-static-lib-build.patch";
+-      url = "https://github.com/libspatialindex/libspatialindex/commit/caee28d84685071da3ff3a4ea57ff0b6ae64fc87.patch";
+-      hash = "sha256-nvTW/t9tw1ZLeycJY8nj7rQgZogxQb765Ca2b9NDvRo=";
+-    })
+-  ];
++  postPatch = ''
++    patchShebangs test/
++  '';
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+-    "-DSIDX_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
++
++    # The cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR
++    # correctly (setting it to an absolute path causes include files to go to
++    # $out/$out/include,  because the absolute path is interpreted with root
++    # at $out).
++    # See: https://github.com/NixOS/nixpkgs/issues/144170
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
+   ];
+ 
+   doCheck = true;

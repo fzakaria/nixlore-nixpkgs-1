@@ -1,15 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchWithRocm: mark as broken
-Date: Sat, 08 Jun 2024 18:36:33 +0000
-Message-ID: <318338.c2156134089@nixpkgs.nixlore.dev>
-In-Reply-To: <318338@nixpkgs.nixlore.dev>
-References: <318338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morphosis: init at 1.3
+Date: Sat, 08 Jun 2024 18:46:48 +0000
+Message-ID: <318199.rc1632089202@nixpkgs.nixlore.dev>
+In-Reply-To: <318199.patch.d97160f3acba@nixpkgs.nixlore.dev>
+References: <318199@nixpkgs.nixlore.dev> <318199.patch.d97160f3acba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318338#issuecomment-2156134089
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318199#discussion_r1632089202
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318338` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/mo/morphosis/package.nix b/pkgs/by-name/mo/morphosis/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    appstream
+> +    blueprint-compiler
+> +    desktop-file-utils
+> +    gobject-introspection
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    wrapGAppsHook
+
+```suggestion
+    wrapGAppsHook4
+```

@@ -1,28 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wondershaper: init at unstable-2021-10-15
-Date: Sat, 08 Jun 2024 01:53:32 +0000
-Message-ID: <289389.rc1631815315@nixpkgs.nixlore.dev>
-In-Reply-To: <289389.patch.235896fe6b9f@nixpkgs.nixlore.dev>
-References: <289389@nixpkgs.nixlore.dev> <289389.patch.235896fe6b9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalamine: init at 0.22
+Date: Sat, 08 Jun 2024 13:34:06 +0000
+Message-ID: <289359.c2156039309@nixpkgs.nixlore.dev>
+In-Reply-To: <289359@nixpkgs.nixlore.dev>
+References: <289359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289389#discussion_r1631815315
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289359#issuecomment-2156039309
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wondershaper/package.nix b/pkgs/by-name/wo/wondershaper/package.nix
-> @@ -0,0 +1,31 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "wondershaper";
-> +  version = "unstable-2021-10-15";
+Result of `nixpkgs-review pr 289359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  version = "1.4.1-unstable-2021-10-15";
-```
+  2 packages built:
+
+- kalamine
+- kalamine.dist

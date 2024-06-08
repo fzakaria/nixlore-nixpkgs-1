@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi8: 8.1.127 -> 8.2.93
-Date: Sat, 08 Jun 2024 20:36:02 +0000
-Message-ID: <317620.merged.1717878962@nixpkgs.nixlore.dev>
-In-Reply-To: <317620@nixpkgs.nixlore.dev>
-References: <317620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: 6.18.14 -> 6.19.00
+Date: Sat, 08 Jun 2024 20:36:46 +0000
+Message-ID: <317643.c2156174970@nixpkgs.nixlore.dev>
+In-Reply-To: <317643@nixpkgs.nixlore.dev>
+References: <317643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317620
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317643#issuecomment-2156174970
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80d23384b50c8bd8a1562f0fe60585d42ebc9872.
+Result of `nixpkgs-review pr 317643` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- getmail6
+- getmail6.dist

@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tippecanoe: 2.53.0 -> 2.55.0
-Date: Sat, 08 Jun 2024 09:41:23 +0000
-Message-ID: <318162.merged.1717839683@nixpkgs.nixlore.dev>
-In-Reply-To: <318162@nixpkgs.nixlore.dev>
-References: <318162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python313: 3.13.0b1 -> 3.13.0b2
+Date: Sat, 08 Jun 2024 09:41:25 +0000
+Message-ID: <318232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318162
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318232
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f3a01219b4a1b6ee63039a3aa63948fbf37c0dd.
+Bot-based backport to `release-23.11`, triggered by a label in #317920.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318232
+base-commit: 36ec65487951b77e68af78a7e3be31b30c896d3b

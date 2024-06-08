@@ -1,20 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {maa-assistant-arknights, maa-cli}: support darwin
-Date: Sat, 08 Jun 2024 21:39:59 +0000
-Message-ID: <316830.c2156194798@nixpkgs.nixlore.dev>
-In-Reply-To: <316830@nixpkgs.nixlore.dev>
-References: <316830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
+Date: Sat, 08 Jun 2024 22:44:45 +0000
+Message-ID: <316731.rc1632126142@nixpkgs.nixlore.dev>
+In-Reply-To: <316731.patch.38649d653654@nixpkgs.nixlore.dev>
+References: <316731@nixpkgs.nixlore.dev> <316731.patch.38649d653654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316830#issuecomment-2156194798
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#discussion_r1632126142
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316830` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/nu/nuv/package.nix b/pkgs/by-name/nu/nuv/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +let
+> +  branch = "3.0.0";
+> +  version = "3.0.1-beta.2405292059";
+> +in
+> +buildGoModule rec {
+> +  inherit branch version;
+> +
+> +  pname = "nuv";
 
-  2 packages built:
+```suggestion
+buildGoModule {
+  pname = "nuv";
+  inherit version;
 
-- maa-assistant-arknights
-- maa-cli
+```

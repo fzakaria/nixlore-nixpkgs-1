@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecation of `buildGoPackage`
-Date: Sat, 08 Jun 2024 19:06:55 +0000
-Message-ID: <318069.c2156143616@nixpkgs.nixlore.dev>
-In-Reply-To: <318069@nixpkgs.nixlore.dev>
-References: <318069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libiec61850,lib60870: enable on unix
+Date: Sat, 08 Jun 2024 19:09:27 +0000
+Message-ID: <318332.r2105906048@nixpkgs.nixlore.dev>
+In-Reply-To: <318332@nixpkgs.nixlore.dev>
+References: <318332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318069#issuecomment-2156143616
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318332#pullrequestreview-2105906048
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Software doesn't magically break after a year because no one was adding features. I thought that Go had a stable spec and standard library.
+Approved.
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

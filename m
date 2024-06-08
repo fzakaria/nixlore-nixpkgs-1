@@ -1,15 +1,659 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freebsd.sys: make patched source visible, fix build
-Date: Sat, 08 Jun 2024 04:47:49 +0000
-Message-ID: <318173.c2155807452@nixpkgs.nixlore.dev>
-In-Reply-To: <318173@nixpkgs.nixlore.dev>
-References: <318173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metis: 5.1.0 -> 5.2.1; gklib: init at 5.1.1-unstable-2023-03-27
+Date: Sat, 08 Jun 2024 04:50:41 +0000
+Message-ID: <318147.c2155807995@nixpkgs.nixlore.dev>
+In-Reply-To: <318147@nixpkgs.nixlore.dev>
+References: <318147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318173#issuecomment-2155807452
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318147#issuecomment-2155807995
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what the CI failure is - nixfmt-unstable-2024-05-28 tells me it's formatted. Do I need a different version?
+Result of `nixpkgs-review pr 318147` at c0adecc4 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages marked as broken and skipped:
+
+- g2o
+- g2o.dev
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
+- librsb
+- octavePackages.fem-fenics
+- octavePackages.gsl
+- octavePackages.level-set
+- octavePackages.ocl
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.strings
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.video
+- octavePackages.vrml
+- python311Packages.opensfm
+- python311Packages.pot
+- python312Packages.opensfm
+- vpv
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+
+  18 packages failed to build:
+
+- gimp <https://gist.github.com/natsukium/81839cf2e9ebc5c3098466d552b1be4f>
+- gimp.dev <https://gist.github.com/natsukium/3d45be02629510a781ad2bdb8b4d80dd>
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- octavePackages.geometry <https://gist.github.com/natsukium/c643e5306436af9d47a5f7be629eae94>
+- octavePackages.mapping
+- python311Packages.qutip
+- python311Packages.scikit-survival <https://gist.github.com/natsukium/9e9b3c6b066d8fb1f8c04261c705b2e8>
+- python312Packages.picos <https://gist.github.com/natsukium/fe1f1b1c11d7ecb1351e2f11ef1928ec>
+- python312Packages.qutip
+- python312Packages.scikit-survival <https://gist.github.com/natsukium/7d6f148e5110c1aa32acfc30c5ab90bf>
+
+  91 packages built successfully:
+
+- LPCNet
+- apbs
+- ceres-solver
+- ceres-solver.dev
+- cholmod-extra
+- gama
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gklib
+- hal-hardware-analyzer
+- jupyter-all
+- metis
+- minc_widgets
+- octave
+- octaveFull
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.windows
+- octavePackages.zeromq
+- openmvg
+- openmvs
+- openturns
+- p4est
+- p4est-dbg
+- python311Packages.cvxopt
+- python311Packages.cvxpy
+- python311Packages.openturns
+- python311Packages.osqp
+- python311Packages.picos
+- python311Packages.qpsolvers
+- python312Packages.cvxopt
+- python312Packages.cvxpy
+- python312Packages.openturns
+- python312Packages.osqp
+- python312Packages.qpsolvers
+- suitesparse
+- suitesparse.dev
+- suitesparse.doc
+- sundials
+- sundials.examples
+- trilinos
+- trilinos-mpi
+- xfitter
+
+--------
+
+Result of `nixpkgs-review pr 318147` at c0adecc4 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages marked as broken and skipped:
+
+- g2o
+- g2o.dev
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
+- librsb
+- octavePackages.fem-fenics
+- octavePackages.gsl
+- octavePackages.level-set
+- octavePackages.ocl
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.strings
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.video
+- octavePackages.vrml
+- python311Packages.opensfm
+- python311Packages.pot
+- python312Packages.opensfm
+- vpv
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+
+  18 packages failed to build:
+
+- gimp <https://gist.github.com/natsukium/e5de86e824a1f768277ca0ae4240f62d>
+- gimp.dev <https://gist.github.com/natsukium/b0999ea46abc934fc9285448210e5ee6>
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- octavePackages.geometry <https://gist.github.com/natsukium/4fa9f54e5d0f1a115d2a19a081b26f28>
+- octavePackages.mapping
+- python311Packages.qutip <https://gist.github.com/natsukium/e2fd20072ef063abb98bde8b2478c10a>
+- python311Packages.scikit-survival <https://gist.github.com/natsukium/1dab8b1657bb05ffb42f136efd7bfe3a>
+- python312Packages.picos <https://gist.github.com/natsukium/76cb1bf57b099e42eba79f2ac81f5bdf>
+- python312Packages.qutip <https://gist.github.com/natsukium/6624c832c7da78cb66be05213db01793>
+- python312Packages.scikit-survival <https://gist.github.com/natsukium/89341e5767d1ac285544f99cc10bfed0>
+
+  91 packages built successfully:
+
+- LPCNet
+- apbs
+- ceres-solver
+- ceres-solver.dev
+- cholmod-extra
+- gama
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gklib
+- hal-hardware-analyzer
+- jupyter-all
+- metis
+- minc_widgets
+- octave
+- octaveFull
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.windows
+- octavePackages.zeromq
+- openmvg
+- openmvs
+- openturns
+- p4est
+- p4est-dbg
+- python311Packages.cvxopt
+- python311Packages.cvxpy
+- python311Packages.openturns
+- python311Packages.osqp
+- python311Packages.picos
+- python311Packages.qpsolvers
+- python312Packages.cvxopt
+- python312Packages.cvxpy
+- python312Packages.openturns
+- python312Packages.osqp
+- python312Packages.qpsolvers
+- suitesparse
+- suitesparse.dev
+- suitesparse.doc
+- sundials
+- sundials.examples
+- trilinos
+- trilinos-mpi
+- xfitter
+
+--------
+
+Result of `nixpkgs-review pr 318147` at c0adecc4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages marked as broken and skipped:
+
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
+- octavePackages.fem-fenics
+- octavePackages.image-acquisition
+- octavePackages.level-set
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.vrml
+- python311Packages.bambi
+
+  7 packages failed to build:
+
+- openmvs
+- python311Packages.scikit-survival <https://gist.github.com/natsukium/db19ea460c354930e1688add6706c071>
+- python311Packages.scikits-odes <https://gist.github.com/natsukium/139c5c315553b4182007e3e9e9a710a4>
+- python312Packages.opensfm <https://gist.github.com/natsukium/ffeb3ed8c68fc4f8679f971f030b8dfc>
+- python312Packages.picos
+- python312Packages.scikit-survival <https://gist.github.com/natsukium/977a6d76277ecc87e8b36d8cace734ec>
+- python312Packages.scikits-odes <https://gist.github.com/natsukium/649b378a1c755c3c4539b508aeb0e538>
+
+  147 packages built successfully:
+
+- LPCNet
+- apbs
+- cantor
+- ceres-solver
+- ceres-solver.dev
+- cholmod-extra
+- g2o
+- g2o.debug
+- g2o.dev
+- gama
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gimp
+- gimp-with-plugins
+- gimp.dev
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gklib
+- gnome-photos
+- gnome-photos.installedTests
+- hal-hardware-analyzer
+- jupyter-all
+- labplot
+- librsb
+- metis
+- minc_widgets
+- naev
+- natron
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- octopus
+- openems
+- openmvg
+- openturns
+- p4est
+- p4est-dbg
+- photonvision
+- python311Packages.blackjax
+- python311Packages.cvxopt
+- python311Packages.cvxpy
+- python311Packages.fenics
+- python311Packages.jaxopt
+- python311Packages.opensfm
+- python311Packages.openturns
+- python311Packages.osqp
+- python311Packages.picos
+- python311Packages.pot
+- python311Packages.python-csxcad
+- python311Packages.python-openems
+- python311Packages.qpsolvers
+- python311Packages.qutip
+- python312Packages.blackjax
+- python312Packages.cvxopt
+- python312Packages.cvxpy
+- python312Packages.fenics
+- python312Packages.jaxopt
+- python312Packages.openturns
+- python312Packages.osqp
+- python312Packages.python-csxcad
+- python312Packages.python-openems
+- python312Packages.qpsolvers
+- python312Packages.qutip
+- rtabmap
+- sage
+- sageWithDoc
+- suitesparse
+- suitesparse.dev
+- suitesparse.doc
+- sundials
+- sundials.examples
+- toppler
+- trilinos
+- trilinos-mpi
+- vpv
+- xfitter
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+
+--------
+
+Result of `nixpkgs-review pr 318147` at c0adecc4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages marked as broken and skipped:
+
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
+- octavePackages.fem-fenics
+- octavePackages.image-acquisition
+- octavePackages.level-set
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.vrml
+- python311Packages.bambi
+
+  7 packages failed to build:
+
+- openmvs <https://gist.github.com/natsukium/49c2211d35f8c9d3b7d6878bc681ec59>
+- python311Packages.scikit-survival <https://gist.github.com/natsukium/b05d224a72d267f94e671b6a2a9827c6>
+- python311Packages.scikits-odes <https://gist.github.com/natsukium/916470dcb97462211a4e73f78e2ac9f6>
+- python312Packages.opensfm <https://gist.github.com/natsukium/3170e970d1033cca7d84f4a1cd9baa63>
+- python312Packages.picos <https://gist.github.com/natsukium/57e76c180ce46edb10f814e4cb74d576>
+- python312Packages.scikit-survival <https://gist.github.com/natsukium/e1749c959b13ac9c05a554761331c835>
+- python312Packages.scikits-odes <https://gist.github.com/natsukium/57a71c618d8502725c10016da455b145>
+
+  147 packages built successfully:
+
+- LPCNet
+- apbs
+- cantor
+- ceres-solver
+- ceres-solver.dev
+- cholmod-extra
+- g2o
+- g2o.debug
+- g2o.dev
+- gama
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gimp
+- gimp-with-plugins
+- gimp.dev
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gklib
+- gnome-photos
+- gnome-photos.installedTests
+- hal-hardware-analyzer
+- jupyter-all
+- labplot
+- librsb
+- metis
+- minc_widgets
+- naev
+- natron
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- octopus
+- openems
+- openmvg
+- openturns
+- p4est
+- p4est-dbg
+- photonvision
+- python311Packages.blackjax
+- python311Packages.cvxopt
+- python311Packages.cvxpy
+- python311Packages.fenics
+- python311Packages.jaxopt
+- python311Packages.opensfm
+- python311Packages.openturns
+- python311Packages.osqp
+- python311Packages.picos
+- python311Packages.pot
+- python311Packages.python-csxcad
+- python311Packages.python-openems
+- python311Packages.qpsolvers
+- python311Packages.qutip
+- python312Packages.blackjax
+- python312Packages.cvxopt
+- python312Packages.cvxpy
+- python312Packages.fenics
+- python312Packages.jaxopt
+- python312Packages.openturns
+- python312Packages.osqp
+- python312Packages.python-csxcad
+- python312Packages.python-openems
+- python312Packages.qpsolvers
+- python312Packages.qutip
+- rtabmap
+- sage
+- sageWithDoc
+- suitesparse
+- suitesparse.dev
+- suitesparse.doc
+- sundials
+- sundials.examples
+- toppler
+- trilinos
+- trilinos-mpi
+- vpv
+- xfitter
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc

@@ -1,77 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Sander" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplex-chat: init at 5.8.0
+Subject: [PATCH 1/1] elmPackages.elm: fix build failure on darwin
 Date: Sat, 08 Jun 2024 20:00:16 +0000
-Message-ID: <318351.patch.d481150bcaaa@nixpkgs.nixlore.dev>
-In-Reply-To: <318351@nixpkgs.nixlore.dev>
-References: <318351@nixpkgs.nixlore.dev>
+Message-ID: <318352.patch.84cb10485869@nixpkgs.nixlore.dev>
+In-Reply-To: <318352@nixpkgs.nixlore.dev>
+References: <318352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318351/commits/d481150bcaaaa13d07458611840bb7fda8f7c1d5
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318352/commits/84cb10485869a5f895ceb1b548e723c2c1bcdaf1
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplex-chat/package.nix | 52 ++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/si/simplex-chat/package.nix
+Patches `crypton-x509-system` to use the full path to the `security`
+binary.
 
-diff --git a/pkgs/by-name/si/simplex-chat/package.nix b/pkgs/by-name/si/simplex-chat/package.nix
-new file mode 100644
-index 000000000000..a6863384e652
---- /dev/null
-+++ b/pkgs/by-name/si/simplex-chat/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  zlib,
-+  openssl,
-+  gmpxx,
-+  buildFHSEnv,
-+}:
-+let
-+  simplex-chat = stdenvNoCC.mkDerivation (finalAttrs: {
-+    pname = "simplex-chat";
-+    version = "5.8.0";
-+
-+    src = fetchurl {
-+      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${finalAttrs.version}/simplex-chat-ubuntu-22_04-x86-64";
-+      hash = "sha256-L4vf71OjfZkjd0Ula5/eV5WCxYuI3eE7wKAFclyjEwE=";
-+    };
-+
-+    dontUnpack = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 $src $out/bin/simplex-chat
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "Terminal application for SimpleX Chat";
-+      mainProgram = "simplex-chat";
-+      homepage = "https://simplex.chat";
-+      changelog = "https://github.com/simplex-chat/simplex-chat/releases/tag/v${finalAttrs.version}";
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ drupol ];
-+      platforms = [ "x86_64-linux" ];
-+    };
-+  });
-+in
-+buildFHSEnv {
-+  inherit (simplex-chat) pname version meta;
-+
-+  targetPkgs = pkgs: [
-+    simplex-chat
-+    openssl
-+    gmpxx
-+    zlib
-+  ];
-+
-+  runScript = "simplex-chat";
-+}
+(cherry picked from commit 9dd7a8222cac2e2174f6e6db44993fbb0d8a9f19)
+---
+ pkgs/development/haskell-modules/configuration-darwin.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 701c86200bd5..d14da77d8658 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -110,6 +110,12 @@ self: super: ({
+         substituteInPlace System/X509/MacOS.hs --replace security /usr/bin/security
+       '' + (drv.postPatch or "");
+     }) super.x509-system;
++  crypton-x509-system = overrideCabal (drv:
++    lib.optionalAttrs (!pkgs.stdenv.cc.nativeLibc) {
++      postPatch = ''
++        substituteInPlace System/X509/MacOS.hs --replace security /usr/bin/security
++      '' + (drv.postPatch or "");
++    }) super.crypton-x509-system;
+ 
+   # https://github.com/haskell-foundation/foundation/pull/412
+   foundation = dontCheck super.foundation;

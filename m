@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecation of `buildGoPackage`
-Date: Sat, 08 Jun 2024 11:26:48 +0000
-Message-ID: <318069.c2155997072@nixpkgs.nixlore.dev>
-In-Reply-To: <318069@nixpkgs.nixlore.dev>
-References: <318069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: hardening flags: move `zerocallusedregs` into "enabled by default" section
+Date: Sat, 08 Jun 2024 11:31:34 +0000
+Message-ID: <318073.c2155998354@nixpkgs.nixlore.dev>
+In-Reply-To: <318073@nixpkgs.nixlore.dev>
+References: <318073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318069#issuecomment-2155997072
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318073#issuecomment-2155998354
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you volunteering to add the mod files downstream?
-
-Not sure I get your question. I'm happy if people want to help with the migration.
+No, this follow-up PR was always the intention - I didn't want the master branch docs to reflect a change that has only so far been made on the staging branch.

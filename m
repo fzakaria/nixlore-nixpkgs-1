@@ -1,61 +1,62 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/amdvlk: add settings option
-Date: Sat, 08 Jun 2024 04:31:43 +0000
-Message-ID: <318175.patch.8847c3669e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/amdvlk: cleanup
+Date: Sat, 08 Jun 2024 04:31:44 +0000
+Message-ID: <318175.patch.56123e0d5b87@nixpkgs.nixlore.dev>
 In-Reply-To: <318175@nixpkgs.nixlore.dev>
 References: <318175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175/commits/8847c3669e1a18592c80c6f4fe2b88655e847e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175/commits/56123e0d5b87a743df1aa82e5ad462cfbaaaa1b7
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+remove mkDefault: Users should know if 32Bit config is disabled and enable it accordingly
+settings: type should be either integer or string
 ---
- nixos/modules/services/hardware/amdvlk.nix | 25 ++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ nixos/modules/services/hardware/amdvlk.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/modules/services/hardware/amdvlk.nix b/nixos/modules/services/hardware/amdvlk.nix
-index 4b3316d3610a..aeb1d3386021 100644
+index aeb1d3386021..20879f2f21b4 100644
 --- a/nixos/modules/services/hardware/amdvlk.nix
 +++ b/nixos/modules/services/hardware/amdvlk.nix
-@@ -12,6 +12,22 @@ in {
+@@ -11,10 +11,10 @@ in {
+     supportExperimental.enable = lib.mkEnableOption "Experimental features support";
  
      support32Bit.enable = lib.mkEnableOption "32-bit driver support";
-     support32Bit.package = lib.mkPackageOption pkgs.driversi686Linux "amdvlk" { };
-+
-+    settings = lib.mkOption {
-+      type = lib.types.attrs;
-+      default = { };
-+      example = {
-+        AllowVkPipelineCachingToDisk = 1;
-+        ShaderCacheMode = 1;
-+        IFH = 0;
-+        EnableVmAlwaysValid = 1;
-+        IdleAfterSubmitGpuMask = 1;
-+      };
-+      description = ''
-+        Runtime settings for AMDVLK to be configured {file}`/etc/amd/amdVulkanSettings.cfg`.
-+        See [AMDVLK GitHub page](https://github.com/GPUOpen-Drivers/AMDVLK?tab=readme-ov-file#runtime-settings).
-+      '';
-+    };
+-    support32Bit.package = lib.mkPackageOption pkgs.driversi686Linux "amdvlk" { };
++    support32Bit.package = lib.mkPackageOption pkgs [ "driversi686Linux" "amdvlk" ] { };
+ 
+     settings = lib.mkOption {
+-      type = lib.types.attrs;
++      type = with lib.types; attrsOf (either str int);
+       default = { };
+       example = {
+         AllowVkPipelineCachingToDisk = 1;
+@@ -31,17 +31,13 @@ in {
    };
  
    config = lib.mkIf cfg.enable {
-@@ -32,6 +48,15 @@ in {
-     environment.sessionVariables = lib.mkIf cfg.supportExperimental.enable {
-       AMDVLK_ENABLE_DEVELOPING_EXT = "all";
-     };
-+
-+    environment.etc = lib.mkIf (cfg.settings != { }) {
-+      "amd/amdVulkanSettings.cfg".text = lib.concatStrings
-+        (lib.mapAttrsToList
-+          (n: v: ''
-+            ${n},${builtins.toString v}
-+          '')
-+          cfg.settings);
+-    hardware.opengl = lib.mkMerge [
+-      {
+-        enable = lib.mkDefault true;
+-        driSupport = lib.mkDefault true;
+-        extraPackages = [ cfg.package ];
+-      }
+-      (lib.mkIf cfg.support32Bit.enable {
+-        driSupport32Bit = lib.mkDefault true;
+-        extraPackages32 = [ cfg.support32Bit.package ];
+-      })
+-    ];
++    hardware.opengl = {
++      enable = true;
++      driSupport = true;
++      extraPackages = [ cfg.package ];
++      driSupport32Bit = cfg.support32Bit.enable;
++      extraPackages32 = [ cfg.support32Bit.package ];
 +    };
-   };
  
-   meta = {
+     services.xserver.videoDrivers = [ "amdgpu" ];
+ 

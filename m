@@ -1,47 +1,197 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cartridges: refactor; add missing build deps; ensure tls support
-Date: Sat, 08 Jun 2024 21:28:38 +0000
-Message-ID: <318369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cartridges: migrate to by-name
+Date: Sat, 08 Jun 2024 21:28:39 +0000
+Message-ID: <318369.patch.8c33dddc3f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <318369@nixpkgs.nixlore.dev>
+References: <318369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318369/commits/8c33dddc3f7ce64488411bf6ea390124abe3065a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/cartridges/default.nix | 75 -------------------
+ pkgs/by-name/ca/cartridges/package.nix        | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 75 insertions(+), 77 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cartridges/default.nix
+ create mode 100644 pkgs/by-name/ca/cartridges/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318369
-base-commit: 09970d497ebbdaef1c662cad561725f2ea2c736b
+diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
+deleted file mode 100644
+index 3674d61fafca..000000000000
+--- a/pkgs/applications/misc/cartridges/default.nix
++++ /dev/null
+@@ -1,75 +0,0 @@
+-{ blueprint-compiler
+-, desktop-file-utils
+-, fetchFromGitHub
+-, gobject-introspection
+-, lib
+-, libadwaita
+-, meson
+-, ninja
+-, python3Packages
+-, stdenv
+-, wrapGAppsHook4
+-, nix-update-script
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "cartridges";
+-  version = "2.8.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "kra-mo";
+-    repo = "cartridges";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-7T+q3T8z8SCpAn3ayodZeETOsTwL+hhVWzY2JyBEoi4=";
+-  };
+-
+-  pythonPath = with python3Packages; [
+-    pillow
+-    pygobject3
+-    pyyaml
+-    requests
+-  ];
+-
+-  # TODO: remove this when #286814 hits master
+-  mesonFlags = [ "-Dtiff_compression=jpeg" ];
+-
+-  buildInputs = [
+-    libadwaita
+-    (python3Packages.python.withPackages (_: finalAttrs.pythonPath))
+-  ];
+-
+-  nativeBuildInputs = [
+-    blueprint-compiler
+-    desktop-file-utils
+-    gobject-introspection
+-    meson
+-    ninja
+-    python3Packages.wrapPython
+-    wrapGAppsHook4
+-  ];
+-
+-  dontWrapGApps = true;
+-
+-  postFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-    wrapPythonPrograms "$out/bin" "$out" "$pythonPath"
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "GTK4 + Libadwaita game launcher";
+-    mainProgram = "cartridges";
+-    longDescription = ''
+-      A simple game launcher for all of your games.
+-      It has support for importing games from Steam, Lutris, Heroic
+-      and more with no login necessary.
+-      You can sort and hide games or download cover art from SteamGridDB.
+-    '';
+-    homepage = "https://apps.gnome.org/Cartridges/";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.getchoo ];
+-    platforms = platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/ca/cartridges/package.nix b/pkgs/by-name/ca/cartridges/package.nix
+new file mode 100644
+index 000000000000..3674d61fafca
+--- /dev/null
++++ b/pkgs/by-name/ca/cartridges/package.nix
+@@ -0,0 +1,75 @@
++{ blueprint-compiler
++, desktop-file-utils
++, fetchFromGitHub
++, gobject-introspection
++, lib
++, libadwaita
++, meson
++, ninja
++, python3Packages
++, stdenv
++, wrapGAppsHook4
++, nix-update-script
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cartridges";
++  version = "2.8.5";
++
++  src = fetchFromGitHub {
++    owner = "kra-mo";
++    repo = "cartridges";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-7T+q3T8z8SCpAn3ayodZeETOsTwL+hhVWzY2JyBEoi4=";
++  };
++
++  pythonPath = with python3Packages; [
++    pillow
++    pygobject3
++    pyyaml
++    requests
++  ];
++
++  # TODO: remove this when #286814 hits master
++  mesonFlags = [ "-Dtiff_compression=jpeg" ];
++
++  buildInputs = [
++    libadwaita
++    (python3Packages.python.withPackages (_: finalAttrs.pythonPath))
++  ];
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    python3Packages.wrapPython
++    wrapGAppsHook4
++  ];
++
++  dontWrapGApps = true;
++
++  postFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    wrapPythonPrograms "$out/bin" "$out" "$pythonPath"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "GTK4 + Libadwaita game launcher";
++    mainProgram = "cartridges";
++    longDescription = ''
++      A simple game launcher for all of your games.
++      It has support for importing games from Steam, Lutris, Heroic
++      and more with no login necessary.
++      You can sort and hide games or download cover art from SteamGridDB.
++    '';
++    homepage = "https://apps.gnome.org/Cartridges/";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.getchoo ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 169d36662ccc..da6b04e5123c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -411,8 +411,6 @@ with pkgs;
+ 
+   caroline = callPackage ../development/libraries/caroline { };
+ 
+-  cartridges = callPackage ../applications/misc/cartridges { };
+-
+   castget = callPackage ../applications/networking/feedreaders/castget { };
+ 
+   catatonit = callPackage ../applications/virtualization/catatonit { };

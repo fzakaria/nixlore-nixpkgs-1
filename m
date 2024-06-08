@@ -1,32 +1,77 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hashable-1.4.5.0 will break build purity of Haskell packages
-Date: Sat, 08 Jun 2024 17:13:34 +0000
-Message-ID: <318321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] (23.11) openssl_3: 3.0.13 -> 3.0.14; openssl_3_1: 3.1.5 -> 3.1.6
+Date: Sat, 08 Jun 2024 17:14:41 +0000
+Message-ID: <318322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318321
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318322
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[`hashable-1.4.5.0`](https://hackage.haskell.org/package/hashable) has been released on Hackage and may be propagated into a Stackage LTS and the Haskell package set here some time later. It includes a package flag `arch-native` that defaults to `True`, which means it enables `-march=native` in order to harvest SIMD speedup when compiling the vendored `xxhash` cbits.
+## Description of changes
 
-This will cause the binaries built by Hydra depend on the specific CPU models of the builders. AFAIK in nixpkgs, the C/C++ compiler wrapper scripts do not contain logic to filter out `-march=native`, and packages that involve `-march=native` should be explicitly marked with `impureUseNativeOptimizations`. Given `hashable` is a very common Haskell dependency, before the real damage is caused downstream, I'd like to raise awareness of the potential issue here so the nixpkgs Haskell maintainers can apply the appropriate overrides when `hashable` is bumped in the package set.
+### openssl_3: 3.0.13 -> 3.0.14
 
-Upstream issue (closed at the time of writing this one): https://github.com/haskell-unordered-containers/hashable/issues/308
+Changelog: https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md#changes-between-3013-and-3014-4-jun-2024
 
-### Notify maintainers
+CVEs fixed:
+- Fixed potential use after free after SSL_free_buffers() is called.
+  (CVE-2024-4741)
+- Fixed an issue where checking excessively long DSA keys or parameters may be very slow.
+  (CVE-2024-4603)
+- Fixed an issue where some non-default TLS server configurations can cause unbounded
+  memory growth when processing TLSv1.3 sessions. An attacker may exploit certain
+  server configurations to trigger unbounded memory growth that would lead to a
+  Denial of Service.
+  (CVE-2024-2511)
 
-@domenkozar @maralorn @sternenseemann
+### openssl_3_1: 3.1.5 -> 3.1.6
+
+Changelog: https://github.com/openssl/openssl/blob/openssl-3.1/CHANGES.md#changes-between-315-and-316-4-jun-2024
+
+CVEs fixed:
+- Fixed potential use after free after SSL_free_buffers() is called.
+  (CVE-2024-4741)
+- Fixed an issue where checking excessively long DSA keys or parameters may be very slow.
+  (CVE-2024-4603)
+- Fixed an issue where some non-default TLS server configurations can cause unbounded
+  memory growth when processing TLSv1.3 sessions. An attacker may exploit certain
+  server configurations to trigger unbounded memory growth that would lead to a
+  Denial of Service.
+  (CVE-2024-2511)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/318321
+GitHub: https://github.com/NixOS/nixpkgs/pull/318322
+base-commit: d3ebe04bf4ec123be79af78b592327673e393ab1

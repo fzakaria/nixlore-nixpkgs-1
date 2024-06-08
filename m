@@ -1,31 +1,51 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-top: mark support for freebsd
-Date: Sat, 08 Jun 2024 05:16:58 +0000
-Message-ID: <318184.patch.f0606d20dc42@nixpkgs.nixlore.dev>
-In-Reply-To: <318184@nixpkgs.nixlore.dev>
-References: <318184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/initrd-ssh: set KexAlgorithms/Ciphers/MACs only if non-null
+Date: Sat, 08 Jun 2024 05:18:07 +0000
+Message-ID: <318185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318184/commits/f0606d20dc42f2fdc2e370d8443f8c3470e14bfd
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318185
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-top/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Prior to this commit, if services.openssh.settings.Macs is null, then initrd-ssh.nix would fail to build.
 
-diff --git a/pkgs/tools/package-management/nix-top/default.nix b/pkgs/tools/package-management/nix-top/default.nix
-index dc49f2a739e9..d9dcc2d64ec6 100644
---- a/pkgs/tools/package-management/nix-top/default.nix
-+++ b/pkgs/tools/package-management/nix-top/default.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/samueldr/nix-top";
-     license = licenses.mit;
-     maintainers = with maintainers; [ samueldr ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.linux ++ platforms.darwin ++ platforms.freebsd;
-     mainProgram = "nix-top";
-   };
- }
+Same for KexAlgorithms and Ciphers.
+
+Noticed by @SuperSandro2000: https://github.com/NixOS/nixpkgs/pull/316934#issuecomment-2149659873
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318185
+base-commit: 9e4e5d96f16f7539ae8020b4b1ea71ddba9b6f3d

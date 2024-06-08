@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.05] libvpx: 1.14.0 -> 1.14.1
-Date: Sat, 08 Jun 2024 16:55:32 +0000
-Message-ID: <317283.merged.1717865732@nixpkgs.nixlore.dev>
-In-Reply-To: <317283@nixpkgs.nixlore.dev>
-References: <317283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: use qt5
+Date: Sat, 08 Jun 2024 17:00:54 +0000
+Message-ID: <317321.c2156104288@nixpkgs.nixlore.dev>
+In-Reply-To: <317321@nixpkgs.nixlore.dev>
+References: <317321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317283
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317321#issuecomment-2156104288
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as bf84b8283b0b78deec376b4068fcbaeefb55c491.
+> Except that the build failure on x86_64-darwin seems new, would you be able to fix it?
+
+That’s not related to qt as far as I can tell: https://github.com/NixOS/nixpkgs/issues/314160
+
+It might be as simple as overriding `stdenv` in the `callpackage` parameters to fix though, let me see.

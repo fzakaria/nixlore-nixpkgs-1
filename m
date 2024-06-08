@@ -1,29 +1,29 @@
 From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocmPackages_5.clr: patch ICD vendor path
-Date: Sat, 08 Jun 2024 21:52:35 +0000
-Message-ID: <318374.patch.58fab3716806@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocmPackages.clr: patch ICD vendor path
+Date: Sat, 08 Jun 2024 21:52:36 +0000
+Message-ID: <318374.patch.d35c5d63403f@nixpkgs.nixlore.dev>
 In-Reply-To: <318374@nixpkgs.nixlore.dev>
 References: <318374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318374/commits/58fab3716806d3e8e7948bc099fc35a4306b0a26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318374/commits/d35c5d63403fb7b95e2c2d5ee2e94c4651c8f065
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/5/clr/default.nix | 4 ++++
+ pkgs/development/rocm-modules/6/clr/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/5/clr/default.nix b/pkgs/development/rocm-modules/5/clr/default.nix
-index 0c702dace2b8..49857e9d26f5 100644
---- a/pkgs/development/rocm-modules/5/clr/default.nix
-+++ b/pkgs/development/rocm-modules/5/clr/default.nix
-@@ -114,6 +114,10 @@ in stdenv.mkDerivation (finalAttrs: {
- 
-     substituteInPlace hipamd/src/hip_embed_pch.sh \
-       --replace "\''$LLVM_DIR/bin/clang" "${clang}/bin/clang"
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index dedda194c828..7d80242ccbda 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -138,6 +138,10 @@ in stdenv.mkDerivation (finalAttrs: {
+     # https://lists.debian.org/debian-ai/2024/02/msg00178.html
+     substituteInPlace rocclr/utils/flags.hpp \
+       --replace-fail "HIP_USE_RUNTIME_UNBUNDLER, false" "HIP_USE_RUNTIME_UNBUNDLER, true"
 +
 +    substituteInPlace opencl/khronos/icd/loader/icd_platform.h \
 +      --replace-fail '#define ICD_VENDOR_PATH "/etc/OpenCL/vendors/";' \

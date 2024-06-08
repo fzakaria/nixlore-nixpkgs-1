@@ -1,26 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: build with RTS -A64M options
-Date: Sat, 08 Jun 2024 21:14:50 +0000
-Message-ID: <317251.rc1632110935@nixpkgs.nixlore.dev>
-In-Reply-To: <317251.rc1632105981@nixpkgs.nixlore.dev>
-References: <317251@nixpkgs.nixlore.dev> <317251.rc1632105981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ydotool: Make group configurable
+Date: Sat, 08 Jun 2024 21:15:09 +0000
+Message-ID: <317138.c2156186589@nixpkgs.nixlore.dev>
+In-Reply-To: <317138@nixpkgs.nixlore.dev>
+References: <317138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#discussion_r1632110935
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138#issuecomment-2156186589
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -256,8 +256,9 @@ let
->      "--package-db=$packageConfDir"
->      (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/${ghcLibdir}/${pname}-${version}")
->      (optionalString (enableSharedExecutables && stdenv.isDarwin) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
-> -    (optionalString enableParallelBuilding "--ghc-options=${parallelBuildingFlags}")
-> -    (optionalString useCpphs "--with-cpphs=${cpphs}/bin/cpphs --ghc-options=-cpp --ghc-options=-pgmP${cpphs}/bin/cpphs --ghc-options=-optP--cpp")
-> +    (optionalString enableParallelBuilding "--ghc-option=-j$NIX_BUILD_CORES")
-> +    (optionalString (enableParallelBuilding && stdenv.isLinux) (makeGhcOptions [ "+RTS" "-A64M" "-RTS" ]))
-> +    (optionalString useCpphs ("--with-cpphs=${cpphs}/bin/cpphs" + (makeGhcOptions [ "-cpp"  "-pgmP${cpphs}/bin/cpphs" "-optP--cpp" ])))
+Which exact command are you running? `nix-build -A nixosTests.ydotool` passes for me.
 
-Ah, good catch, thanks! Fixed!
+Update: It passed after rebasing onto latest master, but not when building the original version! Try building the latest version of the branch.

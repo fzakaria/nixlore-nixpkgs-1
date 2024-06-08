@@ -1,15 +1,17 @@
-From: "fdnt7" <fdnt7@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MuseScore does not detect Muse Sounds Manager
-Date: Sat, 08 Jun 2024 09:16:08 +0000
-Message-ID: <318210.reopened.1717838168@nixpkgs.nixlore.dev>
-In-Reply-To: <318210@nixpkgs.nixlore.dev>
-References: <318210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: 3.98 -> 3.101
+Date: Sat, 08 Jun 2024 09:17:23 +0000
+Message-ID: <318219.r2105803712@nixpkgs.nixlore.dev>
+In-Reply-To: <318219@nixpkgs.nixlore.dev>
+References: <318219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318210
-X-GitHub-Login: fdnt7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318219#pullrequestreview-2105803712
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>

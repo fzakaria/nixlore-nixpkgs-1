@@ -1,19 +1,35 @@
-From: "stusmall" <stusmall@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/power-profiles-daemon: Add assertion with auto-cpufreq
-Date: Sat, 08 Jun 2024 19:09:57 +0000
-Message-ID: <318342.c2156144537@nixpkgs.nixlore.dev>
-In-Reply-To: <318342@nixpkgs.nixlore.dev>
-References: <318342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_flutter_3.22.0_=E2=86=92_3.22.2?=
+Date: Sat, 08 Jun 2024 19:10:49 +0000
+Message-ID: <318344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318342#issuecomment-2156144537
-X-GitHub-Login: stusmall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318344
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is baby's first NixOS commit. I tried reading through documentation to make sure I'm following convention, but a few things were unclear.  If I've done something wrong, please don't be afraid to tell me to RTFM and send me in the general direction of docs.
+- Package name: flutter
+- Latest released version: 3.22.2
+- Current version on the unstable channel: 3.22.0
+- Current version on the stable/release channel: 3.22.0
 
-The one thing that was least clear to me was how to test this change.  Most of what I saw in documentation revolved around build/testing packages and not configuration changes.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-This assertion triggers on a pretty easy situation to get into, [having gnome and auto-cpufreq both enabled](https://github.com/NixOS/nixpkgs/issues/126320#issuecomment-2156124649).  [While there is no situation where a user would want that](https://github.com/AdnanHodzic/auto-cpufreq/issues/277), I think this will probably still be considered a breaking change and should target a future release.  I made my PR target master for this reason, but let me know if that's wrong.
+**Notify maintainers**
+@NixOS/flutter
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318344

@@ -1,40 +1,58 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python311Packages.nbdev: 2.3.23 -> 2.3.25
-Date: Sat, 08 Jun 2024 11:13:42 +0000
-Message-ID: <318251.patch.ce313f16f1cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python311Packages.notebook: 7.2.0 -> 7.2.1
+Date: Sat, 08 Jun 2024 11:13:43 +0000
+Message-ID: <318251.patch.701429c7e944@nixpkgs.nixlore.dev>
 In-Reply-To: <318251@nixpkgs.nixlore.dev>
 References: <318251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318251/commits/ce313f16f1cb1e0a3f382fe838ed60a24870ce26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318251/commits/701429c7e9445d2ee7c635de4fafbcbdf4b1d8a8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fastai/nbdev/blob/2.3.25/CHANGELOG.md
+Changelog: https://github.com/jupyter/notebook/blob/v7.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/nbdev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/notebook/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
-index cd97c4b5380e..e46087b9e524 100644
---- a/pkgs/development/python-modules/nbdev/default.nix
-+++ b/pkgs/development/python-modules/nbdev/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 6b18e5133301..8d9095bc3c11 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "nbdev";
--  version = "2.3.23";
-+  version = "2.3.25";
-   pyproject = true;
+   pname = "notebook";
+-  version = "7.2.0";
+-  disabled = pythonOlder "3.8";
++  version = "7.2.1";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  format = "pyproject";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-+HbGHyJ2TX6qnBBPNivFVklrf+Ma2QM3u/2a67NxfIs=";
-+    hash = "sha256-MntVdZ6LazdFCm+h5FaTxvzEwCtoJjrW/EJPTt2fdnU=";
+-    hash = "sha256-NKK6SwitXRnskw23SE+3l0aheEvp4aX4IY+a+GVqFB8=";
++    hash = "sha256-Qoe22ll0CzIXPQHWQfdj0pL0nDDnpRuJxGuoRzEmNB4=";
    };
  
-   nativeBuildInputs = [ pythonRelaxDepsHook ];
+   postPatch = ''
+@@ -32,13 +32,13 @@ buildPythonPackage rec {
+       --replace "timeout = 300" ""
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-jupyter-builder
+     hatchling
+     jupyterlab
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     jupyter-server
+     jupyterlab
+     jupyterlab-server

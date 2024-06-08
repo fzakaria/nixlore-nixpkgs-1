@@ -1,206 +1,52 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] livecaptions: move to by-name
-Date: Sat, 08 Jun 2024 20:19:01 +0000
-Message-ID: <318357.patch.f991af45eaf1@nixpkgs.nixlore.dev>
-In-Reply-To: <318357@nixpkgs.nixlore.dev>
-References: <318357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsnotifier: init at 2024.2.0
+Date: Sat, 08 Jun 2024 20:27:08 +0000
+Message-ID: <318358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318357/commits/f991af45eaf1282f2ce6843fe717a6ebd78e0226
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318358
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- .../misc/livecaptions/default.nix             | 79 -------------------
- pkgs/by-name/li/livecaptions/package.nix      | 79 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 79 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/applications/misc/livecaptions/default.nix
- create mode 100644 pkgs/by-name/li/livecaptions/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/misc/livecaptions/default.nix b/pkgs/applications/misc/livecaptions/default.nix
-deleted file mode 100644
-index 1dc03b3e5d85..000000000000
---- a/pkgs/applications/misc/livecaptions/default.nix
-+++ /dev/null
-@@ -1,79 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchurl,
--  meson,
--  ninja,
--  pkg-config,
--  cmake,
--  appstream-glib,
--  desktop-file-utils,
--  wrapGAppsHook4,
--  onnxruntime,
--  libadwaita,
--  libpulseaudio,
--  xorg,
--}: let
--  aprilAsr = fetchFromGitHub {
--    name = "april-asr";
--    owner = "abb128";
--    repo = "april-asr";
--    rev = "3308e68442664552de593957cad0fa443ea183dd";
--    hash = "sha256-/cOZ2EcZu/Br9v0ComxnOegcEtlC9e8FYt3XHfah7mE=";
--  };
--in
--  stdenv.mkDerivation (finalAttrs: {
--    pname = "livecaptions";
--    version = "0.4.2";
--
--    src = fetchFromGitHub {
--      owner = "abb128";
--      repo = "LiveCaptions";
--      rev = "v${finalAttrs.version}";
--      hash = "sha256-bLWJQgZopuQ0t2pexazUTj1+C2weRMrL3PUhIHZ0W5M=";
--    };
--
--    model = fetchurl {
--      name = "april-english-dev-01110_en.april";
--      url = "https://april.sapples.net/april-english-dev-01110_en.april";
--      hash = "sha256-d+uV0PpPdwijfoaMImUwHubELcsl5jymPuo9nLrbwfM=";
--    };
--
--    nativeBuildInputs = [
--      meson
--      ninja
--      pkg-config
--      cmake
--      appstream-glib # appstreamcli
--      desktop-file-utils # update-desktop-database
--      wrapGAppsHook4
--    ];
--
--    buildInputs = [
--      onnxruntime
--      libadwaita
--      libpulseaudio
--      xorg.libX11
--    ];
--
--    postUnpack = ''
--      rm -r source/subprojects/april-asr
--      ln -s ${aprilAsr} source/subprojects/april-asr
--    '';
--
--    preFixup = ''
--      gappsWrapperArgs+=(
--        --set APRIL_MODEL_PATH ${finalAttrs.model}
--      )
--    '';
--
--    meta = with lib; {
--      description = "Linux Desktop application that provides live captioning";
--      homepage = "https://github.com/abb128/LiveCaptions";
--      license = licenses.gpl3Plus;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [Scrumplex];
--      mainProgram = "livecaptions";
--    };
--  })
-diff --git a/pkgs/by-name/li/livecaptions/package.nix b/pkgs/by-name/li/livecaptions/package.nix
-new file mode 100644
-index 000000000000..1dc03b3e5d85
---- /dev/null
-+++ b/pkgs/by-name/li/livecaptions/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  cmake,
-+  appstream-glib,
-+  desktop-file-utils,
-+  wrapGAppsHook4,
-+  onnxruntime,
-+  libadwaita,
-+  libpulseaudio,
-+  xorg,
-+}: let
-+  aprilAsr = fetchFromGitHub {
-+    name = "april-asr";
-+    owner = "abb128";
-+    repo = "april-asr";
-+    rev = "3308e68442664552de593957cad0fa443ea183dd";
-+    hash = "sha256-/cOZ2EcZu/Br9v0ComxnOegcEtlC9e8FYt3XHfah7mE=";
-+  };
-+in
-+  stdenv.mkDerivation (finalAttrs: {
-+    pname = "livecaptions";
-+    version = "0.4.2";
-+
-+    src = fetchFromGitHub {
-+      owner = "abb128";
-+      repo = "LiveCaptions";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-bLWJQgZopuQ0t2pexazUTj1+C2weRMrL3PUhIHZ0W5M=";
-+    };
-+
-+    model = fetchurl {
-+      name = "april-english-dev-01110_en.april";
-+      url = "https://april.sapples.net/april-english-dev-01110_en.april";
-+      hash = "sha256-d+uV0PpPdwijfoaMImUwHubELcsl5jymPuo9nLrbwfM=";
-+    };
-+
-+    nativeBuildInputs = [
-+      meson
-+      ninja
-+      pkg-config
-+      cmake
-+      appstream-glib # appstreamcli
-+      desktop-file-utils # update-desktop-database
-+      wrapGAppsHook4
-+    ];
-+
-+    buildInputs = [
-+      onnxruntime
-+      libadwaita
-+      libpulseaudio
-+      xorg.libX11
-+    ];
-+
-+    postUnpack = ''
-+      rm -r source/subprojects/april-asr
-+      ln -s ${aprilAsr} source/subprojects/april-asr
-+    '';
-+
-+    preFixup = ''
-+      gappsWrapperArgs+=(
-+        --set APRIL_MODEL_PATH ${finalAttrs.model}
-+      )
-+    '';
-+
-+    meta = with lib; {
-+      description = "Linux Desktop application that provides live captioning";
-+      homepage = "https://github.com/abb128/LiveCaptions";
-+      license = licenses.gpl3Plus;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [Scrumplex];
-+      mainProgram = "livecaptions";
-+    };
-+  })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2628ca99c049..44f48b33e758 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1242,8 +1242,6 @@ with pkgs;
- 
-   libredirect = callPackage ../build-support/libredirect { };
- 
--  livecaptions = callPackage ../applications/misc/livecaptions { };
--
-   madonctl = callPackage ../applications/misc/madonctl { };
- 
-   copyDesktopItems = makeSetupHook {
+This package can be used to fix the Jetbrains IDE watcher failure when the nix-store is hard-linked.
+
+Fix is from https://github.com/JetBrains/intellij-community/pull/2171
+
+Usage:
+
+Create a Custom properties file (Help -> Custom Properties)
+
+add:
+```
+idea.filewatcher.executable.path = <path-to-fsnotifier-binary>
+```
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318358
+base-commit: c3c768577f9d81eef5f56a742793b2cc7709503c

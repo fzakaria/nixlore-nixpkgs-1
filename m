@@ -1,52 +1,54 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins: init nvim-parinfer, nvim-paredit and parpar-nvim (s-expression editing)
-Date: Sat, 08 Jun 2024 13:59:53 +0000
-Message-ID: <318287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins.nvim-parinfer: init at 2023-08-09
+Date: Sat, 08 Jun 2024 13:59:54 +0000
+Message-ID: <318287.patch.b035d8cc1b91@nixpkgs.nixlore.dev>
+In-Reply-To: <318287@nixpkgs.nixlore.dev>
+References: <318287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318287/commits/b035d8cc1b9108afef01ee3f91cf96e0d366fa77
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add 3 vim plugins to edit s-expressions:
-- https://github.com/julienvincent/nvim-paredit
-- https://github.com/gpanders/nvim-parinfer
-- https://github.com/dundalek/parpar.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318287
-base-commit: aefe9ddac4255b4e7c22524c9f535ff053d598b3
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 381ec4c98c6e..7619c4751d53 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8136,6 +8136,18 @@ final: prev:
+     meta.homepage = "https://github.com/ojroques/nvim-osc52/";
+   };
+ 
++  nvim-parinfer = buildVimPlugin {
++    pname = "nvim-parinfer";
++    version = "2023-08-09";
++    src = fetchFromGitHub {
++      owner = "gpanders";
++      repo = "nvim-parinfer";
++      rev = "5ca09287ab3f4144f78ff7977fabc27466f71044";
++      sha256 = "0qci774sf7kxsq1a77nmis4zgjggf89w0j5ibzdbrw11cyv0nb3n";
++    };
++    meta.homepage = "https://github.com/gpanders/nvim-parinfer/";
++  };
++
+   nvim-peekup = buildVimPlugin {
+     pname = "nvim-peekup";
+     version = "2023-02-23";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 5d29175278fd..79d45faf60d7 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -687,6 +687,7 @@ https://github.com/yamatsum/nvim-nonicons/,,
+ https://github.com/rcarriga/nvim-notify/,,
+ https://github.com/LhKipp/nvim-nu/,HEAD,
+ https://github.com/ojroques/nvim-osc52/,,
++https://github.com/gpanders/nvim-parinfer/,HEAD,
+ https://github.com/gennaro-tedesco/nvim-peekup/,,
+ https://github.com/yorickpeterse/nvim-pqf/,HEAD,
+ https://github.com/jamestthompson3/nvim-remote-containers/,HEAD,

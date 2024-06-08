@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: hardening flags: move `zerocallusedregs` into "enabled by default" section
-Date: Sat, 08 Jun 2024 11:31:34 +0000
-Message-ID: <318073.c2155998354@nixpkgs.nixlore.dev>
-In-Reply-To: <318073@nixpkgs.nixlore.dev>
-References: <318073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.homeassistant-stubs: 2024.6.0 -> 2024.6.1
+Date: Sat, 08 Jun 2024 11:34:46 +0000
+Message-ID: <318235.merged.1717846486@nixpkgs.nixlore.dev>
+In-Reply-To: <318235@nixpkgs.nixlore.dev>
+References: <318235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318073#issuecomment-2155998354
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318235
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, this follow-up PR was always the intention - I didn't want the master branch docs to reflect a change that has only so far been made on the staging branch.
+Merged into master as 52668e1eb88499a0e63a2e0f19a6480b4d24dfe1.

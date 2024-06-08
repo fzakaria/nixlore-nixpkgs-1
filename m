@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.4.5 -> 0.5.1
-Date: Sat, 08 Jun 2024 16:05:19 +0000
-Message-ID: <318307.c2156088033@nixpkgs.nixlore.dev>
-In-Reply-To: <318307@nixpkgs.nixlore.dev>
-References: <318307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brickstore: 0-unstable-2024-05-02 -> 2024.5.2
+Date: Sat, 08 Jun 2024 16:09:17 +0000
+Message-ID: <318291.r2105875504@nixpkgs.nixlore.dev>
+In-Reply-To: <318291@nixpkgs.nixlore.dev>
+References: <318291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318307#issuecomment-2156088033
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318291#pullrequestreview-2105875504
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318307` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- mission-center
+Reviewed-by: drupol <drupol@users.noreply.github.com>

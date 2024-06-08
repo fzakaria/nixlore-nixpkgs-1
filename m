@@ -1,44 +1,49 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flyctl: remove passthru updateScript
-Date: Sat, 08 Jun 2024 21:50:54 +0000
-Message-ID: <318373.patch.3e8977d86e66@nixpkgs.nixlore.dev>
-In-Reply-To: <318373@nixpkgs.nixlore.dev>
-References: <318373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocmPackages{,_5}.clr: patch ICD vendor path
+Date: Sat, 08 Jun 2024 21:52:34 +0000
+Message-ID: <318374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318373/commits/3e8977d86e662e9c582fde6d7281de32c33ad6e2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318374
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac668b976b29f5dce510290a99585aceba4c83e1)
----
- pkgs/development/web/flyctl/default.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 2e85541b71c9..e4cf742ba212 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, testers, flyctl, installShellFiles, gitUpdater }:
-+{ lib, buildGoModule, fetchFromGitHub, testers, flyctl, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "flyctl";
-@@ -53,14 +53,6 @@ buildGoModule rec {
-     ln -s $out/bin/flyctl $out/bin/fly
-   '';
- 
--  # Upstream tags every PR merged with release tags like
--  # v2024.5.20-pr3545.4. We ignore all revisions containing a '-'
--  # to skip these releases.
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--    ignoredVersions = "-";
--  };
--
-   passthru.tests.version = testers.testVersion {
-     package = flyctl;
-     command = "HOME=$(mktemp -d) flyctl version";
+Same motivation as #145150: `clinfo` in `rocmPackages.clr` doesn't work without either an environment variable being set or this patch.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318374
+base-commit: 7c3fd76b93f4c4786bb802fa89e3fd0ab668c141

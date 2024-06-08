@@ -1,49 +1,85 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] livecaptions: 0.4.1 -> 0.4.2
-Date: Sat, 08 Jun 2024 20:18:59 +0000
-Message-ID: <318357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] livecaptions: 0.4.1 -> 0.4.2
+Date: Sat, 08 Jun 2024 20:19:00 +0000
+Message-ID: <318357.patch.87505cd6a58a@nixpkgs.nixlore.dev>
+In-Reply-To: <318357@nixpkgs.nixlore.dev>
+References: <318357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318357/commits/87505cd6a58a42de6d62f7a040e1bf5189131f2c
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/abb128/LiveCaptions/releases/tag/v0.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../misc/livecaptions/default.nix             | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318357
-base-commit: c3c768577f9d81eef5f56a742793b2cc7709503c
+diff --git a/pkgs/applications/misc/livecaptions/default.nix b/pkgs/applications/misc/livecaptions/default.nix
+index 2d52e96fe359..1dc03b3e5d85 100644
+--- a/pkgs/applications/misc/livecaptions/default.nix
++++ b/pkgs/applications/misc/livecaptions/default.nix
+@@ -7,6 +7,7 @@
+   ninja,
+   pkg-config,
+   cmake,
++  appstream-glib,
+   desktop-file-utils,
+   wrapGAppsHook4,
+   onnxruntime,
+@@ -21,22 +22,22 @@
+     rev = "3308e68442664552de593957cad0fa443ea183dd";
+     hash = "sha256-/cOZ2EcZu/Br9v0ComxnOegcEtlC9e8FYt3XHfah7mE=";
+   };
+-
+-  aprilModel = fetchurl {
+-    name = "april-english-dev-01110_en.april";
+-    url = "https://april.sapples.net/april-english-dev-01110_en.april";
+-    hash = "sha256-d+uV0PpPdwijfoaMImUwHubELcsl5jymPuo9nLrbwfM=";
+-  };
+ in
+   stdenv.mkDerivation (finalAttrs: {
+     pname = "livecaptions";
+-    version = "0.4.1";
++    version = "0.4.2";
+ 
+     src = fetchFromGitHub {
+       owner = "abb128";
+       repo = "LiveCaptions";
+       rev = "v${finalAttrs.version}";
+-      hash = "sha256-x8NetSooIBlOKzKUMvDkPFtpD6EVGYECnaqWurySUDU=";
++      hash = "sha256-bLWJQgZopuQ0t2pexazUTj1+C2weRMrL3PUhIHZ0W5M=";
++    };
++
++    model = fetchurl {
++      name = "april-english-dev-01110_en.april";
++      url = "https://april.sapples.net/april-english-dev-01110_en.april";
++      hash = "sha256-d+uV0PpPdwijfoaMImUwHubELcsl5jymPuo9nLrbwfM=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -44,6 +45,7 @@ in
+       ninja
+       pkg-config
+       cmake
++      appstream-glib # appstreamcli
+       desktop-file-utils # update-desktop-database
+       wrapGAppsHook4
+     ];
+@@ -57,12 +59,12 @@ in
+ 
+     postUnpack = ''
+       rm -r source/subprojects/april-asr
+-      ln -sf ${aprilAsr} source/subprojects/april-asr
++      ln -s ${aprilAsr} source/subprojects/april-asr
+     '';
+ 
+     preFixup = ''
+       gappsWrapperArgs+=(
+-        --set APRIL_MODEL_PATH ${aprilModel}
++        --set APRIL_MODEL_PATH ${finalAttrs.model}
+       )
+     '';
+ 

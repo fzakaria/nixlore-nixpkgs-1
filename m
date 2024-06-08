@@ -1,29 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sat, 08 Jun 2024 00:48:41 +0000
-Message-ID: <274052.rc1631797676@nixpkgs.nixlore.dev>
-In-Reply-To: <274052@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quinze: init at 2018-09-22
+Date: Sat, 08 Jun 2024 14:54:39 +0000
+Message-ID: <273789.merged.1717858479@nixpkgs.nixlore.dev>
+In-Reply-To: <273789@nixpkgs.nixlore.dev>
+References: <273789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1631797676
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273789
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix/draupnir.nix b/nixos/tests/matrix/draupnir.nix
-> @@ -0,0 +1,176 @@
-> [...]
-> +        -CAcreateserial -out $out \
-> +        -days 365
-> +    '';
-> +  in
-> +  {
-> +    name = "draupnir";
-> +    meta = with pkgs.lib; {
-> +      maintainers = [ maintainers.Rory ];
-
-```suggestion
-      maintainers = [ maintainers.RorySys ];
-```
+Merged into master as fc78b8efd6327d475ebbf70c0276e58a6a4882f9.

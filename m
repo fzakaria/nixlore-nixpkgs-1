@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etebase-server: 0.11.0 -> 0.13.1
-Date: Sat, 08 Jun 2024 12:30:56 +0000
-Message-ID: <316984.c2156019871@nixpkgs.nixlore.dev>
-In-Reply-To: <316984@nixpkgs.nixlore.dev>
-References: <316984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glrnvim: init at 1.4.0
+Date: Sat, 08 Jun 2024 13:05:39 +0000
+Message-ID: <317006.rc1632041320@nixpkgs.nixlore.dev>
+In-Reply-To: <317006.rc1627933446@nixpkgs.nixlore.dev>
+References: <317006@nixpkgs.nixlore.dev> <317006.rc1627933446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316984#issuecomment-2156019871
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#discussion_r1632041320
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #318264
+> diff --git a/pkgs/by-name/gl/glrnvim/package.nix b/pkgs/by-name/gl/glrnvim/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "glrnvim";
+> +  version = "1.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "beeender";
+> +    repo = pname;
+
+done

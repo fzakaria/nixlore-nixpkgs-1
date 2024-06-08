@@ -1,43 +1,49 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.ad: disable problematic test on x86_64-darwin
-Date: Sat, 08 Jun 2024 20:03:54 +0000
-Message-ID: <318354.patch.0d90dfa1ac7a@nixpkgs.nixlore.dev>
-In-Reply-To: <318354@nixpkgs.nixlore.dev>
-References: <318354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] elmPackages.elmi-to-json: fix incorrect broken flag
+Date: Sat, 08 Jun 2024 20:06:12 +0000
+Message-ID: <318355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318354/commits/0d90dfa1ac7a2b346ae105bfab4b6507961b3b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318355
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is somewhat curious that it behaves differently exclusively here, but
-I don't think it is necessary to stop shipping a package due to floating
-point arithmetic error—it would be unreasonable to assume there were
-none…
+(cherry picked from commit f166c7778ccf61d7f8b89a9a94060dce070458d0)
 
-See https://github.com/ekmett/ad/issues/113.
+## Description of changes
 
-(cherry picked from commit d90232565e55e4bbdf0cfc93b7323f2fb84fe2c9)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 701c86200bd5..5f94e9d145c7 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -371,4 +371,12 @@ self: super: ({
-   # same
-   # https://hydra.nixos.org/build/174540882/nixlog/9
-   jacinda = dontCheck super.jacinda;
-+
-+  # Greater floating point error on x86_64-darwin (!) for some reason
-+  # https://github.com/ekmett/ad/issues/113
-+  ad = overrideCabal (drv: {
-+    testFlags = drv.testFlags or [ ] ++ [
-+      "-p" "!/issue-108/"
-+    ];
-+  }) super.ad;
- })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318355
+base-commit: 08ec8b85a255f63ff959c07a890bbe806f651ff3

@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ssm-agent: 3.3.131.0 -> 3.3.484.0
-Date: Sat, 08 Jun 2024 18:28:02 +0000
-Message-ID: <318337.patch.b12998229e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <318337@nixpkgs.nixlore.dev>
-References: <318337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.torchWithRocm: mark as broken
+Date: Sat, 08 Jun 2024 18:30:51 +0000
+Message-ID: <318338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318337/commits/b12998229e3c303ccc9988bde76a67cc3f68b7fe
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318338
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6a98862d0da89cc812fc4d0d8e5182c3671e4de)
----
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index a4b76495c2ed..19728be301a8 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -42,13 +42,13 @@ let
- in
- buildGoModule rec {
-   pname = "amazon-ssm-agent";
--  version = "3.3.131.0";
-+  version = "3.3.484.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "amazon-ssm-agent";
-     rev = "refs/tags/${version}";
--    hash = "sha256-fYFY5HQcArSDdh1qtIo4OzeLt+mIlbwlSr4O1py3MAk=";
-+    hash = "sha256-zWjV56xw4eVHKx3J2DDq6b+RYjU0EL9ShQmb72SVBVk=";
-   };
- 
-   vendorHash = null;
+Mark `python311Packages.torchWithRocm` as broken as it requires unavailable (broken ?) `hipblaslt` (see [this comment](https://github.com/NixOS/nixpkgs/blob/c1af65f3cb8a590c688ce35f5578ecc0b2003166/pkgs/development/rocm-modules/5/default.nix#L239)).
+```
+-- hip::amdhip64 is SHARED_LIBRARY
+-- /nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++: CLANGRT compiler options not supported.
+rocrand VERSION: 2.10.17
+hiprand VERSION: 2.10.16
+rocblas VERSION: 3.1.0
+hipblas VERSION: 1.1.0
+CMake Error at cmake/public/LoadHIP.cmake:37 (find_package):
+  By not providing "Findhipblaslt.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "hipblaslt", but CMake did not find one.
+
+  Could not find a package configuration file provided by "hipblaslt" with
+  any of the following names:
+
+    hipblasltConfig.cmake
+    hipblaslt-config.cmake
+
+  Add the installation prefix of "hipblaslt" to CMAKE_PREFIX_PATH or set
+  "hipblaslt_DIR" to a directory containing one of the above files.  If
+  "hipblaslt" provides a separate development package or SDK, be sure it has
+  been installed.
+```
+cc @teh @thoughtpolice @tscholak
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318338
+base-commit: 311cb03dc495705487eebb349fc539190bb40479

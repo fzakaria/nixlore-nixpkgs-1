@@ -1,53 +1,77 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] monado: unstable-2024-01-02 -> 24.0.0
-Date: Sat, 08 Jun 2024 07:43:20 +0000
-Message-ID: <318203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] monado: unstable-2024-01-02 -> 24.0.0
+Date: Sat, 08 Jun 2024 07:43:21 +0000
+Message-ID: <318203.patch.a81c0cd8ab2c@nixpkgs.nixlore.dev>
+In-Reply-To: <318203@nixpkgs.nixlore.dev>
+References: <318203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203/commits/a81c0cd8ab2cf6c9cbe72a37364a778626669b91
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/318177
-
-https://gitlab.freedesktop.org/monado/monado/-/compare/bfa1c16ff9fc759327ca251a5d086b958b1a3b8a...v24.0.0
-
-Looks like ffmpeg was dropped, alongside Basalt and Kimera?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/applications/graphics/monado/default.nix | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318203
-base-commit: 54d99d57971230030c95ea3022f8bc862148b5b2
+diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
+index 4cbd7a8f00c9..72e0df4f13f9 100644
+--- a/pkgs/applications/graphics/monado/default.nix
++++ b/pkgs/applications/graphics/monado/default.nix
+@@ -9,7 +9,6 @@
+ , doxygen
+ , eigen
+ , elfutils
+-, ffmpeg
+ , glslang
+ , gst-plugins-base
+ , gstreamer
+@@ -51,23 +50,23 @@
+ , zlib
+ , zstd
+ , nixosTests
+-# Set as 'false' to build monado without service support, i.e. allow VR
+-# applications linking against libopenxr_monado.so to use OpenXR standalone
+-# instead of via the monado-service program. For more information see:
+-# https://gitlab.freedesktop.org/monado/monado/-/blob/master/doc/targets.md#xrt_feature_service-disabled
++  # Set as 'false' to build monado without service support, i.e. allow VR
++  # applications linking against libopenxr_monado.so to use OpenXR standalone
++  # instead of via the monado-service program. For more information see:
++  # https://gitlab.freedesktop.org/monado/monado/-/blob/master/doc/targets.md#xrt_feature_service-disabled
+ , serviceSupport ? true
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "monado";
+-  version = "unstable-2024-01-02";
++  version = "24.0.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "monado";
+     repo = "monado";
+-    rev = "bfa1c16ff9fc759327ca251a5d086b958b1a3b8a";
+-    hash = "sha256-wXRwOs9MkDre/VeW686DzmvKjX0qCSS13MILbYQD6OY=";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-lFy0VvaLD4Oyu2TZJnaIWjuaJUZjGGDJS0VsRfIUpcc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -92,7 +91,6 @@ stdenv.mkDerivation {
+     dbus
+     eigen
+     elfutils
+-    ffmpeg
+     gst-plugins-base
+     gstreamer
+     hidapi
+@@ -155,4 +153,4 @@ stdenv.mkDerivation {
+     platforms = platforms.linux;
+     mainProgram = "monado-cli";
+   };
+-}
++})

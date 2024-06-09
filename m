@@ -1,19 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.7.2308 -> 1.8.2405
-Date: Fri, 07 Jun 2024 16:52:07 +0000
-Message-ID: <295093.r2105002437@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 19:30:50 +0000
+Message-ID: <295093.c2156751262@nixpkgs.nixlore.dev>
 In-Reply-To: <295093@nixpkgs.nixlore.dev>
 References: <295093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295093#pullrequestreview-2105002437
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295093#issuecomment-2156751262
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now as the amdvlk build is fixed on master!
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+@NickCao could you mark it as ready again?

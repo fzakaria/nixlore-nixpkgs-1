@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 3089 -> 3091
-Date: Sun, 09 Jun 2024 23:55:01 +0000
-Message-ID: <318648.patch.aee3455afdb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 3089 -> 3091
+Date: Sun, 09 Jun 2024 23:56:20 +0000
+Message-ID: <318648.r2106415892@nixpkgs.nixlore.dev>
 In-Reply-To: <318648@nixpkgs.nixlore.dev>
 References: <318648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318648/commits/aee3455afdb77f37bdb411b8fa697be36f948e25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318648#pullrequestreview-2106415892
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 4df9edcfced7..2e5514dd15f2 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -71,13 +71,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "3089";
-+  version = "3091";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-bI1qSO0f+Uf7svcxAKt1g8fEXjJlMcJWO6zhMkjDGPA=";
-+    hash = "sha256-ppujag6Nrk/M9QMQ4mYe2iADsfKzmfKtOP8Ib7GZBmk=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Yep, it builds and passes my smoketest.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

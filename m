@@ -1,57 +1,64 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/terraria: kill session when stopping without world selected
-Date: Sun, 09 Jun 2024 14:55:05 +0000
-Message-ID: <318543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/terraria: kill session when stopping without world selected
+Date: Sun, 09 Jun 2024 14:55:06 +0000
+Message-ID: <318543.patch.f717ec04e05d@nixpkgs.nixlore.dev>
+In-Reply-To: <318543@nixpkgs.nixlore.dev>
+References: <318543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318543/commits/f717ec04e05d572f1a2c8e77a3c84b507db6061d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A smaller part of https://github.com/NixOS/nixpkgs/pull/314621
-
-This PR fixes the `ExecStop` script of the service of the `terraria` NixOS module.
-
-When launching the server without configuring a world to start automatically, the server will show a world selection prompt. The `ExecStop` script would unconditionally send the `exit` command to the `tmux` session, even if the server was still in the world selection phase (during which the exit command doesn't work). This meant that we needed to wait out the systemd timeout timer, which eventually killed the service.
-
-This PR makes it so that if we're still in the world selection phase (checked using shell pattern matching), we will just send a `kill-session` command instead, since we've got nothing to save.
-
-Some other small changes include factoring out `tmux -S terraria.sock` calls and using `writeShellScript` instead of `writeScript`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/games/terraria.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318543
-base-commit: 5043f2e4261b524472fb213626875a0d8f4d1b1c
+diff --git a/nixos/modules/services/games/terraria.nix b/nixos/modules/services/games/terraria.nix
+index 57417b614f71..4c32cc92a1b9 100644
+--- a/nixos/modules/services/games/terraria.nix
++++ b/nixos/modules/services/games/terraria.nix
+@@ -19,15 +19,28 @@ let
+     (boolFlag "secure" cfg.secure)
+     (boolFlag "noupnp" cfg.noUPnP)
+   ];
+-  stopScript = pkgs.writeScript "terraria-stop" ''
+-    #!${pkgs.runtimeShell}
+ 
++  tmuxCmd = "${lib.getExe pkgs.tmux} -S ${lib.escapeShellArg cfg.dataDir}/terraria.sock";
++
++  stopScript = pkgs.writeShellScript "terraria-stop" ''
+     if ! [ -d "/proc/$1" ]; then
+       exit 0
+     fi
+ 
+-    ${getBin pkgs.tmux}/bin/tmux -S ${cfg.dataDir}/terraria.sock send-keys Enter exit Enter
+-    ${getBin pkgs.coreutils}/bin/tail --pid="$1" -f /dev/null
++    lastline=$(${tmuxCmd} capture-pane -p | grep . | tail -n1)
++
++    # If the service is not configured to auto-start a world, it will show the world selection prompt
++    # If the last non-empty line on-screen starts with "Choose World", we know the prompt is open
++    if [[ "$lastline" =~ ^'Choose World' ]]; then
++      # In this case, nothing needs to be saved, so we can kill the process
++      ${tmuxCmd} kill-session
++    else
++      # Otherwise, we send the `exit` command
++      ${tmuxCmd} send-keys Enter exit Enter
++    fi
++
++    # Wait for the process to stop
++    tail --pid="$1" -f /dev/null
+   '';
+ in
+ {
+@@ -152,7 +165,7 @@ in
+         Type = "forking";
+         GuessMainPID = true;
+         UMask = 007;
+-        ExecStart = "${getBin pkgs.tmux}/bin/tmux -S ${cfg.dataDir}/terraria.sock new -d ${pkgs.terraria-server}/bin/TerrariaServer ${concatStringsSep " " flags}";
++        ExecStart = "${tmuxCmd} new -d ${pkgs.terraria-server}/bin/TerrariaServer ${concatStringsSep " " flags}";
+         ExecStop = "${stopScript} $MAINPID";
+       };
+     };

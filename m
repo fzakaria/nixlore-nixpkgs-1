@@ -1,49 +1,87 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
-Date: Sun, 09 Jun 2024 19:16:22 +0000
-Message-ID: <318604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd-networkd: add PREF64 related options
+Date: Sun, 09 Jun 2024 19:16:23 +0000
+Message-ID: <318604.patch.b867cc215f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <318604@nixpkgs.nixlore.dev>
+References: <318604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604/commits/b867cc215f2d01b25f478c6c711b5be9374c3dac
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested to work in the legacy nested `*Config` format as well as the newer flattened format.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/systemd-network-units.nix    |  5 ++++-
+ nixos/modules/system/boot/networkd.nix | 20 ++++++++++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318604
-base-commit: 8e5bca2ebf8d62f8cb15270874fa1d565a6a8d9f
+diff --git a/nixos/lib/systemd-network-units.nix b/nixos/lib/systemd-network-units.nix
+index d15485240bd0..c35309a6d262 100644
+--- a/nixos/lib/systemd-network-units.nix
++++ b/nixos/lib/systemd-network-units.nix
+@@ -147,7 +147,10 @@ in {
+     '' + optionalString (def.ipv6SendRAConfig != { }) ''
+       [IPv6SendRA]
+       ${attrsToSection def.ipv6SendRAConfig}
+-    '' + flip concatMapStrings def.ipv6Prefixes (x: ''
++    '' + flip concatMapStrings def.ipv6PREF64Prefixes (x: ''
++      [IPv6PREF64Prefix]
++      ${attrsToSection x}
++    '') + flip concatMapStrings def.ipv6Prefixes (x: ''
+       [IPv6Prefix]
+       ${attrsToSection x}
+     '') + flip concatMapStrings def.ipv6RoutePrefixes (x: ''
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 79d76a8caa94..761bbe6e03d4 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -952,6 +952,7 @@ let
+           "UseGateway"
+           "UseRoutePrefix"
+           "Token"
++          "UsePREF64"
+         ])
+         (assertValueOneOf "UseDNS" boolValues)
+         (assertValueOneOf "UseDomains" (boolValues ++ ["route"]))
+@@ -962,6 +963,7 @@ let
+         (assertValueOneOf "UseMTU" boolValues)
+         (assertValueOneOf "UseGateway" boolValues)
+         (assertValueOneOf "UseRoutePrefix" boolValues)
++        (assertValueOneOf "UsePREF64" boolValues)
+       ];
+ 
+       sectionDHCPServer = checkUnitConfig "DHCPServer" [
+@@ -1033,6 +1035,14 @@ let
+         (assertValueOneOf "EmitDomains" boolValues)
+       ];
+ 
++      sectionIPv6PREF64Prefix = checkUnitConfigWithLegacyKey "ipv6PREF64PrefixConfig" "IPv6PREF64Prefix" [
++        (assertOnlyFields [
++          "Prefix"
++          "LifetimeSec"
++        ])
++        (assertInt "LifetimeSec")
++      ];
++
+       sectionIPv6Prefix = checkUnitConfigWithLegacyKey "ipv6PrefixConfig" "IPv6Prefix" [
+         (assertOnlyFields [
+           "AddressAutoconfiguration"
+@@ -2013,6 +2023,16 @@ let
+       '';
+     };
+ 
++    ipv6PREF64Prefixes = mkOption {
++      default = [];
++      example = [ { Prefix = "64:ff9b::/96"; } ];
++      type = types.listOf (mkSubsectionType "ipv6PREF64PrefixConfig" check.network.sectionIPv6PREF64Prefix);
++      description = ''
++        A list of IPv6PREF64Prefix sections to be added to the unit. See
++        {manpage}`systemd.network(5)` for details.
++      '';
++    };
++
+     dhcpServerStaticLeases = mkOption {
+       default = [];
+       example = [ { MACAddress = "65:43:4a:5b:d8:5f"; Address = "192.168.1.42"; } ];

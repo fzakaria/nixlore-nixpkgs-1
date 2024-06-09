@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2024.04.30 -> 2024.06.03
-Date: Sun, 09 Jun 2024 11:06:19 +0000
-Message-ID: <318454.merged.1717931179@nixpkgs.nixlore.dev>
-In-Reply-To: <318454@nixpkgs.nixlore.dev>
-References: <318454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmsu: migrate to buildGoModule
+Date: Sun, 09 Jun 2024 11:08:50 +0000
+Message-ID: <318316.c2156446424@nixpkgs.nixlore.dev>
+In-Reply-To: <318316@nixpkgs.nixlore.dev>
+References: <318316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318454
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318316#issuecomment-2156446424
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7031f7e5e65e672e6fb78ded2f9799eecbd86d5.
+> > You should probaly make the move to `pkgs/by-name` as a separate commit
+> 
+> I've always done like that. There is some motivation for doing so?
+
+Shouldn't really matter imo. Just something that a few others have pointed out to me.

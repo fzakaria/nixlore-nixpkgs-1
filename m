@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: merge into single file
-Date: Sun, 09 Jun 2024 06:33:36 +0000
-Message-ID: <317845.c2156349171@nixpkgs.nixlore.dev>
-In-Reply-To: <317845@nixpkgs.nixlore.dev>
-References: <317845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: 1.7.7 -> 1.8.3
+Date: Sun, 09 Jun 2024 06:58:09 +0000
+Message-ID: <317835.c2156355806@nixpkgs.nixlore.dev>
+In-Reply-To: <317835@nixpkgs.nixlore.dev>
+References: <317835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317845#issuecomment-2156349171
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317835#issuecomment-2156355806
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+what probably should be done is add `# nixpkgs-update: no auto update` in the file, OR fix the update script, OR move this line
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4059
+https://github.com/NixOS/nixpkgs/blob/4f6eb3c339773fc03bab9685a4cda75b661c6581/pkgs/applications/networking/cluster/nomad/default.nix#L55
+
+to `aliases.nix` (since iirc `nixpkgs-update` won't update `nomad_1_7` past 1.7.x, but `nomad` as an attrname has no such restriction in its eyes)

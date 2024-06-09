@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prqlc: 0.11.4 -> 0.12.1
-Date: Sun, 09 Jun 2024 18:08:02 +0000
-Message-ID: <318410.r2106325537@nixpkgs.nixlore.dev>
-In-Reply-To: <318410@nixpkgs.nixlore.dev>
-References: <318410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debianutils: 5.17 -> 5.18
+Date: Sun, 09 Jun 2024 18:10:47 +0000
+Message-ID: <318446.c2156723809@nixpkgs.nixlore.dev>
+In-Reply-To: <318446@nixpkgs.nixlore.dev>
+References: <318446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318410#pullrequestreview-2106325537
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318446#issuecomment-2156723809
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

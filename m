@@ -1,81 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.xlwt: refactor
-Date: Sun, 09 Jun 2024 09:55:54 +0000
-Message-ID: <318498.patch.5e01294920aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.canmatrix: refactor
+Date: Sun, 09 Jun 2024 09:55:55 +0000
+Message-ID: <318498.patch.f43fcc42007c@nixpkgs.nixlore.dev>
 In-Reply-To: <318498@nixpkgs.nixlore.dev>
 References: <318498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318498/commits/5e01294920aaa58d096926367159e11e1f8027af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318498/commits/f43fcc42007c017734ec6e927e901239d3b6e877
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- replace nose with pynose
-- add pythonImportsCheck
-- migrate to build-system
-- disable on unsupported Python releases
+- remove vendorized versioneer.py
 ---
- .../python-modules/xlwt/default.nix           | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ .../python-modules/canmatrix/default.nix           | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xlwt/default.nix b/pkgs/development/python-modules/xlwt/default.nix
-index 67b2de049e87..b47a5c4e3cdd 100644
---- a/pkgs/development/python-modules/xlwt/default.nix
-+++ b/pkgs/development/python-modules/xlwt/default.nix
-@@ -1,32 +1,46 @@
- {
-+  lib,
-   buildPythonPackage,
-   fetchPypi,
--  nose,
--  lib,
-+  pynose,
+diff --git a/pkgs/development/python-modules/canmatrix/default.nix b/pkgs/development/python-modules/canmatrix/default.nix
+index 40407492fd63..634eec1da39d 100644
+--- a/pkgs/development/python-modules/canmatrix/default.nix
++++ b/pkgs/development/python-modules/canmatrix/default.nix
+@@ -12,7 +12,9 @@
+   pytestCheckHook,
+   pythonOlder,
+   pyyaml,
 +  setuptools,
-+  pythonOlder,
+   six,
++  versioneer,
+   xlrd,
+   xlwt,
  }:
- 
+@@ -20,7 +22,7 @@
  buildPythonPackage rec {
-   pname = "xlwt";
-   version = "1.3.0";
+   pname = "canmatrix";
+   version = "1.0";
 -  format = "setuptools";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c59912717a9b28f1a3c2a98fd60741014b06b043936dcecbc113eaaada156c88";
-+    hash = "sha256-xZkScXqbKPGjwqmP1gdBAUsGsEOTbc7LwRPqqtoVbIg=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -32,11 +34,15 @@ buildPythonPackage rec {
    };
  
--  nativeCheckInputs = [ nose ];
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pynose ];
-+
-   checkPhase = ''
-+    runHook preCheck
-+
-     nosetests -v
-+
-+    runHook postCheck
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "version = versioneer.get_version()" 'version = "${version}"'
++    # Remove vendorized versioneer.py
++    rm versioneer.py
    '';
  
--  meta = {
-+  pythonImportsCheck = [ "xlwt" ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-+  meta = with lib; {
-     description = "Library to create spreadsheet files compatible with MS";
-     homepage = "https://github.com/python-excel/xlwt";
--    license = with lib.licenses; [
-+    license = with licenses; [
-       bsdOriginal
-       bsd3
--      lgpl21
-+      lgpl21Plus
-     ];
-+    maintainers = with maintainers; [ ];
-   };
- }
++  nativeBuildInputs = [ versioneer ];
++
++  dependencies = [
+     attrs
+     click
+     future

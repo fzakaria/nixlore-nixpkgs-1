@@ -1,28 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
-Date: Sun, 09 Jun 2024 23:35:34 +0000
-Message-ID: <318604.rc1632429580@nixpkgs.nixlore.dev>
-In-Reply-To: <318604.patch.b867cc215f2d@nixpkgs.nixlore.dev>
-References: <318604@nixpkgs.nixlore.dev> <318604.patch.b867cc215f2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xonsh: expose unwrapped
+Date: Sun, 09 Jun 2024 23:35:48 +0000
+Message-ID: <318636.merged.1717976148@nixpkgs.nixlore.dev>
+In-Reply-To: <318636@nixpkgs.nixlore.dev>
+References: <318636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#discussion_r1632429580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318636
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -2013,6 +2023,16 @@ let
->        '';
->      };
->  
-> +    ipv6PREF64Prefixes = mkOption {
-> +      default = [];
-> +      example = [ { Prefix = "2001:db8::/96"; } ];
-
-```suggestion
-      example = [ { Prefix = "64:ff9b::/96"; } ];
-```
-
-https://www.rfc-editor.org/rfc/rfc6052
+Merged into release-24.05 as f589903f0c98110b2ad5fdd764950a99ec26715e.

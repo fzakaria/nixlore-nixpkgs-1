@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: expose unwrapped
-Date: Sun, 09 Jun 2024 22:13:47 +0000
-Message-ID: <317636.c2156812995@nixpkgs.nixlore.dev>
-In-Reply-To: <317636@nixpkgs.nixlore.dev>
-References: <317636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
+Date: Sun, 09 Jun 2024 22:23:44 +0000
+Message-ID: <317900.c2156816323@nixpkgs.nixlore.dev>
+In-Reply-To: <317900@nixpkgs.nixlore.dev>
+References: <317900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317636#issuecomment-2156812995
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#issuecomment-2156816323
+X-GitHub-Login: MilesCranmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+I finally figured out where `codesign` is; it is in `darwin.sigtool`.

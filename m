@@ -1,47 +1,68 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] u-config: init at 0.33.1
-Date: Sun, 09 Jun 2024 07:01:50 +0000
-Message-ID: <318459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] u-config: init at 0.33.1
+Date: Sun, 09 Jun 2024 07:01:51 +0000
+Message-ID: <318459.patch.81bc42c9b801@nixpkgs.nixlore.dev>
+In-Reply-To: <318459@nixpkgs.nixlore.dev>
+References: <318459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318459/commits/81bc42c9b8010726dd5bbb05a90534b6edce4f16
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/u-/u-config/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/u-/u-config/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318459
-base-commit: fb3bf1dec8573d3dd17fab205ecb88fddadc53c0
+diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
+new file mode 100644
+index 000000000000..deeba46483b5
+--- /dev/null
++++ b/pkgs/by-name/u-/u-config/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "u-config";
++  version = "0.33.1";
++
++  src = fetchFromGitHub {
++    owner = "skeeto";
++    repo = "u-config";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-r1zcXKLqw/gK+9k3SX7OCBaZhvV2ya5VC9O3h+WdkyY=";
++  };
++
++  makeFlags = [
++    "CROSS=${stdenv.cc.targetPrefix}"
++    "CC=${lib.getExe stdenv.cc}"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildFlags = [ "pkg-config" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 pkg-config -t $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Smaller, simpler, portable pkg-config clone";
++    homepage = "https://github.com/skeeto/u-config";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++    platforms = lib.platforms.all;
++  };
++})

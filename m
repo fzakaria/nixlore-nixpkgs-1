@@ -1,49 +1,71 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] common-updater-scripts/u-s-v: support --ignore-same-version
-Date: Sun, 09 Jun 2024 17:30:19 +0000
-Message-ID: <318589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] common-updater-scripts/u-s-v: support --ignore-same-version
+Date: Sun, 09 Jun 2024 17:30:20 +0000
+Message-ID: <318589.patch.bcb2f57f18f7@nixpkgs.nixlore.dev>
+In-Reply-To: <318589@nixpkgs.nixlore.dev>
+References: <318589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318589/commits/bcb2f57f18f7a3017a9bcfbd9520eff46bd91df9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This is useful when updating multiple source attributes for a single version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../scripts/update-source-version              | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318589
-base-commit: 328ea4b32c27fd834c490c5ede38939eb0af72f8
+diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+index 75ad6e7a5cf5..37dc232f7248 100755
+--- a/pkgs/common-updater/scripts/update-source-version
++++ b/pkgs/common-updater/scripts/update-source-version
+@@ -12,9 +12,10 @@ usage() {
+     echo "Usage: $scriptName <attr> <version> [<new-source-hash>] [<new-source-url>]"
+     echo "                              [--version-key=<version-key>] [--source-key=<source-key>]"
+     echo "                              [--system=<system>] [--file=<file-to-update>] [--rev=<revision>]"
+-    echo "                              [--ignore-same-hash] [--print-changes]"
++    echo "                              [--ignore-same-hash] [--ignore-same-version] [--print-changes]"
+ }
+ 
++ignoreSameVersion=
+ args=()
+ 
+ for arg in "$@"; do
+@@ -41,6 +42,9 @@ for arg in "$@"; do
+         --ignore-same-hash)
+             ignoreSameHash="true"
+         ;;
++        --ignore-same-version)
++            ignoreSameVersion="true"
++        ;;
+         --print-changes)
+             printChanges="true"
+         ;;
+@@ -139,7 +143,7 @@ if [[ -z "$oldVersion" ]]; then
+     die "Couldn't find out the old version of '$attr'!"
+ fi
+ 
+-if [[ "$oldVersion" = "$newVersion" ]]; then
++if [[ -z "$ignoreSameVersion" && "$oldVersion" = "$newVersion" ]]; then
+     echo "$scriptName: New version same as old version, nothing to do." >&2
+     if [ -n "$printChanges" ]; then
+         printf '[]\n'
+@@ -198,10 +202,12 @@ fi
+ oldHashEscaped=$(echo "$oldHash" | sed -re 's|[+]|\\&|g')
+ tempHashEscaped=$(echo "$tempHash" | sed -re 's|[+]|\\&|g')
+ 
+-# Replace new version
+-sed -i.cmp "$nixFile" -re "$pattern"
+-if cmp -s "$nixFile" "$nixFile.cmp"; then
+-    die "Failed to replace version '$oldVersion' to '$newVersion' in '$attr'!"
++if [[ "$oldVersion" != "$newVersion" ]]; then
++    # Replace new version
++    sed -i.cmp "$nixFile" -re "$pattern"
++    if cmp -s "$nixFile" "$nixFile.cmp"; then
++        die "Failed to replace version '$oldVersion' to '$newVersion' in '$attr'!"
++    fi
+ fi
+ 
+ # Replace new URL

@@ -1,19 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql: add readme with eol-policy
-Date: Sun, 09 Jun 2024 11:55:26 +0000
-Message-ID: <317281.c2156493179@nixpkgs.nixlore.dev>
-In-Reply-To: <317281@nixpkgs.nixlore.dev>
-References: <317281@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 12:12:17 +0000
+Message-ID: <317281.rc1632253914@nixpkgs.nixlore.dev>
+In-Reply-To: <317281.rc1632229882@nixpkgs.nixlore.dev>
+References: <317281@nixpkgs.nixlore.dev> <317281.rc1632229882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317281#issuecomment-2156493179
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317281#discussion_r1632253914
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Putting it in manual will make it less visible for the random package updater, though.
+> diff --git a/pkgs/servers/sql/postgresql/README.md b/pkgs/servers/sql/postgresql/README.md
+> @@ -0,0 +1,22 @@
+> [...]
+> +- Each major version is supported for 5 years.
+> +- Every three months there will be a new minor release, containing bug and security fixes.
+> +- For criticial/security fixes there could be more minor releases inbetween. This happens *very* infrequently.
+> +- After five years, a final minor version is released. This usually happens in early November.
+> +- After that a version is considered end-of-life (EOL).
+> +- Around February each year is the first time an EOL-release will not have received regular updates anymore.
+> +
+> +Technically, we'd not want to have EOL'ed packages in a stable NixOS release, which is to be supported until one month after the previous release. Thus, with NixOS' release schedule in May and November, the oldest PostgreSQL version in nixpkgs would have to be supported until December. It could be argued that a soon-to-be-EOL-ed version should thus be removed in May for the .05 release already.
 
-I can only speak for me here, but I usually just do `nix edit -f. postgresql` to edit the expressions (or use `find`) and I can't recall having checked for a README once (also because I'm not aware of READMEs in pkgs-subdirs being a thing).
+> I define "trivially" as "patch applies without conflicts" here and <=5 patches to apply. Everything else seems a little too error-prone to me then. WDYT?
 
-I think it's where I would've put it and having it in a _manual_ kinda makes sense. But at the end of the day, I think we'll have to link it to anyone who asks anyways.
+I wouldn't even define it. Trivially will be subjective and that's fine. If whoever deals with it can't be confident to fix the problem easily, the package should be marked insecure.

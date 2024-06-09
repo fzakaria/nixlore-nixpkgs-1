@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitmux: 0.10.4 -> 0.11.2
-Date: Sun, 09 Jun 2024 13:19:48 +0000
-Message-ID: <318519.patch.300d50fc14f7@nixpkgs.nixlore.dev>
-In-Reply-To: <318519@nixpkgs.nixlore.dev>
-References: <318519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] application-title-bar: init at 0.6.2
+Date: Sun, 09 Jun 2024 13:20:17 +0000
+Message-ID: <318103.rc1632294801@nixpkgs.nixlore.dev>
+In-Reply-To: <318103.patch.28924ee1014b@nixpkgs.nixlore.dev>
+References: <318103@nixpkgs.nixlore.dev> <318103.patch.28924ee1014b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318519/commits/300d50fc14f73955fada9bc4ee833a1e045cf9e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318103#discussion_r1632294801
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitmux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "antroids";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-KKODCfLL+T4NdflxUFP++TO3OtQWJpLHAnUVqmvIzrg=";
+> +  };
+> +
+> +  buildInputs = with pkgs.kdePackages; [qttools kconfig];
 
-diff --git a/pkgs/applications/version-management/gitmux/default.nix b/pkgs/applications/version-management/gitmux/default.nix
-index 1a5d5c6b3893..cd5a214464ed 100644
---- a/pkgs/applications/version-management/gitmux/default.nix
-+++ b/pkgs/applications/version-management/gitmux/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gitmux";
--  version = "0.10.4";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "arl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-toEKWkyCmeoG6eVK19RKipCqHM7OhZrkWRHNAclFgoI=";
-+    sha256 = "sha256-0Cw98hTg8qPu7BUTBDEgFBOpoCxstPW9HeNXQUUjgGA=";
-   };
- 
-   vendorHash = "sha256-PHY020MIuLlC1LqNGyBJRNd7J+SzoHbNMPAil7CKP/M=";
+```suggestion
+  buildInputs = with kdePackages; [ qttools kconfig ];
+```

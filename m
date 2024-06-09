@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 04.03.07 -> 05.00.01
-Date: Sun, 09 Jun 2024 15:39:23 +0000
-Message-ID: <318479.c2156659168@nixpkgs.nixlore.dev>
-In-Reply-To: <318479@nixpkgs.nixlore.dev>
-References: <318479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.repl-python-wakatime: 0.0.6 -> 0.0.11
+Date: Sun, 09 Jun 2024 15:41:24 +0000
+Message-ID: <318265.c2156659880@nixpkgs.nixlore.dev>
+In-Reply-To: <318265@nixpkgs.nixlore.dev>
+References: <318265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318479#issuecomment-2156659168
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318265#issuecomment-2156659880
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, but I don't touch Apple products. Does look strange but who knows
+Result of `nixpkgs-review pr 318265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.repl-python-wakatime
+- python311Packages.repl-python-wakatime.dist
+- python312Packages.repl-python-wakatime
+- python312Packages.repl-python-wakatime.dist

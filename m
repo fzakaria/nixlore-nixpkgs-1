@@ -1,27 +1,16 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: init at 0.12.2
-Date: Sun, 09 Jun 2024 07:04:02 +0000
-Message-ID: <318101.rc1632188715@nixpkgs.nixlore.dev>
-In-Reply-To: <318101.rc1632135298@nixpkgs.nixlore.dev>
-References: <318101@nixpkgs.nixlore.dev> <318101.rc1632135298@nixpkgs.nixlore.dev>
+Subject: Re: wpsoffice: can not convert to pdf
+Date: Sun, 09 Jun 2024 07:08:18 +0000
+Message-ID: <318452.c2156358888@nixpkgs.nixlore.dev>
+In-Reply-To: <318452@nixpkgs.nixlore.dev>
+References: <318452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318101#discussion_r1632188715
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318452#issuecomment-2156358888
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitbutler/package.nix b/pkgs/by-name/gi/gitbutler/package.nix
-> @@ -0,0 +1,177 @@
-> [...]
-> +        --set-key="Keywords" --set-value="git;" \
-> +        --set-key="StartupWMClass" --set-value="GitButler" \
-> +        $out/share/applications/git-butler.desktop
-> +    ''
-> +    + ''
-> +      runHook postInstall
-> +    '';
-> +
-
-If this PR is still open in ~4 days, I'm happy to test on a RTX3060 to confirm.
+I have tried to run `wpspdf` with `export QT_DEBUG_PLUGINS=1`, here is the log: https://pastebin.mozilla.org/VCTNSYa5. 
+Seems like there is nothing to do about `libtiff.so`, maybe something else is broken in otherwise.

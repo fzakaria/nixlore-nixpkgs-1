@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "cottand" <cottand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sympow:_2.023.6_=E2=86=92_2.023.7?=
-Date: Sun, 09 Jun 2024 10:01:09 +0000
-Message-ID: <318481.c2156423037@nixpkgs.nixlore.dev>
-In-Reply-To: <318481@nixpkgs.nixlore.dev>
-References: <318481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_6: 1.6.8 -> 1.6.10
+Date: Sun, 09 Jun 2024 10:01:37 +0000
+Message-ID: <318393.r2106130321@nixpkgs.nixlore.dev>
+In-Reply-To: <318393@nixpkgs.nixlore.dev>
+References: <318393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318481#issuecomment-2156423037
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318393#pullrequestreview-2106130321
+X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sageWithDoc
+Approved.
+
+Reviewed-by: cottand <cottand@users.noreply.github.com>

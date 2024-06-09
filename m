@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] staruml: 6.1.0 -> 6.1.1
-Date: Sun, 09 Jun 2024 06:45:47 +0000
-Message-ID: <318456.patch.04c1e055eb67@nixpkgs.nixlore.dev>
-In-Reply-To: <318456@nixpkgs.nixlore.dev>
-References: <318456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nulloy: 0.9.8.7 -> 0.9.9
+Date: Sun, 09 Jun 2024 06:47:44 +0000
+Message-ID: <318406.merged.1717915664@nixpkgs.nixlore.dev>
+In-Reply-To: <318406@nixpkgs.nixlore.dev>
+References: <318406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318456/commits/04c1e055eb67192aac4f3104d30c310416685022
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318406
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/staruml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
-index 036f47965b8f..76d57a2e3d3c 100644
---- a/pkgs/tools/misc/staruml/default.nix
-+++ b/pkgs/tools/misc/staruml/default.nix
-@@ -24,12 +24,12 @@ let
-   ];
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "6.1.0";
-+  version = "6.1.1";
-   pname = "staruml";
- 
-   src = fetchurl {
-       url = "https://files.staruml.io/releases-v6/StarUML_${finalAttrs.version}_amd64.deb";
--      sha256 = "sha256-ULdrAQCiQlTN+aRhETj+ASMKkKctFgC2AfvUHGc6stU=";
-+      sha256 = "sha256-AtWzGEegKUDeNLhklm74JNQQqBzdOE4MUYBFp9ubd2A=";
-     };
- 
-   nativeBuildInputs = [ wrapGAppsHook3 dpkg ];
+Merged into master as 4f6eb3c339773fc03bab9685a4cda75b661c6581.

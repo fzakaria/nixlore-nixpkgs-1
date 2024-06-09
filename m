@@ -1,55 +1,126 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
-Date: Sun, 09 Jun 2024 15:35:59 +0000
-Message-ID: <318552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doomsday-engine: init at 2.3.1
+Date: Sun, 09 Jun 2024 15:36:00 +0000
+Message-ID: <318552.patch.0e13698eed48@nixpkgs.nixlore.dev>
+In-Reply-To: <318552@nixpkgs.nixlore.dev>
+References: <318552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552/commits/0e13698eed485b2528809b1a1d0997d2e85bfd17
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #108391
-
-Tested with the DOOM 1 Shareware WAD and it works well!
-
-Known issues include lack of FMOD support, and possible crash under Wayland (workaround: unset `WAYLAND_DISPLAY` for 2.x, and set `SDL_VIDEODRIVER` to `x11` for 3.x).
-
-Neither of them have update scripts for now (much to my chagrin). See Mic92/nix-update#257
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/doomsday-engine/package.nix | 101 ++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/do/doomsday-engine/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318552
-base-commit: 43a8c56bd21d391dd04426182042779b71895a12
+diff --git a/pkgs/by-name/do/doomsday-engine/package.nix b/pkgs/by-name/do/doomsday-engine/package.nix
+new file mode 100644
+index 000000000000..9dce4beefbd6
+--- /dev/null
++++ b/pkgs/by-name/do/doomsday-engine/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  cmake,
++  ninja,
++  pkg-config,
++  python3,
++  makeBinaryWrapper,
++
++  SDL2,
++  SDL2_mixer,
++  the-foundation,
++  ncurses,
++  glbinding,
++  assimp,
++  glib,
++  qt5,
++  xorg,
++
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "doomsday-engine";
++  version = "2.3.1";
++
++  src = fetchFromGitHub {
++    owner = "skyjake";
++    repo = "Doomsday-Engine";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7jLL8ho3JL4amSTTu9ICmK1rcXIlJ9XWzh/rE6jT1zI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    python3
++    makeBinaryWrapper
++
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_mixer
++    the-foundation
++    ncurses
++    glbinding
++    assimp
++    glib
++
++    qt5.qtbase
++    qt5.qtx11extras
++    xorg.libXrandr
++    xorg.libXxf86vm
++  ];
++
++  # TODO: enable FMOD support by setting FMOD_DIR
++  cmakeFlags = [
++    (lib.cmakeBool "DENG_ASSIMP_EMBEDDED" false) # Use system assimp
++    (lib.cmakeFeature "DE_PREFIX" (placeholder "out")) # Legacy output prefix
++  ];
++
++  preConfigure = ''
++    # Doomsday builds PK3 files for these games by default - PK3 files are really just ZIP files,
++    # whose contents must have a modification date not earlier than 1980.
++    find doomsday/{apps/client/data,apps/plugins/{doom,heretic,hexen,doom64}/{defs,data}} \
++      -exec touch -d '1980-01-01T00:00:00Z' {} +
++  '';
++
++  # Doomsday Engine does not like Wayland (will SIGSEGV upon launch)
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/doomsday \
++      --set "QT_QPA_PLATFORM" "xcb"
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "v([0-9.]+)$"
++    ];
++  };
++
++  meta = {
++    description = "Doom / Heretic / Hexen port with enhanced graphics";
++    homepage = "https://dengine.net/";
++    changelog = "https://manual.dengine.net/version/${finalAttrs.version}";
++    license = with lib.licenses; [
++      gpl3 # Applications
++      lgpl3 # Core libraries
++    ];
++    maintainers = with lib.maintainers; [ pluiedev ];
++    platforms = with lib.platforms; unix ++ windows;
++    # Doomsday 2 relies on QTKit which is deprecated and no longer exists on aarch64-darwin
++    # See https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2157550507
++    badPlatforms = [ "aarch64-darwin" ];
++    mainProgram = "doomsday";
++  };
++})

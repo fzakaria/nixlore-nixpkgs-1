@@ -1,24 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: make the build reproducible
-Date: Sun, 09 Jun 2024 17:14:40 +0000
-Message-ID: <318499.rc1632354555@nixpkgs.nixlore.dev>
-In-Reply-To: <318499.rc1632296030@nixpkgs.nixlore.dev>
-References: <318499@nixpkgs.nixlore.dev> <318499.rc1632296030@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
+Date: Sun, 09 Jun 2024 17:14:45 +0000
+Message-ID: <318506.rc1632354579@nixpkgs.nixlore.dev>
+In-Reply-To: <318506.patch.304772f50a8f@nixpkgs.nixlore.dev>
+References: <318506@nixpkgs.nixlore.dev> <318506.patch.304772f50a8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#discussion_r1632354555
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#discussion_r1632354579
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-> @@ -34,6 +34,9 @@ stdenv.mkDerivation rec {
->    patches = [
->      # Removes hardcoded toolchain for aarch64, allowing successful aarch64 builds.
->      ./0001-toolchain.patch
-> +    # Avoid leaking the build timestamp
-> +    # https://sourceforge.net/p/refind/code/merge-requests/53/
-> +    ./reproducible.patch
+> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+> @@ -117,6 +119,8 @@ stdenv.mkDerivation (finalAttrs: {
+>        package = finalAttrs.finalPackage;
+>        command = "7zz --help";
+>      };
+> +    # used by update script
+> +    unfree = _7zz.override { enableUnfree = true; };
 
-Right, so it makes it easier to work with `git am` and rebase all patches in one go. Good to know - though indeed probably not universally necessary.
+also, this is probably fine for the update script, but we should probably note that `_7zz` should never be used anywhere else in the file

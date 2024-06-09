@@ -1,36 +1,31 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] setup-hooks/autoreconf: support structuredAttrs
-Date: Sun, 09 Jun 2024 19:53:33 +0000
-Message-ID: <318614.patch.d7c257035d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] stdenv: concatStringsSep: quote ${sep}
+Date: Sun, 09 Jun 2024 19:53:34 +0000
+Message-ID: <318614.patch.64eaa6318185@nixpkgs.nixlore.dev>
 In-Reply-To: <318614@nixpkgs.nixlore.dev>
 References: <318614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614/commits/d7c257035d5ffc0bf5d70fa85796aa238e4f4a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614/commits/64eaa6318185fe0c3e54b0e4e0f2d5b12ebe34ab
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested db with and without __structuredAttrs.
 ---
- pkgs/build-support/setup-hooks/autoreconf.sh | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/autoreconf.sh b/pkgs/build-support/setup-hooks/autoreconf.sh
-index 6ce879ac092d..763ea649c1c4 100644
---- a/pkgs/build-support/setup-hooks/autoreconf.sh
-+++ b/pkgs/build-support/setup-hooks/autoreconf.sh
-@@ -2,6 +2,11 @@ preConfigurePhases="${preConfigurePhases:-} autoreconfPhase"
- 
- autoreconfPhase() {
-     runHook preAutoreconf
--    autoreconf ${autoreconfFlags:---install --force --verbose}
-+
-+    local flagsArray=()
-+    : "${autoreconfFlags:=--install --force --verbose}"
-+    concatTo flagsArray autoreconfFlags
-+
-+    autoreconf "${flagsArray[@]}"
-     runHook postAutoreconf
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 7666360fb7bb..5c9b2c1064db 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -382,7 +382,7 @@ concatStringsSep() {
+                 local IFS="$sep"
+                 echo -n "${nameref[*]}" ;;
+             *)
+-                echo -n "${nameref// /${sep}}" ;;
++                echo -n "${nameref// /"${sep}"}" ;;
+         esac
+     fi
  }

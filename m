@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] corrosion: 0.4.8 -> 0.5
-Date: Sun, 09 Jun 2024 05:13:21 +0000
-Message-ID: <308448.c2156323712@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 05:49:24 +0000
+Message-ID: <308448.c2156333199@nixpkgs.nixlore.dev>
 In-Reply-To: <308448@nixpkgs.nixlore.dev>
 References: <308448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308448#issuecomment-2156323712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308448#issuecomment-2156333199
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Result of `nixpkgs-review pr 308448` run on x86_64-linux [1](https://github.com/
 
   1 package failed to build:
 
-- libsForQt5.angelfish (plasma5Packages.angelfish)
+- libsForQt5.angelfish
 
   121 packages built:
 

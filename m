@@ -1,59 +1,38 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] urdfdom: 3.3.1 -> 4.0.0
-Date: Sun, 09 Jun 2024 21:17:58 +0000
-Message-ID: <318625.patch.68ea0dcd0ffc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pinocchio: explicit dependency on console-bridge
+Date: Sun, 09 Jun 2024 21:17:59 +0000
+Message-ID: <318625.patch.a21129429640@nixpkgs.nixlore.dev>
 In-Reply-To: <318625@nixpkgs.nixlore.dev>
 References: <318625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318625/commits/68ea0dcd0ffceae84b9f031b527086e0e4d41c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318625/commits/a21129429640527592d3517dede9750627eed6c2
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the patch to fix the conflicts and no longer propagate
-console-bridge and tinyxml2, which are now only private dependencies.
 ---
- pkgs/development/libraries/urdfdom/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/pinocchio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/urdfdom/default.nix b/pkgs/development/libraries/urdfdom/default.nix
-index 6e59914044fc..f26162ac8c83 100644
---- a/pkgs/development/libraries/urdfdom/default.nix
-+++ b/pkgs/development/libraries/urdfdom/default.nix
-@@ -1,27 +1,28 @@
- { lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, validatePkgConfig
--, urdfdom-headers, console-bridge, tinyxml }:
-+, tinyxml-2, console-bridge, urdfdom-headers }:
- 
- stdenv.mkDerivation rec {
-   pname = "urdfdom";
--  version = "3.1.1";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ros";
-     repo = pname;
-     rev = version;
--    hash = "sha256-UdkGJAXK3Q8QJaqMZBA5/FKUgWq9EVeqkqwVewTlTD8=";
-+    hash = "sha256-t1ff5aRHE7LuQdCXuooWPDUgPWjyYyQmQUB1RJmte1w=";
-   };
- 
-   patches = [
-     # Fix CMake relative install dir assumptions (https://github.com/ros/urdfdom/pull/142)
-     (fetchpatch {
--      url = "https://github.com/ros/urdfdom/commit/cbe6884d267779463bb444be851f6404e692cc0a.patch";
--      hash = "sha256-1gTRKIGqiSRion76bGecSfFJSBskYUJguUIa6ePIiX4=";
-+      url = "https://github.com/ros/urdfdom/commit/61a7e35cd5abece97259e76aed8504052b2f5b53.patch";
-+      hash = "sha256-b3bEbbaSUDkwTEHJ8gVPEb+AR/zuWwLqiAW5g1T1dPU=";
-     })
+diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
+index 51306577fbe8..8c5e1b6547b3 100644
+--- a/pkgs/development/libraries/pinocchio/default.nix
++++ b/pkgs/development/libraries/pinocchio/default.nix
+@@ -6,6 +6,7 @@
+ , eigen
+ , example-robot-data
+ , collisionSupport ? !stdenv.isDarwin
++, console-bridge
+ , jrl-cmakemodules
+ , hpp-fcl
+ , urdfdom
+@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-   nativeBuildInputs = [ cmake pkg-config validatePkgConfig ];
--  propagatedBuildInputs = [ urdfdom-headers console-bridge tinyxml ];
-+  buildInputs = [ tinyxml-2 console-bridge ];
-+  propagatedBuildInputs = [ urdfdom-headers ];
- 
-   meta = with lib; {
-     description = "Provides core data structures and a simple XML parser for populating the class data structures from an URDF file";
+   propagatedBuildInputs = [
++    console-bridge
+     jrl-cmakemodules
+     urdfdom
+   ] ++ lib.optionals (!pythonSupport) [

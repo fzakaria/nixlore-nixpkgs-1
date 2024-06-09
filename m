@@ -1,43 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] emilua: use mesonCheckFlags
-Date: Sun, 09 Jun 2024 15:58:33 +0000
-Message-ID: <318562.patch.b757e385e62e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] folks: use mesonCheckFlags
+Date: Sun, 09 Jun 2024 15:58:34 +0000
+Message-ID: <318562.patch.cd98e37806dd@nixpkgs.nixlore.dev>
 In-Reply-To: <318562@nixpkgs.nixlore.dev>
 References: <318562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/b757e385e62e28648845ff2211db8f3de6b02a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/cd98e37806dd7398524bcfeb0146d7ed9b571d82
 X-GitHub-Login: ChrisLynn25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested by enabling doCheck.
 ---
- pkgs/development/interpreters/emilua/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/folks/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index e71c47ae59cb..b38f952a5ba1 100644
---- a/pkgs/development/interpreters/emilua/default.nix
-+++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -98,13 +98,13 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
+index 0f40be439a3a..cfcdfe6ed079 100644
+--- a/pkgs/development/libraries/folks/default.nix
++++ b/pkgs/development/libraries/folks/default.nix
+@@ -90,12 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # occur inconsistently
+   doCheck = false;
  
-   doCheck = true;
- 
--  # Skipped test: libpsx
--  # Known issue with no-new-privs disabled in the Nix build environment.
+-  # Prevents e-d-s add-contacts-stress-test from timing out
 -  checkPhase = ''
 -    runHook preCheck
--    meson test --print-errorlogs --no-suite libpsx
+-    meson test --timeout-multiplier 4
 -    runHook postCheck
 -  '';
 +  mesonCheckFlags = [
-+    "--print-errorlogs"
-+
-+    # Skipped test: libpsx
-+    # Known issue with no-new-privs disabled in the Nix build environment.
-+    "--no-suite" "libpsx"
++    # Prevents e-d-s add-contacts-stress-test from timing out
++    "--timeout-multiplier" "4"
 +  ];
  
-   meta = with lib; {
-     description = "Lua execution engine";
+   postPatch = lib.optionalString telepathySupport ''
+     patchShebangs tests/tools/manager-file.py

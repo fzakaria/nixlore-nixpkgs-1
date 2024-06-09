@@ -1,47 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.xlwt: refactor, python312Packages.canmatrix: refactor
-Date: Sun, 09 Jun 2024 09:55:53 +0000
-Message-ID: <318498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.xlwt: refactor
+Date: Sun, 09 Jun 2024 09:55:54 +0000
+Message-ID: <318498.patch.5e01294920aa@nixpkgs.nixlore.dev>
+In-Reply-To: <318498@nixpkgs.nixlore.dev>
+References: <318498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318498/commits/5e01294920aaa58d096926367159e11e1f8027af
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- replace nose with pynose
+- add pythonImportsCheck
+- migrate to build-system
+- disable on unsupported Python releases
 ---
+ .../python-modules/xlwt/default.nix           | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318498
-base-commit: 7d916e720af6b2ca355e4d0cfb8e4f742c172239
+diff --git a/pkgs/development/python-modules/xlwt/default.nix b/pkgs/development/python-modules/xlwt/default.nix
+index 67b2de049e87..b47a5c4e3cdd 100644
+--- a/pkgs/development/python-modules/xlwt/default.nix
++++ b/pkgs/development/python-modules/xlwt/default.nix
+@@ -1,32 +1,46 @@
+ {
++  lib,
+   buildPythonPackage,
+   fetchPypi,
+-  nose,
+-  lib,
++  pynose,
++  setuptools,
++  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xlwt";
+   version = "1.3.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c59912717a9b28f1a3c2a98fd60741014b06b043936dcecbc113eaaada156c88";
++    hash = "sha256-xZkScXqbKPGjwqmP1gdBAUsGsEOTbc7LwRPqqtoVbIg=";
+   };
+ 
+-  nativeCheckInputs = [ nose ];
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pynose ];
++
+   checkPhase = ''
++    runHook preCheck
++
+     nosetests -v
++
++    runHook postCheck
+   '';
+ 
+-  meta = {
++  pythonImportsCheck = [ "xlwt" ];
++
++  meta = with lib; {
+     description = "Library to create spreadsheet files compatible with MS";
+     homepage = "https://github.com/python-excel/xlwt";
+-    license = with lib.licenses; [
++    license = with licenses; [
+       bsdOriginal
+       bsd3
+-      lgpl21
++      lgpl21Plus
+     ];
++    maintainers = with maintainers; [ ];
+   };
+ }

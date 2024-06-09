@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goda: 0.5.8 -> 0.5.9
-Date: Sun, 09 Jun 2024 20:31:55 +0000
-Message-ID: <318619.patch.39260405b7e4@nixpkgs.nixlore.dev>
-In-Reply-To: <318619@nixpkgs.nixlore.dev>
-References: <318619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/mpv: adapt to the new mpv wrapper
+Date: Sun, 09 Jun 2024 20:32:27 +0000
+Message-ID: <318588.rc1632387386@nixpkgs.nixlore.dev>
+In-Reply-To: <318588.patch.f862ae2e3137@nixpkgs.nixlore.dev>
+References: <318588@nixpkgs.nixlore.dev> <318588.patch.f862ae2e3137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318619/commits/39260405b7e4ae30d55416b5ad84e282e88c8414
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318588#discussion_r1632387386
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/goda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/mpv.nix b/nixos/tests/mpv.nix
+> @@ -12,7 +12,8 @@ in
+>      {
+>        environment.systemPackages = [
+>          pkgs.curl
+> -        (pkgs.wrapMpv pkgs.mpv-unwrapped {
+> +        (pkgs.mpv-unwrapped.wrapper {
+> +          mpv = pkgs.mpv-unwrapped;
 
-diff --git a/pkgs/development/tools/goda/default.nix b/pkgs/development/tools/goda/default.nix
-index df8de49277cf..ff8b0cecbc90 100644
---- a/pkgs/development/tools/goda/default.nix
-+++ b/pkgs/development/tools/goda/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "goda";
--  version = "0.5.8";
-+  version = "0.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "loov";
-     repo = "goda";
-     rev = "v${version}";
--    hash = "sha256-WmOe3MfFWUnFSuwntHUjN+NeeT7TdxfBOgciviYZC0Y=";
-+    hash = "sha256-tkGIo4FWIFFMtp4rP0GJaF7B6lrmtjaAVx45G4wAPQg=";
-   };
- 
-   vendorHash = "sha256-FYjlOYB0L4l6gF8hYtJroV1qMQD0ZmKWXBarjyConRs=";
+I think this could be:
+```suggestion
+        (pkgs.mpv.override {
+```

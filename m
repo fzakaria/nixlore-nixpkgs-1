@@ -1,40 +1,22 @@
-From: "Cazim Hysi" <cazim.hysi@gmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dungeondraft: init at 1.1.0.6
-Date: Sun, 09 Jun 2024 14:51:07 +0000
-Message-ID: <318542.patch.f0eb1bede5dd@nixpkgs.nixlore.dev>
-In-Reply-To: <318542@nixpkgs.nixlore.dev>
-References: <318542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.10 -> 2.2.0
+Date: Sun, 09 Jun 2024 14:51:09 +0000
+Message-ID: <318538.c2156638804@nixpkgs.nixlore.dev>
+In-Reply-To: <318538@nixpkgs.nixlore.dev>
+References: <318538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318542/commits/f0eb1bede5dd0a7915c0d90a6b7b0327dd13fe46
-X-GitHub-Login: chysi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318538#issuecomment-2156638804
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dungeondraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/by-name/du/dungeondraft/package.nix b/pkgs/by-name/du/dungeondraft/package.nix
-index 2b67bedaa343..db4d6278c513 100644
---- a/pkgs/by-name/du/dungeondraft/package.nix
-+++ b/pkgs/by-name/du/dungeondraft/package.nix
-@@ -4,7 +4,7 @@
- , autoPatchelfHook
- , makeWrapper
- , dpkg
--, alsaLib
-+, alsa-lib
- , eudev
- , gnome
- , libglvnd
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   dontBuild = true;
-   nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-   buildInputs = [
--    alsaLib
-+    alsa-lib
-     eudev
-     gnome.zenity
-     libglvnd
+Result of `nixpkgs-review pr 318538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist

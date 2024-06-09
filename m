@@ -1,33 +1,50 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] skalibs: 2.14.1.1 -> 2.14.2.0
-Date: Sun, 09 Jun 2024 15:19:47 +0000
-Message-ID: <318550.patch.818eeeca5267@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] execline: 2.9.5.1 -> 2.9.6.0
+Date: Sun, 09 Jun 2024 15:19:48 +0000
+Message-ID: <318550.patch.27560ef8f697@nixpkgs.nixlore.dev>
 In-Reply-To: <318550@nixpkgs.nixlore.dev>
 References: <318550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318550/commits/818eeeca526731d4161a91b77030d43e1d69911f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318550/commits/27560ef8f697c5597f15038d815a275f5505d640
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/skalibs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/skaware-packages/execline/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
-index 49d0363e8582..b88cb2c5fde1 100644
---- a/pkgs/development/skaware-packages/skalibs/default.nix
-+++ b/pkgs/development/skaware-packages/skalibs/default.nix
-@@ -6,8 +6,8 @@
+diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+index 817787ce61e7..75b568077705 100644
+--- a/pkgs/development/skaware-packages/execline/default.nix
++++ b/pkgs/development/skaware-packages/execline/default.nix
+@@ -1,14 +1,14 @@
+ { lib, skawarePackages, skalibs }:
  
- skawarePackages.buildPackage {
-   pname = "skalibs";
--  version = "2.14.1.1";
--  sha256 = "trebgW9LoLaAFnaw7UF5tZyMeAnu/+JttnLkBGNr78M=";
-+  version = "2.14.2.0";
-+  sha256 = "sha256-3f7Fcw5bLxnQOB7Pf3lrOabkcyNr2grY03dqP+ewfkM=";
+ let
+-  version = "2.9.5.1";
++  version = "2.9.6.0";
  
-   description = "A set of general-purpose C programming libraries";
+ in skawarePackages.buildPackage {
+   inherit version;
  
+   pname = "execline";
+   # ATTN: also check whether there is a new manpages version
+-  sha256 = "33UANdD7IccmW/+37X4bZh3h6EKUSiJSvc3cMtDZchc=";
++  sha256 = "uion6Xxetr18pqCYeokl5ERlpb6ZbaoNGPj+yjfXVxo=";
+ 
+   # Maintainer of manpages uses following versioning scheme: for every
+   # upstream $version he tags manpages release as ${version}.1, and,
+@@ -16,8 +16,8 @@ in skawarePackages.buildPackage {
+   # ${version}.3 and so on are created.
+   manpages = skawarePackages.buildManPages {
+     pname = "execline-man-pages";
+-    version = "2.9.5.1.1";
+-    sha256 = "hLo0TJJ4F2UQ+NkyO9DvVHO0ec86Eps1z99HthBzoIc=";
++    version = "2.9.6.0.1";
++    sha256 = "0lyX3rIUZ2JqWioRSm22uDS+q9ONkwIZxfR5E2pSDC4=";
+     description = "Port of the documentation for the execline suite to mdoc";
+     maintainers = [ lib.maintainers.sternenseemann ];
+   };

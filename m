@@ -1,73 +1,18 @@
-From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
-Date: Sun, 09 Jun 2024 22:46:03 +0000
-Message-ID: <317900.c2156822921@nixpkgs.nixlore.dev>
-In-Reply-To: <317900@nixpkgs.nixlore.dev>
-References: <317900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wstunnel: 0.5.1.0 -> 9.6.2
+Date: Sun, 09 Jun 2024 22:46:24 +0000
+Message-ID: <317840.c2156823027@nixpkgs.nixlore.dev>
+In-Reply-To: <317840@nixpkgs.nixlore.dev>
+References: <317840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#issuecomment-2156822921
-X-GitHub-Login: MilesCranmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317840#issuecomment-2156823027
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Very odd. This is the current error it's stuck at:
-```
-nix run --impure --expr 'with import ./. {}; ((julia_19.withPackages) ["Plots"])'
-error: builder for '/nix/store/8pwim6gghwada1n3y84bnm1lip1admc2-julia-1.9.4.drv' failed with exit code 2;
-       last 25 log lines:
-       > rm -f /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/julia/stdlib/v`cut -d. -f1-2 < /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/VERSION`/*/build-configured
-       > rm -f /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/julia/stdlib/v`cut -d. -f1-2 < /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/VERSION`/*/build-compiled
-       > rm -f /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/julia/stdlib/v`cut -d. -f1-2 < /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/VERSION`/*/build-checked
-       > # Copy in beautiful new man page
-       > /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/contrib/install.sh 644 /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/usr/share/man/man1/julia.1 /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/man/man1/
-       > # Copy .desktop file
-       > mkdir -p /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/applications/
-       > /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/contrib/install.sh 644 /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/contrib/julia.desktop /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/applications/
-       > # Install appdata file
-       > mkdir -p /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/appdata/
-       > /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/contrib/install.sh 644 /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/contrib/julia.appdata.xml /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/share/appdata/
-       > # Update RPATH entries and JL_SYSTEM_IMAGE_PATH if ../lib/julia != ../lib/julia
-       > # Set rpath for libjulia-internal, which is moving from `../lib` to `../lib/julia`.
-       > install_name_tool -add_rpath @loader_path/../ /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/lib/julia/libjulia-internal.dylib
-       > install_name_tool -add_rpath @loader_path/../ /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/lib/julia/libjulia-codegen.dylib
-       > # Fix rpaths for dependencies. This should be fixed in BinaryBuilder later.
-       > # Next, overwrite relative path to libjulia-internal in our loader if $(LOADER_BUILD_DEP_LIBS) != $(LOADER_INSTALL_DEP_LIBS)
-       > MSYS2_ARG_CONV_EXCL='*' /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/usr/tools/stringreplace $(strings -t x - '/nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/lib/libjulia.1.9.dylib' | grep "libgcc_s.1.1.dylib:libopenlibm.dylib:@:@libjulia-internal.1.dylib:@libjulia-codegen.1.dylib:$" | awk '{print $1;}') "julia/libgcc_s.1.1.dylib:julia/libopenlibm.dylib:@:@julia/libjulia-internal.1.dylib:@julia/libjulia-codegen.1.dylib:" 255 "/nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/lib/libjulia.1.9.dylib"
-       > # Codesign the libjulia we just modified
-       > /private/tmp/nix-build-julia-1.9.4.drv-0/julia-1.9.4/contrib/codesign.sh "" "/nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/lib/libjulia.1.9.dylib"
-       > Codesigning with identity -
-       > Codesigning /nix/store/i7yl2z44xy4dsnwxshhnamixizhd82j0-julia-1.9.4/lib/libjulia.1.9.dylib...
-       > The following arguments were not expected: --deep --timestamp -vvv --option=runtime
-       > Run with --help for more information.
-       > make: *** [Makefile:292: install] Error 109
-       For full logs, run 'nix log /nix/store/8pwim6gghwada1n3y84bnm1lip1admc2-julia-1.9.4.drv'.
-error: 1 dependencies of derivation '/nix/store/x4cwrwrpbvdd00zbncs75fgdw4w7a7qf-julia-package-closure.yml.drv' failed to build
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:9:12:
-            8|
-            9|   strict = derivationStrict drvAttrs;
-             |            ^
-           10|
+> There seems to be some cleanup needed for the `wstunnel` nixos module to function properly. Are you up to the task, or would you rather not touch it?
 
-       … while evaluating derivation 'julia-1.9.4-env'
-         whose name attribute is located at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:331:7
-
-       … while evaluating attribute 'artifactsNix' of derivation 'julia-1.9.4-env'
-         at /Users/mcranmer/PermaDocuments/nixpkgs/pkgs/development/julia-modules/default.nix:181:11:
-          180|   inherit minimalRegistry;
-          181|   inherit artifactsNix;
-             |           ^
-          182|   inherit overridesJson;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: 1 dependencies of derivation '/nix/store/q6zxqwi04vi67qcsjj6yh6jwzcbakwqg-julia-sources.nix.drv' failed to build
-```
-For that specific error, the only place it could come from is (via https://github.com/search?q=repo:JuliaLang/julia%20/codesign.*option%3Druntime/&type=code) here:
-
-https://github.com/JuliaLang/julia/blob/8a7d8f444ace6156fb73ce5a23ade9ff692fb678/contrib/mac/app/Makefile#L61
-
-Which means it's trying to build the dmg file. Is that expected/desired? I would have thought it would just build the binary?
+I think it only refer to the `pkgs.wstunnel` but CLI API should be the same. I didn't lookin to too much.
+I am okay to work them thru but not in this PR if possible. @h7x4 how usually this should be handled?

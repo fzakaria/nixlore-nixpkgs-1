@@ -1,85 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cottand" <cottand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.hpccm: 22.10.0 -> 23.11.0
-Date: Sun, 09 Jun 2024 08:40:35 +0000
-Message-ID: <318484.patch.0fa642aebc80@nixpkgs.nixlore.dev>
-In-Reply-To: <318484@nixpkgs.nixlore.dev>
-References: <318484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_6: 1.6.8 -> 1.6.10
+Date: Sun, 09 Jun 2024 08:42:13 +0000
+Message-ID: <318393.c2156394262@nixpkgs.nixlore.dev>
+In-Reply-To: <318393@nixpkgs.nixlore.dev>
+References: <318393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318484/commits/0fa642aebc80ca40d4e205db74228dea5abc7edf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318393#issuecomment-2156394262
+X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/hpc-container-maker/compare/refs/tags/v22.10.0...v23.11.0
+hey @makuru-dd , thank you very much for your PR.
 
-Changelog: https://github.com/NVIDIA/hpc-container-maker/blob/v23.11.0/CHANGELOG.md
----
- .../python-modules/hpccm/default.nix          | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+version checks out great:
+```bash
+$ NIXPKGS_ALLOW_UNFREE=1 nix run "github:makuru-dd/nixpkgs/nomadUpdate#nomad_1_6" --impure -- --version
 
-diff --git a/pkgs/development/python-modules/hpccm/default.nix b/pkgs/development/python-modules/hpccm/default.nix
-index 2404e7a3888b..1ab5e163a0bc 100644
---- a/pkgs/development/python-modules/hpccm/default.nix
-+++ b/pkgs/development/python-modules/hpccm/default.nix
-@@ -1,29 +1,36 @@
- {
-   lib,
--  fetchFromGitHub,
--  buildPythonPackage,
--  six,
-   archspec,
--  pytestCheckHook,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-   pytest-xdist,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  six,
- }:
- 
- buildPythonPackage rec {
-   pname = "hpccm";
--  version = "22.10.0";
--  format = "setuptools";
-+  version = "23.11.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "hpc-container-maker";
--    rev = "v${version}";
--    hash = "sha256-dLMbwtvn7HTVVlWHAzXU19ERdJxytf9NlnqMXW6ShKI=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-uB2+1Nc+SgPzB5hJI1L6yD8gn0hGOkIZF6rejq4rYg8=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     six
-     archspec
-   ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
-@@ -39,10 +46,11 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "HPC Container Maker";
--    mainProgram = "hpccm";
-     homepage = "https://github.com/NVIDIA/hpc-container-maker";
-+    changelog = "https://github.com/NVIDIA/hpc-container-maker/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
--    platforms = platforms.x86;
-     maintainers = with maintainers; [ atila ];
-+    mainProgram = "hpccm";
-+    platforms = platforms.x86;
-   };
- }
+Nomad v1.6.10
+```
+
+
+Could you please amend your commit message and PR title to say: `nomad_1_6: 1.6.8 -> 1.6.10`? Technically you are updating `nomad_1_6`, not `nomad`

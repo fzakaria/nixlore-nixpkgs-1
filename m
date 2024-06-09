@@ -1,15 +1,27 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "d4rkstar" <d4rkstar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
-Date: Sun, 09 Jun 2024 03:51:44 +0000
-Message-ID: <316573.c2156301282@nixpkgs.nixlore.dev>
-In-Reply-To: <316573@nixpkgs.nixlore.dev>
-References: <316573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
+Date: Sun, 09 Jun 2024 06:30:00 +0000
+Message-ID: <316731.rc1632183549@nixpkgs.nixlore.dev>
+In-Reply-To: <316731.rc1632126519@nixpkgs.nixlore.dev>
+References: <316731@nixpkgs.nixlore.dev> <316731.rc1632126519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316573#issuecomment-2156301282
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#discussion_r1632183549
+X-GitHub-Login: d4rkstar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflict resolved. Thanks in advance.
+> diff --git a/pkgs/by-name/nu/nuv/package.nix b/pkgs/by-name/nu/nuv/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests = {
+> +    simple = callPackage ./tests.nix {inherit pname version; };
+> +  };
+> +
+> +  subPackages = [ "." ];
+> +  vendorHash = "sha256-JkQbQ2NEaumXbAfsv0fNiQf/EwMs3SDLHvu7c/bU7fU=";
+
+Moved these lines as suggested. Let me know is ok now

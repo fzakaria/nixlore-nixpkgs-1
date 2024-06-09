@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: fix build on FreeBSD cross
-Date: Sun, 09 Jun 2024 09:35:00 +0000
-Message-ID: <318174.merged.1717925700@nixpkgs.nixlore.dev>
-In-Reply-To: <318174@nixpkgs.nixlore.dev>
-References: <318174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: init at 0.8.1
+Date: Sun, 09 Jun 2024 09:35:49 +0000
+Message-ID: <318492.c2156414960@nixpkgs.nixlore.dev>
+In-Reply-To: <318492@nixpkgs.nixlore.dev>
+References: <318492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318174
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318492#issuecomment-2156414960
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 788a1c9eec6eceb815b03826b94ceb3544998b99.
+Result of `nixpkgs-review pr 318492` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- md-tui

@@ -1,18 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: adguardhome: misleading assertion message
-Date: Sun, 09 Jun 2024 07:17:58 +0000
-Message-ID: <318460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giada: move to `finalAttrs`; cleanup
+Date: Sun, 09 Jun 2024 07:22:59 +0000
+Message-ID: <318451.r2106096817@nixpkgs.nixlore.dev>
+In-Reply-To: <318451@nixpkgs.nixlore.dev>
+References: <318451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318460
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318451#pullrequestreview-2106096817
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/9b5328b7f761a7bbdc0e332ac4cf076a3eedb89b/nixos/modules/services/networking/adguardhome.nix#L143
+Approved.
 
-Should be `settings.bind_port` (copy paste error)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/318460
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

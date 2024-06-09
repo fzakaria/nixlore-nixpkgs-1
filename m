@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openipmi: enable compile with openssl
-Date: Sun, 09 Jun 2024 16:25:54 +0000
-Message-ID: <318360.r2106311458@nixpkgs.nixlore.dev>
-In-Reply-To: <318360@nixpkgs.nixlore.dev>
-References: <318360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: 10.0 -> 10.0.1
+Date: Sun, 09 Jun 2024 16:28:01 +0000
+Message-ID: <318496.r2106311734@nixpkgs.nixlore.dev>
+In-Reply-To: <318496@nixpkgs.nixlore.dev>
+References: <318496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318360#pullrequestreview-2106311458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318496#pullrequestreview-2106311734
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+LGTM, my smoke tests are working so far.
+
+Reviewed-by: thillux <thillux@users.noreply.github.com>

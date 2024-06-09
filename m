@@ -1,107 +1,90 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/cgit: configurable user instead of root
-Date: Sun, 09 Jun 2024 18:37:41 +0000
-Message-ID: <318599.patch.2d8626bf0a35@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos/cgit: fix GIT_PROJECT_ROOT ownership
+Date: Sun, 09 Jun 2024 18:37:42 +0000
+Message-ID: <318599.patch.3d10deb7a563@nixpkgs.nixlore.dev>
 In-Reply-To: <318599@nixpkgs.nixlore.dev>
 References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599/commits/2d8626bf0a35659a480c1a92bbd2682625a66e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599/commits/3d10deb7a5631e057bb5d84b5a6bd8fdf361a00a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows running cgit instances using dedicated users instead of
-root. This is now set to "cgit" by default.
----
- .../manual/release-notes/rl-2411.section.md   |  4 ++++
- nixos/modules/services/networking/cgit.nix    | 21 +++++++++++++++++++
- nixos/tests/cgit.nix                          |  8 +++----
- 3 files changed, 29 insertions(+), 4 deletions(-)
+The GIT_PROJECT_ROOT directory is now created at runtime instead of
+being assembled at build time.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index eebecf3c5dff..0bf1a1ba93d4 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -54,6 +54,10 @@
-   Processes also now run as a dynamically allocated user by default instead of
-   root.
- 
-+- `services.cgit` now runs as the cgit user by default instead of root.
-+  This change requires granting access to the repositories to this user or
-+  setting the appropriate one through `services.cgit.some-instance.user`.
-+
- - `nvimpager` was updated to version 0.13.0, which changes the order of user and
-   nvimpager settings: user commands in `-c` and `--cmd` now override the
-   respective default settings because they are executed later.
+This fixes ownership issues which prevented those repositories to be
+read by users other than root. This also avoids creating symlinks in
+the nix store pointing to the outside.
+---
+ nixos/modules/services/networking/cgit.nix | 41 +++++++++++-----------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
+
 diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-index 640c989aaf4c..cf4e137ae935 100644
+index cf4e137ae935..de8128ed5a59 100644
 --- a/nixos/modules/services/networking/cgit.nix
 +++ b/nixos/modules/services/networking/cgit.nix
-@@ -154,6 +154,18 @@ in
-             type = types.lines;
-             default = "";
-           };
-+
-+          user = mkOption {
-+            description = "User to run the cgit service as.";
-+            type = types.str;
-+            default = "cgit";
-+          };
-+
-+          group = mkOption {
-+            description = "Group to run the cgit service as.";
-+            type = types.str;
-+            default = "cgit";
-+          };
-         };
-       }));
-     };
-@@ -165,8 +177,17 @@ in
-       message = "Exactly one of services.cgit.${vhost}.scanPath or services.cgit.${vhost}.repos must be set.";
-     }) cfgs;
+@@ -72,25 +72,11 @@ let
+     ${cfg.extraConfig}
+   '';
  
-+    users = mkMerge (flip mapAttrsToList cfgs (_: cfg: {
-+      users.${cfg.user} = {
-+        isSystemUser = true;
-+        inherit (cfg) group;
-+      };
-+      groups.${cfg.group} = { };
-+    }));
-+
-     services.fcgiwrap = flip mapAttrs' cfgs (name: cfg:
-       nameValuePair "cgit-${name}" {
-+        process = { inherit (cfg) user group; };
-         socket = { inherit (config.services.nginx) user group; };
+-  mkCgitReposDir = cfg:
+-    if cfg.scanPath != null then
+-      cfg.scanPath
+-    else
+-      pkgs.runCommand "cgit-repos" {
+-        preferLocalBuild = true;
+-        allowSubstitutes = false;
+-      } ''
+-        mkdir -p "$out"
+-        ${
+-          concatStrings (
+-            mapAttrsToList
+-              (name: value: ''
+-                ln -s ${escapeShellArg value.path} "$out"/${escapeShellArg name}
+-              '')
+-              cfg.repos
+-          )
+-        }
+-      '';
++  fcgiwrapUnitName = name: "fcgiwrap-cgit-${name}";
++  fcgiwrapRuntimeDir = name: "/run/${fcgiwrapUnitName name}";
++  gitProjectRoot = name: cfg: if cfg.scanPath != null
++    then cfg.scanPath
++    else "${fcgiwrapRuntimeDir name}/repos";
+ 
+ in
+ {
+@@ -192,6 +178,21 @@ in
        }
      );
-diff --git a/nixos/tests/cgit.nix b/nixos/tests/cgit.nix
-index 6aed06adefdf..3107e7b964a3 100644
---- a/nixos/tests/cgit.nix
-+++ b/nixos/tests/cgit.nix
-@@ -23,7 +23,7 @@ in {
-         nginx.location = "/(c)git/";
-         repos = {
-           some-repo = {
--            path = "/srv/git/some-repo";
-+            path = "/tmp/git/some-repo";
-             desc = "some-repo description";
-           };
-         };
-@@ -50,12 +50,12 @@ in {
  
-     server.fail("curl -fsS http://localhost/robots.txt")
++    systemd.services = flip mapAttrs' cfgs (name: cfg:
++      nameValuePair (fcgiwrapUnitName name)
++      (mkIf (cfg.repos != { }) {
++        serviceConfig.RuntimeDirectory = fcgiwrapUnitName name;
++        preStart = ''
++          GIT_PROJECT_ROOT=${escapeShellArg (gitProjectRoot name cfg)}
++          mkdir -p "$GIT_PROJECT_ROOT"
++          cd "$GIT_PROJECT_ROOT"
++          ${concatLines (flip mapAttrsToList cfg.repos (name: repo: ''
++            ln -s ${escapeShellArg repo.path} ${escapeShellArg name}
++          ''))}
++        '';
++      }
++    ));
++
+     services.nginx.enable = true;
  
--    server.succeed("${pkgs.writeShellScript "setup-cgit-test-repo" ''
-+    server.succeed("sudo -u cgit ${pkgs.writeShellScript "setup-cgit-test-repo" ''
-       set -e
--      git init --bare -b master /srv/git/some-repo
-+      git init --bare -b master /tmp/git/some-repo
-       git init -b master reference
-       cd reference
--      git remote add origin /srv/git/some-repo
-+      git remote add origin /tmp/git/some-repo
-       date > date.txt
-       git add date.txt
-       git -c user.name=test -c user.email=test@localhost commit -m 'add date'
+     services.nginx.virtualHosts = mkMerge (mapAttrsToList (name: cfg: {
+@@ -209,7 +210,7 @@ in
+             fastcgiParams = rec {
+               SCRIPT_FILENAME = "${pkgs.git}/libexec/git-core/git-http-backend";
+               GIT_HTTP_EXPORT_ALL = "1";
+-              GIT_PROJECT_ROOT = mkCgitReposDir cfg;
++              GIT_PROJECT_ROOT = gitProjectRoot name cfg;
+               HOME = GIT_PROJECT_ROOT;
+             };
+             extraConfig = mkFastcgiPass name cfg;

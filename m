@@ -1,33 +1,57 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openh264: tighten platforms
-Date: Sun, 09 Jun 2024 21:43:52 +0000
-Message-ID: <318631.patch.3df4249386a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gst_all_1.gst-plugins-bad: make openh264 optional
+Date: Sun, 09 Jun 2024 21:43:53 +0000
+Message-ID: <318631.patch.9925e9147180@nixpkgs.nixlore.dev>
 In-Reply-To: <318631@nixpkgs.nixlore.dev>
 References: <318631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318631/commits/3df4249386a2207e5d21fbbf45d7864c343961fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318631/commits/9925e91471809caadc133f701a1911265f4ff0c3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes building gst-plugins-bad for RISC-V, where openh264 is
+unavailable.
 ---
- pkgs/by-name/op/openh264/package.nix | 5 ++++-
+ pkgs/development/libraries/gstreamer/bad/default.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
-index 0ece02c3a2b3..63e720ba2607 100644
---- a/pkgs/by-name/op/openh264/package.nix
-+++ b/pkgs/by-name/op/openh264/package.nix
-@@ -43,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/cisco/openh264/releases/tag/${finalAttrs.src.rev}";
-     license = with lib.licenses; [ bsd2 ];
-     maintainers = with lib.maintainers; [ AndersonTorres ];
--    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+    # See meson.build
-+    platforms = lib.platforms.windows ++ lib.intersectLists
-+      (lib.platforms.x86 ++ lib.platforms.arm ++ lib.platforms.aarch64 ++ lib.platforms.loongarch64)
-+      (lib.platforms.linux ++ lib.platforms.darwin);
-   };
- })
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 8cc7bdc71a64..4cc0564bc43d 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -59,6 +59,7 @@
+ , neon
+ , openal
+ , openexr_3
++, openh264Support ? lib.meta.availableOn stdenv.hostPlatform openh264
+ , openh264
+ , libopenmpt
+ , pango
+@@ -175,7 +176,6 @@ stdenv.mkDerivation rec {
+     neon
+     openal
+     openexr_3
+-    openh264
+     rtmpdump
+     pango
+     soundtouch
+@@ -211,6 +211,8 @@ stdenv.mkDerivation rec {
+     bluez
+   ] ++ lib.optionals microdnsSupport [
+     libmicrodns
++  ] ++ lib.optionals openh264Support [
++    openh264
+   ] ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.isLinux) [
+     libva # vaapi requires libva -> libdrm -> libpciaccess, which is Linux-only in nixpkgs
+     wayland
+@@ -300,6 +302,7 @@ stdenv.mkDerivation rec {
+     "-Daja=disabled" # should pass libajantv2 via aja-sdk-dir instead
+     "-Dmicrodns=${if microdnsSupport then "enabled" else "disabled"}"
+     "-Dbluez=${if bluezSupport then "enabled" else "disabled"}"
++    (lib.mesonEnable "openh264" openh264Support)
+     (lib.mesonEnable "doc" enableDocumentation)
+   ]
+   ++ lib.optionals (!stdenv.isLinux) [

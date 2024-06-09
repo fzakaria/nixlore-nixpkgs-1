@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: move alias to aliases.nix
-Date: Sun, 09 Jun 2024 09:10:46 +0000
-Message-ID: <318474.r2106120991@nixpkgs.nixlore.dev>
-In-Reply-To: <318474@nixpkgs.nixlore.dev>
-References: <318474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_6: 1.6.8 -> 1.6.10
+Date: Sun, 09 Jun 2024 09:11:12 +0000
+Message-ID: <318393.c2156405242@nixpkgs.nixlore.dev>
+In-Reply-To: <318393@nixpkgs.nixlore.dev>
+References: <318393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318474#pullrequestreview-2106120991
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318393#issuecomment-2156405242
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, though I have no chance to test this locally and confirm atm. also double-check `all-packages.nix` and ensure it's not referenced there.
+Result of `nixpkgs-review pr 318393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nomad_1_6

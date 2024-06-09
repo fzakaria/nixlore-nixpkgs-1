@@ -1,33 +1,42 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 04.03.07 -> 05.00.01
-Date: Sun, 09 Jun 2024 12:54:35 +0000
-Message-ID: <318479.c2156557131@nixpkgs.nixlore.dev>
-In-Reply-To: <318479@nixpkgs.nixlore.dev>
-References: <318479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-shortcut-overlay: 2.0.1 -> 8.0.0
+Date: Sun, 09 Jun 2024 12:56:23 +0000
+Message-ID: <318516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318479#issuecomment-2156557131
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318516
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above error or darwin can be mitigated with:
+https://github.com/elementary/shortcut-overlay/compare/2.0.1...8.0.0
 
-```
-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin toString [
-    "-DHAVE_SETENV"
-    "-DHAVE_UNSETENV"
-  ];
-```
+https://github.com/NixOS/nixpkgs/pull/312449
 
-Yet this surfaces another error:
-```
-ld: warning: ignoring file utils.o, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0xDE 0xC0 0x17 0x0B 0x00 0x00 0x00 0x00 0x14 0x00 0x00 0x00 0x30 0x53 0x00 0x00 )
-       > Undefined symbols for architecture arm64:
-       >   "_main", referenced from:
-       >      implicit entry/start for main executable
-       > ld: symbol(s) not found for architecture arm64
-```
+## Things done
 
-I tried passing in `gccStdenv` as `stdenv`, using `uildInputs = lib.optional stdenv.isDarwin stdenv.cc.cc.lib;` to ensure `libstdc++` is used, and setting the compiler with `makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];`. None of that addressed the bulid failures on darwin…
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318516
+base-commit: fcee4661a0a40d2f810526202a7a61c603f3f08f

@@ -1,58 +1,49 @@
-From: "1sixth" <1sixth@shinta.ro>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpv: allow ofborg to execute the test
-Date: Sun, 09 Jun 2024 17:28:24 +0000
-Message-ID: <318588.patch.54072d588d36@nixpkgs.nixlore.dev>
-In-Reply-To: <318588@nixpkgs.nixlore.dev>
-References: <318588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] common-updater-scripts/u-s-v: support --ignore-same-version
+Date: Sun, 09 Jun 2024 17:30:19 +0000
+Message-ID: <318589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318588/commits/54072d588d367675e4261eb2da42923117b54a1d
-X-GitHub-Login: 1sixth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318589
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Mario Rodas <marsam@users.noreply.github.com>
----
- pkgs/applications/video/mpv/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index b5672d7afa46..4600cfb48cb6 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -50,6 +50,7 @@
-   meson,
-   mujs,
-   ninja,
-+  nixosTests,
-   nv-codec-headers-11,
-   openalSoft,
-   pipewire,
-@@ -60,6 +61,7 @@
-   speex,
-   stdenv,
-   swift,
-+  testers,
-   vapoursynth,
-   vulkan-headers,
-   vulkan-loader,
-@@ -351,6 +353,18 @@ stdenv'.mkDerivation (finalAttrs: {
- 
-     wrapper = callPackage ./wrapper.nix { };
-     scripts = callPackage ./scripts { };
-+
-+    tests = {
-+      inherit (nixosTests) mpv;
-+
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+      };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+        moduleNames = [ "mpv" ];
-+      };
-+    };
-   };
- 
-   meta = {
+This is useful when updating multiple source attributes for a single version.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318589
+base-commit: 328ea4b32c27fd834c490c5ede38939eb0af72f8

@@ -1,20 +1,15 @@
-From: "jdobonb" <jdobonb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord withVencord override not working
-Date: Sun, 09 Jun 2024 19:30:45 +0000
-Message-ID: <318608.c2156751243@nixpkgs.nixlore.dev>
-In-Reply-To: <318608@nixpkgs.nixlore.dev>
-References: <318608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: rename package to fit godot3
+Date: Sun, 09 Jun 2024 19:32:50 +0000
+Message-ID: <318609.c2156752071@nixpkgs.nixlore.dev>
+In-Reply-To: <318609@nixpkgs.nixlore.dev>
+References: <318609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318608#issuecomment-2156751243
-X-GitHub-Login: jdobonb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318609#issuecomment-2156752071
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know I've set up right the unstable in my flake:
-```nix
-inputs = {
-  nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-}
-```
+I agree with this change, but you'll probably want to rename `godot_4-export-templates` to `godot4-export-templates`, too. (and also moving `pkgs/development/tools/godot/4/default.nix` around)

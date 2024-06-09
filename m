@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: make the build reproducible
-Date: Sun, 09 Jun 2024 13:48:13 +0000
-Message-ID: <318499.rc1632299747@nixpkgs.nixlore.dev>
-In-Reply-To: <318499.rc1632296030@nixpkgs.nixlore.dev>
-References: <318499@nixpkgs.nixlore.dev> <318499.rc1632296030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artalk: 2.8.6 -> 2.8.7
+Date: Sun, 09 Jun 2024 13:51:16 +0000
+Message-ID: <318517.c2156615182@nixpkgs.nixlore.dev>
+In-Reply-To: <318517@nixpkgs.nixlore.dev>
+References: <318517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#discussion_r1632299747
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318517#issuecomment-2156615182
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-> @@ -34,6 +34,9 @@ stdenv.mkDerivation rec {
->    patches = [
->      # Removes hardcoded toolchain for aarch64, allowing successful aarch64 builds.
->      ./0001-toolchain.patch
-> +    # Avoid leaking the build timestamp
-> +    # https://sourceforge.net/p/refind/code/merge-requests/53/
-> +    ./reproducible.patch
-
-Yeah I don't really understand the benefits either.
+@NixOS/nixpkgs-merge-bot merge

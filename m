@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: build with RTS -A64M options
-Date: Sun, 09 Jun 2024 18:06:11 +0000
-Message-ID: <317251.rc1632362312@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 18:14:35 +0000
+Message-ID: <317251.rc1632363717@nixpkgs.nixlore.dev>
 In-Reply-To: <317251.rc1632358443@nixpkgs.nixlore.dev>
 References: <317251@nixpkgs.nixlore.dev> <317251.rc1632358443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#discussion_r1632362312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#discussion_r1632363717
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (optionalString enableParallelBuilding "--ghc-option=-j$NIX_BUILD_CORES")
 > +    (optionalString (enableParallelBuilding && stdenv.isLinux) (makeGhcOptions [ "+RTS" "-A64M" "-RTS" ]))
 
-Right... but why do we need the check at all? What is it about other build platforms that doesn't allow us to do that?
+(currently running a test on the darwin community-builder to build with those flags to get an idea whether that fails somewhere or so)

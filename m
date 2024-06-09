@@ -1,28 +1,28 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doomsday-engine: init at 2.3.1
-Date: Sun, 09 Jun 2024 15:36:00 +0000
-Message-ID: <318552.patch.0e13698eed48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doomsday-engine_3: init at 3.0-unstable-2024-01-23
+Date: Sun, 09 Jun 2024 15:36:01 +0000
+Message-ID: <318552.patch.da612b0b6da3@nixpkgs.nixlore.dev>
 In-Reply-To: <318552@nixpkgs.nixlore.dev>
 References: <318552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552/commits/0e13698eed485b2528809b1a1d0997d2e85bfd17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552/commits/da612b0b6da38730ae0ea4d3603d8b94b379844e
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/doomsday-engine/package.nix | 101 ++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/do/doomsday-engine/package.nix
+ pkgs/by-name/do/doomsday-engine_3/package.nix | 80 +++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/do/doomsday-engine_3/package.nix
 
-diff --git a/pkgs/by-name/do/doomsday-engine/package.nix b/pkgs/by-name/do/doomsday-engine/package.nix
+diff --git a/pkgs/by-name/do/doomsday-engine_3/package.nix b/pkgs/by-name/do/doomsday-engine_3/package.nix
 new file mode 100644
-index 000000000000..9dce4beefbd6
+index 000000000000..a82634c6116c
 --- /dev/null
-+++ b/pkgs/by-name/do/doomsday-engine/package.nix
-@@ -0,0 +1,101 @@
++++ b/pkgs/by-name/do/doomsday-engine_3/package.nix
+@@ -0,0 +1,80 @@
 +{
 +  lib,
 +  stdenv,
@@ -41,20 +41,17 @@ index 000000000000..9dce4beefbd6
 +  glbinding,
 +  assimp,
 +  glib,
-+  qt5,
-+  xorg,
-+
-+  nix-update-script,
++  zlib,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
 +  pname = "doomsday-engine";
-+  version = "2.3.1";
++  version = "3.0-unstable-2024-01-23";
 +
 +  src = fetchFromGitHub {
 +    owner = "skyjake";
 +    repo = "Doomsday-Engine";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7jLL8ho3JL4amSTTu9ICmK1rcXIlJ9XWzh/rE6jT1zI=";
++    rev = "aa09feba6449efe3b426013a71499bf7c310de15";
++    hash = "sha256-ZiVXaAsN8/PsdBgxyw85qxPLkl6xePm+nG2A6V269zU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -63,8 +60,6 @@ index 000000000000..9dce4beefbd6
 +    pkg-config
 +    python3
 +    makeBinaryWrapper
-+
-+    qt5.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
@@ -75,52 +70,36 @@ index 000000000000..9dce4beefbd6
 +    glbinding
 +    assimp
 +    glib
-+
-+    qt5.qtbase
-+    qt5.qtx11extras
-+    xorg.libXrandr
-+    xorg.libXxf86vm
++    zlib
 +  ];
 +
-+  # TODO: enable FMOD support by setting FMOD_DIR
 +  cmakeFlags = [
-+    (lib.cmakeBool "DENG_ASSIMP_EMBEDDED" false) # Use system assimp
-+    (lib.cmakeFeature "DE_PREFIX" (placeholder "out")) # Legacy output prefix
++    (lib.cmakeBool "DE_USE_SYSTEM_ASSIMP" true)
++    (lib.cmakeBool "DE_USE_SYSTEM_GLBINDING" true)
 +  ];
 +
 +  preConfigure = ''
 +    # Doomsday builds PK3 files for these games by default - PK3 files are really just ZIP files,
 +    # whose contents must have a modification date not earlier than 1980.
-+    find doomsday/{apps/client/data,apps/plugins/{doom,heretic,hexen,doom64}/{defs,data}} \
++    find doomsday/{apps/client/data,libs/gamekit/libs/{doom,heretic,hexen,doom64}/{defs,data}} \
 +      -exec touch -d '1980-01-01T00:00:00Z' {} +
 +  '';
 +
 +  # Doomsday Engine does not like Wayland (will SIGSEGV upon launch)
 +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
 +    wrapProgram $out/bin/doomsday \
-+      --set "QT_QPA_PLATFORM" "xcb"
++      --set "SDL_VIDEODRIVER" "x11"
 +  '';
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v([0-9.]+)$"
-+    ];
-+  };
-+
 +  meta = {
-+    description = "Doom / Heretic / Hexen port with enhanced graphics";
++    description = "Doom / Heretic / Hexen port with enhanced graphics (unstable 3.0 branch)";
 +    homepage = "https://dengine.net/";
-+    changelog = "https://manual.dengine.net/version/${finalAttrs.version}";
 +    license = with lib.licenses; [
 +      gpl3 # Applications
 +      lgpl3 # Core libraries
 +    ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
 +    platforms = with lib.platforms; unix ++ windows;
-+    # Doomsday 2 relies on QTKit which is deprecated and no longer exists on aarch64-darwin
-+    # See https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2157550507
-+    badPlatforms = [ "aarch64-darwin" ];
 +    mainProgram = "doomsday";
 +  };
 +})

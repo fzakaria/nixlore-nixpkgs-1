@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] ffado: fix hash
-Date: Sun, 09 Jun 2024 14:25:44 +0000
-Message-ID: <318364.merged.1717943144@nixpkgs.nixlore.dev>
-In-Reply-To: <318364@nixpkgs.nixlore.dev>
-References: <318364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.php-cs-fixer: 3.51.0 -> 3.58.1
+Date: Sun, 09 Jun 2024 14:27:49 +0000
+Message-ID: <318530.r2106241947@nixpkgs.nixlore.dev>
+In-Reply-To: <318530@nixpkgs.nixlore.dev>
+References: <318530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318364
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318530#pullrequestreview-2106241947
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as e4e84f98c3bdb8e16c5060b1d07b8e95ae8aa432.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

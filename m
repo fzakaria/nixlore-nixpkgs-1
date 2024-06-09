@@ -1,23 +1,27 @@
-From: "jcelerier" <jcelerier@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
-Date: Sun, 09 Jun 2024 22:29:16 +0000
-Message-ID: <315409.rc1632405128@nixpkgs.nixlore.dev>
-In-Reply-To: <315409.patch.65bab2dcdb75@nixpkgs.nixlore.dev>
-References: <315409@nixpkgs.nixlore.dev> <315409.patch.65bab2dcdb75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhost-cli: init at 1.18.1
+Date: Sun, 09 Jun 2024 23:37:26 +0000
+Message-ID: <315366.rc1632429806@nixpkgs.nixlore.dev>
+In-Reply-To: <315366.rc1632386163@nixpkgs.nixlore.dev>
+References: <315366@nixpkgs.nixlore.dev> <315366.rc1632386163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#discussion_r1632405128
-X-GitHub-Login: jcelerier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315366#discussion_r1632429806
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
-> @@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://ossia.io/score/about.html";
->      description = "A sequencer for audio-visual artists, designed to enable the creation of interactive shows, museum installations, intermedia digital artworks, interactive music and more";
->      # TODO: this should work for darwin too
-> -    platforms = platforms.linux;
-> +    platforms = "x86_64-linux";
+> diff --git a/pkgs/by-name/nh/nhost-cli/package.nix b/pkgs/by-name/nh/nhost-cli/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X=main.Version=v${version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/cli $out/bin/${meta.mainProgram}
 
-@minijackson it seems that this change broke the build ?
+Could you please provide some relevant documents? In fact, this usage is recommended by @drupol, considering this `postInstall` line is to make the binary file conform to `meta.mainProgram` and `pname`, I decided to accept it.

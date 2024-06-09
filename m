@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krbjack: source is tagged
-Date: Sun, 09 Jun 2024 18:12:12 +0000
-Message-ID: <318597.c2156724279@nixpkgs.nixlore.dev>
-In-Reply-To: <318597@nixpkgs.nixlore.dev>
-References: <318597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: init @ 2.1.0
+Date: Sun, 09 Jun 2024 18:19:35 +0000
+Message-ID: <318594.c2156726733@nixpkgs.nixlore.dev>
+In-Reply-To: <318594@nixpkgs.nixlore.dev>
+References: <318594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318597#issuecomment-2156724279
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318594#issuecomment-2156726733
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318597` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- krbjack
-- krbjack.dist
+I tried to address the by-name requirement, but I can't figure out what the problem is.

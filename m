@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.15.1 -> 0.17.0
-Date: Sun, 09 Jun 2024 13:24:23 +0000
-Message-ID: <314728.c2156605832@nixpkgs.nixlore.dev>
-In-Reply-To: <314728@nixpkgs.nixlore.dev>
-References: <314728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hellmaker: init 0-unstable-2023-03-18
+Date: Sun, 09 Jun 2024 13:46:27 +0000
+Message-ID: <314583.rc1632299422@nixpkgs.nixlore.dev>
+In-Reply-To: <314583.rc1614694185@nixpkgs.nixlore.dev>
+References: <314583@nixpkgs.nixlore.dev> <314583.rc1614694185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314728#issuecomment-2156605832
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314583#discussion_r1632299422
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can this move to `0.16.0` instead of `0.16.0-unstable-2024-05-25`?
+> diff --git a/pkgs/by-name/he/hellmaker/package.nix b/pkgs/by-name/he/hellmaker/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    mkdir -p $out/{bin,share/hellmaker}
+> +    cp -R * $out/share/hellmaker
+> +    makeWrapper ${python3.interpreter} $out/bin/hellmaker \
+> +      --set PYTHONPATH "$PYTHONPATH:$out/share/hellmaker/hellMaker.py" \
+> +      --add-flags "$out/share/hellmaker/hellMaker.py"
+> +  '';
+> +
+> +  meta = with lib; {
 
-And using an outdated prompt-toolkit in a wild override stack that will be removed in the next release? Nope.
+Are you going to do this change?

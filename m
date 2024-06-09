@@ -1,15 +1,15 @@
-From: "plokid" <plokid@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice: can not convert to pdf
-Date: Sun, 09 Jun 2024 12:07:16 +0000
-Message-ID: <318452.c2156497457@nixpkgs.nixlore.dev>
-In-Reply-To: <318452@nixpkgs.nixlore.dev>
-References: <318452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lz4: use CMake to build
+Date: Sun, 09 Jun 2024 12:08:33 +0000
+Message-ID: <318512.c2156498084@nixpkgs.nixlore.dev>
+In-Reply-To: <318512@nixpkgs.nixlore.dev>
+References: <318512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318452#issuecomment-2156497457
-X-GitHub-Login: plokid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318512#issuecomment-2156498084
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-又测试了下，是文件里有图片就崩溃
+Both `nix build -vL .#pkgsCross.mingwW64.lz4` and `nix build -vL .#lz4` build fine for me

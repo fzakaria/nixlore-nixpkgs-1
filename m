@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanshi: 1.6.0 -> 1.7.0
-Date: Sun, 09 Jun 2024 08:18:46 +0000
-Message-ID: <318475.patch.acafec98324a@nixpkgs.nixlore.dev>
-In-Reply-To: <318475@nixpkgs.nixlore.dev>
-References: <318475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] ladybird: 0-unstable-2024-05-26 -> 0-unstable-2024-06-04
+Date: Sun, 09 Jun 2024 08:19:00 +0000
+Message-ID: <318476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318475/commits/acafec98324a2632e0c459033e39768ceef1f8f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318476
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/kanshi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #317379.
 
-diff --git a/pkgs/tools/wayland/kanshi/default.nix b/pkgs/tools/wayland/kanshi/default.nix
-index f54201c808db..853638db6fb6 100644
---- a/pkgs/tools/wayland/kanshi/default.nix
-+++ b/pkgs/tools/wayland/kanshi/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kanshi";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~emersion";
-     repo = "kanshi";
-     rev = "v${version}";
--    sha256 = "sha256-KjP7EdssaZwa1OupLQgzwJSAADKLsjHltEavPjsS1YM=";
-+    sha256 = "sha256-FDt+F5tWHLsMejlExb5yPh0SlWzuUlK9u54Uy+alrzw=";
-   };
- 
-   strictDeps = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318476
+base-commit: 3fd4307868006ff9793f2778cb77b4d29ff7bc1b

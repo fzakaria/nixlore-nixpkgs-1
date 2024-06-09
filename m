@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.repl-python-wakatime: 0.0.6 -> 0.0.11
-Date: Sun, 09 Jun 2024 15:41:24 +0000
-Message-ID: <318265.c2156659880@nixpkgs.nixlore.dev>
-In-Reply-To: <318265@nixpkgs.nixlore.dev>
-References: <318265@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace: webcam redirection unavailable for zoom
+Date: Sun, 09 Jun 2024 15:44:34 +0000
+Message-ID: <318504.c2156660883@nixpkgs.nixlore.dev>
+In-Reply-To: <318504@nixpkgs.nixlore.dev>
+References: <318504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318265#issuecomment-2156659880
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318504#issuecomment-2156660883
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.repl-python-wakatime
-- python311Packages.repl-python-wakatime.dist
-- python312Packages.repl-python-wakatime
-- python312Packages.repl-python-wakatime.dist
+That's why I wanted to confirm earlier if you were facing an issue, so that we could address that (and confirm if before/after any PR or config change had an effect). I've never tested webcam redirection (so I'm not familiar), nor do I currently have access to a Linux machine to try to verify the issue either. I'll leave others to investigate atm

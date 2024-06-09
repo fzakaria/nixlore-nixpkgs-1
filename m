@@ -1,15 +1,42 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] faiss: 1.7.4 -> 1.8.0
-Date: Sun, 09 Jun 2024 14:15:01 +0000
-Message-ID: <313192.c2156626514@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 15:06:54 +0000
+Message-ID: <313192.c2156643382@nixpkgs.nixlore.dev>
 In-Reply-To: <313192@nixpkgs.nixlore.dev>
 References: <313192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313192#issuecomment-2156626514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313192#issuecomment-2156643382
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think Python 3.12 support trumps a single package breaking.
+Result of `nixpkgs-review pr 313192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build:
+
+- faissWithCuda
+- faissWithCuda.demos
+- sqlite-vss
+
+  18 packages built:
+
+- faiss (python311Packages.faiss)
+- faiss.demos (python311Packages.faiss.demos)
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-metric-learning.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.faiss
+- python312Packages.faiss.demos
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist

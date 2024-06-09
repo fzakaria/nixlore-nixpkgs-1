@@ -1,28 +1,85 @@
-From: "MartiniMoe" <MartiniMoe@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
-Date: Sat, 08 Jun 2024 16:27:58 +0000
-Message-ID: <278704.c2156094796@nixpkgs.nixlore.dev>
-In-Reply-To: <278704@nixpkgs.nixlore.dev>
-References: <278704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.mozilla-django-oidc: init at 4.0.1; peering-manager: add oidc support
+Date: Sun, 09 Jun 2024 00:07:23 +0000
+Message-ID: <278982.c2156234188@nixpkgs.nixlore.dev>
+In-Reply-To: <278982@nixpkgs.nixlore.dev>
+References: <278982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-2156094796
-X-GitHub-Login: MartiniMoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278982#issuecomment-2156234188
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-I'm currently trying to implement my Nextcloud backups with a similar script, but somewhat different, because I directly want to backup the data directory with borg backup.
-
-The problem I'm facing is, that my nextcloud cannot be set to maintenance mode, even when I run the script as the nextcloud user:
-
+Just in case we need these later...
 ```
-Jun 08 16:25:11 myhost borgbackup-job-nextcloud_data-start[112532]: Cannot write into "config" directory!
-Jun 08 16:25:11 myhost borgbackup-job-nextcloud_data-start[112532]: This can usually be fixed by giving the web server write access to the config directory.
-Jun 08 16:25:11 myhost borgbackup-job-nextcloud_data-start[112532]: But, if you prefer to keep config.php file read only, set the option "config_is_read_only" to true in it.
-Jun 08 16:25:11 myhost borgbackup-job-nextcloud_data-start[112532]: See https://docs.nextcloud.com/server/29/go.php?to=admin-config
-```
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, isPy27
+, setuptools
+}:
 
-Has anyone of you faced this issue? Or do you have any ideas what else might be needed so successfully set maintenance mode from my script? Thanks :)
+buildPythonPackage rec {
+  pname = "readthedocs-sphinx-search";
+  version = "0.3.2";
+  pyproject = true;
+
+  disabled = isPy27;
+
+  src = fetchFromGitHub {
+    owner = "readthedocs";
+    repo = "readthedocs-sphinx-search";
+    rev = version;
+    hash = "sha256-eFUd6oP258xJQyITWGFI/EGS2d7YJpUICVeZkgUYHXU=";
+  };
+
+  nativeBuildInputs = [
+    setuptools
+  ];
+
+  meta = {
+    description = "Enable search-as-you-type feature for docs hosted by RTD.";
+    homepage = "https://github.com/readthedocs/readthedocs-sphinx-search";
+    changelog = "https://github.com/readthedocs/readthedocs-sphinx-search/releases/tag/${src.rev}";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ felbinger ];
+  };
+}
+```
+```
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, isPy27
+, setuptools
+}:
+
+buildPythonPackage rec {
+  pname = "bumpversion";
+  version = "0.5.0";
+  pyproject = true;
+
+  disabled = isPy27;
+
+  src = fetchFromGitHub {
+    owner = "peritus";
+    repo = "bumpversion";
+    rev = "v${version}";
+    hash = "sha256-Ra3ZhsZhg5GLvIK7W3oqD1xOJkV+k9mLGzV0gJnoPw8=";
+  };
+
+  nativeBuildInputs = [
+    setuptools
+  ];
+
+  meta = {
+    description = "Version-bump your software with a single command";
+    homepage = "https://github.com/peritus/bumpversion";
+    changelog = "https://github.com/peritus/bumpversion/releases/tag/${src.rev}";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ felbinger ];
+  };
+}
+```

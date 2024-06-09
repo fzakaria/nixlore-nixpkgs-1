@@ -1,69 +1,38 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ninja: 1.12.0 -> 1.12.1 add nix-update-script move to finalAttrs
-Date: Sun, 09 Jun 2024 15:58:29 +0000
-Message-ID: <318562.patch.c0bb6f9c81a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] libopenmpt: 0.7.6 -> 0.7.7
+Date: Sun, 09 Jun 2024 15:58:30 +0000
+Message-ID: <318562.patch.598fca77bdee@nixpkgs.nixlore.dev>
 In-Reply-To: <318562@nixpkgs.nixlore.dev>
 References: <318562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/c0bb6f9c81a800475b27e851a5137f5cbd4f0c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/598fca77bdee47b44bf19597d3630ec633a85004
 X-GitHub-Login: ChrisLynn25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/ninja/package.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
-index 9ca66b2be505..23d279e362d7 100644
---- a/pkgs/by-name/ni/ninja/package.nix
-+++ b/pkgs/by-name/ni/ninja/package.nix
-@@ -10,17 +10,18 @@
- , re2c
- , buildPackages
- , buildDocs ? true
-+, nix-update-script
- }:
+diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
+index da288f145613..0f4c3509244d 100644
+--- a/pkgs/development/libraries/audio/libopenmpt/default.nix
++++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
+@@ -16,13 +16,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ninja";
--  version = "1.12.0";
-+  version = "1.12.1";
+ stdenv.mkDerivation rec {
+   pname = "libopenmpt";
+-  version = "0.7.6";
++  version = "0.7.7";
  
-   src = fetchFromGitHub {
-     owner = "ninja-build";
-     repo = "ninja";
--    rev = "v${version}";
--    hash = "sha256-ewMn735TJTiQZYk3Y7QxNLRnKh6xdRUcdJzCX+HCmEo=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-RT5u+TDvWxG5EVQEYj931EZyrHUSAqK73OKDAascAwA=";
+   outputs = [ "out" "dev" "bin" ];
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    hash = "sha256-Fi1yowa7LhFMJPolJn0NCgrBbzn9laXA38daZm7l5PU=";
++    hash = "sha256-WMaiiXISaCim9ljghK7nqo+L/bdaC9DjRcf/Km2e8Iw=";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-@@ -81,7 +82,9 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./setup-hook.sh;
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script {};
-+
-+  meta = {
-     description = "Small build system with a focus on speed";
-     mainProgram = "ninja";
-     longDescription = ''
-@@ -91,8 +94,8 @@ stdenv.mkDerivation rec {
-       to run builds as fast as possible.
-     '';
-     homepage = "https://ninja-build.org/";
--    license = licenses.asl20;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice bjornfor orivej ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ thoughtpolice bjornfor orivej ];
-   };
--}
-+})
+   enableParallelBuilding = true;

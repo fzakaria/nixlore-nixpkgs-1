@@ -1,35 +1,74 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "Harald Hoyer" <harald@hoyer.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] boehmgc: disable tests on aarch64-linux
-Date: Sun, 09 Jun 2024 15:58:23 +0000
-Message-ID: <318562.patch.14c3b26610dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] protobuf-c: unstable-2023-07-08 -> 1.5.0
+Date: Sun, 09 Jun 2024 15:58:24 +0000
+Message-ID: <318562.patch.b281d60c4813@nixpkgs.nixlore.dev>
 In-Reply-To: <318562@nixpkgs.nixlore.dev>
 References: <318562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/14c3b26610dcc86311393a2c0e3f01df048127fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/b281d60c481374f33abae51507bc962eff451674
 X-GitHub-Login: ChrisLynn25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-double whammy!
----
- pkgs/by-name/bo/boehmgc/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Release notes:
+https://github.com/protobuf-c/protobuf-c/releases/tag/v1.5.0
 
-diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-index 4402b3af57bf..9d997b214a86 100644
---- a/pkgs/by-name/bo/boehmgc/package.nix
-+++ b/pkgs/by-name/bo/boehmgc/package.nix
-@@ -50,8 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
-     ];
+Split out `dev` and `lib`.
+
+Fixed anbox package moving protobufc to `nativeBuildInputs`, because
+the `proto-c` tool is used at `build-time`.
+
+Signed-off-by: Harald Hoyer <harald@hoyer.xyz>
+---
+ pkgs/development/libraries/protobufc/default.nix | 8 +++++---
+ pkgs/os-specific/linux/anbox/default.nix         | 3 ++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobufc/default.nix b/pkgs/development/libraries/protobufc/default.nix
+index d152512783f0..5a3972527550 100644
+--- a/pkgs/development/libraries/protobufc/default.nix
++++ b/pkgs/development/libraries/protobufc/default.nix
+@@ -10,15 +10,17 @@
  
--  # `gctest` fails under emulation on aarch64-darwin
--  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
-+  # `gctest` fails under x86_64 emulation on aarch64-darwin
-+  # and also on aarch64-linux (qemu-user)
-+  doCheck = !((stdenv.isDarwin && stdenv.isx86_64) || (stdenv.isLinux && stdenv.isAarch64));
+ stdenv.mkDerivation rec {
+   pname = "protobuf-c";
+-  version = "unstable-2023-07-08";
++  version = "1.5.0";
  
-   enableParallelBuilding = true;
+   src = fetchFromGitHub {
+     owner = "protobuf-c";
+     repo = "protobuf-c";
+-    rev = "fa86fddbd000316772d1deb5a8d1201fa7599ef7";
+-    hash = "sha256-pmqZYFREPgSrWPekymTglhtAv6gQR1gP3dOl3hqjYig=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Dkpcc7ZfvAIVY91trRiHuiRFcUGUbQxbheYKTBcq80I=";
+   };
  
++  outputs = [ "out" "dev" "lib" ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   buildInputs = [ protobuf zlib ];
+diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+index a3724c792482..6b52d84b7c6b 100644
+--- a/pkgs/os-specific/linux/anbox/default.nix
++++ b/pkgs/os-specific/linux/anbox/default.nix
+@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
+     cmake
+     pkg-config
+     makeWrapper
++    protobufc
+   ];
+ 
+   buildInputs = [
+@@ -74,7 +75,7 @@ stdenv.mkDerivation rec {
+     lxc
+     mesa
+     properties-cpp
+-    protobuf protobufc
++    protobuf
+     python3
+     SDL2 SDL2_image
+     systemd

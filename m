@@ -1,22 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygame-gui: 0610 -> 0611
-Date: Sun, 09 Jun 2024 23:07:59 +0000
-Message-ID: <318637.c2156863787@nixpkgs.nixlore.dev>
-In-Reply-To: <318637@nixpkgs.nixlore.dev>
-References: <318637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
+Date: Sun, 09 Jun 2024 23:25:32 +0000
+Message-ID: <318604.c2156874118@nixpkgs.nixlore.dev>
+In-Reply-To: <318604@nixpkgs.nixlore.dev>
+References: <318604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318637#issuecomment-2156863787
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#issuecomment-2156874118
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Is there a chance we can actually add a test for this?
 
-  4 packages built:
-
-- python311Packages.pygame-gui
-- python311Packages.pygame-gui.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
+Sure thing! A functional test or a test that the config is what we expect?

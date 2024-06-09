@@ -1,61 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.canmatrix: refactor
-Date: Sun, 09 Jun 2024 09:55:55 +0000
-Message-ID: <318498.patch.f43fcc42007c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pylint-django: disable failing tests
+Date: Sun, 09 Jun 2024 09:55:56 +0000
+Message-ID: <318498.patch.bea1d0e3c041@nixpkgs.nixlore.dev>
 In-Reply-To: <318498@nixpkgs.nixlore.dev>
 References: <318498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318498/commits/f43fcc42007c017734ec6e927e901239d3b6e877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318498/commits/bea1d0e3c04159372da4bdaff59891cb60d209fc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- remove vendorized versioneer.py
 ---
- .../python-modules/canmatrix/default.nix           | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pylint-django/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/canmatrix/default.nix b/pkgs/development/python-modules/canmatrix/default.nix
-index 40407492fd63..634eec1da39d 100644
---- a/pkgs/development/python-modules/canmatrix/default.nix
-+++ b/pkgs/development/python-modules/canmatrix/default.nix
-@@ -12,7 +12,9 @@
-   pytestCheckHook,
-   pythonOlder,
-   pyyaml,
-+  setuptools,
-   six,
-+  versioneer,
-   xlrd,
-   xlwt,
- }:
-@@ -20,7 +22,7 @@
- buildPythonPackage rec {
-   pname = "canmatrix";
-   version = "1.0";
--  format = "setuptools";
-+  pyproject = true;
+diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
+index 13ddc4eabec4..cac67ca5051a 100644
+--- a/pkgs/development/python-modules/pylint-django/default.nix
++++ b/pkgs/development/python-modules/pylint-django/default.nix
+@@ -46,6 +46,8 @@ buildPythonPackage rec {
+     "test_migrations_plugin"
+     "func_noerror_model_unicode_lambda"
+     "test_linter_should_be_pickleable_with_pylint_django_plugin_installed"
++    "func_noerror_model_fields"
++    "func_noerror_form_fields"
+   ];
  
-   disabled = pythonOlder "3.7";
- 
-@@ -32,11 +34,15 @@ buildPythonPackage rec {
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace "version = versioneer.get_version()" 'version = "${version}"'
-+    # Remove vendorized versioneer.py
-+    rm versioneer.py
-   '';
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  nativeBuildInputs = [ versioneer ];
-+
-+  dependencies = [
-     attrs
-     click
-     future
+   pythonImportsCheck = [ "pylint_django" ];

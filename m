@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Sun, 09 Jun 2024 15:11:43 +0000
-Message-ID: <316731.r2106277123@nixpkgs.nixlore.dev>
-In-Reply-To: <316731@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev>
+Subject: Re: NeoVim: LazyVim plugin in :checkhealth, but not loaded
+Date: Sun, 09 Jun 2024 15:15:38 +0000
+Message-ID: <316733.c2156650651@nixpkgs.nixlore.dev>
+In-Reply-To: <316733@nixpkgs.nixlore.dev>
+References: <316733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#pullrequestreview-2106277123
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316733#issuecomment-2156650651
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+No difference. `runtime.lua.source` is loaded by default.

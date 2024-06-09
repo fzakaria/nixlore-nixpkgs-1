@@ -1,42 +1,23 @@
-From: "Manu [tennox]" <tennox+git@txlab.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatgpt-cli: update to 1.3.5
-Date: Sun, 09 Jun 2024 15:01:41 +0000
-Message-ID: <318547.patch.21e58fe93f11@nixpkgs.nixlore.dev>
-In-Reply-To: <318547@nixpkgs.nixlore.dev>
-References: <318547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.glances-api: 0.7.0 -> 0.8.0
+Date: Sun, 09 Jun 2024 15:02:40 +0000
+Message-ID: <318541.c2156642008@nixpkgs.nixlore.dev>
+In-Reply-To: <318541@nixpkgs.nixlore.dev>
+References: <318541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318547/commits/21e58fe93f11b5dd0762d74d78571c616957c413
-X-GitHub-Login: tennox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318541#issuecomment-2156642008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chatgpt-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 318541` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/chatgpt-cli/default.nix b/pkgs/tools/misc/chatgpt-cli/default.nix
-index b823eb997e84..a7712aee4116 100644
---- a/pkgs/tools/misc/chatgpt-cli/default.nix
-+++ b/pkgs/tools/misc/chatgpt-cli/default.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "chatgpt";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "j178";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-PwC/LyWGgFdj1aye8A/W9wc78z9mEbvz4DNsB0eHtl0=";
-+    hash = "sha256-+U5fDG/t1x7F4h+D3rVdgvYICoQDH7dd5GUNOCkXw/Q=";
-   };
- 
--  vendorHash = "sha256-hmg301m4Zn7BzlOJ6VVySkxwFt7CDT7MS9EH1JqeW/E=";
-+  vendorHash = "sha256-/bL9RRqNlKLqZSaym9y5A+RUDrHpv7GBR6ubZkZMPS4=";
- 
-   subPackages = [ "cmd/chatgpt" ];
- 
+  5 packages built:
+
+- home-assistant-component-tests.glances
+- python311Packages.glances-api
+- python311Packages.glances-api.dist
+- python312Packages.glances-api
+- python312Packages.glances-api.dist

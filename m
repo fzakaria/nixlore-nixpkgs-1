@@ -1,19 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: init at 0.8.1
-Date: Sun, 09 Jun 2024 09:29:33 +0000
-Message-ID: <318492.c2156412622@nixpkgs.nixlore.dev>
-In-Reply-To: <318492@nixpkgs.nixlore.dev>
-References: <318492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
+Date: Sun, 09 Jun 2024 09:29:46 +0000
+Message-ID: <318306.rc1632219492@nixpkgs.nixlore.dev>
+In-Reply-To: <318306.rc1632204861@nixpkgs.nixlore.dev>
+References: <318306@nixpkgs.nixlore.dev> <318306.rc1632204861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318492#issuecomment-2156412622
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#discussion_r1632219492
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/monitoring/grafana-alloy.nix b/nixos/modules/services/monitoring/grafana-alloy.nix
+> @@ -0,0 +1,80 @@
+> +{ lib, pkgs, config, ... }:
 
-  1 package built:
+It can also act as a replacement for grafana-agent, prometheus, otlp-collector etc.
 
-- md-tui
+It can collect metrics, logs, traces and profiles, it's definitely not just about collecting logs.

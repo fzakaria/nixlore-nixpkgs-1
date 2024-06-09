@@ -1,42 +1,451 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] s2n-tls: 1.4.12 -> 1.4.14
-Date: Sun, 09 Jun 2024 15:58:25 +0000
-Message-ID: <318562.patch.4040c21ed8e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ninja: migrate to pkgs/by-name
+Date: Sun, 09 Jun 2024 15:58:26 +0000
+Message-ID: <318562.patch.493d74ef4a59@nixpkgs.nixlore.dev>
 In-Reply-To: <318562@nixpkgs.nixlore.dev>
 References: <318562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/4040c21ed8e7196b1883ce4672993109cbc04871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/493d74ef4a597b7c00bb2db4134f8912df0697f1
 X-GitHub-Login: ChrisLynn25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/s2n-tls/compare/v1.4.12...v1.4.14
-Changes:
-- https://github.com/aws/s2n-tls/releases/tag/v1.4.13
-- https://github.com/aws/s2n-tls/releases/tag/v1.4.14
 ---
- pkgs/development/libraries/s2n-tls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/ninja/package.nix             | 108 ++++++++++++++++++
+ pkgs/by-name/ni/ninja/setup-hook.sh           |  86 ++++++++++++++
+ .../tools/build-managers/ninja/default.nix    | 108 ------------------
+ .../tools/build-managers/ninja/setup-hook.sh  |  86 --------------
+ pkgs/top-level/all-packages.nix               |   2 -
+ 5 files changed, 194 insertions(+), 196 deletions(-)
+ create mode 100644 pkgs/by-name/ni/ninja/package.nix
+ create mode 100644 pkgs/by-name/ni/ninja/setup-hook.sh
+ delete mode 100644 pkgs/development/tools/build-managers/ninja/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/ninja/setup-hook.sh
 
-diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
-index 36f11372775d..60e6eaf5b535 100644
---- a/pkgs/development/libraries/s2n-tls/default.nix
-+++ b/pkgs/development/libraries/s2n-tls/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
+new file mode 100644
+index 000000000000..3402bcfca625
+--- /dev/null
++++ b/pkgs/by-name/ni/ninja/package.nix
+@@ -0,0 +1,108 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, asciidoc
++, docbook_xml_dtd_45
++, docbook_xsl
++, installShellFiles
++, libxslt
++, python3
++, re2c
++, buildPackages
++, buildDocs ? true
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ninja";
++  version = "1.11.1";
++
++  src = fetchFromGitHub {
++    owner = "ninja-build";
++    repo = "ninja";
++    rev = "v${version}";
++    hash = "sha256-LvV/Fi2ARXBkfyA1paCRmLUwCh/rTyz+tGMg2/qEepI=";
++  };
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  nativeBuildInputs = [
++    python3
++    re2c
++    installShellFiles
++  ]
++  ++ lib.optionals buildDocs [
++    asciidoc
++    docbook_xml_dtd_45
++    docbook_xsl
++    libxslt.bin
++  ];
++
++  patches = lib.optionals stdenv.is32bit [
++    # Otherwise ninja may fail on some files in a larger FS.
++    (fetchpatch {
++      name = "stat64.patch";
++      url = "https://github.com/ninja-build/ninja/commit/7bba11ae704efc84cac5fde5e9be53f653f237d1.diff";
++      hash = "sha256-tINS57xLh1lwnYFWCQs5OudfgtIShaOh5zbmv7w5BnQ=";
++    })
++  ];
++
++  postPatch = ''
++    # write rebuild args to file after bootstrap
++    substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # for list of env vars
++    # see https://github.com/ninja-build/ninja/blob/v1.11.1/configure.py#L264
++    CXX="$CXX_FOR_BUILD" \
++    AR="$AR_FOR_BUILD" \
++    CFLAGS="$CFLAGS_FOR_BUILD" \
++    CXXFLAGS="$CXXFLAGS_FOR_BUILD" \
++    LDFLAGS="$LDFLAGS_FOR_BUILD" \
++    python configure.py --bootstrap
++    python configure.py
++
++    source rebuild_args
++  '' + lib.optionalString buildDocs ''
++    # "./ninja -vn manual" output copied here to support cross compilation.
++    asciidoc -b docbook -d book -o build/manual.xml doc/manual.asciidoc
++    xsltproc --nonet doc/docbook.xsl build/manual.xml > doc/manual.html
++  '' + ''
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm555 -t $out/bin ninja
++    installShellCompletion --name ninja \
++      --bash misc/bash-completion \
++      --zsh misc/zsh-completion
++  '' + lib.optionalString buildDocs ''
++    install -Dm444 -t $out/share/doc/ninja doc/manual.asciidoc doc/manual.html
++  '' + ''
++
++    runHook postInstall
++  '';
++
++  setupHook = ./setup-hook.sh;
++
++  meta = with lib; {
++    description = "Small build system with a focus on speed";
++    mainProgram = "ninja";
++    longDescription = ''
++      Ninja is a small build system with a focus on speed. It differs from
++      other build systems in two major respects: it is designed to have its
++      input files generated by a higher-level build system, and it is designed
++      to run builds as fast as possible.
++    '';
++    homepage = "https://ninja-build.org/";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ thoughtpolice bjornfor orivej ];
++  };
++}
+diff --git a/pkgs/by-name/ni/ninja/setup-hook.sh b/pkgs/by-name/ni/ninja/setup-hook.sh
+new file mode 100644
+index 000000000000..7fa5e4675f39
+--- /dev/null
++++ b/pkgs/by-name/ni/ninja/setup-hook.sh
+@@ -0,0 +1,86 @@
++ninjaBuildPhase() {
++    runHook preBuild
++
++    local buildCores=1
++
++    # Parallel building is enabled by default.
++    if [ "${enableParallelBuilding-1}" ]; then
++        buildCores="$NIX_BUILD_CORES"
++    fi
++
++    local flagsArray=(
++        -j$buildCores
++        $ninjaFlags "${ninjaFlagsArray[@]}"
++    )
++
++    echoCmd 'build flags' "${flagsArray[@]}"
++    TERM=dumb ninja "${flagsArray[@]}"
++
++    runHook postBuild
++}
++
++ninjaCheckPhase() {
++    runHook preCheck
++
++    if [ -z "${checkTarget:-}" ]; then
++        if ninja -t query test >/dev/null 2>&1; then
++            checkTarget=test
++        fi
++    fi
++
++    if [ -z "${checkTarget:-}" ]; then
++        echo "no test target found in ninja, doing nothing"
++    else
++        local buildCores=1
++
++        if [ "${enableParallelChecking-1}" ]; then
++            buildCores="$NIX_BUILD_CORES"
++        fi
++
++        local flagsArray=(
++            -j$buildCores
++            $ninjaFlags "${ninjaFlagsArray[@]}"
++            $checkTarget
++        )
++
++        echoCmd 'check flags' "${flagsArray[@]}"
++        TERM=dumb ninja "${flagsArray[@]}"
++    fi
++
++    runHook postCheck
++}
++
++ninjaInstallPhase() {
++    runHook preInstall
++
++    local buildCores=1
++
++    # Parallel building is enabled by default.
++    if [ "${enableParallelInstalling-1}" ]; then
++        buildCores="$NIX_BUILD_CORES"
++    fi
++
++    # shellcheck disable=SC2086
++    local flagsArray=(
++        -j$buildCores
++        $ninjaFlags "${ninjaFlagsArray[@]}"
++        ${installTargets:-install}
++    )
++
++    echoCmd 'install flags' "${flagsArray[@]}"
++    TERM=dumb ninja "${flagsArray[@]}"
++
++    runHook postInstall
++}
++
++if [ -z "${dontUseNinjaBuild-}" -a -z "${buildPhase-}" ]; then
++    buildPhase=ninjaBuildPhase
++fi
++
++if [ -z "${dontUseNinjaCheck-}" -a -z "${checkPhase-}" ]; then
++    checkPhase=ninjaCheckPhase
++fi
++
++if [ -z "${dontUseNinjaInstall-}" -a -z "${installPhase-}" ]; then
++    installPhase=ninjaInstallPhase
++fi
+diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+deleted file mode 100644
+index 3402bcfca625..000000000000
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ /dev/null
+@@ -1,108 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, asciidoc
+-, docbook_xml_dtd_45
+-, docbook_xsl
+-, installShellFiles
+-, libxslt
+-, python3
+-, re2c
+-, buildPackages
+-, buildDocs ? true
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ninja";
+-  version = "1.11.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "ninja-build";
+-    repo = "ninja";
+-    rev = "v${version}";
+-    hash = "sha256-LvV/Fi2ARXBkfyA1paCRmLUwCh/rTyz+tGMg2/qEepI=";
+-  };
+-
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-
+-  nativeBuildInputs = [
+-    python3
+-    re2c
+-    installShellFiles
+-  ]
+-  ++ lib.optionals buildDocs [
+-    asciidoc
+-    docbook_xml_dtd_45
+-    docbook_xsl
+-    libxslt.bin
+-  ];
+-
+-  patches = lib.optionals stdenv.is32bit [
+-    # Otherwise ninja may fail on some files in a larger FS.
+-    (fetchpatch {
+-      name = "stat64.patch";
+-      url = "https://github.com/ninja-build/ninja/commit/7bba11ae704efc84cac5fde5e9be53f653f237d1.diff";
+-      hash = "sha256-tINS57xLh1lwnYFWCQs5OudfgtIShaOh5zbmv7w5BnQ=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    # write rebuild args to file after bootstrap
+-    substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # for list of env vars
+-    # see https://github.com/ninja-build/ninja/blob/v1.11.1/configure.py#L264
+-    CXX="$CXX_FOR_BUILD" \
+-    AR="$AR_FOR_BUILD" \
+-    CFLAGS="$CFLAGS_FOR_BUILD" \
+-    CXXFLAGS="$CXXFLAGS_FOR_BUILD" \
+-    LDFLAGS="$LDFLAGS_FOR_BUILD" \
+-    python configure.py --bootstrap
+-    python configure.py
+-
+-    source rebuild_args
+-  '' + lib.optionalString buildDocs ''
+-    # "./ninja -vn manual" output copied here to support cross compilation.
+-    asciidoc -b docbook -d book -o build/manual.xml doc/manual.asciidoc
+-    xsltproc --nonet doc/docbook.xsl build/manual.xml > doc/manual.html
+-  '' + ''
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm555 -t $out/bin ninja
+-    installShellCompletion --name ninja \
+-      --bash misc/bash-completion \
+-      --zsh misc/zsh-completion
+-  '' + lib.optionalString buildDocs ''
+-    install -Dm444 -t $out/share/doc/ninja doc/manual.asciidoc doc/manual.html
+-  '' + ''
+-
+-    runHook postInstall
+-  '';
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  meta = with lib; {
+-    description = "Small build system with a focus on speed";
+-    mainProgram = "ninja";
+-    longDescription = ''
+-      Ninja is a small build system with a focus on speed. It differs from
+-      other build systems in two major respects: it is designed to have its
+-      input files generated by a higher-level build system, and it is designed
+-      to run builds as fast as possible.
+-    '';
+-    homepage = "https://ninja-build.org/";
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ thoughtpolice bjornfor orivej ];
+-  };
+-}
+diff --git a/pkgs/development/tools/build-managers/ninja/setup-hook.sh b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
+deleted file mode 100644
+index 7fa5e4675f39..000000000000
+--- a/pkgs/development/tools/build-managers/ninja/setup-hook.sh
++++ /dev/null
+@@ -1,86 +0,0 @@
+-ninjaBuildPhase() {
+-    runHook preBuild
+-
+-    local buildCores=1
+-
+-    # Parallel building is enabled by default.
+-    if [ "${enableParallelBuilding-1}" ]; then
+-        buildCores="$NIX_BUILD_CORES"
+-    fi
+-
+-    local flagsArray=(
+-        -j$buildCores
+-        $ninjaFlags "${ninjaFlagsArray[@]}"
+-    )
+-
+-    echoCmd 'build flags' "${flagsArray[@]}"
+-    TERM=dumb ninja "${flagsArray[@]}"
+-
+-    runHook postBuild
+-}
+-
+-ninjaCheckPhase() {
+-    runHook preCheck
+-
+-    if [ -z "${checkTarget:-}" ]; then
+-        if ninja -t query test >/dev/null 2>&1; then
+-            checkTarget=test
+-        fi
+-    fi
+-
+-    if [ -z "${checkTarget:-}" ]; then
+-        echo "no test target found in ninja, doing nothing"
+-    else
+-        local buildCores=1
+-
+-        if [ "${enableParallelChecking-1}" ]; then
+-            buildCores="$NIX_BUILD_CORES"
+-        fi
+-
+-        local flagsArray=(
+-            -j$buildCores
+-            $ninjaFlags "${ninjaFlagsArray[@]}"
+-            $checkTarget
+-        )
+-
+-        echoCmd 'check flags' "${flagsArray[@]}"
+-        TERM=dumb ninja "${flagsArray[@]}"
+-    fi
+-
+-    runHook postCheck
+-}
+-
+-ninjaInstallPhase() {
+-    runHook preInstall
+-
+-    local buildCores=1
+-
+-    # Parallel building is enabled by default.
+-    if [ "${enableParallelInstalling-1}" ]; then
+-        buildCores="$NIX_BUILD_CORES"
+-    fi
+-
+-    # shellcheck disable=SC2086
+-    local flagsArray=(
+-        -j$buildCores
+-        $ninjaFlags "${ninjaFlagsArray[@]}"
+-        ${installTargets:-install}
+-    )
+-
+-    echoCmd 'install flags' "${flagsArray[@]}"
+-    TERM=dumb ninja "${flagsArray[@]}"
+-
+-    runHook postInstall
+-}
+-
+-if [ -z "${dontUseNinjaBuild-}" -a -z "${buildPhase-}" ]; then
+-    buildPhase=ninjaBuildPhase
+-fi
+-
+-if [ -z "${dontUseNinjaCheck-}" -a -z "${checkPhase-}" ]; then
+-    checkPhase=ninjaCheckPhase
+-fi
+-
+-if [ -z "${dontUseNinjaInstall-}" -a -z "${installPhase-}" ]; then
+-    installPhase=ninjaInstallPhase
+-fi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 525cc3cdbc0e..71b57fdef468 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19218,8 +19218,6 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "s2n-tls";
--  version = "1.4.12";
-+  version = "1.4.14";
+   nex = callPackage ../development/tools/parsing/nex { };
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-gOCnRuJ1YM+SkrOJ/5TGANl442e7Umh3HK5DFNLJi/A=";
-+    hash = "sha256-FEEjsJ5l87yuFDDzJPcAQ0O7OG6neK5PX+DMY5OIKJM=";
-   };
+-  ninja = callPackage ../development/tools/build-managers/ninja { };
+-
+   nimbo = with python3Packages; callPackage ../applications/misc/nimbo { };
  
-   nativeBuildInputs = [ cmake ];
+   gn = callPackage ../development/tools/build-managers/gn { };

@@ -1,17 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell -p is broken when using nixpkgs.lib.nixosSystem
-Date: Sun, 09 Jun 2024 21:26:35 +0000
-Message-ID: <318300.c2156797392@nixpkgs.nixlore.dev>
-In-Reply-To: <318300@nixpkgs.nixlore.dev>
-References: <318300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: move alias to aliases.nix
+Date: Sun, 09 Jun 2024 21:31:37 +0000
+Message-ID: <318474.r2106370994@nixpkgs.nixlore.dev>
+In-Reply-To: <318474@nixpkgs.nixlore.dev>
+References: <318474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318300#issuecomment-2156797392
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318474#pullrequestreview-2106370994
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because nixpkgs.lib.nixosSystem is just using flakes on the host system. But that doesn't mean the target system it builds has flakes enabled.  (And by default it doesn't).
+Approved.
 
-The PR unconditionally sets the setting whether flakes is enabled or not.  I think we should make it conditional instead
+(again, not tested this locally, but lgtm overall)
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

@@ -1,117 +1,182 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] nixos/fcgiwrap: refactor for multiple instances
-Date: Sun, 09 Jun 2024 18:37:32 +0000
-Message-ID: <318599.patch.41419ca2883f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] nixos/fcgiwrap: adapt consumer modules and tests
+Date: Sun, 09 Jun 2024 18:37:33 +0000
+Message-ID: <318599.patch.bf2ad6f48c95@nixpkgs.nixlore.dev>
 In-Reply-To: <318599@nixpkgs.nixlore.dev>
 References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599/commits/41419ca2883f7a3294711faf4961d043868e27ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599/commits/bf2ad6f48c95eea96768cc62dda7c6eb2097cbf4
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows configuring and starting independent instances of the
-fgciwrap service, each with their own settings and running user,
-instead of having to share a global one.
-
-I could not use `mkRenamedOptionModule` on the previous options
-because the aliases conflict with `attrsOf submodule` now defined at
-`services.fcgiwrap`. This makes this change not backward compatible.
+This also fixes the gitolite-fcgiwrap test by running git through
+fcgiwrap as the proper user.
 ---
- .../manual/release-notes/rl-2411.section.md   |  6 +++
- .../modules/services/web-servers/fcgiwrap.nix | 38 +++++++++----------
- 2 files changed, 24 insertions(+), 20 deletions(-)
+ nixos/modules/services/misc/zoneminder.nix    |  9 +++------
+ nixos/modules/services/networking/cgit.nix    | 19 +++++++++++--------
+ .../modules/services/networking/smokeping.nix |  7 +++++--
+ nixos/tests/gitolite-fcgiwrap.nix             | 10 +++++++---
+ 4 files changed, 26 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 2de4cf4d08af..f59c3d88fdb3 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -44,6 +44,12 @@
-   it is set, instead of the previous hardcoded default of
-   `${networking.hostName}.${security.ipa.domain}`.
+diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+index d09cd87febff..749d0c174520 100644
+--- a/nixos/modules/services/misc/zoneminder.nix
++++ b/nixos/modules/services/misc/zoneminder.nix
+@@ -202,8 +202,7 @@ in {
+     ];
  
-+- The fcgiwrap module now allows multiple instances running as distinct users.
-+  The option `services.fgciwrap` now takes an attribute set of the
-+  configuration of each individual instance.
-+  This requires migrating any previous configuration keys from
-+  `services.fcgiwrap.*` to `services.fcgiwrap.some-instance.*`.
+     services = {
+-      fcgiwrap = lib.mkIf useNginx {
+-        enable = true;
++      fcgiwrap.zoneminder = lib.mkIf useNginx {
+         preforkProcesses = cfg.cameras;
+         inherit user group;
+       };
+@@ -225,9 +224,7 @@ in {
+             default = true;
+             root = "${pkg}/share/zoneminder/www";
+             listen = [ { addr = "0.0.0.0"; inherit (cfg) port; } ];
+-            extraConfig = let
+-              fcgi = config.services.fcgiwrap;
+-            in ''
++            extraConfig = ''
+               index index.php;
+ 
+               location / {
+@@ -257,7 +254,7 @@ in {
+                   fastcgi_param HTTP_PROXY "";
+                   fastcgi_intercept_errors on;
+ 
+-                  fastcgi_pass ${fcgi.socketType}:${fcgi.socketAddress};
++                  fastcgi_pass unix:${config.services.fcgiwrap.zoneminder.socketAddress};
+                 }
+ 
+                 location /cache/ {
+diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+index 0ccbef756812..5acdaa47c3a0 100644
+--- a/nixos/modules/services/networking/cgit.nix
++++ b/nixos/modules/services/networking/cgit.nix
+@@ -25,14 +25,14 @@ let
+ 
+   regexLocation = cfg: regexEscape (stripLocation cfg);
+ 
+-  mkFastcgiPass = cfg: ''
++  mkFastcgiPass = name: cfg: ''
+     ${if cfg.nginx.location == "/" then ''
+       fastcgi_param PATH_INFO $uri;
+     '' else ''
+       fastcgi_split_path_info ^(${regexLocation cfg})(/.+)$;
+       fastcgi_param PATH_INFO $fastcgi_path_info;
+     ''
+-    }fastcgi_pass unix:${config.services.fcgiwrap.socketAddress};
++    }fastcgi_pass unix:${config.services.fcgiwrap."cgit-${name}".socketAddress};
+   '';
+ 
+   cgitrcLine = name: value: "${name}=${
+@@ -165,18 +165,21 @@ in
+       message = "Exactly one of services.cgit.${vhost}.scanPath or services.cgit.${vhost}.repos must be set.";
+     }) cfgs;
+ 
+-    services.fcgiwrap.enable = true;
++    services.fcgiwrap = flip mapAttrs' cfgs (name: cfg:
++      nameValuePair "cgit-${name}" {
++      }
++    );
+ 
+     services.nginx.enable = true;
+ 
+-    services.nginx.virtualHosts = mkMerge (mapAttrsToList (_: cfg: {
++    services.nginx.virtualHosts = mkMerge (mapAttrsToList (name: cfg: {
+       ${cfg.nginx.virtualHost} = {
+         locations = (
+           genAttrs'
+             [ "cgit.css" "cgit.png" "favicon.ico" "robots.txt" ]
+-            (name: nameValuePair "= ${stripLocation cfg}/${name}" {
++            (fileName: nameValuePair "= ${stripLocation cfg}/${fileName}" {
+               extraConfig = ''
+-                alias ${cfg.package}/cgit/${name};
++                alias ${cfg.package}/cgit/${fileName};
+               '';
+             })
+         ) // {
+@@ -187,7 +190,7 @@ in
+               GIT_PROJECT_ROOT = mkCgitReposDir cfg;
+               HOME = GIT_PROJECT_ROOT;
+             };
+-            extraConfig = mkFastcgiPass cfg;
++            extraConfig = mkFastcgiPass name cfg;
+           };
+           "${stripLocation cfg}/" = {
+             fastcgiParams = {
+@@ -196,7 +199,7 @@ in
+               HTTP_HOST = "$server_name";
+               CGIT_CONFIG = mkCgitrc cfg;
+             };
+-            extraConfig = mkFastcgiPass cfg;
++            extraConfig = mkFastcgiPass name cfg;
+           };
+         };
+       };
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index 3fb3eac45cc8..d0ec571665fb 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -337,7 +337,10 @@ in
+     };
+ 
+     # use nginx to serve the smokeping web service
+-    services.fcgiwrap.enable = mkIf cfg.webService true;
++    services.fcgiwrap.smokeping = mkIf cfg.webService {
++      user = cfg.user;
++      group = cfg.user;
++    };
+     services.nginx = mkIf cfg.webService {
+       enable = true;
+       virtualHosts."smokeping" = {
+@@ -349,7 +352,7 @@ in
+         locations."/smokeping.fcgi" = {
+           extraConfig = ''
+             include ${config.services.nginx.package}/conf/fastcgi_params;
+-            fastcgi_pass unix:${config.services.fcgiwrap.socketAddress};
++            fastcgi_pass unix:${config.services.fcgiwrap.smokeping.socketAddress};
+             fastcgi_param SCRIPT_FILENAME ${smokepingHome}/smokeping.fcgi;
+             fastcgi_param DOCUMENT_ROOT ${smokepingHome};
+           '';
+diff --git a/nixos/tests/gitolite-fcgiwrap.nix b/nixos/tests/gitolite-fcgiwrap.nix
+index abf1db37003a..e51c5da73ae2 100644
+--- a/nixos/tests/gitolite-fcgiwrap.nix
++++ b/nixos/tests/gitolite-fcgiwrap.nix
+@@ -24,7 +24,11 @@ import ./make-test-python.nix (
+               {
+                 networking.firewall.allowedTCPPorts = [ 80 ];
+ 
+-                services.fcgiwrap.enable = true;
++                services.fcgiwrap.gitolite = {
++                  user = "gitolite";
++                  group = "gitolite";
++                };
 +
- - `nvimpager` was updated to version 0.13.0, which changes the order of user and
-   nvimpager settings: user commands in `-c` and `--cmd` now override the
-   respective default settings because they are executed later.
-diff --git a/nixos/modules/services/web-servers/fcgiwrap.nix b/nixos/modules/services/web-servers/fcgiwrap.nix
-index 3250e9c05ed6..93198622318a 100644
---- a/nixos/modules/services/web-servers/fcgiwrap.nix
-+++ b/nixos/modules/services/web-servers/fcgiwrap.nix
-@@ -3,17 +3,15 @@
- with lib;
+                 services.gitolite = {
+                   enable = true;
+                   adminPubkey = adminPublicKey;
+@@ -59,7 +63,7 @@ import ./make-test-python.nix (
+                     fastcgi_param SCRIPT_FILENAME ${pkgs.gitolite}/bin/gitolite-shell;
  
- let
--  cfg = config.services.fcgiwrap;
--in {
--
--  options = {
--    services.fcgiwrap = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Whether to enable fcgiwrap, a server for running CGI applications over FastCGI.";
--      };
-+  forEachInstance = f: flip mapAttrs' config.services.fcgiwrap (name: cfg:
-+    nameValuePair "fcgiwrap-${name}" (f cfg)
-+  );
+                     # use Unix domain socket or inet socket
+-                    fastcgi_pass unix:/run/fcgiwrap.sock;
++                    fastcgi_pass unix:${config.services.fcgiwrap.gitolite.socketAddress};
+                   '';
+                 };
  
-+in {
-+  options.services.fcgiwrap = mkOption {
-+    description = "Configuration for fcgiwrap instances.";
-+    default = { };
-+    type = types.attrsOf (types.submodule ({ config, ... }: { options = {
-       preforkProcesses = mkOption {
-         type = types.int;
-         default = 1;
-@@ -28,7 +26,7 @@ in {
+@@ -82,7 +86,7 @@ import ./make-test-python.nix (
  
-       socketAddress = mkOption {
-         type = types.str;
--        default = "/run/fcgiwrap.sock";
-+        default = "/run/fcgiwrap-${config._module.args.name}.sock";
-         example = "1.2.3.4:5678";
-         description = "Socket address. In case of a UNIX socket, this should be its filesystem path.";
-       };
-@@ -44,11 +42,11 @@ in {
-         default = null;
-         description = "Group permissions for the socket.";
-       };
--    };
-+    }; }));
-   };
+           server.wait_for_unit("gitolite-init.service")
+           server.wait_for_unit("nginx.service")
+-          server.wait_for_file("/run/fcgiwrap.sock")
++          server.wait_for_file("/run/fcgiwrap-gitolite.sock")
  
--  config = mkIf cfg.enable {
--    systemd.services.fcgiwrap = {
-+  config = {
-+    systemd.services = forEachInstance (cfg: {
-       after = [ "nss-user-lookup.target" ];
-       wantedBy = optional (cfg.socketType != "unix") "multi-user.target";
- 
-@@ -60,13 +58,13 @@ in {
-         User = cfg.user;
-         Group = cfg.group;
-       } else { } );
--    };
-+    });
- 
--    systemd.sockets = if (cfg.socketType == "unix") then {
--      fcgiwrap = {
--        wantedBy = [ "sockets.target" ];
--        socketConfig.ListenStream = cfg.socketAddress;
-+    systemd.sockets = forEachInstance (cfg: mkIf (cfg.socketType == "unix") {
-+      wantedBy = [ "sockets.target" ];
-+      socketConfig = {
-+        ListenStream = cfg.socketAddress;
-       };
--    } else { };
-+    });
-   };
- }
+           client.wait_for_unit("multi-user.target")
+           client.succeed(

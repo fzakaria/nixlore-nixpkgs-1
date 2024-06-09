@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jdobonb" <jdobonb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fanficfare: 4.34.0 -> 4.35.0
-Date: Sun, 09 Jun 2024 22:40:38 +0000
-Message-ID: <318640.patch.3633836f48af@nixpkgs.nixlore.dev>
-In-Reply-To: <318640@nixpkgs.nixlore.dev>
-References: <318640@nixpkgs.nixlore.dev>
+Subject: Re: Discord withVencord override not working
+Date: Sun, 09 Jun 2024 22:41:06 +0000
+Message-ID: <318608.c2156821567@nixpkgs.nixlore.dev>
+In-Reply-To: <318608@nixpkgs.nixlore.dev>
+References: <318608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318640/commits/3633836f48afee62059a76b91f92875f0043db14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318608#issuecomment-2156821567
+X-GitHub-Login: jdobonb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fanficfare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There is some sort of package that reports which nixpkgs channel was use to install it? Just to be sure is not an issue on my side, by the way `withOpenASAR` works just fine so overriding is not the problem by itself.
 
-diff --git a/pkgs/tools/text/fanficfare/default.nix b/pkgs/tools/text/fanficfare/default.nix
-index df0c9d2ca6f7..9aee49e391d9 100644
---- a/pkgs/tools/text/fanficfare/default.nix
-+++ b/pkgs/tools/text/fanficfare/default.nix
-@@ -2,12 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "fanficfare";
--  version = "4.34.0";
-+  version = "4.35.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-aYXTu/sYBqI45BcCIsC4Fdi+nnvK3eqDqvpsV1wNdXc=";
-+    hash = "sha256-hPBURlsrr/7c26YFZo5UT7PTs8s+D8BXxjU/uposHjQ=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+Edit:
+I tried to install a package only available at unstable and it work so it seems that the issue is with the package.
+
+I've also check if the commands that should run with the option activated worked https://github.com/NixOS/nixpkgs/blob/cd7ec2419a9a98e9119d64f5b0cbaa069e53c298/pkgs/applications/networking/instant-messengers/discord/darwin.nix#L28-L33 and after extracting the ASAR file it's just like a vanilla discord install, I've tested it before letting Discord update itself so it seems it isn't related.

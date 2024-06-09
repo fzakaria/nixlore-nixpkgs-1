@@ -1,30 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: FlareSolverr
-Date: Fri, 07 Jun 2024 11:48:30 +0000
-Message-ID: <294789.c2154674598@nixpkgs.nixlore.dev>
-In-Reply-To: <294789@nixpkgs.nixlore.dev>
-References: <294789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: add some key reverse-dependencies to passthru.tests
+Date: Sun, 09 Jun 2024 13:34:07 +0000
+Message-ID: <294766.c2156608930@nixpkgs.nixlore.dev>
+In-Reply-To: <294766@nixpkgs.nixlore.dev>
+References: <294766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294789#issuecomment-2154674598
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294766#issuecomment-2156608930
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is one on NUR https://github.com/nix-community/nur-combined/blob/master/repos/xddxdd/pkgs/uncategorized/flaresolverr/default.nix#L53
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-  systemd.services.flaresolverr = {
-    after = [ "network.target" ];
-    serviceConfig = {
-      User = config.services.jackett.user;
-      Group = config.services.jackett.group;
-      Restart = "always";
-      RestartSec = 5;
-      TimeoutStopSec = 30;
-      ExecStart = "${pkgs.nur.repos.xddxdd.flaresolverr}/bin/flaresolverr";
-    };
-    wantedBy = [ "multi-user.target" ];
-  };
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4060

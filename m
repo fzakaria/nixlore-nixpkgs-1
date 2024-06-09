@@ -1,30 +1,15 @@
-From: "Philipp Jungkamp" <p.jungkamp@gmx.net>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vpl-gpu-rt: add pjungkamp to maintainers
-Date: Sun, 09 Jun 2024 08:58:28 +0000
-Message-ID: <318489.patch.86f5a8264d52@nixpkgs.nixlore.dev>
-In-Reply-To: <318489@nixpkgs.nixlore.dev>
-References: <318489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: add manpage
+Date: Sun, 09 Jun 2024 08:59:48 +0000
+Message-ID: <318465.merged.1717923588@nixpkgs.nixlore.dev>
+In-Reply-To: <318465@nixpkgs.nixlore.dev>
+References: <318465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318489/commits/86f5a8264d52aa718696d43d9ad27787ff31f549
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318465
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vp/vpl-gpu-rt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/vp/vpl-gpu-rt/package.nix b/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-index f7da2d46a136..388574a4f955 100644
---- a/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-+++ b/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     # CMake adds x86 specific compiler flags in <source>/builder/FindGlobals.cmake
-     # NOTE: https://github.com/oneapi-src/oneVPL-intel-gpu/issues/303
-     broken = !stdenv.hostPlatform.isx86;
--    maintainers = [ lib.maintainers.evanrichter ];
-+    maintainers = with lib.maintainers; [ evanrichter pjungkamp ];
-   };
- }
+Merged into master as 5a5592e0cb7e323d3b9f70e371081bde94fba63c.

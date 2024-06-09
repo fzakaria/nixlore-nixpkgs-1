@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
-Date: Sun, 09 Jun 2024 17:14:52 +0000
-Message-ID: <318506.rc1632354591@nixpkgs.nixlore.dev>
-In-Reply-To: <318506.rc1632353878@nixpkgs.nixlore.dev>
-References: <318506@nixpkgs.nixlore.dev> <318506.rc1632353878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klaus: 2.0.3 -> 3.0.0
+Date: Sun, 09 Jun 2024 17:27:53 +0000
+Message-ID: <318378.merged.1717954073@nixpkgs.nixlore.dev>
+In-Reply-To: <318378@nixpkgs.nixlore.dev>
+References: <318378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#discussion_r1632354591
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318378
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/update.sh b/pkgs/tools/archivers/7zz/update.sh
-> @@ -14,37 +11,7 @@ if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
-> [...]
-> -sed -i "s@free = \"$OLD_FREE_HASH\";@free = \"$NEW_FREE_HASH\";@" "$DRV_DIR/default.nix"
-> -echo "updating unfree hash"
-> -sed -i "s@unfree = \"$OLD_UNFREE_HASH\";@unfree = \"$NEW_UNFREE_HASH\";@" "$DRV_DIR/default.nix"
-> -
-> -echo "done"
-> +update-source-version _7zz "$NEW_VERSION"
-> +# Reset version or update will not be performed.
-> +update-source-version _7zz.unfree 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-
-u-s-v will not do anything if it detects the version is already up to date.
+Merged into master as 7b9135d3ae24bf15ca0fac57f4114c99e28bec3b.

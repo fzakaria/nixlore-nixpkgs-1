@@ -1,49 +1,64 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/machinectl: add workaround for nix-build
-Date: Sun, 09 Jun 2024 06:21:54 +0000
-Message-ID: <318449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/machinectl: add workaround for nix-build
+Date: Sun, 09 Jun 2024 06:21:55 +0000
+Message-ID: <318449.patch.181e82f4b21e@nixpkgs.nixlore.dev>
+In-Reply-To: <318449@nixpkgs.nixlore.dev>
+References: <318449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318449/commits/181e82f4b21eb779cc90fc179b162a3ad0bb2e11
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add workaround to get nix-build working in a nspawn environment.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/systemd-machinectl.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318449
-base-commit: 629cf33e2d7bf60094fb1ec424d5658aa65da07c
+diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
+index 9d761c6d4d8b..555a8bb43b30 100644
+--- a/nixos/tests/systemd-machinectl.nix
++++ b/nixos/tests/systemd-machinectl.nix
+@@ -76,10 +76,23 @@ in
+       };
+     };
+ 
++    systemd.nspawn.${containerName} = {
++      filesConfig = {
++        # workaround to fix kernel namespaces; needed for Nix sandbox
++        # https://github.com/systemd/systemd/issues/27994#issuecomment-1704005670
++        Bind = "/proc:/run/proc";
++      };
++    };
++
+     systemd.services."systemd-nspawn@${containerName}" = {
+       serviceConfig.Environment = [
+         # Disable tmpfs for /tmp
+         "SYSTEMD_NSPAWN_TMPFS_TMP=0"
++
++        # force unified cgroup delegation, which would be the default
++        # if systemd could check the capabilities of the installed systemd.
++        # see also: https://github.com/NixOS/nixpkgs/pull/198526
++        "SYSTEMD_NSPAWN_UNIFIED_HIERARCHY=1"
+       ];
+       overrideStrategy = "asDropin";
+     };
+@@ -121,6 +134,17 @@ in
+     machine.succeed("machinectl start ${containerName}");
+     machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
+ 
++    # Test systemd-nspawn configured unified cgroup delegation
++    # see also:
++    # https://github.com/systemd/systemd/blob/main/docs/CGROUP_DELEGATION.md#three-different-tree-setups-
++    machine.succeed('systemd-run --pty --wait -M ${containerName} /run/current-system/sw/bin/stat --format="%T" --file-system /sys/fs/cgroup > fstype')
++    machine.succeed('test $(tr -d "\\r" < fstype) = cgroup2fs')
++
++    # Test if systemd-nspawn provides a working environment for nix to build derivations
++    # https://nixos.org/guides/nix-pills/07-working-derivation
++    machine.succeed('systemd-run --pty --wait -M ${containerName} /run/current-system/sw/bin/nix-instantiate --expr \'derivation { name = "myname"; builder = "/bin/sh"; args = [ "-c" "echo foo > $out" ]; system = "${pkgs.system}"; }\' --add-root /tmp/drv')
++    machine.succeed('systemd-run --pty --wait -M ${containerName} /run/current-system/sw/bin/nix-store --option substitute false --realize /tmp/drv')
++
+     # Test nss_mymachines without nscd
+     machine.succeed('LD_LIBRARY_PATH="/run/current-system/sw/lib" getent -s hosts:mymachines hosts ${containerName}');
+ 

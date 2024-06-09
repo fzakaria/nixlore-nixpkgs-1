@@ -1,30 +1,16 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ufal-chu-liu-edmonds: init at 1.0.3
-Date: Sun, 09 Jun 2024 07:34:09 +0000
-Message-ID: <318339.rc1632197706@nixpkgs.nixlore.dev>
-In-Reply-To: <318339.patch.d473784f5c6b@nixpkgs.nixlore.dev>
-References: <318339@nixpkgs.nixlore.dev> <318339.patch.d473784f5c6b@nixpkgs.nixlore.dev>
+Subject: Re: wpsoffice: can not convert to pdf
+Date: Sun, 09 Jun 2024 07:37:20 +0000
+Message-ID: <318452.c2156368705@nixpkgs.nixlore.dev>
+In-Reply-To: <318452@nixpkgs.nixlore.dev>
+References: <318452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318339#discussion_r1632197706
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318452#issuecomment-2156368705
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ufal-chu-liu-edmonds/default.nix b/pkgs/development/python-modules/ufal-chu-liu-edmonds/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    pname = "ufal.chu_liu_edmonds";
-> +    inherit version;
-> +    hash = "sha256-v3tv6cYWoFPPgaO6KXR2uUk3MsZ458Tz5wKeFW8fzNE=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
-
-```suggestion
-```
-
-Doesn't seem to be needed.
+Never mind. When I tried to create `libtiff.so` link to `libtiff.so.6` on somewhere and running `wpspdf` with `LD_LIBRARY_PATH=/path/to/libtiff-so-link wpspdf`, PDF export working like a charm. 
+Maybe the workaround is not working as expected.

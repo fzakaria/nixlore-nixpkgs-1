@@ -1,49 +1,66 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.buildRustPackage: merge custom platforms
-Date: Sun, 09 Jun 2024 15:44:35 +0000
-Message-ID: <318558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.buildRustPackage: merge custom platforms
+Date: Sun, 09 Jun 2024 15:44:36 +0000
+Message-ID: <318558.patch.7f4902261f60@nixpkgs.nixlore.dev>
+In-Reply-To: <318558@nixpkgs.nixlore.dev>
+References: <318558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318558/commits/7f4902261f60b035e9d647c329c847f9dab23b5f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We should constrain the set of supported platforms to the platforms supported by the compiler.  Otherwise we run into the unfortunate situation where setting meta.platforms in a Rust package to platforms.unix or platforms.linux will reintroduce CPU architectures unsupported by the compiler.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We should constrain the set of supported platforms to the platforms
+supported by the compiler.  Otherwise we run into the unfortunate
+situation where setting meta.platforms in a Rust package to
+platforms.unix or platforms.linux will reintroduce CPU architectures
+unsupported by the compiler.
 ---
+ .../rust/build-rust-package/default.nix       | 31 ++++++++++---------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318558
-base-commit: 4b08ae13db65671f72072885810250c103c3da2b
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 36e0408cc198..9044aa99a597 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -150,21 +150,24 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+ 
+   strictDeps = true;
+ 
+-  meta = {
+-    # default to Rust's platforms
+-    platforms = rustc.meta.platforms ++ [
+-      # Platforms without host tools from
+-      # https://doc.rust-lang.org/nightly/rustc/platform-support.html
+-      "armv7a-darwin"
+-      "armv5tel-linux" "armv7a-linux" "m68k-linux" "mips-linux"
+-      "mips64-linux" "mipsel-linux" "mips64el-linux" "riscv32-linux"
+-      "armv6l-netbsd" "mipsel-netbsd" "riscv64-netbsd"
+-      "x86_64-redox"
+-      "wasm32-wasi"
+-    ];
+-    badPlatforms = [
++  meta = meta // {
++    badPlatforms = meta.badPlatforms or [] ++ [
+       # Rust is currently unable to target the n32 ABI
+       lib.systems.inspect.patterns.isMips64n32
+     ];
+-  } // meta;
++  } // lib.optionalAttrs (rustc.meta ? platforms) {
++    # default to Rust's platforms
++    platforms = lib.intersectLists
++      meta.platforms or lib.platforms.all
++      (rustc.meta.platforms ++ [
++        # Platforms without host tools from
++        # https://doc.rust-lang.org/nightly/rustc/platform-support.html
++        "armv7a-darwin"
++        "armv5tel-linux" "armv7a-linux" "m68k-linux" "mips-linux"
++        "mips64-linux" "mipsel-linux" "mips64el-linux" "riscv32-linux"
++        "armv6l-netbsd" "mipsel-netbsd" "riscv64-netbsd"
++        "x86_64-redox"
++        "wasm32-wasi"
++      ]);
++  };
+ })

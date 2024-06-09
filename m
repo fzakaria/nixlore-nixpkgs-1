@@ -1,90 +1,57 @@
-From: "euxane" <euxane.trangirard@pacien.net>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos/cgit: fix GIT_PROJECT_ROOT ownership
-Date: Sun, 09 Jun 2024 18:37:42 +0000
-Message-ID: <318599.patch.3d10deb7a563@nixpkgs.nixlore.dev>
-In-Reply-To: <318599@nixpkgs.nixlore.dev>
-References: <318599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/iosched: init module
+Date: Sun, 09 Jun 2024 18:37:59 +0000
+Message-ID: <318600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599/commits/3d10deb7a5631e057bb5d84b5a6bd8fdf361a00a
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318600
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GIT_PROJECT_ROOT directory is now created at runtime instead of
-being assembled at build time.
+## Description of changes
 
-This fixes ownership issues which prevented those repositories to be
-read by users other than root. This also avoids creating symlinks in
-the nix store pointing to the outside.
+This module introduces the following options to set I/O schedulers for block devices and generates appropriate udev rules:
+
+- `hardware.block.defaultScheduler`: Default scheduler for all block devices.
+- `hardware.block.defaultSchedulerRotational`: Default scheduler for rotational drives, such as hard drives.
+- `hardware.block.scheduler`: Schedulers for specific block devices.
+
+This solves #57577. My personal motivation is that I often run workloads that do not perform well with the default scheduler and I would like to have a way to override it without writing individual udev rules for simple cases.
+
+`hardware.block.scheduler` is an attribute set assigning schedulers by device name pattern. Using an attrset limits its use to non‐overlapping patterns. Overlapping patterns could be supported by instead using a list of attrsets, but I believe that users requiring these are served better by producing their own custom udev rules.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] ~Tested basic functionality of all binary files (usually in `./result/bin/`)~
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/cgit.nix | 41 +++++++++++-----------
- 1 file changed, 21 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-index cf4e137ae935..de8128ed5a59 100644
---- a/nixos/modules/services/networking/cgit.nix
-+++ b/nixos/modules/services/networking/cgit.nix
-@@ -72,25 +72,11 @@ let
-     ${cfg.extraConfig}
-   '';
- 
--  mkCgitReposDir = cfg:
--    if cfg.scanPath != null then
--      cfg.scanPath
--    else
--      pkgs.runCommand "cgit-repos" {
--        preferLocalBuild = true;
--        allowSubstitutes = false;
--      } ''
--        mkdir -p "$out"
--        ${
--          concatStrings (
--            mapAttrsToList
--              (name: value: ''
--                ln -s ${escapeShellArg value.path} "$out"/${escapeShellArg name}
--              '')
--              cfg.repos
--          )
--        }
--      '';
-+  fcgiwrapUnitName = name: "fcgiwrap-cgit-${name}";
-+  fcgiwrapRuntimeDir = name: "/run/${fcgiwrapUnitName name}";
-+  gitProjectRoot = name: cfg: if cfg.scanPath != null
-+    then cfg.scanPath
-+    else "${fcgiwrapRuntimeDir name}/repos";
- 
- in
- {
-@@ -192,6 +178,21 @@ in
-       }
-     );
- 
-+    systemd.services = flip mapAttrs' cfgs (name: cfg:
-+      nameValuePair (fcgiwrapUnitName name)
-+      (mkIf (cfg.repos != { }) {
-+        serviceConfig.RuntimeDirectory = fcgiwrapUnitName name;
-+        preStart = ''
-+          GIT_PROJECT_ROOT=${escapeShellArg (gitProjectRoot name cfg)}
-+          mkdir -p "$GIT_PROJECT_ROOT"
-+          cd "$GIT_PROJECT_ROOT"
-+          ${concatLines (flip mapAttrsToList cfg.repos (name: repo: ''
-+            ln -s ${escapeShellArg repo.path} ${escapeShellArg name}
-+          ''))}
-+        '';
-+      }
-+    ));
-+
-     services.nginx.enable = true;
- 
-     services.nginx.virtualHosts = mkMerge (mapAttrsToList (name: cfg: {
-@@ -209,7 +210,7 @@ in
-             fastcgiParams = rec {
-               SCRIPT_FILENAME = "${pkgs.git}/libexec/git-core/git-http-backend";
-               GIT_HTTP_EXPORT_ALL = "1";
--              GIT_PROJECT_ROOT = mkCgitReposDir cfg;
-+              GIT_PROJECT_ROOT = gitProjectRoot name cfg;
-               HOME = GIT_PROJECT_ROOT;
-             };
-             extraConfig = mkFastcgiPass name cfg;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318600
+base-commit: 0ecb2390a285ec21e95251e88e7832026337c7de

@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gdtoolkit_4: init at 4.2.2
-Date: Sun, 09 Jun 2024 07:10:41 +0000
-Message-ID: <291040.c2156359514@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 13:05:12 +0000
+Message-ID: <291040.c2156590630@nixpkgs.nixlore.dev>
 In-Reply-To: <291040@nixpkgs.nixlore.dev>
 References: <291040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#issuecomment-2156359514
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#issuecomment-2156590630
+X-GitHub-Login: Thiago-Assis-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hello, this seemed to break my system upgrade, on unstable-small, even though i don't use godot...
 
-https://discourse.nixos.org/t/how-to-introduce-a-breaking-version-bump/46746/2
+it spits out on the upgrade: 
+```
+         at /nix/store/ab6iajix47qdm2v098dcdaqis6094300-source/pkgs/top-level/aliases.nix:38:20:
+
+           37|   # Make sure that we are not shadowing something from all-packages.nix.
+           38|   checkInPkgs = n: alias:
+             |                    ^
+           39|     if builtins.hasAttr n super
+
+       error: gdtoolkit has been renamed to gdtoolkit_3 to distinguish from version 4
+
+```
+
+this host is a media server, running jellyfin, radarr, deluge... nothing with godot or games, or game dev... not even a gui.
+
+here is the config: https://github.com/Thiago-Assis-T/.nixos and the hostname is  `ThiagoServer`, i tried show trace and mentioned the issue on [discourse](https://discourse.nixos.org/t/package-name-changed-gdtoolkit-gdtoolkit-3-but-i-dont-use-that-package-directly-and-was-unable-to-identify-what-it-is-a-dep-of/46761)

@@ -1,15 +1,16 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "tlvenn" <tlvenn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] rPackages, R: R 4.3.3 -> 4.4.1 and bump rPackages
-Date: Sun, 09 Jun 2024 00:46:07 +0000
-Message-ID: <315015.c2156247114@nixpkgs.nixlore.dev>
-In-Reply-To: <315015@nixpkgs.nixlore.dev>
-References: <315015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wezterm:_20240203-110809-5046fc22_->_20240203-1?= =?utf-8?q?10809-5046fc22-unstabl=E2=80=A6?=
+Date: Sun, 09 Jun 2024 03:49:30 +0000
+Message-ID: <314871.c2156300821@nixpkgs.nixlore.dev>
+In-Reply-To: <314871@nixpkgs.nixlore.dev>
+References: <314871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315015#issuecomment-2156247114
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314871#issuecomment-2156300821
+X-GitHub-Login: tlvenn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only issue remaining is sage being blocked by rpy2: there's no newer rpy2 to bump to, and sage seems to require python 3.11. Any suggestions? @timokau @collares @7c6f434c
+It should be possible, the fix is trivial and in that commit:
+> https://github.com/wez/wezterm/commit/1266912629ab951f7ee2924f4f8d949f564090c0

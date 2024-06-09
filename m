@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 4.10.0-2.24124.2 -> 4.12.0-1.24359.11
-Date: Sun, 09 Jun 2024 09:45:59 +0000
-Message-ID: <318497.c2156418231@nixpkgs.nixlore.dev>
-In-Reply-To: <318497@nixpkgs.nixlore.dev>
-References: <318497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.github.{copilot,copilot-chat}: bump
+Date: Sun, 09 Jun 2024 09:48:10 +0000
+Message-ID: <318457.merged.1717926490@nixpkgs.nixlore.dev>
+In-Reply-To: <318457@nixpkgs.nixlore.dev>
+References: <318457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497#issuecomment-2156418231
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318457
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cannot fetch-deps, possible cause? https://github.com/NixOS/nixpkgs/issues/315574
+Merged into master as 03a21ebba0c8cbc87a87b1f2dd45f5c57bcd71fd.

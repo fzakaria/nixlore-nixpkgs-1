@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_3.67_=E2=86=92_4.86?=
-Date: Sun, 09 Jun 2024 11:09:33 +0000
-Message-ID: <318096.r2106144728@nixpkgs.nixlore.dev>
-In-Reply-To: <318096@nixpkgs.nixlore.dev>
-References: <318096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchWithRocm: mark as broken
+Date: Sun, 09 Jun 2024 11:10:48 +0000
+Message-ID: <318338.merged.1717931448@nixpkgs.nixlore.dev>
+In-Reply-To: <318338@nixpkgs.nixlore.dev>
+References: <318338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318096#pullrequestreview-2106144728
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318338
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Merged into master as 39506cd93e6ad601c2db8271b2eb69adaf6aa880.

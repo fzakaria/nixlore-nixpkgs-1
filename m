@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prqlc: 0.11.4 -> 0.12.1
-Date: Sun, 09 Jun 2024 03:17:10 +0000
-Message-ID: <318410.patch.e1ff29a07e15@nixpkgs.nixlore.dev>
-In-Reply-To: <318410@nixpkgs.nixlore.dev>
-References: <318410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: add roydubnium as maintainer
+Date: Sun, 09 Jun 2024 03:17:16 +0000
+Message-ID: <318381.r2106057747@nixpkgs.nixlore.dev>
+In-Reply-To: <318381@nixpkgs.nixlore.dev>
+References: <318381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318410/commits/e1ff29a07e15e1c6ababee088f287c97d728b23f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318381#pullrequestreview-2106057747
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/prqlc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/database/prqlc/default.nix b/pkgs/development/tools/database/prqlc/default.nix
-index 41e144f5b5f2..3f25053109dd 100644
---- a/pkgs/development/tools/database/prqlc/default.nix
-+++ b/pkgs/development/tools/database/prqlc/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "prqlc";
--  version = "0.11.4";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "prql";
-     repo = "prql";
-     rev = version;
--    hash = "sha256-YQqGy6BadoTjlCrF7N2PhxmXyuNa6V4sFHRphxQfF4o=";
-+    hash = "sha256-FUF0O1Z5v9FRLfb1Ms6r2FM/Omc1AO+S7MxvmZ9SHSk=";
-   };
- 
--  cargoHash = "sha256-0UEbg6f+9eew5RxmuPsOrtiSBsP9mPMO8h5mJEeTFFU=";
-+  cargoHash = "sha256-A3tFoRNmRDMYJyHYdgXHrlszW0D30EMk7hSo/8Z5gvk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+No CI checks? Please format the commit message accordingly.

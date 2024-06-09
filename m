@@ -1,56 +1,51 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lix: various improvements to the packaging for release automation
-Date: Sun, 09 Jun 2024 16:56:15 +0000
-Message-ID: <318577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lix: move `lix-doc` as a formal parameter
+Date: Sun, 09 Jun 2024 16:56:16 +0000
+Message-ID: <318577.patch.edab8892eef6@nixpkgs.nixlore.dev>
+In-Reply-To: <318577@nixpkgs.nixlore.dev>
+References: <318577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318577/commits/edab8892eef6add7cf410907ba8a38288ec214ba
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This way, it's easier to override it or pass it ourselves if needed.
 
-In preparations for Lix release, we are making some improvements to make the interoperability between the Lix repository and a Nixpkgs repository easier.
+Useful for test instrumentation from external scripts.
 
-The idea is that it should be easy to:
-
-- extract a given worktree from a nixpkgs checkout
-- Run `nix-build -E 'let pkgs = (import <nixpkgs> {}); lib = pkgs.lib; in pkgs.lixVersions.buildLix { version = "lix-next"; src = ./.; docCargoLock.lockFile = ./lix-doc/Cargo.lock; }'` from a Lix specific revision.
-
-And do more complicated operations on the top of this idea.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/tools/package-management/lix/common.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318577
-base-commit: 3f27461045c4fc9747c134a8af1132c051c04deb
+diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+index e0d504774235..876c78ce75af 100644
+--- a/pkgs/tools/package-management/lix/common.nix
++++ b/pkgs/tools/package-management/lix/common.nix
+@@ -65,6 +65,11 @@ assert (hash == null) -> (src != null);
+   util-linuxMinimal,
+   xz,
+   nixosTests,
++  lix-doc ? callPackage ./doc {
++    inherit src;
++    version = "${version}${suffix}";
++    cargoHash = docCargoHash;
++  },
+ 
+   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+@@ -79,11 +84,6 @@ assert (hash == null) -> (src != null);
+   storeDir,
+ }:
+ let
+-  lix-doc = callPackage ./doc {
+-    inherit src;
+-    version = "${version}${suffix}";
+-    cargoHash = docCargoHash;
+-  };
+   self = stdenv.mkDerivation {
+     pname = "lix";
+ 

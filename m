@@ -1,26 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: make the build reproducible
-Date: Sun, 09 Jun 2024 13:27:09 +0000
-Message-ID: <318499.rc1632296030@nixpkgs.nixlore.dev>
-In-Reply-To: <318499.patch.b0fa99c099f7@nixpkgs.nixlore.dev>
-References: <318499@nixpkgs.nixlore.dev> <318499.patch.b0fa99c099f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/renovate: init
+Date: Sun, 09 Jun 2024 13:30:28 +0000
+Message-ID: <318384.r2106215832@nixpkgs.nixlore.dev>
+In-Reply-To: <318384@nixpkgs.nixlore.dev>
+References: <318384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#discussion_r1632296030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318384#pullrequestreview-2106215832
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-> @@ -34,6 +34,9 @@ stdenv.mkDerivation rec {
->    patches = [
->      # Removes hardcoded toolchain for aarch64, allowing successful aarch64 builds.
->      ./0001-toolchain.patch
-> +    # Avoid leaking the build timestamp
-> +    # https://sourceforge.net/p/refind/code/merge-requests/53/
-> +    ./reproducible.patch
+Approved.
 
-```suggestion
-    ./0002-preserve-dates.patch
-```
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

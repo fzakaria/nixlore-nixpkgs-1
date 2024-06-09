@@ -1,33 +1,70 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
-Date: Sun, 09 Jun 2024 16:58:09 +0000
-Message-ID: <318506.c2156698242@nixpkgs.nixlore.dev>
-In-Reply-To: <318506@nixpkgs.nixlore.dev>
-References: <318506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 2.2.2 -> 2.2.3
+Date: Sun, 09 Jun 2024 16:58:22 +0000
+Message-ID: <318545.c2156698307@nixpkgs.nixlore.dev>
+In-Reply-To: <318545@nixpkgs.nixlore.dev>
+References: <318545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#issuecomment-2156698242
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318545#issuecomment-2156698307
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had `_7zz.unfree` fail to build a few times:
+Result of `nixpkgs-review pr 318545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-Running phase: buildPhase
-build flags: -j8 SHELL=/nix/store/306znyj77fv49kwnkpxmb0j2znqpa8bj-bash-5.2p26/bin/bash CC=cc CXX=c++ MY_ASM=uasm
-mkdir -p b/g_x64
-uasm -nologo -elf64 -DABI_LINUX -Fob/g_x64/ ../../../../Asm/x86/LzmaDecOpt.asm
-cc      -O2 -c -Werror -Wall -Wextra -Waddress -Waggressive-loop-optimizations -Wattributes -Wcast-align -Wcomment -Wdiv-by-zero -Wformat-contains-nul -Winit-self -Wint-to-pointer-cast -Wunused -Wunused-macros  -Wbool-compare -Wduplicated-cond  -Waddress-of-packed-member -Wbool-operation -Wcast-align=strict -Wconversion -Wdangling-else -Wduplicated-branches -Wimplicit-fallthrough=5 -Wint-in-bool-context -Wmaybe-uninitialized -Wmisleading-indentation -Wmissing-attributes -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC   -o b/g_x64/7zBuf2.o ../../../../C/7zBuf2.c
-cc      -O2 -c -Werror -Wall -Wextra -Waddress -Waggressive-loop-optimizations -Wattributes -Wcast-align -Wcomment -Wdiv-by-zero -Wformat-contains-nul -Winit-self -Wint-to-pointer-cast -Wunused -Wunused-macros  -Wbool-compare -Wduplicated-cond  -Waddress-of-packed-member -Wbool-operation -Wcast-align=strict -Wconversion -Wdangling-else -Wduplicated-branches -Wimplicit-fallthrough=5 -Wint-in-bool-context -Wmaybe-uninitialized -Wmisleading-indentation -Wmissing-attributes -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC   -o b/g_x64/7zCrc.o ../../../../C/7zCrc.c
-uasm -nologo -elf64 -DABI_LINUX -Fob/g_x64/ ../../../../Asm/x86/7zCrcOpt.asm
-cc      -O2 -c -Werror -Wall -Wextra -Waddress -Waggressive-loop-optimizations -Wattributes -Wcast-align -Wcomment -Wdiv-by-zero -Wformat-contains-nul -Winit-self -Wint-to-pointer-cast -Wunused -Wunused-macros  -Wbool-compare -Wduplicated-cond  -Waddress-of-packed-member -Wbool-operation -Wcast-align=strict -Wconversion -Wdangling-else -Wduplicated-branches -Wimplicit-fallthrough=5 -Wint-in-bool-context -Wmaybe-uninitialized -Wmisleading-indentation -Wmissing-attributes -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC   -o b/g_x64/7zStream.o ../../../../C/7zStream.c
-Fatal error A1106: Cannot open file: "b/g_x64/LzmaDecOpt.o" [ENOENT]
-cc      -O2 -c -Werror -Wall -Wextra -Waddress -Waggressive-loop-optimizations -Wattributes -Wcast-align -Wcomment -Wdiv-by-zero -Wformat-contains-nul -Winit-self -Wint-to-pointer-cast -Wunused -Wunused-macros  -Wbool-compare -Wduplicated-cond  -Waddress-of-packed-member -Wbool-operation -Wcast-align=strict -Wconversion -Wdangling-else -Wduplicated-branches -Wimplicit-fallthrough=5 -Wint-in-bool-context -Wmaybe-uninitialized -Wmisleading-indentation -Wmissing-attributes -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC   -o b/g_x64/Aes.o ../../../../C/Aes.c
-make: *** [../../7zip_gcc.mak:1307: b/g_x64/LzmaDecOpt.o] Error 1
-make: *** Waiting for unfinished jobs....
-7zCrcOpt.asm: 258 lines, 3 passes, 1997 ms, 0 warnings, 0 errors
-```
+  6 packages failed to build:
 
-But none of those files were modified and it builds now. Maybe some missing dependency revealed by parallel building.
+- paperwork
+- paperwork.dist
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-backend.dist
+- python311Packages.paperwork-shell
+- python311Packages.paperwork-shell.dist
+
+  8 packages built:
+
+- python311Packages.openpaperwork-core
+- python311Packages.openpaperwork-core.dist
+- python311Packages.openpaperwork-gtk
+- python311Packages.openpaperwork-gtk.dist
+- python312Packages.openpaperwork-core
+- python312Packages.openpaperwork-core.dist
+- python312Packages.openpaperwork-gtk
+- python312Packages.openpaperwork-gtk.dist
+
+Relevant build log:
+```log
+paperwork-backend> ResourceWarning: Enable tracemalloc to get the object allocation traceback
+paperwork-backend> .......
+paperwork-backend> ======================================================================
+paperwork-backend> FAIL: test_convert_pdf (tests.converter.tests_libreoffice.TestLibreOfficePdf.test_convert_pdf)
+paperwork-backend> ----------------------------------------------------------------------
+paperwork-backend> Traceback (most recent call last):
+paperwork-backend>   File "/build/source/paperwork-backend/tests/converter/tests_libreoffice.py", line 33, in test_convert_pdf
+paperwork-backend>     self.assertTrue(self.core.call_success("fs_exists", tmp_url))
+paperwork-backend> AssertionError: None is not true
+paperwork-backend> 
+paperwork-backend> ======================================================================
+paperwork-backend> FAIL: test_on_page_get_img_url (tests.model.tests_converted.TestConvertedPdf.test_on_page_get_img_url)
+paperwork-backend> ----------------------------------------------------------------------
+paperwork-backend> Traceback (most recent call last):
+paperwork-backend>   File "/build/source/paperwork-backend/tests/model/tests_converted.py", line 70, in test_on_page_get_img_url
+paperwork-backend>     self.assertTrue(os.access(pdf, os.R_OK))
+paperwork-backend> AssertionError: False is not true
+paperwork-backend> 
+paperwork-backend> ======================================================================
+paperwork-backend> FAIL: test_sync (tests.model.tests_converted.TestConvertedPdf.test_sync)
+paperwork-backend> ----------------------------------------------------------------------
+paperwork-backend> Traceback (most recent call last):
+paperwork-backend>   File "/build/source/paperwork-backend/tests/model/tests_converted.py", line 90, in test_sync
+paperwork-backend>     self.assertTrue(os.access(pdf, os.R_OK))
+paperwork-backend> AssertionError: False is not true
+paperwork-backend> 
+paperwork-backend> ----------------------------------------------------------------------
+paperwork-backend> Ran 106 tests in 35.258s
+paperwork-backend> 
+paperwork-backend> FAILED (failures=3, skipped=1)
+paperwork-backend> /nix/store/xfhkjnpqjwlf6hlk1ysmq3aaq80f3bjj-stdenv-linux/setup: line 1579: pop_var_context: head of shell_variables not a function context
+```

@@ -1,74 +1,42 @@
-From: "Harald Hoyer" <harald@hoyer.xyz>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] protobuf-c: unstable-2023-07-08 -> 1.5.0
-Date: Sun, 09 Jun 2024 15:58:24 +0000
-Message-ID: <318562.patch.b281d60c4813@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] s2n-tls: 1.4.12 -> 1.4.14
+Date: Sun, 09 Jun 2024 15:58:25 +0000
+Message-ID: <318562.patch.4040c21ed8e7@nixpkgs.nixlore.dev>
 In-Reply-To: <318562@nixpkgs.nixlore.dev>
 References: <318562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/b281d60c481374f33abae51507bc962eff451674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318562/commits/4040c21ed8e7196b1883ce4672993109cbc04871
 X-GitHub-Login: ChrisLynn25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/protobuf-c/protobuf-c/releases/tag/v1.5.0
-
-Split out `dev` and `lib`.
-
-Fixed anbox package moving protobufc to `nativeBuildInputs`, because
-the `proto-c` tool is used at `build-time`.
-
-Signed-off-by: Harald Hoyer <harald@hoyer.xyz>
+Diff: https://github.com/aws/s2n-tls/compare/v1.4.12...v1.4.14
+Changes:
+- https://github.com/aws/s2n-tls/releases/tag/v1.4.13
+- https://github.com/aws/s2n-tls/releases/tag/v1.4.14
 ---
- pkgs/development/libraries/protobufc/default.nix | 8 +++++---
- pkgs/os-specific/linux/anbox/default.nix         | 3 ++-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/s2n-tls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/protobufc/default.nix b/pkgs/development/libraries/protobufc/default.nix
-index d152512783f0..5a3972527550 100644
---- a/pkgs/development/libraries/protobufc/default.nix
-+++ b/pkgs/development/libraries/protobufc/default.nix
-@@ -10,15 +10,17 @@
+diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
+index 36f11372775d..60e6eaf5b535 100644
+--- a/pkgs/development/libraries/s2n-tls/default.nix
++++ b/pkgs/development/libraries/s2n-tls/default.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "protobuf-c";
--  version = "unstable-2023-07-08";
-+  version = "1.5.0";
+   pname = "s2n-tls";
+-  version = "1.4.12";
++  version = "1.4.14";
  
    src = fetchFromGitHub {
-     owner = "protobuf-c";
-     repo = "protobuf-c";
--    rev = "fa86fddbd000316772d1deb5a8d1201fa7599ef7";
--    hash = "sha256-pmqZYFREPgSrWPekymTglhtAv6gQR1gP3dOl3hqjYig=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Dkpcc7ZfvAIVY91trRiHuiRFcUGUbQxbheYKTBcq80I=";
+     owner = "aws";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-gOCnRuJ1YM+SkrOJ/5TGANl442e7Umh3HK5DFNLJi/A=";
++    hash = "sha256-FEEjsJ5l87yuFDDzJPcAQ0O7OG6neK5PX+DMY5OIKJM=";
    };
  
-+  outputs = [ "out" "dev" "lib" ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [ protobuf zlib ];
-diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
-index a3724c792482..6b52d84b7c6b 100644
---- a/pkgs/os-specific/linux/anbox/default.nix
-+++ b/pkgs/os-specific/linux/anbox/default.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
-     cmake
-     pkg-config
-     makeWrapper
-+    protobufc
-   ];
- 
-   buildInputs = [
-@@ -74,7 +75,7 @@ stdenv.mkDerivation rec {
-     lxc
-     mesa
-     properties-cpp
--    protobuf protobufc
-+    protobuf
-     python3
-     SDL2 SDL2_image
-     systemd
+   nativeBuildInputs = [ cmake ];

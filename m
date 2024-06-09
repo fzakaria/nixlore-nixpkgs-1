@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
-Date: Sun, 09 Jun 2024 18:32:15 +0000
-Message-ID: <318506.rc1632367157@nixpkgs.nixlore.dev>
-In-Reply-To: <318506.rc1632353878@nixpkgs.nixlore.dev>
-References: <318506@nixpkgs.nixlore.dev> <318506.rc1632353878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.php-cs-fixer: 3.51.0 -> 3.58.1
+Date: Sun, 09 Jun 2024 18:36:48 +0000
+Message-ID: <318530.c2156732220@nixpkgs.nixlore.dev>
+In-Reply-To: <318530@nixpkgs.nixlore.dev>
+References: <318530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#discussion_r1632367157
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318530#issuecomment-2156732220
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/update.sh b/pkgs/tools/archivers/7zz/update.sh
-> @@ -14,37 +11,7 @@ if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
-> [...]
-> -sed -i "s@free = \"$OLD_FREE_HASH\";@free = \"$NEW_FREE_HASH\";@" "$DRV_DIR/default.nix"
-> -echo "updating unfree hash"
-> -sed -i "s@unfree = \"$OLD_UNFREE_HASH\";@unfree = \"$NEW_UNFREE_HASH\";@" "$DRV_DIR/default.nix"
-> -
-> -echo "done"
-> +update-source-version _7zz "$NEW_VERSION"
-> +# Reset version or update will not be performed.
-> +update-source-version _7zz.unfree 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+> Should we wait before merging this PR ? I guess yes
 
-Opened https://github.com/NixOS/nixpkgs/pull/318589
+I think so too. Let's get that merged first :)

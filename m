@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwatch: 0.3.13 -> 0.3.15
-Date: Sun, 09 Jun 2024 14:31:26 +0000
-Message-ID: <318522.c2156632414@nixpkgs.nixlore.dev>
-In-Reply-To: <318522@nixpkgs.nixlore.dev>
-References: <318522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsix-th: darwin build, add maintainer
+Date: Sun, 09 Jun 2024 14:33:11 +0000
+Message-ID: <318535.c2156633039@nixpkgs.nixlore.dev>
+In-Reply-To: <318535@nixpkgs.nixlore.dev>
+References: <318535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318522#issuecomment-2156632414
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318535#issuecomment-2156633039
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- hwatch
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4061

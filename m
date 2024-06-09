@@ -1,52 +1,89 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lz4: use CMake to build
-Date: Sun, 09 Jun 2024 12:03:50 +0000
-Message-ID: <318512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lz4: use CMake to build
+Date: Sun, 09 Jun 2024 12:03:51 +0000
+Message-ID: <318512.patch.ead868553bb3@nixpkgs.nixlore.dev>
+In-Reply-To: <318512@nixpkgs.nixlore.dev>
+References: <318512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318512/commits/ead868553bb3e9b7ef6834843050299e297dd746
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/318509
-
-This packages CMake configuration files. It also simplifies the derivation quite a bit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] pkgsCross.mingwW64
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/tools/compression/lz4/default.nix | 44 ++++++++------------------
+ 1 file changed, 13 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318512
-base-commit: 07c48ff2c9f43cd433a4841b789db9cc3bf16dd1
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index f745f4f091ab..72a822fdae88 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -1,6 +1,5 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, valgrind
+-, enableStatic ? stdenv.hostPlatform.isStatic
+-, enableShared ? !stdenv.hostPlatform.isStatic
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake
++, valgrind
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,6 +13,15 @@ stdenv.mkDerivation rec {
+     owner = pname;
+   };
+ 
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = lib.optional finalAttrs.doCheck valgrind;
++
++  # TODO(@Ericson2314): Separate binaries and libraries
++  outputs = [ "bin" "out" "dev" ];
++
+   patches = [
+     (fetchpatch { # https://github.com/lz4/lz4/pull/1162
+       name = "build-shared-no.patch";
+@@ -22,38 +30,12 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  # TODO(@Ericson2314): Separate binaries and libraries
+-  outputs = [ "bin" "out" "dev" ];
+-
+-  buildInputs = lib.optional doCheck valgrind;
+-
+-  enableParallelBuilding = true;
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    "INCLUDEDIR=$(dev)/include"
+-    "BUILD_STATIC=${if enableStatic then "yes" else "no"}"
+-    "BUILD_SHARED=${if enableShared then "yes" else "no"}"
+-    "WINDRES:=${stdenv.cc.bintools.targetPrefix}windres"
+-  ]
+-    # TODO make full dictionary
+-    ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
+-    ++ lib.optional stdenv.hostPlatform.isLinux "TARGET_OS=Linux"
+-    ;
++  cmakeDir = "../build/cmake";
++  cmakeBuildDir = "build-dist";
+ 
+   doCheck = false; # tests take a very long time
+   checkTarget = "test";
+ 
+-  # TODO(@Ericson2314): Make resusable setup hook for this issue on Windows.
+-  postInstall =
+-    lib.optionalString stdenv.hostPlatform.isWindows ''
+-      mv $out/bin/*.dll $out/lib
+-      ln -s $out/lib/*.dll
+-    ''
+-    + ''
+-      moveToOutput bin "$bin"
+-    '';
+-
+   meta = with lib; {
+     description = "Extremely fast compression algorithm";
+     longDescription = ''

@@ -1,27 +1,17 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Sun, 09 Jun 2024 18:16:10 +0000
-Message-ID: <316731.rc1632364280@nixpkgs.nixlore.dev>
-In-Reply-To: <316731.rc1632321071@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev> <316731.rc1632321071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quickemu: decrease windows ram requirements and nixfmt
+Date: Sun, 09 Jun 2024 19:02:44 +0000
+Message-ID: <316758.c2156741042@nixpkgs.nixlore.dev>
+In-Reply-To: <316758@nixpkgs.nixlore.dev>
+References: <316758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#discussion_r1632364280
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316758#issuecomment-2156741042
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nuv/package.nix b/pkgs/by-name/nu/nuv/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +, coreutils
-> +}:
-> +
-> +let
-> +  branch = "3.0.0";
-> +  version = "3.0.1-beta.2405292059";
-> +in
-> +buildGoModule rec {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done. Let me know if now is ok!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4063

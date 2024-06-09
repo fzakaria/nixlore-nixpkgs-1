@@ -1,42 +1,38 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duktape: use fixDarwinDylibNames to fix install_name
-Date: Sun, 09 Jun 2024 07:29:15 +0000
-Message-ID: <318463.patch.b69f010f9ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <318463@nixpkgs.nixlore.dev>
-References: <318463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ufal-chu-liu-edmonds: init at 1.0.3
+Date: Sun, 09 Jun 2024 07:30:13 +0000
+Message-ID: <318339.rc1632196975@nixpkgs.nixlore.dev>
+In-Reply-To: <318339.patch.d473784f5c6b@nixpkgs.nixlore.dev>
+References: <318339@nixpkgs.nixlore.dev> <318339.patch.d473784f5c6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318463/commits/b69f010f9ff3cac28a1aaa872ed16fec76ad0868
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318339#discussion_r1632196975
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The duktape libraries are not using full path when linking which
-prevents darwin consumers from locating the library at load time. Add
-fixDarwinDylibNames to patch LC_ID_DYLIB with the full path to the
-library.
----
- pkgs/development/interpreters/duktape/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/ufal-chu-liu-edmonds/default.nix b/pkgs/development/python-modules/ufal-chu-liu-edmonds/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    wheel
+> +  ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/interpreters/duktape/default.nix b/pkgs/development/interpreters/duktape/default.nix
-index 8477aef9ca43..3da0b05eebdf 100644
---- a/pkgs/development/interpreters/duktape/default.nix
-+++ b/pkgs/development/interpreters/duktape/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, validatePkgConfig }:
-+{ lib, stdenv, fetchurl, fixDarwinDylibNames, validatePkgConfig }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "duktape";
-@@ -11,7 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # https://github.com/svaarala/duktape/issues/2464
-   LDFLAGS = [ "-lm" ];
- 
--  nativeBuildInputs = [ validatePkgConfig ];
-+  nativeBuildInputs = [ validatePkgConfig ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
- 
-   buildPhase = ''
-     make -f Makefile.sharedlibrary
+```suggestion
+  nativeCheckInputs = [ numpy ];
+
+  checkPhase = ''
+    runHook preCheck
+
+    cd tests
+    python test.py
+
+    runHook postCheck
+  '';
+```

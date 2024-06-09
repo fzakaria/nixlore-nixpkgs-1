@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace: webcam redirection unavailable for zoom
-Date: Sun, 09 Jun 2024 15:44:34 +0000
-Message-ID: <318504.c2156660883@nixpkgs.nixlore.dev>
-In-Reply-To: <318504@nixpkgs.nixlore.dev>
-References: <318504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: init at 0.12.2
+Date: Sun, 09 Jun 2024 15:45:03 +0000
+Message-ID: <318101.r2106283551@nixpkgs.nixlore.dev>
+In-Reply-To: <318101@nixpkgs.nixlore.dev>
+References: <318101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318504#issuecomment-2156660883
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318101#pullrequestreview-2106283551
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's why I wanted to confirm earlier if you were facing an issue, so that we could address that (and confirm if before/after any PR or config change had an effect). I've never tested webcam redirection (so I'm not familiar), nor do I currently have access to a Linux machine to try to verify the issue either. I'll leave others to investigate atm
+Does this still need to replace the `libayatana-appindicator` library as was done [here](https://github.com/NixOS/nixpkgs/pull/289664/files#diff-cb032ab6fc41224fad7f65d1dd881c476f2dba0f75651255b72d5b3d500bb8aaR56-R58)?

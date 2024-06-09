@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greetd.greetd: 0.10.0 -> 0.10.3
-Date: Sun, 09 Jun 2024 08:57:39 +0000
-Message-ID: <318486.patch.0b9da0f1cc9e@nixpkgs.nixlore.dev>
-In-Reply-To: <318486@nixpkgs.nixlore.dev>
-References: <318486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.0.1.24 -> 6.0.3.4, switch to generic upstream variant to support Monitoring Plugin
+Date: Sun, 09 Jun 2024 08:58:01 +0000
+Message-ID: <318403.rc1632214055@nixpkgs.nixlore.dev>
+In-Reply-To: <318403.patch.e64cfbbf9957@nixpkgs.nixlore.dev>
+References: <318403@nixpkgs.nixlore.dev> <318403.patch.e64cfbbf9957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318486/commits/0b9da0f1cc9ed5c3c80a2091dbbdb8f2ca09381e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318403#discussion_r1632214055
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/display-managers/greetd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix b/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix
+> @@ -2,18 +2,18 @@
+>  
+>  buildNpmPackage rec {
+>    pname = "asf-ui";
+> -  version = "f70253c96e76fff5c5537c7be57a57de4e273eb8";
+> +  version = "78188871dfce90fb04096e9fd0b6ce2411312dae";
 
-diff --git a/pkgs/applications/display-managers/greetd/default.nix b/pkgs/applications/display-managers/greetd/default.nix
-index 6d8a5f2bda29..1b960265c67e 100644
---- a/pkgs/applications/display-managers/greetd/default.nix
-+++ b/pkgs/applications/display-managers/greetd/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "greetd";
--  version = "0.10.0";
-+  version = "0.10.3";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-QFxE5c4XDOBa3rKpUFur6xOG+5m0NSCOWo7960ZWEow=";
-+    sha256 = "sha256-jgvYnjt7j4uubpBxrYM3YiUfF1PWuHAN1kwnv6Y+bMg=";
-   };
- 
--  cargoHash = "sha256-w7V5ZBFy5MIEQKOPPgsc7XnrXsF5rEDNzUKeLPPy4P4=";
-+  cargoHash = "sha256-M52Kj14X+vMPKeGwi5pbEuh3F9/a3eVjhsbZI06Jkzs=";
- 
-   nativeBuildInputs = [
-     scdoc
+Wouldn't an unstable version make more sense here?
+```suggestion
+  version = "0-unstable-2024-05-31";
+```

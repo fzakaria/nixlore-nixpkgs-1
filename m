@@ -1,29 +1,23 @@
 From: "jcelerier" <jcelerier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
-Date: Sun, 09 Jun 2024 21:57:58 +0000
-Message-ID: <315409.rc1632399938@nixpkgs.nixlore.dev>
-In-Reply-To: <315409.rc1632326660@nixpkgs.nixlore.dev>
-References: <315409@nixpkgs.nixlore.dev> <315409.rc1632326660@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 22:29:16 +0000
+Message-ID: <315409.rc1632405128@nixpkgs.nixlore.dev>
+In-Reply-To: <315409.patch.65bab2dcdb75@nixpkgs.nixlore.dev>
+References: <315409@nixpkgs.nixlore.dev> <315409.patch.65bab2dcdb75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#discussion_r1632399938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#discussion_r1632405128
 X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "ossia-score";
-> +  version = "3.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ossia";
-> +    repo = "score";
-> +    rev = "fd8efedb29be05ce3b7ea067fdfdcae6537ebb47";
+> @@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://ossia.io/score/about.html";
+>      description = "A sequencer for audio-visual artists, designed to enable the creation of interactive shows, museum installations, intermedia digital artworks, interactive music and more";
+>      # TODO: this should work for darwin too
+> -    platforms = platforms.linux;
+> +    platforms = "x86_64-linux";
 
-any way to cherry-pick a specific commit instead of a patch file ? it's these two patches in the libossia submodule which are necessary :
-https://github.com/ossia/libossia/commit/23f64e41473905d4b5c8c0267140dc60412253ee
-https://github.com/ossia/libossia/commit/130e64f916c6805b7bb6bae5617f59051e968e6c
+@minijackson it seems that this change broke the build ?

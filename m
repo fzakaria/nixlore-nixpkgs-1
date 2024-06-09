@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icloudpd: 1.19.0 -> 1.19.1
-Date: Sun, 09 Jun 2024 23:30:15 +0000
-Message-ID: <318645.patch.bcfbefbde05f@nixpkgs.nixlore.dev>
-In-Reply-To: <318645@nixpkgs.nixlore.dev>
-References: <318645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
+Date: Sun, 09 Jun 2024 23:35:34 +0000
+Message-ID: <318604.rc1632429580@nixpkgs.nixlore.dev>
+In-Reply-To: <318604.patch.b867cc215f2d@nixpkgs.nixlore.dev>
+References: <318604@nixpkgs.nixlore.dev> <318604.patch.b867cc215f2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318645/commits/bcfbefbde05f163756224383b80b26f98b48085c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#discussion_r1632429580
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2013,6 +2023,16 @@ let
+>        '';
+>      };
+>  
+> +    ipv6PREF64Prefixes = mkOption {
+> +      default = [];
+> +      example = [ { Prefix = "2001:db8::/96"; } ];
 
-diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index 006568af302b..e345ca65c7ad 100644
---- a/pkgs/by-name/ic/icloudpd/package.nix
-+++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "icloudpd";
--  version = "1.19.0";
-+  version = "1.19.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "icloud-photos-downloader";
-     repo = "icloud_photos_downloader";
-     rev = "v${version}";
--    hash = "sha256-VUa/VWLyGSuI+DRdrwXfvakB9/QD6qJik/XAfGtUubU=";
-+    hash = "sha256-0DbYbBs/8irj/55+WHyNj+iLWh7KqxReVWfmsWz43Xo=";
-   };
- 
-   pythonRelaxDeps = true;
+```suggestion
+      example = [ { Prefix = "64:ff9b::/96"; } ];
+```
+
+https://www.rfc-editor.org/rfc/rfc6052

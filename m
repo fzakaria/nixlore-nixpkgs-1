@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fleimgruber" <fleimgruber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {maa-assistant-arknights, maa-cli}: support darwin
-Date: Sun, 09 Jun 2024 10:48:46 +0000
-Message-ID: <316830.merged.1717930126@nixpkgs.nixlore.dev>
-In-Reply-To: <316830@nixpkgs.nixlore.dev>
-References: <316830@nixpkgs.nixlore.dev>
+Subject: Re: NeoVim: LazyVim plugin in :checkhealth, but not loaded
+Date: Sun, 09 Jun 2024 12:50:29 +0000
+Message-ID: <316733.c2156535842@nixpkgs.nixlore.dev>
+In-Reply-To: <316733@nixpkgs.nixlore.dev>
+References: <316733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316830
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316733#issuecomment-2156535842
+X-GitHub-Login: fleimgruber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d13d040773e1d5002d8522273889dcb67e376914.
+IIUC, then `programs.neovim.runtime.lua.source` would be set to the `lazy.lua` config file. What's the difference compared to the customRC + runtimepath approach?

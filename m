@@ -1,47 +1,59 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fastcore: 1.5.44 -> 1.5.45
-Date: Sun, 09 Jun 2024 08:39:52 +0000
-Message-ID: <318470.c2156393496@nixpkgs.nixlore.dev>
-In-Reply-To: <318470@nixpkgs.nixlore.dev>
-References: <318470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioshelly: 10.0.0 -> 10.0.1
+Date: Sun, 09 Jun 2024 08:40:01 +0000
+Message-ID: <318471.c2156393551@nixpkgs.nixlore.dev>
+In-Reply-To: <318471@nixpkgs.nixlore.dev>
+References: <318471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318470#issuecomment-2156393496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318471#issuecomment-2156393551
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 318471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  41 packages built:
 
-- python311Packages.openllm
-- python311Packages.openllm.dist
-
-  24 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python311Packages.execnb
-- python311Packages.execnb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fastcore
-- python311Packages.fastcore.dist
-- python311Packages.fastdownload
-- python311Packages.fastdownload.dist
-- python311Packages.ghapi
-- python311Packages.ghapi.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.gardena_bluetooth
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.lamarzocco
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python311Packages.aioshelly
+- python311Packages.aioshelly.dist
+- python312Packages.aioshelly
+- python312Packages.aioshelly.dist

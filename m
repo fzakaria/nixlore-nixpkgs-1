@@ -1,17 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Packages.php-parallel-lint: 1.3.2.999 -> 1.4.0
-Date: Sun, 09 Jun 2024 16:06:44 +0000
-Message-ID: <318561.r2106305164@nixpkgs.nixlore.dev>
-In-Reply-To: <318561@nixpkgs.nixlore.dev>
-References: <318561@nixpkgs.nixlore.dev>
+Subject: `releaseTools.coverageAnalysis` doesn't work with `strictDeps`
+Date: Sun, 09 Jun 2024 16:10:04 +0000
+Message-ID: <318564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318561#pullrequestreview-2106305164
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318564
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There are some miscategorized dependencies
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318564

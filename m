@@ -1,19 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.24 -> 0.11.25
-Date: Sun, 09 Jun 2024 11:44:58 +0000
-Message-ID: <318510.c2156459029@nixpkgs.nixlore.dev>
-In-Reply-To: <318510@nixpkgs.nixlore.dev>
-References: <318510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refind: make the build reproducible
+Date: Sun, 09 Jun 2024 11:49:17 +0000
+Message-ID: <318499.c2156461661@nixpkgs.nixlore.dev>
+In-Reply-To: <318499@nixpkgs.nixlore.dev>
+References: <318499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318510#issuecomment-2156459029
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#issuecomment-2156461661
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318510` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+LGTM 
 
-  1 package built:
+**Current Master**
+Result of `nix-build -A refind --check` on current master:
+`error: derivation '/nix/store/nif8vnzh5j65s3hlzjf88ca9af0kfvag-refind-0.14.2.drv' may not be deterministic: output '/nix/store/sq3rgaih1cmkpdj8qwi636q6cjr1yplm-refind-0.14.2' differs`
 
-- typstyle
+**PR 318499**
+Result of `nixpkgs-review pr 318499`
+`1 package built: refind`
+
+Result of `nix-build -A refind --check`
+No errors (i.e. build is reproducible).

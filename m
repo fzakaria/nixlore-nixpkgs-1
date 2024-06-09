@@ -1,78 +1,46 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] stdenv: refactor appendToVar and prependToVar
-Date: Sun, 09 Jun 2024 19:53:22 +0000
-Message-ID: <318614.patch.cdb2f2971c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] tests.stdenv: fix spelling
+Date: Sun, 09 Jun 2024 19:53:23 +0000
+Message-ID: <318614.patch.929db7bc228e@nixpkgs.nixlore.dev>
 In-Reply-To: <318614@nixpkgs.nixlore.dev>
 References: <318614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614/commits/cdb2f2971c9a94a4fc15cf505015053ddff0ba1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614/commits/929db7bc228eac527c80658905e4afaf19765c3e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to call declare -p twice. The case statement is easier to read
-than the multi-if.
 ---
- pkgs/stdenv/generic/setup.sh | 40 ++++++++++++++++++------------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ pkgs/test/stdenv/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 40bf6554183c..8d060493b556 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -280,16 +280,16 @@ prependToVar() {
-     fi
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index 00f1ce90ef3a..72310b74061f 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -74,19 +74,19 @@ let
+           declare -p string
  
-     # check if variable already exist and if it does then do extra checks
--    if declare -p "$1" 2> /dev/null | grep -q '^'; then
--        type="$(declare -p "$1")"
--        if [[ "$type" =~ "declare -A" ]]; then
--            echo "prependToVar(): ERROR: trying to use prependToVar on an associative array." >&2
--            return 1
--        elif [[ "$type" =~ "declare -a" ]]; then
--            useArray=true
--        else
--            useArray=false
--        fi
-+    if type=$(declare -p "$1" 2> /dev/null); then
-+        case "${type#* }" in
-+            -A*)
-+                echo "prependToVar(): ERROR: trying to use prependToVar on an associative array." >&2
-+                return 1 ;;
-+            -a*)
-+                useArray=true ;;
-+            *)
-+                useArray=false ;;
-+        esac
-     fi
+           declare -A associativeArray=(["X"]="Y")
+-          [[ $(appendToVar associativeArray "fail" 2>&1) =~ "trying to use" ]] || (echo "prependToVar did not catch prepending associativeArray" && false)
+-          [[ $(prependToVar associativeArray "fail" 2>&1) =~ "trying to use" ]] || (echo "prependToVar did not catch prepending associativeArray" && false)
++          [[ $(appendToVar associativeArray "fail" 2>&1) =~ "trying to use" ]] || (echo "appendToVar did not throw appending to associativeArray" && false)
++          [[ $(prependToVar associativeArray "fail" 2>&1) =~ "trying to use" ]] || (echo "prependToVar did not throw prepending associativeArray" && false)
  
-     shift
-@@ -313,16 +313,16 @@ appendToVar() {
-     fi
+           [[ $string == "world testing-string hello" ]] || (echo "'\$string' was not 'world testing-string hello'" && false)
  
-     # check if variable already exist and if it does then do extra checks
--    if declare -p "$1" 2> /dev/null | grep -q '^'; then
--        type="$(declare -p "$1")"
--        if [[ "$type" =~ "declare -A" ]]; then
--            echo "appendToVar(): ERROR: trying to use appendToVar on an associative array, use variable+=([\"X\"]=\"Y\") instead." >&2
--            return 1
--        elif [[ "$type" =~ "declare -a" ]]; then
--            useArray=true
--        else
--            useArray=false
--        fi
-+    if type=$(declare -p "$1" 2> /dev/null); then
-+        case "${type#* }" in
-+            -A*)
-+                echo "appendToVar(): ERROR: trying to use appendToVar on an associative array, use variable+=([\"X\"]=\"Y\") instead." >&2
-+                return 1 ;;
-+            -a*)
-+                useArray=true ;;
-+            *)
-+                useArray=false ;;
-+        esac
-     fi
+           # test appending to a unset variable
+           appendToVar nonExistant created hello
+-          typeset -p nonExistant
++          declare -p nonExistant
+           if [[ -n $__structuredAttrs ]]; then
+             [[ "''${nonExistant[@]}" == "created hello" ]]
+           else
+             # there's a extra " " in front here and a extra " " in the end of prependToVar
+-            # shouldn't matter because these functions will mostly be used for $*Flags and the Flag variable will in most cases already exit
++            # shouldn't matter because these functions will mostly be used for $*Flags and the Flag variable will in most cases already exist
+             [[ "$nonExistant" == " created hello" ]]
+           fi
  
-     shift

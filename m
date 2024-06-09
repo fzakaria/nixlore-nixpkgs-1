@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "akaihola" <akaihola@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mullvad VPN block all connections when install as NixOS service
-Date: Wed, 05 Jun 2024 14:48:33 +0000
-Message-ID: <281102.c2150257981@nixpkgs.nixlore.dev>
-In-Reply-To: <281102@nixpkgs.nixlore.dev>
-References: <281102@nixpkgs.nixlore.dev>
+Subject: Re: Displaylink + suspend hangs if not connected to displays
+Date: Sun, 09 Jun 2024 09:59:20 +0000
+Message-ID: <281104.c2156422419@nixpkgs.nixlore.dev>
+In-Reply-To: <281104@nixpkgs.nixlore.dev>
+References: <281104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281102#issuecomment-2150257981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281104#issuecomment-2156422419
+X-GitHub-Login: akaihola
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/apps-that-make-system-changes-you-cant-roll-back-should-be-opt-in-only-like-allowunfree/46552/1
+I've had the same on my Lenovo Carbon X1 Gen9 for some time now. I recently upgraded to NixOS 23.11, probably the symptom appeared at that time. Thanks for you workaround @tscolari, I'll try it out.

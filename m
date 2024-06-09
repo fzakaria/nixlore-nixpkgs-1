@@ -1,25 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protonup-rs: init 0.8.2
-Date: Sun, 09 Jun 2024 20:21:08 +0000
-Message-ID: <300714.r2106360325@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 21:52:52 +0000
+Message-ID: <300714.c2156805569@nixpkgs.nixlore.dev>
 In-Reply-To: <300714@nixpkgs.nixlore.dev>
 References: <300714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300714#pullrequestreview-2106360325
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300714#issuecomment-2156805569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Result of `nixpkgs-review pr 300714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- protonup-rs
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1729

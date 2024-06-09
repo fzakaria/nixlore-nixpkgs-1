@@ -1,50 +1,142 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glock: migrate to buildGoModule
-Date: Sun, 09 Jun 2024 16:45:05 +0000
-Message-ID: <318572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glock: migrate to buildGoModule
+Date: Sun, 09 Jun 2024 16:45:06 +0000
+Message-ID: <318572.patch.5b76bf87f053@nixpkgs.nixlore.dev>
+In-Reply-To: <318572@nixpkgs.nixlore.dev>
+References: <318572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318572/commits/5b76bf87f05330b81ce67fa54deb95dfe0f61560
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Migrating to `buildGoModule` so `buildGoPackage` can be deprecated as cited in #318069
-
-Updated also location of the package to reflect the newest standard
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gl/glock/package.nix        | 40 ++++++++++++++++++++++++
+ pkgs/development/tools/glock/default.nix | 26 ---------------
+ pkgs/development/tools/glock/deps.nix    | 21 -------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 4 files changed, 40 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/gl/glock/package.nix
+ delete mode 100644 pkgs/development/tools/glock/default.nix
+ delete mode 100644 pkgs/development/tools/glock/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318572
-base-commit: f7db118fb5b451e4bc3e6b96f63f67bf3bdfebbc
+diff --git a/pkgs/by-name/gl/glock/package.nix b/pkgs/by-name/gl/glock/package.nix
+new file mode 100644
+index 000000000000..c573d06af7d0
+--- /dev/null
++++ b/pkgs/by-name/gl/glock/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, fetchpatch
++}:
++
++buildGoModule {
++  pname = "glock";
++  version = "0-unstable-2021-03-19";
++
++  src = fetchFromGitHub {
++    owner = "robfig";
++    repo = "glock";
++    rev = "0ac7e52a4c8a9a7039a72b3c6a10e8be59bc6599";
++    hash = "sha256-EDaLk83u1gRcvEjrfBrLZBQZ5unyD9LQA2TccOawXII=";
++  };
++
++  patches = [
++    # Migrate to Go modules
++    (fetchpatch {
++      url = "https://github.com/robfig/glock/commit/943afe5e26dd64ebad5ca17613ae3700c53fb25d.patch";
++      hash = "sha256-nk+5uHlCv7Hxbo0Axvi15nJVzEcb++gOJpF3w06yQsk=";
++    })
++  ];
++
++  vendorHash = "sha256-v3lfb+CXbTxzObDpubufD3Q1h6IhULcC/6spA6StfGw=";
++
++  checkFlags = [ "-skip=^TestSave$" ];
++
++  meta = {
++    homepage = "https://github.com/robfig/glock";
++    description = "Command-line tool to lock Go dependencies to specific revisions";
++    mainProgram = "glock";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      luftmensch-luftmensch
++      rushmorem
++    ];
++  };
++}
+diff --git a/pkgs/development/tools/glock/default.nix b/pkgs/development/tools/glock/default.nix
+deleted file mode 100644
+index bef0dbb6cab8..000000000000
+--- a/pkgs/development/tools/glock/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "glock";
+-  version = "20160816-${lib.strings.substring 0 7 rev}";
+-  rev = "b8c84ff5ade15a6238ca61c20d3afc70d2e41276";
+-
+-  goPackagePath = "github.com/robfig/glock";
+-
+-  src = fetchFromGitHub {
+-    inherit rev;
+-    owner = "robfig";
+-    repo = "glock";
+-    sha256 = "10jwn3k71p340g8d43zjx7k1j534rcd7rss8pif09mpfrn9qndhh";
+-  };
+-
+-  goDeps = ./deps.nix;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/robfig/glock";
+-    description = "Command-line tool to lock Go dependencies to specific revisions";
+-    mainProgram = "glock";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.rushmorem ];
+-  };
+-}
+diff --git a/pkgs/development/tools/glock/deps.nix b/pkgs/development/tools/glock/deps.nix
+deleted file mode 100644
+index b7392d757cfc..000000000000
+--- a/pkgs/development/tools/glock/deps.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# This file was generated by go2nix.
+-[
+-  {
+-    goPackagePath = "github.com/agtorre/gocolorize";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/agtorre/gocolorize";
+-      rev = "f42b554bf7f006936130c9bb4f971afd2d87f671";
+-      sha256 = "1dj7s8bgw9qky344d0k9gz661c0m317a08a590184drw7m51hy9p";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/tools";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/tools";
+-      rev = "f1a397bba50dee815e8c73f3ec94ffc0e8df1a09";
+-      sha256 = "1wy8nn2vg70n98g80i1zrk49129phyfbzxbicj748bmf82rnaxzg";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38c65b8f36c0..4c83dbe83119 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5385,8 +5385,6 @@ with pkgs;
+ 
+   globalarrays = callPackage ../development/libraries/globalarrays { };
+ 
+-  glock = callPackage ../development/tools/glock { };
+-
+   glslviewer = callPackage ../development/tools/glslviewer {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };

@@ -1,17 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.5.11 -> 2.5.12
-Date: Sun, 09 Jun 2024 00:27:57 +0000
-Message-ID: <318382.r2106009542@nixpkgs.nixlore.dev>
-In-Reply-To: <318382@nixpkgs.nixlore.dev>
-References: <318382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.{RNifti,RNiftyReg}: fix build
+Date: Sun, 09 Jun 2024 00:40:07 +0000
+Message-ID: <318296.c2156245355@nixpkgs.nixlore.dev>
+In-Reply-To: <318296@nixpkgs.nixlore.dev>
+References: <318296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318382#pullrequestreview-2106009542
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318296#issuecomment-2156245355
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+Thanks for the contribution. These packages have been fixed in the next rPackages update https://github.com/NixOS/nixpkgs/pull/315015.

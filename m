@@ -1,58 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python312Packages.zope-interface: 5.5.2 -> 6.4.post2
-Date: Sun, 09 Jun 2024 16:49:36 +0000
-Message-ID: <318574.patch.795106302637@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python313Packages.sphinx: fix tests
+Date: Sun, 09 Jun 2024 16:49:37 +0000
+Message-ID: <318574.patch.1f944ceaf583@nixpkgs.nixlore.dev>
 In-Reply-To: <318574@nixpkgs.nixlore.dev>
 References: <318574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/79510630263700ce787e50e1484176e781918c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/1f944ceaf583e95d1e53a6004adb312d7e037f63
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zopefoundation/zope.interface/blob/6.4.post2/CHANGES.rst
 ---
- .../python-modules/zope-interface/default.nix       | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/sphinx/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zope-interface/default.nix b/pkgs/development/python-modules/zope-interface/default.nix
-index 3cc208094d26..c94e4a0366c5 100644
---- a/pkgs/development/python-modules/zope-interface/default.nix
-+++ b/pkgs/development/python-modules/zope-interface/default.nix
-@@ -2,25 +2,30 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   zope-event,
- }:
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index d00f5b191f09..16e2a81e5043 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -4,6 +4,7 @@
+   pythonAtLeast,
+   pythonOlder,
+   fetchFromGitHub,
++  fetchpatch2,
+   isPyPy,
  
- buildPythonPackage rec {
-   pname = "zope.interface";
--  version = "5.5.2";
-+  version = "6.4.post2";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-v+4fP/YhQ4GUmeNI9bin86oCWfmspeDdrnOR0Fnc5nE=";
-+    hash = "sha256-HCB+b239V0mib1pf2WZgLWuCTsANLfhKfpqSTokzZU4=";
+   # build-system
+@@ -57,6 +58,14 @@ buildPythonPackage rec {
+     hash = "sha256-XGGRWEvd1SbQsK8W5yxDzBd5hlvXcDzr8t5Qa6skH/M=";
    };
  
--  propagatedBuildInputs = [ zope-event ];
-+  build-system = [ setuptools ];
++  patches = [
++    (fetchpatch2 {
++      name = "python-3.13-compat.patch";
++      url = "https://github.com/sphinx-doc/sphinx/commit/3496de62b743942115acb486cf35dfcc102586c3.patch";
++      hash = "sha256-5VBPOQeGyj3a8VBq4hc9S/eKaeVZeGCTNislwgsauZo=";
++    })
++  ];
 +
-+  dependencies = [ zope-event ];
+   build-system = [ flit-core ];
  
-   doCheck = false; # Circular deps.
- 
-   meta = with lib; {
-+    changelog = "https://github.com/zopefoundation/zope.interface/blob/${version}/CHANGES.rst";
-     description = "Zope.Interface";
--    homepage = "https://zope.org/Products/ZopeInterface";
-+    homepage = "https://github.com/zopefoundation/zope.interface";
-     license = licenses.zpl20;
-     maintainers = [ maintainers.goibhniu ];
-   };
+   dependencies =

@@ -1,24 +1,15 @@
-From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss-cacert fails to build with extra cert
-Date: Sat, 08 Jun 2024 17:59:02 +0000
-Message-ID: <309623.c2156122118@nixpkgs.nixlore.dev>
-In-Reply-To: <309623@nixpkgs.nixlore.dev>
-References: <309623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
+Date: Sun, 09 Jun 2024 00:18:27 +0000
+Message-ID: <309650.c2156238608@nixpkgs.nixlore.dev>
+In-Reply-To: <309650@nixpkgs.nixlore.dev>
+References: <309650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-2156122118
-X-GitHub-Login: SpriteOvO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#issuecomment-2156238608
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a `security.pki.certificateFiles` should reproduce the problem.
-
-```
-  security.pki.certificateFiles = [
-    "/etc/nixos/secret/headscale/rootCA.crt"
-    "/etc/nixos/secret/headscale/cert.crt"
-  ];
-```
-
-Is there a temporary workaround for it? Due to this problem, I am now unable to upgrade a server that is running an older version of NixOS. :cry:
+Anything left to do here?

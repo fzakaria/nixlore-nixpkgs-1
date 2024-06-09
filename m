@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-symbols: migrate to buildGoModule
-Date: Sun, 09 Jun 2024 16:01:04 +0000
-Message-ID: <318272.merged.1717948864@nixpkgs.nixlore.dev>
-In-Reply-To: <318272@nixpkgs.nixlore.dev>
-References: <318272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 04.03.07 -> 05.00.01
+Date: Sun, 09 Jun 2024 16:02:19 +0000
+Message-ID: <318479.c2156673160@nixpkgs.nixlore.dev>
+In-Reply-To: <318479@nixpkgs.nixlore.dev>
+References: <318479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318272
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318479#issuecomment-2156673160
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d75f7c2e80341b26d4c23e9658f394358ba2929b.
+Should you come across something that resembles a certain likely I'd appreciate a ping :)

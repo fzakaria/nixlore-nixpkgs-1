@@ -1,71 +1,53 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lz4: missing CMake configuration files
-Date: Sun, 09 Jun 2024 11:34:11 +0000
-Message-ID: <318509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typstyle: 0.11.24 -> 0.11.25
+Date: Sun, 09 Jun 2024 11:34:44 +0000
+Message-ID: <318510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318509
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318510
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `lz4` package does not ship with CMake configuration files (`$dev/lib/cmake/lz4/lz4Config.cmake` and more) which are needed for some CMake project to build properly.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#lz4.dev`
+Changelog: https://github.com/Enter-tainer/typstyle/blob/refs/tags/v0.11.25/CHANGELOG.md
 
-### Expected behavior
-`lz4` should contain the following files:
-```
-lib/cmake/lz4/lz4Config.cmake
-lib/cmake/lz4/lz4ConfigVersion.cmake
-lib/cmake/lz4/lz4Targets-none.cmake
-lib/cmake/lz4/lz4Targets.cmake
-```
+I have also added `testVersion` and `nix-update-script`.
 
-### Additional context
-Upstream provides multiple build scripts to build lz4. We are currently using the Makefiles that seem to be the primary way to build lz4. But in addition, lz4 provides [`build/cmake/CMakeLists.txt`](https://github.com/lz4/lz4/blob/5e677416164c9f1102ba6bd708698a20d32ff6a3/build/cmake/CMakeLists.txt), which among building lz4 itself also generates the files needed for other CMake packages.
+cc @drupol
 
-Most distributions use the Make build script as the primary way of building lz4:
+## Things done
 
-- [Alpine](https://git.alpinelinux.org/aports/tree/main/lz4/APKBUILD?id=33283848034c9885d984c8e8697c645c57324938#n23): Make
-- [Arch Linux](https://gitlab.archlinux.org/archlinux/packaging/packages/lz4/-/blob/d2286936f674abfe520d0226187c536360b987ba/PKGBUILD#L18): CMake
-- [Debian](https://salsa.debian.org/debian/lz4/-/blob/29801e9fc1760e5f1add90f3a60a415d1d4ec76f/debian/rules#L31) Make
-- [Fedora](https://src.fedoraproject.org/rpms/lz4/blob/38adfa2654028a73de3b841dd97c91504fd230fa/f/lz4.spec#_50) Meson
-- [openSUSE](https://build.opensuse.org/projects/openSUSE:Factory/packages/lz4/files/lz4.spec?expand=1): Make
-- [Solus](https://github.com/getsolus/packages/blob/27fb7374e7034ddbb8dbfe117a0fd1d1b5694472/packages/l/lz4/package.yml#L14): Make
-- [Void Linux](https://github.com/void-linux/void-packages/blob/8229cd9220e9674a6f28d51fc3dab0f34abdb776/srcpkgs/lz4/template#L7): Make
-
-I have noticed that the derivation has some conditions for MinGW, and it seems like they wouldn't work with CMake, so by switching to CMake as is might break MinGW builds.
-
-### Notify maintainers
-
-Last person who touched lz4 is @szlend. Though this problem wasn't caused by them :D
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.3-zen1, NixOS, 24.11 (Vicuña), 24.11.20240607.051f920`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0-beta.1`
- - channels(scrumplex): `""`
- - nixpkgs: `/etc/nix/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/318509
+GitHub: https://github.com/NixOS/nixpkgs/pull/318510
+base-commit: 7cf6063c54d484a6fc9a575b479e368c7116c068

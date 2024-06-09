@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VanDoge" <VanDoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 16.2.15 -> 16.2.17
-Date: Sun, 09 Jun 2024 09:31:08 +0000
-Message-ID: <318493.patch.3e7ccaebc7c6@nixpkgs.nixlore.dev>
-In-Reply-To: <318493@nixpkgs.nixlore.dev>
-References: <318493@nixpkgs.nixlore.dev>
+Subject: pcloud high data usage while idle
+Date: Sun, 09 Jun 2024 09:31:55 +0000
+Message-ID: <318494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318493/commits/3e7ccaebc7c6d16e340d9f75356be6030a83d2db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318494
+X-GitHub-Login: VanDoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+pcloud uses a lot of bandwidth while supposed to be idle
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index bafbeb3529c6..a89ca9d42e7e 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -25,14 +25,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "16.2.15";
-+  version = "16.2.17";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    hash = "sha256-zPHh5IFdttliPc0SCgkM/3UQmS4eT2rfi5HqpFjY5hA=";
-+    hash = "sha256-1iBLLfaoztbphhrG3NVWH+PVSbCZd+HQqvCYF3H9S/E=";
-   };
- 
-   patchPhase = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install pclaud with patch https://discourse.nixos.org/t/pcloud-gives-segmentation-fault/31330/5?u=patryk27 mentioned in https://github.com/NixOS/nixpkgs/issues/226339
+2. at least 2 rebuilds with it already installed
+
+### Expected behavior
+minimal background data usage
+
+### Screenshots
+https://imgur.com/DXLd9ud
+
+### Additional context
+it takes a while till the data usage ramps up
+seams not to happen on other other distros.
+i checked with fedora and opensuse using appimage 
+
+### Notify maintainers
+
+@Patryk27
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.1135.9b5328b7f761`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318494

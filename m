@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protonup-qt does not start
-Date: Sun, 09 Jun 2024 21:27:58 +0000
-Message-ID: <316005.c2156797795@nixpkgs.nixlore.dev>
-In-Reply-To: <316005@nixpkgs.nixlore.dev>
-References: <316005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.neotest: enable tests
+Date: Sun, 09 Jun 2024 23:14:39 +0000
+Message-ID: <315735.merged.1717974879@nixpkgs.nixlore.dev>
+In-Reply-To: <315735@nixpkgs.nixlore.dev>
+References: <315735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2156797795
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315735
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably mismatched Qt versions between what protonup-qt is built against and what your system currently has. (Happens with Mesa a lot too) Try updating your system to use a newer version of Nixpkgs, or build protonup-qt with a newer version of Nixpkgs
+Merged into master as c7b821ba2e1e635ba5a76d299af62821cbcb09f3.

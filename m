@@ -1,49 +1,65 @@
-From: "cottand" <cottand@users.noreply.github.com>
+From: "Cottand" <nico.dc@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: move alias to aliases.nix
-Date: Sun, 09 Jun 2024 08:17:15 +0000
-Message-ID: <318474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: move alias to aliases.nix
+Date: Sun, 09 Jun 2024 08:17:16 +0000
+Message-ID: <318474.patch.7a063298a281@nixpkgs.nixlore.dev>
+In-Reply-To: <318474@nixpkgs.nixlore.dev>
+References: <318474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318474/commits/7a063298a281ab2f76fd4be8444703388bd98904
 X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move the `nomad = nomad_1_7` alias to aliases.nix. This should prevent https://github.com/NixOS/nixpkgs/pull/316247 from happening again, which caused issues like https://github.com/NixOS/nixpkgs/issues/318450. Closes https://github.com/NixOS/nixpkgs/issues/318450. Closes #317835.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/nomad/default.nix | 4 +---
+ pkgs/top-level/aliases.nix                             | 1 +
+ pkgs/top-level/all-packages.nix                        | 1 -
+ 3 files changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318474
-base-commit: 7cf6063c54d484a6fc9a575b479e368c7116c068
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index d90124cbc4dd..07d72195ea08 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -45,15 +45,13 @@ let
+       };
+     } // attrs');
+ in
+-rec {
++{
+   # Nomad never updates major go versions within a release series and is unsupported
+   # on Go versions that it did not ship with. Due to historic bugs when compiled
+   # with different versions we pin Go for all versions.
+   # Upstream partially documents used Go versions here
+   # https://github.com/hashicorp/nomad/blob/master/contributing/golang.md
+ 
+-  nomad = nomad_1_7;
+-
+   nomad_1_4 = throw "nomad_1_4 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade";
+ 
+   nomad_1_5 = generic {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 0d897aeb2fbf..eec6338c5099 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -923,6 +923,7 @@ mapAliases ({
+   nodejs-slim-16_x = nodejs-slim_16; # Added 2022-11-06
+   nodejs-18_x = nodejs_18; # Added 2022-11-06
+   nodejs-slim-18_x = nodejs-slim_18; # Added 2022-11-06
++  nomad = nomad_1_7; # Added 2024-06-09
+   nomad_1_2 = throw "nomad_1_2 has been removed because it's outdated. Use a a newer version instead"; # Added 2023-09-02
+   nomad_1_3 = throw "nomad_1_3 has been removed because it's outdated. Use a a newer version instead"; # Added 2023-09-02
+   noto-fonts-cjk = noto-fonts-cjk-sans; # Added 2021-12-16
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3246d3c7774..0ece0d641963 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10919,7 +10919,6 @@ with pkgs;
+   noip = callPackage ../tools/networking/noip { };
+ 
+   inherit (callPackages ../applications/networking/cluster/nomad { })
+-    nomad
+     nomad_1_4
+     nomad_1_5
+     nomad_1_6

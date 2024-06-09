@@ -1,24 +1,37 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libjxl is missing the devtools
-Date: Sun, 09 Jun 2024 12:42:02 +0000
-Message-ID: <318515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gradio: disable flaky tests on darwin
+Date: Sun, 09 Jun 2024 12:46:08 +0000
+Message-ID: <318485.c2156526185@nixpkgs.nixlore.dev>
+In-Reply-To: <318485@nixpkgs.nixlore.dev>
+References: <318485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318515
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318485#issuecomment-2156526185
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [libjxl](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/libraries/libjxl/default.nix) package isn't set to build with JPEGXL_ENABLE_DEVTOOLS leaving us without the butteraugli_main, decode_and_encode, display_to_hlg, exr_to_pq, pq_to_hlg, render_hlg, local_tone_map, tone_map, texture_to_cube, generate_lut_template, ssimulacra_main, ssimulacra2, xyb_range, jxl_from_tree and icc_simplify binaries: https://github.com/libjxl/libjxl/blob/main/tools/CMakeLists.txt#L176
+Result of `nixpkgs-review pr 318485` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Could these be made available as part of the package or separately like Debian and Fedora?
-https://manpages.debian.org/experimental/libjxl-devtools/index.html
-https://packages.fedoraproject.org/pkgs/jpegxl/libjxl-devtools/
+  4 packages marked as broken and skipped:
 
-butteraugli and ssimulacra2 in particularly would otherwise need separate packaging when using in scripts like https://github.com/MegaByte/jpegultrascan .
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
 
-Maintainer: @nh2
+  12 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/318515
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist

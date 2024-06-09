@@ -1,16 +1,25 @@
-From: "liperium" <liperium@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: change package naming
-Date: Sun, 09 Jun 2024 19:25:15 +0000
-Message-ID: <300712.c2156749404@nixpkgs.nixlore.dev>
-In-Reply-To: <300712@nixpkgs.nixlore.dev>
-References: <300712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonup-rs: init 0.8.2
+Date: Sun, 09 Jun 2024 20:21:08 +0000
+Message-ID: <300714.r2106360325@nixpkgs.nixlore.dev>
+In-Reply-To: <300714@nixpkgs.nixlore.dev>
+References: <300714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300712#issuecomment-2156749404
-X-GitHub-Login: liperium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300714#pullrequestreview-2106360325
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This did nothing for the actual package name inside nixpkgs.
-https://github.com/NixOS/nixpkgs/pull/318609 - Would fix it I think.
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 300714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- protonup-rs
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

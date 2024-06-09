@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lime3ds: init at 2114
-Date: Sun, 09 Jun 2024 22:31:53 +0000
-Message-ID: <313821.c2156818856@nixpkgs.nixlore.dev>
-In-Reply-To: <313821@nixpkgs.nixlore.dev>
-References: <313821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evebox: init at 0.17.2
+Date: Sun, 09 Jun 2024 22:37:55 +0000
+Message-ID: <313896.rc1632406162@nixpkgs.nixlore.dev>
+In-Reply-To: <313896.rc1632050458@nixpkgs.nixlore.dev>
+References: <313896@nixpkgs.nixlore.dev> <313896.rc1632050458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313821#issuecomment-2156818856
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313896#discussion_r1632406162
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ev/evebox/package.nix b/pkgs/by-name/ev/evebox/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    owner = "jasonish";
+> +    repo = "evebox";
+> +    rev = version;
+> +    hash = "sha256-djL5cdudJNPAWLMQPS2Dkcc9H/gouOuu8evcBDdY9wA=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = "${src}/Cargo.lock";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1730
+`--force-with-lease` ;)

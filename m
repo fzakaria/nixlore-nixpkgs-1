@@ -1,15 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmp-ai: init at 2024-06-02
-Date: Sun, 09 Jun 2024 13:12:32 +0000
-Message-ID: <318329.merged.1717938752@nixpkgs.nixlore.dev>
-In-Reply-To: <318329@nixpkgs.nixlore.dev>
-References: <318329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-config: init at 0.33.1
+Date: Sun, 09 Jun 2024 13:12:37 +0000
+Message-ID: <318459.rc1632293391@nixpkgs.nixlore.dev>
+In-Reply-To: <318459.patch.81bc42c9b801@nixpkgs.nixlore.dev>
+References: <318459@nixpkgs.nixlore.dev> <318459.patch.81bc42c9b801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318329
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318459#discussion_r1632293391
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eb83aaeb1a6544bc8d2bd95c75ba23467a80a49.
+> diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make pkg-config
+> +    runHook postBuild
+> +  '';
+
+```suggestion
+  buildTargets = [ "pkg-config" ];
+```

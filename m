@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artalk: 2.8.6 -> 2.8.7
-Date: Sun, 09 Jun 2024 13:51:24 +0000
-Message-ID: <318517.c2156615211@nixpkgs.nixlore.dev>
-In-Reply-To: <318517@nixpkgs.nixlore.dev>
-References: <318517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: `"${pkg}/bin/${pkg.meta.mainProgram}"` -> `"${lib.getExe pkg}"`
+Date: Sun, 09 Jun 2024 13:52:54 +0000
+Message-ID: <318290.r2106226193@nixpkgs.nixlore.dev>
+In-Reply-To: <318290@nixpkgs.nixlore.dev>
+References: <318290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318517#issuecomment-2156615211
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318290#pullrequestreview-2106226193
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Excellent work, @pbsds! :ok_hand:
+
+Reviewed-by: afh <afh@users.noreply.github.com>

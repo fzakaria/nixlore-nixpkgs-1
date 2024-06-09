@@ -1,38 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numi: init at 3.32.721
-Date: Sun, 09 Jun 2024 06:29:02 +0000
-Message-ID: <318359.rc1632183458@nixpkgs.nixlore.dev>
-In-Reply-To: <318359.patch.922322cf5eae@nixpkgs.nixlore.dev>
-References: <318359@nixpkgs.nixlore.dev> <318359.patch.922322cf5eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giada: move to `finalAttrs`; cleanup
+Date: Sun, 09 Jun 2024 06:29:29 +0000
+Message-ID: <318451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318359#discussion_r1632183458
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318451
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/numi/package.nix b/pkgs/by-name/nu/numi/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/Applications/Numi.app"
-> +    cp -R . "$out/Applications/Numi.app"
-> +
-> +    runHook postInstall
-> +  '';
+## Description of changes
 
-```suggestion
-  sourceRoot = ".";
+moved the giada derivation to use the finalAttrs pattern
+updated the repo in the src of the drv to use a hardcoded name to avoid issues where the `pname` is overriden
+removed `with lib;` from `meta`
 
-  installPhase = ''
-    runHook preInstall
+## Things done
 
-    mkdir -p $out/Applications
-    cp -R *.app $out/Applications
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    runHook postInstall
-  '';
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318451
+base-commit: c7b821ba2e1e635ba5a76d299af62821cbcb09f3

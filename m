@@ -1,92 +1,49 @@
-From: "Colin" <colin@uninsane.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syshud: init at 0-unstable-2024-06-20
-Date: Sun, 09 Jun 2024 05:45:26 +0000
-Message-ID: <318440.patch.4d4c3abe34a0@nixpkgs.nixlore.dev>
-In-Reply-To: <318440@nixpkgs.nixlore.dev>
-References: <318440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrfs-progs: 6.8.1 -> 6.9
+Date: Sun, 09 Jun 2024 05:47:12 +0000
+Message-ID: <318441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318440/commits/4d4c3abe34a089e2fe5ab35a7fed432abe6eb3c6
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318441
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
----
- pkgs/by-name/sy/syshud/package.nix | 66 ++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/sy/syshud/package.nix
+Changes: https://github.com/kdave/btrfs-progs/releases/tag/v6.9
 
-diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
-new file mode 100644
-index 000000000000..a22f8ea1b105
---- /dev/null
-+++ b/pkgs/by-name/sy/syshud/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gtk4-layer-shell,
-+  gtkmm4,
-+  nix-update-script,
-+  pkg-config,
-+  wireplumber,
-+  wrapGAppsHook4,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "syshud";
-+  version = "0-unstable-2024-06-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "System64fumo";
-+    repo = "syshud";
-+    rev = "2b97f3441970efe67c788a8313eb58182aa7965b";
-+    hash = "sha256-XPAKjBLaTGEyDgiZT8tYinYzMivOocOEeauzR4leOjI=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail 'pkg-config' ''${PKG_CONFIG}
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4-layer-shell
-+    gtkmm4
-+    wireplumber
-+  ];
-+
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+  ];
-+
-+  # populate version info used by `syshud -v`:
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    echo '#define GIT_COMMIT_MESSAGE "${finalAttrs.src.rev}"' >> src/git_info.hpp
-+    echo '#define GIT_COMMIT_DATE "${lib.removePrefix "0-unstable-" finalAttrs.version}"' >> src/git_info.hpp
-+
-+    runHook postConfigure
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version" "branch" ];
-+  };
-+
-+  meta = {
-+    description = "simple heads up display written in gtkmm 4";
-+    mainProgram = "syshud";
-+    homepage = "https://github.com/System64fumo/syshud";
-+    license = lib.licenses.wtfpl;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ colinsane ];
-+  };
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318441
+base-commit: d104d10c3262c2d938439a106f118de1f45a3c36

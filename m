@@ -1,143 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] corrosion: 0.4.8 -> 0.5
-Date: Sun, 09 Jun 2024 05:49:24 +0000
-Message-ID: <308448.c2156333199@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 13:55:51 +0000
+Message-ID: <308448.r2106235542@nixpkgs.nixlore.dev>
 In-Reply-To: <308448@nixpkgs.nixlore.dev>
 References: <308448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308448#issuecomment-2156333199
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308448#pullrequestreview-2106235542
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308448` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- libsForQt5.angelfish
-
-  121 packages built:
-
-- corrosion
-- intiface-central
-- intiface-central.debug
-- intiface-central.pubcache
-- kdePackages.akonadi-calendar
-- kdePackages.akonadi-calendar-tools
-- kdePackages.akonadi-calendar-tools.debug
-- kdePackages.akonadi-calendar-tools.dev
-- kdePackages.akonadi-calendar-tools.devtools
-- kdePackages.akonadi-calendar.debug
-- kdePackages.akonadi-calendar.dev
-- kdePackages.akonadi-calendar.devtools
-- kdePackages.akonadi-import-wizard
-- kdePackages.akonadi-import-wizard.debug
-- kdePackages.akonadi-import-wizard.dev
-- kdePackages.akonadi-import-wizard.devtools
-- kdePackages.akonadi-search
-- kdePackages.akonadi-search.debug
-- kdePackages.akonadi-search.dev
-- kdePackages.akonadi-search.devtools
-- kdePackages.akonadiconsole
-- kdePackages.akonadiconsole.debug
-- kdePackages.akonadiconsole.dev
-- kdePackages.akonadiconsole.devtools
-- kdePackages.akregator
-- kdePackages.akregator.debug
-- kdePackages.akregator.dev
-- kdePackages.akregator.devtools
-- kdePackages.angelfish
-- kdePackages.angelfish.debug
-- kdePackages.angelfish.dev
-- kdePackages.angelfish.devtools
-- kdePackages.calendarsupport
-- kdePackages.calendarsupport.debug
-- kdePackages.calendarsupport.dev
-- kdePackages.calendarsupport.devtools
-- kdePackages.eventviews
-- kdePackages.eventviews.debug
-- kdePackages.eventviews.dev
-- kdePackages.eventviews.devtools
-- kdePackages.grantlee-editor
-- kdePackages.grantlee-editor.debug
-- kdePackages.grantlee-editor.dev
-- kdePackages.grantlee-editor.devtools
-- kdePackages.incidenceeditor
-- kdePackages.incidenceeditor.debug
-- kdePackages.incidenceeditor.dev
-- kdePackages.incidenceeditor.devtools
-- kdePackages.kaddressbook
-- kdePackages.kaddressbook.debug
-- kdePackages.kaddressbook.dev
-- kdePackages.kaddressbook.devtools
-- kdePackages.kdepim-addons
-- kdePackages.kdepim-addons.debug
-- kdePackages.kdepim-addons.dev
-- kdePackages.kdepim-addons.devtools
-- kdePackages.kdepim-runtime
-- kdePackages.kdepim-runtime.debug
-- kdePackages.kdepim-runtime.dev
-- kdePackages.kdepim-runtime.devtools
-- kdePackages.kmail
-- kdePackages.kmail.debug
-- kdePackages.kmail.dev
-- kdePackages.kmail.devtools
-- kdePackages.knotes
-- kdePackages.knotes.debug
-- kdePackages.knotes.dev
-- kdePackages.knotes.devtools
-- kdePackages.kontact
-- kdePackages.kontact.debug
-- kdePackages.kontact.dev
-- kdePackages.kontact.devtools
-- kdePackages.korganizer
-- kdePackages.korganizer.debug
-- kdePackages.korganizer.dev
-- kdePackages.korganizer.devtools
-- kdePackages.libgravatar
-- kdePackages.libgravatar.debug
-- kdePackages.libgravatar.dev
-- kdePackages.libgravatar.devtools
-- kdePackages.libksieve
-- kdePackages.libksieve.debug
-- kdePackages.libksieve.dev
-- kdePackages.libksieve.devtools
-- kdePackages.mailcommon
-- kdePackages.mailcommon.debug
-- kdePackages.mailcommon.dev
-- kdePackages.mailcommon.devtools
-- kdePackages.mailimporter
-- kdePackages.mailimporter.debug
-- kdePackages.mailimporter.dev
-- kdePackages.mailimporter.devtools
-- kdePackages.mbox-importer
-- kdePackages.mbox-importer.debug
-- kdePackages.mbox-importer.dev
-- kdePackages.mbox-importer.devtools
-- kdePackages.merkuro
-- kdePackages.merkuro.debug
-- kdePackages.merkuro.dev
-- kdePackages.merkuro.devtools
-- kdePackages.messagelib
-- kdePackages.messagelib.debug
-- kdePackages.messagelib.dev
-- kdePackages.messagelib.devtools
-- kdePackages.pim-data-exporter
-- kdePackages.pim-data-exporter.debug
-- kdePackages.pim-data-exporter.dev
-- kdePackages.pim-data-exporter.devtools
-- kdePackages.pim-sieve-editor
-- kdePackages.pim-sieve-editor.debug
-- kdePackages.pim-sieve-editor.dev
-- kdePackages.pim-sieve-editor.devtools
-- kdePackages.pimcommon
-- kdePackages.pimcommon.debug
-- kdePackages.pimcommon.dev
-- kdePackages.pimcommon.devtools
-- kdePackages.zanshin
-- kdePackages.zanshin.debug
-- kdePackages.zanshin.dev
-- kdePackages.zanshin.devtools
-- taskwarrior3
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

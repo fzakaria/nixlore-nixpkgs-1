@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.jupyter: 2024.2.0 -> 2024.5.0
-Date: Sat, 08 Jun 2024 22:59:43 +0000
-Message-ID: <308161.c2156217523@nixpkgs.nixlore.dev>
-In-Reply-To: <308161@nixpkgs.nixlore.dev>
-References: <308161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdk-pixbuf: move out of xserver
+Date: Sun, 09 Jun 2024 00:08:30 +0000
+Message-ID: <308539.merged.1717891710@nixpkgs.nixlore.dev>
+In-Reply-To: <308539@nixpkgs.nixlore.dev>
+References: <308539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308161#issuecomment-2156217523
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308539
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSamus Does it work for you now?
+Merged into master as 1acd99478c3f5d0e888944ae1193dbca92c26f33.

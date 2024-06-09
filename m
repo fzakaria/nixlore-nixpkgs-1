@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
-Date: Sat, 08 Jun 2024 23:57:41 +0000
-Message-ID: <316573.c2156231032@nixpkgs.nixlore.dev>
-In-Reply-To: <316573@nixpkgs.nixlore.dev>
-References: <316573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.fcl: fixed build
+Date: Sun, 09 Jun 2024 00:34:36 +0000
+Message-ID: <316939.merged.1717893276@nixpkgs.nixlore.dev>
+In-Reply-To: <316939@nixpkgs.nixlore.dev>
+References: <316939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316573#issuecomment-2156231032
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316939
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcaesar could you rebase again, please, so I can merge this. There is a conflict.
+Merged into r-updates as 16abceef5e041a0a8eadca45b298c234b7d9efb9.

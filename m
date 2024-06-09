@@ -1,17 +1,22 @@
 From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] getmail6: 6.18.14 -> 6.19.00
-Date: Sun, 09 Jun 2024 05:03:19 +0000
-Message-ID: <317643.r2106069082@nixpkgs.nixlore.dev>
-In-Reply-To: <317643@nixpkgs.nixlore.dev>
-References: <317643@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 05:03:36 +0000
+Message-ID: <317643.rc1632168672@nixpkgs.nixlore.dev>
+In-Reply-To: <317643.rc1632106708@nixpkgs.nixlore.dev>
+References: <317643@nixpkgs.nixlore.dev> <317643.rc1632106708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317643#pullrequestreview-2106069082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317643#discussion_r1632168672
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8252,8 +8252,6 @@ with pkgs;
+>  
+>    geteltorito = callPackage ../tools/misc/geteltorito { };
+>  
+> -  getmail6 = callPackage ../tools/networking/getmail6 { };
 
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+Thanks, and sorry I failed to notice that.

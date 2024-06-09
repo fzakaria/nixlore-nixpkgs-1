@@ -1,49 +1,103 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "Radik Islamov" <vizid1337@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.nlpo3: init at 1.3.0
-Date: Sun, 09 Jun 2024 15:47:43 +0000
-Message-ID: <318560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.nlpo3: init at 1.3.0
+Date: Sun, 09 Jun 2024 15:47:44 +0000
+Message-ID: <318560.patch.6829ab5dd228@nixpkgs.nixlore.dev>
+In-Reply-To: <318560@nixpkgs.nixlore.dev>
+References: <318560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318560/commits/6829ab5dd2285ad3e74f625d2baedfb0110b31aa
 X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/PyThaiNLP/nlpo3
-Thai Natural Language Processing library in Rust, with Python and Node bindings
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/nlpo3/default.nix          | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nlpo3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318560
-base-commit: 926be0145878c2b29cd869b463ba1f6868f58e60
+diff --git a/pkgs/development/python-modules/nlpo3/default.nix b/pkgs/development/python-modules/nlpo3/default.nix
+new file mode 100644
+index 000000000000..12f674d1df78
+--- /dev/null
++++ b/pkgs/development/python-modules/nlpo3/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  rustPlatform,
++  fetchFromGitHub,
++  pythonOlder,
++  pythonAtLeast,
++
++  rustc,
++  cargo,
++
++  setuptools,
++  setuptools-rust,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "nlpo3";
++  version = "1.3.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6" || pythonAtLeast "3.12";
++
++  src = fetchFromGitHub {
++    owner = "PyThaiNLP";
++    repo = "nlpo3";
++    rev = "refs/tags/nlpo3-python-v${version}";
++    hash = "sha256-A1q6iieoPuRFTnyzg9y3Tp/rMx1c8nbcd1f8aaqonf4=";
++  };
++
++  sourceRoot = "${src.name}/nlpo3-python";
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-OWXD5t4Jg9/GLgwIvM1j4Ns5oFFaHWlZbGMh3cBsIQw=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
++  ];
++
++  build-system = [
++    setuptools
++    setuptools-rust
++    wheel
++  ];
++
++  # need help with tests
++  # test failing:
++  # ModuleNotFoundError: No module named 'nlpo3._nlpo3_python_backend'
++  doCheck = false;
++
++  pythonImportsCheck = [ "nlpo3" ];
++
++  meta = with lib; {
++    description = "Thai Natural Language Processing library in Rust, with Python and Node bindings";
++    homepage = "https://github.com/PyThaiNLP/nlpo3";
++    changelog = "https://github.com/PyThaiNLP/nlpo3/releases/tag/nlpo3-python-v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ vizid ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 632a66425b20..30e73773e436 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8777,6 +8777,8 @@ self: super: with self; {
+ 
+   nlpcloud = callPackage ../development/python-modules/nlpcloud { };
+ 
++  nlpo3 =  callPackage ../development/python-modules/nlpo3 { };
++
+   nltk = callPackage ../development/python-modules/nltk { };
+ 
+   nnpdf = toPythonModule (pkgs.nnpdf.override {

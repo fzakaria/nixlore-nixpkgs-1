@@ -1,74 +1,51 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ladybird: 0-unstable-2024-05-26 -> 0-unstable-2024-06-04
-Date: Sun, 09 Jun 2024 08:19:02 +0000
-Message-ID: <318476.patch.670d19677f48@nixpkgs.nixlore.dev>
-In-Reply-To: <318476@nixpkgs.nixlore.dev>
-References: <318476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aiostream: 0.5.2 -> 0.6.1
+Date: Sun, 09 Jun 2024 08:20:03 +0000
+Message-ID: <318477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318476/commits/670d19677f486dda7b7526f6a8376c327e56d870
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318477
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source for new repo location:
-https://awesomekling.substack.com/p/forking-ladybird-and-stepping-down-serenityos
+Diff: https://github.com/vxgmichel/aiostream/compare/refs/tags/v0.5.2...v0.6.1
 
-(cherry picked from commit 3ac858dd3c4a27944d88a3605f27bd9a38f10907)
+Changelog: https://github.com/vxgmichel/aiostream/releases/tag/v0.6.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/ladybird/default.nix  | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index db00c8754791..98b99e17f93d 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -50,13 +50,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2024-05-26";
-+  version = "0-unstable-2024-06-04";
- 
-   src = fetchFromGitHub {
--    owner = "SerenityOS";
--    repo = "serenity";
--    rev = "1a9d8e8fbe360f2d3b376ca0e13c507bd2cc6e8b";
--    hash = "sha256-+g/1F/v8nTVbvtSrtyvQbeYacjTlfRpg+Htu0lRlkcU=";
-+    owner = "LadybirdWebBrowser";
-+    repo = "ladybird";
-+    rev = "c6e9f0e7b5b050ddbb5d735ca9c65458add9b4a5";
-+    hash = "sha256-+NDrd0kO9bqXFcCEJFmNwNu5jmf+wT+uUVlmbmCYLw4=";
-   };
- 
-   patches = [
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    sed -i '/iconutil/d' CMakeLists.txt
-+    sed -i '/iconutil/d' Ladybird/CMakeLists.txt
- 
-     # Don't set absolute paths in RPATH
-     substituteInPlace Meta/CMake/lagom_install_options.cmake \
-@@ -73,16 +73,14 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   preConfigure = ''
--    cd Ladybird
--
-     # Setup caches for LibLocale, LibUnicode, LibTimezone, LibTLS and LibGfx
-     # Note that the versions of the input data packages must match the
-     # expected version in the package's CMake.
- 
-     # Check that the versions match
--    grep -F 'set(CLDR_VERSION "${cldr_version}")' ../Meta/CMake/locale_data.cmake || (echo cldr_version mismatch && exit 1)
--    grep -F 'set(TZDB_VERSION "${tzdata.version}")' ../Meta/CMake/time_zone_data.cmake || (echo tzdata.version mismatch && exit 1)
--    grep -F 'set(CACERT_VERSION "${cacert_version}")' ../Meta/CMake/ca_certificates_data.cmake || (echo cacert_version mismatch && exit 1)
-+    grep -F 'set(CLDR_VERSION "${cldr_version}")' Meta/CMake/locale_data.cmake || (echo cldr_version mismatch && exit 1)
-+    grep -F 'set(TZDB_VERSION "${tzdata.version}")' Meta/CMake/time_zone_data.cmake || (echo tzdata.version mismatch && exit 1)
-+    grep -F 'set(CACERT_VERSION "${cacert_version}")' Meta/CMake/ca_certificates_data.cmake || (echo cacert_version mismatch && exit 1)
- 
-     mkdir -p build/Caches
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318477
+base-commit: d931bea4931490014d69d5bfa30dd6687433dd40

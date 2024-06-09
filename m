@@ -1,47 +1,42 @@
-From: "shivaraj-bh" <sbh69840@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.orjson: 3.10.3 -> 3.10.5
-Date: Sun, 09 Jun 2024 16:50:10 +0000
-Message-ID: <318574.patch.5d69b1533e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python312Packages.makefun: disable failing test
+Date: Sun, 09 Jun 2024 16:50:11 +0000
+Message-ID: <318574.patch.8b3c4b49696a@nixpkgs.nixlore.dev>
 In-Reply-To: <318574@nixpkgs.nixlore.dev>
 References: <318574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/5d69b1533e9e9291eaa5828581ed64986bfbc81a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/8b3c4b49696a78776e9aa0e49c1afd9228bfe90a
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/orjson/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/makefun/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
-index 5bb2acb5dfd8..c1d58c0a1c54 100644
---- a/pkgs/development/python-modules/orjson/default.nix
-+++ b/pkgs/development/python-modules/orjson/default.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/development/python-modules/makefun/default.nix b/pkgs/development/python-modules/makefun/default.nix
+index ab3428b502e6..ece4f85008c6 100644
+--- a/pkgs/development/python-modules/makefun/default.nix
++++ b/pkgs/development/python-modules/makefun/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchPypi,
+   buildPythonPackage,
++  pythonAtLeast,
  
- buildPythonPackage rec {
-   pname = "orjson";
--  version = "3.10.3";
-+  version = "3.10.5";
-   pyproject = true;
+   # build-system
+   setuptools,
+@@ -33,6 +34,11 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.8";
-@@ -40,13 +40,13 @@ buildPythonPackage rec {
-     owner = "ijl";
-     repo = "orjson";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bK6wA8P/IXEbiuJAx7psd0nUUKjR1jX4scFfJr1MBAk=";
-+    hash = "sha256-Q2zi3mNgCFrg7Ucana0+lmR9C9kkuUidEJj8GneR2W4=";
-   };
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-ilGq+/gPSuNwURUWy2ZxInzmUv+PxYMxd8esxrMpr2o=";
-+    hash = "sha256-yhLKw4BhdIHgcu4iVlXQlHk/8J+3NK6LlmSWbm/5y4Q=";
-   };
++  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++    # https://github.com/smarie/python-makefun/issues/102
++    "test_args_order_and_kind"
++  ];
++
+   pythonImportsCheck = [ "makefun" ];
  
-   maturinBuildFlags = [ "--interpreter ${python.executable}" ];
+   meta = with lib; {

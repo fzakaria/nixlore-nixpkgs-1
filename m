@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: init @ 2.1.0
-Date: Sun, 09 Jun 2024 18:19:35 +0000
-Message-ID: <318594.c2156726733@nixpkgs.nixlore.dev>
-In-Reply-To: <318594@nixpkgs.nixlore.dev>
-References: <318594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-preview: 0.11.6 -> 0.11.7
+Date: Sun, 09 Jun 2024 18:32:55 +0000
+Message-ID: <318584.merged.1717957975@nixpkgs.nixlore.dev>
+In-Reply-To: <318584@nixpkgs.nixlore.dev>
+References: <318584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318594#issuecomment-2156726733
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318584
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to address the by-name requirement, but I can't figure out what the problem is.
+Merged into master as 328ea4b32c27fd834c490c5ede38939eb0af72f8.

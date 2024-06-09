@@ -1,15 +1,27 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: betterbird graphic bug
-Date: Sat, 08 Jun 2024 16:26:33 +0000
-Message-ID: <273848.c2156094377@nixpkgs.nixlore.dev>
-In-Reply-To: <273848@nixpkgs.nixlore.dev>
-References: <273848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Sun, 09 Jun 2024 16:07:22 +0000
+Message-ID: <274052.rc1632342966@nixpkgs.nixlore.dev>
+In-Reply-To: <274052.rc1631785360@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev> <274052.rc1631785360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-2156094377
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1632342966
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i dont know if i fixed it myseld (didnt used it a while now) but in the meantime im on kde 6 with wayland and its working on my device again 🤷
+> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
+> @@ -0,0 +1,306 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "draupnir" { };
+> +
+> +    accessTokenFile = lib.mkOption {
+> +      type = with lib.types; nullOr path;
+> +      default = null;
+> +      description = ''
+> +        File containing the access token for Draupnir's Matrix account.
+> +        Make sure this does not contain newlines if writing manually: `:set nofixeol` for vim or -L for nano.
+
+I'm guessing this trims a newline if one exists? Wouldn't that be negated by `nofixeol`?

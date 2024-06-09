@@ -1,34 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python312Packages.twisted: disable failing tests
-Date: Sun, 09 Jun 2024 16:50:12 +0000
-Message-ID: <318574.patch.3215c604ed39@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] Merge master into staging-next
+Date: Sun, 09 Jun 2024 16:50:13 +0000
+Message-ID: <318574.patch.e2d05c8ddc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <318574@nixpkgs.nixlore.dev>
 References: <318574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/3215c604ed3968c8bf8dbbe79587b758c0b55935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/e2d05c8ddc5d25663fbc87ddb4c7f738ca59588c
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These started failing with 3.12.4.
----
- pkgs/development/python-modules/twisted/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 8492807e71d2..8449cc2a6f12 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -130,6 +130,10 @@ buildPythonPackage rec {
-       echo 'WorkerReporterTests.test_addSkipPyunit.skip = "'WorkerReporter' object has no attribute '_testStarted'"' >> src/twisted/trial/_dist/test/test_workerreporter.py
-       echo 'LocalWorkerAMPTests.test_runSkip.skip = "twisted.protocols.amp.UnknownRemoteError: Code<UNKNOWN>: Unknown Error"' >> src/twisted/trial/_dist/test/test_worker.py
- 
-+      # https://github.com/twisted/twisted/issues/12194
-+      echo 'FlattenerErrorTests.test_asynchronousFlattenError.skip = "builtins.KeyError: 'root'"' >> src/twisted/web/test/test_flatten.py
-+      echo 'FlattenerErrorTests.test_cancel.skip = "builtins.KeyError: 'root'"' >> src/twisted/web/test/test_flatten.py
-+
-       # not packaged
-       substituteInPlace src/twisted/test/test_failure.py \
-         --replace "from cython_test_exception_raiser import raiser  # type: ignore[import]" "raiser = None"
+[nixlore: commit e2d05c8ddc5d25663fbc87ddb4c7f738ca59588c is a merge and has no patch of its own.]

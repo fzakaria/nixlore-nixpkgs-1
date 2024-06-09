@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] refind: make the build reproducible
-Date: Sun, 09 Jun 2024 13:44:25 +0000
-Message-ID: <318499.rc1632299020@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 13:46:32 +0000
+Message-ID: <318499.rc1632299429@nixpkgs.nixlore.dev>
 In-Reply-To: <318499.rc1632296030@nixpkgs.nixlore.dev>
 References: <318499@nixpkgs.nixlore.dev> <318499.rc1632296030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#discussion_r1632299020
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#discussion_r1632299429
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    # https://sourceforge.net/p/refind/code/merge-requests/53/
 > +    ./reproducible.patch
 
-I think you just need to use git format-patch IIRC.
+I mean, I can, but I'm not sure I understand the benefit.
+
+(indeed `preserve-dates` might have been a better name though)

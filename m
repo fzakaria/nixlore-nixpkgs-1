@@ -1,15 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: init at 0.12.2
-Date: Sun, 09 Jun 2024 15:45:03 +0000
-Message-ID: <318101.r2106283551@nixpkgs.nixlore.dev>
-In-Reply-To: <318101@nixpkgs.nixlore.dev>
-References: <318101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nlpo3: init at 1.3.0
+Date: Sun, 09 Jun 2024 15:48:35 +0000
+Message-ID: <318279.reopened.1717948115@nixpkgs.nixlore.dev>
+In-Reply-To: <318279@nixpkgs.nixlore.dev>
+References: <318279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318101#pullrequestreview-2106283551
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318279
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this still need to replace the `libayatana-appindicator` library as was done [here](https://github.com/NixOS/nixpkgs/pull/289664/files#diff-cb032ab6fc41224fad7f65d1dd881c476f2dba0f75651255b72d5b3d500bb8aaR56-R58)?
+Reopened.

@@ -1,72 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python312Packages.pydantic: 2.6.3 -> 2.7.4
-Date: Sun, 09 Jun 2024 16:49:28 +0000
-Message-ID: <318574.patch.de8015cca2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] libtiff: Add patch to fix missing `Lerc` in libtiff-4.pc
+Date: Sun, 09 Jun 2024 16:49:29 +0000
+Message-ID: <318574.patch.762abd826ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <318574@nixpkgs.nixlore.dev>
 References: <318574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/de8015cca2bfdf90c4dec96b5fafb82b694031f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574/commits/762abd826ee335f7c7f528ef144142e2fd311b52
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic/releases/tag/v2.6.4
-https://github.com/pydantic/pydantic/releases/tag/v2.7.0
-https://github.com/pydantic/pydantic/releases/tag/v2.7.1
-https://github.com/pydantic/pydantic/releases/tag/v2.7.2
-https://github.com/pydantic/pydantic/releases/tag/v2.7.3
-https://github.com/pydantic/pydantic/releases/tag/v2.7.4
 ---
- .../python-modules/pydantic/default.nix       | 21 ++++++-------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/libtiff/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index e9d181b65789..f47c028ac54c 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index c8871a4ba68e..9a0ecc34d02b 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
++, fetchpatch
+ , nix-update-script
  
- buildPythonPackage rec {
-   pname = "pydantic";
--  version = "2.6.3";
-+  version = "2.7.4";
-   pyproject = true;
+ , autoreconfHook
+@@ -41,6 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
+     # libc++abi 11 has an `#include <version>`, this picks up files name
+     # `version` in the project's include paths
+     ./rename-version.patch
++    # Fix static linking of `libtiff` via `pkg-config` not working
++    # because `libtiff` does not declare `Lerc` dependency.
++    # nixpkgs has `lerc` >= 4 which provides a `.pc` file.
++    # TODO: Close when https://gitlab.com/libtiff/libtiff/-/merge_requests/633 is merged and available
++    (fetchpatch {
++      name = "libtiff-4.pc-Fix-Requires.private-missing-Lerc.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/ea882c3c240c14a897b9be38d815cc1893aafa59.patch";
++      hash = "sha256-C0xA3k1sgKmGJjEnyG9UxhXqYBYShKUDQsyjhbEDJbQ=";
++    })
+   ];
  
-   disabled = pythonOlder "3.8";
-@@ -38,18 +38,9 @@ buildPythonPackage rec {
-     owner = "pydantic";
-     repo = "pydantic";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-neTdG/IcXopCmevzFY5/XDlhPHmOb6dhyAnzaobmeG8=";
-+    hash = "sha256-S4FZUnOsKC8J0xyTeXhMmCACCma+VfCSmrE6sYAnpok=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # https://github.com/pydantic/pydantic/pull/8678
--      name = "fix-pytest8-compatibility.patch";
--      url = "https://github.com/pydantic/pydantic/commit/825a6920e177a3b65836c13c7f37d82b810ce482.patch";
--      hash = "sha256-Dap5DtDzHw0jS/QUo5CRI9sLDJ719GRyC4ZNDWEdzus=";
--    })
--  ];
--
-   buildInputs = lib.optionals (pythonOlder "3.9") [ libxcrypt ];
- 
-   build-system = [
-@@ -81,10 +72,10 @@ buildPythonPackage rec {
-   preCheck = ''
-     export HOME=$(mktemp -d)
-     substituteInPlace pyproject.toml \
--      --replace "'--benchmark-columns', 'min,mean,stddev,outliers,rounds,iterations'," "" \
--      --replace "'--benchmark-group-by', 'group'," "" \
--      --replace "'--benchmark-warmup', 'on'," "" \
--      --replace "'--benchmark-disable'," ""
-+      --replace-fail "'--benchmark-columns', 'min,mean,stddev,outliers,rounds,iterations'," "" \
-+      --replace-fail "'--benchmark-group-by', 'group'," "" \
-+      --replace-fail "'--benchmark-warmup', 'on'," "" \
-+      --replace-fail "'--benchmark-disable'," ""
-   '';
- 
-   pytestFlagsArray = [
+   postPatch = ''

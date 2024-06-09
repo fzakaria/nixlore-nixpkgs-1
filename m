@@ -1,17 +1,19 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 04.03.07 -> 05.00.01
-Date: Sun, 09 Jun 2024 09:15:00 +0000
-Message-ID: <318479.r2106121829@nixpkgs.nixlore.dev>
-In-Reply-To: <318479@nixpkgs.nixlore.dev>
-References: <318479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] staruml: 6.1.0 -> 6.1.1
+Date: Sun, 09 Jun 2024 09:15:03 +0000
+Message-ID: <318456.c2156407720@nixpkgs.nixlore.dev>
+In-Reply-To: <318456@nixpkgs.nixlore.dev>
+References: <318456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318479#pullrequestreview-2106121829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318456#issuecomment-2156407720
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 318456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+  1 package built:
+
+- staruml

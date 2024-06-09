@@ -1,48 +1,49 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang_18: Upstream patch to fix an ICE
-Date: Sun, 09 Jun 2024 16:16:25 +0000
-Message-ID: <318565.patch.78c015e6d4cb@nixpkgs.nixlore.dev>
-In-Reply-To: <318565@nixpkgs.nixlore.dev>
-References: <318565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-env: remove
+Date: Sun, 09 Jun 2024 16:20:59 +0000
+Message-ID: <318566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318565/commits/78c015e6d4cb37599f074a091ee7c094787b4585
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318566
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/llvm/llvm-project/pull/93206.
+## Description of changes
 
-Co-authored-by: Alyssa Ross <hi@alyssa.is>
+Remove aws-env, as GH code search doesn't yield any users, and the project seems to be abandoned upstream.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/llvm/18/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
-index 20016a574f66..6faaab80ac31 100644
---- a/pkgs/development/compilers/llvm/18/default.nix
-+++ b/pkgs/development/compilers/llvm/18/default.nix
-@@ -1,6 +1,6 @@
- { lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, substitute, substituteAll, fetchFromGitHub
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch
- , overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
-@@ -156,6 +156,14 @@ in let
-           src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
-           libllvmLibdir = "${tools.libllvm.lib}/lib";
-         })
-+        (fetchpatch {
-+          name = "tweak-tryCaptureVariable-for-unevaluated-lambdas.patch";
-+          url = "https://github.com/llvm/llvm-project/commit/3d361b225fe89ce1d8c93639f27d689082bd8dad.patch";
-+          # TreeTransform.h is not affected in LLVM 18.
-+          excludes = ["docs/ReleaseNotes.rst" "lib/Sema/TreeTransform.h"];
-+          stripLen = 1;
-+          hash = "sha256-1NKej08R9SPlbDY/5b0OKUsHjX07i9brR84yXiPwi7E=";
-+        })
-       ];
-     };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318566
+base-commit: 64aff417d17306e1a91d7eb0ee378bc60307c504

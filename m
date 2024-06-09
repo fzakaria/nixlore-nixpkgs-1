@@ -1,15 +1,19 @@
-From: "fleimgruber" <fleimgruber@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NeoVim: LazyVim plugin in :checkhealth, but not loaded
-Date: Sun, 09 Jun 2024 19:22:36 +0000
-Message-ID: <316733.closed.1717960956@nixpkgs.nixlore.dev>
-In-Reply-To: <316733@nixpkgs.nixlore.dev>
-References: <316733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/node-red: fix passthru of PATH
+Date: Sun, 09 Jun 2024 20:13:48 +0000
+Message-ID: <317035.r2106359343@nixpkgs.nixlore.dev>
+In-Reply-To: <317035@nixpkgs.nixlore.dev>
+References: <317035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316733
-X-GitHub-Login: fleimgruber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317035#pullrequestreview-2106359343
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+tested and looks good.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

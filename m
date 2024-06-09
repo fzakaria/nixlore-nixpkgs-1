@@ -1,39 +1,34 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20240604 -> 20240610
-Date: Sun, 09 Jun 2024 23:57:27 +0000
-Message-ID: <318649.patch.6437209e2a96@nixpkgs.nixlore.dev>
-In-Reply-To: <318649@nixpkgs.nixlore.dev>
-References: <318649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Sun, 09 Jun 2024 23:58:05 +0000
+Message-ID: <318647.rc1632436814@nixpkgs.nixlore.dev>
+In-Reply-To: <318647.patch.8e951c23494a@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev> <318647.patch.8e951c23494a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318649/commits/6437209e2a964ddb1e13f13a1a9fa6bf39c804e6
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1632436814
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20240604...20240610
----
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -51,9 +51,12 @@ buildDotnetModule rec {
+> [...]
+>    '';
+>  
+> +  NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR = 1; # Use nixpkgs 7zz executable
+> +
+>    makeWrapperArgs = [
+>      "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
+>      "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
+> +    "--set INSTALLATION_METHOD_PACKAGE_MANAGER 1" # Disable integrated updater
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index fd34d8cca819..00f7fdcaaa47 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20240604";
-+  version = "20240610";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-s7nldRrwi17ByuUyBMka39HCL4PWVM8qD7y6GfGhOqk=";
-+    hash = "sha256-txtOCw7fakQavzpTJrVbelZdEw2mYNe9lb8p1zH6dyw=";
-   };
- 
-   postPatch = ''
+Technically, there is no integrated updater. Only an update _checker/notifier_.\
+(At least for now)
+
+This env doesn't disable anything, rather it changes the user-facing instructions to something along the lines of _"update available. Use your system package manager to install it."_ (I haven't looked at the actual wording, this is based off of the docs & and discord conversations).
+
+```suggestion
+    "--set INSTALLATION_METHOD_PACKAGE_MANAGER 1" # Tell the app it's a distro package
+```

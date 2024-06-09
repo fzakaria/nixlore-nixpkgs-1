@@ -1,27 +1,20 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Sun, 09 Jun 2024 06:31:06 +0000
-Message-ID: <316731.rc1632183674@nixpkgs.nixlore.dev>
-In-Reply-To: <316731.rc1632126554@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev> <316731.rc1632126554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.covidsymptom: fix build
+Date: Sun, 09 Jun 2024 09:45:08 +0000
+Message-ID: <317033.r2106127613@nixpkgs.nixlore.dev>
+In-Reply-To: <317033@nixpkgs.nixlore.dev>
+References: <317033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#discussion_r1632183674
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317033#pullrequestreview-2106127613
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nuv/package.nix b/pkgs/by-name/nu/nuv/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nuvolaris";
-> +    repo = "nuv";
-> +    rev = version;
-> +    sha256 = "sha256-MdnBvlA4S2Mi/bcbE+O02x+wvlIrsK1Zc0dySz4FB/w=";
-> +  };
-> +
+Approved.
 
-these two lines are after src. I leaved them in alphabetical order. Let me know if it's ok
+working as intended
+LGTM
+
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>

@@ -1,59 +1,49 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-codeql: init at 0-unstable-2024-06-09
-Date: Sun, 09 Jun 2024 19:03:17 +0000
-Message-ID: <318603.patch.2a01ccc5c44f@nixpkgs.nixlore.dev>
-In-Reply-To: <318603@nixpkgs.nixlore.dev>
-References: <318603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
+Date: Sun, 09 Jun 2024 19:16:22 +0000
+Message-ID: <318604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318603/commits/2a01ccc5c44f6ee8becc8abb262402b884aefd3e
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-codeql/package.nix | 34 +++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-codeql/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/gh/gh-codeql/package.nix b/pkgs/by-name/gh/gh-codeql/package.nix
-new file mode 100644
-index 000000000000..e4b644ff09dd
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-codeql/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gh-codeql";
-+  version = "0-unstable-2024-06-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "github";
-+    repo = "gh-codeql";
-+    rev = "0c422da4b003d8de22e6f98a31888d7c0b080837";
-+    hash = "sha256-0hpvUyFw3oC5UT6VU3rtMKR6RCKVvhJ6inY9gjOknrE=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -m755 -D $src/gh-codeql $out/bin/gh-codeql
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "GitHub CLI extension for working with CodeQL";
-+    homepage = "https://github.com/github/gh-codeql";
-+    license = lib.licenses.mit;
-+    mainProgram = "gh-codeql";
-+    maintainers = [ lib.maintainers.luftmensch-luftmensch ];
-+    platforms = lib.platforms.all;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+Tested to work in the legacy nested `*Config` format as well as the newer flattened format.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318604
+base-commit: 8e5bca2ebf8d62f8cb15270874fa1d565a6a8d9f

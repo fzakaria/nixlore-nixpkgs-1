@@ -1,33 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] s6-dns: 2.3.7.1 -> 2.3.7.2
-Date: Sun, 09 Jun 2024 15:19:51 +0000
-Message-ID: <318550.patch.5cfa321defd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] s6-networking: 2.7.0.2 -> 2.7.0.3
+Date: Sun, 09 Jun 2024 15:19:52 +0000
+Message-ID: <318550.patch.d652c1348962@nixpkgs.nixlore.dev>
 In-Reply-To: <318550@nixpkgs.nixlore.dev>
 References: <318550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318550/commits/5cfa321defd1bbdaa58eb2c6374a749028b3fe9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318550/commits/d652c134896258714a36340c17f83539fe1212e5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/s6-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../skaware-packages/s6-networking/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/s6-dns/default.nix b/pkgs/development/skaware-packages/s6-dns/default.nix
-index 1393a2c15634..f747373ed665 100644
---- a/pkgs/development/skaware-packages/s6-dns/default.nix
-+++ b/pkgs/development/skaware-packages/s6-dns/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
+index f9078351fdcd..94a8814e4833 100644
+--- a/pkgs/development/skaware-packages/s6-networking/default.nix
++++ b/pkgs/development/skaware-packages/s6-networking/default.nix
+@@ -18,13 +18,13 @@ assert sslSupportEnabled -> sslLibs ? ${sslSupport};
  
  skawarePackages.buildPackage {
-   pname = "s6-dns";
--  version = "2.3.7.1";
--  sha256 = "zwJYV07H1itlTgwq14r0x9Z6xMnLN/eBSA9ZflSzD20=";
-+  version = "2.3.7.2";
-+  sha256 = "au4yu2jQH1EJ9x4xooMhPGaM08Dnn7nkaebKu1gHnys=";
+   pname = "s6-networking";
+-  version = "2.7.0.2";
+-  sha256 = "wzxvGyvhb4miGvlGz9BiQqEvmBhMiYt1XdskM4ZxzrE=";
++  version = "2.7.0.3";
++  sha256 = "20EcVDcaF+19RUPdhs+VMM4l/PYkvvg64rV5Ug5ecL8=";
  
-   description = "A suite of DNS client programs and libraries for Unix systems";
- 
+   manpages = skawarePackages.buildManPages {
+     pname = "s6-networking-man-pages";
+-    version = "2.5.1.3.3";
+-    sha256 = "02ba5jyfpbib402mfl42pbbdxyjy2vhpiz1b2qdg4ax58yr4jzqk";
++    version = "2.7.0.3.1";
++    sha256 = "9u2C1TF9vma+7Qo+00uZ6eOCn/9eMgKALgHDVgMcrfg=";
+     description = "Port of the documentation for the s6-networking suite to mdoc";
+     maintainers = [ lib.maintainers.sternenseemann ];
+   };

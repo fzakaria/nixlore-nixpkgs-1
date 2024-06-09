@@ -1,19 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter322: 3.22.0 -> 3.22.2
-Date: Sun, 09 Jun 2024 18:16:09 +0000
-Message-ID: <318396.r2106327188@nixpkgs.nixlore.dev>
-In-Reply-To: <318396@nixpkgs.nixlore.dev>
-References: <318396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
+Date: Sun, 09 Jun 2024 18:32:15 +0000
+Message-ID: <318506.rc1632367157@nixpkgs.nixlore.dev>
+In-Reply-To: <318506.rc1632353878@nixpkgs.nixlore.dev>
+References: <318506@nixpkgs.nixlore.dev> <318506.rc1632353878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318396#pullrequestreview-2106327188
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#discussion_r1632367157
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/archivers/7zz/update.sh b/pkgs/tools/archivers/7zz/update.sh
+> @@ -14,37 +11,7 @@ if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
+> [...]
+> -sed -i "s@free = \"$OLD_FREE_HASH\";@free = \"$NEW_FREE_HASH\";@" "$DRV_DIR/default.nix"
+> -echo "updating unfree hash"
+> -sed -i "s@unfree = \"$OLD_UNFREE_HASH\";@unfree = \"$NEW_UNFREE_HASH\";@" "$DRV_DIR/default.nix"
+> -
+> -echo "done"
+> +update-source-version _7zz "$NEW_VERSION"
+> +# Reset version or update will not be performed.
+> +update-source-version _7zz.unfree 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 
-LGTM, tested and it works well
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Opened https://github.com/NixOS/nixpkgs/pull/318589

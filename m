@@ -1,104 +1,119 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] stdenv: refactor default flags without __structuredAttrs use
-Date: Sun, 09 Jun 2024 19:53:26 +0000
-Message-ID: <318614.patch.8cb51ec38e45@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] stdenv: add concatStringsSep helper
+Date: Sun, 09 Jun 2024 19:53:27 +0000
+Message-ID: <318614.patch.471cbdd062bc@nixpkgs.nixlore.dev>
 In-Reply-To: <318614@nixpkgs.nixlore.dev>
 References: <318614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614/commits/8cb51ec38e4579b62ee26d31bcdcdbc61f37f42d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614/commits/471cbdd062bceda5a9761f65f0dddffbd72683db
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of checking for __structuredAttrs everywhere, it's easier to
-just set the default value via parameter expansion and then hand the
-array construction off to "concatTo".
-
-Once more setup-hooks will be made structuredAttrs-aware, this pattern
-will reduce the use of this implementation detail even more.
+This can be used to separate lists for example with commas, when
+creating argument strings. This works with both structuredAttrs disabled
+and enabled.
 ---
- pkgs/stdenv/generic/setup.sh | 40 ++++++++++--------------------------
- 1 file changed, 11 insertions(+), 29 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 30 ++++++++++++++++++++++++++++++
+ pkgs/test/stdenv/default.nix | 31 +++++++++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 810d64ba7a21..ee894a260df9 100644
+index ee894a260df9..7666360fb7bb 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -1254,12 +1254,8 @@ patchPhase() {
-         esac
+@@ -357,6 +357,36 @@ concatTo() {
+     done
+ }
  
-         local -a flagsArray
--        if [ -n "$__structuredAttrs" ]; then
--            flagsArray=( "${patchFlags[@]:--p1}" )
--        else
--            # shellcheck disable=SC2086,SC2206
--            flagsArray=( ${patchFlags:--p1} )
--        fi
-+        : "${patchFlags:=-p1}"
-+        concatTo flagsArray patchFlags
-         # "2>&1" is a hack to make patch fail if the decompressor fails (nonexistent patch, etc.)
-         # shellcheck disable=SC2086
-         $uncompress < "$i" 2>&1 | patch "${flagsArray[@]}"
-@@ -1411,16 +1407,8 @@ checkPhase() {
-             SHELL="$SHELL"
-         )
- 
--        concatTo flagsArray makeFlags makeFlagsArray
--        if [ -n "$__structuredAttrs" ]; then
--            flagsArray+=( "${checkFlags[@]:-VERBOSE=y}" )
--        else
--            # shellcheck disable=SC2206
--            flagsArray+=( ${checkFlags:-VERBOSE=y} )
--        fi
--        concatTo flagsArray checkFlagsArray
--        # shellcheck disable=SC2206
--        flagsArray+=( ${checkTarget} )
-+        : "${checkFlags:=VERBOSE=y}"
-+        concatTo flagsArray makeFlags makeFlagsArray checkFlags checkFlagsArray checkTarget
- 
-         echoCmd 'check flags' "${flagsArray[@]}"
-         make ${makefile:+-f $makefile} "${flagsArray[@]}"
-@@ -1453,13 +1441,9 @@ installPhase() {
-         ${enableParallelInstalling:+-j${NIX_BUILD_CORES}}
-         SHELL="$SHELL"
-     )
--    concatTo flagsArray makeFlags makeFlagsArray installFlags installFlagsArray
--    if [ -n "$__structuredAttrs" ]; then
--        flagsArray+=( "${installTargets[@]:-install}" )
--    else
--        # shellcheck disable=SC2206
--        flagsArray+=( ${installTargets:-install} )
--    fi
++# Concatenate a list of strings ($2) with a separator ($1) between each element.
++# The list can be an indexed array of strings or a single string. A single string
++# is split on spaces and then concatenated with the separator.
++#
++# $ flags="lorem ipsum dolor sit amet"
++# $ concatStringsSep ";" flags
++# lorem;ipsum;dolor;sit;amet
++#
++# $ flags=("lorem ipsum" "dolor" "sit amet")
++# $ concatStringsSep ";" flags
++# lorem ipsum;dolor;sit amet
++concatStringsSep() {
++    local sep="$1"
++    local name="$2"
++    local type oldifs
++    if type=$(declare -p "$name" 2> /dev/null); then
++        local -n nameref="$name"
++        case "${type#* }" in
++            -A*)
++                echo "concatStringsSep(): ERROR: trying to use concatStringsSep on an associative array." >&2
++                return 1 ;;
++            -a*)
++                local IFS="$sep"
++                echo -n "${nameref[*]}" ;;
++            *)
++                echo -n "${nameref// /${sep}}" ;;
++        esac
++    fi
++}
 +
-+    : "${installTargets:=install}"
-+    concatTo flagsArray makeFlags makeFlagsArray installFlags installFlagsArray installTargets
+ # Add $1/lib* into rpaths.
+ # The function is used in multiple-outputs.sh hook,
+ # so it is defined here but tried after the hook.
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index 996087ae32be..a6885d65cea8 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -131,6 +131,27 @@ let
+         '';
+       } // extraAttrs);
  
-     echoCmd 'install flags' "${flagsArray[@]}"
-     make ${makefile:+-f $makefile} "${flagsArray[@]}"
-@@ -1542,10 +1526,9 @@ installCheckPhase() {
-             SHELL="$SHELL"
-         )
++  testConcatStringsSep = { name, stdenv' }:
++    stdenv'.mkDerivation
++      {
++        inherit name;
++
++        passAsFile = [ "buildCommand" ];
++        buildCommand = ''
++          declare -A associativeArray=(["X"]="Y")
++          [[ $(concatStringsSep ";" associativeArray 2>&1) =~ "trying to use" ]] || (echo "concatStringsSep did not throw concatenating associativeArray" && false)
++
++          string="lorem ipsum dolor sit amet"
++          stringWithSep="$(concatStringsSep ";" string)"
++          [[ "$stringWithSep" == "lorem;ipsum;dolor;sit;amet" ]] || (echo "'\$stringWithSep' was not 'lorem;ipsum;dolor;sit;amet'" && false)
++
++          array=("lorem ipsum" "dolor" "sit amet")
++          arrayWithSep="$(concatStringsSep ";" array)"
++          [[ "$arrayWithSep" == "lorem ipsum;dolor;sit amet" ]] || (echo "'\$arrayWithSep' was not 'lorem ipsum;dolor;sit amet'" && false)
++
++          touch $out
++        '';
++      };
+ in
  
-+        : "${installCheckTarget:=installcheck}"
-         concatTo flagsArray makeFlags makeFlagsArray \
--          installCheckFlags installCheckFlagsArray
--        # shellcheck disable=SC2206
--        flagsArray+=( ${installCheckTarget:-installcheck} )
-+          installCheckFlags installCheckFlagsArray installCheckTarget
+ {
+@@ -236,6 +257,11 @@ in
+     stdenv' = bootStdenv;
+   };
  
-         echoCmd 'installcheck flags' "${flagsArray[@]}"
-         make ${makefile:+-f $makefile} "${flagsArray[@]}"
-@@ -1560,9 +1543,8 @@ distPhase() {
-     runHook preDist
++  test-concat-strings-sep = testConcatStringsSep {
++    name = "test-concat-strings-sep";
++    stdenv' = bootStdenv;
++  };
++
+   test-structured-env-attrset = testEnvAttrset {
+     name = "test-structured-env-attrset";
+     stdenv' = bootStdenv;
+@@ -313,6 +339,11 @@ in
+       };
+     };
  
-     local flagsArray=()
--    concatTo flagsArray distFlags distFlagsArray
--    # shellcheck disable=SC2206
--    flagsArray+=( ${distTarget:-dist} )
-+    : "${distTarget:=dist}"
-+    concatTo flagsArray distFlags distFlagsArray distTarget
- 
-     echo 'dist flags: %q' "${flagsArray[@]}"
-     make ${makefile:+-f $makefile} "${flagsArray[@]}"
++    test-concat-strings-sep = testConcatStringsSep {
++      name = "test-concat-strings-sep-structuredAttrsByDefault";
++      stdenv' = bootStdenvStructuredAttrsByDefault;
++    };
++
+     test-golden-example-structuredAttrs =
+       let
+         goldenSh = earlyPkgs.writeText "goldenSh" ''

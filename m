@@ -1,54 +1,46 @@
-From: "Ithvr" <Ithvr@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nexusmods-app won't start .desktop file
-Date: Sun, 09 Jun 2024 16:21:18 +0000
-Message-ID: <318567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_18: Upstream patch to fix an ICE
+Date: Sun, 09 Jun 2024 16:23:00 +0000
+Message-ID: <318565.c2156686759@nixpkgs.nixlore.dev>
+In-Reply-To: <318565@nixpkgs.nixlore.dev>
+References: <318565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318567
-X-GitHub-Login: Ithvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318565#issuecomment-2156686759
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am unable to start nexusmods-app outside of ruining the executable file directly in the nix store folder (from the console).
-I do not have any shortcut in the start menu (in KDE), and there is no path setup in for the console.
-I do see that the .desktop file do set itself up under .local/share/applications/, btu I am getting the impression that it only deals with the URL handler.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. See description  
+  28 packages built:
 
-### Expected behavior
-Being able to start for a shortcut or path.
-
-### Additional context
-I have tested both the free and nonfree version
-
-### Notify maintainers
-@l0b0 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.3, NixOS, 24.11 (Vicuña), 24.11pre636273.051f920625ab`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/318567
+- clang-tools_18
+- clang_18 (llvmPackages_18.clang)
+- include-what-you-use
+- lldb_18 (llvmPackages_18.lldb)
+- lldb_18.dev (llvmPackages_18.lldb.dev)
+- lldb_18.lib (llvmPackages_18.lldb.lib)
+- llvmPackages_18.clang-manpages
+- llvmPackages_18.clang-unwrapped
+- llvmPackages_18.clang-unwrapped.dev
+- llvmPackages_18.clang-unwrapped.lib
+- llvmPackages_18.clang-unwrapped.python
+- llvmPackages_18.clangNoCompilerRt
+- llvmPackages_18.clangNoCompilerRtWithLibc
+- llvmPackages_18.clangNoLibc
+- llvmPackages_18.clangNoLibcxx
+- llvmPackages_18.clangUseLLVM
+- llvmPackages_18.libclc
+- llvmPackages_18.libclc.dev
+- llvmPackages_18.libcxx
+- llvmPackages_18.libcxx.dev
+- llvmPackages_18.libcxxClang
+- llvmPackages_18.libcxxStdenv
+- llvmPackages_18.libunwind
+- llvmPackages_18.libunwind.dev
+- llvmPackages_18.lldb-manpages
+- llvmPackages_18.openmp
+- llvmPackages_18.openmp.dev
+- llvmPackages_18.stdenv

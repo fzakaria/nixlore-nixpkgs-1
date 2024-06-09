@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.0 -> 2.3.1
-Date: Sun, 09 Jun 2024 18:05:49 +0000
-Message-ID: <317576.c2156722201@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 18:10:55 +0000
+Message-ID: <317576.c2156723840@nixpkgs.nixlore.dev>
 In-Reply-To: <317576@nixpkgs.nixlore.dev>
 References: <317576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317576#issuecomment-2156722201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317576#issuecomment-2156723840
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,8 @@ NIXPKGS_ALLOW_ALIASES="false" \
 NIXPKGS_ALLOW_BROKEN="false" \
 NIXPKGS_ALLOW_UNFREE="true" \
 NIXPKGS_CHECK_META="true" \
-NIXPKGS_CUDA_SUPPORT="true" \
-NIXPKGS_CUDA_CAPABILITIES="7.5" \
+NIXPKGS_CUDA_SUPPORT="false" \
+NIXPKGS_CUDA_CAPABILITIES="" \
 && nixpkgs-review pr "${PR:?}" \
   --system "${SYSTEM:?}" \
   --no-shell \
@@ -246,7 +246,7 @@ extra-nixpkgs-config
 ```
 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  66 packages marked as broken and skipped:
+  64 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
@@ -258,8 +258,6 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.elegy.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
 - python311Packages.openllm
 - python311Packages.openllm.dist
 - python311Packages.pymanopt
@@ -268,6 +266,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.stytra.dist
 - python311Packages.treex
 - python311Packages.treex.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
 - python312Packages.argos-translate-files
 - python312Packages.argos-translate-files.dist
 - python312Packages.argostranslate
@@ -278,8 +278,6 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python312Packages.farm-haystack.dist
 - python312Packages.faster-whisper
 - python312Packages.faster-whisper.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
 - python312Packages.mayavi
 - python312Packages.mayavi.dist
 - python312Packages.mmcv
@@ -315,34 +313,16 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - tts
 - tts.dist
 
-  45 packages failed to build:
+  23 packages failed to build:
 
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
 - python311Packages.pymc
 - python311Packages.pymc.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
 - python311Packages.tiny-cuda-nn
 - python311Packages.torchWithRocm
 - python311Packages.torchWithRocm.cxxdev
 - python311Packages.torchWithRocm.dev
 - python311Packages.torchWithRocm.dist
 - python311Packages.torchWithRocm.lib
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python311Packages.xformers
-- python311Packages.xformers.dist
 - python312Packages.ffcv
 - python312Packages.ffcv.dist
 - python312Packages.pytorch-metric-learning
@@ -355,27 +335,26 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python312Packages.torchWithRocm.lib
 - python312Packages.txtai
 - python312Packages.txtai.dist
-- python312Packages.xformers
-- python312Packages.xformers.dist
 - rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
 - rocmPackages_5.mivisionx-cpu
 - rocmPackages_5.mivisionx-opencl
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
 
-  585 packages built:
+  610 packages built:
 
 - backgroundremover
 - backgroundremover.dist
 - easyocr (python311Packages.easyocr)
 - easyocr.dist (python311Packages.easyocr.dist)
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
 - mokuro
 - mokuro.dist
 - open-webui
 - open-webui.dist
 - openai-whisper (python311Packages.openai-whisper)
 - openai-whisper.dist (python311Packages.openai-whisper.dist)
-- opensplat (opensplatWithCuda)
+- opensplat
+- opensplatWithCuda
 - pianotrans
 - pianotrans.dist
 - private-gpt
@@ -388,6 +367,10 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.apptools.dist
 - python311Packages.apricot-select
 - python311Packages.apricot-select.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
 - python311Packages.arviz
 - python311Packages.arviz.dist
 - python311Packages.asteroid-filterbanks
@@ -476,6 +459,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.imagededup.dist
 - python311Packages.imgcat
 - python311Packages.imgcat.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
 - python311Packages.invisible-watermark
 - python311Packages.invisible-watermark.dist
 - python311Packages.iopath
@@ -606,6 +591,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.piano-transcription-inference.dist
 - python311Packages.private-gpt
 - python311Packages.private-gpt.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
 - python311Packages.pyannote-pipeline
 - python311Packages.pyannote-pipeline.dist
 - python311Packages.pydmd
@@ -616,6 +603,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.pyro-ppl.dist
 - python311Packages.pytorch-lightning
 - python311Packages.pytorch-lightning.dist
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-metric-learning.dist
 - python311Packages.pytorch-msssim
 - python311Packages.pytorch-msssim.dist
 - python311Packages.pytorch-pfn-extras
@@ -642,6 +631,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.shimmy.dist
 - python311Packages.skorch
 - python311Packages.skorch.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
 - python311Packages.slicer
 - python311Packages.slicer.dist
 - python311Packages.snorkel
@@ -678,22 +669,22 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.timm.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
-- python311Packages.torch (python311Packages.torchWithCuda ,python311Packages.torchWithoutRocm)
+- python311Packages.torch (python311Packages.torchWithoutCuda ,python311Packages.torchWithoutRocm)
 - python311Packages.torch-audiomentations
 - python311Packages.torch-audiomentations.dist
 - python311Packages.torch-pitch-shift
 - python311Packages.torch-pitch-shift.dist
 - python311Packages.torch-tb-profiler
 - python311Packages.torch-tb-profiler.dist
-- python311Packages.torch.cxxdev (python311Packages.torchWithCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
-- python311Packages.torch.dev (python311Packages.torchWithCuda.dev ,python311Packages.torchWithoutRocm.dev)
-- python311Packages.torch.dist (python311Packages.torchWithCuda.dist ,python311Packages.torchWithoutRocm.dist)
-- python311Packages.torch.lib (python311Packages.torchWithCuda.lib ,python311Packages.torchWithoutRocm.lib)
-- python311Packages.torchWithoutCuda
-- python311Packages.torchWithoutCuda.cxxdev
-- python311Packages.torchWithoutCuda.dev
-- python311Packages.torchWithoutCuda.dist
-- python311Packages.torchWithoutCuda.lib
+- python311Packages.torch.cxxdev (python311Packages.torchWithoutCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
+- python311Packages.torch.dev (python311Packages.torchWithoutCuda.dev ,python311Packages.torchWithoutRocm.dev)
+- python311Packages.torch.dist (python311Packages.torchWithoutCuda.dist ,python311Packages.torchWithoutRocm.dist)
+- python311Packages.torch.lib (python311Packages.torchWithoutCuda.lib ,python311Packages.torchWithoutRocm.lib)
+- python311Packages.torchWithCuda
+- python311Packages.torchWithCuda.cxxdev
+- python311Packages.torchWithCuda.dev
+- python311Packages.torchWithCuda.dist
+- python311Packages.torchWithCuda.lib
 - python311Packages.torchaudio
 - python311Packages.torchaudio-bin
 - python311Packages.torchaudio-bin.dist
@@ -724,6 +715,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.trainer.dist
 - python311Packages.transformers
 - python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python311Packages.ttach
 - python311Packages.ttach.dist
 - python311Packages.txtai
@@ -734,6 +727,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python311Packages.wandb.dist
 - python311Packages.webdataset
 - python311Packages.webdataset.dist
+- python311Packages.xformers
+- python311Packages.xformers.dist
 - python312Packages.accelerate
 - python312Packages.accelerate.dist
 - python312Packages.albumentations
@@ -812,6 +807,8 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python312Packages.ignite.dist
 - python312Packages.imagededup
 - python312Packages.imagededup.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
 - python312Packages.invisible-watermark
 - python312Packages.invisible-watermark.dist
 - python312Packages.iopath
@@ -904,22 +901,22 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python312Packages.timm.dist
 - python312Packages.tinygrad
 - python312Packages.tinygrad.dist
-- python312Packages.torch (python312Packages.torchWithCuda ,python312Packages.torchWithoutRocm)
+- python312Packages.torch (python312Packages.torchWithoutCuda ,python312Packages.torchWithoutRocm)
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torch-pitch-shift
 - python312Packages.torch-pitch-shift.dist
 - python312Packages.torch-tb-profiler
 - python312Packages.torch-tb-profiler.dist
-- python312Packages.torch.cxxdev (python312Packages.torchWithCuda.cxxdev ,python312Packages.torchWithoutRocm.cxxdev)
-- python312Packages.torch.dev (python312Packages.torchWithCuda.dev ,python312Packages.torchWithoutRocm.dev)
-- python312Packages.torch.dist (python312Packages.torchWithCuda.dist ,python312Packages.torchWithoutRocm.dist)
-- python312Packages.torch.lib (python312Packages.torchWithCuda.lib ,python312Packages.torchWithoutRocm.lib)
-- python312Packages.torchWithoutCuda
-- python312Packages.torchWithoutCuda.cxxdev
-- python312Packages.torchWithoutCuda.dev
-- python312Packages.torchWithoutCuda.dist
-- python312Packages.torchWithoutCuda.lib
+- python312Packages.torch.cxxdev (python312Packages.torchWithoutCuda.cxxdev ,python312Packages.torchWithoutRocm.cxxdev)
+- python312Packages.torch.dev (python312Packages.torchWithoutCuda.dev ,python312Packages.torchWithoutRocm.dev)
+- python312Packages.torch.dist (python312Packages.torchWithoutCuda.dist ,python312Packages.torchWithoutRocm.dist)
+- python312Packages.torch.lib (python312Packages.torchWithoutCuda.lib ,python312Packages.torchWithoutRocm.lib)
+- python312Packages.torchWithCuda
+- python312Packages.torchWithCuda.cxxdev
+- python312Packages.torchWithCuda.dev
+- python312Packages.torchWithCuda.dist
+- python312Packages.torchWithCuda.lib
 - python312Packages.torchaudio
 - python312Packages.torchaudio.dist
 - python312Packages.torchdiffeq
@@ -944,8 +941,12 @@ run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 - python312Packages.ttach.dist
 - python312Packages.webdataset
 - python312Packages.webdataset.dist
+- python312Packages.xformers
+- python312Packages.xformers.dist
 - rclip
 - rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 - witnessme
 - witnessme.dist
 - wyoming-faster-whisper

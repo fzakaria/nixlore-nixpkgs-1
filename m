@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperrogue: 13.0i -> 13.0o
-Date: Sun, 09 Jun 2024 13:26:41 +0000
-Message-ID: <318523.patch.0ed670a7a3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <318523@nixpkgs.nixlore.dev>
-References: <318523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refind: make the build reproducible
+Date: Sun, 09 Jun 2024 13:27:09 +0000
+Message-ID: <318499.rc1632296030@nixpkgs.nixlore.dev>
+In-Reply-To: <318499.patch.b0fa99c099f7@nixpkgs.nixlore.dev>
+References: <318499@nixpkgs.nixlore.dev> <318499.patch.b0fa99c099f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318523/commits/0ed670a7a3e52409a739f5a89effadaaab83981d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#discussion_r1632296030
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/hyperrogue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
+> @@ -34,6 +34,9 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # Removes hardcoded toolchain for aarch64, allowing successful aarch64 builds.
+>      ./0001-toolchain.patch
+> +    # Avoid leaking the build timestamp
+> +    # https://sourceforge.net/p/refind/code/merge-requests/53/
+> +    ./reproducible.patch
 
-diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
-index 627b2349c8a5..f17e09a7ff4a 100644
---- a/pkgs/games/hyperrogue/default.nix
-+++ b/pkgs/games/hyperrogue/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hyperrogue";
--  version = "13.0i";
-+  version = "13.0o";
- 
-   src = fetchFromGitHub {
-     owner = "zenorogue";
-     repo = "hyperrogue";
-     rev = "v${version}";
--    sha256 = "sha256-jXiZ/+XvDluXvNFmSp4suAFVsQvbHEx6fa4iztu+n6c=";
-+    sha256 = "sha256-a7Ykm+Z7MXfO+eZJjZ+TMuOe6Q+QmjOwcMORI9bZGeM=";
-   };
- 
-   CXXFLAGS = [
+```suggestion
+    ./0002-preserve-dates.patch
+```

@@ -1,15 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.75.2 -> 1.76.0
-Date: Sun, 09 Jun 2024 15:01:55 +0000
-Message-ID: <318044.merged.1717945315@nixpkgs.nixlore.dev>
-In-Reply-To: <318044@nixpkgs.nixlore.dev>
-References: <318044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: add copy_to_tmp_dir to machines helper functions
+Date: Sun, 09 Jun 2024 16:04:30 +0000
+Message-ID: <317806.c2156673982@nixpkgs.nixlore.dev>
+In-Reply-To: <317806@nixpkgs.nixlore.dev>
+References: <317806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318044
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317806#issuecomment-2156673982
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ae70e52bc33a8641b26548aec2418c2ac81329b9.
+Hi @therishidesai,
+
+please help me understand how  it looks like when the `cp foo /tmp/shared/bla` workflow does not work for you.
+
+A working example might look like this:
+
+```shell
+$ cat test.nix 
+let
+  pkgs = import ./. {};
+in
+
+pkgs.testers.nixosTest {
+  name = "test";
+
+  nodes.machine = {};
+
+  testScript = ''
+      machine.wait_for_unit("multi-user.target")
+      machine.succeed("echo hello > /tmp/shared/lol")
+  '';
+}
+
+$ $(nix-build test.nix -A driver)/bin/nixos-test-driver -K
+...
+$ cat /tmp/shared-xchg/lol 
+hello
+```
+
+For the usecase that you described this would suffice, wouldn't it?

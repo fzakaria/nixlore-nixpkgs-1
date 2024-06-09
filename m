@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/meta: Mention --version as a good usecase for installCheckPhase
-Date: Sun, 09 Jun 2024 15:09:13 +0000
-Message-ID: <315616.rc1632320846@nixpkgs.nixlore.dev>
-In-Reply-To: <315616.patch.0aa9043370cc@nixpkgs.nixlore.dev>
-References: <315616@nixpkgs.nixlore.dev> <315616.patch.0aa9043370cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabiew: init at 0.3.4
+Date: Sun, 09 Jun 2024 15:47:11 +0000
+Message-ID: <315711.rc1632327319@nixpkgs.nixlore.dev>
+In-Reply-To: <315711.patch.6179c67369d7@nixpkgs.nixlore.dev>
+References: <315711@nixpkgs.nixlore.dev> <315711.patch.6179c67369d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616#discussion_r1632320846
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315711#discussion_r1632327319
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -125,17 +125,41 @@ $ cd path/to/nixpkgs
+> diff --git a/pkgs/by-name/ta/tabiew/package.nix b/pkgs/by-name/ta/tabiew/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
->  
-> -Prefer `passthru.tests` for tests that are introduced in nixpkgs because:
-> +    echo checking if 'git --version' mentions ${finalAttrs.version}
-> +    $out/bin/git --version | grep ${finalAttrs.version}
+> +      "Lightweight, terminal-based application to view and query delimiter separated value formatted documents, such as CSV and TSV files";
+> +    homepage = "https://github.com/shshemi/tabiew";
+> +    changelog = "https://github.com/shshemi/tabiew/releases/tag/v${version}";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "tw";
+> +    maintainers = with lib.maintainers; [ anas ];
+> +    platforms = with lib.platforms; unix ++ windows;
+> +    broken = stdenv.isDarwin; # needing some apple_sdk packages
 
-It'd be great if this could simply be a hook which would be configured using a similar interface as the tester.
+Compiles fine on `aarch64-darwin` just by removing `broken = stdenv.isDarwin` (?)

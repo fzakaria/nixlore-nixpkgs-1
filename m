@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20240422 -> 20240522
-Date: Sun, 09 Jun 2024 18:46:43 +0000
-Message-ID: <317146.merged.1717958803@nixpkgs.nixlore.dev>
-In-Reply-To: <317146@nixpkgs.nixlore.dev>
-References: <317146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost-build: build correctly with clang (on FreeBSD)
+Date: Sun, 09 Jun 2024 19:25:22 +0000
+Message-ID: <317214.r2106349498@nixpkgs.nixlore.dev>
+In-Reply-To: <317214@nixpkgs.nixlore.dev>
+References: <317214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317146
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317214#pullrequestreview-2106349498
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 593754412bff02f735ba339d7a3afda41ad19bb5.
+Approved.
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

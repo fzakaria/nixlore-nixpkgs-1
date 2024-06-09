@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipset: 7.21 -> 7.22
-Date: Sun, 09 Jun 2024 05:57:42 +0000
-Message-ID: <318444.patch.ab5e512b8d81@nixpkgs.nixlore.dev>
-In-Reply-To: <318444@nixpkgs.nixlore.dev>
-References: <318444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syshud: init at 0-unstable-2024-06-20
+Date: Sun, 09 Jun 2024 05:57:58 +0000
+Message-ID: <318440.rc1632174740@nixpkgs.nixlore.dev>
+In-Reply-To: <318440.r2106073870@nixpkgs.nixlore.dev>
+References: <318440@nixpkgs.nixlore.dev> <318440.r2106073870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318444/commits/ab5e512b8d81fa1766ce9746028658144002b52d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318440#discussion_r1632174740
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ipset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sy/sysvol/package.nix b/pkgs/by-name/sy/sysvol/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    rev = "56d7dcda4b246e71b2c6d29cbb2315bddf446032";
+> +    hash = "sha256-WOcy2R0El1vl57Zimb7Hoh9XYTnH/zJS1n+gcaTU4V8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile \
+> +      --replace-fail 'pkg-config' ''${PKG_CONFIG}
+> +  '';
 
-diff --git a/pkgs/os-specific/linux/ipset/default.nix b/pkgs/os-specific/linux/ipset/default.nix
-index 4b8fadcecf25..7514144945f2 100644
---- a/pkgs/os-specific/linux/ipset/default.nix
-+++ b/pkgs/os-specific/linux/ipset/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ipset";
--  version = "7.21";
-+  version = "7.22";
- 
-   src = fetchurl {
-     url = "https://ipset.netfilter.org/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-4sbOT886yziTyl01yGk1+ArXb8XMrmARhYQt92DgvGk=";
-+    sha256 = "sha256-9qxaR8Pvn0xn/L31Xnkcv+OOsKSqG6rNEmRqFAq6zdk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Replacing `pkg-config` with `${PKG_CONFIG}` is uneeded
+```suggestion
+```

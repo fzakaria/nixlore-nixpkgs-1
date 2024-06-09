@@ -1,13 +1,13 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabiew: init at 0.3.4
-Date: Sun, 09 Jun 2024 16:02:09 +0000
-Message-ID: <315711.rc1632342148@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 16:05:49 +0000
+Message-ID: <315711.rc1632342670@nixpkgs.nixlore.dev>
 In-Reply-To: <315711.rc1632327319@nixpkgs.nixlore.dev>
 References: <315711@nixpkgs.nixlore.dev> <315711.rc1632327319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315711#discussion_r1632342148
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315711#discussion_r1632342670
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = with lib.platforms; unix ++ windows;
 > +    broken = stdenv.isDarwin; # needing some apple_sdk packages
 
-I don't think so, compiles fine on `aarch64-darwin` with this tiny patch:
-
-```
-diff --git a/pkgs/by-name/ta/tabiew/package.nix b/pkgs/by-name/ta/tabiew/package.nix
-index 8051ecb48406..3c562a146666 100644
---- a/pkgs/by-name/ta/tabiew/package.nix
-+++ b/pkgs/by-name/ta/tabiew/package.nix
-@@ -37,6 +37,5 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "tw";
-     maintainers = with lib.maintainers; [ anas ];
-     platforms = with lib.platforms; unix ++ windows;
--    broken = stdenv.isDarwin; # needing some apple_sdk packages
-   };
- }
-```
-
-Tested it on a CSV file too, renders fine in the terminal
+updated, thanks for testing

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcdreforged: init at 2.12.3
-Date: Sun, 09 Jun 2024 07:23:37 +0000
-Message-ID: <312413.merged.1717917817@nixpkgs.nixlore.dev>
-In-Reply-To: <312413@nixpkgs.nixlore.dev>
-References: <312413@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ocrmypdf
+Date: Sun, 09 Jun 2024 16:34:45 +0000
+Message-ID: <312332.c2156690582@nixpkgs.nixlore.dev>
+In-Reply-To: <312332@nixpkgs.nixlore.dev>
+References: <312332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312413
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312332#issuecomment-2156690582
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76261f93f83c1678c74ccb864c901f2e88cf3591.
+Seems to be fixed by #316315. I cannot reproduce the issue

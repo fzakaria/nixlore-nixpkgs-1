@@ -1,19 +1,23 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godot_4: rename package to fit godot3
-Date: Sun, 09 Jun 2024 21:49:53 +0000
-Message-ID: <318609.c2156804612@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jun 2024 21:56:11 +0000
+Message-ID: <318609.c2156806474@nixpkgs.nixlore.dev>
 In-Reply-To: <318609@nixpkgs.nixlore.dev>
 References: <318609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318609#issuecomment-2156804612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318609#issuecomment-2156806474
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I understand `_` separates the package name from the version. If you are removing the `_` this would mean that `4` is part of the package name. And not version. So I'm against this change.
+Next time you decide to change a package name, notify the package maintainers:
 
-What needs to be fixed here is `godot3`.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/godot/4/default.nix#L158
 
-My suggestion is to rename `godot3` to `godot_3`.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/godot/3/default.nix#L164
+
+I only found this PR by chance while browsing nixpkgs PRs.
+
+CC @shiryel @rotaerk @twey

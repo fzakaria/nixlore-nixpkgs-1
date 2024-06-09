@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: init at 0.8.1
-Date: Sun, 09 Jun 2024 10:41:09 +0000
-Message-ID: <318492.c2156437066@nixpkgs.nixlore.dev>
-In-Reply-To: <318492@nixpkgs.nixlore.dev>
-References: <318492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen: change license to gpl3Plus
+Date: Sun, 09 Jun 2024 10:46:27 +0000
+Message-ID: <318501.r2106140031@nixpkgs.nixlore.dev>
+In-Reply-To: <318501@nixpkgs.nixlore.dev>
+References: <318501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318492#issuecomment-2156437066
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318501#pullrequestreview-2106140031
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318492` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+confirmed via preambles: https://git.savannah.gnu.org/cgit/screen.git/tree/src/screen.h?h=v.4.9.1#n14
 
-- md-tui
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

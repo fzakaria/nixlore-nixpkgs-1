@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tkrzw: 1.0.29 -> 1.0.31
-Date: Sun, 09 Jun 2024 08:36:38 +0000
-Message-ID: <318482.patch.b74d6ffda889@nixpkgs.nixlore.dev>
-In-Reply-To: <318482@nixpkgs.nixlore.dev>
-References: <318482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiowaqi: 3.0.1 -> 3.1.0
+Date: Sun, 09 Jun 2024 08:39:26 +0000
+Message-ID: <318480.c2156393342@nixpkgs.nixlore.dev>
+In-Reply-To: <318480@nixpkgs.nixlore.dev>
+References: <318480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318482/commits/b74d6ffda88951b55435fea3db9382d6ef3329dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318480#issuecomment-2156393342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tkrzw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 318480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/tkrzw/default.nix b/pkgs/development/libraries/tkrzw/default.nix
-index 1d57c8164c03..880bf3918811 100644
---- a/pkgs/development/libraries/tkrzw/default.nix
-+++ b/pkgs/development/libraries/tkrzw/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tkrzw";
--  version = "1.0.29";
-+  version = "1.0.31";
-   # TODO: defeat multi-output reference cycles
- 
-   src = fetchurl {
-     url = "https://dbmx.net/tkrzw/pkg/tkrzw-${version}.tar.gz";
--    hash = "sha256-q6q9b8iaGe2KICrDcRvDsHY9kovDqO7upzo2effn95A=";
-+    hash = "sha256-7FdHglIBTHGKRt66WNTGEe5qUcrIyTYPrnuVrUc8l08=";
-   };
- 
-   postPatch = ''
+  5 packages built:
+
+- home-assistant-component-tests.waqi
+- python311Packages.aiowaqi
+- python311Packages.aiowaqi.dist
+- python312Packages.aiowaqi
+- python312Packages.aiowaqi.dist

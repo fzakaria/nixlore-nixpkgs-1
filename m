@@ -1,15 +1,19 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: add upstream patch to fix FreeBSD build
-Date: Sun, 09 Jun 2024 17:00:42 +0000
-Message-ID: <318178.c2156699037@nixpkgs.nixlore.dev>
-In-Reply-To: <318178@nixpkgs.nixlore.dev>
-References: <318178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter322: 3.22.0 -> 3.22.2
+Date: Sun, 09 Jun 2024 17:02:20 +0000
+Message-ID: <318396.r2106316278@nixpkgs.nixlore.dev>
+In-Reply-To: <318396@nixpkgs.nixlore.dev>
+References: <318396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318178#issuecomment-2156699037
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318396#pullrequestreview-2106316278
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed!
+Approved.
+
+LGTM, approved
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

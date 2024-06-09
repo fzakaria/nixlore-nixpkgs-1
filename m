@@ -1,15 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.momepy: init at 0.7.0
-Date: Sun, 09 Jun 2024 07:26:21 +0000
-Message-ID: <318448.merged.1717917981@nixpkgs.nixlore.dev>
-In-Reply-To: <318448@nixpkgs.nixlore.dev>
-References: <318448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python312Packages.stone: enable on python 3.12
+Date: Sun, 09 Jun 2024 07:28:24 +0000
+Message-ID: <318462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318448
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318462
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7772e19149837c2c748ed852eb3a3748a2622fcc.
+Bot-based backport to `release-24.05`, triggered by a label in #315073.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318462
+base-commit: 0e0826ec06d2b3db8e28e280d68179f022b1d160

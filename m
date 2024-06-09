@@ -1,38 +1,27 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pinocchio: explicit dependency on console-bridge
-Date: Sun, 09 Jun 2024 21:17:59 +0000
-Message-ID: <318625.patch.a21129429640@nixpkgs.nixlore.dev>
-In-Reply-To: <318625@nixpkgs.nixlore.dev>
-References: <318625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] box86: init at 0.3.6
+Date: Sun, 09 Jun 2024 21:22:14 +0000
+Message-ID: <318623.rc1632394806@nixpkgs.nixlore.dev>
+In-Reply-To: <318623.patch.6e1b60d17adc@nixpkgs.nixlore.dev>
+References: <318623@nixpkgs.nixlore.dev> <318623.patch.6e1b60d17adc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318625/commits/a21129429640527592d3517dede9750627eed6c2
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318623#discussion_r1632394806
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pinocchio/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/emulators/box86/default.nix b/pkgs/applications/emulators/box86/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  gitUpdater,
+> +  cmake,
+> +  python3,
+> +  withDynarec ? (
+> +    stdenv.hostPlatform.isAarch32
+> +  ),
 
-diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-index 51306577fbe8..8c5e1b6547b3 100644
---- a/pkgs/development/libraries/pinocchio/default.nix
-+++ b/pkgs/development/libraries/pinocchio/default.nix
-@@ -6,6 +6,7 @@
- , eigen
- , example-robot-data
- , collisionSupport ? !stdenv.isDarwin
-+, console-bridge
- , jrl-cmakemodules
- , hpp-fcl
- , urdfdom
-@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   propagatedBuildInputs = [
-+    console-bridge
-     jrl-cmakemodules
-     urdfdom
-   ] ++ lib.optionals (!pythonSupport) [
+This was made by the formatter?

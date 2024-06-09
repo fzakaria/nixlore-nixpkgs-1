@@ -1,21 +1,32 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
-Date: Sun, 09 Jun 2024 22:53:05 +0000
-Message-ID: <318552.c2156824811@nixpkgs.nixlore.dev>
-In-Reply-To: <318552@nixpkgs.nixlore.dev>
-References: <318552@nixpkgs.nixlore.dev>
+Subject: Re: Laptop enters suspend even when in use
+Date: Sun, 09 Jun 2024 22:58:54 +0000
+Message-ID: <318397.c2156834210@nixpkgs.nixlore.dev>
+In-Reply-To: <318397@nixpkgs.nixlore.dev>
+References: <318397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2156824811
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318397#issuecomment-2156834210
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev The official websites points to a different repo (?):
+The same started happening here as well a few days ago on unstable - displays turn off after 60 secs, even when watching a movie.
+The only thing to prevent this is to wiggle the mouse or press keys on the keyboard.
 
-https://github.com/skyjake/Doomsday-Engine
+There were no changes to any power management/screensaver settings here, neither in my NixOS configuration, nor interactively in my Plasma 6.0.5 session.
 
-See **Git Repositories** here: https://dengine.net/source
+Still trying to figure out where this is coming from.
 
-Also FYI,  on the GitHub repo, `2.3.1` is a quite old tag (2021), and there are more recent commits that are not part of any release (5 months ago).
+From my journal…
+When the displays go black:
+```
+Jun 10 01:04:20 moria org_kde_powerdevil[2596]: org.kde.powerdevil: Unsatisfied policies, the action has been aborted
+```
+When I wiggle the mouse:
+```
+Jun 10 01:04:33 moria org_kde_powerdevil[2596]: org.kde.powerdevil: Unsatisfied policies, the action has been aborted
+```
+
+I don't really believe KDE Powerdevil is the culprit here (since also the KDE Plasma Screenlocker doesn't kick in, which is usually the case when the displays turn off), but just reacts to events by another component.

@@ -1,47 +1,72 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pycycling: init at 0.4.0
-Date: Sun, 09 Jun 2024 04:13:56 +0000
-Message-ID: <318418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pycycling: init at 0.4.0
+Date: Sun, 09 Jun 2024 04:13:57 +0000
+Message-ID: <318418.patch.080f0ef9b2a6@nixpkgs.nixlore.dev>
+In-Reply-To: <318418@nixpkgs.nixlore.dev>
+References: <318418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318418/commits/080f0ef9b2a681d1eb6c4149bed613dd50f77254
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pycycling/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycycling/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318418
-base-commit: 7bc2869094ce99fe7531e82fa9353fe646808990
+diff --git a/pkgs/development/python-modules/pycycling/default.nix b/pkgs/development/python-modules/pycycling/default.nix
+new file mode 100644
+index 000000000000..6f277cffc8ff
+--- /dev/null
++++ b/pkgs/development/python-modules/pycycling/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  bleak,
++}:
++
++buildPythonPackage rec {
++  pname = "pycycling";
++  version = "0.4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-yi3ZcyhhOtHp46MK0R15/dic+b1oYjy4tFVRH3ssbE8=";
++  };
++
++  build-system = [ setuptools ];
++
++  propagatedBuildInputs = [
++    bleak
++  ];
++
++  pythonImportsCheck = [ pname ];
++
++  meta = with lib; {
++    description = "Package for interacting with Bluetooth Low Energy (BLE) compatible bike trainers, power meters, radars and heart rate monitors";
++    homepage = "https://github.com/zacharyedwardbull/pycycling";
++    changelog = "https://github.com/zacharyedwardbull/pycycling/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ viraptor ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9b5175c1417e..7053d662852f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9977,6 +9977,8 @@ self: super: with self; {
+ 
+   pycrdt-websocket = callPackage ../development/python-modules/pycrdt-websocket { };
+ 
++  pycycling = callPackage ../development/python-modules/pycycling { };
++
+   pyfibaro = callPackage ../development/python-modules/pyfibaro { };
+ 
+   pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };

@@ -1,60 +1,24 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pyorthanc: refactor
-Date: Mon, 10 Jun 2024 03:40:18 +0000
-Message-ID: <318681.patch.a7769ad48247@nixpkgs.nixlore.dev>
-In-Reply-To: <318681@nixpkgs.nixlore.dev>
-References: <318681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
+Date: Mon, 10 Jun 2024 03:41:52 +0000
+Message-ID: <318604.rc1632535944@nixpkgs.nixlore.dev>
+In-Reply-To: <318604.rc1632496080@nixpkgs.nixlore.dev>
+References: <318604@nixpkgs.nixlore.dev> <318604.rc1632496080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318681/commits/a7769ad48247dc6989dc23307fb31bd470c377b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#discussion_r1632535944
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pyorthanc/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2013,6 +2023,16 @@ let
+>        '';
+>      };
+>  
+> +    ipv6PREF64Prefixes = mkOption {
+> +      default = [];
+> +      example = [ { Prefix = "64:ffb9::/96"; } ];
 
-diff --git a/pkgs/development/python-modules/pyorthanc/default.nix b/pkgs/development/python-modules/pyorthanc/default.nix
-index 70776e72ab82..a65d8d6b983b 100644
---- a/pkgs/development/python-modules/pyorthanc/default.nix
-+++ b/pkgs/development/python-modules/pyorthanc/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
--  pythonRelaxDepsHook,
-   poetry-core,
-   httpx,
-   pydicom,
-@@ -14,7 +13,7 @@ buildPythonPackage rec {
-   version = "1.18.0";
-   disabled = pythonOlder "3.8";
- 
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gacou54";
-@@ -23,18 +22,13 @@ buildPythonPackage rec {
-     hash = "sha256-ObZjTiEB4a7ForsugzKZDdIsTEWOX1zbv53ZJ4AllHE=";
-   };
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     httpx
-     pydicom
-   ];
- 
--  pythonRelaxDeps = [ "httpx" ];
--
-   doCheck = false; # requires orthanc server (not in Nixpkgs)
- 
-   pythonImportsCheck = [ "pyorthanc" ];
+Thanks!

@@ -1,39 +1,51 @@
 From: "Patrick Hobusch" <patrick@hobusch.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.tinytuya: 1.13.2 -> 1.14.0
-Date: Mon, 10 Jun 2024 11:47:27 +0000
-Message-ID: <318773.patch.3170e6333e81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.tuya_local: 2024.5.2 -> 2024.6.0
+Date: Mon, 10 Jun 2024 11:47:28 +0000
+Message-ID: <318773.patch.e5adfbe3f75a@nixpkgs.nixlore.dev>
 In-Reply-To: <318773@nixpkgs.nixlore.dev>
 References: <318773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318773/commits/3170e6333e811016ee139b8ba1d058b836579866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318773/commits/e5adfbe3f75a926d177fa1ab7ac32a1a973cf5ba
 X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tinytuya/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-components/tuya_local/default.nix           | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
-index c2d4889077ac..cb9b37a01a84 100644
---- a/pkgs/development/python-modules/tinytuya/default.nix
-+++ b/pkgs/development/python-modules/tinytuya/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/default.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/default.nix
+index 910dcca051cc..7d72209c57b0 100644
+--- a/pkgs/servers/home-assistant/custom-components/tuya_local/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/tuya_local/default.nix
+@@ -4,21 +4,25 @@
  
- buildPythonPackage rec {
-   pname = "tinytuya";
--  version = "1.13.2";
-+  version = "1.14.0";
-   pyproject = true;
+ # dependencies
+ , tinytuya
++, tuya-device-sharing-sdk
+ }:
+ 
+ buildHomeAssistantComponent rec {
+   owner = "make-all";
+   domain = "tuya_local";
+-  version = "2024.5.2";
++  version = "2024.6.0";
  
    src = fetchFromGitHub {
-     owner = "jasonacox";
-     repo = "tinytuya";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-44x5P+Ej/d6B5n53iDuLDBzkeZZvArpcgzXLJBcIJe0=";
-+    hash = "sha256-ytM7S0V/hDOCb3RyzAXZEd2zV/sMVQPrah/2zRACMsQ=";
+     inherit owner;
+     repo = "tuya-local";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-If5SLLizagolXF5Y43UQK5IZ9oB1lQJVjTorgmtRXtg=";
++    hash = "sha256-OLR/KFoXKqL7r7S97VpyoVHdbLfOyWU50aK6c0QhqyE=";
    };
  
-   build-system = [ setuptools ];
+-  dependencies = [ tinytuya ];
++  dependencies = [
++    tinytuya
++    tuya-device-sharing-sdk
++  ];
+ 
+   meta = with lib; {
+     description = "Local support for Tuya devices in Home Assistant";

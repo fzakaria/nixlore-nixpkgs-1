@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.14.1 -> 1.15.2
-Date: Sun, 09 Jun 2024 16:12:29 +0000
-Message-ID: <317540.c2156683080@nixpkgs.nixlore.dev>
-In-Reply-To: <317540@nixpkgs.nixlore.dev>
-References: <317540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.49.0 -> 4.50.1
+Date: Mon, 10 Jun 2024 02:18:52 +0000
+Message-ID: <317401.r2106508876@nixpkgs.nixlore.dev>
+In-Reply-To: <317401@nixpkgs.nixlore.dev>
+References: <317401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317540#issuecomment-2156683080
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317401#pullrequestreview-2106508876
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-317540-to-release-24.05 origin/release-24.05
-cd .worktree/backport-317540-to-release-24.05
-git switch --create backport-317540-to-release-24.05
-git cherry-pick -x 1a13c7e473561881223b8ac59c79d282da35d307
-```
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>

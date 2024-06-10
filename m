@@ -1,47 +1,39 @@
-From: "qubitnano" <shane.longshore@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] add libGL
-Date: Mon, 10 Jun 2024 10:26:01 +0000
-Message-ID: <318756.patch.715cd5afa0b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] dotconf: 1.3 -> 1.4.1
+Date: Mon, 10 Jun 2024 10:26:02 +0000
+Message-ID: <318756.patch.648074ab4a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/715cd5afa0b5de2d28f8afd3b05fe38436d6e629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/648074ab4a2ade76c17e22de7c92ee26349ed0c2
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffa6079cb03df796478e4e7030d3af5368ae781f)
+(cherry picked from commit 5bc4581f35b7e27025ef8d6aba534d623a34a591)
 ---
- pkgs/games/clonehero/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/dotconf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/clonehero/default.nix b/pkgs/games/clonehero/default.nix
-index 0f7ae45a6683..daebe74e30b4 100644
---- a/pkgs/games/clonehero/default.nix
-+++ b/pkgs/games/clonehero/default.nix
-@@ -6,6 +6,7 @@
- , zlib
- , alsa-lib
- , dbus
-+, libGL
- , libXcursor
- , libXext
- , libXi
-@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/dotconf/default.nix b/pkgs/development/libraries/dotconf/default.nix
+index fed050f64b6e..27aee8e92cd7 100644
+--- a/pkgs/development/libraries/dotconf/default.nix
++++ b/pkgs/development/libraries/dotconf/default.nix
+@@ -2,13 +2,13 @@
  
-     # Run-time libraries (loaded with dlopen)
-     dbus
-+    libGL
-     libXcursor
-     libXext
-     libXi
-@@ -92,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
-     patchelf \
-       --add-needed libasound.so.2 \
-       --add-needed libdbus-1.so.3 \
-+      --add-needed libGL.so.1 \
-       --add-needed libpthread.so.0 \
-       --add-needed libudev.so.1 \
-       --add-needed libvulkan.so.1 \
+ stdenv.mkDerivation rec {
+   pname = "dotconf";
+-  version = "1.3";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "williamh";
+     repo = "dotconf";
+     rev = "v${version}";
+-    sha256 = "1sc95hw5k2xagpafny0v35filmcn05k1ds5ghkldfpf6xw4hakp7";
++    sha256 = "sha256-6Du26Ffz08DLGg6uIiPi8Sgjf691MM2kn0qXe3oFeTw=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];

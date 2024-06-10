@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] goda: 0.5.8 -> 0.5.9
-Date: Mon, 10 Jun 2024 17:41:16 +0000
-Message-ID: <318860.patch.39260405b7e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] sonarr: add missing zlib dependency
+Date: Mon, 10 Jun 2024 17:41:17 +0000
+Message-ID: <318860.patch.b640d881b33d@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/39260405b7e4ae30d55416b5ad84e282e88c8414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/b640d881b33ddcc02b1e500b3244d15183fe0070
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/goda/default.nix | 4 ++--
+ pkgs/servers/sonarr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/goda/default.nix b/pkgs/development/tools/goda/default.nix
-index df8de49277cf..ff8b0cecbc90 100644
---- a/pkgs/development/tools/goda/default.nix
-+++ b/pkgs/development/tools/goda/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+index 9b2b11ddf1c0..b2ea1080c30b 100644
+--- a/pkgs/servers/sonarr/default.nix
++++ b/pkgs/servers/sonarr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, dotnet-runtime, icu, ffmpeg, openssl, sqlite, curl, makeWrapper, nixosTests }:
++{ lib, stdenv, fetchurl, dotnet-runtime, icu, ffmpeg, openssl, sqlite, curl, makeWrapper, nixosTests, zlib }:
  
- buildGoModule rec {
-   pname = "goda";
--  version = "0.5.8";
-+  version = "0.5.9";
+ let
+   os = if stdenv.isDarwin then "osx" else "linux";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     makeWrapper "${dotnet-runtime}/bin/dotnet" $out/bin/NzbDrone \
+       --add-flags "$out/share/sonarr-${version}/Sonarr.dll" \
+       --prefix PATH : ${lib.makeBinPath [ ffmpeg ]} \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ curl sqlite openssl icu ]}
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ curl sqlite openssl icu zlib ]}
  
-   src = fetchFromGitHub {
-     owner = "loov";
-     repo = "goda";
-     rev = "v${version}";
--    hash = "sha256-WmOe3MfFWUnFSuwntHUjN+NeeT7TdxfBOgciviYZC0Y=";
-+    hash = "sha256-tkGIo4FWIFFMtp4rP0GJaF7B6lrmtjaAVx45G4wAPQg=";
-   };
- 
-   vendorHash = "sha256-FYjlOYB0L4l6gF8hYtJroV1qMQD0ZmKWXBarjyConRs=";
+     runHook postInstall
+   '';

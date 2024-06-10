@@ -1,49 +1,98 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librarian-puppet-go: remove
-Date: Mon, 10 Jun 2024 13:07:34 +0000
-Message-ID: <318787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librarian-puppet-go: remove
+Date: Mon, 10 Jun 2024 13:07:35 +0000
+Message-ID: <318787.patch.02f2cccf6200@nixpkgs.nixlore.dev>
+In-Reply-To: <318787@nixpkgs.nixlore.dev>
+References: <318787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318787/commits/02f2cccf6200fded3199d7a92f1d60bc1e9bba73
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package is not maintained upstream and GH code search doesn't yield any uses of it, so schedule it for removal.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/librarian-puppet-go/default.nix     | 26 -------------------
+ .../tools/librarian-puppet-go/deps.nix        | 12 ---------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/tools/librarian-puppet-go/default.nix
+ delete mode 100644 pkgs/development/tools/librarian-puppet-go/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318787
-base-commit: 9b10df40920f059a82a73f0b46d92c65e8939940
+diff --git a/pkgs/development/tools/librarian-puppet-go/default.nix b/pkgs/development/tools/librarian-puppet-go/default.nix
+deleted file mode 100644
+index 303f6ce2ebaf..000000000000
+--- a/pkgs/development/tools/librarian-puppet-go/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, fetchFromGitHub, buildGoPackage }:
+-
+-buildGoPackage rec {
+-  pname = "librarian-puppet-go";
+-  version = "0.3.10";
+-
+-  goPackagePath = "github.com/tmtk75/librarian-puppet-go";
+-
+-  src = fetchFromGitHub {
+-    owner = "tmtk75";
+-    repo = "librarian-puppet-go";
+-    rev = "v${version}";
+-    sha256 = "sha256-IEhqyowyLTXDEhg4nkix1N45S0+k+RngMP6TsaZQ4mI=";
+-  };
+-
+-  goDeps = ./deps.nix;
+-
+-  meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "librarian-puppet implementation in go";
+-    mainProgram = "librarian-puppet-go";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ womfoo ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/development/tools/librarian-puppet-go/deps.nix b/pkgs/development/tools/librarian-puppet-go/deps.nix
+deleted file mode 100644
+index e5729707d8ab..000000000000
+--- a/pkgs/development/tools/librarian-puppet-go/deps.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/jawher/mow.cli";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/jawher/mow.cli";
+-      rev = "3ff64ca21987cfa628bd8d1865162b7ccd6107d7";
+-      sha256 = "0vws79q4x3c9kjdsin3vw5200sinkxag3bfa0n9k69svsb222bij";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cbb5d593f1ae..27ada3ceeafc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -662,6 +662,7 @@ mapAliases ({
+   libmongo-client = throw "'libmongo-client' has been removed, upstream gone"; # Added 2023-06-22
+   libpulseaudio-vanilla = libpulseaudio; # Added 2022-04-20
+   libquotient = libsForQt5.libquotient; # Added 2023-11-11
++  librarian-puppet-go = throw "'librarian-puppet-go' has been removed, as it's upstream is unmaintained"; # Added 2024-06-10
+   libraw_unstable = throw "'libraw_unstable' has been removed, please use libraw"; # Added 2023-01-30
+   librdf = lrdf; # Added 2020-03-22
+   libressl_3_5 = throw "'libressl_3_5' has reached end-of-life "; # Added 2023-05-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 169e0f6bc72c..bb15f938b189 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18467,8 +18467,6 @@ with pkgs;
+ 
+   libcxx = llvmPackages.libcxx;
+ 
+-  librarian-puppet-go = callPackage ../development/tools/librarian-puppet-go { };
+-
+   libgcc = stdenv.cc.cc.libgcc or null;
+ 
+   # This is for e.g. LLVM libraries on linux.

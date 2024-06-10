@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prometheus-fastly-exporter: unwrap execstart
-Date: Mon, 10 Jun 2024 01:00:02 +0000
-Message-ID: <318659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prometheus-fastly-exporter: unwrap execstart
+Date: Mon, 10 Jun 2024 01:00:03 +0000
+Message-ID: <318659.patch.10143bc49738@nixpkgs.nixlore.dev>
+In-Reply-To: <318659@nixpkgs.nixlore.dev>
+References: <318659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318659/commits/10143bc4973859e750f8dda581d97cf86b35de61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 It was only ever used to pass the FASTLY_API_TOKEN, but Environment= can
 do that with the %d formatter.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../prometheus/exporters/fastly.nix           | 41 +++++++++++--------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318659
-base-commit: cd7ec2419a9a98e9119d64f5b0cbaa069e53c298
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
+index 097ea3959478..e470ebe2eb59 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
+@@ -1,17 +1,20 @@
+-{ config
+-, lib
+-, pkgs
+-, options
+-, ...
++{
++  config,
++  lib,
++  pkgs,
++  utils,
++  ...
+ }:
+ 
+ let
+   inherit (lib)
+-    escapeShellArgs
++    getExe
+     mkOption
+     optionals
+     types
+-  ;
++    ;
++
++  inherit (utils) escapeSystemdExecArgs;
+ 
+   cfg = config.services.prometheus.exporters.fastly;
+ in
+@@ -39,17 +42,19 @@ in
+   serviceOpts = {
+     serviceConfig = {
+       LoadCredential = "fastly-api-token:${cfg.tokenPath}";
++      Environment = [ "FASTLY_API_TOKEN=%d/fastly-api-token" ];
++      ExecStart = escapeSystemdExecArgs (
++        [
++          (getExe pkgs.prometheus-fastly-exporter)
++          "-listen"
++          "${cfg.listenAddress}:${toString cfg.port}"
++        ]
++        ++ optionals (cfg.configFile != null) [
++          "--config-file"
++          cfg.configFile
++        ]
++        ++ cfg.extraFlags
++      );
+     };
+-    script = let
+-      call = escapeShellArgs ([
+-        "${pkgs.prometheus-fastly-exporter}/bin/fastly-exporter"
+-        "-listen" "${cfg.listenAddress}:${toString cfg.port}"
+-      ] ++ optionals (cfg.configFile != null) [
+-        "--config-file" cfg.configFile
+-      ] ++ cfg.extraFlags);
+-    in ''
+-      export FASTLY_API_TOKEN="$(cat $CREDENTIALS_DIRECTORY/fastly-api-token)"
+-      ${call}
+-    '';
+   };
+ }

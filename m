@@ -1,63 +1,50 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add extraConfigPre option to prepend settings in PulseAudio module
-Date: Mon, 10 Jun 2024 11:27:39 +0000
-Message-ID: <318771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules/config/pulseaudio: add extraConfigPre to prepend settings
+Date: Mon, 10 Jun 2024 11:27:40 +0000
+Message-ID: <318771.patch.3e521d5e81d5@nixpkgs.nixlore.dev>
+In-Reply-To: <318771@nixpkgs.nixlore.dev>
+References: <318771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318771/commits/3e521d5e81d5d2413ee5dc142b51b826a1c2ca7f
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The PulseAudio module first includes the default config that comes from compiled package and then applies user defined settings from `extraConfig`.
-
-Unfortunately since the compiled package default config loads most modules, and arguments cannot be changed in a module once the module is loaded, there's not a whole lot you can do with settings that come after.
-
-Hence this patch adds the `extraConfigPre` option to _prepend_ settings so you can load modules with the arguments you wish before the default file does so.
-
-For instance, you might want to use
-```nix
-    pulseaudio = {
-      enable  = true;
-      package = pkgs.pulseaudioFull;
-      extraConfigPre = ''
-        load-module module-card-restore restore_bluetooth_profile=true
-      '';
-    };
-```
-restore_bluetooth_profile means if you had set your bluetooth headset in "phone" mode (low quality, low delay, microphone on), pulseaudio won't set it back to A2DP (high quality, high delay, no microphone) every time you switch it off and on.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/audio/pulseaudio.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318771
-base-commit: 33720598d09c884b0578e19603f29b39b3848c2c
+diff --git a/nixos/modules/services/audio/pulseaudio.nix b/nixos/modules/services/audio/pulseaudio.nix
+index 604c486b91b4..3d84d1afec74 100644
+--- a/nixos/modules/services/audio/pulseaudio.nix
++++ b/nixos/modules/services/audio/pulseaudio.nix
+@@ -41,6 +41,7 @@ let
+     pkgs.writeTextFile {
+       name = "default.pa";
+       text = ''
++        ${cfg.extraConfigPre}
+         .include ${cfg.configFile}
+         ${addModuleIf cfg.zeroconf.publish.enable "module-zeroconf-publish"}
+         ${addModuleIf cfg.zeroconf.discovery.enable "module-zeroconf-discover"}
+@@ -139,6 +140,19 @@ in
+         '';
+       };
+ 
++      extraConfigPre = lib.mkOption {
++        type = lib.types.lines;
++        default = "";
++        description = ''
++          Literal string to prepend to `configFile`
++          and the config file generated by the pulseaudio module.
++
++          Use this instead of `extraConfig` when you wish to alter module
++          arguments which cannot be done once the main config file has been
++          loaded.
++        '';
++      };
++
+       extraConfig = lib.mkOption {
+         type = lib.types.lines;
+         default = "";

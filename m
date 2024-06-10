@@ -1,15 +1,46 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] Merge pull request #313491 from NixOS/backport-313401-to-release-23.11
-Date: Mon, 10 Jun 2024 10:26:35 +0000
-Message-ID: <318756.patch.3ff0d23aaaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] ungoogled-chromium: 125.0.6422.60-1 -> 125.0.6422.76-1
+Date: Mon, 10 Jun 2024 10:26:36 +0000
+Message-ID: <318756.patch.ff6a771d9860@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/3ff0d23aaaaf3b1684b461a18ef56f705c567b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/ff6a771d9860a8e5c1c4b00d9afd6721b362447c
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3ff0d23aaaaf3b1684b461a18ef56f705c567b1b is a merge and has no patch of its own.]
+https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_21.html
+
+This update includes 6 security fixes.
+
+CVEs:
+CVE-2024-5157 CVE-2024-5158 CVE-2024-5159 CVE-2024-5160
+
+(cherry picked from commit c24ddc2c7c4bca5c02d60b6f76d3b18bfac26d80)
+---
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index db658cdda73a..a03832848782 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -27,11 +27,11 @@
+         version = "2024-04-10";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-I3RQBa4LLuOdZQFKHIqePj9Ozw61dsuAOctqN1abij0=";
+-        rev = "125.0.6422.60-1";
++        hash = "sha256-bGc8hQnuiGot0kThSAi4AFAwmvrNPs1bR7oZx2XoAGo=";
++        rev = "125.0.6422.76-1";
+       };
+     };
+-    hash = "sha256-ewX7oRna7IYCXhAe98HS5HbS1psIEAguhZJ1ymK+dPE=";
+-    version = "125.0.6422.60";
++    hash = "sha256-m7WeRloS6tGH2AwhkNicpqThUQmS+9w2xFS2dbmu1vw=";
++    version = "125.0.6422.76";
+   };
+ }

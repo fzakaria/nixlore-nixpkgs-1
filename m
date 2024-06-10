@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
-Date: Mon, 10 Jun 2024 10:38:52 +0000
-Message-ID: <318306.rc1633032826@nixpkgs.nixlore.dev>
-In-Reply-To: <318306.rc1632925838@nixpkgs.nixlore.dev>
-References: <318306@nixpkgs.nixlore.dev> <318306.rc1632925838@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 10:39:02 +0000
+Message-ID: <318306.rc1633032983@nixpkgs.nixlore.dev>
+In-Reply-To: <318306.rc1632925509@nixpkgs.nixlore.dev>
+References: <318306@nixpkgs.nixlore.dev> <318306.rc1632925509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#discussion_r1633032826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#discussion_r1633032983
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/grafana-alloy.nix b/nixos/tests/grafana-alloy.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/nixos/modules/services/monitoring/grafana-alloy.nix b/nixos/modules/services/monitoring/grafana-alloy.nix
+> @@ -0,0 +1,80 @@
 > [...]
+> +        See <https://grafana.com/docs/alloy/latest/reference/cli/run/>
+> +      '';
 > +    };
+> +  };
 > +
-> +    inherit nodes;
 > +
-> +    testScript = ''
-> +      start_all()
-> +
-> +      machine.wait_for_unit("grafana-alloy.service")
+> +  config = mkIf cfg.enable {
+> +    systemd.services.grafana-alloy = {
 
 done

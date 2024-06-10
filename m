@@ -1,23 +1,15 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
-Date: Mon, 10 Jun 2024 15:15:37 +0000
-Message-ID: <315143.r2108095791@nixpkgs.nixlore.dev>
-In-Reply-To: <315143@nixpkgs.nixlore.dev>
-References: <315143@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cmake-lint
+Date: Mon, 10 Jun 2024 15:18:15 +0000
+Message-ID: <315133.closed.1718032695@nixpkgs.nixlore.dev>
+In-Reply-To: <315133@nixpkgs.nixlore.dev>
+References: <315133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#pullrequestreview-2108095791
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315133
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 315143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- catppuccin-gtk
-
-Reviewed-by: dixslyf <dixslyf@users.noreply.github.com>
+Closed.

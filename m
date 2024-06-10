@@ -1,17 +1,15 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: fix espanso options
-Date: Mon, 10 Jun 2024 19:29:01 +0000
-Message-ID: <316519.c2159135486@nixpkgs.nixlore.dev>
-In-Reply-To: <316519@nixpkgs.nixlore.dev>
-References: <316519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-05-31
+Date: Mon, 10 Jun 2024 20:21:52 +0000
+Message-ID: <316075.c2159215424@nixpkgs.nixlore.dev>
+In-Reply-To: <316075@nixpkgs.nixlore.dev>
+References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316519#issuecomment-2159135486
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075#issuecomment-2159215424
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was recently added to help maintain pkgs.espanso -- I'd be happy to help maintain the module as well.
-
-If you would like to help maintain the module, feel free to add yourself as a maintainer! I'm not a maintainer of it, just made these PRs so I could use it on Wayland.
+@vcunat would it be OK to push to `staging-next` a `python3.pkgs.matplotlib` version bump? It will trigger ~6700 rebuilds according to the ofborg evaluation at https://github.com/NixOS/nixpkgs/pull/316041 .

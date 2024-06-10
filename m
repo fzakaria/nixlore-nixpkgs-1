@@ -1,64 +1,39 @@
-From: "Kyungrok Chung" <acadx0@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Mon, 10 Jun 2024 17:39:59 +0000
-Message-ID: <318860.patch.81a58be20b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python311Packages.itemadapter: 0.8.0 -> 0.9.0
+Date: Mon, 10 Jun 2024 17:40:00 +0000
+Message-ID: <318860.patch.31bf40d20a92@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/81a58be20b4634615d17df3466ba65714a24d626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/31bf40d20a92bc470126d3195e8d70be540cf67c
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/tailscale.nix | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/itemadapter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index a79e47d8491b..a690dc610e82 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -61,12 +61,21 @@ in {
-     };
+diff --git a/pkgs/development/python-modules/itemadapter/default.nix b/pkgs/development/python-modules/itemadapter/default.nix
+index 0a93eda903d6..0bca1d692bb7 100644
+--- a/pkgs/development/python-modules/itemadapter/default.nix
++++ b/pkgs/development/python-modules/itemadapter/default.nix
+@@ -6,14 +6,14 @@
  
-     extraUpFlags = mkOption {
--      description = "Extra flags to pass to {command}`tailscale up`.";
-+      description = ''
-+        Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
-+      '';
-       type = types.listOf types.str;
-       default = [];
-       example = ["--ssh"];
-     };
+ buildPythonPackage rec {
+   pname = "itemadapter";
+-  version = "0.8.0";
++  version = "0.9.0";
+   format = "setuptools";
  
-+    extraSetFlags = mkOption {
-+      description = "Extra flags to pass to {command}`tailscale set`.";
-+      type = types.listOf types.str;
-+      default = [];
-+      example = ["--advertise-exit-node"];
-+    };
-+
-     extraDaemonFlags = mkOption {
-       description = "Extra flags to pass to {command}`tailscaled`.";
-       type = types.listOf types.str;
-@@ -120,6 +129,18 @@ in {
-       '';
-     };
+   disabled = pythonOlder "3.7";
  
-+    systemd.services.tailscaled-set = mkIf (cfg.extraSetFlags != []) {
-+      after = ["tailscaled.service"];
-+      wants = ["tailscaled.service"];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+      };
-+      script = ''
-+        ${cfg.package}/bin/tailscale set ${escapeShellArgs cfg.extraSetFlags}
-+      '';
-+    };
-+
-     boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-       "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
-       "net.ipv6.conf.all.forwarding" = mkOverride 97 true;
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-d3WEhfsKwQcw1LExNj431ly42yRQv+x6V8PzJx9KSKk=";
++    hash = "sha256-5PlYpra29YMfogc3MBADGgvX7QQp3dCbUZecARR1yv0=";
+   };
+ 
+   # Infinite recursion with Scrapy

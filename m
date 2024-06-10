@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: handle $sourceRoot that starts with dash
-Date: Sun, 09 Jun 2024 23:20:27 +0000
-Message-ID: <317106.r2106395514@nixpkgs.nixlore.dev>
-In-Reply-To: <317106@nixpkgs.nixlore.dev>
-References: <317106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ydotool: Make group configurable
+Date: Mon, 10 Jun 2024 04:56:15 +0000
+Message-ID: <317138.c2157268119@nixpkgs.nixlore.dev>
+In-Reply-To: <317138@nixpkgs.nixlore.dev>
+References: <317138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317106#pullrequestreview-2106395514
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138#issuecomment-2157268119
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me. Couple of in-no-way-blocking suggestions for line wrapping in comments.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@OPNA2608 @quantenzitrone How's this?

@@ -1,25 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: build with RTS -A64M options
-Date: Mon, 10 Jun 2024 06:47:45 +0000
-Message-ID: <317251.rc1632664171@nixpkgs.nixlore.dev>
-In-Reply-To: <317251.rc1632358443@nixpkgs.nixlore.dev>
-References: <317251@nixpkgs.nixlore.dev> <317251.rc1632358443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-deluge-exporter: init at 2.4.0-unstable-2024-06-02
+Date: Mon, 10 Jun 2024 07:16:22 +0000
+Message-ID: <317107.c2157518575@nixpkgs.nixlore.dev>
+In-Reply-To: <317107@nixpkgs.nixlore.dev>
+References: <317107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#discussion_r1632664171
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317107#issuecomment-2157518575
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -256,8 +256,9 @@ let
->      "--package-db=$packageConfDir"
->      (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/${ghcLibdir}/${pname}-${version}")
->      (optionalString (enableSharedExecutables && stdenv.isDarwin) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
-> -    (optionalString enableParallelBuilding "--ghc-options=${parallelBuildingFlags}")
-> -    (optionalString useCpphs "--with-cpphs=${cpphs}/bin/cpphs --ghc-options=-cpp --ghc-options=-pgmP${cpphs}/bin/cpphs --ghc-options=-optP--cpp")
-> +    (optionalString enableParallelBuilding "--ghc-option=-j$NIX_BUILD_CORES")
-> +    (optionalString (enableParallelBuilding && stdenv.isLinux) (makeGhcOptions [ "+RTS" "-A64M" "-RTS" ]))
-
-Removed the `isLinux` condition here entirely.
+@ofborg test prometheus-exporters.deluge

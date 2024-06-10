@@ -1,124 +1,108 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/taskchampion-sync-server: init
-Date: Mon, 10 Jun 2024 19:24:47 +0000
-Message-ID: <318892.patch.ecf4caea3f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixosTests.taskchampion-sync-server: init
+Date: Mon, 10 Jun 2024 19:24:48 +0000
+Message-ID: <318892.patch.2c40948c7316@nixpkgs.nixlore.dev>
 In-Reply-To: <318892@nixpkgs.nixlore.dev>
 References: <318892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892/commits/ecf4caea3f1d98d8d471863b7753da81f1a59175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892/commits/2c40948c7316d624ea3eb40574432dbfe9ab1ec2
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Mohamed Laradji <mlaradji@proton.me>
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../misc/taskchampion-sync-server.nix         | 85 +++++++++++++++++++
- 2 files changed, 86 insertions(+)
- create mode 100644 nixos/modules/services/misc/taskchampion-sync-server.nix
+ nixos/tests/all-tests.nix                |  1 +
+ nixos/tests/taskchampion-sync-server.nix | 48 ++++++++++++++++++++++++
+ pkgs/by-name/ta/taskwarrior3/package.nix |  3 ++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 nixos/tests/taskchampion-sync-server.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 28a58249e798..cc00ea35b819 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -844,6 +844,7 @@
-   ./services/misc/tabby.nix
-   ./services/misc/tandoor-recipes.nix
-   ./services/misc/taskserver
-+  ./services/misc/taskchampion-sync-server.nix
-   ./services/misc/tautulli.nix
-   ./services/misc/tiddlywiki.nix
-   ./services/misc/tp-auto-kbbl.nix
-diff --git a/nixos/modules/services/misc/taskchampion-sync-server.nix b/nixos/modules/services/misc/taskchampion-sync-server.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 12f8954c4040..1b2f1e1530ec 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -993,6 +993,7 @@ in {
+   tandoor-recipes-script-name = handleTest ./tandoor-recipes-script-name.nix {};
+   tang = handleTest ./tang.nix {};
+   taskserver = handleTest ./taskserver.nix {};
++  taskchampion-sync-server = handleTest ./taskchampion-sync-server.nix {};
+   tayga = handleTest ./tayga.nix {};
+   technitium-dns-server = handleTest ./technitium-dns-server.nix {};
+   teeworlds = handleTest ./teeworlds.nix {};
+diff --git a/nixos/tests/taskchampion-sync-server.nix b/nixos/tests/taskchampion-sync-server.nix
 new file mode 100644
-index 000000000000..04037dee576b
+index 000000000000..42dfb0cbeca3
 --- /dev/null
-+++ b/nixos/modules/services/misc/taskchampion-sync-server.nix
-@@ -0,0 +1,85 @@
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  inherit (lib) types;
-+  cfg = config.services.taskchampion-sync-server;
-+in
-+{
-+  options.services.taskchampion-sync-server = {
-+    enable = lib.mkEnableOption "TaskChampion Sync Server for Taskwarrior 3";
-+    package = lib.mkPackageOption pkgs "taskchampion-sync-server" { };
-+    user = lib.mkOption {
-+      description = "Unix User to run the server under";
-+      type = types.str;
-+      default = "taskchampion";
-+    };
-+    group = lib.mkOption {
-+      description = "Unix Group to run the server under";
-+      type = types.str;
-+      default = "taskchampion";
-+    };
-+    port = lib.mkOption {
-+      description = "Port on which to serve";
-+      type = types.port;
-+      default = 10222;
-+    };
-+    openFirewall = lib.mkEnableOption "Open firewall port for taskchampion-sync-server";
-+    dataDir = lib.mkOption {
-+      description = "Directory in which to store data";
-+      type = types.path;
-+      default = "/var/lib/taskchampion-sync-server";
-+    };
-+    snapshot = {
-+      versions = lib.mkOption {
-+        description = "Target number of versions between snapshots";
-+        type = types.ints.positive;
-+        default = 100;
-+      };
-+      days = lib.mkOption {
-+        description = "Target number of days between snapshots";
-+        type = types.ints.positive;
-+        default = 14;
-+      };
-+    };
-+  };
++++ b/nixos/tests/taskchampion-sync-server.nix
+@@ -0,0 +1,48 @@
++import ./make-test-python.nix (
++  { ... }:
++  {
++    name = "taskchampion-sync-server";
 +
-+  config = lib.mkIf cfg.enable {
-+    users.users.${cfg.user} = {
-+      isSystemUser = true;
-+      inherit (cfg) group;
-+    };
-+    users.groups.${cfg.group} = { };
-+    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall) [ cfg.port ];
-+    systemd.tmpfiles.settings = {
-+      "10-taskchampion-sync-server" = {
-+        "${cfg.dataDir}" = {
-+          d = {
-+            inherit (cfg) group user;
-+            mode = "0750";
-+          };
++    nodes = {
++      server = {
++        services.taskchampion-sync-server.enable = true;
++        services.taskchampion-sync-server.openFirewall = true;
++      };
++      client =
++        { pkgs, ... }:
++        {
++          environment.systemPackages = [ pkgs.taskwarrior3 ];
 +        };
-+      };
 +    };
++    testScript =
++      { nodes, ... }:
++      let
++        cfg = nodes.server.services.taskchampion-sync-server;
++        port = builtins.toString cfg.port;
++        # Generated with uuidgen
++        uuid = "bf01376e-04a4-435a-9263-608567531af3";
++        password = "nixos-test";
++      in
++      ''
++        # Explicitly start the VMs so that we don't accidentally start newServer
++        server.start()
++        client.start()
 +
-+    systemd.services.taskchampion-sync-server = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        DynamicUser = false;
-+        ExecStart = ''
-+          ${lib.getExe cfg.package} \
-+            --port ${builtins.toString cfg.port} \
-+            --data-dir ${cfg.dataDir} \
-+            --snapshot-versions ${builtins.toString cfg.snapshot.versions} \
-+            --snapshot-days ${builtins.toString cfg.snapshot.days}
-+        '';
-+      };
-+    };
-+  };
-+}
++        server.wait_for_unit("taskchampion-sync-server.service")
++        server.wait_for_open_port(${port})
++
++        # See man task-sync(5)
++        client.succeed("mkdir ~/.task")
++        client.succeed("touch ~/.taskrc")
++        client.succeed("echo sync.server.origin=http://server:${port} >> ~/.taskrc")
++        client.succeed("echo sync.server.client_id=${uuid} >> ~/.taskrc")
++        client.succeed("echo sync.encryption_secret=${password} >> ~/.taskrc")
++        client.succeed("task add hello world")
++        client.succeed("task sync")
++
++        # Useful for debugging
++        client.copy_from_vm("/root/.task", "client")
++        server.copy_from_vm("${cfg.dataDir}", "server")
++      '';
++  }
++)
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 1b27cb3a410c..26b8d8ecd32c 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -8,6 +8,7 @@
+   fetchFromGitHub,
+   cmake,
+   libuuid,
++  nixosTests,
+   python3,
+   xdg-utils,
+   installShellFiles,
+@@ -75,6 +76,8 @@ stdenv.mkDerivation rec {
+     ln -s $out/share/vim-plugins/task $out/share/nvim/site
+   '';
+ 
++  passthru.tests.nixos = nixosTests.taskchampion-sync-server;
++
+   meta = {
+     changelog = "https://github.com/GothenburgBitFactory/taskwarrior/blob/${src.rev}/ChangeLog";
+     description = "Highly flexible command-line tool to manage TODO lists";

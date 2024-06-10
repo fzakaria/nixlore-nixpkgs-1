@@ -1,71 +1,32 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] cmake-lint: init at 1.4.3
-Date: Mon, 10 Jun 2024 17:40:53 +0000
-Message-ID: <318860.patch.d13628ee2bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] nss_latest: 3.100 -> 3.101
+Date: Mon, 10 Jun 2024 17:40:54 +0000
+Message-ID: <318860.patch.a69f5dad544c@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/d13628ee2bde4d9f3ea17d033f26b69ac8c01ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/a69f5dad544ce8a63a95cdc09d6a6d50d2372933
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_101.rst
 ---
- pkgs/by-name/cm/cmake-lint/package.nix | 46 ++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/cm/cmake-lint/package.nix
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cm/cmake-lint/package.nix b/pkgs/by-name/cm/cmake-lint/package.nix
-new file mode 100644
-index 000000000000..b683a0aaa8c5
---- /dev/null
-+++ b/pkgs/by-name/cm/cmake-lint/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  testers,
-+  cmake-lint,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "cmake-lint";
-+  version = "1.4.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cmake-lint";
-+    repo = "cmake-lint";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-/OuWwerBlJynEibaYo+jkLpHt4x9GZrqMRJNxgrDBlM=";
-+  };
-+
-+  nativeBuildInputs = [ python3Packages.setuptools ];
-+
-+  pythonImportsCheck = [ "cmakelint" ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    nose
-+  ];
-+
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
-+  passthru.tests = {
-+    version = testers.testVersion { package = cmake-lint; };
-+  };
-+
-+  meta = {
-+    description = "Static code checker for CMake files";
-+    homepage = "https://github.com/cmake-lint/cmake-lint";
-+    changelog = "https://github.com/cmake-lint/cmake-lint/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.luftmensch-luftmensch ];
-+    mainProgram = "cmakelint";
-+  };
-+}
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 3b3a672e87f7..3f45d2e39c79 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.100";
+-  hash = "sha256-PlMCvSN4DMKY7u/7cr7kArrRve8YIfdycjgpik72bhA=";
++  version = "3.101";
++  hash = "sha256-lO+81zYBBFwqcjh4cd/fpiznHZ9rTJpfDW/yF8phYts=";
+ }

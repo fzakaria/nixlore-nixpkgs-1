@@ -1,34 +1,34 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python311Packages.pymilter: make fetchpatch url reproducible
-Date: Mon, 10 Jun 2024 12:24:01 +0000
-Message-ID: <318783.patch.22ca7bfea200@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python311Packages.xgboost: make fetchpatch url reproducible
+Date: Mon, 10 Jun 2024 12:24:02 +0000
+Message-ID: <318783.patch.ef15362c97da@nixpkgs.nixlore.dev>
 In-Reply-To: <318783@nixpkgs.nixlore.dev>
 References: <318783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318783/commits/22ca7bfea200b6944b3eeae1d9a0e3ba75dd6bed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318783/commits/ef15362c97daaffa385c85f5b593bec2dbcfbed0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymilter/default.nix | 4 ++--
+ pkgs/development/libraries/xgboost/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymilter/default.nix b/pkgs/development/python-modules/pymilter/default.nix
-index d26e354d54b2..32b7cfcc9bbc 100644
---- a/pkgs/development/python-modules/pymilter/default.nix
-+++ b/pkgs/development/python-modules/pymilter/default.nix
-@@ -31,9 +31,9 @@ buildPythonPackage rec {
-     pydns
-   ];
-   patches = [
+diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
+index ecb90117b6fe..e5432430cac3 100644
+--- a/pkgs/development/libraries/xgboost/default.nix
++++ b/pkgs/development/libraries/xgboost/default.nix
+@@ -59,9 +59,9 @@ effectiveStdenv.mkDerivation rec {
+   };
+ 
+   patches = lib.optionals (cudaSupport && cudaPackages.cudaMajorMinorVersion == "12.4") [
 -    (fetchpatch {
-+    (fetchpatch { # https://github.com/sdgathman/pymilter/pull/57
-       name = "Remove-calls-to-the-deprecated-method-assertEquals";
--      url = "https://github.com/sdgathman/pymilter/pull/57.patch";
-+      url = "https://github.com/sdgathman/pymilter/commit/1ead9028fc63ae3ec6ea3b0c438e6ed088a2b20e.patch";
-       hash = "sha256-/5LlDR15nMR3l7rkVjT3w4FbDTFAAgNdERWlPNL2TVg=";
++    (fetchpatch { # https://github.com/dmlc/xgboost/pull/10123
+       name = "Fix compilation with the ctk 12.4.";
+-      url = "https://github.com/dmlc/xgboost/pull/10123.patch";
++      url = "https://github.com/dmlc/xgboost/commit/c760f85db0bc7bd6379901fbfb67ceccc2b37700.patch";
+       hash = "sha256-iP9mll9pg8T2ztCR7dBPnLP17/x3ImJFrr5G3e2dqHo=";
      })
    ];

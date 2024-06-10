@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 0.93.8 -> 0.95.0
-Date: Mon, 10 Jun 2024 15:01:26 +0000
-Message-ID: <318343.merged.1718031686@nixpkgs.nixlore.dev>
-In-Reply-To: <318343@nixpkgs.nixlore.dev>
-References: <318343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _64gram: 1.1.24 -> 1.1.27
+Date: Mon, 10 Jun 2024 15:01:41 +0000
+Message-ID: <318284.merged.1718031701@nixpkgs.nixlore.dev>
+In-Reply-To: <318284@nixpkgs.nixlore.dev>
+References: <318284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318284
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d936328fc73c7e225e5b8c8b6106dd2435c1cdf6.
+Merged into master as 5a4b363a8c604e5ddada0173a7dc13ac752428ee.

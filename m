@@ -1,40 +1,50 @@
-From: =?utf-8?q?Joel_H=C3=B6ner?= <athre0z@zyantific.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages: consistently emit GNU build ID
-Date: Mon, 10 Jun 2024 18:46:48 +0000
-Message-ID: <318875.patch.818bb3a82939@nixpkgs.nixlore.dev>
-In-Reply-To: <318875@nixpkgs.nixlore.dev>
-References: <318875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Firefox: 126.0.1 -> 127.0; 115.11.0esr -> 115.12.0esr
+Date: Mon, 10 Jun 2024 18:48:16 +0000
+Message-ID: <318876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318875/commits/818bb3a82939a7af88fc1a0af199d5157c61bc05
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318876
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than stated in the comment on the removed code, SHA1 build IDs
-do not affect reproducibility. The previous code additionally didn't
-actually work for a lot of older kernels, because the regexp accidentally
-didn't apply: older kernels use `--build-id` instead of
-`--build-id=sha1`.
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 6 ------
- 1 file changed, 6 deletions(-)
+https://www.mozilla.org/en-US/firefox/127.0/releasenotes/
+https://www.mozilla.org/en-US/firefox/115.12.0/releasenotes/
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 0c176d3e12d9..c3680c3b73c6 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -170,12 +170,6 @@ let
-         # Ensure that depmod gets resolved through PATH
-         sed -i Makefile -e 's|= /sbin/depmod|= depmod|'
- 
--        # Don't include a (random) NT_GNU_BUILD_ID, to make the build more deterministic.
--        # This way kernels can be bit-by-bit reproducible depending on settings
--        # (e.g. MODULE_SIG and SECURITY_LOCKDOWN_LSM need to be disabled).
--        # See also https://kernelnewbies.org/BuildId
--        sed -i Makefile -e 's|--build-id=[^ ]*|--build-id=none|'
--
-         # Some linux-hardened patches now remove certain files in the scripts directory, so the file may not exist.
-         [[ -f scripts/ld-version.sh ]] && patchShebangs scripts/ld-version.sh
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318876
+base-commit: 3be88f5dc7f56dcc747cce2a641ca71e3f8b6890

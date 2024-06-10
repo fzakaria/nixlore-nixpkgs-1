@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/machinectl: add workaround for nix-build
-Date: Mon, 10 Jun 2024 05:43:49 +0000
-Message-ID: <318449.merged.1717998229@nixpkgs.nixlore.dev>
-In-Reply-To: <318449@nixpkgs.nixlore.dev>
-References: <318449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 2.2.2 -> 2.2.3
+Date: Mon, 10 Jun 2024 05:52:32 +0000
+Message-ID: <318545.c2157323333@nixpkgs.nixlore.dev>
+In-Reply-To: <318545@nixpkgs.nixlore.dev>
+References: <318545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318449
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318545#issuecomment-2157323333
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3844793c027404189bf07c979434eff1d55744d0.
+I am on a Ryzen 7000 6 core 12 threads system.
+
+Issue could be related to my main system being on [bcachefs](https://github.com/NixOS/nixpkgs/issues/313700) though, but I haven't tested it through.

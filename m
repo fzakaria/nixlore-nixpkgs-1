@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpod: 0.5.8 -> 0.5.12
-Date: Mon, 10 Jun 2024 13:44:57 +0000
-Message-ID: <316073.merged.1718027097@nixpkgs.nixlore.dev>
-In-Reply-To: <316073@nixpkgs.nixlore.dev>
-References: <316073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: fix espanso options
+Date: Mon, 10 Jun 2024 15:11:40 +0000
+Message-ID: <316519.merged.1718032300@nixpkgs.nixlore.dev>
+In-Reply-To: <316519@nixpkgs.nixlore.dev>
+References: <316519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316073
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316519
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e5d910b20f9fb294a2f44caf4b536c94965a8e3.
+Merged into master as 3d057cef0edc989619c03e7adf674721170c76a5.

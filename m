@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] application-title-bar: init at 0.6.2
-Date: Mon, 10 Jun 2024 14:11:29 +0000
-Message-ID: <318103.rc1633324068@nixpkgs.nixlore.dev>
-In-Reply-To: <318103.patch.28924ee1014b@nixpkgs.nixlore.dev>
-References: <318103@nixpkgs.nixlore.dev> <318103.patch.28924ee1014b@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 14:12:00 +0000
+Message-ID: <318103.rc1633324833@nixpkgs.nixlore.dev>
+In-Reply-To: <318103.rc1632980863@nixpkgs.nixlore.dev>
+References: <318103@nixpkgs.nixlore.dev> <318103.rc1632980863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318103#discussion_r1633324068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318103#discussion_r1633324833
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
 > @@ -0,0 +1,37 @@
 > [...]
+> +  dontWrapQtApps = true;
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "application-title-bar";
-> +  version = "0.6.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "antroids";
-> +    repo = pname;
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,share/plasma/plasmoids/com.github.antroids.application-title-bar}
+> +    cp -r $src/package/* $out/share/plasma/plasmoids/com.github.antroids.application-title-bar
+> +    ln -s ${kdePackages.kconfig}/bin/{kwriteconfig6,kreadconfig6} $out/bin
+> +    ln -s ${kdePackages.qttools}/bin/qdbus $out/bin
 
-```suggestion
-    repo = "application-title-bar";
-```
+qttools should also be part of plasma already

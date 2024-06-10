@@ -1,45 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
-Date: Mon, 10 Jun 2024 14:06:58 +0000
-Message-ID: <318786.c2158474182@nixpkgs.nixlore.dev>
-In-Reply-To: <318786@nixpkgs.nixlore.dev>
-References: <318786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betula: 1.2.0 -> 1.3.1
+Date: Mon, 10 Jun 2024 14:10:53 +0000
+Message-ID: <318738.r2107924590@nixpkgs.nixlore.dev>
+In-Reply-To: <318738@nixpkgs.nixlore.dev>
+References: <318738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2158474182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318738#pullrequestreview-2107924590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318786` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-
-  16 packages failed to build:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python312Packages.langchain
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

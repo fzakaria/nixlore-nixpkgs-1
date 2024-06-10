@@ -1,51 +1,138 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] commit: init at 4.1
-Date: Mon, 10 Jun 2024 06:00:55 +0000
-Message-ID: <318705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] commit: init at 4.1
+Date: Mon, 10 Jun 2024 06:00:56 +0000
+Message-ID: <318705.patch.32398b6f13cb@nixpkgs.nixlore.dev>
+In-Reply-To: <318705@nixpkgs.nixlore.dev>
+References: <318705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318705/commits/32398b6f13cb002306b9ff75e25eb69e95c8edec
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Commit](https://apps.gnome.org/en/Commit/) is an editor that helps you write better Git and Mercurial commit messages
-
-A part of #195280
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/co/commit/command-from-path.patch | 30 ++++++++
+ pkgs/by-name/co/commit/package.nix            | 75 +++++++++++++++++++
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/co/commit/command-from-path.patch
+ create mode 100644 pkgs/by-name/co/commit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318705
-base-commit: 7b75a79581cfa1cfd676b5b85d6a8ed772635c13
+diff --git a/pkgs/by-name/co/commit/command-from-path.patch b/pkgs/by-name/co/commit/command-from-path.patch
+new file mode 100644
+index 000000000000..214c83d99545
+--- /dev/null
++++ b/pkgs/by-name/co/commit/command-from-path.patch
+@@ -0,0 +1,30 @@
++diff --git a/src/welcome.js b/src/welcome.js
++index 27cc7dc..c6772c3 100644
++--- a/src/welcome.js
+++++ b/src/welcome.js
++@@ -55,24 +55,7 @@ export default function Welcome({ application }) {
++ }
++ 
++ function getCommand() {
++-  const FLATPAK_ID = GLib.getenv("FLATPAK_ID");
++-
++-  if (FLATPAK_ID) {
++-    return `flatpak run ${FLATPAK_ID}`;
++-  }
++-
++-  const { programInvocationName } = system;
++-  // re.sonny.Commit
++-  if (programInvocationName === GLib.path_get_basename(programInvocationName)) {
++-    return programInvocationName;
++-  }
++-
++-  // ./re.sonny.commit
++-  // /home/sonny/re.sonny.Commit
++-  return GLib.canonicalize_filename(
++-    programInvocationName,
++-    GLib.get_current_dir(),
++-  );
+++  return "re.sonny.Commit";
++ }
++ 
++ function getRange(key) {
+diff --git a/pkgs/by-name/co/commit/package.nix b/pkgs/by-name/co/commit/package.nix
+new file mode 100644
+index 000000000000..c213ef37962d
+--- /dev/null
++++ b/pkgs/by-name/co/commit/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  appstream-glib,
++  blueprint-compiler,
++  desktop-file-utils,
++  gjs,
++  gtksourceview5,
++  libadwaita,
++  libspelling,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook4,
++  nix-update-script,
++}:
++stdenv.mkDerivation rec {
++  pname = "commit";
++  version = "4.1";
++
++  src = fetchFromGitHub {
++    owner = "sonnyp";
++    repo = "Commit";
++    rev = "v${version}";
++    hash = "sha256-HhyoQ4wrc8dHvVU+MylJgaKu9HwSw+/f6UDTIM2YRNk=";
++    fetchSubmodules = true;
++  };
++
++  patches = [
++    # Instead of using the absolute path in command snippets,
++    # assume `re.sonny.Commit` is already in PATH. This prevents
++    # configurations from breaking when our store path changes
++    ./command-from-path.patch
++  ];
++
++  # gjs uses the invocation name to add gresource files
++  # to get around this, we set the entry point name manually
++  #
++  # `/usr/bin/env` is also used quite a bit
++  postPatch = ''
++    sed -i "1 a imports.package._findEffectiveEntryPointName = () => 're.sonny.Commit';" src/bin.js
++    patchShebangs {,.}*
++  '';
++
++  nativeBuildInputs = [
++    appstream-glib
++    blueprint-compiler
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    libadwaita
++    libspelling
++    gtksourceview5
++    gjs
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Commit message editor";
++    homepage = "https://github.com/sonnyp/Commit";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ getchoo ];
++    mainProgram = "re.sonny.Commit";
++    platforms = lib.platforms.linux;
++  };
++}

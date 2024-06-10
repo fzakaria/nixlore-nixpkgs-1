@@ -1,44 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] e1s: 1.0.36 -> 1.0.37
-Date: Mon, 10 Jun 2024 17:40:24 +0000
-Message-ID: <318860.patch.033515f1adcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] bazarr: 1.4.2 -> 1.4.3
+Date: Mon, 10 Jun 2024 17:40:25 +0000
+Message-ID: <318860.patch.771c931a9fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/033515f1adcc1cdc3810ec84aefe8d60c35ea5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/771c931a9fe9807ff1dcc46750817e3f4cf0785b
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/e1/e1s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/bazarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/e1/e1s/package.nix b/pkgs/by-name/e1/e1s/package.nix
-index 7b9b3b7272b0..2d80eede0b41 100644
---- a/pkgs/by-name/e1/e1s/package.nix
-+++ b/pkgs/by-name/e1/e1s/package.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, buildGoModule, fetchFromGitHub }:
- let
-   pname = "e1s";
--  version = "1.0.36";
-+  version = "1.0.37";
+diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
+index 04c5954e1863..e30beee899ef 100644
+--- a/pkgs/servers/bazarr/default.nix
++++ b/pkgs/servers/bazarr/default.nix
+@@ -8,13 +8,13 @@ let
  in
- buildGoModule {
-   inherit pname version;
-@@ -10,10 +10,10 @@ buildGoModule {
-     owner = "keidarcy";
-     repo = "e1s";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-i2XCys/fXNS7aXxpAPVqFpuQGempcsBEbVuphXPpBIc=";
-+    hash = "sha256-lqaLfGEllyRlVPkUfLUzPO2o+Ruzp1lFD6/RY4o1L14=";
+ stdenv.mkDerivation rec {
+   pname = "bazarr";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   sourceRoot = ".";
+ 
+   src = fetchurl {
+     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
+-    sha256 = "sha256-1OqbCyQmA33ZvyCE11ZSyVwEgyym0Y0EX6qx3g71lnQ=";
++    sha256 = "sha256-tmTdmUfRBRlB14juNxUo65Re+9agUBX0BBSuNu3pSC0=";
    };
  
--  vendorHash = "sha256-fTrKqhfUg+/4xid9YWkTNkXm3HGaoeeJU0RIMW2mtq8=";
-+  vendorHash = "sha256-oQVZ1SNXaXOngZazUVeWLvtZu17XvtIcrx+XC6PvGH0=";
- 
-   meta = with lib; {
-     description = "Easily Manage AWS ECS Resources in Terminal 🐱";
+   nativeBuildInputs = [ unzip makeWrapper ];

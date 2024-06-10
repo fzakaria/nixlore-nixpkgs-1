@@ -1,46 +1,63 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Ali Caglayan" <alizter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.memprof-limits: init at 0.2.1
-Date: Mon, 10 Jun 2024 13:42:49 +0000
-Message-ID: <318800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.memprof-limits: init at 0.2.1
+Date: Mon, 10 Jun 2024 13:42:50 +0000
+Message-ID: <318800.patch.53cbc3bc3f90@nixpkgs.nixlore.dev>
+In-Reply-To: <318800@nixpkgs.nixlore.dev>
+References: <318800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318800/commits/53cbc3bc3f90344dc860b32261f7b8dc78b5155d
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ali Caglayan <alizter@gmail.com>
 ---
+ .../ocaml-modules/memprof-limits/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/memprof-limits/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318800
-base-commit: 47e938c5947f97d6f9286e99d620b10169dfa7f1
+diff --git a/pkgs/development/ocaml-modules/memprof-limits/default.nix b/pkgs/development/ocaml-modules/memprof-limits/default.nix
+new file mode 100644
+index 000000000000..906bf9135c60
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/memprof-limits/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildDunePackage, fetchFromGitLab }:
++
++buildDunePackage rec {
++  pname = "memprof-limits";
++  version = "0.2.1";
++
++  src = fetchFromGitLab rec {
++    owner = "gadmm";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Pmuln5TihPoPZuehZlqPfERif6lf7O+0454kW9y3aKc=";
++  };
++
++  minimalOCamlVersion = "4.12";
++
++  meta = with lib; {
++    homepage = "https://ocaml.org/p/memprof-limits/latest";
++    description =
++      "Memory limits, allocation limits, and thread cancellation for OCaml";
++    liscense = licenses.lgpl3;
++    maintainers = with maintainers; [ alizter ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 9185234ad38c..4b3729bd2164 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1048,6 +1048,8 @@ let
+ 
+     mec = callPackage ../development/ocaml-modules/mec { };
+ 
++    memprof-limits = callPackage ../development/ocaml-modules/memprof-limits { };
++
+     memtrace = callPackage ../development/ocaml-modules/memtrace { };
+ 
+     menhir = callPackage ../development/ocaml-modules/menhir { };

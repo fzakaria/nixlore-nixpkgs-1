@@ -1,15 +1,23 @@
-From: "hbjydev" <hbjydev@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
-Date: Mon, 10 Jun 2024 11:17:23 +0000
-Message-ID: <318306.c2158066809@nixpkgs.nixlore.dev>
-In-Reply-To: <318306@nixpkgs.nixlore.dev>
-References: <318306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: `"${pkg}/bin/${pkg.meta.mainProgram}"` -> `"${lib.getExe pkg}"`
+Date: Mon, 10 Jun 2024 11:21:21 +0000
+Message-ID: <318290.rc1633082752@nixpkgs.nixlore.dev>
+In-Reply-To: <318290.rc1632059312@nixpkgs.nixlore.dev>
+References: <318290@nixpkgs.nixlore.dev> <318290.rc1632059312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#issuecomment-2158066809
-X-GitHub-Login: hbjydev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318290#discussion_r1633082752
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli it's not for journal, it's because adm has read access to most of /var/log, so it opens up syslog and stuff. I'd like to avoid removing groups from the user if it's not necessary personally.
+> diff --git a/pkgs/applications/audio/aaxtomp3/default.nix b/pkgs/applications/audio/aaxtomp3/default.nix
+> @@ -45,7 +45,7 @@ resholve.mkDerivation rec {
+>        "bin/aaxtomp3"
+>        "bin/interactiveaaxtomp3"
+>      ];
+> -    interpreter = "${bash}/bin/bash";
+> +    interpreter = "${lib.getExe bash}";
+
+I did a `rg ' = "\$\{lib.getExe .*\}";' pkgs/ -l | xe sd ' = "\$\{lib.getExe (.*)\}";' ' = lib.getExe $1;'`

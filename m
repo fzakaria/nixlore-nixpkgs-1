@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] gitmux: 0.10.4 -> 0.11.2
-Date: Mon, 10 Jun 2024 17:41:09 +0000
-Message-ID: <318860.patch.300d50fc14f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] ueberzugpp: 2.9.5 -> 2.9.6
+Date: Mon, 10 Jun 2024 17:41:10 +0000
+Message-ID: <318860.patch.f251e70c2aef@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/300d50fc14f73955fada9bc4ee833a1e045cf9e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/f251e70c2aef80d981f4f0dfae01052e7baac3c1
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/gitmux/default.nix | 4 ++--
+ pkgs/by-name/ue/ueberzugpp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitmux/default.nix b/pkgs/applications/version-management/gitmux/default.nix
-index 1a5d5c6b3893..cd5a214464ed 100644
---- a/pkgs/applications/version-management/gitmux/default.nix
-+++ b/pkgs/applications/version-management/gitmux/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/ue/ueberzugpp/package.nix b/pkgs/by-name/ue/ueberzugpp/package.nix
+index cc0e0cd79535..b41f7693c517 100644
+--- a/pkgs/by-name/ue/ueberzugpp/package.nix
++++ b/pkgs/by-name/ue/ueberzugpp/package.nix
+@@ -30,13 +30,13 @@
  
- buildGoModule rec {
-   pname = "gitmux";
--  version = "0.10.4";
-+  version = "0.11.2";
+ stdenv.mkDerivation rec {
+   pname = "ueberzugpp";
+-  version = "2.9.5";
++  version = "2.9.6";
  
    src = fetchFromGitHub {
-     owner = "arl";
-     repo = pname;
+     owner = "jstkdng";
+     repo = "ueberzugpp";
      rev = "v${version}";
--    sha256 = "sha256-toEKWkyCmeoG6eVK19RKipCqHM7OhZrkWRHNAclFgoI=";
-+    sha256 = "sha256-0Cw98hTg8qPu7BUTBDEgFBOpoCxstPW9HeNXQUUjgGA=";
+-    hash = "sha256-BuVInCYpogkn1CnQ2hqLaTi1KJ0mHEEfRIOrTIg9duY=";
++    hash = "sha256-qo9Rwnx6Oh8DRcCBUMS3JVdNyx1iZSB2Z1qfptUoPFQ=";
    };
  
-   vendorHash = "sha256-PHY020MIuLlC1LqNGyBJRNd7J+SzoHbNMPAil7CKP/M=";
+   strictDeps = true;

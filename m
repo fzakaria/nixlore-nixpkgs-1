@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] prometheus-redis-exporter: 1.60.0 -> 1.61.0
-Date: Mon, 10 Jun 2024 17:41:23 +0000
-Message-ID: <318860.patch.d01605f37ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] ethercat: 1.6-alpha -> 1.6.0
+Date: Mon, 10 Jun 2024 17:41:24 +0000
+Message-ID: <318860.patch.664da428c4fc@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/d01605f37ddf84df0ff1d96ef22e216c41607888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/664da428c4fc68f28fab9047ab4ae37bd1627e6f
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/redis-exporter.nix | 4 ++--
+ pkgs/by-name/et/ethercat/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index 0dae325ae5d0..946c485f6efc 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
+index 3e65d5cda9cb..3d7ae6d0854d 100644
+--- a/pkgs/by-name/et/ethercat/package.nix
++++ b/pkgs/by-name/et/ethercat/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ethercat";
+-  version = "1.6-alpha";
++  version = "1.6.0";
  
- buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.60.0";
-+  version = "1.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-eqS/qlrktlKiM1GAYI0CoJxjxc4a1ODyosEFITnmKTE=";
-+    sha256 = "sha256-ZfjOsPUr72Ex+5SR2oVMybbR20hwqlto3teTJcdtALA=";
+   src = fetchFromGitLab {
+     owner = "etherlab.org";
+     repo = "ethercat";
+     rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-kzyA6h0rZFEROLcFZoU+2fIQ/Y0NwtdPuliKDbwkHrE=";
++    hash = "sha256-w1aoznLjCHh+dN2fyfpKpzq68B4D/rert2XFpTxk/F4=";
    };
  
-   vendorHash = "sha256-nrEglhb22LANgm6hiZToPVPfGpkpxpJ7TQlLW0Z7+/4=";
+   separateDebugInfo = true;

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] batmon: init at 0.0.1
-Date: Mon, 10 Jun 2024 20:38:48 +0000
-Message-ID: <318868.rc1633802068@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 20:38:52 +0000
+Message-ID: <318868.rc1633802110@nixpkgs.nixlore.dev>
 In-Reply-To: <318868.patch.b8e73f70085d@nixpkgs.nixlore.dev>
 References: <318868@nixpkgs.nixlore.dev> <318868.patch.b8e73f70085d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868#discussion_r1633802068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868#discussion_r1633802110
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
 > @@ -0,0 +1,25 @@
 > [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-+kjDNQKlaoI5fQ5FqYF6IPCKeE92WKxIhVCKafqfE0o=";
-> +  };
 > +  cargoSha256 = "sha256-DJpWBset6SW7Ahg60+Tu1VpH34LcVOyrEs9suKyTE9g=";
 > +
 > +  meta = with lib; {
 > +    description = "An interactive viewer, similar to top, htop and other *top utilities, but about the batteries installed in your notebook.";
 > +    homepage = "https://crates.io/crates/batmon";
+> +    license = licenses.asl20;
+> +    mainProgram = "batmon";
+> +    maintainers = with maintainers; [_6543];
 
 ```suggestion
-    homepage = "https://github.com/6543/batmon/";
-    changelog = "https://github.com/6543/batmon/releases/tag/v${version}";
+    maintainers = with maintainers; [ _6543 ];
 ```

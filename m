@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] strictdoc: 0.0.55 -> 0.0.56
-Date: Mon, 10 Jun 2024 17:40:28 +0000
-Message-ID: <318860.patch.283e6058ca24@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] spdk: 24.01 -> 24.05
+Date: Mon, 10 Jun 2024 17:40:29 +0000
+Message-ID: <318860.patch.be9752bef9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/283e6058ca2498e65cf18bb525a41c9978b3455f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/be9752bef9c67355b7a2693dd4a4ba5a6f7ce009
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/strictdoc/package.nix | 4 ++--
+ pkgs/development/libraries/spdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
-index 3b1e2397407f..95d11ba10aee 100644
---- a/pkgs/by-name/st/strictdoc/package.nix
-+++ b/pkgs/by-name/st/strictdoc/package.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
+index 3c3bf275d709..4541042ed5c5 100644
+--- a/pkgs/development/libraries/spdk/default.nix
++++ b/pkgs/development/libraries/spdk/default.nix
+@@ -23,13 +23,13 @@
+ stdenv.mkDerivation rec {
+   pname = "spdk";
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "strictdoc";
--  version = "0.0.55";
-+  version = "0.0.56";
-   pyproject = true;
+-  version = "24.01";
++  version = "24.05";
  
    src = fetchFromGitHub {
-     owner = "strictdoc-project";
-     repo = "strictdoc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-QIwDtOaqRq59zdF5IZ7xwas5LLYt98Vyv00HkgGgahM=";
-+    hash = "sha256-T2xFMExRas7mxfjmAZnv3kiHdc+eEFdCf7TG1ABzgWM=";
+     owner = "spdk";
+     repo = "spdk";
+     rev = "v${version}";
+-    sha256 = "sha256-5znYELR6WvVXbfFKAcRtJnSwAE5WHmA8v1rvZUtszS4=";
++    sha256 = "sha256-kjZWaarvNSYXseJ/uH7Ak7DbWEgrLnAwXcL8byJ9fjU=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [

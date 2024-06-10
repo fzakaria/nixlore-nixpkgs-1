@@ -1,51 +1,105 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vndr: migrate to buildGoModule
-Date: Mon, 10 Jun 2024 13:32:57 +0000
-Message-ID: <318798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vndr: migrate to buildGoModule
+Date: Mon, 10 Jun 2024 13:32:58 +0000
+Message-ID: <318798.patch.6312c83e4a29@nixpkgs.nixlore.dev>
+In-Reply-To: <318798@nixpkgs.nixlore.dev>
+References: <318798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318798/commits/6312c83e4a292e7ade9e01281b734f9557ae8d85
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Migrating to `buildGoModule` so `buildGoPackage` can be deprecated as per https://github.com/NixOS/nixpkgs/issues/318069. Project needs an upstream patch to do so, as it does not have a vendor directory, nor is a module.
-
-Also moved to `by-name`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vn/vndr/package.nix        | 33 +++++++++++++++++++++++++
+ pkgs/development/tools/vndr/default.nix | 25 -------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 33 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/by-name/vn/vndr/package.nix
+ delete mode 100644 pkgs/development/tools/vndr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318798
-base-commit: 61bf19d81b66149bcd36f4347358184f953ba754
+diff --git a/pkgs/by-name/vn/vndr/package.nix b/pkgs/by-name/vn/vndr/package.nix
+new file mode 100644
+index 000000000000..79cbc3e7e4e4
+--- /dev/null
++++ b/pkgs/by-name/vn/vndr/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule {
++  pname = "vndr";
++  version = "0.1.2-unstable-2022-12-29";
++
++  src = fetchFromGitHub {
++    owner = "LK4D4";
++    repo = "vndr";
++    rev = "87603e47e8ea2ddac96f508fc9e9d6fc17b198b0";
++    sha256 = "sha256-L7OemAPCv7epOVmjrDDtiGqQqzscm5zj3C6dsZP4uUc=";
++  };
++
++  vendorHash = null;
++
++  postPatch = ''
++    go mod init github.com/LK4D4/vndr
++  '';
++
++  # Tests rely on the 'vndr' binary being in the PATH already.
++  doCheck = false;
++
++  meta = {
++    description = "Stupid golang vendoring tool, inspired by docker vendor script";
++    mainProgram = "vndr";
++    homepage = "https://github.com/LK4D4/vndr";
++    maintainers = with lib.maintainers; [ vdemeester rvolosatovs ];
++    license = lib.licenses.asl20;
++  };
++}
+diff --git a/pkgs/development/tools/vndr/default.nix b/pkgs/development/tools/vndr/default.nix
+deleted file mode 100644
+index 29668e3097e7..000000000000
+--- a/pkgs/development/tools/vndr/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "vndr-unstable";
+-  version = "2020-07-28";
+-  rev = "f12b881cb8f081a5058408a58f429b9014833fc6";
+-
+-  goPackagePath = "github.com/LK4D4/vndr";
+-  excludedPackages = "test";
+-
+-  src = fetchFromGitHub {
+-    inherit rev;
+-    owner = "LK4D4";
+-    repo = "vndr";
+-    sha256 = "04za4x8p8qzwjlp4i0j0gsb4xx0x9f4yp3ab0b97r50pah1ac2g3";
+-  };
+-
+-  meta = {
+-    description = "Stupid golang vendoring tool, inspired by docker vendor script";
+-    mainProgram = "vndr";
+-    homepage = "https://github.com/LK4D4/vndr";
+-    maintainers = with lib.maintainers; [ vdemeester rvolosatovs ];
+-    license = lib.licenses.asl20;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 169e0f6bc72c..af5b77bd908d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28095,8 +28095,6 @@ with pkgs;
+ 
+   vendir = callPackage ../development/tools/vendir { };
+ 
+-  vndr = callPackage ../development/tools/vndr { };
+-
+   vdo = callPackage ../os-specific/linux/vdo { };
+ 
+   windows = callPackages ../os-specific/windows {};

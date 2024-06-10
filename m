@@ -1,56 +1,39 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] dbd: init at 1.50-unstable-2016-01-04
-Date: Mon, 10 Jun 2024 10:26:26 +0000
-Message-ID: <318756.patch.242a6c8f1a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] chromedriver: 125.0.6422.60 -> 125.0.6422.76
+Date: Mon, 10 Jun 2024 10:26:27 +0000
+Message-ID: <318756.patch.95c17f831170@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/242a6c8f1a7fd4bac8aef1e95648040e02dcaece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/95c17f83117090e8623736e4765b1b7e767be37d
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 001ed29519b178e4c0b8add95998eede4bc46492)
+(cherry picked from commit ad6210ed5921a68b53996e636f04f523d520a695)
 ---
- pkgs/by-name/db/dbd/package.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/db/dbd/package.nix
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/db/dbd/package.nix b/pkgs/by-name/db/dbd/package.nix
-new file mode 100644
-index 000000000000..20658b4d716d
---- /dev/null
-+++ b/pkgs/by-name/db/dbd/package.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "dbd";
-+  version = "1.50-unstable-2016-01-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "gitdurandal";
-+    repo = "dbd";
-+    rev = "8cf5350781b6753fcdd863148a5dcc6976e693ca";
-+    hash = "sha256-b2yBZ2/Ab+SviKNlyZgdfiZ7GGZ1sonZnblD0i+vuFw=";
-+  };
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ] ++ lib.optionals stdenv.isDarwin [ "darwin" ] ++ lib.optionals (stdenv.hostPlatform.isUnix && !stdenv.isDarwin) [ "unix" ];
-+
-+  meta = with lib; {
-+    description = "Netcat-clone, designed to be portable and offer strong encryption";
-+    mainProgram = "dbd";
-+    homepage = "https://github.com/gitdurandal/dbd";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.gpl2Plus;
-+  };
-+}
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index db658cdda73a..ee06d5f6f188 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,11 +1,11 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-ahwPSPoB2h6Zq4ePbvSmYs3WNc+MpBXQYyYLf0ZS3ss=";
++      hash_darwin = "sha256-DX0J3xeOK4Dy4BAjbrbu1rnIkmF8nlmy9tMaQhLsFcU=";
+       hash_darwin_aarch64 =
+-        "sha256-NVqr/i4S4XP+z0+YT6CuDnmyN4GtS6ttyJDOQ05KB+0=";
+-      hash_linux = "sha256-PKuhfBw5FblCUQ60yeQC0McvYu7gPfwwIW1ysN/MwVA=";
+-      version = "125.0.6422.60";
++        "sha256-hRJeaeQS30srO5M1Gi43VYR/KrjNAhH0XozkEzvcbA0=";
++      hash_linux = "sha256-CcBQhIsK7mL7VNJCs6ynhrQeXPuB793DysyV1nj90mM=";
++      version = "125.0.6422.76";
+     };
+     deps = {
+       gn = {

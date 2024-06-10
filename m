@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: 2.2.2 -> 2.2.3
-Date: Mon, 10 Jun 2024 05:52:32 +0000
-Message-ID: <318545.c2157323333@nixpkgs.nixlore.dev>
-In-Reply-To: <318545@nixpkgs.nixlore.dev>
-References: <318545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: enable tests on darwin
+Date: Mon, 10 Jun 2024 05:57:28 +0000
+Message-ID: <318383.c2157328885@nixpkgs.nixlore.dev>
+In-Reply-To: <318383@nixpkgs.nixlore.dev>
+References: <318383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318545#issuecomment-2157323333
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318383#issuecomment-2157328885
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on a Ryzen 7000 6 core 12 threads system.
+> is System Integrity Protection not enabled in my set up ? How do I check ? ( i am not a mac guy )
 
-Issue could be related to my main system being on [bcachefs](https://github.com/NixOS/nixpkgs/issues/313700) though, but I haven't tested it through.
+You can run `csrutil status`. If it says something else than just `System Integrity Protection status: enabled.`.. then it's not.

@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: unstable-2024-05-13 -> unstable-2024-06-08
-Date: Mon, 10 Jun 2024 06:34:36 +0000
-Message-ID: <318713.patch.9752e704fb59@nixpkgs.nixlore.dev>
-In-Reply-To: <318713@nixpkgs.nixlore.dev>
-References: <318713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: update hash
+Date: Mon, 10 Jun 2024 06:34:59 +0000
+Message-ID: <318699.r2106748880@nixpkgs.nixlore.dev>
+In-Reply-To: <318699@nixpkgs.nixlore.dev>
+References: <318699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318713/commits/9752e704fb59df2a5dfe750c38e10f6ee943a1f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318699#pullrequestreview-2106748880
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 6737bef671a3..2720cc836db6 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -794,10 +794,10 @@
-         "src": {
-             "owner": "stella-emu",
-             "repo": "stella",
--            "rev": "49166ca9949708c3bddaed5cc549194c4bfcfae5",
--            "hash": "sha256-Oszglo1BQYTkuSZ96RSIBa1A0v/4qLQSBzsSVmOq07I="
-+            "rev": "1c2dceab2b74980effb8d6497ea64fc3bd6b0be3",
-+            "hash": "sha256-UeuSHHAZV798sSws32PhcBq9q2bGfX758mR+mIEnX+I="
-         },
--        "version": "unstable-2024-05-13"
-+        "version": "unstable-2024-06-08"
-     },
-     "stella2014": {
-         "fetcher": "fetchFromGitHub",
+WFM, Thanks for the fix :smiley:
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

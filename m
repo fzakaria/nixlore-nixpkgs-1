@@ -1,17 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 21.0.1 -> 21.3.0
-Date: Mon, 10 Jun 2024 09:41:07 +0000
-Message-ID: <318110.r2107293852@nixpkgs.nixlore.dev>
-In-Reply-To: <318110@nixpkgs.nixlore.dev>
-References: <318110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] ladybird: 0-unstable-2024-05-26 -> 0-unstable-2024-06-04
+Date: Mon, 10 Jun 2024 09:46:18 +0000
+Message-ID: <318476.merged.1718012778@nixpkgs.nixlore.dev>
+In-Reply-To: <318476@nixpkgs.nixlore.dev>
+References: <318476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318110#pullrequestreview-2107293852
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318476
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>
+Merged into release-24.05 as 4e667a1b4c834a7bb365a7daeed0042fc8b37d2a.

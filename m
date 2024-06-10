@@ -1,25 +1,17 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docopts: migrate to buildGoModule
-Date: Mon, 10 Jun 2024 07:35:51 +0000
-Message-ID: <318612.r2106887538@nixpkgs.nixlore.dev>
-In-Reply-To: <318612@nixpkgs.nixlore.dev>
-References: <318612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Mon, 10 Jun 2024 07:41:41 +0000
+Message-ID: <318647.c2157567384@nixpkgs.nixlore.dev>
+In-Reply-To: <318647@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318612#pullrequestreview-2106887538
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#issuecomment-2157567384
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This builds but I get a crash when running:
 
-Result of `nixpkgs-review pr 318612` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- docopts
-
-Tested binary on: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`
-
-Reviewed-by: clebs <clebs@users.noreply.github.com>
+Same, and I have no idea what that error means. @erri120?

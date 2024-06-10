@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inframap: 0.6.7 -> 0.7.0
-Date: Mon, 10 Jun 2024 22:26:21 +0000
-Message-ID: <318667.merged.1718058381@nixpkgs.nixlore.dev>
-In-Reply-To: <318667@nixpkgs.nixlore.dev>
-References: <318667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantalaimon: add glib typelib to GI_TYPELIB_PATH
+Date: Mon, 10 Jun 2024 22:27:51 +0000
+Message-ID: <318904.c2159414758@nixpkgs.nixlore.dev>
+In-Reply-To: <318904@nixpkgs.nixlore.dev>
+References: <318904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318667
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318904#issuecomment-2159414758
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3fe276a353e74abc2665aa7459b919b2449e34b.
+> idk how to do that
+
+https://github.com/NixOS/nixpkgs/blob/bef4a000c257bace935c77cdb6f19f55fdef9501/pkgs/applications/misc/bleachbit/default.nix#L54-L58

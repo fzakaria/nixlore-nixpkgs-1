@@ -1,27 +1,27 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: minor cleanups
-Date: Mon, 10 Jun 2024 21:26:39 +0000
-Message-ID: <317188.rc1633846971@nixpkgs.nixlore.dev>
-In-Reply-To: <317188.patch.e40abba1ed43@nixpkgs.nixlore.dev>
-References: <317188@nixpkgs.nixlore.dev> <317188.patch.e40abba1ed43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ydotool: Make group configurable
+Date: Mon, 10 Jun 2024 21:36:07 +0000
+Message-ID: <317138.rc1633855594@nixpkgs.nixlore.dev>
+In-Reply-To: <317138.rc1633832195@nixpkgs.nixlore.dev>
+References: <317138@nixpkgs.nixlore.dev> <317138.rc1633832195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317188#discussion_r1633846971
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317138#discussion_r1633855594
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -275,7 +275,7 @@ in
->                softdep nvidia post: nvidia-uvm
->              '';
->            };
-> -          systemd.tmpfiles.rules = lib.optional config.virtualisation.docker.enableNvidia "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin";
-> +          systemd.tmpfiles.rules = lib.mkIf config.virtualisation.docker.enableNvidia "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin";
+> diff --git a/nixos/modules/programs/ydotool.nix b/nixos/modules/programs/ydotool.nix
+> @@ -14,23 +14,32 @@ in
+> [...]
+>    };
+>  
+> -  config = lib.mkIf cfg.enable {
+> -    users.groups.ydotool = { };
+> +  config = let
+> +    runtimeDirectory = "ydotoold";
+> +  in lib.mkIf cfg.enable {
+> +    users.groups."${config.programs.ydotool.group}" = { };
 
-Correct me if I'm wrong, but I think `lib.optional` wraps its result in a list (or returns an empty list) whereas `lib.mkIf` wraps its result in a magic module system function thing that _assigns_ its result as-is (or does nothing). `systemd.tmpfiles.rules` requires a list, so this causes an error when `virtualisation.docker.enableNvidia = true`.
-
-```suggestion
-          systemd.tmpfiles.rules = lib.mkIf config.virtualisation.docker.enableNvidia [ "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin" ];
-```
+I disagree. It's used in three places, and it's not obvious how they're related without this variable.

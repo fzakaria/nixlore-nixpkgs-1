@@ -1,15 +1,19 @@
-From: "Yeshey" <Yeshey@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] box86: init at 0.3.6
-Date: Mon, 10 Jun 2024 12:47:57 +0000
-Message-ID: <318623.c2158255596@nixpkgs.nixlore.dev>
-In-Reply-To: <318623@nixpkgs.nixlore.dev>
-References: <318623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.60.0 -> 1.61.0
+Date: Mon, 10 Jun 2024 12:49:07 +0000
+Message-ID: <318671.r2107701296@nixpkgs.nixlore.dev>
+In-Reply-To: <318671@nixpkgs.nixlore.dev>
+References: <318671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318623#issuecomment-2158255596
-X-GitHub-Login: Yeshey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318671#pullrequestreview-2107701296
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool, @OPNA2608, hit me up if I could help with anything else
+Approved.
+
+Runs fine. I don't think the aarch64-darwin check is gonna complete and seems unrelated.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>

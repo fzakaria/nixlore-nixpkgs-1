@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klassy: init at 6.4.breeze6.4.0
-Date: Mon, 10 Jun 2024 13:46:03 +0000
-Message-ID: <318772.rc1633282526@nixpkgs.nixlore.dev>
-In-Reply-To: <318772.patch.1162c28d3eef@nixpkgs.nixlore.dev>
-References: <318772@nixpkgs.nixlore.dev> <318772.patch.1162c28d3eef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] fastly: 10.11.0 -> 10.12.0
+Date: Mon, 10 Jun 2024 13:46:11 +0000
+Message-ID: <318803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772#discussion_r1633282526
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318803
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kl/klassy/package.nix b/pkgs/by-name/kl/klassy/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  cmakeFlags = [
-> +    "-DCMAKE_INSTALL_PREFIX=$out"
-> +    "-DBUILD_TESTING=OFF"
-> +    "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
-> +    "-DBUILD_QT5=OFF"
-> +    "-DBUILD_QT6=OFF"
-> +    "-DBUILD_QT${qtMajorVersion}=ON"
-> +  ];
+Bot-based backport to `release-24.05`, triggered by a label in #318768.
 
-I think you are missing meta and that should be set
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318803
+base-commit: 975cb289902ef7c57baf6ad4c73c1ec296d26757

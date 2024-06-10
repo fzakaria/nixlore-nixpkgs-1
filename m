@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.66 -> 1.67
-Date: Mon, 10 Jun 2024 14:51:00 +0000
-Message-ID: <318735.merged.1718031060@nixpkgs.nixlore.dev>
-In-Reply-To: <318735@nixpkgs.nixlore.dev>
-References: <318735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003: unstable-2024-06-01 -> unstable-2024-06-07
+Date: Mon, 10 Jun 2024 14:51:12 +0000
+Message-ID: <318715.merged.1718031072@nixpkgs.nixlore.dev>
+In-Reply-To: <318715@nixpkgs.nixlore.dev>
+References: <318715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318735
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318715
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as fe15d460b54a45ba426af9bea9a798606cabdc6c.
+Merged into master as 878336dc45ae2bb568f546d9b73b0f0aa6c39614.

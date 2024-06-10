@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: add some key reverse-dependencies to passthru.tests
-Date: Sun, 09 Jun 2024 13:34:07 +0000
-Message-ID: <294766.c2156608930@nixpkgs.nixlore.dev>
-In-Reply-To: <294766@nixpkgs.nixlore.dev>
-References: <294766@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud installation is broken after update to latest unstable
+Date: Mon, 10 Jun 2024 08:26:33 +0000
+Message-ID: <294588.c2157691139@nixpkgs.nixlore.dev>
+In-Reply-To: <294588@nixpkgs.nixlore.dev>
+References: <294588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294766#issuecomment-2156608930
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294588#issuecomment-2157691139
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I ran into this issue, and for some reason it was because my `config.override.php` pointed to a non-exsistant store path.
+I couldn't see any errors in journalctl, and "just" ended up running `systemd-tmpfiles --create` as root. 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4060
+It shouldn't be needed. and I'm unsure WHY I had to run it, as that shouldn't be the case.

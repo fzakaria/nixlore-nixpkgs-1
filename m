@@ -1,25 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betula: 1.2.0 -> 1.3.1
-Date: Mon, 10 Jun 2024 09:11:59 +0000
-Message-ID: <318738.r2107189698@nixpkgs.nixlore.dev>
-In-Reply-To: <318738@nixpkgs.nixlore.dev>
-References: <318738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.66 -> 1.67
+Date: Mon, 10 Jun 2024 09:12:30 +0000
+Message-ID: <318735.r2107192785@nixpkgs.nixlore.dev>
+In-Reply-To: <318735@nixpkgs.nixlore.dev>
+References: <318735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318738#pullrequestreview-2107189698
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318735#pullrequestreview-2107192785
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 318738` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- betula
-
-LGTM
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

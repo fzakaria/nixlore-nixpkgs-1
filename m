@@ -1,15 +1,22 @@
-From: "mahalel" <mahalel@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'master' into create-azure-ai-textanalytics
-Date: Mon, 10 Jun 2024 14:02:29 +0000
-Message-ID: <318810.patch.2aec17d966bb@nixpkgs.nixlore.dev>
-In-Reply-To: <318810@nixpkgs.nixlore.dev>
-References: <318810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyprland: enable xdg.portal by default + use lib.mkDefault for enableWlrPortal
+Date: Mon, 10 Jun 2024 14:03:32 +0000
+Message-ID: <318759.rc1633311591@nixpkgs.nixlore.dev>
+In-Reply-To: <318759.rc1633295098@nixpkgs.nixlore.dev>
+References: <318759@nixpkgs.nixlore.dev> <318759.rc1633295098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318810/commits/2aec17d966bb86eb4cb06574b316aeb89fcc08c3
-X-GitHub-Login: mahalel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318759#discussion_r1633311591
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2aec17d966bb86eb4cb06574b316aeb89fcc08c3 is a merge and has no patch of its own.]
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -56,6 +56,7 @@ in
+>        services.displayManager.sessionPackages = [ cfg.package ];
+>  
+>        xdg.portal = {
+> +        enable = lib.mkDefault true;
+
+I agree, and eval for some reason is failing?

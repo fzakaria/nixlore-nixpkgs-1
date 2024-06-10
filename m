@@ -1,47 +1,83 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] design: init at 46-alpha1
-Date: Mon, 10 Jun 2024 15:06:21 +0000
-Message-ID: <318829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] design: init at 46-alpha1
+Date: Mon, 10 Jun 2024 15:06:22 +0000
+Message-ID: <318829.patch.9a1d2b98add7@nixpkgs.nixlore.dev>
+In-Reply-To: <318829@nixpkgs.nixlore.dev>
+References: <318829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318829/commits/9a1d2b98add7ab665398d3fad5fd83da88da77bf
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/design/package.nix | 58 ++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/de/design/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318829
-base-commit: 00b403bd953fef5d51a9207d2971a7427dfe6c6e
+diff --git a/pkgs/by-name/de/design/package.nix b/pkgs/by-name/de/design/package.nix
+new file mode 100644
+index 000000000000..fc6b5f2fc4b4
+--- /dev/null
++++ b/pkgs/by-name/de/design/package.nix
+@@ -0,0 +1,58 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, wrapGAppsHook4
++, appstream-glib
++, blueprint-compiler
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, glib
++, gjs
++, libadwaita
++}:
++
++stdenv.mkDerivation rec {
++  pname = "design";
++  version = "46-alpha1";
++
++  src = fetchFromGitHub {
++    owner = "dubstar-04";
++    repo = "Design";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-Q4R/Ztu4w8IRvq15xNXN/iP/6hIHe/W+me1jROGpYc8=";
++  };
++
++  nativeBuildInputs = [
++    appstream-glib
++    blueprint-compiler
++    desktop-file-utils
++    gjs
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    libadwaita
++  ];
++
++  # Use a symlink here so that the basename isn't changed by the wrapper which is used to decide the resource path.
++  postInstall = ''
++    mv $out/bin/io.github.dubstar_04.design $out/share/design/
++    ln -s $out/share/design/io.github.dubstar_04.design $out/bin
++  '';
++
++  meta = {
++    homepage = "https://github.com/dubstar-04/Design";
++    description = "2D CAD For GNOME";
++    maintainers = with lib.maintainers; [ linsui ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "io.github.dubstar_04.design";
++  };
++}

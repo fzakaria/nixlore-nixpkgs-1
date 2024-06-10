@@ -1,72 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.incomfort-client: 0.5.0 -> 0.6.1
-Date: Mon, 10 Jun 2024 18:50:12 +0000
-Message-ID: <318878.patch.d57b7c38d003@nixpkgs.nixlore.dev>
-In-Reply-To: <318878@nixpkgs.nixlore.dev>
-References: <318878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.btsocket: 0.2.0 -> 0.3.0
+Date: Mon, 10 Jun 2024 18:50:19 +0000
+Message-ID: <318879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318878/commits/d57b7c38d003ab5286c71f33d3ad8722f0a1ccd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318879
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zxdavb/incomfort-client/compare/refs/tags/v0.5.0...v0.6.1
+Diff: https://github.com/ukBaz/python-btsocket/compare/v0.2.0...v0.3.0
 
-Changelog: https://github.com/jbouwh/incomfort-client/releases/tag/v0.6.1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/incomfort-client/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/incomfort-client/default.nix b/pkgs/development/python-modules/incomfort-client/default.nix
-index d0db1936ba06..e208e47479be 100644
---- a/pkgs/development/python-modules/incomfort-client/default.nix
-+++ b/pkgs/development/python-modules/incomfort-client/default.nix
-@@ -7,29 +7,31 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "incomfort-client";
--  version = "0.5.0";
--  format = "setuptools";
-+  version = "0.6.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "zxdavb";
--    repo = pname;
--    rev = "refs/tags/${version}";
-+    repo = "incomfort-client";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-kdPue3IfF85O+0dgvX+dN6S4WoQmjxdCfwfv83SnO8E=";
-   };
- 
--  propagatedBuildInputs = [ aiohttp ];
-+  build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  dependencies = [ aiohttp ];
- 
--  checkInputs = [
-+  nativeCheckInputs = [
-     aioresponses
-     pytest-asyncio
-+    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [ "incomfortclient" ];
-@@ -37,6 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to poll Intergas boilers via a Lan2RF gateway";
-     homepage = "https://github.com/zxdavb/incomfort-client";
-+    changelog = "https://github.com/jbouwh/incomfort-client/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318879
+base-commit: 3be88f5dc7f56dcc747cce2a641ca71e3f8b6890

@@ -1,17 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Mon, 10 Jun 2024 01:13:32 +0000
-Message-ID: <317772.c2157003197@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 01:14:27 +0000
+Message-ID: <317772.r2106468689@nixpkgs.nixlore.dev>
 In-Reply-To: <317772@nixpkgs.nixlore.dev>
 References: <317772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#issuecomment-2157003197
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#pullrequestreview-2106468689
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It will need a backport to 24.05 once you're done :)
+Approved.
 
-I added the backport tag so this will be backported immediately after merge.
+Yep, this looks to me like it makes things overall uniformly less busted. Thanks!
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>

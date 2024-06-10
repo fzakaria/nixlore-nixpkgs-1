@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] web-ext: 7.11.0 -> 8.0.0
-Date: Mon, 10 Jun 2024 17:40:27 +0000
-Message-ID: <318860.patch.6efcddca4e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] strictdoc: 0.0.55 -> 0.0.56
+Date: Mon, 10 Jun 2024 17:40:28 +0000
+Message-ID: <318860.patch.283e6058ca24@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/6efcddca4e76e264aa64df9385145f564c528daf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/283e6058ca2498e65cf18bb525a41c9978b3455f
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/web-ext/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/st/strictdoc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
-index bb9cda866e7f..4ae89c8a7daa 100644
---- a/pkgs/development/tools/web-ext/default.nix
-+++ b/pkgs/development/tools/web-ext/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
+index 3b1e2397407f..95d11ba10aee 100644
+--- a/pkgs/by-name/st/strictdoc/package.nix
++++ b/pkgs/by-name/st/strictdoc/package.nix
+@@ -5,14 +5,14 @@
  
- buildNpmPackage rec {
-   pname = "web-ext";
--  version = "7.11.0";
-+  version = "8.0.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "strictdoc";
+-  version = "0.0.55";
++  version = "0.0.56";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "web-ext";
-     rev = version;
--    hash = "sha256-tXYqAAzxAFQGREkNGgBrHLp7ukRDMtr0bPYW7hOEniY=";
-+    hash = "sha256-lMfvD5EVWpDcX54nJI3eReF/EMMuZYxtKdHKwk4Lrxk=";
+     owner = "strictdoc-project";
+     repo = "strictdoc";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-QIwDtOaqRq59zdF5IZ7xwas5LLYt98Vyv00HkgGgahM=";
++    hash = "sha256-T2xFMExRas7mxfjmAZnv3kiHdc+eEFdCf7TG1ABzgWM=";
    };
  
--  npmDepsHash = "sha256-uKAEWe28zUgE7Fv00sGXD5dKje/pHh22yJlYtk+7tN8=";
-+  npmDepsHash = "sha256-RVyIpzVom48/avot9bbjXYg2E5+b3GlCHaKNfMEk968=";
- 
-   npmBuildFlags = [ "--production" ];
- 
+   nativeBuildInputs = [

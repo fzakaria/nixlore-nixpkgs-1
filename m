@@ -1,32 +1,23 @@
-From: "XeL64" <XeL64@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: qjackrcd
-Date: Mon, 10 Jun 2024 22:19:46 +0000
-Message-ID: <318918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keycloak: 24.0.5 -> 25.0.1
+Date: Mon, 10 Jun 2024 22:21:38 +0000
+Message-ID: <318814.c2159406371@nixpkgs.nixlore.dev>
+In-Reply-To: <318814@nixpkgs.nixlore.dev>
+References: <318814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318918
-X-GitHub-Login: XeL64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318814#issuecomment-2159406371
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+```
+        > caused by:
+       >  rendering release-notes/rl-2205.section.md
+       >
+       > caused by:
+       > bad local reference, id #opt-services.keycloak.settings.hostname-strict-backchannel not known
+```
 
-QJackRcd is a simple recorder with silence detection.
-
-**Metadata**
-
-* homepage URL: https://orouits.github.io/qjackrcd/
-* source URL: https://github.com/orouits/qjackrcd
-* license: gpl2+
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/318918
+What should we do about this?

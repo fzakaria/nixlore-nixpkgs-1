@@ -1,23 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.memprof-limits: init at 0.2.1
-Date: Mon, 10 Jun 2024 20:18:20 +0000
-Message-ID: <318800.rc1633780230@nixpkgs.nixlore.dev>
-In-Reply-To: <318800.patch.e8ce6e1823c0@nixpkgs.nixlore.dev>
-References: <318800@nixpkgs.nixlore.dev> <318800.patch.e8ce6e1823c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.whirlpool-sixth-sense: 0.18.8 -> 0.18.9
+Date: Mon, 10 Jun 2024 20:18:42 +0000
+Message-ID: <318886.c2159210715@nixpkgs.nixlore.dev>
+In-Reply-To: <318886@nixpkgs.nixlore.dev>
+References: <318886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318800#discussion_r1633780230
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318886#issuecomment-2159210715
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/memprof-limits/default.nix b/pkgs/development/ocaml-modules/memprof-limits/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, buildDunePackage, fetchFromGitLab, ocaml }:
-> +
-> +if (lib.versionOlder ocaml.version "5.0.0") then
+Result of `nixpkgs-review pr 318886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-if !(lib.versionOlder ocaml.version "5.0.0") then
-```
+  5 packages built:
+
+- home-assistant-component-tests.whirlpool
+- python311Packages.whirlpool-sixth-sense
+- python311Packages.whirlpool-sixth-sense.dist
+- python312Packages.whirlpool-sixth-sense
+- python312Packages.whirlpool-sixth-sense.dist

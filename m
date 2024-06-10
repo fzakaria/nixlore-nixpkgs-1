@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valeStyles.proselint: 0.3.3 -> 0.3.4
-Date: Mon, 10 Jun 2024 01:05:45 +0000
-Message-ID: <318662.patch.465025e57674@nixpkgs.nixlore.dev>
-In-Reply-To: <318662@nixpkgs.nixlore.dev>
-References: <318662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
+Date: Mon, 10 Jun 2024 01:08:41 +0000
+Message-ID: <318604.rc1632476582@nixpkgs.nixlore.dev>
+In-Reply-To: <318604.rc1632429580@nixpkgs.nixlore.dev>
+References: <318604@nixpkgs.nixlore.dev> <318604.rc1632429580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318662/commits/465025e57674363fb9b2699f39bc88a54f0b4da6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#discussion_r1632476582
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/styles.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2013,6 +2023,16 @@ let
+>        '';
+>      };
+>  
+> +    ipv6PREF64Prefixes = mkOption {
+> +      default = [];
+> +      example = [ { Prefix = "2001:db8::/96"; } ];
 
-diff --git a/pkgs/tools/text/vale/styles.nix b/pkgs/tools/text/vale/styles.nix
-index 359a9beaaf86..4b371972de16 100644
---- a/pkgs/tools/text/vale/styles.nix
-+++ b/pkgs/tools/text/vale/styles.nix
-@@ -96,12 +96,12 @@ in
- 
-   proselint = buildStyle rec {
-     name = "proselint";
--    version = "0.3.3";
-+    version = "0.3.4";
-     src = fetchFromGitHub {
-       owner = "errata-ai";
-       repo = "proselint";
-       rev = "v${version}";
--      hash = "sha256-faeWr1bRhnKsycJY89WqnRv8qIowUmz3EQvDyjtl63w=";
-+      hash = "sha256-ryKJDX1JrvDWVKLC5qQGctweDf74yuwEXxl/IqumM4s=";
-     };
-     meta = {
-       description = "Vale-compatible implementation of Python's proselint linter";
+I don't mind either way, but we have a few other places in nixpkgs where NAT64-related things are being done, and we use the rfc3849 documentation prefix (albeit with varying prefix sizes) for those. I guess it's a matter of how the examples are interpreted, as an example of how a valid config looks, or as an example of a config that would be used in the real world. ~For consistency, I think keeping it as is is preferred.~ I'm mistaken, usage seems mixed. I'll change to the real-world example!

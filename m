@@ -1,116 +1,81 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] miracle-wm: init at 0.2.1
-Date: Mon, 10 Jun 2024 14:24:27 +0000
-Message-ID: <318815.patch.e73d97b2d6a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/miracle-wm: init
+Date: Mon, 10 Jun 2024 14:24:28 +0000
+Message-ID: <318815.patch.ed443c58a8f0@nixpkgs.nixlore.dev>
 In-Reply-To: <318815@nixpkgs.nixlore.dev>
 References: <318815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815/commits/e73d97b2d6a61f1fd729ede4fe62d88112c1f3c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815/commits/ed443c58a8f0021142b5da39fbf38ef99b114aa7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/miracle-wm/package.nix | 91 ++++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/mi/miracle-wm/package.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/miracle-wm.nix | 43 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/miracle-wm.nix
 
-diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 53c314bb05d5..e48a836a6abd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -304,6 +304,7 @@
+   ./programs/wayland/hyprlock.nix
+   ./programs/wayland/hyprland.nix
+   ./programs/wayland/labwc.nix
++  ./programs/wayland/miracle-wm.nix
+   ./programs/wayland/river.nix
+   ./programs/wayland/sway.nix
+   ./programs/wayland/waybar.nix
+diff --git a/nixos/modules/programs/wayland/miracle-wm.nix b/nixos/modules/programs/wayland/miracle-wm.nix
 new file mode 100644
-index 000000000000..22e937d43376
+index 000000000000..a4c843523dc4
 --- /dev/null
-+++ b/pkgs/by-name/mi/miracle-wm/package.nix
-@@ -0,0 +1,91 @@
++++ b/nixos/modules/programs/wayland/miracle-wm.nix
+@@ -0,0 +1,43 @@
 +{
-+  stdenv,
++  config,
++  pkgs,
 +  lib,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  cmake,
-+  glib,
-+  gtest,
-+  libevdev,
-+  libnotify,
-+  libxkbcommon,
-+  mir,
-+  nlohmann_json,
-+  pkg-config,
-+  yaml-cpp,
++  ...
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "miracle-wm";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mattkae";
-+    repo = "miracle-wm";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-bpKv0E3nfnJkeYsVgJ/d3f8bCZ1mBn9Faj5YUXsPCAk=";
-+  };
-+
-+  postPatch =
-+    ''
-+      substituteInPlace session/usr/local/share/wayland-sessions/miracle-wm.desktop.in \
-+        --replace-fail '@CMAKE_INSTALL_FULL_BINDIR@/miracle-wm' 'miracle-wm'
-+    ''
-+    + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'add_subdirectory(tests/)' ""
++let
++  cfg = config.programs.wayland.miracle-wm;
++in
++{
++  options.programs.wayland.miracle-wm = {
++    enable = lib.mkEnableOption ''
++      miracle-wm, a tiling Mir based Wayland compositor. You can manually launch miracle-wm by
++      executing "exec miracle-wm" on a TTY, or launch it from a display manager.
++      Consult the USERGUIDE.md at <https://github.com/mattkae/miracle-wm> for information on
++      how to use & configure it
 +    '';
-+
-+  strictDeps = true;
-+
-+  # Source has a path "session/usr/local/...", don't break references to that
-+  dontFixCmake = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    libevdev
-+    libnotify
-+    libxkbcommon
-+    mir
-+    nlohmann_json
-+    yaml-cpp
-+  ];
-+
-+  checkInputs = [ gtest ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ./bin/miracle-wm-tests
-+
-+    runHook postCheck
-+  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+    providedSessions = [ "miracle-wm" ];
 +  };
 +
-+  meta = with lib; {
-+    description = "Tiling Wayland compositor based on Mir";
-+    longDescription = ''
-+      miracle-wm is a Wayland compositor based on Mir. It features a tiling window manager at its core, very much in
-+      the style of i3 and sway. The intention is to build a compositor that is flashier and more feature-rich than
-+      either of those compositors, like swayfx.
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment = {
++          systemPackages = [ pkgs.miracle-wm ];
++        };
 +
-+      See the user guide for info on how to use miracle-wm: https://github.com/mattkae/miracle-wm/blob/v${finalAttrs.version}/USERGUIDE.md
-+    '';
-+    homepage = "https://github.com/mattkae/miracle-wm";
-+    license = licenses.gpl3Only;
-+    mainProgram = "miracle-wm";
-+    maintainers = with maintainers; [ OPNA2608 ];
-+    platforms = platforms.linux;
-+  };
-+})
++        # To make the miracle-wm session available if a display manager like SDDM is enabled:
++        services.displayManager.sessionPackages = [ pkgs.miracle-wm ];
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        # Hardcoded path in Mir, not really possible to disable
++        enableXWayland = true;
++        # No portal support yet: https://github.com/mattkae/miracle-wm/issues/164
++        enableWlrPortal = false;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [ OPNA2608 ];
++}

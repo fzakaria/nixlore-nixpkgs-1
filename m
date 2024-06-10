@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allmark: migrate to buildGoModule
+Subject: Re: [PATCH 0/1] govers: migrate to buildGoModule
 Date: Mon, 10 Jun 2024 09:14:43 +0000
-Message-ID: <318220.c2157800784@nixpkgs.nixlore.dev>
-In-Reply-To: <318220@nixpkgs.nixlore.dev>
-References: <318220@nixpkgs.nixlore.dev>
+Message-ID: <318229.c2157800808@nixpkgs.nixlore.dev>
+In-Reply-To: <318229@nixpkgs.nixlore.dev>
+References: <318229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318220#issuecomment-2157800784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318229#issuecomment-2157800808
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

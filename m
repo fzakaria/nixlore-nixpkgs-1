@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.19 -> 22.3.20
-Date: Sun, 09 Jun 2024 23:55:44 +0000
-Message-ID: <318464.merged.1717977344@nixpkgs.nixlore.dev>
-In-Reply-To: <318464@nixpkgs.nixlore.dev>
-References: <318464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 2.2.2 -> 2.2.3
+Date: Mon, 10 Jun 2024 00:06:17 +0000
+Message-ID: <318545.c2156912613@nixpkgs.nixlore.dev>
+In-Reply-To: <318545@nixpkgs.nixlore.dev>
+References: <318545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318464
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318545#issuecomment-2156912613
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2036ad5f8094dbf92ca1630171d796c6d70c6e93.
+@symphorien: Hm, weird... I can reproduce the same one sometimes, so my guess is it's some kind of race condition. The same issue is happening on 2.2.2 as well, btw.

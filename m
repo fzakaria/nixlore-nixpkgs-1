@@ -1,52 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headscale: backport trim of oidc secret path
-Date: Mon, 10 Jun 2024 15:14:12 +0000
-Message-ID: <318832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: backport trim of oidc secret path
+Date: Mon, 10 Jun 2024 15:14:13 +0000
+Message-ID: <318832.patch.b54cb6cd1159@nixpkgs.nixlore.dev>
+In-Reply-To: <318832@nixpkgs.nixlore.dev>
+References: <318832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318832/commits/b54cb6cd11597a96e03cc290fda50b0fc638a277
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This is a backport of https://github.com/juanfont/headscale/pull/1697
 which trims the oidc client_secret_path.
-
-I, [and others](https://github.com/juanfont/headscale/issues/1969), have run into issues where the oidc client_secret_path is not usable due to potential trailing newlines. While I verified my age secret did not have any, I could not use my secret file until I applied this patch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/headscale/default.nix                 |  5 +++++
+ pkgs/servers/headscale/trim-oidc-secret-path.patch | 13 +++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/servers/headscale/trim-oidc-secret-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318832
-base-commit: 456059e99649ecfe036d81fae934db9eff79d198
+diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
+index e1f508aa766a..8bb5a1eef31b 100644
+--- a/pkgs/servers/headscale/default.nix
++++ b/pkgs/servers/headscale/default.nix
+@@ -18,6 +18,11 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-IOkbbFtE6+tNKnglE/8ZuNxhPSnloqM2sLgTvagMmnc=";
+ 
++  patches = [
++    # backport of https://github.com/juanfont/headscale/pull/1697
++    ./trim-oidc-secret-path.patch
++  ];
++
+   ldflags = ["-s" "-w" "-X github.com/juanfont/headscale/cmd/headscale/cli.Version=v${version}"];
+ 
+   nativeBuildInputs = [installShellFiles];
+diff --git a/pkgs/servers/headscale/trim-oidc-secret-path.patch b/pkgs/servers/headscale/trim-oidc-secret-path.patch
+new file mode 100644
+index 000000000000..4275988aa7db
+--- /dev/null
++++ b/pkgs/servers/headscale/trim-oidc-secret-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/hscontrol/config.go b/hscontrol/config.go
++index 0e83a1c..71fbfb0 100644
++--- a/hscontrol/config.go
+++++ b/hscontrol/config.go
++@@ -573,7 +573,7 @@ func GetHeadscaleConfig() (*Config, error) {
++ 		if err != nil {
++ 			return nil, err
++ 		}
++-		oidcClientSecret = string(secretBytes)
+++		oidcClientSecret = strings.TrimSpace(string(secretBytes))
++ 	}
++ 
++ 	return &Config{

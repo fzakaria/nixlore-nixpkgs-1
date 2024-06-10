@@ -1,46 +1,44 @@
-From: "mewoocat" <mewoocat@users.noreply.github.com>
+From: "mewoocat" <97066700+mewoocat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wallust: 2.10.0 -> 3.0.0-beta
-Date: Mon, 10 Jun 2024 04:21:20 +0000
-Message-ID: <318687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wallust: 2.10.0 -> 3.0.0-beta
+Date: Mon, 10 Jun 2024 04:21:21 +0000
+Message-ID: <318687.patch.52b57fa96e23@nixpkgs.nixlore.dev>
+In-Reply-To: <318687@nixpkgs.nixlore.dev>
+References: <318687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318687/commits/52b57fa96e2306525a2b71f8695d8720bfdf61e7
 X-GitHub-Login: mewoocat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Change log: https://codeberg.org/explosion-mental/wallust/releases/tag/3.0.0-beta
-
-Closes #288779
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/wallust/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318687
-base-commit: 05b78ed8b29f51f89891b2a83348e44e1067a49b
+diff --git a/pkgs/applications/misc/wallust/default.nix b/pkgs/applications/misc/wallust/default.nix
+index e92d5517026f..28ce000b1498 100644
+--- a/pkgs/applications/misc/wallust/default.nix
++++ b/pkgs/applications/misc/wallust/default.nix
+@@ -6,7 +6,7 @@
+ , makeWrapper
+ }:
+ let
+-  version = "2.10.0";
++  version = "3.0.0-beta";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "wallust";
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
+     owner = "explosion-mental";
+     repo = "wallust";
+     rev = version;
+-    hash = "sha256-0kPmr7/2uVncpCGVOeIkYlm2M0n9+ypVl7bQ9HnqLb4=";
++    hash = "sha256-gGyxRdv2I/3TQWrTbUjlJGsaRv4SaNE+4Zo9LMWmxk8";
+   };
+ 
+-  cargoHash = "sha256-p1NKEppBYLdCsTY7FHPzaGladLv5HqIVNJxSoFJOx50=";
++  cargoHash = "sha256-dkHS8EOzmn5VLiKP3SMT0ZGAsk2wzvQeioG7NuGGUzA=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 

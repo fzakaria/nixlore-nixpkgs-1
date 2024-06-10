@@ -1,40 +1,64 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "rrix" <rrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waypipe: 0.9.0 -> 0.9.1
-Date: Mon, 10 Jun 2024 20:33:43 +0000
-Message-ID: <318903.patch.67851e82ae78@nixpkgs.nixlore.dev>
-In-Reply-To: <318903@nixpkgs.nixlore.dev>
-References: <318903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantalaimon: add glib typelib to GI_TYPELIB_PATH
+Date: Mon, 10 Jun 2024 20:35:19 +0000
+Message-ID: <318904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318903/commits/67851e82ae78f772a91e89d295f556d70aece002
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318904
+X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/mstoeckl/waypipe/-/releases/v0.9.1
----
- pkgs/applications/networking/remote/waypipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/remote/waypipe/default.nix b/pkgs/applications/networking/remote/waypipe/default.nix
-index 5137867ee437..122f3f6bdf1b 100644
---- a/pkgs/applications/networking/remote/waypipe/default.nix
-+++ b/pkgs/applications/networking/remote/waypipe/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "waypipe";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mstoeckl";
-     repo = "waypipe";
-     rev = "v${version}";
--    hash = "sha256-zk5IzZiFff9EeJn24/QmE1ybcBkxpaz6Owp77CfCwV0=";
-+    hash = "sha256-4I8ohllhIA3/LNgFAKH5GwwHKO5QKNex0+Be0OOgR14=";
-   };
- 
-   strictDeps = true;
+After upgrading from 23.11 to 24.05 my pantalaimon and pantalaimon-headless would fail to start
+```
+pantalaimon[520124]: Traceback (most recent call last):
+pantalaimon[520124]:   File "/nix/store/696z8j4sh013k1zv0nmv7w989rksjfzc-pantalaimon-0.10.5/bin/.pantalaimon-wrapped", line 6, in <module>
+pantalaimon[520124]:     from pantalaimon.main import main
+pantalaimon[520124]:   File "/nix/store/696z8j4sh013k1zv0nmv7w989rksjfzc-pantalaimon-0.10.5/lib/python3.11/site-packages/pantalaimon/main.py", line 34, in <module>
+ppantalaimon[520124]:   File "/nix/store/696z8j4sh013k1zv0nmv7w989rksjfzc-pantalaimon-0.10.5/lib/python3.11/site-packages/pantalaimon/ui.py", line 30, in <module>
+pantalaimon[520124]:     from gi.repository import GLib
+pantalaimon[520124]:   File "/nix/store/0x1rkqvaiddldc1si8wjwphz7wbny269-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/importer.py", line 133, in create_module
+pantalaimon[520124]:     raise ImportError('cannot import name %s, '
+pantalaimon[520124]: ImportError: cannot import name GLib, introspection typelib not found
+systemd[1988]: pantalaimon.service: Main process exited, code=exited, status=1/FAILURE
+```
+This is usually managed by `wrapGAppsHook` but we only need glib typelib to make this work, so I set up a GI_TYPELIB_PATH wrapper modeled on wrappers in other nixpkgs.
+
+This change allows pantalaimon to start and sync and have a working dbus interface.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318904
+base-commit: 88cf973c56fa582d926bce5d5fe1848ed3fe3114

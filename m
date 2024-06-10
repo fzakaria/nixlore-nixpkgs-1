@@ -1,19 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Create yarnBuildHook and yarnConfigHook
-Date: Mon, 10 Jun 2024 06:26:47 +0000
-Message-ID: <318015.rc1632644964@nixpkgs.nixlore.dev>
-In-Reply-To: <318015.rc1632438660@nixpkgs.nixlore.dev>
-References: <318015@nixpkgs.nixlore.dev> <318015.rc1632438660@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 06:37:12 +0000
+Message-ID: <318015.rc1632654194@nixpkgs.nixlore.dev>
+In-Reply-To: <318015.rc1632439170@nixpkgs.nixlore.dev>
+References: <318015@nixpkgs.nixlore.dev> <318015.rc1632439170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015#discussion_r1632644964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015#discussion_r1632654194
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh
+> diff --git a/pkgs/by-name/vi/vim-language-server/package.nix b/pkgs/by-name/vi/vim-language-server/package.nix
 
-> Are you planning to use this hook in the existing functionality, too? Otherwise I am afraid that they might diverge in the future.
+> I think we could combine the two hook use commits but not that important
 
-I don't understand. The existing functionality vs which other functionality?
+Done.

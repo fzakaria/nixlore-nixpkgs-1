@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glrnvim: init at 1.4.0
-Date: Mon, 10 Jun 2024 15:20:03 +0000
-Message-ID: <317006.rc1633434551@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 15:20:47 +0000
+Message-ID: <317006.rc1633436098@nixpkgs.nixlore.dev>
 In-Reply-To: <317006.patch.32ad702bf48a@nixpkgs.nixlore.dev>
 References: <317006@nixpkgs.nixlore.dev> <317006.patch.32ad702bf48a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#discussion_r1633434551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#discussion_r1633436098
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gl/glrnvim/package.nix b/pkgs/by-name/gl/glrnvim/package.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +    install -Dm644 glrnvim.svg $out/share/icons/hicolor/scalable/apps/glrnvim.svg
-> +  '';
+> +  src = fetchFromGitHub {
+> +    owner = "beeender";
+> +    repo = "glrnvim";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-n3t3s3fzmBGXRDydYxNJ13itKul8dyLNW6HP8Di4hY0=";
+> +  };
 > +
-> +  meta = {
-> +    description = "A really fast & stable neovim GUI could be accelerated by GPU";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ aacebedo ];
-> +    platforms = lib.platforms.unix;
+> +  cargoSha256 = "sha256-cHEse+pXwgPTL8GJyY4s1mhWXGTY8Fnn2rFpA5SNerY=";
 
-unix is the default platform for buildRustPackage. So we can commit that.
+We should use the newer cargoHash here

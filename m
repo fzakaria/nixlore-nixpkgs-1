@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 3.4.1 -> 3.5.0
-Date: Mon, 10 Jun 2024 21:39:15 +0000
-Message-ID: <318435.c2159329992@nixpkgs.nixlore.dev>
-In-Reply-To: <318435@nixpkgs.nixlore.dev>
-References: <318435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indi-full: 2.0.7 -> 2.0.8
+Date: Mon, 10 Jun 2024 21:54:36 +0000
+Message-ID: <318152.c2159357241@nixpkgs.nixlore.dev>
+In-Reply-To: <318152@nixpkgs.nixlore.dev>
+References: <318152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318435#issuecomment-2159329992
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318152#issuecomment-2159357241
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+done in https://github.com/NixOS/nixpkgs/pull/316839

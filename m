@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govers: migrate to buildGoModule
+Subject: Re: [PATCH 0/2] tmsu: migrate to buildGoModule
 Date: Mon, 10 Jun 2024 12:05:51 +0000
-Message-ID: <318229.c2158165960@nixpkgs.nixlore.dev>
-In-Reply-To: <318229@nixpkgs.nixlore.dev>
-References: <318229@nixpkgs.nixlore.dev>
+Message-ID: <318316.c2158165978@nixpkgs.nixlore.dev>
+In-Reply-To: <318316@nixpkgs.nixlore.dev>
+References: <318316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318229#issuecomment-2158165960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318316#issuecomment-2158165978
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

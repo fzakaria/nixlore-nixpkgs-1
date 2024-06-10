@@ -1,17 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmsu: migrate to buildGoModule
-Date: Mon, 10 Jun 2024 10:39:56 +0000
-Message-ID: <318316.r2107433087@nixpkgs.nixlore.dev>
-In-Reply-To: <318316@nixpkgs.nixlore.dev>
-References: <318316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
+Date: Mon, 10 Jun 2024 10:42:43 +0000
+Message-ID: <318306.c2158001770@nixpkgs.nixlore.dev>
+In-Reply-To: <318306@nixpkgs.nixlore.dev>
+References: <318306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318316#pullrequestreview-2107433087
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#issuecomment-2158001770
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Everything done except for the `adm` group change. I propose we merge this in as-is.
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+if adding the group becomes necessary, we can still fix it in a followup. It wasn't necessary for grafana-agent to get systemd journal logs collected, so I'd be surprised it'd be necessary for alloy.

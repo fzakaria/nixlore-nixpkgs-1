@@ -1,19 +1,22 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240604 -> 20240610
-Date: Mon, 10 Jun 2024 00:07:54 +0000
-Message-ID: <318649.c2156913599@nixpkgs.nixlore.dev>
-In-Reply-To: <318649@nixpkgs.nixlore.dev>
-References: <318649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Mon, 10 Jun 2024 00:08:50 +0000
+Message-ID: <318647.rc1632438633@nixpkgs.nixlore.dev>
+In-Reply-To: <318647.patch.8e951c23494a@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev> <318647.patch.8e951c23494a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318649#issuecomment-2156913599
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1632438633
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318649` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -51,9 +51,12 @@ buildDotnetModule rec {
+>      ln --force --symbolic "${lib.getExe _7zzWithOptionalUnfreeRarSupport}" src/ArchiveManagement/NexusMods.FileExtractor/runtimes/linux-x64/native/7zz
+>    '';
+>  
+> +  NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR = 1; # Use nixpkgs 7zz executable
 
-  1 package built:
-
-- signalbackup-tools
+Does passing arbitrary attrs to `buildDotnetModule` put them in the env or should this line be moved elsewhere?

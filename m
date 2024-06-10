@@ -1,27 +1,21 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govers: migrate to buildGoModule
-Date: Mon, 10 Jun 2024 14:03:43 +0000
-Message-ID: <318229.rc1633311889@nixpkgs.nixlore.dev>
-In-Reply-To: <318229.rc1633287666@nixpkgs.nixlore.dev>
-References: <318229@nixpkgs.nixlore.dev> <318229.rc1633287666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmux: 0.10.4 -> 0.11.2
+Date: Mon, 10 Jun 2024 14:04:57 +0000
+Message-ID: <318519.c2158469553@nixpkgs.nixlore.dev>
+In-Reply-To: <318519@nixpkgs.nixlore.dev>
+References: <318519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318229#discussion_r1633311889
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318519#issuecomment-2158469553
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/govers/package.nix b/pkgs/by-name/go/govers/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rogpeppe";
-> +    repo = "govers";
-> +    rev = "77fd787551fc5e7ae30696e009e334d52d2d3a43";
-> +    sha256 = "sha256-lpc8wFKAB+A8mBm9q3qNzTM8ktFS1MYdIvZVFP0eiIs=";
-> +  };
+Result of `nixpkgs-review pr 318519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done!
+  1 package built:
+
+- gitmux
+
+LGTM!

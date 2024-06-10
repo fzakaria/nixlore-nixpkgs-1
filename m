@@ -1,68 +1,45 @@
-From: "thyTwilightGoth" <thyTwilightGoth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mesa 24.0.7 Breaks FFXIV running via XIVLauncher on Intel Arc GPU's
-Date: Mon, 10 Jun 2024 21:54:49 +0000
-Message-ID: <318914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
+Date: Mon, 10 Jun 2024 21:58:01 +0000
+Message-ID: <318786.c2159372481@nixpkgs.nixlore.dev>
+In-Reply-To: <318786@nixpkgs.nixlore.dev>
+References: <318786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318914
-X-GitHub-Login: thyTwilightGoth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2159372481
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running FFXIV through XIVLauncher when your Mesa version is 24.0.7 on an Intel Arc GPU it appears that certain duties cause the game to crash
+Result of `nixpkgs-review pr 318786` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have a Intel Arc GPU
-2. Run FFXIV Through XIVLauncher as normal
-3. Queue for the duty "The Dead Ends" seems to pretty consistently cause the crash within the first few secs.
+  8 packages marked as broken and skipped:
 
-### Expected behavior
-The game runs as normal
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 
-### Additional context
-The error in the console that shows up in a couple variations, but the reason for the error is always the same:
-```
-err:   DxvkSubmissionQueue: Failed to sync fence: VK_ERROR_DEVICE_LOST
-err:   DxvkSubmissionQueue: Command submission failed: VK_ERROR_DEVICE_LOST
-```
-It is always ``` VK_ERROR_DEVICE_LOST ```
+  16 packages built:
 
-And ocasinally the game runs long enough to invoke an error:
-```
-a fatal directx error has occurred 11000001
-```
-There are a couple variations of this error, but they all seem related and have been an issue since the Stormblood Expansion and might be a bug in the game itself that the devs have yet to fix.
-
-I will also be making a bug report on the Mesa project. I am mostly wondering if temporarily if Mesa 23.1.9 could be packaged with XIVLauncher for the time being or if another fix is feasible.
-
-### Notify maintainers
-@witchof0x20 
-@wegank 
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.11-xanmod1, NixOS, 24.05 (Uakari), 24.05.1135.9b5328b7f761`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-24.05, nixos-prev-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.11-xanmod1, NixOS, 24.05 (Uakari), 24.05.1135.9b5328b7f761`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-24.05, nixos-prev-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/318914
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

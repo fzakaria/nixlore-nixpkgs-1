@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] decker: 1.41 -> 1.43
-Date: Mon, 10 Jun 2024 17:40:16 +0000
-Message-ID: <318860.patch.f541e553dd59@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] qlcplus: 4.13.0 -> 4.13.1
+Date: Mon, 10 Jun 2024 17:40:17 +0000
+Message-ID: <318860.patch.cf73a29daefa@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/f541e553dd5980849ef80e99509f7f62a6cb1f3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/cf73a29daefa18960d440e09060d778d531646d9
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/decker/package.nix | 4 ++--
+ pkgs/applications/misc/qlcplus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/decker/package.nix b/pkgs/by-name/de/decker/package.nix
-index 4ce73c54b7a5..4469b285e8aa 100644
---- a/pkgs/by-name/de/decker/package.nix
-+++ b/pkgs/by-name/de/decker/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/misc/qlcplus/default.nix b/pkgs/applications/misc/qlcplus/default.nix
+index 806ed8380f51..558483804ef6 100644
+--- a/pkgs/applications/misc/qlcplus/default.nix
++++ b/pkgs/applications/misc/qlcplus/default.nix
+@@ -5,13 +5,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "decker";
--  version = "1.41";
-+  version = "1.43";
+ mkDerivation rec {
+   pname = "qlcplus";
+-  version = "4.13.0";
++  version = "4.13.1";
  
    src = fetchFromGitHub {
-     owner = "JohnEarnest";
-     repo = "Decker";
-     rev = "v${version}";
--    hash = "sha256-AnWFAa96/lO5to7mVzHGkyzJ8U+2A9u9N1w91vHDsFo=";
-+    hash = "sha256-8P8P5hakIMR+9ug61hkXyt6q1DrcwylKbDCvgFmQPdA=";
+     owner = "mcallegari";
+     repo = "qlcplus";
+     rev = "QLC+_${version}";
+-    sha256 = "11av9hg6l0pb1lmlw35v1v2q9mmqz65yfaq01454y5qlmsbxpgkp";
++    sha256 = "sha256-AKmPxHOlMtea3q0NDULp3XfJ0JnYeF/iFUJw0dDOiio=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [ qmake pkg-config ];

@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] neo4j-desktop: 1.5.8 -> 1.5.9
-Date: Mon, 10 Jun 2024 17:40:33 +0000
-Message-ID: <318860.patch.f86bcce2f07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] codeql: 2.17.3 -> 2.17.4
+Date: Mon, 10 Jun 2024 17:40:34 +0000
+Message-ID: <318860.patch.a603e35149f4@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/f86bcce2f07bb1a788ef2199fd9ee45502d29520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/a603e35149f48594193bb1742c6bd5381828565e
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/neo4j-desktop/default.nix | 4 ++--
+ pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/neo4j-desktop/default.nix b/pkgs/applications/misc/neo4j-desktop/default.nix
-index 6c1ac1ede965..7eaf56a3fffe 100644
---- a/pkgs/applications/misc/neo4j-desktop/default.nix
-+++ b/pkgs/applications/misc/neo4j-desktop/default.nix
-@@ -1,11 +1,11 @@
- { appimageTools, lib, fetchurl }:
- let
-   pname = "neo4j-desktop";
--  version = "1.5.8";
-+  version = "1.5.9";
+diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
+index beff3c5aeb41..2bbd0135d615 100644
+--- a/pkgs/development/tools/analysis/codeql/default.nix
++++ b/pkgs/development/tools/analysis/codeql/default.nix
+@@ -2,7 +2,7 @@
  
-   src = fetchurl {
-     url = "https://s3-eu-west-1.amazonaws.com/dist.neo4j.org/${pname}/linux-offline/${pname}-${version}-x86_64.AppImage";
--    hash = "sha256-RqzR4TuvDasbkj/wKvOOS7r46sXDxvw3B5ydFGZeHX8=";
-+    hash = "sha256-04I1p5wtndIflHqS5qQVf3s8F9ORJ+oy4wi/5PQbnWk=";
+ stdenv.mkDerivation rec {
+   pname = "codeql";
+-  version = "2.17.3";
++  version = "2.17.4";
+ 
+   dontConfigure = true;
+   dontBuild = true;
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
+-    hash = "sha256-g/+Hf+4cOkud+Gfj/2rqlZ6duzn3A3fkF6mXjXjTypA=";
++    hash = "sha256-4BfIu81e/XR23Kp8+b6/KRbuji2Od53a1urcyjXX1q8=";
    };
  
-   appimageContents = appimageTools.extract { inherit pname version src; };
+   nativeBuildInputs = [

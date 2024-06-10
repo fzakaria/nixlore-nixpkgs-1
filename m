@@ -1,34 +1,19 @@
-From: "Ali Caglayan" <alizter@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comby: fix typo in minimalOCamlVersion
-Date: Mon, 10 Jun 2024 14:48:54 +0000
-Message-ID: <318825.patch.be4dda09aa38@nixpkgs.nixlore.dev>
-In-Reply-To: <318825@nixpkgs.nixlore.dev>
-References: <318825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-catwalk: 1.3.1 -> 1.3.2; change source
+Date: Mon, 10 Jun 2024 14:49:17 +0000
+Message-ID: <318769.c2158573964@nixpkgs.nixlore.dev>
+In-Reply-To: <318769@nixpkgs.nixlore.dev>
+References: <318769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318825/commits/be4dda09aa3862865af2ea0d8cb3dc44a281ee0b
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318769#issuecomment-2158573964
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ali Caglayan <alizter@gmail.com>
+Result of `nixpkgs-review pr 318769` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-<!-- ps-id: 9da7f80a-ae75-4045-96f9-828c1fb184a7 -->
----
- pkgs/development/tools/comby/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
-index f6f7357c1557..ad7ab8559688 100644
---- a/pkgs/development/tools/comby/default.nix
-+++ b/pkgs/development/tools/comby/default.nix
-@@ -16,7 +16,7 @@ let
-       inherit pname preBuild;
-       version = "1.8.1";
-       duneVersion = "3";
--      minimalOcamlVersion = "4.08.1";
-+      minimalOCamlVersion = "4.08.1";
-       doCheck = true;
- 
-       src = fetchFromGitHub {
+- catppuccin-catwalk

@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 16.2.15 -> 16.2.17
-Date: Mon, 10 Jun 2024 08:51:34 +0000
-Message-ID: <318493.merged.1718009494@nixpkgs.nixlore.dev>
-In-Reply-To: <318493@nixpkgs.nixlore.dev>
-References: <318493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etebase-server: 0.13.1 -> 0.14.2
+Date: Mon, 10 Jun 2024 08:55:59 +0000
+Message-ID: <318528.r2107139146@nixpkgs.nixlore.dev>
+In-Reply-To: <318528@nixpkgs.nixlore.dev>
+References: <318528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318493
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318528#pullrequestreview-2107139146
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b75a79581cfa1cfd676b5b85d6a8ed772635c13.
+Changes requested.
+
+Code broken in tests, i.e. https://logs.ofborg.org/?key=nixos/nixpkgs.318528&attempt_id=53257e50-72c3-4975-b8a5-1004b1173d42
+
+So this can't be merged as is. Probably requires manual changes, but will take me some time until i get to it. So feel free to pick up! :)

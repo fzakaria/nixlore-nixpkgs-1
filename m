@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] qlcplus: 4.13.0 -> 4.13.1
-Date: Mon, 10 Jun 2024 17:40:17 +0000
-Message-ID: <318860.patch.cf73a29daefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] opera: 110.0.5130.23 -> 110.0.5130.49
+Date: Mon, 10 Jun 2024 17:40:18 +0000
+Message-ID: <318860.patch.bbe5fc70c70f@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/cf73a29daefa18960d440e09060d778d531646d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/bbe5fc70c70f50474139d13d1c4ae9696b277c21
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/qlcplus/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/qlcplus/default.nix b/pkgs/applications/misc/qlcplus/default.nix
-index 806ed8380f51..558483804ef6 100644
---- a/pkgs/applications/misc/qlcplus/default.nix
-+++ b/pkgs/applications/misc/qlcplus/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index 7c8ebe80a27a..d5bd6a3e34b9 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -51,11 +51,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "opera";
+-  version = "110.0.5130.23";
++  version = "110.0.5130.49";
  
- mkDerivation rec {
-   pname = "qlcplus";
--  version = "4.13.0";
-+  version = "4.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "mcallegari";
-     repo = "qlcplus";
-     rev = "QLC+_${version}";
--    sha256 = "11av9hg6l0pb1lmlw35v1v2q9mmqz65yfaq01454y5qlmsbxpgkp";
-+    sha256 = "sha256-AKmPxHOlMtea3q0NDULp3XfJ0JnYeF/iFUJw0dDOiio=";
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    hash = "sha256-Y1YmTUvXHOXBB5Mei8lX0DCoEkOmgVCPtT1GnTqNTtA=";
++    hash = "sha256-ge2ne11BrODlvbu17G6xaLd4w2mIEsErtIaqlLY4os8=";
    };
  
-   nativeBuildInputs = [ qmake pkg-config ];
+   unpackPhase = "dpkg-deb -x $src .";

@@ -1,15 +1,20 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.bazelbuild.vscode-bazel: 0.7.0 -> 0.10.0
-Date: Mon, 10 Jun 2024 11:49:18 +0000
-Message-ID: <318760.merged.1718020158@nixpkgs.nixlore.dev>
-In-Reply-To: <318760@nixpkgs.nixlore.dev>
-References: <318760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] vscode-extensions.bazelbuild.vscode-bazel: 0.7.0 -> 0.10.0
+Date: Mon, 10 Jun 2024 11:49:47 +0000
+Message-ID: <318775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318760
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318775
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d121850173d646f6b3597abc53e5aec016030958.
+Bot-based backport to `release-24.05`, triggered by a label in #318760.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318775
+base-commit: 0792c1e661eb35dd2e07621aa98bc719d2ee9560

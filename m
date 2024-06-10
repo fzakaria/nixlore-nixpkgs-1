@@ -1,22 +1,21 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stalwart-mail: rocksdb as default storage
-Date: Mon, 10 Jun 2024 20:27:11 +0000
-Message-ID: <315908.c2159223342@nixpkgs.nixlore.dev>
-In-Reply-To: <315908@nixpkgs.nixlore.dev>
-References: <315908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] v8: mark vulnerable, move dependents to `nodejs.libv8`
+Date: Mon, 10 Jun 2024 21:48:25 +0000
+Message-ID: <315851.c2159345931@nixpkgs.nixlore.dev>
+In-Reply-To: <315851@nixpkgs.nixlore.dev>
+References: <315851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315908#issuecomment-2159223342
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851#issuecomment-2159345931
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the option would definitely not ideal, but as stalwart itself is not very stable yet, i personally would be fine in having breaking changes in the module, when its easier to migrate for the user(s).
- 
-but thx for the feedback. Ill try a bit more around, possibly i get it working anyways with the upstream (so nixpkgs) module.
+Technically and theoretically we could tie `v8` and `chromium` bumps together.
 
-edit: i gave up a export/import, started on a clean installation and migrated my mails away to a temporary server via imapsync which worked fine.
-I assume that stalwart was not happy, as the config between the old server (0.7.X with custom module) and new server (0.8.1 with nixpkgs module) was somehow not happy, it was always complaining about storage settings on re-importing. Not sure what exactly was wrong and i gave up at some point.
+Especially because `v8`'s release cycle is more or less "the latest stable v8 version is whatever chromium stable uses and ships with".
 
-Now the nixpkgs module works fine with some tweaks (that also have been pointed out here).
+We, the current `chromium.meta.maintainers` (@networkException and I), however, are already at capacity.
+
+So I would heavily prefer the solution with `nodejs.libv8` and simply marking `v8` and insecure and dropping it eventually :)

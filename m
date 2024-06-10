@@ -1,25 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Create yarnBuildHook and yarnConfigHook
-Date: Mon, 10 Jun 2024 07:30:34 +0000
-Message-ID: <318015.rc1632715884@nixpkgs.nixlore.dev>
-In-Reply-To: <318015.rc1632439271@nixpkgs.nixlore.dev>
-References: <318015@nixpkgs.nixlore.dev> <318015.rc1632439271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davmail: 6.2.0 -> 6.2.2
+Date: Mon, 10 Jun 2024 07:46:24 +0000
+Message-ID: <317735.rc1632750459@nixpkgs.nixlore.dev>
+In-Reply-To: <317735.patch.cba01c8e41ac@nixpkgs.nixlore.dev>
+References: <317735@nixpkgs.nixlore.dev> <317735.patch.cba01c8e41ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015#discussion_r1632715884
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317735#discussion_r1632750459
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vim-language-server/package.nix b/pkgs/by-name/vi/vim-language-server/package.nix
-> @@ -25,20 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
+> @@ -16,17 +16,17 @@
+> [...]
+>    pname = "davmail";
+> -  version = "6.2.0";
+> +  version = "6.2.2";
 >  
->    nativeBuildInputs = [
->      yarnConfigHook
-> +    yarnBuildHook
->      # Needed for executing package.json scripts
+>    src = fetchurl {
+>      url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-${toString rev}.zip";
+> -    sha256 = "sha256-FatB0t/BhZRMofYE0KD5LDYGjDQ8hriIszKJP8qNvhw=";
+> +    sha256 = "sha256-45paGy6SfUFXK6vY8L4tHFYiio1/5ah9vTyGImdgwHI=";
 
-> Maybe the hook should check if we have a node in PATH and if not exit with an explanation?
-
-I'm not sure about this.. Are you positive that a `node` in `$PATH` will always be required for `yarn build`?
+```suggestion
+    hash = "sha256-45paGy6SfUFXK6vY8L4tHFYiio1/5ah9vTyGImdgwHI=";
+```

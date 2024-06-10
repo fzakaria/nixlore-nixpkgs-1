@@ -1,41 +1,31 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.huggingface-hub: 0.23.2 -> 0.23.3
-Date: Mon, 10 Jun 2024 11:51:48 +0000
-Message-ID: <317443.c2158138740@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 11:54:48 +0000
+Message-ID: <317443.c2158144497@nixpkgs.nixlore.dev>
 In-Reply-To: <317443@nixpkgs.nixlore.dev>
 References: <317443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317443#issuecomment-2158138740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317443#issuecomment-2158144497
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317443` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  70 packages marked as broken and skipped:
+  50 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 - libretranslate
 - libretranslate.dist
-- open-webui
-- open-webui.dist
 - private-gpt
 - private-gpt.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.libretranslate
@@ -54,16 +44,10 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.openllm.dist
 - python311Packages.private-gpt
 - python311Packages.private-gpt.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
 - python311Packages.spacy-transformers
 - python311Packages.spacy-transformers.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
 - python311Packages.vllm
 - python311Packages.vllm.dist
 - python312Packages.argos-translate-files
@@ -76,25 +60,21 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python312Packages.farm-haystack.dist
 - python312Packages.faster-whisper
 - python312Packages.faster-whisper.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
 - python312Packages.tinygrad
 - python312Packages.tinygrad.dist
 - python312Packages.translatehtml
 - python312Packages.translatehtml.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+- tts
+- tts.dist
 
-  38 packages failed to build:
+  30 packages failed to build:
 
+- open-webui
+- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.chromadb
 - python311Packages.chromadb.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
 - python311Packages.langchain
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
@@ -103,32 +83,24 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.langchain-text-splitters
 - python311Packages.langchain-text-splitters.dist
 - python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
 - python311Packages.open-clip-torch
 - python311Packages.open-clip-torch.dist
 - python312Packages.chromadb
 - python312Packages.chromadb.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
 - python312Packages.langchain
 - python312Packages.langchain-core
 - python312Packages.langchain-core.dist
 - python312Packages.langchain-text-splitters
 - python312Packages.langchain-text-splitters.dist
 - python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
 - python312Packages.open-clip-torch
 - python312Packages.open-clip-torch.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
 - rclip
 - rclip.dist
-- shell-gpt
-- shell-gpt.dist
 
-  106 packages built:
+  136 packages built:
 
 - mokuro
 - mokuro.dist
@@ -138,8 +110,14 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.accelerate.dist
 - python311Packages.anthropic
 - python311Packages.anthropic.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
 - python311Packages.cohere
 - python311Packages.cohere.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
 - python311Packages.datasets
 - python311Packages.datasets.dist
 - python311Packages.diffusers
@@ -150,6 +128,8 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.evaluate.dist
 - python311Packages.fastembed
 - python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
 - python311Packages.gradio
 - python311Packages.gradio-client
 - python311Packages.gradio-client.dist
@@ -158,6 +138,10 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.gradio.dist
 - python311Packages.huggingface-hub
 - python311Packages.huggingface-hub.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
 - python311Packages.litellm
 - python311Packages.litellm.dist
 - python311Packages.llmx
@@ -172,8 +156,12 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.outlines.dist
 - python311Packages.peft
 - python311Packages.peft.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
 - python311Packages.sentence-transformers
 - python311Packages.sentence-transformers.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
 - python311Packages.stanza
 - python311Packages.stanza.dist
 - python311Packages.timm
@@ -184,6 +172,8 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python311Packages.torchinfo.dist
 - python311Packages.transformers
 - python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python311Packages.txtai
 - python311Packages.txtai.dist
 - python312Packages.accelerate
@@ -210,6 +200,10 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python312Packages.gradio.dist
 - python312Packages.huggingface-hub
 - python312Packages.huggingface-hub.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
 - python312Packages.llmx
@@ -226,6 +220,8 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python312Packages.peft.dist
 - python312Packages.sentence-transformers
 - python312Packages.sentence-transformers.dist
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
 - python312Packages.stanza
 - python312Packages.stanza.dist
 - python312Packages.timm
@@ -236,3 +232,9 @@ Result of `nixpkgs-review pr 317443` run on x86_64-darwin [1](https://github.com
 - python312Packages.torchinfo.dist
 - python312Packages.transformers
 - python312Packages.transformers.dist
+- shell-gpt
+- shell-gpt.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

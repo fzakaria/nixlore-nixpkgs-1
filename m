@@ -1,19 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Skallwar" <Skallwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmus: 2.10.0-unstable-2023-11-05 -> 2.11.0, add sndioSupport feature flag
-Date: Mon, 10 Jun 2024 14:26:29 +0000
-Message-ID: <299621.r2107966227@nixpkgs.nixlore.dev>
-In-Reply-To: <299621@nixpkgs.nixlore.dev>
-References: <299621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 9.6.0 -> 9.7.1
+Date: Mon, 10 Jun 2024 16:02:15 +0000
+Message-ID: <299800.c2158758650@nixpkgs.nixlore.dev>
+In-Reply-To: <299800@nixpkgs.nixlore.dev>
+References: <299800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299621#pullrequestreview-2107966227
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299800#issuecomment-2158758650
+X-GitHub-Login: Skallwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: oxij <oxij@users.noreply.github.com>
+Just checked on top of 589c31662739 (upstream/master) "Merge pull request #318762 from viraptor/ejsonkms-init" without any issue

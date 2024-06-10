@@ -1,47 +1,105 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] (23.11): frr: 9.0.2 -> 9.0.3
-Date: Mon, 10 Jun 2024 10:25:25 +0000
-Message-ID: <318756@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] types.attrTagWith: remove
+Date: Mon, 10 Jun 2024 10:25:26 +0000
+Message-ID: <318756.patch.69e60504d555@nixpkgs.nixlore.dev>
+In-Reply-To: <318756@nixpkgs.nixlore.dev>
+References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/69e60504d555afad3da5f2b426861c3159726650
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Keep it simple for now.
 ---
+ lib/tests/modules.sh |  2 +-
+ lib/types.nix        | 28 ++++++++++++++++++----------
+ 2 files changed, 19 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318756
-base-commit: a793b9c87da3804e7d5c398e0d3ac5e0ff1ea467
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index b5e6c966284c..715c26dc3753 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -104,7 +104,7 @@ checkConfigError 'A definition for option .intStrings\.mergeError. is not of typ
+ checkConfigError 'A definition for option .intStrings\.badTagError. is not of type .attribute-tagged union' config.intStrings.badTagError ./types-attrTag.nix
+ checkConfigError 'A definition for option .intStrings\.badTagTypeError\.left. is not of type .signed integer.' config.intStrings.badTagTypeError.left ./types-attrTag.nix
+ checkConfigError 'A definition for option .nested\.right\.left. is not of type .signed integer.' config.nested.right.left ./types-attrTag.nix
+-checkConfigError 'In attrTag/attrTagWith, each tag value must be an option, but tag int was a bare type, not wrapped in mkOption.' config.opt.int ./types-attrTag-wrong-decl.nix
++checkConfigError 'In attrTag, each tag value must be an option, but tag int was a bare type, not wrapped in mkOption.' config.opt.int ./types-attrTag-wrong-decl.nix
+ 
+ # types.pathInStore
+ checkConfigOutput '".*/store/0lz9p8xhf89kb1c1kk6jxrzskaiygnlh-bash-5.2-p15.drv"' config.pathInStore.ok1 ./types.nix
+diff --git a/lib/types.nix b/lib/types.nix
+index 15687da6c980..43fbed810daf 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -608,16 +608,15 @@ rec {
+       nestedTypes.elemType = elemType;
+     };
+ 
+-    attrTag = tags: attrTagWith { inherit tags; };
+-
+-    attrTagWith = args@{ tags }:
++    attrTag = tags:
++      let tags_ = tags; in
+       let
+         tags =
+           mapAttrs
+             (n: opt:
+-              builtins.addErrorContext "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix args.tags n}" (
++              builtins.addErrorContext "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix tags_ n}" (
+                 throwIf (opt._type or null != "option")
+-                  "In attrTag/attrTagWith, each tag value must be an option, but tag ${lib.strings.escapeNixIdentifier n} ${
++                  "In attrTag, each tag value must be an option, but tag ${lib.strings.escapeNixIdentifier n} ${
+                     if opt?_type then
+                       if opt._type == "option-type"
+                       then "was a bare type, not wrapped in mkOption."
+@@ -625,16 +624,16 @@ rec {
+                     else "was not."}"
+                 opt // {
+                   declarations = opt.declarations or (
+-                    let pos = builtins.unsafeGetAttrPos n args.tags;
++                    let pos = builtins.unsafeGetAttrPos n tags_;
+                     in if pos == null then [] else [ pos.file ]
+                   );
+                   declarationPositions = opt.declarationPositions or (
+-                    let pos = builtins.unsafeGetAttrPos n args.tags;
++                    let pos = builtins.unsafeGetAttrPos n tags_;
+                     in if pos == null then [] else [ pos ]
+                   );
+                 }
+               ))
+-            args.tags;
++            tags_;
+         choicesStr = concatMapStringsSep ", " lib.strings.escapeNixIdentifier (attrNames tags);
+       in
+       mkOptionType {
+@@ -651,7 +650,15 @@ rec {
+                 };
+             })
+             tags;
+-        substSubModules = m: attrTagWith { tags = mapAttrs (n: opt: opt // { type = (opt.type or types.unspecified).substSubModules m; }) tags; };
++        substSubModules = m:
++          attrTag
++            (mapAttrs
++              (n: opt:
++                opt // {
++                  type = (opt.type or types.unspecified).substSubModules m;
++                }
++              )
++              tags);
+         check = v: isAttrs v && length (attrNames v) == 1 && tags?${head (attrNames v)};
+         merge = loc: defs:
+           let
+@@ -675,7 +682,8 @@ rec {
+               }
+             else throw "The option `${showOption loc}` is defined as ${lib.strings.escapeNixIdentifier choice}, but ${lib.strings.escapeNixIdentifier choice} is not among the valid choices (${choicesStr}). Value ${choice} was defined in ${showFiles (getFiles defs)}.";
+         nestedTypes = tags;
+-        functor = (defaultFunctor "attrTagWith") // {
++        functor = defaultFunctor "attrTag" // {
++          type = { tags, ... }: types.attrTag tags;
+           payload = { inherit tags; };
+           binOp =
+             let

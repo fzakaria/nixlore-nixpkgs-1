@@ -1,36 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.matplotlib: 3.8.4 -> 3.9.0
-Date: Mon, 10 Jun 2024 20:22:36 +0000
-Message-ID: <316041.c2159216527@nixpkgs.nixlore.dev>
-In-Reply-To: <316041@nixpkgs.nixlore.dev>
-References: <316041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stalwart-mail: rocksdb as default storage
+Date: Mon, 10 Jun 2024 20:27:11 +0000
+Message-ID: <315908.c2159223342@nixpkgs.nixlore.dev>
+In-Reply-To: <315908@nixpkgs.nixlore.dev>
+References: <315908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316041#issuecomment-2159216527
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315908#issuecomment-2159223342
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The x86_64-darwin build and tests CI job is green :) However for aarch64-linux there is a single test failure (from `matplotlib.passthru.tests.withOutdatedFreetype`):
-```
-=================================== FAILURES ===================================
-_________________________ test_preset_clip_paths[png] __________________________
+Yeah the option would definitely not ideal, but as stalwart itself is not very stable yet, i personally would be fine in having breaking changes in the module, when its easier to migrate for the user(s).
+ 
+but thx for the feedback. Ill try a bit more around, possibly i get it working anyways with the upstream (so nixpkgs) module.
 
-args = ()
-kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_preset_clip_paths[png]>>}
+edit: i gave up a export/import, started on a clean installation and migrated my mails away to a temporary server via imapsync which worked fine.
+I assume that stalwart was not happy, as the config between the old server (0.7.X with custom module) and new server (0.8.1 with nixpkgs module) was somehow not happy, it was always complaining about storage settings on re-importing. Not sure what exactly was wrong and i gave up at some point.
 
-    @wraps(func)
-    def inner(*args, **kwds):
-        with self._recreate_cm():
->           return func(*args, **kwds)
-E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 0.015):
-E               result_images/test_axes/preset_clip_paths.png
-E               result_images/test_axes/preset_clip_paths-expected.png
-E               result_images/test_axes/preset_clip_paths-failed-diff.png
-
-../czlizmr5dmpxi7ysqknxys82776hldgk-python3-3.11.9/lib/python3.11/contextlib.py:81: ImageComparisonFailure
-```
-It would have been interesting to inspect the diff, but I suppose we don't have anybody with an aarch64-darwin machine to do it for us. We also can't submit a bug report upstream about it due to this - they would probably want the images we generated.
-
-In a dilemma whether to submit a PR to `staging` or to `staging-next` (https://github.com/NixOS/nixpkgs/pull/316075) .
+Now the nixpkgs module works fine with some tweaks (that also have been pointed out here).

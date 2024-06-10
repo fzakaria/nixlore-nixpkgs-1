@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-esc: init 0.9.0
-Date: Mon, 10 Jun 2024 14:10:50 +0000
-Message-ID: <316044.merged.1718028650@nixpkgs.nixlore.dev>
-In-Reply-To: <316044@nixpkgs.nixlore.dev>
-References: <316044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bmake: 20240301 -> 20240520
+Date: Mon, 10 Jun 2024 14:27:15 +0000
+Message-ID: <316030.rc1633349529@nixpkgs.nixlore.dev>
+In-Reply-To: <316030.rc1624783664@nixpkgs.nixlore.dev>
+References: <316030@nixpkgs.nixlore.dev> <316030.rc1624783664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316044
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316030#discussion_r1633349529
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c50541e5dcac06a4e5b4261df64b54c2cabb19f3.
+> diff --git a/pkgs/by-name/bm/bmake/package.nix b/pkgs/by-name/bm/bmake/package.nix
+> @@ -10,16 +10,14 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "bmake";
+> -  version = "20240301";
+> +  version = "20240520";
+>  
+>    src = fetchurl {
+>      url = "http://www.crufty.net/ftp/pub/sjg/bmake-${finalAttrs.version}.tar.gz";
+
+Probably I did not push it. Let's see now...

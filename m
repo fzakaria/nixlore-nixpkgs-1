@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] jellyfin-web: 10.9.1 -> 10.9.2
-Date: Mon, 10 Jun 2024 10:26:42 +0000
-Message-ID: <318756.patch.51708334866d@nixpkgs.nixlore.dev>
-In-Reply-To: <318756@nixpkgs.nixlore.dev>
-References: <318756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tesla-fleet-api: 0.6.0 -> 0.6.1
+Date: Mon, 10 Jun 2024 10:26:43 +0000
+Message-ID: <318696.merged.1718015203@nixpkgs.nixlore.dev>
+In-Reply-To: <318696@nixpkgs.nixlore.dev>
+References: <318696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/51708334866dc2529b100b628e91dcc2b2946ab9
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318696
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10813396d3c0fb2b08db2d51ccaf51c479d53fb6)
----
- pkgs/servers/jellyfin/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
-index a8cbdb62ef9c..569c72e2be13 100644
---- a/pkgs/servers/jellyfin/web.nix
-+++ b/pkgs/servers/jellyfin/web.nix
-@@ -27,16 +27,16 @@ let
- in
- buildNpmPackage' rec {
-   pname = "jellyfin-web";
--  version = "10.9.1";
-+  version = "10.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-web";
-     rev = "v${version}";
--    hash = "sha256-KkPZ8OvGN/0gdoSVh9q0qEilae3tccgHRQQvrTsvycA=";
-+    hash = "sha256-0MBVcMajRk+CR0nZ8Dtd3Mg4tKdLiHGs3AhI8BEqZyE=";
-   };
- 
--  npmDepsHash = "sha256-LmbygyCYSp0gtjU2pNCV17WEyEoaIzPs7H9UoMFV+PU=";
-+  npmDepsHash = "sha256-aN+EXHRXez26oS4Ad1d9HSBkwVKnvYQMJvJVypDCk+0=";
- 
-   npmBuildScript = [ "build:production" ];
- 
+Merged into master as 3bbedd181799ebe532affa556911b8778ecaf600.

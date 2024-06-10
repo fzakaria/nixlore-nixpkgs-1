@@ -1,23 +1,29 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter322: 3.22.0 -> 3.22.2
-Date: Mon, 10 Jun 2024 14:40:07 +0000
-Message-ID: <318396.c2158550947@nixpkgs.nixlore.dev>
-In-Reply-To: <318396@nixpkgs.nixlore.dev>
-References: <318396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/amdvlk: init module
+Date: Mon, 10 Jun 2024 14:51:32 +0000
+Message-ID: <318175.rc1633390495@nixpkgs.nixlore.dev>
+In-Reply-To: <318175.rc1633272376@nixpkgs.nixlore.dev>
+References: <318175@nixpkgs.nixlore.dev> <318175.rc1633272376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318396#issuecomment-2158550947
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175#discussion_r1633390495
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/hardware/amdvlk.nix b/nixos/modules/services/hardware/amdvlk.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +    supportExperimental.enable = lib.mkEnableOption "Experimental features support";
+> +
+> +    support32Bit.enable = lib.mkEnableOption "32-bit driver support";
+> +    support32Bit.package = lib.mkPackageOption pkgs.driversi686Linux "amdvlk" { };
+> +
+> +    settings = lib.mkOption {
+> +      type = lib.types.attrs;
 
-  5 packages built:
+Done in https://github.com/NixOS/nixpkgs/pull/318175/commits/85814898f2105be9960a2e234e5f16ba8d8ac265
 
-- firmware-updater
-- firmware-updater.debug
-- firmware-updater.pubcache
-- flutter (flutter322 ,flutterPackages.stable ,flutterPackages.v3_22)
-- hover
+Added 24.11 release notes in https://github.com/NixOS/nixpkgs/pull/318175/commits/b2f1ce3c111364629444363dc325bfbf6ca2cb65

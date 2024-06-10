@@ -1,15 +1,23 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
-Date: Mon, 10 Jun 2024 13:19:19 +0000
-Message-ID: <315143.c2158363634@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 15:15:37 +0000
+Message-ID: <315143.r2108095791@nixpkgs.nixlore.dev>
 In-Reply-To: <315143@nixpkgs.nixlore.dev>
 References: <315143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#issuecomment-2158363634
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#pullrequestreview-2108095791
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force push fixed merge conflict.
+Approved.
+
+Result of `nixpkgs-review pr 315143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- catppuccin-gtk
+
+Reviewed-by: dixslyf <dixslyf@users.noreply.github.com>

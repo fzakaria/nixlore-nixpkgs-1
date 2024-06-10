@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] jbrowse: 2.11.1 -> 2.11.2
-Date: Mon, 10 Jun 2024 17:40:32 +0000
-Message-ID: <318860.patch.6f871a7736cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] neo4j-desktop: 1.5.8 -> 1.5.9
+Date: Mon, 10 Jun 2024 17:40:33 +0000
+Message-ID: <318860.patch.f86bcce2f07b@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/6f871a7736cd0d9630496f9dd69c46ac55f390cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/f86bcce2f07bb1a788ef2199fd9ee45502d29520
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/jbrowse/default.nix | 4 ++--
+ pkgs/applications/misc/neo4j-desktop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/jbrowse/default.nix b/pkgs/applications/science/biology/jbrowse/default.nix
-index c1025d0b1919..b29d0d45d56f 100644
---- a/pkgs/applications/science/biology/jbrowse/default.nix
-+++ b/pkgs/applications/science/biology/jbrowse/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/applications/misc/neo4j-desktop/default.nix b/pkgs/applications/misc/neo4j-desktop/default.nix
+index 6c1ac1ede965..7eaf56a3fffe 100644
+--- a/pkgs/applications/misc/neo4j-desktop/default.nix
++++ b/pkgs/applications/misc/neo4j-desktop/default.nix
+@@ -1,11 +1,11 @@
+ { appimageTools, lib, fetchurl }:
  let
-   pname = "jbrowse";
--  version = "2.11.1";
-+  version = "2.11.2";
+   pname = "neo4j-desktop";
+-  version = "1.5.8";
++  version = "1.5.9";
  
    src = fetchurl {
-     url = "https://github.com/GMOD/jbrowse-components/releases/download/v${version}/jbrowse-desktop-v${version}-linux.AppImage";
--    sha256 = "sha256-/1QNpoJy4u2sSw6907UQpdYX9aFWp31BxsYVTQoDpi4=";
-+    sha256 = "sha256-7kZsK3vYgxubgtoIG1dByHgEBOlh9GUq+i3u/1eo0/o=";
+     url = "https://s3-eu-west-1.amazonaws.com/dist.neo4j.org/${pname}/linux-offline/${pname}-${version}-x86_64.AppImage";
+-    hash = "sha256-RqzR4TuvDasbkj/wKvOOS7r46sXDxvw3B5ydFGZeHX8=";
++    hash = "sha256-04I1p5wtndIflHqS5qQVf3s8F9ORJ+oy4wi/5PQbnWk=";
    };
  
-   appimageContents = appimageTools.extractType2 {
+   appimageContents = appimageTools.extract { inherit pname version src; };

@@ -1,27 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GsakuL" <GsakuL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binlore: migrate override lore to package passthru
-Date: Sun, 09 Jun 2024 22:54:19 +0000
-Message-ID: <311811.rc1632408531@nixpkgs.nixlore.dev>
-In-Reply-To: <311811.patch.8f413d8a44d7@nixpkgs.nixlore.dev>
-References: <311811@nixpkgs.nixlore.dev> <311811.patch.8f413d8a44d7@nixpkgs.nixlore.dev>
+Subject: Re: update package: streamdeck-ui 3.0.1 -> 4.1.2
+Date: Mon, 10 Jun 2024 21:00:16 +0000
+Message-ID: <311673.c2159274873@nixpkgs.nixlore.dev>
+In-Reply-To: <311673@nixpkgs.nixlore.dev>
+References: <311673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311811#discussion_r1632408531
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311673#issuecomment-2159274873
+X-GitHub-Login: GsakuL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/binlore/default.nix b/pkgs/development/tools/analysis/binlore/default.nix
-> @@ -56,58 +56,160 @@ let
-> [...]
-> +  } (''
-> +    execer(){
-> +      local verdict="$1"
-> +
-> +      shift
-> +
-> +      for path in "$@"; do
-> +        if [[ -e "$PWD/$path" ]]; then
+hi. so tl;dr
+streamdeck-ui will be sunset, and major development is already halted, only bugfixes will be addressed
+See here: streamdeck-linux-gui/streamdeck-linux-gui#203
+https://github.com/StreamController/StreamController is recommended instead
 
-Are directories supported intentionally?
+since I personaly just moved from Windows, I haven't yet setup my Deck yet, so "I don't care" which of the two I'd have to go with. But I would understand that people still want to use streamdeck-ui (at least for now). Tho I've been using @coreyoconnor 's overlay for the past few days successfully; but might just start using SC anyways.
+
+SC is currently available via FlatHub (see Repo), but says it's "currently in beta"
+
+also: @majiir , because maintainer

@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/alist: init module
-Date: Mon, 10 Jun 2024 08:31:44 +0000
-Message-ID: <309156.rc1632829063@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 08:34:21 +0000
+Message-ID: <309156.rc1632832930@nixpkgs.nixlore.dev>
 In-Reply-To: <309156.rc1632799811@nixpkgs.nixlore.dev>
 References: <309156@nixpkgs.nixlore.dev> <309156.rc1632799811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156#discussion_r1632829063
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156#discussion_r1632832930
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            };
 > +            temp_dir = lib.mkOption {
 
-I would prefer to not specify that and let systemd provide you the path (`%T`), see: https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
+We should specific this part because `services.alist.settings` is actually used to generate config file.

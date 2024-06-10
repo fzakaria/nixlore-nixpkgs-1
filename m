@@ -1,55 +1,278 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minio-exporter: remove
-Date: Mon, 10 Jun 2024 15:58:13 +0000
-Message-ID: <318841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minio-exporter: remove
+Date: Mon, 10 Jun 2024 15:58:14 +0000
+Message-ID: <318841.patch.8e89ad64f2b9@nixpkgs.nixlore.dev>
+In-Reply-To: <318841@nixpkgs.nixlore.dev>
+References: <318841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318841/commits/8e89ad64f2b9dc7b5659279925467fade279efbd
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Please review this carefully, it is my first module deprecation.
-
-Remove the minio-exporter module, as Minio has built-in Prometheus metrics for a while: https://min.io/docs/minio/linux/operations/monitoring/collect-minio-metrics-using-prometheus.html.
-
-The minio-exporter package doesn't use Go modules, and can't be ported without rewriting of a lot of the source, as it has very outdated dependencies.
-
-Related to #318069
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../prometheus/minio-exporter/default.nix     |  36 ----
+ .../prometheus/minio-exporter/deps.nix        | 174 ------------------
+ pkgs/top-level/aliases.nix                    |   3 +-
+ pkgs/top-level/all-packages.nix               |   1 -
+ 4 files changed, 2 insertions(+), 212 deletions(-)
+ delete mode 100644 pkgs/servers/monitoring/prometheus/minio-exporter/default.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/minio-exporter/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318841
-base-commit: 2afc5f70016d7cbbadf55206b399827b5d801359
+diff --git a/pkgs/servers/monitoring/prometheus/minio-exporter/default.nix b/pkgs/servers/monitoring/prometheus/minio-exporter/default.nix
+deleted file mode 100644
+index 818a8dbb8879..000000000000
+--- a/pkgs/servers/monitoring/prometheus/minio-exporter/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub, fetchpatch }:
+-
+-buildGoPackage rec {
+-  pname = "minio-exporter";
+-  version = "0.2.0";
+-  rev = "v${version}";
+-
+-  goPackagePath = "github.com/joe-pll/minio-exporter";
+-
+-  src= fetchFromGitHub {
+-    inherit rev;
+-    owner = "joe-pll";
+-    repo = "minio-exporter";
+-    sha256 = "1my3ii5s479appiapw8gjzkq1pk62fl7d7if8ljvdj6qw4man6aa";
+-  };
+-
+-  # Required to make 0.2.0 build against latest dependencies
+-  # TODO: Remove on update to 0.3.0
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/joe-pll/minio-exporter/commit/50ab89d42322dc3e2696326a9ae4d3f951f646de.patch";
+-      sha256 = "0aiixhvb4x8c8abrlf1i4hmca9i6xd6b638a5vfkvawx0q7gxl97";
+-    })
+-  ];
+-
+-  goDeps = ./deps.nix;
+-
+-  meta = with lib; {
+-    description = "Prometheus exporter for Minio cloud storage server";
+-    mainProgram = "minio-exporter";
+-    homepage = "https://github.com/joe-pll/minio-exporter";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ bachp ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/servers/monitoring/prometheus/minio-exporter/deps.nix b/pkgs/servers/monitoring/prometheus/minio-exporter/deps.nix
+deleted file mode 100644
+index 1993975e2bfa..000000000000
+--- a/pkgs/servers/monitoring/prometheus/minio-exporter/deps.nix
++++ /dev/null
+@@ -1,174 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/alecthomas/template";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/alecthomas/template";
+-      rev = "a0175ee3bccc567396460bf5acd36800cb10c49c";
+-      sha256 = "0qjgvvh26vk1cyfq9fadyhfgdj36f1iapbmr5xp6zqipldz8ffxj";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/alecthomas/units";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/alecthomas/units";
+-      rev = "2efee857e7cfd4f3d0138cc3cbb1b4966962b93a";
+-      sha256 = "1j65b91qb9sbrml9cpabfrcf07wmgzzghrl7809hjjhrmbzri5bl";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/beorn7/perks";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/beorn7/perks";
+-      rev = "4c0e84591b9aa9e6dcfdf3e020114cd81f89d5f9";
+-      sha256 = "1hrybsql68xw57brzj805xx2mghydpdiysv3gbhr7f5wlxj2514y";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/go-ini/ini";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/go-ini/ini";
+-      rev = "32e4c1e6bc4e7d0d8451aa6b75200d19e37a536a";
+-      sha256 = "0mhgxw5q6b0pryhikx3k4wby7g32rwjjljzihi47lwn34kw5y1qn";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/golang/protobuf";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/golang/protobuf";
+-      rev = "1e59b77b52bf8e4b449a57e6f79f21226d571845";
+-      sha256 = "19bkh81wnp6njg3931wky6hsnnl2d1ig20vfjxpv450sd3k6yys8";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/matttproud/golang_protobuf_extensions";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/matttproud/golang_protobuf_extensions";
+-      rev = "c12348ce28de40eed0136aa2b644d0ee0650e56c";
+-      sha256 = "1d0c1isd2lk9pnfq2nk0aih356j30k3h1gi2w0ixsivi5csl7jya";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/minio/minio-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/minio/minio-go";
+-      rev = "d218e4cb1bfc13dcef0eb5c3e74507a35be0dd3a";
+-      sha256 = "0d3am33xaavdffz791qi2s0vnkpjw9vlr5p5g4lw7h5vhmy1sjb4";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/minio/minio";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/minio/minio";
+-      rev = "bb73c84b104bc447eb603d63481cdc54b8ab3c83";
+-      sha256 = "1gjkgdf59yxfr2a7pl3f7z3iid86zsd85xqxcv1s0d46v7j07iga";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mitchellh/go-homedir";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mitchellh/go-homedir";
+-      rev = "b8bc1bf767474819792c23f32d8286a45736f1c6";
+-      sha256 = "13ry4lylalkh4g2vny9cxwvryslzyzwp9r92z0b10idhdq3wad1q";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/prometheus/client_golang";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/prometheus/client_golang";
+-      rev = "06bc6e01f4baf4ee783ffcd23abfcb0b0f9dfada";
+-      sha256 = "0dvv21214sn702kc25y5l0gd9d11358976d3w31fgwx7456mjx26";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/prometheus/client_model";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/prometheus/client_model";
+-      rev = "99fa1f4be8e564e8a6b613da7fa6f46c9edafc6c";
+-      sha256 = "19y4ywsivhpxj7ikf2j0gm9k3cmyw37qcbfi78n526jxcc7kw998";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/prometheus/common";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/prometheus/common";
+-      rev = "89604d197083d4781071d3c65855d24ecfb0a563";
+-      sha256 = "169rdlaf2mk9z4fydz7ajmngyhmf3q1lk96yhvx46bn986x5xkyn";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/prometheus/procfs";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/prometheus/procfs";
+-      rev = "b15cd069a83443be3154b719d0cc9fe8117f09fb";
+-      sha256 = "1cr45wg2m40bj2za8f32mq09rjlcnk5kfam0h0hr8wcb015k4wxj";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/sirupsen/logrus";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/sirupsen/logrus";
+-      rev = "d682213848ed68c0a260ca37d6dd5ace8423f5ba";
+-      sha256 = "0nzyqwzx3k7nqfq8q7yv32gaf3ymq3bpwhkmw1hj2zakq5a93d8x";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/crypto";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/crypto";
+-      rev = "a6600008915114d9c087fad9f03d75087b1a74df";
+-      sha256 = "099vyf8133bjwaqcv377d9akam3j5xwamwqrihmjhvzbvqs649yc";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/net";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/net";
+-      rev = "5ccada7d0a7ba9aeb5d3aca8d3501b4c2a509fec";
+-      sha256 = "0bdwdxy2gz48icnh023r5fga3z4x6c8gry8jlfjqr5w12y3s281g";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/sys";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/sys";
+-      rev = "2c42eef0765b9837fbdab12011af7830f55f88f0";
+-      sha256 = "0gj9nwryyzf9rn33gl3zm6rxvg1zhrhwi36akipqj37x4g86h3gz";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/text";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/text";
+-      rev = "e19ae1496984b1c655b8044a65c0300a3c878dd3";
+-      sha256 = "1cvnnx8nwx5c7gr6ajs7sldhbqh52n7h6fsa3i21l2lhx6xrsh4w";
+-    };
+-  }
+-  {
+-    goPackagePath = "gopkg.in/alecthomas/kingpin.v2";
+-    fetch = {
+-      type = "git";
+-      url = "https://gopkg.in/alecthomas/kingpin.v2";
+-      rev = "947dcec5ba9c011838740e680966fd7087a71d0d";
+-      sha256 = "0mndnv3hdngr3bxp7yxfd47cas4prv98sqw534mx7vp38gd88n5r";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1755693169c2..1051a73588c4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -891,7 +891,7 @@ mapAliases ({
+   moonlander = throw "'moonlander' has been removed due to it being broken and unmaintained"; # Added 2023-11-26
+   moz-phab = mozphab; # Added 2022-08-09
+   mozart-binary = throw "'mozart-binary' has been renamed to/replaced by 'mozart2-binary'"; # Converted to throw 2023-09-10
+-  mozart = throw "'mozart' has been renamed to/replaced by 'mozart2-binary'"; # Converted to throw 2023-09-10
++    mozart = throw "'mozart' has been renamed to/replaced by 'mozart2-binary'"; # Converted to throw 2023-09-10
+   mpc_cli = mpc-cli; # moved from top-level 2022-01-24
+   mpd_clientlib = libmpdclient; # Added 2021-02-11
+   mpdevil = plattenalbum; # Added 2024-05-22
+@@ -1110,6 +1110,7 @@ mapAliases ({
+   prometheus-dmarc-exporter = dmarc-metrics-exporter; # added 2022-05-31
+   prometheus-dovecot-exporter = dovecot_exporter; # Added 2024-06-10
+   prometheus-openvpn-exporter = throw "'prometheus-openvpn-exporter' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-12-23
++  prometheus-minio-exporter = throw "'prometheus-minio-exporter' has been removed from nixpkgs, use Minio's built-in Prometheus integration instead"; # Added 2024-06-10
+   prometheus-speedtest-exporter = throw "prometheus-speedtest-exporter was removed as unmaintained"; # Added 2023-07-31
+   protobuf3_17 = throw "protobuf3_17 does not receive updates anymore and has been removed"; # Added 2023-05-21
+   protobuf3_19 = throw "protobuf3_19 does not receive updates anymore and has been removed"; # Added 2023-10-01
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 258041b586ff..29b791a80b37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26238,7 +26238,6 @@ with pkgs;
+   prometheus-lnd-exporter = callPackage ../servers/monitoring/prometheus/lnd-exporter.nix { };
+   prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
+   prometheus-mikrotik-exporter = callPackage ../servers/monitoring/prometheus/mikrotik-exporter.nix { };
+-  prometheus-minio-exporter = callPackage ../servers/monitoring/prometheus/minio-exporter { };
+   prometheus-modemmanager-exporter = callPackage ../servers/monitoring/prometheus/modemmanager-exporter.nix { };
+   prometheus-mongodb-exporter = callPackage ../servers/monitoring/prometheus/mongodb-exporter.nix { };
+   prometheus-mysqld-exporter = callPackage ../servers/monitoring/prometheus/mysqld-exporter.nix { };

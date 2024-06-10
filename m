@@ -1,19 +1,19 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-catwalk: 1.3.1 -> 1.3.2; change source
-Date: Mon, 10 Jun 2024 12:33:28 +0000
-Message-ID: <318769.c2158225110@nixpkgs.nixlore.dev>
-In-Reply-To: <318769@nixpkgs.nixlore.dev>
-References: <318769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki4deck: 1.7.1 -> 1.7.2
+Date: Mon, 10 Jun 2024 12:35:56 +0000
+Message-ID: <318655.c2158230527@nixpkgs.nixlore.dev>
+In-Reply-To: <318655@nixpkgs.nixlore.dev>
+References: <318655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318769#issuecomment-2158225110
-X-GitHub-Login: ryanccn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318655#issuecomment-2158230527
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318769` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 318655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built:
 
-- catppuccin-catwalk
+- chiaki4deck

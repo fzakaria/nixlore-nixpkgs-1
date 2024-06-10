@@ -1,15 +1,17 @@
-From: "LRahlff" <LRahlff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard dont get updated during installer walkthrough
-Date: Mon, 10 Jun 2024 14:57:46 +0000
-Message-ID: <318785.c2158594038@nixpkgs.nixlore.dev>
-In-Reply-To: <318785@nixpkgs.nixlore.dev>
-References: <318785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ejsonkms: init at 0.2.2
+Date: Mon, 10 Jun 2024 15:01:11 +0000
+Message-ID: <318807.r2108061166@nixpkgs.nixlore.dev>
+In-Reply-To: <318807@nixpkgs.nixlore.dev>
+References: <318807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318785#issuecomment-2158594038
-X-GitHub-Login: LRahlff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318807#pullrequestreview-2108061166
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, i created an issue there as well: https://github.com/NixOS/calamares-nixos-extensions/issues/37
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

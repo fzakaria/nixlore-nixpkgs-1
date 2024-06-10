@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] medfile: 4.1.1 -> 5.0.0, fix darwin build and refactoring
-Date: Mon, 10 Jun 2024 05:58:18 +0000
-Message-ID: <314081.c2157329800@nixpkgs.nixlore.dev>
-In-Reply-To: <314081@nixpkgs.nixlore.dev>
-References: <314081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] temurin-bin: init at 22, update sources
+Date: Mon, 10 Jun 2024 08:57:03 +0000
+Message-ID: <314377.r2107142148@nixpkgs.nixlore.dev>
+In-Reply-To: <314377@nixpkgs.nixlore.dev>
+References: <314377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314081#issuecomment-2157329800
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314377#pullrequestreview-2107142148
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this, @SuperSandro2000. 🙂👍
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>

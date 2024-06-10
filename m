@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Spatenheinz" <Spatenheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.26 -> 5.0.27
-Date: Mon, 10 Jun 2024 16:26:47 +0000
-Message-ID: <317622.merged.1718036807@nixpkgs.nixlore.dev>
-In-Reply-To: <317622@nixpkgs.nixlore.dev>
-References: <317622@nixpkgs.nixlore.dev>
+Subject: Re: Docker build does not work
+Date: Mon, 10 Jun 2024 16:36:38 +0000
+Message-ID: <317765.c2158835917@nixpkgs.nixlore.dev>
+In-Reply-To: <317765@nixpkgs.nixlore.dev>
+References: <317765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317622
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317765#issuecomment-2158835917
+X-GitHub-Login: Spatenheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abd81f388fbe0637406c5fb33cc0cb780d795fc4.
+Well poor choice of words by me. I wanted to say alias.
+`docker build` and `docker buildx` is not the same thing. I don't care for the docker-buildx extension and to me it seems like the default build command is unreachable. Is this always the case for docker (not only nix), I don't think so, but might be wrong.

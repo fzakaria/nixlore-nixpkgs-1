@@ -1,45 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
-Date: Mon, 10 Jun 2024 21:58:30 +0000
-Message-ID: <318786.c2159374860@nixpkgs.nixlore.dev>
-In-Reply-To: <318786@nixpkgs.nixlore.dev>
-References: <318786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] qq: 3.2.8 -> 3.2.9
+Date: Mon, 10 Jun 2024 22:00:58 +0000
+Message-ID: <318915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2159374860
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318915
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318786` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #317992.
 
-  4 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-
-  20 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318915
+base-commit: 1dc62962a26ac86d2f278836f38eeb7028088e17

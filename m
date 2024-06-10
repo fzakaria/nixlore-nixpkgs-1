@@ -1,18 +1,22 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nextcloud installation is broken after update to latest unstable
-Date: Mon, 10 Jun 2024 08:26:33 +0000
-Message-ID: <294588.c2157691139@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 08:48:01 +0000
+Message-ID: <294588.c2157737920@nixpkgs.nixlore.dev>
 In-Reply-To: <294588@nixpkgs.nixlore.dev>
 References: <294588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294588#issuecomment-2157691139
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294588#issuecomment-2157737920
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this issue, and for some reason it was because my `config.override.php` pointed to a non-exsistant store path.
-I couldn't see any errors in journalctl, and "just" ended up running `systemd-tmpfiles --create` as root. 
+* Which NixOS revision exactly?
+* Please share your config
+* Anything special about your setup?
+* can you please check somehow if systemd-tmpfiles is running correctly both on boot and when deploying a new closure?
 
-It shouldn't be needed. and I'm unsure WHY I had to run it, as that shouldn't be the case.
+> It shouldn't be needed. and I'm unsure WHY I had to run it, as that shouldn't be the case.
+
+Agreed.

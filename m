@@ -1,31 +1,49 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] doc/release-notes: 25.11: Added KMinion item to new services.
-Date: Mon, 10 Jun 2024 13:15:47 +0000
-Message-ID: <318792.patch.eba696367870@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] kminion: Added nixosTests to passthru.tests
+Date: Mon, 10 Jun 2024 13:15:48 +0000
+Message-ID: <318792.patch.f39852844f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <318792@nixpkgs.nixlore.dev>
 References: <318792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318792/commits/eba6963678703d26db3242c4c9982f8191b59fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318792/commits/f39852844f8a5d3a72a1479ea88b097950348326
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/km/kminion/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 15fd7c573239..db028db407e9 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -92,6 +92,8 @@
+diff --git a/pkgs/by-name/km/kminion/package.nix b/pkgs/by-name/km/kminion/package.nix
+index 0431ae49ed02..6e87c0cb5cdf 100644
+--- a/pkgs/by-name/km/kminion/package.nix
++++ b/pkgs/by-name/km/kminion/package.nix
+@@ -1,7 +1,8 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  buildGoModule,
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildGoModule
++, nixosTests
+ }:
  
- - [conman](https://github.com/dun/conman), a serial console management program. Available as [services.conman](#opt-services.conman.enable).
+ buildGoModule {
+@@ -26,7 +27,12 @@ buildGoModule {
+     "-X main.builtAt=unknown"
+   ];
  
-+- [KMinion](https://github.com/redpanda-data/kminion), feature-rich Prometheus exporter for Apache Kafka. Available as [services.prometheus.exporters.kafka](options.html#opt-services.prometheus.exporters.kafka).
-+
- ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    tests = {
++      inherit (nixosTests.prometheus-exporters) kafka;
++    };
++    updateScript = ./update.sh;
++  };
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+   meta = with lib; {
+     description = "Feature-rich Prometheus exporter for Apache Kafka written in Go";

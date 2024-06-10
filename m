@@ -1,40 +1,49 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-next] electron: fix build
-Date: Mon, 10 Jun 2024 21:27:45 +0000
-Message-ID: <318857.r2108781675@nixpkgs.nixlore.dev>
-In-Reply-To: <318857@nixpkgs.nixlore.dev>
-References: <318857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] professor: 2.3.3 -> 2.4.2
+Date: Mon, 10 Jun 2024 21:29:21 +0000
+Message-ID: <318911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318857#pullrequestreview-2108781675
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318911
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is a stray `pkgsBuildTarget` in `chromium/default.nix` now:
+## Description of changes
 
-```diff
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 317cb7de1011..9ce37e18fa86 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -18,7 +18,6 @@
- , cupsSupport ? true
- , pulseSupport ? config.pulseaudio or stdenv.isLinux
- , commandLineArgs ? ""
--, pkgsBuildTarget
- , pkgsBuildBuild
- , pkgs
- }:
-```
+Update version, add free license
 
-But besides that, I don't feel confident reviewing this.
+## Things done
 
-The code in question is mostly cross-compilation stuff that Amjoseph did before I joined `chromium.meta.maintainers` and I barely know anything about cross-compilation.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In case it helps other reviewers, the commits that introduced `pkgsBuildTarget` and `llvmPackages_attrName` were part of #229265, specifically c25897c1f327ebba6f73ef7ed6b9b6c93a2f3101 5f3c644b1ad7b73de1888177cea86b44513fb670.
+---
 
-Taking `llvm*` from `rustc` makes sense to me though, for what it's worth.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Thanks :)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318911
+base-commit: d51f8579f03a76718d643dd184ae964e6f0dd751

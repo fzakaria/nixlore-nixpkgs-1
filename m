@@ -1,15 +1,41 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] Merge pull request #313864 from NixOS/backport-313009-to-release-23.11
-Date: Mon, 10 Jun 2024 10:26:44 +0000
-Message-ID: <318756.patch.bea35f40af16@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] pleroma: 2.6.2 -> 2.6.3
+Date: Mon, 10 Jun 2024 10:26:45 +0000
+Message-ID: <318756.patch.768f88c2b715@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/bea35f40af16d5d5697a1733b91958596f0fad94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/768f88c2b7154241e78bfd6421942dc95664b854
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bea35f40af16d5d5697a1733b91958596f0fad94 is a merge and has no patch of its own.]
+https://pleroma.social/announcements/2024/05/22/pleroma-security-release-2.6.3/
+(cherry picked from commit 8028253b54c4af722a409397bdbbb6e6e4063d59)
+---
+ pkgs/servers/pleroma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+index c57c1bad3d87..15ff503f4151 100644
+--- a/pkgs/servers/pleroma/default.nix
++++ b/pkgs/servers/pleroma/default.nix
+@@ -7,14 +7,14 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "pleroma";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchFromGitLab {
+     domain = "git.pleroma.social";
+     owner = "pleroma";
+     repo = "pleroma";
+     rev = "v${version}";
+-    sha256 = "sha256-KVB6e/B6DJbylpfR8QTZJ1GOJrAqF6shqoU/zIndi1U=";
++    sha256 = "sha256-ZiupcCu6ES/G9rsdNo5+JXOIPhb4CHT2YhKThWiLisw=";
+   };
+ 
+   patches = [

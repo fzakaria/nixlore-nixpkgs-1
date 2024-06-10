@@ -1,28 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.whirlpool-sixth-sense: 0.18.8 -> 0.18.9
-Date: Mon, 10 Jun 2024 23:28:49 +0000
-Message-ID: <318886.rc1633957994@nixpkgs.nixlore.dev>
-In-Reply-To: <318886.patch.b82df8816363@nixpkgs.nixlore.dev>
-References: <318886@nixpkgs.nixlore.dev> <318886.patch.b82df8816363@nixpkgs.nixlore.dev>
+Subject: Re: Hostname being set too late during bootup causes mismatching log metadata.
+Date: Mon, 10 Jun 2024 23:29:31 +0000
+Message-ID: <318907.c2159484142@nixpkgs.nixlore.dev>
+In-Reply-To: <318907@nixpkgs.nixlore.dev>
+References: <318907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318886#discussion_r1633957994
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318907#issuecomment-2159484142
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-> @@ -15,7 +15,7 @@
->  
->  buildPythonPackage rec {
->    pname = "whirlpool-sixth-sense";
-> -  version = "0.18.8";
-> +  version = "0.18.9";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.6";
+> Why this was chosen as an example and not just standard behavior, I don't know.
 
-```suggestion
-  disabled = pythonOlder "3.11";
-```
+Me neither. I don't see a reason not to have that file. @dasJ may be more knowledgeable, but I'd say go for it.
+Also systemd-based initrd is somewhat young, so I feel like the probability for spacebar heating is somewhat low.

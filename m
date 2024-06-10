@@ -1,51 +1,97 @@
-From: "javaes" <javaes@users.noreply.github.com>
+From: "Jan van Esdonk" <jan+dev@vanesdonk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-media-player: 1.10.1 -> 1.11.1
-Date: Mon, 10 Jun 2024 16:53:46 +0000
-Message-ID: <318854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-media-player: 1.10.1 -> 1.11.1
+Date: Mon, 10 Jun 2024 16:53:47 +0000
+Message-ID: <318854.patch.cd180e8ae912@nixpkgs.nixlore.dev>
+In-Reply-To: <318854@nixpkgs.nixlore.dev>
+References: <318854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318854/commits/cd180e8ae912db00b09a915937a03b650c22f8b9
 X-GitHub-Login: javaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-```
-Client now uses jellyfin-web provided by server.
-```
-Solves https://github.com/NixOS/nixpkgs/issues/318121
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/jellyfin-media-player/default.nix   | 12 ++------
+ .../jellyfin-media-player/fix-web-path.patch  | 28 -------------------
+ 2 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/video/jellyfin-media-player/fix-web-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318854
-base-commit: 22efc26af39b2fdaa0fb47ebd048c4ad67f6b42a
+diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
+index d3909c3799bc..fef1a9ae80f0 100644
+--- a/pkgs/applications/video/jellyfin-media-player/default.nix
++++ b/pkgs/applications/video/jellyfin-media-player/default.nix
+@@ -21,24 +21,21 @@
+ , qtwebchannel
+ , qtwebengine
+ , qtx11extras
+-, jellyfin-web
+ , withDbus ? stdenv.isLinux
+ }:
+ 
+ mkDerivation rec {
+   pname = "jellyfin-media-player";
+-  version = "1.10.1";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-media-player";
+     rev = "v${version}";
+-    sha256 = "sha256-l1jNrEUrDCc4R1CZ0b0Omjka6wTryjWqnEJbfCSJ0ZE=";
++    sha256 = "sha256-Jsn4kWQzUaQI9MpbsLJr6JSJk9ZSnMEcrebQ2DYegSU=";
+   };
+ 
+   patches = [
+-    # fix the location of the jellyfin-web path
+-    ./fix-web-path.patch
+     # disable update notifications since the end user can't simply download the release artifacts to update
+     ./disable-update-notifications.patch
+   ];
+@@ -77,11 +74,6 @@ mkDerivation rec {
+     "-DLINUX_X11POWER=ON"
+   ];
+ 
+-  preConfigure = ''
+-    # link the jellyfin-web files to be copied by cmake (see fix-web-path.patch)
+-    ln -s ${jellyfin-web}/share/jellyfin-web .
+-  '';
+-
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/bin $out/Applications
+     mv "$out/Jellyfin Media Player.app" $out/Applications
+diff --git a/pkgs/applications/video/jellyfin-media-player/fix-web-path.patch b/pkgs/applications/video/jellyfin-media-player/fix-web-path.patch
+deleted file mode 100644
+index 250a5c069545..000000000000
+--- a/pkgs/applications/video/jellyfin-media-player/fix-web-path.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index 5abca9b..d09176b 100644
+---- a/src/CMakeLists.txt
+-+++ b/src/CMakeLists.txt
+-@@ -107,10 +107,8 @@ endif()
+- set(RESOURCE_ROOT .)
+- if(APPLE)
+-   set(RESOURCE_ROOT Resources)
+--  if(EXISTS ${CMAKE_CURRENT_BINARY_DIR}/../dist/)
+--    add_resources(TARGET ${MAIN_TARGET} SOURCES ${CMAKE_CURRENT_BINARY_DIR}/../dist/ DEST ${RESOURCE_ROOT}/web-client/desktop)
+--  endif()
+--  add_resources(TARGET ${MAIN_TARGET} SOURCES ${CMAKE_SOURCE_DIR}/native/ DEST ${RESOURCE_ROOT}/web-client/extension)
+-+  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/../../jellyfin-web/ DESTINATION ${RESOURCE_ROOT}/web-client/desktop)
+-+  install(DIRECTORY ${CMAKE_SOURCE_DIR}/native/ DESTINATION ${RESOURCE_ROOT}/web-client/extension)
+- endif()
+- 
+- if(NOT APPLE)
+-@@ -123,9 +121,7 @@ if(NOT APPLE)
+-       install(FILES ${loc}/qtwebengine_devtools_resources.pak DESTINATION resources)
+-     endif()
+-   endforeach()
+--  if(EXISTS ${CMAKE_CURRENT_BINARY_DIR}/../dist/)
+--    install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/../dist/ DESTINATION ${INSTALL_RESOURCE_DIR}/web-client/desktop)
+--  endif()
+-+  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/../../jellyfin-web/ DESTINATION ${INSTALL_RESOURCE_DIR}/web-client/desktop)
+-   install(DIRECTORY ${CMAKE_SOURCE_DIR}/native/ DESTINATION ${INSTALL_RESOURCE_DIR}/web-client/extension)
+- endif()
+- 

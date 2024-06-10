@@ -1,45 +1,34 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/keycloak: disable keycloak-metrics-spi in tests
-Date: Mon, 10 Jun 2024 14:15:24 +0000
-Message-ID: <318814.patch.0360d42e2025@nixpkgs.nixlore.dev>
-In-Reply-To: <318814@nixpkgs.nixlore.dev>
-References: <318814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
+Date: Mon, 10 Jun 2024 14:20:47 +0000
+Message-ID: <318786.c2158506094@nixpkgs.nixlore.dev>
+In-Reply-To: <318786@nixpkgs.nixlore.dev>
+References: <318786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318814/commits/0360d42e20250ab6f0effccf9053e8a3d43ec74c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2158506094
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/keycloak.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+Two `lanchain-core` tests fail in this fashion:
+```
+...
+        trace_id = posts[0]["trace_id"]
+        last_dotted_order = None
+        parent_run_id = None
+        for name in ordered_names:
+            id_ = name_to_body[name]["id"]
+            parent_run_id_ = name_to_body[name]["parent_run_id"]
+            if parent_run_id_ is not None:
+>               assert parent_run_id == parent_run_id_
+E               AssertionError: assert '87d11955-4d8...-b1d49926f143' == '270bdab8-581...-cd45954d06bd'
+E                 
+E                 - 270bdab8-581b-41be-915c-cd45954d06bd
+E                 + 87d11955-4d8c-4a97-99d1-b1d49926f143
 
-diff --git a/nixos/tests/keycloak.nix b/nixos/tests/keycloak.nix
-index 67b412c80961..259f1340a22d 100644
---- a/nixos/tests/keycloak.nix
-+++ b/nixos/tests/keycloak.nix
-@@ -44,7 +44,6 @@ let
-             };
-             plugins = with config.services.keycloak.package.plugins; [
-               keycloak-discord
--              keycloak-metrics-spi
-             ];
-           };
-           environment.systemPackages = with pkgs; [
-@@ -122,14 +121,6 @@ let
-                    | jq -r '"Authorization: bearer " + .access_token' >admin_auth_header
-           """)
- 
--          # Register the metrics SPI
--          keycloak.succeed(
--              """${pkgs.jre}/bin/keytool -import -alias snakeoil -file ${certs.ca.cert} -storepass aaaaaa -keystore cacert.jks -noprompt""",
--              """KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' kcadm.sh config credentials --server '${frontendUrl}' --realm master --user admin --password "$(<${adminPasswordFile})" """,
--              """KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' kcadm.sh update events/config -s 'eventsEnabled=true' -s 'adminEventsEnabled=true' -s 'eventsListeners+=metrics-listener'""",
--              """curl -sSf '${frontendUrl}/realms/master/metrics' | grep '^keycloak_admin_event_UPDATE'"""
--          )
--
-           # Publish the realm, including a test OIDC client and user
-           keycloak.succeed(
-               "curl -sSf -H @admin_auth_header -X POST -H 'Content-Type: application/json' -d @${realmDataJson} '${frontendUrl}/admin/realms/'"
+tests/unit_tests/runnables/test_tracing_interops.py:157: AssertionError
+```
+
+Should we skip them ?

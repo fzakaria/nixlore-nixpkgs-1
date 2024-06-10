@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GJS programs need to be wrapped specially
-Date: Mon, 10 Jun 2024 15:40:31 +0000
-Message-ID: <318830.c2158694700@nixpkgs.nixlore.dev>
-In-Reply-To: <318830@nixpkgs.nixlore.dev>
-References: <318830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: fix FOD hash for non-Darwin platforms
+Date: Mon, 10 Jun 2024 15:43:17 +0000
+Message-ID: <318838.c2158703209@nixpkgs.nixlore.dev>
+In-Reply-To: <318838@nixpkgs.nixlore.dev>
+References: <318838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318830#issuecomment-2158694700
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318838#issuecomment-2158703209
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`make(Binary)Wrapper` takes 2 positional args, so that you can specify the wrapper name. Make the `basename`s match and that should address this issue.
+Duplicate of #318699?

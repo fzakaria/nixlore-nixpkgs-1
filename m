@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 3.67 -> 3.68
-Date: Mon, 10 Jun 2024 17:21:46 +0000
-Message-ID: <318858.patch.f75a8be082e7@nixpkgs.nixlore.dev>
-In-Reply-To: <318858@nixpkgs.nixlore.dev>
-References: <318858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: extensions.sharedLibrary -> extensions.library
+Date: Mon, 10 Jun 2024 17:22:55 +0000
+Message-ID: <318795.rc1633593305@nixpkgs.nixlore.dev>
+In-Reply-To: <318795.patch.ed9df4079d60@nixpkgs.nixlore.dev>
+References: <318795@nixpkgs.nixlore.dev> <318795.patch.ed9df4079d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318858/commits/f75a8be082e7e468d84c7005b9913a21db4ef44b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318795#discussion_r1633593305
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seaweedfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+> @@ -51,7 +51,7 @@
+>      # configure & source common build functions
+>      LIB_RUSTC_OPTS="${libRustcOpts}"
+>      BIN_RUSTC_OPTS="${binRustcOpts}"
+> -    LIB_EXT="${stdenv.hostPlatform.extensions.sharedLibrary or ""}"
+> +    LIB_EXT="${stdenv.hostPlatform.extensions.library}"
 
-diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
-index 9dbff1221a5e..3913c98fea88 100644
---- a/pkgs/applications/networking/seaweedfs/default.nix
-+++ b/pkgs/applications/networking/seaweedfs/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "seaweedfs";
--  version = "3.67";
-+  version = "3.68";
- 
-   src = fetchFromGitHub {
-     owner = "seaweedfs";
-     repo = "seaweedfs";
-     rev = version;
--    hash = "sha256-5XR0dT72t6Kn/io1knA8xol5nGnmaBF+izmFZVf3OGE=";
-+    hash = "sha256-ncA6YXa/focfmPMdEQWbeUxrLhwCqQiPqjP0SovLB2c=";
-   };
- 
--  vendorHash = "sha256-GBbbru7yWfwzVmRO1tuqE60kD8UJudX0rei7I02SYzw=";
-+  vendorHash = "sha256-YgrDzfcp1Lh8bOI1FF7bTBquaShhgE9nZ/+7mvFiQCc=";
- 
-   subPackages = [ "weed" ];
- 
+Is dropping the `or ""` deliberate?  It's not mentioned in the commit message.

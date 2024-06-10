@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlx-overlay-s: 0.3.2 -> 0.4.1
-Date: Mon, 10 Jun 2024 22:34:37 +0000
-Message-ID: <318200.merged.1718058877@nixpkgs.nixlore.dev>
-In-Reply-To: <318200@nixpkgs.nixlore.dev>
-References: <318200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2024-05-31 -> 2024-06-04
+Date: Mon, 10 Jun 2024 23:41:25 +0000
+Message-ID: <318134.merged.1718062885@nixpkgs.nixlore.dev>
+In-Reply-To: <318134@nixpkgs.nixlore.dev>
+References: <318134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318200
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318134
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5df2b48ba1653a56eb4f346731add592a2526fe9.
+Merged into master as 3288f1bf5cce5f9ca8db9720e223fdeaa7a11c96.

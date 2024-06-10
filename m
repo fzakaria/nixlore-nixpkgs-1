@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlpage: 0.23.0 -> 0.24.0
-Date: Mon, 10 Jun 2024 03:02:13 +0000
-Message-ID: <318678.patch.0e6c1d739533@nixpkgs.nixlore.dev>
-In-Reply-To: <318678@nixpkgs.nixlore.dev>
-References: <318678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Mon, 10 Jun 2024 03:07:22 +0000
+Message-ID: <318647.c2157109215@nixpkgs.nixlore.dev>
+In-Reply-To: <318647@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318678/commits/0e6c1d739533789a70de675cbf308f90a1ffbaca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#issuecomment-2157109215
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sqlpage/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Looks good.
 
-diff --git a/pkgs/servers/sqlpage/default.nix b/pkgs/servers/sqlpage/default.nix
-index 0c633bb408e6..affa9d6f3f4e 100644
---- a/pkgs/servers/sqlpage/default.nix
-+++ b/pkgs/servers/sqlpage/default.nix
-@@ -42,13 +42,13 @@ in
+Thank you for the help!
  
- rustPlatform.buildRustPackage rec {
-   pname = "sqlpage";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "lovasoa";
-     repo = "SQLpage";
-     rev = "v${version}";
--    hash = "sha256-tb3MwH6d/xe05QiBu11iZYICp8eTkKLuQiISoY0zKTE=";
-+    hash = "sha256-1VP5yjyQNBvaAIRhrv1fntZFqSUIAZm5X0J8xQ2HJuM=";
-   };
- 
-   postPatch = ''
-@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage rec {
-       "$(cat ${tomselect})"
-     '';
- 
--  cargoHash = "sha256-/k9nNxZxyV12pyRep6cTsUoEQobb9sWKnXxQmXmVAl0=";
-+  cargoHash = "sha256-lfiRnaTF1aLs2QU+gv7J48rZSHJdtt8U81odQ1o74R4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+> While I'm not experienced in dotnet, I am excited about the nexusmods-app. Therefore I'm tempted to add myself as a maintainer.
+
+That would be great! I was about to ask :grin: 
+
+> Should I open a PR to do that, or is normal procedure to wait until actually contributing something to the package?
+
+You have contributed to this PR, but it's probably easiest to [add yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) in a separate PR.

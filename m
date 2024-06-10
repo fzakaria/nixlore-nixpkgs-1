@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdt: init at 0.8.1
-Date: Sun, 09 Jun 2024 23:15:59 +0000
-Message-ID: <315942.c2156870520@nixpkgs.nixlore.dev>
-In-Reply-To: <315942@nixpkgs.nixlore.dev>
-References: <315942@nixpkgs.nixlore.dev>
+Subject: Re: Protonup-qt does not start
+Date: Mon, 10 Jun 2024 02:49:48 +0000
+Message-ID: <316005.c2157094319@nixpkgs.nixlore.dev>
+In-Reply-To: <316005@nixpkgs.nixlore.dev>
+References: <316005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315942#issuecomment-2156870520
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2157094319
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4064
+@pluiedev I think you're right. I installed the protonup-qt flatpak and it works fine.

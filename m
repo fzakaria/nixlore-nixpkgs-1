@@ -1,27 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_kminion:_2.2.7_=E2=86=92_2.2.13,_init_module?=
-Date: Mon, 10 Jun 2024 13:39:03 +0000
-Message-ID: <318792.rc1633270550@nixpkgs.nixlore.dev>
-In-Reply-To: <318792.rc1633263058@nixpkgs.nixlore.dev>
-References: <318792@nixpkgs.nixlore.dev> <318792.rc1633263058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
+Date: Mon, 10 Jun 2024 13:40:04 +0000
+Message-ID: <318786.r2107840076@nixpkgs.nixlore.dev>
+In-Reply-To: <318786@nixpkgs.nixlore.dev>
+References: <318786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318792#discussion_r1633270550
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#pullrequestreview-2107840076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/kafka.nix b/nixos/modules/services/monitoring/prometheus/exporters/kafka.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +        format of an EnvironmentFile as described by systemd.exec(5)
-> +      '';
-> +    };
-> +  };
-> +  serviceOpts = mkMerge ([{
-> +    serviceConfig = {
-> +      ExecStart = ''
-> +        ${cfg.package}/bin/kminion
+Approved.
 
-Thanks
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

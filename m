@@ -1,19 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
-Date: Mon, 10 Jun 2024 13:05:59 +0000
-Message-ID: <318306.c2158301876@nixpkgs.nixlore.dev>
-In-Reply-To: <318306@nixpkgs.nixlore.dev>
-References: <318306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice{-cn}: fix pdf export not working
+Date: Mon, 10 Jun 2024 13:13:06 +0000
+Message-ID: <318500.c2158348190@nixpkgs.nixlore.dev>
+In-Reply-To: <318500@nixpkgs.nixlore.dev>
+References: <318500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#issuecomment-2158301876
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318500#issuecomment-2158348190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, apparently it's `admin`, not to be confused with `adm`, which should not hand out sudo access. At least assuming stock `sudoers` files, and noone confusing it the other way round :scream: .
-
-I still think there's very little on NixOS these days still logging to `/var/log` , which is not to the journal, so I'd prefer to not add this group to the alloy service by default.
-
-Considering we don't configure ACLs for other files in `/var/log`, users need to do some work to make it available for the alloy service, so I'd rather keep it opt-in (and granting the alloy user access might be the cleaner choice).
+Successfully created backport PR for `release-24.05`:
+- #318791

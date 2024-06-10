@@ -1,36 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] steam-rom-manager: 2.5.8 -> 2.5.9
-Date: Mon, 10 Jun 2024 17:40:52 +0000
-Message-ID: <318860.patch.186a2f861bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] cmake-lint: init at 1.4.3
+Date: Mon, 10 Jun 2024 17:40:53 +0000
+Message-ID: <318860.patch.d13628ee2bde@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/186a2f861bc1fe2af7ff9c0ddd8dd010139f679c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/d13628ee2bde4d9f3ea17d033f26b69ac8c01ac1
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/games/steam-rom-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cm/cmake-lint/package.nix | 46 ++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/cm/cmake-lint/package.nix
 
-diff --git a/pkgs/tools/games/steam-rom-manager/default.nix b/pkgs/tools/games/steam-rom-manager/default.nix
-index c2d353e0b5aa..d941a43ffe4d 100644
---- a/pkgs/tools/games/steam-rom-manager/default.nix
-+++ b/pkgs/tools/games/steam-rom-manager/default.nix
-@@ -2,11 +2,11 @@
- 
- appimageTools.wrapType2 rec {
-   name = "steam-rom-manager";
--  version = "2.5.8";
-+  version = "2.5.9";
- 
-   src = fetchurl {
-     url = "https://github.com/SteamGridDB/steam-rom-manager/releases/download/v${version}/Steam-ROM-Manager-${version}.AppImage";
--    sha256 = "sha256-o1aovkRynJNst3os1YuSo3H94sesSgN7bPloLPyuOnE=";
-+    sha256 = "sha256-jBRDlCOPamTwjE4x6J6MoN1EQBmILJ+yPMez/0f6F9c=";
-   };
- 
-   extraInstallCommands = let
+diff --git a/pkgs/by-name/cm/cmake-lint/package.nix b/pkgs/by-name/cm/cmake-lint/package.nix
+new file mode 100644
+index 000000000000..b683a0aaa8c5
+--- /dev/null
++++ b/pkgs/by-name/cm/cmake-lint/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  testers,
++  cmake-lint,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "cmake-lint";
++  version = "1.4.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cmake-lint";
++    repo = "cmake-lint";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/OuWwerBlJynEibaYo+jkLpHt4x9GZrqMRJNxgrDBlM=";
++  };
++
++  nativeBuildInputs = [ python3Packages.setuptools ];
++
++  pythonImportsCheck = [ "cmakelint" ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    nose
++  ];
++
++  checkPhase = ''
++    nosetests
++  '';
++
++  passthru.tests = {
++    version = testers.testVersion { package = cmake-lint; };
++  };
++
++  meta = {
++    description = "Static code checker for CMake files";
++    homepage = "https://github.com/cmake-lint/cmake-lint";
++    changelog = "https://github.com/cmake-lint/cmake-lint/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.luftmensch-luftmensch ];
++    mainProgram = "cmakelint";
++  };
++}

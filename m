@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: build with RTS -A64M options
-Date: Mon, 10 Jun 2024 13:35:34 +0000
-Message-ID: <317251.c2158400551@nixpkgs.nixlore.dev>
-In-Reply-To: <317251@nixpkgs.nixlore.dev>
-References: <317251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc: add a generic section on exploring package sets
+Date: Mon, 10 Jun 2024 14:15:49 +0000
+Message-ID: <317392.c2158494540@nixpkgs.nixlore.dev>
+In-Reply-To: <317392@nixpkgs.nixlore.dev>
+References: <317392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#issuecomment-2158400551
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317392#issuecomment-2158494540
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should consider backporting this and https://github.com/NixOS/nixpkgs/pull/317181 after testing for regressions (#318363)!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-06-03-documentation-team-meeting-notes-131/46810/1

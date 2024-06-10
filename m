@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indi-full: update indi-3rdparty sources
-Date: Mon, 10 Jun 2024 21:54:26 +0000
-Message-ID: <316839.merged.1718056466@nixpkgs.nixlore.dev>
-In-Reply-To: <316839@nixpkgs.nixlore.dev>
-References: <316839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayatana-indicator-power: 24.5.0 -> 24.5.1
+Date: Mon, 10 Jun 2024 22:16:08 +0000
+Message-ID: <316903.r2108855023@nixpkgs.nixlore.dev>
+In-Reply-To: <316903@nixpkgs.nixlore.dev>
+References: <316903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316839
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316903#pullrequestreview-2108855023
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1f12a7e7450ac2a23318f18255837480b993d88.
+Approved.
+
+LGTM as well.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

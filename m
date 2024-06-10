@@ -1,13 +1,13 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] metacubexd: init at 1.140.0
-Date: Mon, 10 Jun 2024 10:44:30 +0000
-Message-ID: <297721.rc1633039161@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 10:45:08 +0000
+Message-ID: <297721.rc1633039914@nixpkgs.nixlore.dev>
 In-Reply-To: <297721.rc1633036872@nixpkgs.nixlore.dev>
 References: <297721@nixpkgs.nixlore.dev> <297721.rc1633036872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297721#discussion_r1633039161
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297721#discussion_r1633039914
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-It's a web program without an executable
+Fair enough. going to merge it.

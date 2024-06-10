@@ -1,48 +1,72 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "PassiveLemon" <lemonl3mn@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onthespot: desktop file
-Date: Mon, 10 Jun 2024 00:48:35 +0000
-Message-ID: <318658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onthespot: desktop file
+Date: Mon, 10 Jun 2024 00:48:36 +0000
+Message-ID: <318658.patch.7813e1f32abc@nixpkgs.nixlore.dev>
+In-Reply-To: <318658@nixpkgs.nixlore.dev>
+References: <318658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318658/commits/7813e1f32abcae12c00ce936b3efbcb254a490b0
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds a desktop file, ffmpeg, and tweaks to meta.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/on/onthespot/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318658
-base-commit: cd7ec2419a9a98e9119d64f5b0cbaa069e53c298
+diff --git a/pkgs/by-name/on/onthespot/package.nix b/pkgs/by-name/on/onthespot/package.nix
+index 7e52d4892fa5..138ac6e94b7c 100644
+--- a/pkgs/by-name/on/onthespot/package.nix
++++ b/pkgs/by-name/on/onthespot/package.nix
+@@ -4,6 +4,7 @@
+ , makeDesktopItem
+ , python3
+ , libsForQt5
++, ffmpeg
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -27,6 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+   propagatedBuildInputs = with python3.pkgs; [
+     charset-normalizer
+     defusedxml
++    ffmpeg
+     librespot
+     music-tag
+     packaging
+@@ -52,16 +54,32 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonRelaxDeps = true;
+ 
++  postInstall = ''
++    install -Dm444 $src/src/onthespot/resources/icon.png $out/share/icons/hicolor/256x256/apps/onthespot.png
++  '';
++
+   preFixup = ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Onthespot";
++      exec = "onthespot_gui";
++      icon = "onthespot";
++      desktopName = "Onthespot";
++      comment = meta.description;
++      categories = [ "Audio" ];
++    })
++  ];
++
+   meta = with lib; {
+-    description = " QT based Spotify music downloader written in Python";
++    description = "QT based Spotify music downloader written in Python";
+     homepage = "https://github.com/casualsnek/onthespot";
+     changelog = "https://github.com/casualsnek/onthespot/releases/tag/v${version}";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ onny ];
+     platforms = platforms.linux;
++    mainProgram = "onthespot_gui";
+   };
+ }

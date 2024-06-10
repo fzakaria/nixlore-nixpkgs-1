@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] python312: 3.12.3 -> 3.12.4
-Date: Mon, 10 Jun 2024 13:52:54 +0000
-Message-ID: <317986.merged.1718027574@nixpkgs.nixlore.dev>
-In-Reply-To: <317986@nixpkgs.nixlore.dev>
-References: <317986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.IOInterface: fix darwin build
+Date: Mon, 10 Jun 2024 15:12:36 +0000
+Message-ID: <317723.merged.1718032356@nixpkgs.nixlore.dev>
+In-Reply-To: <317723@nixpkgs.nixlore.dev>
+References: <317723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317986
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317723
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as f1db8a541ca943cfc6ec5a41b7b63f377372dffe.
+Merged into master as 456059e99649ecfe036d81fae934db9eff79d198.

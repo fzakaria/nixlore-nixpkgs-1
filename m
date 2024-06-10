@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: fix FOD hash for non-Darwin platforms
-Date: Mon, 10 Jun 2024 15:43:17 +0000
-Message-ID: <318838.c2158703209@nixpkgs.nixlore.dev>
-In-Reply-To: <318838@nixpkgs.nixlore.dev>
-References: <318838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq_8_19: 8.19.1 -> 8.19.2
+Date: Mon, 10 Jun 2024 15:43:49 +0000
+Message-ID: <318817.c2158704747@nixpkgs.nixlore.dev>
+In-Reply-To: <318817@nixpkgs.nixlore.dev>
+References: <318817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318838#issuecomment-2158703209
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318817#issuecomment-2158704747
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #318699?
+@vbgl According to the documentation that I found [here](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/#nixpkgs-maintainer-faq), we apparently can disable the auto-update by adding a comment in the derivation:
+
+```nix
+# nixpkgs-update: no auto update
+```

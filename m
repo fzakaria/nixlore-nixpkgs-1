@@ -1,31 +1,19 @@
-From: "Moraxyc" <i@qaq.li>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nhost-cli: hard code the binary name
-Date: Mon, 10 Jun 2024 00:07:47 +0000
-Message-ID: <318651.patch.0fb8bfe828c7@nixpkgs.nixlore.dev>
-In-Reply-To: <318651@nixpkgs.nixlore.dev>
-References: <318651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240604 -> 20240610
+Date: Mon, 10 Jun 2024 00:07:48 +0000
+Message-ID: <318649.c2156913531@nixpkgs.nixlore.dev>
+In-Reply-To: <318649@nixpkgs.nixlore.dev>
+References: <318649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318651/commits/0fb8bfe828c7f0f8278f96addce1a9837ab89785
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318649#issuecomment-2156913531
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nhost-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 318649` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/nh/nhost-cli/package.nix b/pkgs/by-name/nh/nhost-cli/package.nix
-index 450df1c7a143..c0084bb6cc95 100644
---- a/pkgs/by-name/nh/nhost-cli/package.nix
-+++ b/pkgs/by-name/nh/nhost-cli/package.nix
-@@ -24,7 +24,7 @@ buildGoModule rec {
-   ];
- 
-   postInstall = ''
--    mv $out/bin/cli $out/bin/${meta.mainProgram}
-+    mv $out/bin/cli $out/bin/nhost
-   '';
- 
-   meta = {
+  1 package built:
+
+- signalbackup-tools

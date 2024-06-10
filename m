@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.memprof-limits: init at 0.2.1
-Date: Mon, 10 Jun 2024 14:50:02 +0000
-Message-ID: <318800.c2158575749@nixpkgs.nixlore.dev>
-In-Reply-To: <318800@nixpkgs.nixlore.dev>
-References: <318800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.27.2 -> 0.27.4
+Date: Mon, 10 Jun 2024 14:50:14 +0000
+Message-ID: <318764.merged.1718031014@nixpkgs.nixlore.dev>
+In-Reply-To: <318764@nixpkgs.nixlore.dev>
+References: <318764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318800#issuecomment-2158575749
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318764
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think it would be better if we introduced maximalOCamlVersion in buildDunePackage?
-
-It sounds like a good idea. In particular, this would help avoiding silly mistakes such as swapping the arguments to `versionAtLeast`.
+Merged into master as e34f5d89e834ca2189dcd35cd64cdefcdb12a52d.

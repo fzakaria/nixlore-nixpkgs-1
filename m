@@ -1,28 +1,28 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
-Date: Mon, 10 Jun 2024 14:11:25 +0000
-Message-ID: <318786.c2158484594@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 14:11:53 +0000
+Message-ID: <318786.c2158485661@nixpkgs.nixlore.dev>
 In-Reply-To: <318786@nixpkgs.nixlore.dev>
 References: <318786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2158484594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2158485661
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318786` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 318786` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
-
-  22 packages failed to build:
-
 - open-webui
 - open-webui.dist
+
+  20 packages failed to build:
+
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.langchain

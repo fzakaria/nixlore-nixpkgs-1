@@ -1,41 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] cargo-tally: 1.0.45 -> 1.0.46
-Date: Mon, 10 Jun 2024 10:25:54 +0000
-Message-ID: <318756.patch.59829d7f62fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] linux_xanmod: 6.6.30 -> 6.6.31
+Date: Mon, 10 Jun 2024 10:25:55 +0000
+Message-ID: <318756.patch.29d46eac376b@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/59829d7f62fde37b01a1fca76fd8a5ec7db9abd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/29d46eac376b0bae76a6a2593aca1495b1e7baf9
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be417b886f254f7dbd3c10efc080e68c59468538)
+(cherry picked from commit 1d3e6733771b05b8e0c65fa8d107b04c6ec8d414)
 ---
- pkgs/development/tools/rust/cargo-tally/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-tally/default.nix b/pkgs/development/tools/rust/cargo-tally/default.nix
-index 412417a35f44..2d1d5604b5bc 100644
---- a/pkgs/development/tools/rust/cargo-tally/default.nix
-+++ b/pkgs/development/tools/rust/cargo-tally/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tally";
--  version = "1.0.45";
-+  version = "1.0.46";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-d0v34CUm3r9QScxrc5aKSLpNLPTK+OHAZ7JdS9A4lAw=";
-+    hash = "sha256-wQo9HDVb7m+FdrMnNVAESEK3k3wrsZYvVpIMu2YNhS8=";
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index de33ff75d82f..ee2dfda8f8f1 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.30";
+-    hash = "sha256-fQATjYekxV/+24mqyel3bYfgUMN4NhOHR9yyL6L5bl0=";
++    version = "6.6.31";
++    hash = "sha256-Hs2DjNG7mj4qb1P0u7XAgrNizx8oqs1ot563IvRKnhU=";
+     variant = "lts";
    };
  
--  cargoHash = "sha256-QNVySY5IEGXdRBwJDG2eLZ+u28X/qYcdCkFiBCpgNhE=";
-+  cargoHash = "sha256-tj9bbT7UlsVbEibtomB7rFK/V6Jdo5K0uoeuXw1yq+o=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
-     DiskArbitration

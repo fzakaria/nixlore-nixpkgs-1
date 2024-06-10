@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_reaction:_1.3.1_=E2=86=92_1.4.1?=
-Date: Mon, 10 Jun 2024 18:56:42 +0000
-Message-ID: <318361.merged.1718045802@nixpkgs.nixlore.dev>
-In-Reply-To: <318361@nixpkgs.nixlore.dev>
-References: <318361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockstream-electrs: init at 0.4.1-unstable-2024-11-25
+Date: Mon, 10 Jun 2024 19:02:13 +0000
+Message-ID: <318195.c2159094089@nixpkgs.nixlore.dev>
+In-Reply-To: <318195@nixpkgs.nixlore.dev>
+References: <318195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318361
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318195#issuecomment-2159094089
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d157d952580d3c3521c604fc22fc4fb634cb8c7a.
+Looks like some of the upstream's dev-dependencies (electrumd, elementsd) fail to compile on anything not- x86_64-linux even when `*_SKIP_DOWNLOAD=1`, so I've disabled tests on all other platforms.

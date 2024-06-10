@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron: Bump default version to v30
-Date: Mon, 10 Jun 2024 07:46:26 +0000
-Message-ID: <309248.merged.1718005586@nixpkgs.nixlore.dev>
-In-Reply-To: <309248@nixpkgs.nixlore.dev>
-References: <309248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/alist: init module
+Date: Mon, 10 Jun 2024 08:16:30 +0000
+Message-ID: <309156.rc1632799811@nixpkgs.nixlore.dev>
+In-Reply-To: <309156.patch.cd6a977aee83@nixpkgs.nixlore.dev>
+References: <309156@nixpkgs.nixlore.dev> <309156.patch.cd6a977aee83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309248
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156#discussion_r1632799811
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 374c60bf55812e1e5006b6cab00f0e202450d1e7.
+> diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
+> @@ -0,0 +1,295 @@
+> [...]
+> +                type = lib.types.str;
+> +                default = "";
+> +                description = ''
+> +                  Unix socket file permission, set to the appropriate permissions
+> +                '';
+> +              };
+> +            };
+> +            temp_dir = lib.mkOption {
+
+I think this can be removed and you can use `PrivateTmp = true;`

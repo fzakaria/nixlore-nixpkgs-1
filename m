@@ -1,40 +1,84 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixosTests.taskchampion-sync-server: init
-Date: Mon, 10 Jun 2024 19:24:43 +0000
-Message-ID: <318892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] taskwarrior3: small formatting fixes & add doronbehar to maintainers
+Date: Mon, 10 Jun 2024 19:24:44 +0000
+Message-ID: <318892.patch.e03dc36a26dd@nixpkgs.nixlore.dev>
+In-Reply-To: <318892@nixpkgs.nixlore.dev>
+References: <318892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892/commits/e03dc36a26ddfe0ea823cdf2b5ed2dd5d23b0bf9
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use nixfmt-rfc-style to format it in addition to manual `with <>;`
+removals.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/318892
-base-commit: 2dfa14cc546e4fe8887b7525bacb8286c608b293
+ pkgs/by-name/ta/taskwarrior3/package.nix | 43 ++++++++++++++----------
+ 1 file changed, 25 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 6f9af02e2e70..1b27cb3a410c 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -29,20 +29,22 @@ stdenv.mkDerivation rec {
+       --replace "xdg-open" "${lib.getBin xdg-utils}/bin/xdg-open"
+   '';
+ 
+-  nativeBuildInputs = [
+-    cmake
+-    libuuid
+-    python3
+-    installShellFiles
+-    corrosion
+-    cargo
+-    rustc
+-    rustPlatform.cargoSetupHook
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # darwin dependencies
+-    darwin.apple_sdk.frameworks.Security
+-    darwin.apple_sdk.frameworks.SystemConfiguration
+-  ];
++  nativeBuildInputs =
++    [
++      cmake
++      libuuid
++      python3
++      installShellFiles
++      corrosion
++      cargo
++      rustc
++      rustPlatform.cargoSetupHook
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      # darwin dependencies
++      darwin.apple_sdk.frameworks.Security
++      darwin.apple_sdk.frameworks.SystemConfiguration
++    ];
+ 
+   doCheck = true;
+   checkTarget = "build_tests";
+@@ -73,13 +75,18 @@ stdenv.mkDerivation rec {
+     ln -s $out/share/vim-plugins/task $out/share/nvim/site
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/GothenburgBitFactory/taskwarrior/blob/${src.rev}/ChangeLog";
+     description = "Highly flexible command-line tool to manage TODO lists";
+     homepage = "https://taskwarrior.org";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [marcweber oxalica mlaradji];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      marcweber
++      oxalica
++      mlaradji
++      doronbehar
++    ];
+     mainProgram = "task";
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+ }

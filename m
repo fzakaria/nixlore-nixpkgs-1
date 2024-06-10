@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: build with RTS -A64M options
-Date: Mon, 10 Jun 2024 06:44:46 +0000
-Message-ID: <317251.rc1632661203@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 06:47:45 +0000
+Message-ID: <317251.rc1632664171@nixpkgs.nixlore.dev>
 In-Reply-To: <317251.rc1632358443@nixpkgs.nixlore.dev>
 References: <317251@nixpkgs.nixlore.dev> <317251.rc1632358443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#discussion_r1632661203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317251#discussion_r1632664171
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,18 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (optionalString enableParallelBuilding "--ghc-option=-j$NIX_BUILD_CORES")
 > +    (optionalString (enableParallelBuilding && stdenv.isLinux) (makeGhcOptions [ "+RTS" "-A64M" "-RTS" ]))
 
-So with a fresh mind:
-
-`lens` with `doCheck=false` on aarch64-darwin:
-- without -A64M: buildPhase 0:38
-- with -A64M: buildPhase 0:33
-
-`lens` with `doCheck=true` on aarch64-darwin:
-- without -A64M: buildPhase 1:09
-- with -A64M: buildPhase 1:00
-
-`pandoc` with `doCheck=false` on aarch64-darwin:
-- without -A64M: buildPhase 3:58
-- with -A64M: buildPhase 3:20
-
-Seems like this works on darwin just as well and also gives improvements.
+Removed the `isLinux` condition here entirely.

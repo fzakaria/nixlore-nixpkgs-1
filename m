@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.meilisearch: 0.31.1 -> 0.31.2
-Date: Mon, 10 Jun 2024 00:11:40 +0000
-Message-ID: <318652.patch.afd0d967bf85@nixpkgs.nixlore.dev>
-In-Reply-To: <318652@nixpkgs.nixlore.dev>
-References: <318652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Mon, 10 Jun 2024 00:13:34 +0000
+Message-ID: <318647.rc1632439589@nixpkgs.nixlore.dev>
+In-Reply-To: <318647.rc1632439050@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev> <318647.rc1632439050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318652/commits/afd0d967bf852b72ac1ba6d391a51a0b52062062
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1632439589
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meilisearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -51,9 +51,12 @@ buildDotnetModule rec {
+> [...]
+>    '';
+>  
+> +  NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR = 1; # Use nixpkgs 7zz executable
+> +
+>    makeWrapperArgs = [
+>      "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
+>      "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
+> +    "--set INSTALLATION_METHOD_PACKAGE_MANAGER 1" # Tell the app it's a distro package
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index 4ad70db3281b..550d068d3b05 100644
---- a/pkgs/development/python-modules/meilisearch/default.nix
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "meilisearch";
--  version = "0.31.1";
-+  version = "0.31.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "meilisearch";
-     repo = "meilisearch-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rD9f0J8Ez+WrpEyDZa3GVuBxj6Kv7McBzIuk9RtsjHk=";
-+    hash = "sha256-OGL7n4GIRrwU8OBdzi/H09lUy/Vue0bfHCLnztc4h5g=";
-   };
- 
-   build-system = [ setuptools ];
+@erri120 would it be possible to clarify your publishing docs, to specify if these variables apply when building or when running the app?
+
+_EDIT_ i.e. specify they are build props that should be passed using `dotnet build --property`?

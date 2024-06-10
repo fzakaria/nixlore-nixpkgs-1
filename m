@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hyprland: enable xdg.portal by default + use lib.mkDefault for enableWlrPortal
-Date: Mon, 10 Jun 2024 14:53:50 +0000
-Message-ID: <318759.r2108041680@nixpkgs.nixlore.dev>
-In-Reply-To: <318759@nixpkgs.nixlore.dev>
-References: <318759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: unstable-2024-06-02 -> unstable-2024-06-08
+Date: Mon, 10 Jun 2024 14:53:51 +0000
+Message-ID: <318729.merged.1718031231@nixpkgs.nixlore.dev>
+In-Reply-To: <318729@nixpkgs.nixlore.dev>
+References: <318729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318759#pullrequestreview-2108041680
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318729
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please squash the commits and force-push.
-
-You might want to rebase the branch to latest master as well, since eval was failing earlier.
+Merged into master as 1594a1f205d196785ee581b6eb1b0c0c3a638955.

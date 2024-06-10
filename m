@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "michaelBelsanti" <quasigod-io@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] tempo: 2.4.2 -> 2.5.0
-Date: Mon, 10 Jun 2024 17:40:13 +0000
-Message-ID: <318860.patch.db188dcc7c08@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/espanso: fix espanso options
+Date: Mon, 10 Jun 2024 17:40:14 +0000
+Message-ID: <318860.patch.7f447ce0f883@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/db188dcc7c08b473bd8efaaafa5f75696838a38e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/7f447ce0f88323cc61ce43e538a62379baa2b608
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tracing/tempo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/desktops/espanso.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-index d18eb7df58e7..caba56a78978 100644
---- a/pkgs/servers/tracing/tempo/default.nix
-+++ b/pkgs/servers/tracing/tempo/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "tempo";
--  version = "2.4.2";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "tempo";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-n7jv9Ki3cLlPDzm9IT0XLTT8t1nlifI0+SRAV6XDJlA=";
-+    hash = "sha256-SSAeJOOd282Mnmaj/W5sM8J64qvD9/0SvlbHUtXYYF8=";
+diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+index a9b15b265945..a6b8a078247b 100644
+--- a/nixos/modules/services/desktops/espanso.nix
++++ b/nixos/modules/services/desktops/espanso.nix
+@@ -15,7 +15,6 @@ in {
    };
  
-   vendorHash = null;
+   config = mkIf cfg.enable {
+-    services.espanso.package = mkIf cfg.wayland pkgs.espanso-wayland;
+     systemd.user.services.espanso = {
+       description = "Espanso daemon";
+       serviceConfig = {

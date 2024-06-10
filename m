@@ -1,38 +1,42 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] openipmi: enable compile with openssl
-Date: Mon, 10 Jun 2024 17:41:00 +0000
-Message-ID: <318860.patch.b30a172bd4ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] kompose: 1.32.0 -> 1.34.0
+Date: Mon, 10 Jun 2024 17:41:01 +0000
+Message-ID: <318860.patch.4adffce60523@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/b30a172bd4ce4960c01a75cbbd23ea1a0c66fd67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/4adffce60523c5d9c45319de6171ae51be7adb98
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/tools/system/openipmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/kompose/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
-index e1616460413d..39f9f8e850a7 100644
---- a/pkgs/tools/system/openipmi/default.nix
-+++ b/pkgs/tools/system/openipmi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, popt, ncurses, python3, readline, lib }:
-+{ stdenv, fetchurl, popt, ncurses, python3, readline, lib, openssl }:
+diff --git a/pkgs/applications/networking/cluster/kompose/default.nix b/pkgs/applications/networking/cluster/kompose/default.nix
+index 248dcf84e3ed..da21ff3a3023 100644
+--- a/pkgs/applications/networking/cluster/kompose/default.nix
++++ b/pkgs/applications/networking/cluster/kompose/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "OpenIPMI";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-sFkRT2KZ1z8E/252oIV6Crgao2Le6ZZE0layI4ckN60=";
+ buildGoModule rec {
+   pname = "kompose";
+-  version = "1.32.0";
++  version = "1.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kompose";
+     rev = "v${version}";
+-    hash = "sha256-W9KAjyMp8fbnZunH5hwj0uctNYxEN/vbEDGaFJpv5hM=";
++    hash = "sha256-lBNf/pNJulex3WNRx8ZQcGag2nUPqjPKU9X/xDNxQjc=";
    };
  
--  buildInputs = [ ncurses popt python3 readline ];
-+  buildInputs = [ ncurses popt python3 readline openssl ];
+-  vendorHash = "sha256-nY0d3r3faowHa7ylqDkUrX6MrGW3g1jYjm1MLFW/jK8=";
++  vendorHash = "sha256-SakezUp2Gj1PxY1Gwf8tH2yShtB/MPIqGjM/scrGG4I=";
  
-   outputs = [ "out" "lib" "dev" "man" ];
+   nativeBuildInputs = [ installShellFiles git ];
  

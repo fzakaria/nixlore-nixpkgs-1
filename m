@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pizauth: init at 1.0.4
-Date: Mon, 10 Jun 2024 14:13:06 +0000
-Message-ID: <316937.merged.1718028786@nixpkgs.nixlore.dev>
-In-Reply-To: <316937@nixpkgs.nixlore.dev>
-References: <316937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wonderdraft: 1.1.7.3 -> 1.1.8.2b
+Date: Mon, 10 Jun 2024 15:10:25 +0000
+Message-ID: <316760.c2158622660@nixpkgs.nixlore.dev>
+In-Reply-To: <316760@nixpkgs.nixlore.dev>
+References: <316760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316937
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316760#issuecomment-2158622660
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70cd738a1421937912493d955671fa61909c3e97.
+Why `1.1.8.2b` instead of `1.1.8.2` from the release notes?

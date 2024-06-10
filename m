@@ -1,61 +1,35 @@
-From: "6543" <6543@obermui.de>
+From: "andresgongora" <andresgongora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batmon: init at 0.0.1
-Date: Mon, 10 Jun 2024 18:08:08 +0000
-Message-ID: <318868.patch.b8e73f70085d@nixpkgs.nixlore.dev>
-In-Reply-To: <318868@nixpkgs.nixlore.dev>
-References: <318868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ddclient: create RunTime directory during install
+Date: Mon, 10 Jun 2024 18:09:01 +0000
+Message-ID: <318869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868/commits/b8e73f70085d125d1b17d3762b0ce994acc7d9b5
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318869
+X-GitHub-Login: andresgongora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
-Co-authored-by: h7x4 <h7x4@nani.wtf>
----
- pkgs/by-name/ba/batmon/package.nix | 34 ++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ba/batmon/package.nix
+**ddclient** (`services.ddclient`) failed to find its configuration file. As reported in #149519 , this file is expected to be `/run/ddclient/ddclient.conf`. From that same issue report, a fix emerged to install the file in place using the service's `ExecStartPre`. However, this later command fails on my machine because the run time directory `/run/ddclient` does not exist.
 
-diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
-new file mode 100644
-index 000000000000..e41587b1f57b
---- /dev/null
-+++ b/pkgs/by-name/ba/batmon/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "batmon";
-+  version = "0.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "6543";
-+    repo = "batmon";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-+kjDNQKlaoI5fQ5FqYF6IPCKeE92WKxIhVCKafqfE0o=";
-+  };
-+
-+  cargoSha256 = "sha256-DJpWBset6SW7Ahg60+Tu1VpH34LcVOyrEs9suKyTE9g=";
-+
-+  meta = with lib; {
-+    description = "Interactive batteries viewer";
-+    longDescription = ''
-+      An interactive viewer, similar to top, htop and other *top utilities,
-+      but about the batteries installed in your notebook.
-+    '';
-+    homepage = "https://github.com/6543/batmon/";
-+    changelog = "https://github.com/6543/batmon/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    mainProgram = "batmon";
-+    platforms = with platforms; unix ++ windows;
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-+    maintainers = with maintainers; [ _6543 ];
-+  };
-+}
+Running the preinstall script manually leads to:
+```
+$ /nix/store/m7g1lz2xgjhv3x0wvgdqgi971zpskabd-ddclient-prestart
+install: cannot create regular file '/run/ddclient/ddclient.conf': No such file or directory
+```
+
+I'm unsure if this change makes the situation worse by hiding an underlying problem away. I would have expected the run time directory to be created in some other manner or fashion, especially since `ddclient` is being used by more users. This is my very first PR to NixOS, kindly let me know if I should better covert it into issue, instead.
+
+## Description of changes
+
+Append `-D` to `install` to create leading path to files. This solves issues on instances where the configuration file can not be emplaced under `/run/ddclient/ddclient.conf` because the directory `/run/ddclient/` does not exist.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+- notes: service activated without restarting/rebooting after install.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318869
+base-commit: 3bcedce9f4de37570242faf16e1e143583407eab

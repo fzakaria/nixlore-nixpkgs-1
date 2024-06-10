@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hist: 2.7.2 -> 2.7.3
-Date: Mon, 10 Jun 2024 20:54:33 +0000
-Message-ID: <318749.merged.1718052873@nixpkgs.nixlore.dev>
-In-Reply-To: <318749@nixpkgs.nixlore.dev>
-References: <318749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scrutiny: Default collector API url to configured host + port
+Date: Mon, 10 Jun 2024 20:55:25 +0000
+Message-ID: <318866.r2108735458@nixpkgs.nixlore.dev>
+In-Reply-To: <318866@nixpkgs.nixlore.dev>
+References: <318866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318749
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318866#pullrequestreview-2108735458
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42a4956c2ab6eb17eee54aa3177320a30b386f35.
+Approved.
+
+LGTM, thanks
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

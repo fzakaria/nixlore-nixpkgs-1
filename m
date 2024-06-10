@@ -1,27 +1,15 @@
-From: "TLINDEN" <TLINDEN@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metal-stack-metalctl: init at 0.16.2
-Date: Mon, 10 Jun 2024 08:29:01 +0000
-Message-ID: <316080.rc1632825175@nixpkgs.nixlore.dev>
-In-Reply-To: <316080.rc1631602074@nixpkgs.nixlore.dev>
-References: <316080@nixpkgs.nixlore.dev> <316080.rc1631602074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openiscsi: 2.1.9 -> 2.1.10
+Date: Mon, 10 Jun 2024 10:52:46 +0000
+Message-ID: <316308.c2158020693@nixpkgs.nixlore.dev>
+In-Reply-To: <316308@nixpkgs.nixlore.dev>
+References: <316308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316080#discussion_r1632825175
-X-GitHub-Login: TLINDEN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316308#issuecomment-2158020693
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/metal-stack-metalctl/package.nix b/pkgs/by-name/me/metal-stack-metalctl/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "metal-stack-metalctl";
-> +
-> +  version = "0.16.2";
-> +  gitversion = "tags/v0.16.2-0-gf9c3071";  # git describe --long --all
-> +  gitsha = "f9c3071b";                     # git rev-parse --short=8 HEAD
-> +  gittime = "2024-05-17T19:05:41+02:00";   # date --iso-8601=seconds
-
-Ok, I have applied and tested the patches. Please check.
+aarch64 nixos test also times out on hydra https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.iscsi-root.aarch64-linux/all

@@ -1,34 +1,41 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "LRahlff" <LRahlff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attic-server: fix faulty meta attrs override for mainProgram
-Date: Mon, 10 Jun 2024 12:36:18 +0000
-Message-ID: <318784.patch.d2db2042bc02@nixpkgs.nixlore.dev>
-In-Reply-To: <318784@nixpkgs.nixlore.dev>
-References: <318784@nixpkgs.nixlore.dev>
+Subject: Keyboard dont get updated during installer walkthrough
+Date: Mon, 10 Jun 2024 12:37:27 +0000
+Message-ID: <318785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318784/commits/d2db2042bc02510abbdc16f16fb135c12b3d44fc
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318785
+X-GitHub-Login: LRahlff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/attic-server/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+### Describe the bug
+If i change the keyboard layout during the installation guide (calamares), the keyboard does not get updated. When you write a passphrase and forget about the english keyboard layout, you probably cant login after the installation.
 
-diff --git a/pkgs/by-name/at/attic-server/package.nix b/pkgs/by-name/at/attic-server/package.nix
-index de07d6720130..389d8dd4e3d1 100644
---- a/pkgs/by-name/at/attic-server/package.nix
-+++ b/pkgs/by-name/at/attic-server/package.nix
-@@ -1,7 +1,4 @@
--{ attic-client
--}:
--(attic-client.override {
--  crates = [ "attic-server" ];
--}).overrideAttrs {
--  meta.mainProgram = "atticd";
--}
-+{ lib, attic-client }:
-+lib.addMetaAttrs { mainProgram = "atticd"; } (
-+  attic-client.override { crates = [ "attic-server" ]; }
-+)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. go through the installer, and change all stuff to german (i think for example).
+2. test the keyboard in the field provided for that, indicates that it still uses the english layout
+3. go further until you reach the user/password settings
+4. try to write your german passphrase/user etc. user for example: you
+
+### Expected behavior
+I would expect it uses the german keyboard layout (you instead of zou)
+
+### Metadata
+I tried with both Intel/AMD ISO versions: Gnome and Plasma:
+24.05.1135.9b5328b7f761-x86_64-linux
+```console
+[nixos@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.1135.9b5328b7f761`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-24.05.1135.9b5328b7f761"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/318785

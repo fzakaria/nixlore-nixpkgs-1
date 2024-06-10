@@ -1,61 +1,36 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tensordict: fetch patch providing python 3.12 support
-Date: Mon, 10 Jun 2024 06:32:21 +0000
-Message-ID: <318711.patch.0f9248b377ca@nixpkgs.nixlore.dev>
-In-Reply-To: <318711@nixpkgs.nixlore.dev>
-References: <318711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib.network: add ipv6 parser
+Date: Mon, 10 Jun 2024 06:34:18 +0000
+Message-ID: <318712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318711/commits/0f9248b377ca9ee8e5623e428317f284525a95b4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tensordict/default.nix            | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+### Description of changes
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index 2fa2944a916d..27c0c7d6cf5d 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+  fetchpatch,
-   setuptools,
-   torch,
-   wheel,
-@@ -12,7 +13,6 @@
-   h5py,
-   pytestCheckHook,
-   stdenv,
--  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-@@ -29,6 +29,14 @@ buildPythonPackage rec {
-     hash = "sha256-wKEzNaaazGEkoElzp93RIlq/r5uRUdM7UyDy/DygIEc=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "python312-support";
-+      url = "https://github.com/pytorch/tensordict/commit/2de45fd1016ec3bb01beb993cbd87083288f4208.patch";
-+      hash = "sha256-QvAaJU6/zSscA1ebjKcnEULMufZYkmUVDx4rEnxfaoA=";
-+    })
-+  ];
-+
-   build-system = [
-     setuptools
-     torch
-@@ -76,7 +84,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pytorch/tensordict";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
--    # No python 3.12 support yet: https://github.com/pytorch/rl/issues/2035
--    broken = pythonAtLeast "3.12";
-   };
- }
+* Add a library function to parse and validate an IPv6 address from a
+string. It can parse the first two versions of an IPv6 address according
+to https://datatracker.ietf.org/doc/html/rfc4291#section-2.2. The third
+form "x:x:x:x:x:x.d.d.d.d" is not yet implemented.
+* Add shell script network.sh to test IPv6 parser functionality.
+* Copy fromHexString function from the https://github.com/NixOS/nixpkgs/pull/266705
+
+Mentor: @Janik-Haag 
+
+### Things done
+- [x] Tested, as applicable:
+* [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+* and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+* or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Formatted using nixfmt-rfc-style
+
+Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318712
+base-commit: 3c2eabf5a1682f1ea721bc43e58faf652ec3112d

@@ -1,49 +1,35 @@
-From: "amaihoefner" <amaihoefner@users.noreply.github.com>
+From: =?utf-8?q?Alexander_Maih=C3=B6fner?= <alexander.maihoefner@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codecrafters-cli: init at 29
-Date: Mon, 10 Jun 2024 16:28:40 +0000
-Message-ID: <318847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add amaihoefner
+Date: Mon, 10 Jun 2024 16:28:41 +0000
+Message-ID: <318847.patch.f08ad1f76171@nixpkgs.nixlore.dev>
+In-Reply-To: <318847@nixpkgs.nixlore.dev>
+References: <318847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318847/commits/f08ad1f761712c09c87ca051dd00ec9083b14dc9
 X-GitHub-Login: amaihoefner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[codecrafters-cli](https://github.com/codecrafters-io/cli) is a tool to run tests for and submit solutions to [codecrafters](https://app.codecrafters.io).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318847
-base-commit: 6263d23ea4e04f86272325b113bee8133c09d50a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a8918e8349d7..6e8e7ada4115 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1095,6 +1095,12 @@
+       fingerprint = "1F73 8879 5E5A 3DFC E2B3 FA32 87D1 AADC D25B 8DEE";
+     }];
+   };
++  amaihoefner = {
++    email = "alexander.maihoefner@protonmail.com";
++    github = "amaihoefner";
++    githubId = 52039028;
++    name = "Alexander Maihöfner";
++  };
+   aman9das = {
+     email = "amandas62640@gmail.com";
+     github = "Aman9das";

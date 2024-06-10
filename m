@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnu-efi: 3.0.15 -> 3.0.18
-Date: Mon, 10 Jun 2024 18:19:16 +0000
-Message-ID: <313431.merged.1718043556@nixpkgs.nixlore.dev>
-In-Reply-To: <313431@nixpkgs.nixlore.dev>
-References: <313431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix NDK toolchain linking issues
+Date: Mon, 10 Jun 2024 19:10:35 +0000
+Message-ID: <313255.c2159107069@nixpkgs.nixlore.dev>
+In-Reply-To: <313255@nixpkgs.nixlore.dev>
+References: <313255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313431
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313255#issuecomment-2159107069
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 652e207126b7471e047b569442093574a8991b78.
+Successfully created backport PR for `release-24.05`:
+- #318887

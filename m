@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] ratarmount: 0.15.0 -> 0.15.1
-Date: Mon, 10 Jun 2024 17:40:26 +0000
-Message-ID: <318860.patch.c4c389c77121@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] web-ext: 7.11.0 -> 8.0.0
+Date: Mon, 10 Jun 2024 17:40:27 +0000
+Message-ID: <318860.patch.6efcddca4e76@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/c4c389c771211f3c10b64a7782bdd29790e36d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/6efcddca4e76e264aa64df9385145f564c528daf
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ratarmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/web-ext/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ratarmount/default.nix b/pkgs/development/python-modules/ratarmount/default.nix
-index b5ef1f623db9..8e32579cb737 100644
---- a/pkgs/development/python-modules/ratarmount/default.nix
-+++ b/pkgs/development/python-modules/ratarmount/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
+index bb9cda866e7f..4ae89c8a7daa 100644
+--- a/pkgs/development/tools/web-ext/default.nix
++++ b/pkgs/development/tools/web-ext/default.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "ratarmount";
--  version = "0.15.0";
-+  version = "0.15.1";
-   format = "setuptools";
+ buildNpmPackage rec {
+   pname = "web-ext";
+-  version = "7.11.0";
++  version = "8.0.0";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2slLshH07O+4PIU3dF9vX2ZcXjaUVyTFYc59LL2J5iY=";
-+    hash = "sha256-hprXZGgE2fpg8Km3gWO60e7teUB4Age5skNPc4p+wIg=";
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "web-ext";
+     rev = version;
+-    hash = "sha256-tXYqAAzxAFQGREkNGgBrHLp7ukRDMtr0bPYW7hOEniY=";
++    hash = "sha256-lMfvD5EVWpDcX54nJI3eReF/EMMuZYxtKdHKwk4Lrxk=";
    };
  
-   propagatedBuildInputs = [
+-  npmDepsHash = "sha256-uKAEWe28zUgE7Fv00sGXD5dKje/pHh22yJlYtk+7tN8=";
++  npmDepsHash = "sha256-RVyIpzVom48/avot9bbjXYg2E5+b3GlCHaKNfMEk968=";
+ 
+   npmBuildFlags = [ "--production" ];
+ 

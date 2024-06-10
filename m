@@ -1,47 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.tensordict: fetch patch providing python 3.12 support
-Date: Mon, 10 Jun 2024 06:32:20 +0000
-Message-ID: <318711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.tensordict: fetch patch providing python 3.12 support
+Date: Mon, 10 Jun 2024 06:32:21 +0000
+Message-ID: <318711.patch.0f9248b377ca@nixpkgs.nixlore.dev>
+In-Reply-To: <318711@nixpkgs.nixlore.dev>
+References: <318711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318711/commits/0f9248b377ca9ee8e5623e428317f284525a95b4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensordict/default.nix            | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318711
-base-commit: 91162042c1e409a6d5176c49bbca502b1d6d88f8
+diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+index 2fa2944a916d..27c0c7d6cf5d 100644
+--- a/pkgs/development/python-modules/tensordict/default.nix
++++ b/pkgs/development/python-modules/tensordict/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
++  fetchpatch,
+   setuptools,
+   torch,
+   wheel,
+@@ -12,7 +13,6 @@
+   h5py,
+   pytestCheckHook,
+   stdenv,
+-  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,6 +29,14 @@ buildPythonPackage rec {
+     hash = "sha256-wKEzNaaazGEkoElzp93RIlq/r5uRUdM7UyDy/DygIEc=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "python312-support";
++      url = "https://github.com/pytorch/tensordict/commit/2de45fd1016ec3bb01beb993cbd87083288f4208.patch";
++      hash = "sha256-QvAaJU6/zSscA1ebjKcnEULMufZYkmUVDx4rEnxfaoA=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+     torch
+@@ -76,7 +84,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pytorch/tensordict";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+-    # No python 3.12 support yet: https://github.com/pytorch/rl/issues/2035
+-    broken = pythonAtLeast "3.12";
+   };
+ }

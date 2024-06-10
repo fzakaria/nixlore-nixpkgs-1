@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] libplctag: 2.5.5 -> 2.5.6
-Date: Mon, 10 Jun 2024 17:40:51 +0000
-Message-ID: <318860.patch.1daa3806b811@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] steam-rom-manager: 2.5.8 -> 2.5.9
+Date: Mon, 10 Jun 2024 17:40:52 +0000
+Message-ID: <318860.patch.186a2f861bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/1daa3806b811fbf1c6a75a85a7df661dec41a322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/186a2f861bc1fe2af7ff9c0ddd8dd010139f679c
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libplctag/default.nix | 4 ++--
+ pkgs/tools/games/steam-rom-manager/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libplctag/default.nix b/pkgs/development/libraries/libplctag/default.nix
-index de71d021d015..7a26cfe92705 100644
---- a/pkgs/development/libraries/libplctag/default.nix
-+++ b/pkgs/development/libraries/libplctag/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/tools/games/steam-rom-manager/default.nix b/pkgs/tools/games/steam-rom-manager/default.nix
+index c2d353e0b5aa..d941a43ffe4d 100644
+--- a/pkgs/tools/games/steam-rom-manager/default.nix
++++ b/pkgs/tools/games/steam-rom-manager/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "libplctag";
--  version = "2.5.5";
-+  version = "2.5.6";
+ appimageTools.wrapType2 rec {
+   name = "steam-rom-manager";
+-  version = "2.5.8";
++  version = "2.5.9";
  
-   src = fetchFromGitHub {
-     owner = "libplctag";
-     repo = "libplctag";
-     rev = "v${version}";
--    sha256 = "sha256-eWtQaYUWZNQYQOUXnbUfjrtpoO6CnNJ8WjlowA49sG0=";
-+    sha256 = "sha256-xrXgLdGY7pQ5m+X5kmkL6BRHJCxp7PYJuuowC+i2qxM=";
+   src = fetchurl {
+     url = "https://github.com/SteamGridDB/steam-rom-manager/releases/download/v${version}/Steam-ROM-Manager-${version}.AppImage";
+-    sha256 = "sha256-o1aovkRynJNst3os1YuSo3H94sesSgN7bPloLPyuOnE=";
++    sha256 = "sha256-jBRDlCOPamTwjE4x6J6MoN1EQBmILJ+yPMez/0f6F9c=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   extraInstallCommands = let

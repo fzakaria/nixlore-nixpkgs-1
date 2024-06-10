@@ -1,15 +1,25 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimalloc: 2.1.6 -> 2.1.7
-Date: Mon, 10 Jun 2024 22:25:12 +0000
-Message-ID: <317114.merged.1718058312@nixpkgs.nixlore.dev>
-In-Reply-To: <317114@nixpkgs.nixlore.dev>
-References: <317114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: handle $sourceRoot that starts with dash
+Date: Mon, 10 Jun 2024 22:57:28 +0000
+Message-ID: <317106.rc1633930293@nixpkgs.nixlore.dev>
+In-Reply-To: <317106.rc1632417835@nixpkgs.nixlore.dev>
+References: <317106@nixpkgs.nixlore.dev> <317106.rc1632417835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317114
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317106#discussion_r1633930293
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 235d53eb33059fdbae3b2adc12e55cfe2c5bef10.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -217,7 +217,12 @@ with pkgs;
+>    } (writeScript "ensure-newer-sources-hook.sh" ''
+>        postUnpackHooks+=(_ensureNewerSources)
+>        _ensureNewerSources() {
+> -        '${findutils}/bin/find' "$sourceRoot" \
+> +        local r=$sourceRoot
+> +        # Avoid passing option-looking directory to find. The example
+> +        # is diffoscope-269:
+
+Merged manually.

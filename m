@@ -1,19 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunacy: 9.6.1 -> 9.6.2
-Date: Mon, 10 Jun 2024 21:25:02 +0000
-Message-ID: <318212.c2159310277@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 21:28:28 +0000
+Message-ID: <318212.c2159314650@nixpkgs.nixlore.dev>
 In-Reply-To: <318212@nixpkgs.nixlore.dev>
 References: <318212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318212#issuecomment-2159310277
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318212#issuecomment-2159314650
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318212` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Apart from the change in formatting, seems fine and the binary result is working.
 
-  1 package built:
-
-- lunacy
+This is according to RFC166. Using it prematurely before the RFC is merged however amounts to unnecessary review churn IMO. Once merged we will do a treewide format anyway.

@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.118.1 -> 0.119.0
-Date: Mon, 10 Jun 2024 22:53:25 +0000
-Message-ID: <318920.patch.bdb8eaa33f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <318920@nixpkgs.nixlore.dev>
-References: <318920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] Firefox: 126.0.1 -> 127.0; 115.11.0esr -> 115.12.0esr
+Date: Mon, 10 Jun 2024 22:54:19 +0000
+Message-ID: <318900.merged.1718060059@nixpkgs.nixlore.dev>
+In-Reply-To: <318900@nixpkgs.nixlore.dev>
+References: <318900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318920/commits/bdb8eaa33f1ef2e7d4751b3aa95ba40ad83c20b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318900
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/cirrus-cli/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index 83777caf49a4..d3cbb676757f 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.118.1";
-+  version = "0.119.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0JtUmY2W4QLZSA2ClekFpgnEjN0ECsSsDtqI+b2MfzE=";
-+    sha256 = "sha256-BdCsm6ciQsfmrQOxOWPTfNbWXhnJzXBmHEUkPD/FobU=";
-   };
- 
--  vendorHash = "sha256-d3cHXO4SFeNybiVDc3dUmd1XzUJ1SlMqSw7KPC3ZrXQ=";
-+  vendorHash = "sha256-rL4bXt6VBG2b9nZ1M2FF6E8ODPT3UF4aRHSJqpVWyTw=";
- 
-   ldflags = [
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${version}"
+Merged into release-23.11 as a3c8d64ba846725f040582b2d3b875466d2115bd.

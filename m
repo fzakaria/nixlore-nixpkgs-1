@@ -1,20 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] vte: 0.76.2 -> 0.76.3
-Date: Mon, 10 Jun 2024 04:28:39 +0000
-Message-ID: <318688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vte: 0.76.2 -> 0.76.3
+Date: Mon, 10 Jun 2024 04:28:40 +0000
+Message-ID: <318688.patch.4a02534f45fe@nixpkgs.nixlore.dev>
+In-Reply-To: <318688@nixpkgs.nixlore.dev>
+References: <318688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318688/commits/4a02534f45fede4051b1970e930226501f27eb05
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #318633.
+Fixes CVE-2024-37535.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes:
+https://gitlab.gnome.org/GNOME/vte/-/compare/0.76.2...0.76.3
+(cherry picked from commit 626c0fefdd65ce0aa275f934f33f961f40d9e7a8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/318688
-base-commit: f589903f0c98110b2ad5fdd764950a99ec26715e
+ pkgs/development/libraries/vte/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 1d93b6e6adec..83acbe6b2446 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -32,14 +32,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vte";
+-  version = "0.76.2";
++  version = "0.76.3";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optional (gtkVersion != null) "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-49xggtW9cPiq+qrSzfyvflHaa6AKkZsR3axu+gnHKEc=";
++    hash = "sha256-9njpTAVvN3/QAhIUrf9UUMsXLpoIsWCREYHd/3t9XWA=";
+   };
+ 
+   patches = [

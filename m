@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] application-title-bar: init at 0.6.2
-Date: Mon, 10 Jun 2024 14:12:00 +0000
-Message-ID: <318103.rc1633324833@nixpkgs.nixlore.dev>
-In-Reply-To: <318103.rc1632980863@nixpkgs.nixlore.dev>
-References: <318103@nixpkgs.nixlore.dev> <318103.rc1632980863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/amdvlk: init module
+Date: Mon, 10 Jun 2024 14:22:39 +0000
+Message-ID: <318175.rc1633342071@nixpkgs.nixlore.dev>
+In-Reply-To: <318175.rc1633272376@nixpkgs.nixlore.dev>
+References: <318175@nixpkgs.nixlore.dev> <318175.rc1633272376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318103#discussion_r1633324833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175#discussion_r1633342071
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/hardware/amdvlk.nix b/nixos/modules/services/hardware/amdvlk.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +  dontWrapQtApps = true;
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share/plasma/plasmoids/com.github.antroids.application-title-bar}
-> +    cp -r $src/package/* $out/share/plasma/plasmoids/com.github.antroids.application-title-bar
-> +    ln -s ${kdePackages.kconfig}/bin/{kwriteconfig6,kreadconfig6} $out/bin
-> +    ln -s ${kdePackages.qttools}/bin/qdbus $out/bin
+> +    supportExperimental.enable = lib.mkEnableOption "Experimental features support";
+> +
+> +    support32Bit.enable = lib.mkEnableOption "32-bit driver support";
+> +    support32Bit.package = lib.mkPackageOption pkgs.driversi686Linux "amdvlk" { };
+> +
+> +    settings = lib.mkOption {
+> +      type = lib.types.attrs;
 
-qttools should also be part of plasma already
+```suggestion
+      type = with lib.types; attrsOf (either str int);
+```
+
+Yes! Please add a note in the 24.11 release notes :)

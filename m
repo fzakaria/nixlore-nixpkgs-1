@@ -1,49 +1,55 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lidarr: 2.2.5.4141 -> 2.3.3.4204
-Date: Mon, 10 Jun 2024 19:33:24 +0000
-Message-ID: <318894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lidarr: 2.2.5.4141 -> 2.3.3.4204
+Date: Mon, 10 Jun 2024 19:33:25 +0000
+Message-ID: <318894.patch.bcc04f1de8a9@nixpkgs.nixlore.dev>
+In-Reply-To: <318894@nixpkgs.nixlore.dev>
+References: <318894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318894/commits/bcc04f1de8a91d160098cfdfb65a32837519cabf
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Lidarr and add missing zlib dependency. See https://github.com/NixOS/nixpkgs/issues/318621
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/lidarr/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318894
-base-commit: f6682cb81936b0cd9e4ad1bf69f59be1508344f1
+diff --git a/pkgs/servers/lidarr/default.nix b/pkgs/servers/lidarr/default.nix
+index fb63c5e3376c..4fa70976e855 100644
+--- a/pkgs/servers/lidarr/default.nix
++++ b/pkgs/servers/lidarr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, mono, libmediainfo, sqlite, curl, chromaprint, makeWrapper, icu, dotnet-runtime, openssl, nixosTests }:
++{ lib, stdenv, fetchurl, mono, libmediainfo, sqlite, curl, chromaprint, makeWrapper, icu, dotnet-runtime, openssl, nixosTests, zlib }:
+ 
+ let
+   os = if stdenv.isDarwin then "osx" else "linux";
+@@ -8,13 +8,13 @@ let
+     x86_64-darwin = "x64";
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   hash = {
+-    x64-linux_hash = "sha256-tc7ODqFifTI7+FhCNmUBAv0s324T4yH4AHIVy64N3/I=";
+-    arm64-linux_hash = "sha256-hmS7m1w07n+1+Eia+hA8oK8fJr+lWyqVq1FGjyRYwaQ=";
+-    x64-osx_hash = "sha256-+t3cEFlk5Agkb14hx1H3WQfpKniJkPImWoRn6swuoOE=";
++    x64-linux_hash = "sha256-ulWg9BhDr/RFE4sfXGf+i9W0KpOYKjtk49qBeIwI9dU=";
++    arm64-linux_hash = "sha256-iSXXx89I7Pj2nAuapHwJtIblj+TDrd/k9OiBK8QExSg=";
++    x64-osx_hash = "sha256-xjnDePaxQWRNo1VmH1sbp0Xtvbac3nu0+fiMg0wMddg=";
+   }."${arch}-${os}_hash";
+ in stdenv.mkDerivation rec {
+   pname = "lidarr";
+-  version = "2.2.5.4141";
++  version = "2.3.3.4204";
+ 
+   src = fetchurl {
+     url = "https://github.com/lidarr/Lidarr/releases/download/v${version}/Lidarr.master.${version}.${os}-core-${arch}.tar.gz";
+@@ -31,7 +31,7 @@ in stdenv.mkDerivation rec {
+     makeWrapper "${dotnet-runtime}/bin/dotnet" $out/bin/Lidarr \
+       --add-flags "$out/share/${pname}-${version}/Lidarr.dll" \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+-        curl sqlite libmediainfo icu  openssl ]}
++        curl sqlite libmediainfo icu  openssl zlib ]}
+ 
+     runHook postInstall
+   '';

@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] llama-cpp: 3089 -> 3091
-Date: Mon, 10 Jun 2024 17:41:19 +0000
-Message-ID: <318860.patch.aee3455afdb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] chiaki4deck: 1.7.1 -> 1.7.2
+Date: Mon, 10 Jun 2024 17:41:20 +0000
+Message-ID: <318860.patch.9bab7a3d11c6@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/aee3455afdb77f37bdb411b8fa697be36f948e25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/9bab7a3d11c64b576cb622867e2433fe5f7e98c2
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
+ pkgs/games/chiaki4deck/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 4df9edcfced7..2e5514dd15f2 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -71,13 +71,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "3089";
-+  version = "3091";
+diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
+index 54e3c978c4da..79757acef9cc 100644
+--- a/pkgs/games/chiaki4deck/default.nix
++++ b/pkgs/games/chiaki4deck/default.nix
+@@ -35,13 +35,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "chiaki4deck";
+-  version = "1.7.1";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-bI1qSO0f+Uf7svcxAKt1g8fEXjJlMcJWO6zhMkjDGPA=";
-+    hash = "sha256-ppujag6Nrk/M9QMQ4mYe2iADsfKzmfKtOP8Ib7GZBmk=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+     owner = "streetpea";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-dSipQH04NSB6t9ZmDq9cjFTmtabnzPRwL9ssmEEmEws=";
++    hash = "sha256-gh+ZOsAOi5mKZjs7B1xh07vatoD8F2j2HVxOT/fKDEo=";
+     fetchSubmodules = true;
+   };
+ 

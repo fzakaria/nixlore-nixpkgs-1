@@ -1,31 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.dm-tree: unpin abseil-cpp
-Date: Mon, 10 Jun 2024 13:26:36 +0000
-Message-ID: <318793.patch.06fc7db29e1a@nixpkgs.nixlore.dev>
-In-Reply-To: <318793@nixpkgs.nixlore.dev>
-References: <318793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/journalwatch: add package option
+Date: Mon, 10 Jun 2024 13:26:43 +0000
+Message-ID: <318794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318793/commits/06fc7db29e1aea71cfaeacb1749f8221a1843c69
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318794
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314422.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ef170fc90a1..a70b45553b85 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3451,7 +3451,7 @@ self: super: with self; {
-   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
- 
-   dm-tree = callPackage ../development/python-modules/dm-tree {
--    abseil-cpp = pkgs.abseil-cpp_202103.override {
-+    abseil-cpp = pkgs.abseil-cpp.override {
-       cxxStandard = "14";
-     };
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318794
+base-commit: 0792c1e661eb35dd2e07621aa98bc719d2ee9560

@@ -1,47 +1,93 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladybird: 0-unstable-2024-06-04 -> 0-unstable-2024-06-08
-Date: Mon, 10 Jun 2024 09:40:57 +0000
-Message-ID: <318747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ladybird: 0-unstable-2024-06-04 -> 0-unstable-2024-06-08
+Date: Mon, 10 Jun 2024 09:40:58 +0000
+Message-ID: <318747.patch.131285d6f9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <318747@nixpkgs.nixlore.dev>
+References: <318747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318747/commits/131285d6f9d96d10350d2dfebdf6711db1a27d3b
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/ladybird/default.nix       | 14 +++++++-------
+ .../browsers/ladybird/nixos-font-path.patch        | 12 ------------
+ 2 files changed, 7 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318747
-base-commit: 88d829e52cfbeee71d81704ce28f5b439f6dea16
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index 85d85ba2476b..aaa2e9e21ba8 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -10,9 +10,11 @@
+ , darwin
+ , cmake
+ , ninja
++, pkg-config
+ , libxcrypt
+ , python3
+ , qt6Packages
++, woff2
+ , nixosTests
+ , AppKit
+ , Cocoa
+@@ -50,19 +52,15 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2024-06-04";
++  version = "0-unstable-2024-06-08";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdWebBrowser";
+     repo = "ladybird";
+-    rev = "c6e9f0e7b5b050ddbb5d735ca9c65458add9b4a5";
+-    hash = "sha256-+NDrd0kO9bqXFcCEJFmNwNu5jmf+wT+uUVlmbmCYLw4=";
++    rev = "2f68e361370040d8cdc75a8ed8af4239134ae481";
++    hash = "sha256-EQZTsui4lGThSi+8a6KSyL5lJnO0A8fJ8HWY4jgkpUA=";
+   };
+ 
+-  patches = [
+-    ./nixos-font-path.patch
+-  ];
+-
+   postPatch = ''
+     sed -i '/iconutil/d' Ladybird/CMakeLists.txt
+ 
+@@ -112,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = with qt6Packages; [
+     cmake
+     ninja
++    pkg-config
+     python3
+     wrapQtAppsHook
+   ];
+@@ -120,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxcrypt
+     qtbase
+     qtmultimedia
++    woff2
+   ] ++ lib.optionals stdenv.isDarwin [
+     AppKit
+     Cocoa
+diff --git a/pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch b/pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch
+deleted file mode 100644
+index 468eb10b2c31..000000000000
+--- a/pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/Userland/Libraries/LibCore/StandardPaths.cpp b/Userland/Libraries/LibCore/StandardPaths.cpp
+-index 77ddbeb9..76481497 100644
+---- a/Userland/Libraries/LibCore/StandardPaths.cpp
+-+++ b/Userland/Libraries/LibCore/StandardPaths.cpp
+-@@ -205,6 +205,7 @@ ErrorOr<Vector<String>> StandardPaths::font_directories()
+-         "/Library/Fonts"_string,
+-         TRY(String::formatted("{}/Library/Fonts"sv, home_directory())),
+- #    else
+-+        "/run/current-system/sw/share/X11/fonts"_string,
+-         "/usr/share/fonts"_string,
+-         "/usr/local/share/fonts"_string,
+-         TRY(String::formatted("{}/.local/share/fonts"sv, home_directory())),

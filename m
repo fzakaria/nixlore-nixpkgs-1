@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
-Date: Mon, 10 Jun 2024 10:42:43 +0000
-Message-ID: <318306.c2158001770@nixpkgs.nixlore.dev>
-In-Reply-To: <318306@nixpkgs.nixlore.dev>
-References: <318306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbgate: 5.2.8 -> 5.3.0
+Date: Mon, 10 Jun 2024 10:43:18 +0000
+Message-ID: <318546.c2158002812@nixpkgs.nixlore.dev>
+In-Reply-To: <318546@nixpkgs.nixlore.dev>
+References: <318546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#issuecomment-2158001770
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318546#issuecomment-2158002812
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything done except for the `adm` group change. I propose we merge this in as-is.
+> Please rebase
 
-if adding the group becomes necessary, we can still fix it in a followup. It wasn't necessary for grafana-agent to get systemd journal logs collected, so I'd be surprised it'd be necessary for alloy.
+What do you mean? There is only one commit. I don't have write access to fix conflicting files

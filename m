@@ -1,33 +1,62 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] mongodb-5_0: 5.0.26 -> 5.0.27
-Date: Mon, 10 Jun 2024 17:40:39 +0000
-Message-ID: <318860.patch.4c74dbf2bb3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pie-cli: init at 2.0.1
+Date: Mon, 10 Jun 2024 17:40:40 +0000
+Message-ID: <318860.patch.afd7a4fc7d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/4c74dbf2bb3ab3e05bdc9adaa5943af0ca1caa1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/afd7a4fc7d6ba4e69d8fee547dfaf9119b8a9b7e
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/mongodb/5.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pi/pie-cli/package.nix | 37 +++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pie-cli/package.nix
 
-diff --git a/pkgs/servers/nosql/mongodb/5.0.nix b/pkgs/servers/nosql/mongodb/5.0.nix
-index e6738239358d..b135716ed37e 100644
---- a/pkgs/servers/nosql/mongodb/5.0.nix
-+++ b/pkgs/servers/nosql/mongodb/5.0.nix
-@@ -6,8 +6,8 @@ let
-   };
-   variants = if stdenv.isLinux then
-     {
--      version = "5.0.26";
--      sha256 = "sha256-lVRTrEnwuyKETFL1C8bVqBfrDaYrbQIdmHN42CF8ZIw=";
-+      version = "5.0.27";
-+      sha256 = "sha256-++Qv3H6iVN8p0Jq3vx44DZCNh90vY5fAWKgP402bLlw=";
-       patches = [ ./fix-build-with-boost-1.79-5_0-linux.patch ];
-     }
-   else lib.optionalAttrs stdenv.isDarwin
+diff --git a/pkgs/by-name/pi/pie-cli/package.nix b/pkgs/by-name/pi/pie-cli/package.nix
+new file mode 100644
+index 000000000000..98d70a2bf360
+--- /dev/null
++++ b/pkgs/by-name/pi/pie-cli/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pie-cli";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "Falconerd";
++    repo = "pie";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-qJaQyet6pjvPhBg6p0wxSIJtZE+P7A7XVqzAnvGn12E=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    ${stdenv.cc.targetPrefix}cc -o pie pie_cli/pie.c -lm
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm 755 pie $out/bin/pie
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Simple image format optimised for pixel art";
++    homepage = "https://github.com/Falconerd/pie";
++    maintainers = with lib.maintainers; [ sigmanificient ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++  };
++})

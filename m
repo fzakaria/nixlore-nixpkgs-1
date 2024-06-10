@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] turso-cli: 0.93.8 -> 0.95.0
-Date: Mon, 10 Jun 2024 17:40:59 +0000
-Message-ID: <318860.patch.94002e4d0381@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] openipmi: enable compile with openssl
+Date: Mon, 10 Jun 2024 17:41:00 +0000
+Message-ID: <318860.patch.b30a172bd4ce@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/94002e4d0381a854dbe67bd45c5f5632f8e2b394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/b30a172bd4ce4960c01a75cbbd23ea1a0c66fd67
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/development/tools/turso-cli/default.nix | 4 ++--
+ pkgs/tools/system/openipmi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-index 322d46ac2f56..83fa623cfcbf 100644
---- a/pkgs/development/tools/turso-cli/default.nix
-+++ b/pkgs/development/tools/turso-cli/default.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule rec {
-   pname = "turso-cli";
--  version = "0.93.8";
-+  version = "0.95.0";
+diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
+index e1616460413d..39f9f8e850a7 100644
+--- a/pkgs/tools/system/openipmi/default.nix
++++ b/pkgs/tools/system/openipmi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, popt, ncurses, python3, readline, lib }:
++{ stdenv, fetchurl, popt, ncurses, python3, readline, lib, openssl }:
  
-   src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "turso-cli";
-     rev = "v${version}";
--    hash = "sha256-glY1xWu38wZLo9eyPAR4NtGDfLl1BkaN+WICIACHECo=";
-+    hash = "sha256-9QrDtqF9A3UhStKtwkq/FCULoJQz+RjS7yEolZbBLCw=";
+ stdenv.mkDerivation rec {
+   pname = "OpenIPMI";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-sFkRT2KZ1z8E/252oIV6Crgao2Le6ZZE0layI4ckN60=";
    };
  
-   vendorHash = "sha256-2NjdjB09WYzHjQEl2hMUWN1/xsj/Hlr8lVYU/pkxTqQ=";
+-  buildInputs = [ ncurses popt python3 readline ];
++  buildInputs = [ ncurses popt python3 readline openssl ];
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+ 

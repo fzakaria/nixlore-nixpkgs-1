@@ -1,19 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.2.65 -> 0.2.66
-Date: Mon, 10 Jun 2024 19:39:52 +0000
-Message-ID: <318888.c2159151733@nixpkgs.nixlore.dev>
-In-Reply-To: <318888@nixpkgs.nixlore.dev>
-References: <318888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nss_latest: 3.100 -> 3.101
+Date: Mon, 10 Jun 2024 19:40:02 +0000
+Message-ID: <318805.merged.1718048402@nixpkgs.nixlore.dev>
+In-Reply-To: <318805@nixpkgs.nixlore.dev>
+References: <318805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318888#issuecomment-2159151733
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318805
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318888` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flyctl
+Merged into release-24.05 as 4168afa5e4d300a91e3904848aa56d9dd1422e41.

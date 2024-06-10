@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julius: darwin build, add maintainer
-Date: Mon, 10 Jun 2024 10:18:23 +0000
-Message-ID: <318047.rc1633009030@nixpkgs.nixlore.dev>
-In-Reply-To: <318047.rc1632910389@nixpkgs.nixlore.dev>
-References: <318047@nixpkgs.nixlore.dev> <318047.rc1632910389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davmail: 6.2.0 -> 6.2.2
+Date: Mon, 10 Jun 2024 10:18:42 +0000
+Message-ID: <317735.merged.1718014722@nixpkgs.nixlore.dev>
+In-Reply-To: <317735@nixpkgs.nixlore.dev>
+References: <317735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633009030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317735
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/julius/default.nix b/pkgs/games/julius/default.nix
-> @@ -18,16 +25,37 @@ stdenv.mkDerivation rec {
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    SDL2
-> +    SDL2_mixer
-> +    libpng
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk_11_0.frameworks.Cocoa
-
-or just ``apple_sdk_11_0.callPackage``
+Merged into master as 759d0e777f97c5c8a5cf49a8e463ed9230c2ace1.

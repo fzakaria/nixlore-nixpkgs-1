@@ -1,33 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julius: darwin build, add maintainer
-Date: Mon, 10 Jun 2024 16:48:11 +0000
-Message-ID: <318047.rc1633549870@nixpkgs.nixlore.dev>
-In-Reply-To: <318047.patch.fc7e5a2b819f@nixpkgs.nixlore.dev>
-References: <318047@nixpkgs.nixlore.dev> <318047.patch.fc7e5a2b819f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
+Date: Mon, 10 Jun 2024 17:16:43 +0000
+Message-ID: <317900.c2158904255@nixpkgs.nixlore.dev>
+In-Reply-To: <317900@nixpkgs.nixlore.dev>
+References: <317900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633549870
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#issuecomment-2158904255
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/julius/default.nix b/pkgs/games/julius/default.nix
-> @@ -18,16 +21,39 @@ stdenv.mkDerivation rec {
-> [...]
-> +    libpng
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.Cocoa
-> +  ];
-> +
-> +  installPhase = lib.optionalString stdenv.isDarwin ''
-> +    mkdir -p $out/Applications
-> +    cp -r julius.app $out/Applications/
+I don't have a Mac with Nix to test on, but some googling indicates that OS X may kill processes with improper code signing--it sounds like you might see something like `EXC_BAD_ACCESS (SIGKILL (Code Signature Invalid))`.
 
-needs the `preInstal` / `postInstall` hooks noted in the checklist: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#new-packages
-```suggestion
-    runHook preInstall
-    mkdir -p $out/Applications
-    cp -r julius.app $out/Applications/
-    runHook postInstall
-```
+To debug further maybe you want to use something like `dtruss`. Maybe you can also try turning off "System Integrity Protection"?

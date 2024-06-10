@@ -1,81 +1,50 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] confy: 0.7.0 -> 0.7.1
-Date: Mon, 10 Jun 2024 10:26:14 +0000
-Message-ID: <318756.patch.432216497aa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] microsoft-edge: 124.0.2478.97 -> 125.0.2535.51
+Date: Mon, 10 Jun 2024 10:26:15 +0000
+Message-ID: <318756.patch.d6bc3e4cc36e@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/432216497aa0845123e5caad8e892833dff960fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/d6bc3e4cc36e0e615d7d8df87a2182f451f24df1
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3451d89dfeea9336f192b51b0372076beed040ca)
+(cherry picked from commit f2f31ba8a7bcb0bf053869daf33ccd6d69229a1a)
 ---
- pkgs/applications/misc/confy/default.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/confy/default.nix b/pkgs/applications/misc/confy/default.nix
-index b8e57bd84b95..5d9a97d95425 100644
---- a/pkgs/applications/misc/confy/default.nix
-+++ b/pkgs/applications/misc/confy/default.nix
-@@ -1,9 +1,9 @@
--{ blueprint-compiler
-+{ lib
-+, blueprint-compiler
- , desktop-file-utils
- , fetchFromSourcehut
- , gobject-introspection
- , gtk4
--, lib
- , libadwaita
- , libnotify
- , meson
-@@ -14,25 +14,25 @@
- , wrapGAppsHook
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "confy";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromSourcehut {
-     owner = "~fabrixxm";
-     repo = "confy";
--    rev = version;
--    hash = "sha256-q8WASTNbiBuKb2tPQBmUL9ji60PRAPnYOTYxnUn0MAw=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-BXQDnRRt2Kuqc1Gwx6Ba6BoEWhICTCsWWkGlBsStyT8=";
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 8b9574916ce0..c99b245cadc0 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "125.0.2535.37";
++    version = "125.0.2535.51";
+     revision = "1";
+-    hash = "sha256-/fZcFIVj4stIxim2UYsxA5rNkyGf/i3eDf25npsdDi4=";
++    hash = "sha256-ZOuC4+1Vp+i/vA783h+ilz97YwPwLMwk5eoc2hR5Y9E=";
    };
- 
-   nativeBuildInputs = [
-     blueprint-compiler
-     desktop-file-utils
-+    gobject-introspection
-     meson
-     ninja
-     pkg-config
-     wrapGAppsHook
--    gobject-introspection
-   ];
- 
-   buildInputs = [
-@@ -50,10 +50,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://git.sr.ht/~fabrixxm/confy/refs/${finalAttrs.version}";
-     description = "Conferences schedule viewer";
-     homepage = "https://confy.kirgroup.net/";
--    changelog = "https://git.sr.ht/~fabrixxm/confy/refs/${version}";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-+    mainProgram = "confy";
-     maintainers = with maintainers; [ michaelgrahamevans ];
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "126.0.2566.1";
++    version = "126.0.2578.1";
+     revision = "1";
+-    hash = "sha256-PePosWGdkLm5OK82YP9LQbvVz5de8KL06I6rv0TKP3A=";
++    hash = "sha256-L1w8d0IdqCps7BuyL3AWMzPPkZtwLuiA+Z/dWSlEJU8=";
    };
--}
-+})
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "124.0.2478.97";
++    version = "125.0.2535.51";
+     revision = "1";
+-    hash = "sha256-hdCtHWOEez3VTw8hTRiitURiu0MpFTbnc60biym795k=";
++    hash = "sha256-bpI3ePjjJLAoF/+ygXWYV1RY/FxOjs6/V8N0XWcal70=";
+   };
+ }

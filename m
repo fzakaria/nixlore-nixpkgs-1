@@ -1,19 +1,19 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
-Date: Mon, 10 Jun 2024 02:24:50 +0000
-Message-ID: <316248.c2157065685@nixpkgs.nixlore.dev>
-In-Reply-To: <316248@nixpkgs.nixlore.dev>
-References: <316248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: install proper session .desktop files for both xorg and wayland
+Date: Mon, 10 Jun 2024 07:48:45 +0000
+Message-ID: <316239.r2106932232@nixpkgs.nixlore.dev>
+In-Reply-To: <316239@nixpkgs.nixlore.dev>
+References: <316239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#issuecomment-2157065685
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316239#pullrequestreview-2106932232
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also had the issue and planning to fix the issue, here it is: #318099
+Approved.
 
-@drupol Thanks for this! I was offline for the last few days. 
+LGTM
 
-Anyways, I was planning to check out why `open-webui dev` is failing. I will raise a PR once I do.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

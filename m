@@ -1,19 +1,29 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "hbjydev" <hbjydev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: 10.0 -> 10.0.1
-Date: Mon, 10 Jun 2024 09:19:01 +0000
-Message-ID: <318496.c2157810831@nixpkgs.nixlore.dev>
-In-Reply-To: <318496@nixpkgs.nixlore.dev>
-References: <318496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grafana-alloy: add NixOS module
+Date: Mon, 10 Jun 2024 09:19:17 +0000
+Message-ID: <318306.rc1632918663@nixpkgs.nixlore.dev>
+In-Reply-To: <318306.r2107222850@nixpkgs.nixlore.dev>
+References: <318306@nixpkgs.nixlore.dev> <318306.r2107222850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318496#issuecomment-2157810831
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318306#discussion_r1632918663
+X-GitHub-Login: hbjydev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a release note somewhere? The release artifacts do not seems to be available in their official repositories.
-> 
-> Note: they also tagged 9.0.3 which we can use for 23.11 https://github.com/FRRouting/frr/releases/tag/frr-9.0.3
+> diff --git a/nixos/modules/services/monitoring/grafana-alloy.nix b/nixos/modules/services/monitoring/grafana-alloy.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +        functioning in the last valid state.
+> +      '';
+> +    };
+> +
+> +    extraFlags = mkOption {
+> +      type = with lib.types; listOf str;
+> +      default = [ ];
+> +      example = [ "--server.http.listen-addr=127.0.0.1:12346" "-disable-reporting" ];
 
-I haven't found release notes so far. Thanks for the 9.0.3 hint!
+```suggestion
+      example = [ "--server.http.listen-addr=127.0.0.1:12346" "--disable-reporting" ];
+```

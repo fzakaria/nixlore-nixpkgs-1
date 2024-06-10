@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter322: 3.22.0 -> 3.22.2
-Date: Mon, 10 Jun 2024 15:35:04 +0000
-Message-ID: <318396.c2158676537@nixpkgs.nixlore.dev>
-In-Reply-To: <318396@nixpkgs.nixlore.dev>
-References: <318396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] castxml: unbreak binary by adding llvm to buildInputs
+Date: Mon, 10 Jun 2024 15:37:14 +0000
+Message-ID: <318368.merged.1718033834@nixpkgs.nixlore.dev>
+In-Reply-To: <318368@nixpkgs.nixlore.dev>
+References: <318368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318396#issuecomment-2158676537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318368
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318396` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flutter (flutter322 ,flutterPackages.stable ,flutterPackages.v3_22)
+Merged into release-24.05 as 912c6578a8eb1e6565c5a4075459fc371f66e0b2.

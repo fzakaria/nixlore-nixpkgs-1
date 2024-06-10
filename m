@@ -1,23 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
-Date: Mon, 10 Jun 2024 06:01:39 +0000
-Message-ID: <318604.c2157333575@nixpkgs.nixlore.dev>
-In-Reply-To: <318604@nixpkgs.nixlore.dev>
-References: <318604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guardian-agent: remove
+Date: Mon, 10 Jun 2024 06:10:38 +0000
+Message-ID: <318616.rc1632628131@nixpkgs.nixlore.dev>
+In-Reply-To: <318616.rc1632403923@nixpkgs.nixlore.dev>
+References: <318616@nixpkgs.nixlore.dev> <318616.rc1632403923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#issuecomment-2157333575
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318616#discussion_r1632628131
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is there a chance we can actually add a test for this?
-> 
-> Sure thing! A functional test or a test that the config is what we expect?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -528,6 +528,7 @@ mapAliases ({
+>    grub = throw "grub1 was removed after not being maintained upstream for a decade. Please switch to another bootloader"; # Added 2023-04-11
+>    gtkcord4 = dissent; # Added 2024-03-10
+>    gtkpod = throw "'gtkpod' was removed due to one of its dependencies, 'anjuta' being unmaintained"; # Added 2024-01-16
+> +  guardian-agent = throw "'guardian-agent' has been removed, as it hasn't been maintained upstream in years and thus has multiple vulnerabilities"; # Added 2024-06-09
 
-I was thinking about a VM test with a "server" configuring such a prefix in their RA announcements, and a client with `UsePREF64` set to true, then peeking at `networkctl` output to see it's there?
+Oh, there are many CVEs: https://pkg.go.dev/search?q=crypto&m=vuln
 
-I didn't check but in case resolved already makes use of this information for AAAA record synthesis (or dnssec validation), doing a query for something with only a A record, and expecting to get back a synthesized record back could be tested too?
-
-As far as sending any traffic is concerned, you could get some inspiration from our ipv6 prefix delegation test, but I assume we're still missing some CLAT in Linux?
+Pretty much everything on this page applies to the vendored package.

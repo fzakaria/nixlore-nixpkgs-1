@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyewitness: init at 20230525.1
-Date: Mon, 10 Jun 2024 09:52:57 +0000
-Message-ID: <308431.rc1632974010@nixpkgs.nixlore.dev>
-In-Reply-To: <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
-References: <308431@nixpkgs.nixlore.dev> <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vmagent: build from victoriametrics derivation
+Date: Mon, 10 Jun 2024 12:40:54 +0000
+Message-ID: <308271.c2158240717@nixpkgs.nixlore.dev>
+In-Reply-To: <308271@nixpkgs.nixlore.dev>
+References: <308271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431#discussion_r1632974010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308271#issuecomment-2158240717
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ey/eyewitness/package.nix b/pkgs/by-name/ey/eyewitness/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +, geckodriver
-> +, makeWrapper
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "eye-witness";
-> +  version = "20230525.1";
-> +  pyproject = false;
-
-```suggestion
-  format = "other";
-```
+did force push a migration to `pkgs/by-name` for vmagent.

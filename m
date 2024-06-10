@@ -1,17 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] relive: init at 1.0.4687
-Date: Mon, 10 Jun 2024 13:12:26 +0000
-Message-ID: <299343.c2158346406@nixpkgs.nixlore.dev>
-In-Reply-To: <299343@nixpkgs.nixlore.dev>
-References: <299343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
+Date: Mon, 10 Jun 2024 19:46:55 +0000
+Message-ID: <299309.r2108627624@nixpkgs.nixlore.dev>
+In-Reply-To: <299309@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299343#issuecomment-2158346406
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#pullrequestreview-2108627624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the `Path=/usr/bin/` in the desktop entries makes those not work for sure. 
+Approved.
 
-Perhaps wrapping it with some script which defaults to `$HOME/.local/share/oddworld`, but will otherwise do a `zenity --file-selection` dialog promting the user to locate their copy. Their choice can be persisted with a symlink
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

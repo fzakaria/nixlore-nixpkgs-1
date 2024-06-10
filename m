@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] crowdsec: 1.6.1 -> 1.6.2
-Date: Mon, 10 Jun 2024 17:40:07 +0000
-Message-ID: <318860.patch.1f5c2993a55d@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] devpod: 0.5.8 -> 0.5.12
+Date: Mon, 10 Jun 2024 17:40:08 +0000
+Message-ID: <318860.patch.6851e98ae8ec@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/1f5c2993a55d8b00f8ac000fd23ae955bf33431e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/6851e98ae8ec49250e388c55535459ded651bda5
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/crowdsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/devpod/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/crowdsec/default.nix b/pkgs/tools/security/crowdsec/default.nix
-index eb3c3cd229e5..20b18545fe53 100644
---- a/pkgs/tools/security/crowdsec/default.nix
-+++ b/pkgs/tools/security/crowdsec/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
+index ce84ab242f44..2a1133bce774 100644
+--- a/pkgs/development/tools/devpod/default.nix
++++ b/pkgs/development/tools/devpod/default.nix
+@@ -23,13 +23,13 @@
  
- buildGoModule rec {
-   pname = "crowdsec";
--  version = "1.6.1";
-+  version = "1.6.2";
+ let
+   pname = "devpod";
+-  version = "0.5.8";
++  version = "0.5.12";
  
    src = fetchFromGitHub {
-     owner = "crowdsecurity";
+     owner = "loft-sh";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-CCQDMIBpKmaUSRwyjryTO3YWVIrr6FwW64K+alTrcdw=";
-+    hash = "sha256-7E//BhimgHOQ4Plmf1XEXXf7B/fiKRRdl1u3bo8lIn0=";
+-    sha256 = "sha256-fIksTguHaWlbwUWnANyb/ftx3Fhhiz8k5n7N/7lhspc=";
++    sha256 = "sha256-5JdA5isU4TNqOX8b2mLHLfVBkLNkh6SdaRUXdZHjEM0=";
    };
  
--  vendorHash = "sha256-K38hxWcrYOznXr8eST0xQBL0nNxHMAiGji5rFwAK0Qw=";
-+  vendorHash = "sha256-kkQYKiOSmFHjhOrYV40YRZX9w6rUue0NSKfw+Bqxb9s=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   meta = with lib; {

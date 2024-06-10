@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coq:_8.19.1_=E2=86=92_8.19.2?=
-Date: Mon, 10 Jun 2024 13:43:37 +0000
-Message-ID: <318799.c2158418522@nixpkgs.nixlore.dev>
-In-Reply-To: <318799@nixpkgs.nixlore.dev>
-References: <318799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librarian-puppet-go: remove
+Date: Mon, 10 Jun 2024 13:43:57 +0000
+Message-ID: <318787.c2158419311@nixpkgs.nixlore.dev>
+In-Reply-To: <318787@nixpkgs.nixlore.dev>
+References: <318787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318799#issuecomment-2158418522
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318787#issuecomment-2158419311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is now an optional dependency on memprof-limits. Should we add this as a dependency for versions > 8.19.2? I've added memprof-limits here: https://github.com/NixOS/nixpkgs/pull/318800
+The project seems to be pretty dead and not so popular, so I would also support removing it.

@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-to-pgp: 1.1.2 -> 1.1.3
-Date: Mon, 10 Jun 2024 16:46:37 +0000
-Message-ID: <318853.patch.e9666f6a96f2@nixpkgs.nixlore.dev>
-In-Reply-To: <318853@nixpkgs.nixlore.dev>
-References: <318853@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bazel=5F7_7.1.2_=E2=86=92_7.3.x?=
+Date: Mon, 10 Jun 2024 16:50:29 +0000
+Message-ID: <318833.c2158859843@nixpkgs.nixlore.dev>
+In-Reply-To: <318833@nixpkgs.nixlore.dev>
+References: <318833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318853/commits/e9666f6a96f2fcca5469abd62260bc2c11b2b122
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318833#issuecomment-2158859843
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ssh-to-pgp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@hjkatz please see my [comment](https://github.com/NixOS/nixpkgs/pull/314279#issuecomment-2141353745) containing two ideas for solving this.
+The `bazel vendor` command will only result in a usable vendor dir after 7.3. 
+So in my eyes, you have the following options:
 
-diff --git a/pkgs/tools/security/ssh-to-pgp/default.nix b/pkgs/tools/security/ssh-to-pgp/default.nix
-index 15067063d328..c2cc76ef74b7 100644
---- a/pkgs/tools/security/ssh-to-pgp/default.nix
-+++ b/pkgs/tools/security/ssh-to-pgp/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ssh-to-pgp";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "ssh-to-pgp";
-     rev = version;
--    sha256 = "sha256-SoHKBuI3ROfWTI45rFdMNkHVYHa5nX1A0/ljgGpF8NY=";
-+    sha256 = "sha256-EynI4YQ6yjhMIOSoMM7WgLwI//5moFgdhFLX82J+bSA=";
-   };
- 
--  vendorHash = "sha256-sHvb6jRSMXIUv1D0dbTJWmETCaFr9BquNmcc8J06m/o=";
-+  vendorHash = "sha256-ww1CDDGo2r8h0ePvU8PS2owzE1vLTz2m7Z9thsQle7s=";
- 
-   nativeCheckInputs = [ gnupg ];
-   checkPhase = ''
+- implement a proxy as explained in my comment
+- Create a manual list of dependencies as a json file that is committed in Nixpkgs

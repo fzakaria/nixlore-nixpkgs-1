@@ -1,40 +1,63 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trivial: make pkgs.writeText always fixed output
-Date: Mon, 10 Jun 2024 18:41:21 +0000
-Message-ID: <318872.patch.9f4b1064c6c9@nixpkgs.nixlore.dev>
-In-Reply-To: <318872@nixpkgs.nixlore.dev>
-References: <318872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jellyfin/jellyfin-web: 10.9.3 -> 10.9.6
+Date: Mon, 10 Jun 2024 18:42:30 +0000
+Message-ID: <318873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872/commits/9f4b1064c6c9464194eb47cca6f2f42bdbd5c6da
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318873
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can prevent a cascade of rebuilds across nixpkgs versions because these
-small files tend to be found at the leaves of dependency trees.
----
- pkgs/build-support/trivial-builders/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index ac3898117e8c..2cc4a4e48ff9 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -133,7 +133,14 @@ rec {
-       pkgs.writeText ${lib.strings.escapeNixString name}: The second argument should be a string, but it's a ${builtins.typeOf text} instead.'';
-     lib.warnIf (! lib.isString text) ''
-       pkgs.writeText ${lib.strings.escapeNixString name}: The second argument should be a string, but it's a ${builtins.typeOf text} instead, which is deprecated. Use `toString` to convert the value to a string first.''
--    writeTextFile { inherit name text; };
-+    writeTextFile {
-+      inherit name text;
-+      derivationArgs = rec {
-+        outputHashAlgo = "sha256";
-+        outputHashMode = "flat";
-+        outputHash = builtins.hashString outputHashAlgo (builtins.toString text);
-+      };
-+    };
- 
-   # See doc/build-helpers/trivial-build-helpers.chapter.md
-   # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
+- https://github.com/jellyfin/jellyfin/releases/tag/v10.9.4 <- includes a security fix
+- https://github.com/jellyfin/jellyfin/releases/tag/v10.9.5
+- https://github.com/jellyfin/jellyfin/releases/tag/v10.9.6
+
+And move the packages to `pkgs/by-name`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318873
+base-commit: dcfcc14e974d5efb9916433cdfb13f6f9cd50cc6

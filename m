@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wonderdraft: 1.1.7.3 -> 1.1.8.2b
-Date: Mon, 10 Jun 2024 15:27:21 +0000
-Message-ID: <316760.merged.1718033241@nixpkgs.nixlore.dev>
-In-Reply-To: <316760@nixpkgs.nixlore.dev>
-References: <316760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 2.9.7 -> 3.0.0
+Date: Mon, 10 Jun 2024 16:04:08 +0000
+Message-ID: <316599.c2158763879@nixpkgs.nixlore.dev>
+In-Reply-To: <316599@nixpkgs.nixlore.dev>
+References: <316599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316760
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316599#issuecomment-2158763879
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0458600804f254b217b5ca946289a621ee904a0.
+3.0.1 is due to be released soon/today, lets wait.

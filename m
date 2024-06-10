@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] julius: darwin build, add maintainer
-Date: Mon, 10 Jun 2024 17:36:24 +0000
-Message-ID: <318047.rc1633614887@nixpkgs.nixlore.dev>
-In-Reply-To: <318047.patch.fc7e5a2b819f@nixpkgs.nixlore.dev>
-References: <318047@nixpkgs.nixlore.dev> <318047.patch.fc7e5a2b819f@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 18:40:27 +0000
+Message-ID: <318047.rc1633684619@nixpkgs.nixlore.dev>
+In-Reply-To: <318047.rc1633614887@nixpkgs.nixlore.dev>
+References: <318047@nixpkgs.nixlore.dev> <318047.rc1633614887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633614887
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633684619
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++#ifdef __APPLE__
 > ++#include "SDL2/SDL_mixer.h"
 
-this seems like something is off in cmake/FindSDL2mixer.cmake tho this seems to work too
+I think it expects a framework (?)

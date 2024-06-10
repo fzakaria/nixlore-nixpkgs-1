@@ -1,36 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] groonga: 14.0.2 -> 14.0.4
-Date: Mon, 10 Jun 2024 17:40:20 +0000
-Message-ID: <318860.patch.a7389a7866f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python311Packages.pydal: 20240428.2 -> 20240601.3
+Date: Mon, 10 Jun 2024 17:40:21 +0000
+Message-ID: <318860.patch.ea3e192be605@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/a7389a7866f4c537bf71f7fab0d51209923d8722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/ea3e192be60561c1d0b064828823021032e6bca1
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/groonga/default.nix | 4 ++--
+ pkgs/development/python-modules/pydal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
-index 122222e4721d..7e9e4a072e2d 100644
---- a/pkgs/servers/search/groonga/default.nix
-+++ b/pkgs/servers/search/groonga/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
+index 58c47c79f5b2..e425d21f52e0 100644
+--- a/pkgs/development/python-modules/pydal/default.nix
++++ b/pkgs/development/python-modules/pydal/default.nix
+@@ -9,14 +9,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "groonga";
--  version = "14.0.2";
-+  version = "14.0.4";
+ buildPythonPackage rec {
+   pname = "pydal";
+-  version = "20240428.2";
++  version = "20240601.3";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
--    hash = "sha256-o9C6lPOPkb2KCbF4CqLyKtXHfOdB3jAIv5P6SjTJAJc=";
-+    hash = "sha256-8ppuiEAc25BDcWSiL28ehGfdarnBc4vnGTO+nLl6RsY=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Iz4PXbNKqwud9TYBFGlZYMYtq/QG9rzKn80gVWi8we8=";
++    hash = "sha256-t7Sl81YpdQZk4Q2ERz6jiJsD3ERmC8QVlr0d/RrNmhU=";
    };
  
-   patches = [
+   nativeBuildInputs = [ setuptools ];

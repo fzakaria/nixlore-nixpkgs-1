@@ -1,66 +1,139 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ffmpeg, ffmpeg_5: add patches for several CVEs
-Date: Mon, 10 Jun 2024 21:46:50 +0000
-Message-ID: <318912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ffmpeg: refactor mapped fetchpatch2 application
+Date: Mon, 10 Jun 2024 21:46:51 +0000
+Message-ID: <318912.patch.53ca42587f32@nixpkgs.nixlore.dev>
+In-Reply-To: <318912@nixpkgs.nixlore.dev>
+References: <318912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318912/commits/53ca42587f32f9cb663dc6c252f0517c7a6f66aa
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Most of these CVEs had PoCs, so (after struggling to build an ffmpeg with asan) I tested the PoCs to see which appeared to affect 6.1 and 5.1. 7.x fixes all of these.
-
-CVE-2023-49501: 6.1.1 affected, patched. 5.1.4 unaffected?
-CVE-2023-49502: 6.1.1 affected, patched. 5.1.4 affected, needed an adjusted patch.
-CVE-2023-50007: 6.1.1 affected, patched. 5.1.4 unaffected?
-CVE-2023-50008: both affected, patched.
-CVE-2023-50009: 6.1.1 already includes fix, 5.1.4 affected but patch won't apply... TODO?
-CVE-2023-50010: 6.1.1 already includes fix, 5.1.4 unaffected?
-CVE-2023-51791: 6.1.1 already includes fix, 5.1.4 unaffected?
-CVE-2023-51793: 6.1.1 already includes fix, 5.1.4 affected, patched
-CVE-2023-51795: 6.1.1 already includes fix, 5.1.4 unaffected?
-CVE-2023-51796: 6.1.1 already includes fix, 5.1.4 affected, patched
-
-"unaffected" have a question mark because it's hard to be definite about this. Just because the exact supplied PoC didn't happen to trip it up in this version, doesn't mean a very similar vulnerability couldn't potentially be lurking.
-
-To be able to include the in-tree patch, I needed to refactor the patch section to remove the `fetchpatch2` mapping.. repeating `fetchpatch2` for each entry really isn't too bad and the extra flexibility it gives us is needed.
-
-Also among this batch were CVE-2023-51797 & CVE-2023-51798 which I couldn't reproduce or find a fix for.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this prevents us from easily including non-fetchpatch'ed
+patches
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 62 +++++++++----------
+ 1 file changed, 31 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318912
-base-commit: af63fa1bbead186b60f93a25ea80da59f9520ab0
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 867202b1641f..2ef14b034e95 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -395,22 +395,22 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
+   '';
+ 
+-  patches = map (patch: fetchpatch2 patch) ([ ]
++  patches = []
+     ++ optionals (versionOlder version "5") [
+-      {
++      (fetchpatch2 {
+         name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/031f1561cd286596cdb374da32f8aa816ce3b135";
+         hash = "sha256-agJgzIzrBTQBAypuCmGXXFo7vw6Iodw5Ny5O5QCKCn8=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         # Backport fix for binutils-2.41.
+         name = "binutils-2.41.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/effadce6c756247ea8bae32dc13bb3e6f464f0eb";
+         hash = "sha256-vLSltvZVMcQ0CnkU0A29x6fJSywE8/aU+Mp9os8DZYY=";
+-      }
++      })
+       # The upstream patch isn’t for ffmpeg 4, but it will apply with a few tweaks.
+       # Fixes a crash when built with clang 16 due to UB in ff_seek_frame_binary.
+-      {
++      (fetchpatch2 {
+         name = "utils-fix_crash_in_ff_seek_frame_binary.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/ab792634197e364ca1bb194f9abe36836e42f12d";
+         hash = "sha256-vqqVACjbCcGL9Qvmg1QArSKqVmOqr8BEr+OxTBDt6mA=";
+@@ -419,60 +419,60 @@ stdenv.mkDerivation (finalAttrs: {
+             --replace libavformat/seek.c libavformat/utils.c \
+             --replace 'const AVInputFormat *const ' 'const AVInputFormat *'
+         '';
+-      }
++      })
+     ]
+-    ++ (lib.optionals (lib.versionAtLeast version "5" && lib.versionOlder version "6") [
+-      {
++    ++ optionals (lib.versionAtLeast version "5" && lib.versionOlder version "6") [
++      (fetchpatch2 {
+         name = "fix_build_failure_due_to_libjxl_version_to_new";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/75b1a555a70c178a9166629e43ec2f6250219eb2";
+         hash = "sha256-+2kzfPJf5piim+DqEgDuVEEX5HLwRsxq0dWONJ4ACrU=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         name = "5.x-CVE-2024-31585.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8711cea3841fc385cccb1e7255176479e865cd4d";
+         hash = "sha256-WT+ly/l04yM/tRVbhkESA3sDDjwvtd/Cg2y8tQo4ApI=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         name = "CVE-2024-31582.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
+         hash = "sha256-+CQ9FXR6Vr/AmsbXFiCUXZcxKj1s8nInEdke/Oc/kUA=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         name = "CVE-2024-31578.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/3bb00c0a420c3ce83c6fafee30270d69622ccad7";
+         hash = "sha256-oZMZysBA+/gwaGEM1yvI+8wCadXWE7qLRL6Emap3b8Q=";
+-      }
+-    ])
+-    ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
+-      { # this can be removed post 6.1
++      })
++    ]
++    ++ optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
++      (fetchpatch2 { # this can be removed post 6.1
+         name = "fix_build_failure_due_to_PropertyKey_EncoderID";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/cb049d377f54f6b747667a93e4b719380c3e9475";
+         hash = "sha256-sxRXKKgUak5vsQTiV7ge8vp+N22CdTIvuczNgVRP72c=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         name = "fix_vulkan_av1";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/e06ce6d2b45edac4a2df04f304e18d4727417d24";
+         hash = "sha256-73mlX1rdJrguw7OXaSItfHtI7gflDrFj+7SepVvvUIg=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         name = "CVE-2024-31582.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
+         hash = "sha256-+CQ9FXR6Vr/AmsbXFiCUXZcxKj1s8nInEdke/Oc/kUA=";
+-      }
+-      {
++      })
++      (fetchpatch2 {
+         name = "CVE-2024-31578.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/3bb00c0a420c3ce83c6fafee30270d69622ccad7";
+         hash = "sha256-oZMZysBA+/gwaGEM1yvI+8wCadXWE7qLRL6Emap3b8Q=";
+-      }
+-    ])
+-    ++ (lib.optionals (lib.versionAtLeast version "7.0" && lib.versionOlder version "7.0.1") [
+-      {
++      })
++    ]
++    ++ optionals (lib.versionAtLeast version "7.0" && lib.versionOlder version "7.0.1") [
++      (fetchpatch2 {
+         # Will likely be obsolete in >7.0
+         name = "fate_avoid_dependency_on_samples";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/7b7b7819bd21cc92ac07f6696b0e7f26fa8f9834";
+         hash = "sha256-TKI289XqtG86Sj9s7mVYvmkjAuRXeK+2cYYEDkg6u6I=";
+-      }
+-    ]));
++      })
++    ];
+ 
+   configurePlatforms = [];
+   setOutputFlags = false; # Only accepts some of them

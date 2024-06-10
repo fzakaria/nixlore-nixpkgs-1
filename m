@@ -1,27 +1,22 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julius: darwin build, add maintainer
-Date: Mon, 10 Jun 2024 18:40:27 +0000
-Message-ID: <318047.rc1633684619@nixpkgs.nixlore.dev>
-In-Reply-To: <318047.rc1633614887@nixpkgs.nixlore.dev>
-References: <318047@nixpkgs.nixlore.dev> <318047.rc1633614887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] losslesscut-bin: 3.58.0 -> 3.61.1
+Date: Mon, 10 Jun 2024 18:53:48 +0000
+Message-ID: <317795.c2159077421@nixpkgs.nixlore.dev>
+In-Reply-To: <317795@nixpkgs.nixlore.dev>
+References: <317795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633684619
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317795#issuecomment-2159077421
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/julius/darwin-fixes.patch b/pkgs/games/julius/darwin-fixes.patch
-> @@ -0,0 +1,65 @@
-> [...]
-> ++++ b/src/platform/sound_device.c
-> +@@ -6,7 +6,12 @@
-> + #include "platform/vita/vita.h"
-> + 
-> + #include "SDL.h"
-> ++
-> ++#ifdef __APPLE__
-> ++#include "SDL2/SDL_mixer.h"
+@TanvirOnGH Thank you!
 
-I think it expects a framework (?)
+Could you help me run nixpkgs-review, please?
+
+```sh
+cd path/to/nixpkgs
+nix run --extra-experimental-featurus "nix-command flakes" github:NixOS/nixpkgs/nixos-unstable#nixpkgs-review pr 317795
+```

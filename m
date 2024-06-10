@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-redis-exporter: 1.60.0 -> 1.61.0
-Date: Mon, 10 Jun 2024 01:46:27 +0000
-Message-ID: <318671.patch.d01605f37ddf@nixpkgs.nixlore.dev>
-In-Reply-To: <318671@nixpkgs.nixlore.dev>
-References: <318671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Mon, 10 Jun 2024 01:53:53 +0000
+Message-ID: <318647.rc1632490909@nixpkgs.nixlore.dev>
+In-Reply-To: <318647.rc1632439050@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev> <318647.rc1632439050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318671/commits/d01605f37ddf84df0ff1d96ef22e216c41607888
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1632490909
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/redis-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -51,9 +51,12 @@ buildDotnetModule rec {
+> [...]
+>    '';
+>  
+> +  NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR = 1; # Use nixpkgs 7zz executable
+> +
+>    makeWrapperArgs = [
+>      "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
+>      "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
+> +    "--set INSTALLATION_METHOD_PACKAGE_MANAGER 1" # Tell the app it's a distro package
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index 0dae325ae5d0..946c485f6efc 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.60.0";
-+  version = "1.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-eqS/qlrktlKiM1GAYI0CoJxjxc4a1ODyosEFITnmKTE=";
-+    sha256 = "sha256-ZfjOsPUr72Ex+5SR2oVMybbR20hwqlto3teTJcdtALA=";
-   };
- 
-   vendorHash = "sha256-nrEglhb22LANgm6hiZToPVPfGpkpxpJ7TQlLW0Z7+/4=";
+I've gone with the relevant property for now; we can update it when upgrading.

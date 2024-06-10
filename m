@@ -1,17 +1,17 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-catwalk: 1.3.1 -> 1.3.2; change source
-Date: Mon, 10 Jun 2024 12:59:46 +0000
-Message-ID: <318769.r2107728722@nixpkgs.nixlore.dev>
-In-Reply-To: <318769@nixpkgs.nixlore.dev>
-References: <318769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-env: remove
+Date: Mon, 10 Jun 2024 13:00:23 +0000
+Message-ID: <318566.c2158287309@nixpkgs.nixlore.dev>
+In-Reply-To: <318566@nixpkgs.nixlore.dev>
+References: <318566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318769#pullrequestreview-2107728722
-X-GitHub-Login: ryanccn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318566#issuecomment-2158287309
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are you an active user of aws-env? I notice that there's not been any maintenance done to upstream in a long while (which I guess your fetchpatch of your own PR also reveals)
 
-Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>
+I'm not. Just migrated it for #318069. If you're fine with removal, I'd vouch for that as well.

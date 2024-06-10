@@ -1,41 +1,67 @@
-From: "emilylange" <git@emilylange.de>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] chromium: 125.0.6422.60 -> 125.0.6422.76
-Date: Mon, 10 Jun 2024 10:26:28 +0000
-Message-ID: <318756.patch.edcc9edea162@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] tinyproxy: 1.11.1 -> 1.11.2 (#313675)
+Date: Mon, 10 Jun 2024 10:26:29 +0000
+Message-ID: <318756.patch.e5dd29c8f429@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/edcc9edea162ed63fad182eb690f5ee216dec1f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/e5dd29c8f4298d5efe9f8b8698b82e2c56892e62
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_21.html
+Fixes CVE-2023-49606 and CVE-2023-40533.
 
-This update includes 6 security fixes.
+https://github.com/tinyproxy/tinyproxy/releases/tag/1.11.2
 
-CVEs:
-CVE-2024-5157 CVE-2024-5158 CVE-2024-5159 CVE-2024-5160
+Reporter advisories:
+https://talosintelligence.com/vulnerability_reports/TALOS-2023-1889
+https://talosintelligence.com/vulnerability_reports/TALOS-2023-1902
 
-(cherry picked from commit 822402402083a5366496eca3b4997ca9f0494aa5)
+(cherry picked from commit bcd0c6a3ca932310ba35ecacc14d9c56b803ff3f)
+
+Co-authored-by: Thomas Gerbet <thomas@gerbet.me>
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/tinyproxy/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index ee06d5f6f188..e3a13731541b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-04-10";
-       };
-     };
--    hash = "sha256-ewX7oRna7IYCXhAe98HS5HbS1psIEAguhZJ1ymK+dPE=";
--    version = "125.0.6422.60";
-+    hash = "sha256-m7WeRloS6tGH2AwhkNicpqThUQmS+9w2xFS2dbmu1vw=";
-+    version = "125.0.6422.76";
+diff --git a/pkgs/tools/networking/tinyproxy/default.nix b/pkgs/tools/networking/tinyproxy/default.nix
+index 8778b90b2b02..03def9023b15 100644
+--- a/pkgs/tools/networking/tinyproxy/default.nix
++++ b/pkgs/tools/networking/tinyproxy/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , autoreconfHook
+ , perl
+ , nixosTests
+@@ -10,23 +9,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tinyproxy";
+-  version = "1.11.1";
++  version = "1.11.2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "sha256-tipFXh9VG5auWTI2/IC5rwMQFls7aZr6dkzhYTZZkXM=";
++    hash = "sha256-bpr/O723FmW2gb+85aJrwW5/U7R2HwbePTx15i3rpsE=";
+     rev = version;
+     repo = "tinyproxy";
+     owner = "tinyproxy";
    };
-   ungoogled-chromium = {
-     deps = {
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2022-40468.patch";
+-      url = "https://github.com/tinyproxy/tinyproxy/commit/3764b8551463b900b5b4e3ec0cd9bb9182191cb7.patch";
+-      sha256 = "sha256-P0c4mUK227ld3703ss5MQhi8Vo2QVTCVXhKmc9fcufk=";
+-    })
+-  ];
+-
+   # perl is needed for man page generation.
+   nativeBuildInputs = [ autoreconfHook perl ];
+ 

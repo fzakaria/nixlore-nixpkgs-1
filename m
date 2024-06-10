@@ -1,35 +1,54 @@
 From: "iivusly" <iivusly@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer: add iivusly
-Date: Mon, 10 Jun 2024 23:36:45 +0000
-Message-ID: <318930.patch.fe07b5a3561a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spotify-qt: add to application dir on darwin
+Date: Mon, 10 Jun 2024 23:36:46 +0000
+Message-ID: <318930.patch.435bd5829a60@nixpkgs.nixlore.dev>
 In-Reply-To: <318930@nixpkgs.nixlore.dev>
 References: <318930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318930/commits/fe07b5a3561a96d61671192babe1ff823bb4c947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318930/commits/435bd5829a6015e3151889e81bd4cb731c312d9d
 X-GitHub-Login: iivusly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+When on darwin, "spotify-qt.app" is placed inside of bin instead of Applications, thus it will not be able to be called via shell or be able to be opened though the users Applications directory. Just a quick move does the job
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0fa0b0cab500..3eaeb053896c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8744,6 +8744,12 @@
-     githubId = 7403236;
-     name = "Markus J. Ankenbrand";
-   };
-+  iivusly = {
-+    email = "iivusly@icloud.com";
-+    github = "iivusly";
-+    githubId = 52052910;
-+    name = "iivusly";
-+  };
-   ikervagyok = {
-     email = "ikervagyok@gmail.com";
-     github = "ikervagyok";
+Update pkgs/applications/audio/spotify-qt/default.nix
+
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+---
+ pkgs/applications/audio/spotify-qt/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify-qt/default.nix b/pkgs/applications/audio/spotify-qt/default.nix
+index d5947d145172..0fbf7c943842 100644
+--- a/pkgs/applications/audio/spotify-qt/default.nix
++++ b/pkgs/applications/audio/spotify-qt/default.nix
+@@ -1,4 +1,5 @@
+-{ fetchFromGitHub
++{ stdenvNoCC
++, fetchFromGitHub
+ , lib
+ , cmake
+ , mkDerivation
+@@ -26,12 +27,18 @@ mkDerivation rec {
+ 
+    installFlags = [ "DESTDIR=$(out)" ];
+ 
++   postInstall = lib.optionalString stdenvNoCC.isDarwin ''
++     mkdir -p $out/Applications
++     mv $out/bin/spotify-qt.app $out/Applications
++     ln $out/Applications/spotify-qt.app/Contents/MacOS/spotify-qt $out/bin/spotify-qt
++   '';
++
+    meta = with lib; {
+     description = "Lightweight unofficial Spotify client using Qt";
+     mainProgram = "spotify-qt";
+     homepage = "https://github.com/kraxarn/spotify-qt";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ iivusly ];
+     platforms = platforms.unix;
+    };
+ }

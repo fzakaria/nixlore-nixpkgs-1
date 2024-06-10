@@ -1,51 +1,57 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coq:_8.19.1_=E2=86=92_8.19.2?=
-Date: Mon, 10 Jun 2024 13:38:59 +0000
-Message-ID: <318799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] compcert: add support for Coq 8.19.2
+Date: Mon, 10 Jun 2024 13:39:00 +0000
+Message-ID: <318799.patch.4ec26ff3d46e@nixpkgs.nixlore.dev>
+In-Reply-To: <318799@nixpkgs.nixlore.dev>
+References: <318799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318799/commits/4ec26ff3d46ee4ad2844f358fc89709b38ae442a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://coq.inria.fr/doc/V8.19.2/refman/changes.html#changes-in-8-19-2
-
-Tested there: https://github.com/coq-community/coq-nix-toolbox/pull/223
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/VST/default.nix      |  2 +-
+ pkgs/development/coq-modules/compcert/default.nix | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318799
-base-commit: 8a9a6c764e378813aba0ecab703aeda72bcc2d74
+diff --git a/pkgs/development/coq-modules/VST/default.nix b/pkgs/development/coq-modules/VST/default.nix
+index 706d11786354..8cfe5e9f764e 100644
+--- a/pkgs/development/coq-modules/VST/default.nix
++++ b/pkgs/development/coq-modules/VST/default.nix
+@@ -43,7 +43,7 @@ mkCoqDerivation {
+   preConfigure = ''
+     patchShebangs util
+     substituteInPlace Makefile \
+-      --replace 'COQVERSION= ' 'COQVERSION= 8.17.1 or-else 8.16.1 or-else 8.16.0 or-else 8.15.2 or-else 8.15.1 or-else '\
++      --replace 'COQVERSION= ' 'COQVERSION= 8.19.2 or-else 8.17.1 or-else 8.16.1 or-else 8.16.0 or-else 8.15.2 or-else 8.15.1 or-else '\
+       --replace 'FLOYD_FILES=' 'FLOYD_FILES= ${toString extra_floyd_files}'
+   '';
+ 
+diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
+index 1f2ec1cdfd1c..59cfd680427b 100644
+--- a/pkgs/development/coq-modules/compcert/default.nix
++++ b/pkgs/development/coq-modules/compcert/default.nix
+@@ -193,6 +193,20 @@ compcert.overrideAttrs (o:
+             url = "https://github.com/AbsInt/CompCert/commit/a2e4ed62fc558d565366845f9d135bd7db5e23c4.patch";
+             hash = "sha256-ufk0bokuayLfkSvK3cK4E9iXU5eZpp9d/ETSa/zCfMg=";
+           })
++          # Support for Coq 8.19.2
++          (fetchpatch {
++            url = "https://github.com/AbsInt/CompCert/commit/8fcfb7d2a6e9ba44003ccab0dfcc894982779af1.patch";
++            hash = "sha256-m/kcnDBBPWFriipuGvKZUqLQU8/W1uqw8j4qfCwnTZk=";
++          })
++        ];
++      }
++      { cases = [ (isEq "8.19") (isEq "3.14") ];
++        out = [
++          # Support for Coq 8.19.2
++          (fetchpatch {
++            url = "https://github.com/AbsInt/CompCert/commit/8fcfb7d2a6e9ba44003ccab0dfcc894982779af1.patch";
++            hash = "sha256-m/kcnDBBPWFriipuGvKZUqLQU8/W1uqw8j4qfCwnTZk=";
++          })
+         ];
+       }
+     ] [];

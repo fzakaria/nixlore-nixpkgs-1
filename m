@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zope-testbrowser: 6.0 -> 7.0
-Date: Mon, 10 Jun 2024 17:01:53 +0000
-Message-ID: <317276.r2108320014@nixpkgs.nixlore.dev>
-In-Reply-To: <317276@nixpkgs.nixlore.dev>
-References: <317276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo4j-desktop: 1.5.8 -> 1.5.9
+Date: Mon, 10 Jun 2024 17:11:12 +0000
+Message-ID: <317079.merged.1718039472@nixpkgs.nixlore.dev>
+In-Reply-To: <317079@nixpkgs.nixlore.dev>
+References: <317079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317276#pullrequestreview-2108320014
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317079
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should also add setuptools to build-system.
+Merged into master as 2ee39b6c1c5069e2700ade405eb95cb3684cc7cd.

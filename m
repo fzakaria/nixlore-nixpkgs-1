@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.22.5 -> 0.22.6
-Date: Mon, 10 Jun 2024 04:24:36 +0000
-Message-ID: <318644.merged.1717993476@nixpkgs.nixlore.dev>
-In-Reply-To: <318644@nixpkgs.nixlore.dev>
-References: <318644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: 0.76.2 -> 0.76.3
+Date: Mon, 10 Jun 2024 04:28:11 +0000
+Message-ID: <318633.merged.1717993691@nixpkgs.nixlore.dev>
+In-Reply-To: <318633@nixpkgs.nixlore.dev>
+References: <318633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318644
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318633
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63d21f0b734161e1f0d715a618af52a9af80302a.
+Merged into master as fcee4661a0a40d2f810526202a7a61c603f3f08f.

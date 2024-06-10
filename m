@@ -1,17 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allmark: migrate to buildGoModule
-Date: Mon, 10 Jun 2024 11:31:44 +0000
-Message-ID: <318220.r2107532274@nixpkgs.nixlore.dev>
-In-Reply-To: <318220@nixpkgs.nixlore.dev>
-References: <318220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: 0-unstable-2024-06-04 -> 0-unstable-2024-06-05
+Date: Mon, 10 Jun 2024 11:44:07 +0000
+Message-ID: <318335.r2107559607@nixpkgs.nixlore.dev>
+In-Reply-To: <318335@nixpkgs.nixlore.dev>
+References: <318335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318220#pullrequestreview-2107532274
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318335#pullrequestreview-2107559607
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Reviewed-by: znaniye <znaniye@users.noreply.github.com>

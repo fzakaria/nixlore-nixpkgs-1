@@ -1,15 +1,23 @@
-From: "league" <league@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clips: 6.4.1 -> 6.40
-Date: Mon, 10 Jun 2024 14:34:44 +0000
-Message-ID: <318436.closed.1718030084@nixpkgs.nixlore.dev>
-In-Reply-To: <318436@nixpkgs.nixlore.dev>
-References: <318436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter322: 3.22.0 -> 3.22.2
+Date: Mon, 10 Jun 2024 14:40:07 +0000
+Message-ID: <318396.c2158550947@nixpkgs.nixlore.dev>
+In-Reply-To: <318396@nixpkgs.nixlore.dev>
+References: <318396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318436
-X-GitHub-Login: league
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318396#issuecomment-2158550947
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 318396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- flutter (flutter322 ,flutterPackages.stable ,flutterPackages.v3_22)
+- hover

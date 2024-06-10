@@ -1,47 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] emacsPackages.lsp-bridge: 20240601.1149 -> 20240609.1553
-Date: Mon, 10 Jun 2024 17:41:11 +0000
-Message-ID: <318860.patch.c1dd8f67c363@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] xpipe: 9.4 -> 9.4.1
+Date: Mon, 10 Jun 2024 17:41:12 +0000
+Message-ID: <318860.patch.475c62c41808@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/c1dd8f67c36304bdbeddc7b0c04cac9dcaf6b4bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/475c62c41808934d8fb1066f29e3983cbe9ddc1b
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/manual-packages/lsp-bridge/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/xpipe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index db27cad1efba..c3dbf8ec2474 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -16,7 +16,7 @@
- }:
+diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
+index 6508aed76b37..876706456bab 100644
+--- a/pkgs/applications/networking/xpipe/default.nix
++++ b/pkgs/applications/networking/xpipe/default.nix
+@@ -33,14 +33,14 @@ let
+   }.${system} or throwSystem;
  
- let
--  rev = "f48de0896d3af80f5e15aef512b7485eb46df9f6";
-+  rev = "e5cf0b704274d3deae8f4a3b6a3d0664a176bc8b";
-   python = python3.withPackages (ps: with ps; [
-     epc
-     orjson
-@@ -28,13 +28,13 @@ let
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "20240601.1149";
-+  version = "20240609.1553";
+   hash = {
+-    x86_64-linux = "sha256-E28OeidntQV5Zx6BQjlYxgTXSuQM0ZLCLdb+bIYz8fY=";
++    x86_64-linux = "sha256-nZg0Ha457zrBgYpKIHgGkDxTVQSRthQCCxtT2xWtAlQ=";
+   }.${system} or throwSystem;
  
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
-     inherit rev;
--    hash = "sha256-ocKNRSt5RVKGnxd0odI43jdr27oYrRLdnABh6x63CfM=";
-+    hash = "sha256-96GgMJPLFoabhlvjTMWKtEpGuctjlcRuChvzDziaq8g=";
-   };
+   displayname = "XPipe";
  
-   commit = rev;
+ in stdenvNoCC.mkDerivation rec {
+   pname = "xpipe";
+-  version = "9.4";
++  version = "9.4.1";
+ 
+   src = fetchzip {
+     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";

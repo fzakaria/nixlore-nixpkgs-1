@@ -1,12 +1,12 @@
 From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
-Date: Mon, 10 Jun 2024 00:54:36 +0000
-Message-ID: <318647.rc1632468915@nixpkgs.nixlore.dev>
-In-Reply-To: <318647.rc1632438633@nixpkgs.nixlore.dev>
-References: <318647@nixpkgs.nixlore.dev> <318647.rc1632438633@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 00:56:25 +0000
+Message-ID: <318647.rc1632470979@nixpkgs.nixlore.dev>
+In-Reply-To: <318647.rc1632439050@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev> <318647.rc1632439050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1632468915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1632470979
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,9 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
 > @@ -51,9 +51,12 @@ buildDotnetModule rec {
->      ln --force --symbolic "${lib.getExe _7zzWithOptionalUnfreeRarSupport}" src/ArchiveManagement/NexusMods.FileExtractor/runtimes/linux-x64/native/7zz
+> [...]
 >    '';
 >  
 > +  NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR = 1; # Use nixpkgs 7zz executable
+> +
+>    makeWrapperArgs = [
+>      "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
+>      "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
+> +    "--set INSTALLATION_METHOD_PACKAGE_MANAGER 1" # Tell the app it's a distro package
 
-According to [this](https://stackoverflow.com/a/27719330/96588), yes. Update: I've added it to build-time properties since [that seems to be where it lives](https://github.com/Nexus-Mods/NexusMods.App/blob/v0.5.1/Directory.Build.props#L17C17-L17C51).
+I would assume this means at runtime, since otherwise the variable would have to be set in some file which is sourced at runtime, or compiled into the program.

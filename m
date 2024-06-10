@@ -1,53 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] doc: mention Taskwarrior 3 in taskserver module docs & in release notes
-Date: Mon, 10 Jun 2024 19:24:49 +0000
-Message-ID: <318892.patch.e58e0e1d9512@nixpkgs.nixlore.dev>
-In-Reply-To: <318892@nixpkgs.nixlore.dev>
-References: <318892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readarr: 0.3.27.2538 -> 0.3.28.2554
+Date: Mon, 10 Jun 2024 19:25:52 +0000
+Message-ID: <318893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892/commits/e58e0e1d95127549cebf7a15c82f898f94202213
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318893
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md |  2 ++
- nixos/modules/services/misc/taskserver/default.md | 10 ++++++++++
- 2 files changed, 12 insertions(+)
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 4083147237ab..9a95f03e11af 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -27,6 +27,8 @@
- 
- ## New Services {#sec-release-24.11-new-services}
- 
-+- [TaskChampion Sync-Server](https://github.com/GothenburgBitFactory/taskchampion-sync-server), a [Taskwariror 3](https://taskwarrior.org/docs/upgrade-3/) sync server, replacing Taskwarrior 2's sync server named [`taskserver`](https://github.com/GothenburgBitFactory/taskserver).
-+
- - [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr), proxy server to bypass Cloudflare protection. Available as [services.flaresolverr](#opt-services.flaresolverr.enable) service.
- 
- - [Goatcounter](https://www.goatcounter.com/), Easy web analytics. No tracking of personal data. Available as [services.goatcounter](options.html#opt-services.goatcocunter.enable).
-diff --git a/nixos/modules/services/misc/taskserver/default.md b/nixos/modules/services/misc/taskserver/default.md
-index 7ac3fee65a08..d85f924930e8 100644
---- a/nixos/modules/services/misc/taskserver/default.md
-+++ b/nixos/modules/services/misc/taskserver/default.md
-@@ -4,6 +4,16 @@ Taskserver is the server component of the now deprecated version 2 of
- [Taskwarrior](https://taskwarrior.org/), a free and
- open source todo list application.
- 
-+[Taskwarrior 3.0.0 was released in March
-+2024](https://github.com/GothenburgBitFactory/taskwarrior/releases/tag/v3.0.0),
-+and the sync functionality was rewritten entirely. With it, a NixOS module
-+named
-+[`taskchampion-sync-server`](options.html#opt-services.taskchampion-sync-server.enable)
-+was added to Nixpkgs. Many people still want to use the old [Taskwarrior
-+2.6.x](https://github.com/GothenburgBitFactory/taskwarrior/releases/tag/v2.6.2),
-+and Taskserver along with it. Hence this module and this documentation will
-+stay here for the near future.
-+
- ## Configuration {#module-services-taskserver-configuration}
- 
- Taskserver does all of its authentication via TLS using client certificates,
+Update Readarr and add missing zlib dependency. See https://github.com/NixOS/nixpkgs/issues/318621
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318893
+base-commit: 4bdf4447cf29248432e8619eae37e96502677d68

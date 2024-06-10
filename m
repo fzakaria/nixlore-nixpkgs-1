@@ -1,12 +1,12 @@
 From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] julius: darwin build, add maintainer
-Date: Mon, 10 Jun 2024 20:04:53 +0000
-Message-ID: <318047.rc1633767442@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jun 2024 20:07:46 +0000
+Message-ID: <318047.rc1633770085@nixpkgs.nixlore.dev>
 In-Reply-To: <318047.rc1633702971@nixpkgs.nixlore.dev>
 References: <318047@nixpkgs.nixlore.dev> <318047.rc1633702971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633767442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318047#discussion_r1633770085
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     set(MACOSX_BUNDLE_BUNDLE_VERSION
 > +         "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}${VERSION_REVISION}")
 
-I've set it to the min between the two platforms, `10.12` (no warnings)
+@paparodeo I am bit puzzled about the override at top level  now- should I keep `11.0` even though `x86-64-darwin` have a lower min. deployment target?

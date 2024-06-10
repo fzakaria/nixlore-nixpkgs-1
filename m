@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: make the build reproducible
-Date: Mon, 10 Jun 2024 07:36:13 +0000
-Message-ID: <318499.c2157557136@nixpkgs.nixlore.dev>
-In-Reply-To: <318499@nixpkgs.nixlore.dev>
-References: <318499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.6.8 -> 1.6.9
+Date: Mon, 10 Jun 2024 08:26:28 +0000
+Message-ID: <318269.c2157690980@nixpkgs.nixlore.dev>
+In-Reply-To: <318269@nixpkgs.nixlore.dev>
+References: <318269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318499#issuecomment-2157557136
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318269#issuecomment-2157690980
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 318269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/nixos-reproducible-builds-minimal-installation-iso-successfully-independently-rebuilt/34756/9
+  1 package built:
+
+- cargo-binstall
+
+Tested locally

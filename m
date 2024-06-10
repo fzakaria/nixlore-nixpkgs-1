@@ -1,31 +1,128 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: log hooks as they run (take II)
-Date: Mon, 10 Jun 2024 03:08:52 +0000
-Message-ID: <310387.r2106537662@nixpkgs.nixlore.dev>
-In-Reply-To: <310387@nixpkgs.nixlore.dev>
-References: <310387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.9.0 -> 12.10.0
+Date: Mon, 10 Jun 2024 23:22:27 +0000
+Message-ID: <310422.c2159469810@nixpkgs.nixlore.dev>
+In-Reply-To: <310422@nixpkgs.nixlore.dev>
+References: <310422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310387#pullrequestreview-2106537662
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310422#issuecomment-2159469810
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM tested with nix-shell on master
-```console
-$ curl -L https://github.com/NixOS/nixpkgs/pull/310387.patch | git apply
-$ cat test.sh
-#!/usr/bin/env nix-shell
-#! nix-shell -i bash --pure
-#! nix-shell -p hello
-hello
-$ NIX_PATH=nixpkgs=`pwd` ./test.sh  | tee stdout.log
-[...]
-$ cat stdout.log
-Hello, world!
-```
+  2 packages marked as broken and skipped:
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+- baserow
+- baserow.dist
+
+  105 packages built:
+
+- authentik
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python311Packages.azure-storage-queue
+- python311Packages.azure-storage-queue.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- python311Packages.nameko
+- python311Packages.nameko.dist
+- python312Packages.azure-storage-queue
+- python312Packages.azure-storage-queue.dist
+- python312Packages.celery
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvc.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.kombu
+- python312Packages.kombu.dist
+- python312Packages.nameko
+- python312Packages.nameko.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

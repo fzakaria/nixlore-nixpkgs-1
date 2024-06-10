@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.15.0+20240603gitf830e6345 -> 1.15.0+20240609git09f623310
-Date: Mon, 10 Jun 2024 14:27:47 +0000
-Message-ID: <318601.c2158522220@nixpkgs.nixlore.dev>
-In-Reply-To: <318601@nixpkgs.nixlore.dev>
-References: <318601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] traefik: 3.0.0 -> 3.0.1
+Date: Mon, 10 Jun 2024 14:28:23 +0000
+Message-ID: <318680.merged.1718029703@nixpkgs.nixlore.dev>
+In-Reply-To: <318680@nixpkgs.nixlore.dev>
+References: <318680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318601#issuecomment-2158522220
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318680
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-318601-to-release-24.05 origin/release-24.05
-cd .worktree/backport-318601-to-release-24.05
-git switch --create backport-318601-to-release-24.05
-git cherry-pick -x 17656d76847cdfb0949788b54187ad6d4f075d36
-```
+Merged into release-24.05 as aa7cbf1db0a10bea96c4b81e23a7c8bd6b5928ee.

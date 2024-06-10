@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] plumed: 2.9.0 -> 2.9.1
-Date: Mon, 10 Jun 2024 17:40:30 +0000
-Message-ID: <318860.patch.f426c2ce6310@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] minizinc: 2.8.4 -> 2.8.5
+Date: Mon, 10 Jun 2024 17:40:31 +0000
+Message-ID: <318860.patch.a07740ff15a9@nixpkgs.nixlore.dev>
 In-Reply-To: <318860@nixpkgs.nixlore.dev>
 References: <318860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/f426c2ce631006521143eea100c862ee23f17e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318860/commits/a07740ff15a9b03c9a353ce3f3d09f361a295c17
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/chemistry/plumed/default.nix            | 4 ++--
+ pkgs/development/tools/minizinc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/plumed/default.nix b/pkgs/development/libraries/science/chemistry/plumed/default.nix
-index b825c8270d62..b70d2146b2da 100644
---- a/pkgs/development/libraries/science/chemistry/plumed/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/plumed/default.nix
-@@ -8,13 +8,13 @@ assert !blas.isILP64;
+diff --git a/pkgs/development/tools/minizinc/default.nix b/pkgs/development/tools/minizinc/default.nix
+index 2702be56dc24..502ae43d8217 100644
+--- a/pkgs/development/tools/minizinc/default.nix
++++ b/pkgs/development/tools/minizinc/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "plumed";
--  version = "2.9.0";
-+  version = "2.9.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "minizinc";
+-  version = "2.8.4";
++  version = "2.8.5";
  
    src = fetchFromGitHub {
-     owner = "plumed";
-     repo = "plumed2";
-     rev = "v${version}";
--    hash = "sha256-yL+59f908IhbxGIylI1ydi1BPZwAapjK/vP4/h5gcHk=";
-+    hash = "sha256-68/ajM87ApEXUs4xPIq7Vfmzl7Ms4ck6jnjlIv7woMs=";
+     owner = "MiniZinc";
+     repo = "libminizinc";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-RpqjhjdG8u+gqO5SmKep5JpFhXh5GGX65qA15X+MNA4=";
++    sha256 = "sha256-AD5hbHnu5/gmhvk4Hzeqzvq3E/7w54ijxl9US5eATRY=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ bison cmake flex jq ];

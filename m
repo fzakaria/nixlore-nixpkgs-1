@@ -1,15 +1,35 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Jerry" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_053/100]_Merge_pull_request_#311186_from_risicle/ris-aio?= =?utf-8?q?http-CVE-2024-27306-r2=E2=80=A6?=
-Date: Mon, 10 Jun 2024 10:26:18 +0000
-Message-ID: <318756.patch.f095e848f2e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] linuxKernel.kernels.linux_zen: 6.8.6-zen1 -> 6.9.1-zen1
+Date: Mon, 10 Jun 2024 10:26:19 +0000
+Message-ID: <318756.patch.a5482192c464@nixpkgs.nixlore.dev>
 In-Reply-To: <318756@nixpkgs.nixlore.dev>
 References: <318756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/f095e848f2e9886fe9da784b4f409d76503b4d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318756/commits/a5482192c464f1a540624b2310369f60978496db
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f095e848f2e9886fe9da784b4f409d76503b4d34 is a merge and has no patch of its own.]
+(cherry picked from commit 5516382a648754f67b41215ad55656790fbcf2ab)
+---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 1f36e36c2335..9e79f083b47d 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.8.6"; #zen
++    version = "6.9.1"; #zen
+     suffix = "zen1"; #zen
+-    sha256 = "09233xbvkwjd8yglzjh50pbw5n3pk7d8l5pb270ric9rnnl383jn"; #zen
++    sha256 = "1a6jqi474kf3353nx927wj5yqx6pcr3nz9qzrpb1vlrq9mwr7jls"; #zen
+     isLqx = false;
+   };
+   # ./update-zen.py lqx

@@ -1,62 +1,51 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "triarius" <triarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc948: fix expression file name
-Date: Tue, 11 Jun 2024 13:06:07 +0000
-Message-ID: <319060.patch.26485d707511@nixpkgs.nixlore.dev>
-In-Reply-To: <319060@nixpkgs.nixlore.dev>
-References: <319060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Install app on macOS for neovide
+Date: Tue, 11 Jun 2024 13:09:54 +0000
+Message-ID: <319061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319060/commits/26485d707511082257d12e29838e07e88df07c15
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319061
+X-GitHub-Login: triarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a left over to do from #308776. Rebasing existing PR (prior
-to #308776) would need to be rebased on a change before the commit
-included in this PR.
----
- pkgs/development/compilers/ghc/9.4.8.fixme.nix | 6 ------
- pkgs/development/compilers/ghc/9.4.8.nix       | 6 ++++++
- pkgs/top-level/haskell-packages.nix            | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/9.4.8.fixme.nix
- create mode 100644 pkgs/development/compilers/ghc/9.4.8.nix
+## Description of changes
 
-diff --git a/pkgs/development/compilers/ghc/9.4.8.fixme.nix b/pkgs/development/compilers/ghc/9.4.8.fixme.nix
-deleted file mode 100644
-index a98d7404b7ac..000000000000
---- a/pkgs/development/compilers/ghc/9.4.8.fixme.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--# DO NOT port this expression to hadrian. It is not possible to build a GHC
--# cross compiler with 9.4.* and hadrian.
--import ./common-make-native-bignum.nix {
--  version = "9.4.8";
--  sha256 = "0bf407eb67fe3e3c24b0f4c8dea8cb63e07f63ca0f76cf2058565143507ab85e";
--}
-diff --git a/pkgs/development/compilers/ghc/9.4.8.nix b/pkgs/development/compilers/ghc/9.4.8.nix
-new file mode 100644
-index 000000000000..a98d7404b7ac
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/9.4.8.nix
-@@ -0,0 +1,6 @@
-+# DO NOT port this expression to hadrian. It is not possible to build a GHC
-+# cross compiler with 9.4.* and hadrian.
-+import ./common-make-native-bignum.nix {
-+  version = "9.4.8";
-+  sha256 = "0bf407eb67fe3e3c24b0f4c8dea8cb63e07f63ca0f76cf2058565143507ab85e";
-+}
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 75f0e54d697c..562c4d732824 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -229,7 +229,7 @@ in {
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
-       llvmPackages = pkgs.llvmPackages_12;
-     };
--    ghc948 = callPackage ../development/compilers/ghc/9.4.8.fixme.nix {
-+    ghc948 = callPackage ../development/compilers/ghc/9.4.8.nix {
-       bootPkgs =
-         # Building with 9.2 is broken due to
-         # https://gitlab.haskell.org/ghc/ghc/-/issues/21914
+Produce .App for neovide on macOS environments.
+
+Fixes: #301984
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319061
+base-commit: 69850a859088bc9ea806035e8663c70b732e6002

@@ -1,80 +1,95 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pyzy: init at 1.1-unstable-2023-02-28
-Date: Tue, 11 Jun 2024 12:16:31 +0000
-Message-ID: <319049.patch.5f6511b4398a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ibus-engines.pinyin: init at 1.5.1
+Date: Tue, 11 Jun 2024 12:16:32 +0000
+Message-ID: <319049.patch.12a2db4789be@nixpkgs.nixlore.dev>
 In-Reply-To: <319049@nixpkgs.nixlore.dev>
 References: <319049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319049/commits/5f6511b4398a3c2609bf89307dfa256d553c3acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319049/commits/12a2db4789be7bb39ef85acdc0db9719acff4f3f
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyzy/package.nix | 55 ++++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/py/pyzy/package.nix
+ .../ibus-engines/ibus-pinyin/default.nix      | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-pinyin/default.nix
 
-diff --git a/pkgs/by-name/py/pyzy/package.nix b/pkgs/by-name/py/pyzy/package.nix
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-pinyin/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-pinyin/default.nix
 new file mode 100644
-index 000000000000..5fdcae56c47b
+index 000000000000..8574b04875f0
 --- /dev/null
-+++ b/pkgs/by-name/py/pyzy/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-pinyin/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  autoreconfHook,
++  intltool,
 +  pkg-config,
 +  python3,
++  wrapGAppsHook3,
 +  glib,
-+  libuuid,
++  gtk3,
++  ibus,
++  lua,
++  pyzy,
 +  sqlite,
 +  nix-update-script,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "pyzy";
-+  version = "1.1-unstable-2023-02-28";
++stdenv.mkDerivation rec {
++  pname = "ibus-pinyin";
++  version = "1.5.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "openSUSE";
-+    repo = "pyzy";
-+    rev = "ec719d053bd491ec64fe68fe0d1699ca6039ad80";
-+    hash = "sha256-wU7EgP/CPNhBx9N7mOu0WdnoLazzpQtbRxmBKrTUbKM=";
++    owner = "ibus";
++    repo = "ibus-pinyin";
++    rev = version;
++    hash = "sha256-8nM/dEjkNhQNv6Ikv4xtRkS3mALDT6OYC1EAKn1zNtI=";
 +  };
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
++    intltool
 +    pkg-config
 +    python3
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
 +    glib
-+    libuuid
++    gtk3
++    ibus
++    lua
++    pyzy
 +    sqlite
 +  ];
 +
-+  postPatch = ''
-+    patchShebangs ./data/db/android/create_db.py
-+  '';
++  passthru.updateScript = nix-update-script { };
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "branch"
-+    ];
-+  };
-+
-+  meta = with lib; {
-+    description = "The Chinese PinYin and Bopomofo conversion library";
-+    homepage = "https://github.com/openSUSE/pyzy";
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ azuwis ];
-+    platforms = platforms.linux;
++  meta = {
++    isIbusEngine = true;
++    description = "The PinYin engine for IBus";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ azuwis ];
++    platforms = lib.platforms.linux;
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9118b78eb842..4f6d35c8eefa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6831,6 +6831,8 @@ with pkgs;
+ 
+     openbangla-keyboard = libsForQt5.callPackage ../applications/misc/openbangla-keyboard { withIbusSupport = true; };
+ 
++    pinyin = callPackage ../tools/inputmethods/ibus-engines/ibus-pinyin { };
++
+     rime = callPackage ../tools/inputmethods/ibus-engines/ibus-rime { };
+ 
+     table = callPackage ../tools/inputmethods/ibus-engines/ibus-table { };

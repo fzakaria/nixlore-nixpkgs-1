@@ -1,17 +1,17 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cosmic-files_2024-02-28_=E2=86=92_master=3F?=
-Date: Tue, 11 Jun 2024 13:20:43 +0000
-Message-ID: <317752.c2160751678@nixpkgs.nixlore.dev>
-In-Reply-To: <317752@nixpkgs.nixlore.dev>
-References: <317752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL: add libcaca video driver
+Date: Tue, 11 Jun 2024 14:51:52 +0000
+Message-ID: <317580.r2110707576@nixpkgs.nixlore.dev>
+In-Reply-To: <317580@nixpkgs.nixlore.dev>
+References: <317580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317752#issuecomment-2160751678
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317580#pullrequestreview-2110707576
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR:
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/319065
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

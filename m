@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
-Date: Tue, 11 Jun 2024 06:42:09 +0000
-Message-ID: <318604.c2159916566@nixpkgs.nixlore.dev>
-In-Reply-To: <318604@nixpkgs.nixlore.dev>
-References: <318604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.2.5 -> 0.3.2
+Date: Tue, 11 Jun 2024 06:43:53 +0000
+Message-ID: <318755.merged.1718088233@nixpkgs.nixlore.dev>
+In-Reply-To: <318755@nixpkgs.nixlore.dev>
+References: <318755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#issuecomment-2159916566
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318755
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test clatd
+Merged into master as 5b346fcd0a2f94314ca3951961ad0e43d83d97fe.

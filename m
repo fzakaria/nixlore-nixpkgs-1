@@ -1,23 +1,19 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-files: unstable-2024-02-28 -> 0-unstable-2024-06-10
-Date: Tue, 11 Jun 2024 14:04:15 +0000
-Message-ID: <319065.rc1634954876@nixpkgs.nixlore.dev>
-In-Reply-To: <319065.rc1634913861@nixpkgs.nixlore.dev>
-References: <319065@nixpkgs.nixlore.dev> <319065.rc1634913861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 1.0.5 -> 1.0.6
+Date: Tue, 11 Jun 2024 14:08:49 +0000
+Message-ID: <319062.r2110590343@nixpkgs.nixlore.dev>
+In-Reply-To: <319062@nixpkgs.nixlore.dev>
+References: <319062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319065#discussion_r1634954876
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319062#pullrequestreview-2110590343
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-> @@ -13,7 +13,7 @@
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "cosmic-files";
-> -  version = "unstable-2024-02-28";
-> +  version = "master";
+Approved.
 
-Fixed.
+LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

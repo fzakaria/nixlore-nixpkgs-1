@@ -1,27 +1,15 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] code-oss: init at 1.89.1
-Date: Tue, 11 Jun 2024 16:39:00 +0000
-Message-ID: <318673.rc1635187576@nixpkgs.nixlore.dev>
-In-Reply-To: <318673.rc1635161882@nixpkgs.nixlore.dev>
-References: <318673@nixpkgs.nixlore.dev> <318673.rc1635161882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: make fetchpatch urls reproducible
+Date: Tue, 11 Jun 2024 16:40:14 +0000
+Message-ID: <318783.c2161192173@nixpkgs.nixlore.dev>
+In-Reply-To: <318783@nixpkgs.nixlore.dev>
+References: <318783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318673#discussion_r1635187576
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318783#issuecomment-2161192173
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode-oss/product.nix b/pkgs/applications/editors/vscode/vscode-oss/product.nix
-> @@ -0,0 +1,408 @@
-> [...]
-> +  win32TunnelServiceMutex = "vscodeoss-tunnelservice";
-> +  win32TunnelMutex = "vscodeoss-tunnel";
-> +  darwinBundleIdentifier = "com.visualstudio.code.oss";
-> +  linuxIconName = "code-oss";
-> +  licenseFileName = "LICENSE.txt";
-> +  reportIssueUrl = "https://github.com/microsoft/vscode/issues/new";
-> +  nodejsRepository = "https://nodejs.org";
-> +  urlProtocol = "code-oss";
-
-I don't know what's the meaning of this field actually, basically reading some comments from https://github.com/microsoft/vscode-docs/issues/5215. As per my understanding, it seems to be OK with `code-oss`, right?
+I think you should add a `name` argument that matches what `fetchpatch` would use before so that this PR causes no rebuilds (which prevents useless redownloads for users and saves build time).

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yanic: 1.5.0 -> 1.5.2
-Date: Tue, 11 Jun 2024 15:31:41 +0000
-Message-ID: <319090.patch.ed985cf5554a@nixpkgs.nixlore.dev>
-In-Reply-To: <319090@nixpkgs.nixlore.dev>
-References: <319090@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Cinnamon 6.2
+Date: Tue, 11 Jun 2024 15:34:39 +0000
+Message-ID: <319091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319090/commits/ed985cf5554a16b9f2c3e7c9831bf1579a58fea8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319091
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yanic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This updates Cinnamon to 6.2, which is part of Mint 22.
 
-diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
-index 2d4a3f5dace2..33384aa727d7 100644
---- a/pkgs/by-name/ya/yanic/package.nix
-+++ b/pkgs/by-name/ya/yanic/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "yanic";
--  version = "1.5.0";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "FreifunkBremen";
-     repo = "yanic";
-     rev = "v${version}";
--    sha256 = "sha256-++tF6nTFIDeqWSqlBDXw/zEfl5YYa4ufzVZaUG2c8Zo=";
-+    sha256 = "sha256-UxTlo8HkC5iTfcfTAlhSkRQo8QJhI03JDSSItuE7BCE=";
-   };
- 
-   vendorHash = "sha256-D9V53/+C/+iv1U4kVrYWzJ8iD0MA1QcR8f5ifejFhLo=";
+None-core packages are done in separate PRs: #317770 (2024-06-06) / #318050 / #318211 / #319335 (2024-06-12) / #319472 / #320410 / #320416 / #320918 / #321019 / #321020 / #321021 / #321038 / #321153 / #321412 / #321434 / #321697 / #321726 / #322186 (2024-06-24) / #323367
+
+Known highlights:
+
+- https://github.com/linuxmint/nemo/commit/ef4adc04dfdec53a267768a113cd15f844831d94
+- https://github.com/linuxmint/cjs/commit/f99dbea9cd7be98b70446d65315774e2ff0bd483
+
+Various useful links:
+
+- Mint 22 status: [Trello board](https://trello.com/b/dBxsEOyF/linux-mint-22).
+- List of upstream changes: [this page](https://github.com/bobby285271/what-changed/blob/master/003-cinnamon.md).
+- Semi-automatic commit generater: [this gist](https://gist.github.com/bobby285271/d23fb0b2b1fdf5317a17dbf88af792a3).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319091
+base-commit: 6899567eb97fd7c396a840dfe21e8de26f1e39b1

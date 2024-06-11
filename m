@@ -1,54 +1,50 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-progs: drop upstreamed patch
-Date: Tue, 11 Jun 2024 05:41:29 +0000
-Message-ID: <318985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-progs: drop upstreamed patch
+Date: Tue, 11 Jun 2024 05:41:30 +0000
+Message-ID: <318985.patch.2d6944161d9a@nixpkgs.nixlore.dev>
+In-Reply-To: <318985@nixpkgs.nixlore.dev>
+References: <318985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318985/commits/2d6944161d9a45535d4751aa0e931d9acaefa666
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `btrfs-progs` fails to build after `6.9` update on `staging-next` as:
+Without the change `btrfs-progs` fails to build after `6.9` update on
+`staging-next` as:
 
        > Skipping patch.
        > 2 out of 2 hunks ignored -- saving rejects to file convert/source-ext2.c.rej
 
 The patch was already included in this release. Dropping.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318985
-base-commit: 9ea095f7596e9ca34a0b9e256929bab6ca924ade
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 4d416dbb0886..df328c942a1e 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch
++{ lib, stdenv, fetchurl
+ , buildPackages
+ , pkg-config
+ , zstd
+@@ -17,14 +17,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-fhSl1ZfzI919G0U+Ok5mGn6fB+oGDvv/T3b/gxWRfeg=";
+   };
+ 
+-  patches = [
+-    # backport fix build with e2fsprogs 1.47.1
+-    (fetchpatch {
+-      url = "https://github.com/kdave/btrfs-progs/commit/bcb887a4de2c56426a7a7de8d440b6ad75579f10.patch";
+-      hash = "sha256-Ir5EiiU0E8GBnGex0Q/WTNexW9XTWFNceiLQvXygIoo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+   ] ++ [

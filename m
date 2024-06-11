@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 1.16.2 -> 1.17.0
-Date: Tue, 11 Jun 2024 09:07:59 +0000
-Message-ID: <319022.patch.f027365e1bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <319022@nixpkgs.nixlore.dev>
-References: <319022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vaultwarden: update state directory name, harden systemd unit
+Date: Tue, 11 Jun 2024 09:10:51 +0000
+Message-ID: <318933.rc1634490967@nixpkgs.nixlore.dev>
+In-Reply-To: <318933.patch.be53df723666@nixpkgs.nixlore.dev>
+References: <318933@nixpkgs.nixlore.dev> <318933.patch.be53df723666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319022/commits/f027365e1bfbacf190e777c74b6c3a7b39dfea22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318933#discussion_r1634490967
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+> @@ -176,24 +178,53 @@ in {
+> [...]
+> +        ProtectHome = true;
+> +        ProtectHostname = true;
+> +        ProtectKernelLogs = true;
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectProc = "noaccess";
+>          ProtectSystem = "strict";
+> -        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index d70f309376a3..6efce59221d8 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "vault";
--  version = "1.16.2";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    hash = "sha256-OFYUM6NFNwpx356y+G1yAOOgpinK8qOkLBtUMFPFXK8=";
-+    hash = "sha256-jnX3sJJIe62y5p5w7xs5IQ5xE/9aWzM02H2x/p7E9gc=";
-   };
- 
--  vendorHash = "sha256-pWteRqBGKHcqjN3wSxWuoy0YK7w2Zaz2BsiveG7UkVE=";
-+  vendorHash = "sha256-r2tDPAPM8wPWRaArsjf5YcERyy3pwmIM4Wx2HSUdFEg=";
- 
-   proxyVendor = true;
- 
+We need to keep this at least when the port is < 1024

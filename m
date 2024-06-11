@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.langchain[-core]: fix update mistakes
-Date: Tue, 11 Jun 2024 14:44:05 +0000
-Message-ID: <319079.c2160948211@nixpkgs.nixlore.dev>
-In-Reply-To: <319079@nixpkgs.nixlore.dev>
-References: <319079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 1.0.5 -> 1.0.6
+Date: Tue, 11 Jun 2024 14:54:27 +0000
+Message-ID: <319062.merged.1718117667@nixpkgs.nixlore.dev>
+In-Reply-To: <319062@nixpkgs.nixlore.dev>
+References: <319062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319079#issuecomment-2160948211
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319062
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 49ee1236deb8b7766e0968ff90efc5f08cf15e23.

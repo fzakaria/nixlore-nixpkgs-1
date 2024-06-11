@@ -1,31 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: skip newly failing test
-Date: Tue, 11 Jun 2024 15:22:52 +0000
-Message-ID: <319086.patch.c4c0dd9fd897@nixpkgs.nixlore.dev>
-In-Reply-To: <319086@nixpkgs.nixlore.dev>
-References: <319086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packwiz: unstable-2023-08-28 -> 0-unstable-2024-05-27
+Date: Tue, 11 Jun 2024 15:23:07 +0000
+Message-ID: <319073.r2110793947@nixpkgs.nixlore.dev>
+In-Reply-To: <319073@nixpkgs.nixlore.dev>
+References: <319073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319086/commits/c4c0dd9fd897a4190cbf63bf8273d40c74226bbb
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319073#pullrequestreview-2110793947
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/paperless-ngx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index a0764c940e3a..d9ce09de6c13 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -248,6 +248,8 @@ python.pkgs.buildPythonApplication rec {
-     # AssertionError: 10 != 4 (timezone/time issue)
-     # Due to getting local time from modification date in test_consumer.py
-     "testNormalOperation"
-+    # Something broken with new Tesseract and inline RTL/LTR overrides?
-+    "test_rtl_language_detection"
-   ];
- 
-   doCheck = !stdenv.isDarwin;
+Very straight forward, compiles and runs properly. Thanks for adding the update script!
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

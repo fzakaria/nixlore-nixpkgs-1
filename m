@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Tue, 11 Jun 2024 00:53:35 +0000
-Message-ID: <303758.c2159568663@nixpkgs.nixlore.dev>
-In-Reply-To: <303758@nixpkgs.nixlore.dev>
-References: <303758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils 2.41 -> 2.42
+Date: Tue, 11 Jun 2024 19:31:56 +0000
+Message-ID: <304035.closed.1718134316@nixpkgs.nixlore.dev>
+In-Reply-To: <304035@nixpkgs.nixlore.dev>
+References: <304035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#issuecomment-2159568663
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304035
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4075
+Closed without merging.

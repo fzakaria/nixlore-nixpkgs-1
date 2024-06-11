@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vaultwarden: update state directory name, harden systemd unit
-Date: Tue, 11 Jun 2024 09:14:16 +0000
-Message-ID: <318933.rc1634496221@nixpkgs.nixlore.dev>
-In-Reply-To: <318933.rc1634490967@nixpkgs.nixlore.dev>
-References: <318933@nixpkgs.nixlore.dev> <318933.rc1634490967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: 0.10.33 -> 0.10.37
+Date: Tue, 11 Jun 2024 09:14:22 +0000
+Message-ID: <318789.c2160205618@nixpkgs.nixlore.dev>
+In-Reply-To: <318789@nixpkgs.nixlore.dev>
+References: <318789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318933#discussion_r1634496221
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318789#issuecomment-2160205618
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-> @@ -176,24 +178,53 @@ in {
-> [...]
-> +        ProtectHome = true;
-> +        ProtectHostname = true;
-> +        ProtectKernelLogs = true;
-> +        ProtectKernelModules = true;
-> +        ProtectKernelTunables = true;
-> +        ProtectProc = "noaccess";
->          ProtectSystem = "strict";
-> -        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+Result of `nixpkgs-review pr 318789` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Why would anyone need it to bind it to a privileged port though? I don't think that is a reasonable use case.
+  1 package built:
+
+- infracost

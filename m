@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshtastic: add missing dep, unbreak
-Date: Tue, 11 Jun 2024 12:39:12 +0000
-Message-ID: <319002.c2160660516@nixpkgs.nixlore.dev>
-In-Reply-To: <319002@nixpkgs.nixlore.dev>
-References: <319002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: split out the Darwin build into a separate expression
+Date: Tue, 11 Jun 2024 12:45:03 +0000
+Message-ID: <319047.rc1634822405@nixpkgs.nixlore.dev>
+In-Reply-To: <319047.patch.dda100f27bcd@nixpkgs.nixlore.dev>
+References: <319047@nixpkgs.nixlore.dev> <319047.patch.dda100f27bcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319002#issuecomment-2160660516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319047#discussion_r1634822405
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23285,10 +23285,12 @@ with pkgs;
+>    # Default libGLU
+>    libGLU = mesa_glu;
+>  
+> -  mesa = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa {
+> -    inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
 
-  4 packages built:
-
-- python311Packages.meshtastic
-- python311Packages.meshtastic.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
+OpenGL no longer required?

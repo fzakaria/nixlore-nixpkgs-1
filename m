@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep2nix: remove
-Date: Tue, 11 Jun 2024 07:14:32 +0000
-Message-ID: <318607.c2159966225@nixpkgs.nixlore.dev>
-In-Reply-To: <318607@nixpkgs.nixlore.dev>
-References: <318607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.12.0 -> 10.12.1
+Date: Tue, 11 Jun 2024 07:15:17 +0000
+Message-ID: <318996.r2109537523@nixpkgs.nixlore.dev>
+In-Reply-To: <318996@nixpkgs.nixlore.dev>
+References: <318996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318607#issuecomment-2159966225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318996#pullrequestreview-2109537523
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. Didn't see there was so much in-progress regarding this: https://github.com/NixOS/nixpkgs/issues/318069
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

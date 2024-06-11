@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.plasma-workspace: Mark `plasma-sourceenv.sh` as non-exec
-Date: Tue, 11 Jun 2024 04:46:35 +0000
-Message-ID: <318927.merged.1718081195@nixpkgs.nixlore.dev>
-In-Reply-To: <318927@nixpkgs.nixlore.dev>
-References: <318927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] kdePackages.plasma-workspace: Mark `plasma-sourceenv.sh` as non-exec
+Date: Tue, 11 Jun 2024 04:47:05 +0000
+Message-ID: <318978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318927
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318978
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f57ff178919515b6ba048e1b4ad1b59a3bcdff1.
+Bot-based backport to `release-24.05`, triggered by a label in #318927.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318978
+base-commit: c24bf950ab438d94bd664ef16f62139c152808c2

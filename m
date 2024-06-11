@@ -1,109 +1,51 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "thom-cameron" <thom-cameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] woodpecker-pipeline-transform: move to pkgs/by-name
-Date: Tue, 11 Jun 2024 09:36:15 +0000
-Message-ID: <319028.patch.d488acce882e@nixpkgs.nixlore.dev>
-In-Reply-To: <319028@nixpkgs.nixlore.dev>
-References: <319028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour: add to vst plugin search path
+Date: Tue, 11 Jun 2024 09:36:27 +0000
+Message-ID: <319029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319028/commits/d488acce882e18b6e846797a252b0d11d0cc9597
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319029
+X-GitHub-Login: thom-cameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../woodpecker-pipeline-transform/package.nix | 31 +++++++++++++++++++
- .../woodpecker-pipeline-transform/default.nix | 31 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 31 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
- delete mode 100644 pkgs/development/tools/continuous-integration/woodpecker-pipeline-transform/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix b/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
-new file mode 100644
-index 000000000000..eee03a11d923
---- /dev/null
-+++ b/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitea,
-+}:
-+buildGoModule rec {
-+  pname = "woodpecker-pipeline-transform";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "lafriks";
-+    repo = "woodpecker-pipeline-transform";
-+    rev = "v${version}";
-+    sha256 = "sha256-ngtpWjbL/ccmKTNQdL3osduELYSxcOu5z5UtqclNNSY=";
-+  };
-+
-+  vendorHash = "sha256-SZxFsn187UWZqaxwMDdzAmfpRLZSCIpbsAI1mAu7Z6w=";
-+
-+  meta = {
-+    description = "Utility to convert different pipelines to Woodpecker CI pipelines";
-+    changelog = "https://codeberg.org/lafriks/woodpecker-pipeline-transform/src/tag/v${version}";
-+    homepage = "https://codeberg.org/lafriks/woodpecker-pipeline-transform";
-+    license = lib.licenses.mit;
-+    mainProgram = "pipeline-convert";
-+    maintainers = with lib.maintainers; [
-+      ambroisie
-+      luftmensch-luftmensch
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker-pipeline-transform/default.nix b/pkgs/development/tools/continuous-integration/woodpecker-pipeline-transform/default.nix
-deleted file mode 100644
-index eee03a11d923..000000000000
---- a/pkgs/development/tools/continuous-integration/woodpecker-pipeline-transform/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitea,
--}:
--buildGoModule rec {
--  pname = "woodpecker-pipeline-transform";
--  version = "0.2.0";
--
--  src = fetchFromGitea {
--    domain = "codeberg.org";
--    owner = "lafriks";
--    repo = "woodpecker-pipeline-transform";
--    rev = "v${version}";
--    sha256 = "sha256-ngtpWjbL/ccmKTNQdL3osduELYSxcOu5z5UtqclNNSY=";
--  };
--
--  vendorHash = "sha256-SZxFsn187UWZqaxwMDdzAmfpRLZSCIpbsAI1mAu7Z6w=";
--
--  meta = {
--    description = "Utility to convert different pipelines to Woodpecker CI pipelines";
--    changelog = "https://codeberg.org/lafriks/woodpecker-pipeline-transform/src/tag/v${version}";
--    homepage = "https://codeberg.org/lafriks/woodpecker-pipeline-transform";
--    license = lib.licenses.mit;
--    mainProgram = "pipeline-convert";
--    maintainers = with lib.maintainers; [
--      ambroisie
--      luftmensch-luftmensch
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1ebe974ef93..79cdaf330d5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14240,8 +14240,6 @@ with pkgs;
- 
-   woodpecker-cli = callPackage ../development/tools/continuous-integration/woodpecker/cli.nix { };
- 
--  woodpecker-pipeline-transform = callPackage ../development/tools/continuous-integration/woodpecker-pipeline-transform { };
--
-   woodpecker-plugin-git = callPackage ../development/tools/continuous-integration/woodpecker-plugin-git { };
- 
-   woodpecker-server = callPackage ../development/tools/continuous-integration/woodpecker/server.nix { };
+Adding a directory to the plugin search path for the NixOS-specific ardour patches. This resolves https://github.com/NixOS/nixpkgs/issues/310307.
+
+@mitchmindtree had a look at this change already but I made a disastrous mistake while figuring out what rebasing is, so needed to recreate this. Sorry for the inconvenience.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319029
+base-commit: 14c57ce7f7c207072ed895c2fad06ef2b2ca1ca3

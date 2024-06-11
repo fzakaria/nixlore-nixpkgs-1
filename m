@@ -1,65 +1,44 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] duckdb: remove jdbc, use cmakeBool, darwin deployment target
-Date: Tue, 11 Jun 2024 09:40:31 +0000
-Message-ID: <319030.patch.8c1d4f82e059@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] duckdb: specify duckdb non-standard cmake install paths
+Date: Tue, 11 Jun 2024 09:40:32 +0000
+Message-ID: <319030.patch.731b0a6266e9@nixpkgs.nixlore.dev>
 In-Reply-To: <319030@nixpkgs.nixlore.dev>
 References: <319030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319030/commits/8c1d4f82e059ce6a71b4b3f1b7a9d1b999702216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319030/commits/731b0a6266e974e65641a4b2eb7da558e6fa3a8c
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- JDBC was dropped in 0.10.3. remove the assiciated build flags.
-- switch some build flags to use cmakeBool
-- set darwin deployment target. it defaults to 11 and x64 darwin uses 10.2
+duckdb uses non-standard cmake variables to specify where to install the
+artifacts so specify them in the derivation. this fixes the paths in the
+generated $dev/lib/cmake/*.cmake files to point to $lib rather than
+$out.
 ---
- pkgs/by-name/du/duckdb/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/by-name/du/duckdb/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
-index a406e4047ac3..b98e35f355b9 100644
+index b98e35f355b9..274889b73996 100644
 --- a/pkgs/by-name/du/duckdb/package.nix
 +++ b/pkgs/by-name/du/duckdb/package.nix
-@@ -5,16 +5,11 @@
- , cmake
- , ninja
- , openssl
--, openjdk11
- , python3
- , unixODBC
--, withJdbc ? false
- , withOdbc ? false
- }:
- 
--let
--  enableFeature = yes: if yes then "ON" else "OFF";
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "duckdb";
-   version = "1.0.0";
-@@ -40,16 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ninja python3 ];
-   buildInputs = [ openssl ]
--    ++ lib.optionals withJdbc [ openjdk11 ]
-     ++ lib.optionals withOdbc [ unixODBC ];
- 
-   cmakeFlags = [
--    "-DDUCKDB_EXTENSION_CONFIGS=${finalAttrs.src}/.github/config/in_tree_extensions.cmake"
--    "-DBUILD_ODBC_DRIVER=${enableFeature withOdbc}"
--    "-DJDBC_DRIVER=${enableFeature withJdbc}"
--  ] ++ lib.optionals finalAttrs.doInstallCheck [
--    # development settings
--    "-DBUILD_UNITTESTS=ON"
-+    "-DDUCKDB_EXTENSION_CONFIGS=.github/config/in_tree_extensions.cmake"
-+    (lib.cmakeBool "BUILD_ODBC_DRIVER" withOdbc)
-+    (lib.cmakeBool "BUILD_UNITTESTS" finalAttrs.doInstallCheck)
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinMinVersion}"
+@@ -47,14 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    preConfigure = ''
++    cmakeFlagsArray+=( "-DINSTALL_BIN_DIR=$out/bin" )
++    cmakeFlagsArray+=( "-DINSTALL_INCLUDE_DIR=$dev/include" )
++    cmakeFlagsArray+=( "-DINSTALL_LIB_DIR=$lib/lib" )
+     cmakeFlagsArray+=( "-DOVERRIDE_GIT_DESCRIBE=v${finalAttrs.version}-0-g$(< .git/HEAD)" )
+   '';
+ 
+-  postInstall = ''
+-    mkdir -p $lib
+-    mv $out/lib $lib
+-  '';
+-
+   doInstallCheck = true;
+ 
+   installCheckPhase =

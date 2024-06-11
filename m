@@ -1,27 +1,35 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "Christian Friedow" <christian@friedow.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add friedow as a maintainer
-Date: Tue, 11 Jun 2024 18:40:35 +0000
-Message-ID: <319115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add friedow as a maintainer
+Date: Tue, 11 Jun 2024 18:40:36 +0000
+Message-ID: <319115.patch.340f6b83f187@nixpkgs.nixlore.dev>
+In-Reply-To: <319115@nixpkgs.nixlore.dev>
+References: <319115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319115/commits/340f6b83f187e1f8cb4b69b727ec978e23c86a74
 X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add myself as a maintainer :)
-
-## Things done
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/319115
-base-commit: bc3cfcb6ed2167858598d316683f1d40ca322898
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0fa0b0cab500..21d60545c441 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7074,6 +7074,12 @@
+     githubId = 46672819;
+     name = "Frido Friedemann";
+   };
++  friedow = {
++    email = "christian@friedow.com";
++    github = "friedow";
++    githubId = 17351844;
++    name = "Christian Friedow";
++  };
+   friedrichaltheide = {
+     github = "friedrichaltheide";
+     githubId = 11352905;

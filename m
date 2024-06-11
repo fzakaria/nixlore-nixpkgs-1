@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kratos: 1.1.0 -> 1.2.0
-Date: Tue, 11 Jun 2024 22:34:01 +0000
-Message-ID: <317504.merged.1718145241@nixpkgs.nixlore.dev>
-In-Reply-To: <317504@nixpkgs.nixlore.dev>
-References: <317504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.20.4-435 -> 1.20.6-137
+Date: Tue, 11 Jun 2024 22:35:14 +0000
+Message-ID: <317480.merged.1718145314@nixpkgs.nixlore.dev>
+In-Reply-To: <317480@nixpkgs.nixlore.dev>
+References: <317480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317480
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49aace166a705c76ae05b6896aae8dbcb30774f9.
+Merged into master as 9ba9621f21c6192193369bd59620b16cc2192c45.

@@ -1,17 +1,18 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bore-cli: 0.5.0 -> 0.5.1
-Date: Tue, 11 Jun 2024 14:23:12 +0000
-Message-ID: <318945.r2110628849@nixpkgs.nixlore.dev>
-In-Reply-To: <318945@nixpkgs.nixlore.dev>
-References: <318945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
+Date: Tue, 11 Jun 2024 14:34:56 +0000
+Message-ID: <318786.c2160927044@nixpkgs.nixlore.dev>
+In-Reply-To: <318786@nixpkgs.nixlore.dev>
+References: <318786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318945#pullrequestreview-2110628849
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#issuecomment-2160927044
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please pay attention to the changes, not just whether the package is built or not.
+> We are not a merge bot.
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+Sorry, you are definitely right. I have addressed your comments in #319079.

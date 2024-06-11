@@ -1,80 +1,42 @@
-From: "seangenabe" <seangenabe@users.noreply.github.com>
+From: "yelircaasi" <yelircaasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SearXNG service: "Special Queries" preferences page is blank
-Date: Tue, 11 Jun 2024 11:32:09 +0000
-Message-ID: <319040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-docker: fix nix type error involving systemd.tmpfiles.rule
+Date: Tue, 11 Jun 2024 11:32:19 +0000
+Message-ID: <319041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319040
-X-GitHub-Login: seangenabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319041
+X-GitHub-Login: yelircaasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The user's Special Queries preferences page is blank.
+Change the type of the  `systemd.tmpfiles.rules` declaration in `./nixos/modules/hardware/video/nvidia.nix` from `string` to `list[string]`, to resolve an error during `nixos-rebuild switch`. 
 
-### Steps To Reproduce
+This error affected only systems declaring `virtualization.docker.enableNvidia = true`.
 
-1. Enable the searx service:
+Following instantiation of the change, the command `docker run --gpus all -it --rm nvidia/cuda:11.8.0-cudnn8-runtime-ubuntu22.04` ran without error and the command `nvidia-smi` detected all necessary drivers (in my case Nvidia Driver 555.52.04) from within the container.
 
-```nix
-let
-  port = 8999;
-in
-{
-services.searx = {
-  enable = true;
-  settings = {
-    server.port = port;
-    server.secretkey = "notsosecretkey";
-  }
-};
-}
-```
+## Things done
 
-### Expected behavior
-
-The Special Queries page should be filled in.
-
-![image](https://github.com/NixOS/nixpkgs/assets/5626884/c83f4fa7-c923-41fc-96e1-79c4342e6a7e)
-
-
-### Screenshots
-
-The empty Special Queries preferences page.
-![image](https://github.com/NixOS/nixpkgs/assets/5626884/4d32b890-a15c-4a19-893a-39f0d87dd123)
-
-
-### Additional context
-
-While investigating this problem I noticed that the `lib/python3.11/site-packages/searx/answerers` directory is blank (save for `__init__.py` and `__pycache__`) while this directory should have something in [the same upstream commit](https://github.com/searxng/searxng/tree/18fb701be225560b3fb1011cc533f785823f26a4/searx/answerers). I'm not sure if this is related.
-
-### Notify maintainers
-
-@SuperSandro2000 @999eagle @rnhmjoj
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.26, NixOS, 24.11 (Vicuña), 24.11pre636273.051f920625ab`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - channels(REDACTED): `"home-manager"`
- - channels(sean): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319040
+GitHub: https://github.com/NixOS/nixpkgs/pull/319041
+base-commit: d51f8579f03a76718d643dd184ae964e6f0dd751

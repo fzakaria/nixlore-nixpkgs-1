@@ -1,17 +1,15 @@
-From: "szinn" <szinn@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecm: Add meta.mainProgram
-Date: Tue, 11 Jun 2024 13:02:13 +0000
-Message-ID: <319043.r2110400269@nixpkgs.nixlore.dev>
-In-Reply-To: <319043@nixpkgs.nixlore.dev>
-References: <319043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune3d: Fix darwin build
+Date: Tue, 11 Jun 2024 13:02:24 +0000
+Message-ID: <319014.c2160711783@nixpkgs.nixlore.dev>
+In-Reply-To: <319014@nixpkgs.nixlore.dev>
+References: <319014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319043#pullrequestreview-2110400269
-X-GitHub-Login: szinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319014#issuecomment-2160711783
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: szinn <szinn@users.noreply.github.com>
+Thanks for the review and helpful feedback, @jue89, very much appreciated. I went ahead and made the respective changes to this PR.

@@ -1,126 +1,52 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] molbar: init at 1.1.1
-Date: Tue, 11 Jun 2024 09:33:24 +0000
-Message-ID: <319027.patch.fdb30ac70277@nixpkgs.nixlore.dev>
-In-Reply-To: <319027@nixpkgs.nixlore.dev>
-References: <319027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_woodpecker-pipeline-transform:_0.1.1_=E2=86=92_0.2.?= =?utf-8?q?0?=
+Date: Tue, 11 Jun 2024 09:36:13 +0000
+Message-ID: <319028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319027/commits/fdb30ac70277a43d1d0e5c17bf411ce6145dd803
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319028
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/molbar/default.nix         | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/molbar/default.nix
+## Description of changes
+Closes #318823
 
-diff --git a/pkgs/development/python-modules/molbar/default.nix b/pkgs/development/python-modules/molbar/default.nix
-new file mode 100644
-index 000000000000..ada2c6cfb535
---- /dev/null
-+++ b/pkgs/development/python-modules/molbar/default.nix
-@@ -0,0 +1,73 @@
-+{ buildPythonPackage
-+, python
-+, pythonRelaxDepsHook
-+, lib
-+, gfortran
-+, fetchgit
-+, cmake
-+, ninja
-+, networkx
-+, numpy
-+, pandas
-+, scipy
-+, tqdm
-+, joblib
-+, numba
-+, ase
-+, scikit-build
-+, dscribe
-+, pyyaml
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  name = "MolBar";
-+  version = "1.1.1";
-+
-+  src = fetchgit {
-+    url = "https://git.rwth-aachen.de/bannwarthlab/molbar";
-+    rev = "release_v${version}";
-+    hash = "sha256-AFp2x8gil6nbZbgTZmuv+QAMImUMryyCc1by9U/ukYE=";
-+  };
-+
-+  pyproject = true;
-+
-+  nativeBuildInputs = [
-+    gfortran
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [ "networkx" ];
-+
-+  build-system = [
-+    cmake
-+    scikit-build
-+    ninja
-+  ];
-+
-+  dependencies = [
-+    networkx
-+    numpy
-+    pandas
-+    scipy
-+    tqdm
-+    joblib
-+    numba
-+    ase
-+    dscribe
-+    pyyaml
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  doCheck = false; # Doesn't find the fortran libs before installation
-+
-+  meta = with lib; {
-+    description = "Unique molecular identifiers for molecular barcoding";
-+    homepage = "https://git.rwth-aachen.de/bannwarthlab/molbar";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.sheepforce ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44f640d30b5a..b6958d16a682 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37679,6 +37679,8 @@ with pkgs;
- 
-   marvin = callPackage ../applications/science/chemistry/marvin { };
- 
-+  molbar = with python3Packages; toPythonApplication molbar;
-+
-   molden = callPackage ../applications/science/chemistry/molden { };
- 
-   mopac = callPackage ../applications/science/chemistry/mopac { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6479c7ce421..c6bf2590250f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7679,6 +7679,8 @@ self: super: with self; {
- 
-   mohawk = callPackage ../development/python-modules/mohawk { };
- 
-+  molbar = callPackage ../development/python-modules/molbar { };
-+
-   molecule = callPackage ../development/python-modules/molecule { };
- 
-   molecule-plugins = callPackage ../development/python-modules/molecule/plugins.nix { };
++ [Release notes](https://codeberg.org/lafriks/woodpecker-pipeline-transform/releases/tag/v0.2.0)
+
+Moved location to `pkgs/by-name`
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319028
+base-commit: 14c57ce7f7c207072ed895c2fad06ef2b2ca1ca3

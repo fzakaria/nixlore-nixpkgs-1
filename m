@@ -1,29 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: add `packaging` run-time dependency
-Date: Tue, 11 Jun 2024 09:27:46 +0000
-Message-ID: <318206.rc1634519415@nixpkgs.nixlore.dev>
-In-Reply-To: <318206.patch.63219730067b@nixpkgs.nixlore.dev>
-References: <318206@nixpkgs.nixlore.dev> <318206.patch.63219730067b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liboqs: 0.10.0 -> 0.10.1
+Date: Tue, 11 Jun 2024 09:28:31 +0000
+Message-ID: <318434.c2160239207@nixpkgs.nixlore.dev>
+In-Reply-To: <318434@nixpkgs.nixlore.dev>
+References: <318434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318206#discussion_r1634519415
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318434#issuecomment-2160239207
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/s3ql/default.nix b/pkgs/tools/backup/s3ql/default.nix
-> @@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication rec {
->  
->    build-system = with python3.pkgs; [ setuptools ];
->  
-> +  dependencies = with python3.pkgs; [ packaging ];
-> +
->    nativeBuildInputs = [ which ] ++ (with python3.pkgs; [ cython ]);
->  
->    propagatedBuildInputs = with python3.pkgs; [
+> Please remove [open-quantum-safe/liboqs@f0e6b86](https://github.com/open-quantum-safe/liboqs/commit/f0e6b8646c5eae0e8052d029079ed3efa498f220) patch, it's already in 0.10.1
 
-```suggestion
-  dependencies = with python3.pkgs; [
-    packaging
-```
+This is a patch that is reverted

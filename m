@@ -1,19 +1,15 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcv-rack: Could not initialize GLFW
-Date: Tue, 11 Jun 2024 20:02:23 +0000
-Message-ID: <318205.c2161515270@nixpkgs.nixlore.dev>
-In-Reply-To: <318205@nixpkgs.nixlore.dev>
-References: <318205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
+Date: Tue, 11 Jun 2024 20:31:38 +0000
+Message-ID: <318552.c2161558397@nixpkgs.nixlore.dev>
+In-Reply-To: <318552@nixpkgs.nixlore.dev>
+References: <318552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318205#issuecomment-2161515270
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2161558397
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just discovered that this only happens on Wayland. 
-X11 has no issues launching the app.
-
-Not sure if this is connected, but I also have issue with `gwe` on Wayland:
-https://github.com/NixOS/nixpkgs/issues/319117
+I was bored so I also packaged the 3.x version of Doomsday Engine. Was easier than I thought

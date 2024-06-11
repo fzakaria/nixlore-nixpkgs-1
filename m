@@ -1,31 +1,21 @@
-From: "Christian Friedow" <christian@friedow.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages.@volar/vue-language-server: remove deprecated package
-Date: Tue, 11 Jun 2024 20:50:53 +0000
-Message-ID: <319134.patch.6443d95bda51@nixpkgs.nixlore.dev>
-In-Reply-To: <319134@nixpkgs.nixlore.dev>
-References: <319134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.9.2 -> 3.9.3
+Date: Tue, 11 Jun 2024 20:56:18 +0000
+Message-ID: <319132.c2161588612@nixpkgs.nixlore.dev>
+In-Reply-To: <319132@nixpkgs.nixlore.dev>
+References: <319132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319134/commits/6443d95bda5103bd598f09fc84b9ffc7ae2636c0
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319132#issuecomment-2161588612
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/aliases.nix    |     1 +
- pkgs/development/node-packages/node-env.nix   |    11 +-
- .../node-packages/node-packages.json          |     1 -
- .../node-packages/node-packages.nix           | 10439 +++++++---------
- pkgs/development/node-packages/overrides.nix  |     5 -
- 5 files changed, 4418 insertions(+), 6039 deletions(-)
+Result of `nixpkgs-review pr 319132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixlore: this patch is 822051 bytes, so its hunks are left out. The file headers below are complete.]
+  3 packages built:
 
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6443d95bda5103bd598f09fc84b9ffc7ae2636c0.patch
+- lua-language-server
+- lunarvim
+- vscode-extensions.sumneko.lua

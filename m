@@ -1,17 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.12 -> 1.0.2+matrix.1
-Date: Tue, 11 Jun 2024 17:08:05 +0000
-Message-ID: <318669.c2161241144@nixpkgs.nixlore.dev>
-In-Reply-To: <318669@nixpkgs.nixlore.dev>
-References: <318669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: fix cross compiling
+Date: Tue, 11 Jun 2024 17:09:34 +0000
+Message-ID: <318935.rc1635224695@nixpkgs.nixlore.dev>
+In-Reply-To: <318935.rc1635131605@nixpkgs.nixlore.dev>
+References: <318935@nixpkgs.nixlore.dev> <318935.rc1635131605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318669#issuecomment-2161241144
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318935#discussion_r1635224695
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looked at the [diff](https://github.com/s0faking/plugin.video.orftvthek/compare/0.12.12...1.0.2+matrix.1#diff-11beb51e5598d394e3dfcdd282f505fb089203176e38f3ca50b08e2ff5f4e81fL5-L10) and this update will require changes - marking as draft until myself or someone else can get around to it
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -129,6 +129,13 @@ in
+>          boost182
+>        ];
+>  
+> +      nativeBuildInputs = [
+> +        meson
+> +        ninja
+> +        pkg-config
+> +        llvmPackages.llvm
 
-cc @dschrempf
+Sorry for being confusing also! Here is the log: https://gist.github.com/danielbarter/862362de655b0ca7d130cd742684caa2
+
+nothing really interesting going on, just the missing runtime dep

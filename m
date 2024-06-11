@@ -1,17 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luarocks 3.11.0 -> 3.11.1
-Date: Tue, 11 Jun 2024 22:42:42 +0000
-Message-ID: <319144.r2111572312@nixpkgs.nixlore.dev>
-In-Reply-To: <319144@nixpkgs.nixlore.dev>
-References: <319144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] microsoft-edge: 125.0.2535.67 -> 125.0.2535.85
+Date: Tue, 11 Jun 2024 22:44:39 +0000
+Message-ID: <319155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319144#pullrequestreview-2111572312
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319155
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #317630.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319155
+base-commit: 7899ba0ff0872f623a98980e6d66b83e0ceb5f23

@@ -1,51 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.jax: 0.4.38 -> 0.5.0
-Date: Tue, 11 Jun 2024 06:15:20 +0000
-Message-ID: <318995.patch.ae0d8fdccac0@nixpkgs.nixlore.dev>
-In-Reply-To: <318995@nixpkgs.nixlore.dev>
-References: <318995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.packages.composer: 2.7.6 -> 2.7.7
+Date: Tue, 11 Jun 2024 06:15:25 +0000
+Message-ID: <318910.c2159878888@nixpkgs.nixlore.dev>
+In-Reply-To: <318910@nixpkgs.nixlore.dev>
+References: <318910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318995/commits/ae0d8fdccac0d7b43b885b4dcd0050f1f1d7a050
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318910#issuecomment-2159878888
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jax-ml/jax/compare/jaxlib-v0.4.32...jax-v0.5.0
-
-Changelog: https://github.com/jax-ml/jax/releases/tag/jax-v0.5.0
----
- pkgs/development/python-modules/jax/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-index 99154a8ea86a..7c83e9be3a12 100644
---- a/pkgs/development/python-modules/jax/default.nix
-+++ b/pkgs/development/python-modules/jax/default.nix
-@@ -40,7 +40,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "jax";
--  version = "0.4.38";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     repo = "jax";
-     # google/jax contains tags for jax and jaxlib. Only use jax tags!
-     tag = "jax-v${version}";
--    hash = "sha256-H8I9Mkz6Ia1RxJmnuJOSevLGHN2J8ey59ZTlFx8YfnA=";
-+    hash = "sha256-D6n9Z34nrCbBd9IS8YW6uio5Yi9GLCo9PViO3YYbkQ8=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -154,6 +154,7 @@ buildPythonPackage rec {
-       "testInAxesPyTreePrefixMismatchErrorKwargs"
-       "testOutAxesPyTreePrefixMismatchError"
-       "test_tree_map"
-+      "test_tree_prefix_error"
-       "test_vjp_rule_inconsistent_pytree_structures_error"
-       "test_vmap_in_axes_tree_prefix_error"
-       "test_vmap_mismatched_axis_sizes_error_message_issue_705"
+Git push to origin failed for release-24.05 with exitcode 1

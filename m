@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.loon_shiny: fixed build
-Date: Tue, 11 Jun 2024 11:27:39 +0000
-Message-ID: <315853.merged.1718105259@nixpkgs.nixlore.dev>
-In-Reply-To: <315853@nixpkgs.nixlore.dev>
-References: <315853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-24.05] xz: 5.4.6 -> 5.4.7
+Date: Tue, 11 Jun 2024 16:02:33 +0000
+Message-ID: <315842.merged.1718121753@nixpkgs.nixlore.dev>
+In-Reply-To: <315842@nixpkgs.nixlore.dev>
+References: <315842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315853
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315842
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 1525660ab96ebb79d95c15c743c263f52f6bd521.
+Merged into staging-24.05 as ae817202d9dcf45cd5ecb811b0f4d13490e5387a.

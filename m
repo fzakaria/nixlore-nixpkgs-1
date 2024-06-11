@@ -1,83 +1,102 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] unifi-protect-backup: 0.10.7 -> 0.11.0
-Date: Tue, 11 Jun 2024 16:04:06 +0000
-Message-ID: <319096.patch.00f1390271aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python312Packages.pyopenweathermap: init at 0.0.9
+Date: Tue, 11 Jun 2024 16:04:07 +0000
+Message-ID: <319096.patch.4fd23b5838ed@nixpkgs.nixlore.dev>
 In-Reply-To: <319096@nixpkgs.nixlore.dev>
 References: <319096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319096/commits/00f1390271aa4c8021c2167d462d54ea2f71bd0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319096/commits/4fd23b5838ed5398d7d3271fd34a9ce8f2b67cb7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ep1cman/unifi-protect-backup/blob/v0.11.0/CHANGELOG.md
+Closes: #319248
 ---
- .../backup/unifi-protect-backup/default.nix   | 28 +++++++++++++++----
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ .../pyopenweathermap/default.nix              | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyopenweathermap/default.nix
 
-diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
-index 1eb0909bc09b..4981d509e236 100644
---- a/pkgs/applications/backup/unifi-protect-backup/default.nix
-+++ b/pkgs/applications/backup/unifi-protect-backup/default.nix
-@@ -3,16 +3,32 @@
- , python3
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      pyunifiprotect = super.pyunifiprotect.overridePythonAttrs {
-+        version = "unstable-2024-06-08";
-+        src = fetchFromGitHub {
-+          owner = "ep1cman";
-+          repo = "pyunifiprotect";
-+          rev = "d967bca2c65e0aa6a7363afb6367c3745c076747";
-+          hash = "sha256-gSAK/T9cjIiRC/WjwrdLP+LHzEEUsNbwpXClYqpnMio=";
-+        };
-+      };
-+    };
-+  };
-+in
+diff --git a/pkgs/development/python-modules/pyopenweathermap/default.nix b/pkgs/development/python-modules/pyopenweathermap/default.nix
+new file mode 100644
+index 000000000000..f0e41e9e3b35
+--- /dev/null
++++ b/pkgs/development/python-modules/pyopenweathermap/default.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch2,
 +
-+python.pkgs.buildPythonApplication rec {
-   pname = "unifi-protect-backup";
--  version = "0.10.7";
-+  version = "0.11.0";
-   pyproject = true;
++  # build-system
++  poetry-core,
++
++  # dependencies
++  aiohttp,
++
++  # tests
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pyopenweathermap";
++  version = "0.0.9";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "freekode";
++    repo = "pyopenweathermap";
++    # https://github.com/freekode/pyopenweathermap/issues/2
++    rev = "f8541960571591f47d74268d400dfd0d6c9adf67";
++    hash = "sha256-hQotoRbTbcsDTwZ3/A4HkWi2ma3b9L0vvwH9ej8k1eE=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/freekode/pyopenweathermap/pull/3
++      name = "pytest-network-mark.patch";
++      url = "https://github.com/freekode/pyopenweathermap/commit/580ce4317fdffb267fc9122c3c2f8355f1178502.patch";
++      hash = "sha256-dHopNTVO1sZgcMUYE1GrrMjbkwSFxNELIfXe2SyQrhw=";
++    })
++  ];
++
++  build-system = [ poetry-core ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "-m"
++    "'not network'"
++  ];
++
++  pythonImportsCheck = [ "pyopenweathermap" ];
++
++  meta = with lib; {
++    description = "Python library for OpenWeatherMap API for Home Assistant";
++    homepage = "https://github.com/freekode/pyopenweathermap";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c6bf2590250f..1e5fbc7bf0f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11562,6 +11562,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "ep1cman";
-     repo = "unifi-protect-backup";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ypx9drM9Ks3RR75lz2COflr6GF6Bm9D+GwJWPGwuq/c=";
-+    hash = "sha256-t4AgPFqKS6u9yITIkUUB19/SxVwR7X8Cc01oPx3M+E0=";
-   };
+   pyopenuv = callPackage ../development/python-modules/pyopenuv { };
  
-   pythonRelaxDeps = [
-@@ -22,12 +38,12 @@ python3.pkgs.buildPythonApplication rec {
-     "pyunifiprotect"
-   ];
++  pyopenweathermap = callPackage ../development/python-modules/pyopenweathermap { };
++
+   pyopnsense = callPackage ../development/python-modules/pyopnsense { };
  
--  nativeBuildInputs = with python3.pkgs; [
-+  nativeBuildInputs = with python.pkgs; [
-     poetry-core
-     pythonRelaxDepsHook
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = with python.pkgs; [
-     aiocron
-     aiolimiter
-     aiorun
-@@ -40,7 +56,7 @@ python3.pkgs.buildPythonApplication rec {
-     pyunifiprotect
-   ];
- 
--  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with python.pkgs; [
-     pytestCheckHook
-   ];
- 
+   pyoppleio = callPackage ../development/python-modules/pyoppleio { };

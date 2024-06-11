@@ -1,25 +1,21 @@
-From: "IntentionalEntropy" <IntentionalEntropy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: update hash
-Date: Tue, 11 Jun 2024 19:32:58 +0000
-Message-ID: <318699.r2111292099@nixpkgs.nixlore.dev>
-In-Reply-To: <318699@nixpkgs.nixlore.dev>
-References: <318699@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc on staging
+Date: Tue, 11 Jun 2024 19:35:07 +0000
+Message-ID: <318674.c2161475128@nixpkgs.nixlore.dev>
+In-Reply-To: <318674@nixpkgs.nixlore.dev>
+References: <318674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318699#pullrequestreview-2111292099
-X-GitHub-Login: IntentionalEntropy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2161475128
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this change a rebuild fails with hash mismatch for me on NixOS.
+That's weird, because `cc-wrapper` is _full_ of things that assume a single specific target platform, which is why I decided we could get away with `hardeningUnsupportedFlagsByTargetPlatform` operating at the `meta` level instead of having to sniff target platform at compiler invocation time (please god no). So really, I'm amazed it works at all.
 
-error: hash mismatch in fixed-output derivation '/nix/store/2z34q335crhssa2qjh3jf316wg2p9a1n-obsidian-1.6.3.tar.gz.drv':
-         specified: sha256-okN5e2jvDgTlMX6Ut11eiEQtXxl18bD7nZvTEeO/Rsw=
-            got:    sha256-ho8E2Iq+s/w8NjmxzZo/y5aj3MNgbyvIGjk3nSKPLDw=
-error: 1 dependencies of derivation '/nix/store/kxlf9a2kbhbyh26p8ilyb51cflprzh4f-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9q75yl7lxq58aq0s4bqi2raf35ysgf7z-nixos-system-nixos-24.11pre637149.c7b821ba2e1e.drv' failed to build
+The simple thing to do here is `hardeningDisable = ["zerocallusedregs"]` for `rustc`, no?
 
-When I manually wget obsidian-1.6.3.tar.gz and then hash it:
-sha256sum = 868f04d88abeb3fc3c3639b1cd9a3fcb96a3dcc3606f2bc81a39379d228f2c3c
-base32 =  0g1ciwi9sdrr3b42nvv0qgfa75nb7ydcvc9r6qygrcxyibc093w6
+I'm sure you can try it faster than me, already having a half-built toolchain - it'll take me ~12h to bootstrap darwin staging.
+
+(also I really thought I built past `rustc` on macos x86_64 before I merged this...)

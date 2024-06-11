@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Tue, 11 Jun 2024 01:59:14 +0000
-Message-ID: <317772.c2159625093@nixpkgs.nixlore.dev>
-In-Reply-To: <317772@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wishbone-tool: 0.6.9 -> 0.7.9
+Date: Tue, 11 Jun 2024 02:12:20 +0000
+Message-ID: <317625.c2159637231@nixpkgs.nixlore.dev>
+In-Reply-To: <317625@nixpkgs.nixlore.dev>
+References: <317625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#issuecomment-2159625093
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317625#issuecomment-2159637231
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #318942
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/137

@@ -1,15 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] streamdeck-ui: 3.1.0 -> 4.1.2
-Date: Tue, 11 Jun 2024 12:14:28 +0000
-Message-ID: <318899.c2160609678@nixpkgs.nixlore.dev>
-In-Reply-To: <318899@nixpkgs.nixlore.dev>
-References: <318899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: migrate to buildGoModule
+Date: Tue, 11 Jun 2024 12:16:17 +0000
+Message-ID: <318922.r2110264791@nixpkgs.nixlore.dev>
+In-Reply-To: <318922@nixpkgs.nixlore.dev>
+References: <318922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318899#issuecomment-2160609678
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318922#pullrequestreview-2110264791
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been running this today and it works well and even works on my StreamDeck+ (which was the reason I wanted to update it). The main hurdle now is to get a OK on the code.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

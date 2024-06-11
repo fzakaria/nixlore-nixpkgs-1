@@ -1,23 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tbump: init at 6.11.0
-Date: Tue, 11 Jun 2024 21:03:57 +0000
-Message-ID: <318548.r2111446530@nixpkgs.nixlore.dev>
-In-Reply-To: <318548@nixpkgs.nixlore.dev>
-References: <318548@nixpkgs.nixlore.dev>
+Subject: Re: OpenTabletDriver user service is missing
+Date: Tue, 11 Jun 2024 21:20:02 +0000
+Message-ID: <318274.c2161615052@nixpkgs.nixlore.dev>
+In-Reply-To: <318274@nixpkgs.nixlore.dev>
+References: <318274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318548#pullrequestreview-2111446530
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318274#issuecomment-2161615052
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Same thing here. Starting the daemon with `otd-daemon` after launch of one's desired desktop works, but it should not be needed with the option `hardware.opentabletdriver.daemon.enable = true;`.
 
-Hi !
+The relevant behaviour of the module is present [in this section](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/hardware/opentabletdriver.nix#L50), notably:
+```nix
+systemd.user.services.opentabletdriver = with pkgs; mkIf cfg.daemon.enable {
+	description = "Open source, cross-platform, user-mode tablet driver";
+	wantedBy = [ "graphical-session.target" ];
+	partOf = [ "graphical-session.target" ];
 
-Thanks for your first contribution.
+	serviceConfig = {
+		Type = "simple";
+		ExecStart = "${cfg.package}/bin/otd-daemon";
+		Restart = "on-failure";
+	};
+};
+```
 
-I've left some comments, let me know if this is clear enough.
-
-Feel free to ask for assistance!
+If this is of any use, I am running on the latest stable release of NixOS (currently 24.05), and I start the Hyprland Wayland compositor from the unstable branch straight from the TTY without a display/login manager.

@@ -1,12 +1,12 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
-Date: Tue, 11 Jun 2024 07:38:19 +0000
-Message-ID: <318604.rc1634355549@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 07:40:03 +0000
+Message-ID: <318604.rc1634357907@nixpkgs.nixlore.dev>
 In-Reply-To: <318604.rc1634330722@nixpkgs.nixlore.dev>
 References: <318604@nixpkgs.nixlore.dev> <318604.rc1634330722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#discussion_r1634355549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#discussion_r1634357907
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      services.resolved.extraConfig = ''
 
-This config is just set as to not conflict with the coredns instance running. clatd will fetch the PLAT prefix via DNS64, which is served up by coredns in the configuration I made.
+Ah I see what you're saying, does resolved have support for serving up DNS64 synthesized records. AFAIK no it does not, and I don't see any issue upstream.

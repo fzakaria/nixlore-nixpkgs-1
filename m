@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] code-oss: init at 1.89.1
-Date: Tue, 11 Jun 2024 16:19:46 +0000
-Message-ID: <318673.rc1635163031@nixpkgs.nixlore.dev>
-In-Reply-To: <318673.patch.e7742c71adeb@nixpkgs.nixlore.dev>
-References: <318673@nixpkgs.nixlore.dev> <318673.patch.e7742c71adeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: fix cross compiling
+Date: Tue, 11 Jun 2024 16:22:52 +0000
+Message-ID: <318935.rc1635166788@nixpkgs.nixlore.dev>
+In-Reply-To: <318935.rc1635131605@nixpkgs.nixlore.dev>
+References: <318935@nixpkgs.nixlore.dev> <318935.rc1635131605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318673#discussion_r1635163031
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318935#discussion_r1635166788
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode-oss/product.nix b/pkgs/applications/editors/vscode/vscode-oss/product.nix
-> @@ -0,0 +1,408 @@
-> [...]
-> +    "vsmarketplacebadge.apphb.com"
-> +    "www.bithound.io"
-> +    "www.versioneye.com"
-> +  ];
-> +  extensionAllowedBadgeProvidersRegex = [
-> +    "^https:\\/\\/github\\.com\\/[^/]+\\/[^/]+\\/(actions\\/)?workflows\\/.*badge\\.svg"
-> +  ];
-> +  extensionEnabledApiProposals = {
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -129,6 +129,13 @@ in
+>          boost182
+>        ];
+>  
+> +      nativeBuildInputs = [
+> +        meson
+> +        ninja
+> +        pkg-config
+> +        llvmPackages.llvm
 
-This seems rather aggressive to put this into nix code. Can't we read that from the downloaded source file?
+> fails to build because
+
+Sorry for my confusing words, I know you may submitting patches in order to improve nixd cross compilation, but how about pasting some logs here? For example, detailed error information about "missing" llvm native build inputs.

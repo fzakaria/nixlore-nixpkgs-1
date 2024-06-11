@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-server: fix faulty meta attrs override for mainProgram
-Date: Tue, 11 Jun 2024 14:00:26 +0000
-Message-ID: <318784.c2160844490@nixpkgs.nixlore.dev>
-In-Reply-To: <318784@nixpkgs.nixlore.dev>
-References: <318784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rdme: 1.4.3 -> 1.4.4
+Date: Tue, 11 Jun 2024 14:03:19 +0000
+Message-ID: <318954.r2110575363@nixpkgs.nixlore.dev>
+In-Reply-To: <318954@nixpkgs.nixlore.dev>
+References: <318954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318784#issuecomment-2160844490
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318954#pullrequestreview-2110575363
+X-GitHub-Login: GoldsteinE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #319072
+Approved.
+
+Reviewed-by: GoldsteinE <GoldsteinE@users.noreply.github.com>

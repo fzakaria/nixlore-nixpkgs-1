@@ -1,646 +1,75 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duktape: use fixDarwinDylibNames to fix install_name
-Date: Tue, 11 Jun 2024 00:34:01 +0000
-Message-ID: <318463.c2159552559@nixpkgs.nixlore.dev>
-In-Reply-To: <318463@nixpkgs.nixlore.dev>
-References: <318463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsix-th: darwin build, add maintainer
+Date: Tue, 11 Jun 2024 00:55:18 +0000
+Message-ID: <318535.r2109014660@nixpkgs.nixlore.dev>
+In-Reply-To: <318535@nixpkgs.nixlore.dev>
+References: <318535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318463#issuecomment-2159552559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318535#pullrequestreview-2109014660
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318463` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+- i don't see a reason to remove the `finalAttrs` pattern
+- can put lua.withPackages in the buildInputs. no need for luaEnv attribute
+- i think `lua.withPackages` brings in `lua` so can remove `lua` from buildInputs
 
-  337 packages marked as broken and skipped:
-
-- _64gram
-- adwaita-qt6
-- adwaita-qt6.dev
-- almanah
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- backintime
-- backintime-qt
-- balsa
-- calibre
-- cambalache
-- collision
-- colloid-kde
-- colloid-kde.sddm
-- connman_dmenu
-- cutter
-- cutterPlugins.rz-ghidra
-- dbmonster
-- dbus-test-runner
-- desktop-postflop
-- dino
-- dwl
-- dwl.man
-- emacsPackages.ac-mozc
-- emacsPackages.mozc
-- emacsPackages.mozc-cand-posframe
-- emacsPackages.mozc-im
-- emacsPackages.mozc-popup
-- emacsPackages.mozc-temp
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- exaile
-- folks
-- folks.dev
-- folks.devdoc
-- font-manager
-- fooyin
-- geoclue2-with-demo-agent
-- geoclue2-with-demo-agent.dev
-- geoclue2-with-demo-agent.devdoc
-- gimp-with-plugins
-- gnome-online-accounts
-- gnome-online-accounts.dev
-- gnome-recipes
-- gnome.evolution-data-server
-- gnome.evolution-data-server.dev
-- gnome.gnome-calendar
-- gnome.gnome-maps
-- gnome.gnome-music
-- gnome.gnome-weather
-- gnome.gvfs
-- gnome.nautilus-python
-- gnome.nautilus-python.dev
-- gnome.nautilus-python.devdoc
-- gnome.nautilus-python.doc
-- gnucash
-- gpxsee-qt6
-- graphia
-- graphite-kde-theme
-- grilo-plugins
-- grimblast
-- kaffeine
-- kdePackages.packagekit-qt
-- kdePackages.qscintilla
-- kdePackages.qtwayland
-- kdePackages.qtwayland.dev
-- kdePackages.qtwebengine
-- kdePackages.qtwebengine.dev
-- kemai
-- ki
-- ki.dist
-- kiwitalk
-- kodiPackages.inputstream-adaptive
-- kodiPackages.inputstream-ffmpegdirect
-- kodiPackages.inputstream-rtmp
-- kodiPackages.joystick
-- kodiPackages.libretro
-- kodiPackages.libretro-2048
-- kodiPackages.libretro-fuse
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-nestopia
-- kodiPackages.libretro-snes9x
-- kodiPackages.pvr-hdhomerun
-- kodiPackages.pvr-hts
-- kodiPackages.pvr-iptvsimple
-- kodiPackages.pvr-vdr-vnsi
-- kodiPackages.steam-controller
-- kodiPackages.vfs-libarchive
-- kodiPackages.vfs-rar
-- kodiPackages.vfs-sftp
-- kodiPackages.visualization-fishbmc
-- kodiPackages.visualization-goom
-- kodiPackages.visualization-matrix
-- kodiPackages.visualization-pictureit
-- kodiPackages.visualization-projectm
-- kodiPackages.visualization-shadertoy
-- kodiPackages.visualization-spectrum
-- kodiPackages.visualization-starburst
-- kodiPackages.visualization-waveform
-- komikku
-- ktailctl
-- labelle
-- labelle.dist
-- labwc
-- labwc-tweaks
-- labwc.man
-- latte-dock
-- layan-kde
-- libqtdbusmock
-- libqtdbustest
-- libsForQt5.alkimia
-- libsForQt5.bismuth
-- libsForQt5.kdelibs4support
-- libsForQt5.kdelibs4support.dev
-- libsForQt5.krohnkite
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kzones
-- libsForQt5.packagekit-qt
-- libsForQt5.parachute
-- lightly-boehs
-- lightly-qt
-- linux-wifi-hotspot
-- lomiri.gmenuharness
-- lsd2dsl
-- luakit
-- lxqt.libdbusmenu-lxqt
-- lxqt.libfm-qt
-- lxqt.libfm-qt_1_4
-- lxqt.libsysstat
-- lxqt.lximage-qt
-- lxqt.lxqt-archiver
-- lxqt.obconf-qt
-- lxqt.pcmanfm-qt
-- lxqt.qterminal
-- lxqt.qtermwidget
-- malcontent
-- malcontent-ui
-- malcontent-ui.dev
-- malcontent-ui.lib
-- malcontent.bin
-- malcontent.dev
-- malcontent.installedTests
-- malcontent.lib
-- malcontent.man
-- malcontent.pam
-- manim-slides
-- manim-slides.dist
-- mate.atril
-- mate.marco
-- mate.mate-control-center
-- mate.mate-indicator-applet
-- mate.mate-media
-- mate.mate-netbook
-- mate.mate-notification-daemon
-- mate.mate-panel
-- mate.mate-polkit
-- mate.mate-power-manager
-- mate.mate-screensaver
-- mate.mate-session-manager
-- mate.mate-settings-daemon
-- mate.mate-settings-daemon-wrapped
-- mate.mate-system-monitor
-- mate.mate-user-guide
-- mate.mate-utils
-- mate.mate-wayland-session
-- miniaudicle
-- mnemosyne
-- mnemosyne.dist
-- mojave-gtk-theme
-- mpc-qt
-- mpvScripts.convert
-- networkmanager_dmenu
-- newsflash
-- nordic
-- nordic.sddm
-- normcap
-- normcap.dist
-- nyxt
-- olive-editor
-- onboard
-- onboard.dist
-- one-click-backup
-- onionshare-gui
-- onionshare-gui.dist
-- openvas-scanner
-- organicmaps
-- ostinato
-- ostree-rs-ext
-- owncloud-client
-- packagekit
-- packagekit.dev
-- packagekit.devdoc
-- passes
-- pcmanfm-qt
-- pcsx2
-- pdfpc
-- plasma5Packages.alkimia
-- plasma5Packages.bismuth
-- plasma5Packages.kdelibs4support
-- plasma5Packages.kdelibs4support.dev
-- plasma5Packages.krohnkite
-- plasma5Packages.kwin-dynamic-workspaces
-- plasma5Packages.kwin-tiling
-- plasma5Packages.kzones
-- plasma5Packages.packagekit-qt
-- plasma5Packages.parachute
-- prismlauncher
-- prismlauncher-unwrapped
-- python311Packages.proton-vpn-killswitch-network-manager
-- python311Packages.proton-vpn-killswitch-network-manager.dist
-- python311Packages.proton-vpn-network-manager
-- python311Packages.proton-vpn-network-manager-openvpn
-- python311Packages.proton-vpn-network-manager-openvpn.dist
-- python311Packages.proton-vpn-network-manager.dist
-- python311Packages.py3status
-- python311Packages.py3status.dist
-- python311Packages.pyqt6-webengine
-- python311Packages.pyqt6-webengine.dev
-- python311Packages.pyqt6-webengine.dist
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
-- python312Packages.proton-vpn-killswitch-network-manager
-- python312Packages.proton-vpn-killswitch-network-manager.dist
-- python312Packages.proton-vpn-network-manager
-- python312Packages.proton-vpn-network-manager-openvpn
-- python312Packages.proton-vpn-network-manager-openvpn.dist
-- python312Packages.proton-vpn-network-manager.dist
-- python312Packages.py3status
-- python312Packages.py3status.dist
-- python312Packages.pyqt6-webengine
-- python312Packages.pyqt6-webengine.dev
-- python312Packages.pyqt6-webengine.dist
-- python312Packages.qtile-extras
-- python312Packages.qtile-extras.dist
-- qMasterPassword
-- qMasterPassword-wayland
-- qlog
-- qogir-kde
-- qownnotes
-- qt6.qtwayland
-- qt6.qtwayland.dev
-- qt6.qtwebengine
-- qt6.qtwebengine.dev
-- qt6Packages.packagekit-qt
-- qt6Packages.qscintilla
-- qt6Packages.qtwayland
-- qt6Packages.qtwayland.dev
-- qt6Packages.qtwebengine
-- qt6Packages.qtwebengine.dev
-- quodlibet
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-without-gst-plugins
-- quodlibet-without-gst-plugins.dist
-- quodlibet-without-gst-plugins.doc
-- quodlibet-xine
-- quodlibet-xine-full
-- quodlibet-xine-full.dist
-- quodlibet-xine-full.doc
-- quodlibet-xine.dist
-- quodlibet-xine.doc
-- quodlibet.dist
-- quodlibet.doc
-- qutebrowser
-- qutebrowser.dist
-- read-it-later
-- rednotebook
-- rednotebook.dist
-- retext
-- retext.dist
-- rivercarro
-- rtfm
-- scenefx
-- setzer
-- shairport-sync
-- sirikali
-- skytemple
-- skytemple.dist
-- snapshot
-- snx-rs
-- sonobus
-- squirreldisk
-- stellarium
-- streamdeck-ui
-- streamdeck-ui.dist
-- strongswanNM
-- sublime-music
-- sublime-music.dist
-- surf
-- sway-contrib.grimshot
-- sway-contrib.grimshot.man
-- syncthingtray
-- sysprof
-- sysprof.dev
-- sysprof.lib
-- toppler
-- udiskie
-- udiskie.dist
-- unbook
-- utterly-nord-plasma
-- vimix-gtk-themes
-- waybox
-- wayfire
-- wayfirePlugins.firedecor
-- wayfirePlugins.focus-request
-- wayfirePlugins.wayfire-plugins-extra
-- wayfirePlugins.wayfire-shadows
-- wayfirePlugins.wcm
-- wayfirePlugins.wf-shell
-- wayfirePlugins.windecor
-- wayfirePlugins.wwp-switcher
-- webfontkitgenerator
-- webkitgtk
-- webkitgtk.dev
-- webkitgtk.devdoc
-- webkitgtk_4_1
-- webkitgtk_4_1.dev
-- webkitgtk_4_1.devdoc
-- webkitgtk_6_0
-- webkitgtk_6_0.dev
-- webkitgtk_6_0.devdoc
-- whitesur-gtk-theme
-- whitesur-kde
-- wio
-- xfce.xfce4-weather-plugin
-- xplorer
-- zapzap
-- zapzap.dist
-- zeal-qt6
-- zoneminder
-
-  17 packages failed to build:
-
-- aw-qt
-- aw-qt.dist
-- bambootracker-qt6
-- emacs29-pgtk
-- hydrus
-- hydrus.doc
-- kdePackages.qtpbfimageplugin (qt6Packages.qtpbfimageplugin)
-- ladybird
-- openusd
-- photoqt
-- pokefinder
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- quaternion (quaternion-qt6)
-- transmission_4-qt6
-- transmission_4-qt6.apparmor
-- xca
-
-  234 packages built:
-
-- alice-tools-qt6
-- ao (libfive ,python311Packages.libfive)
-- beamerpresenter (beamerpresenter-mupdf)
-- beamerpresenter-poppler
-- chatterino2
-- cloudlogoffline
-- comic-mandown
-- comic-mandown.dist
-- contour
-- contour.terminfo
-- cutemaze
-- darktable
-- dolphin-emu
-- dsview
-- duktape
-- easyaudiosync
-- electrum
-- electrum.dist
-- emacs-gtk (emacs29-gtk3)
-- emacs28-gtk3
-- flashgbx
-- flashgbx.dist
-- fritzing
-- geoclue2
-- geoclue2.dev
-- geoclue2.devdoc
-- gimp (gimpPlugins.gimp)
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimpPlugins.gmic
-- glib-networking
-- glib-networking.installedTests
-- gnome.gnome-clocks
-- gp-saml-gui
-- gp-saml-gui.dist
-- gradience
-- gramps
-- gramps.dist
-- hifiscan
-- hifiscan.dist
-- kdePackages.appstream-qt (qt6Packages.appstream-qt)
-- kdePackages.appstream-qt.dev (qt6Packages.appstream-qt.dev)
-- kdePackages.appstream-qt.installedTests (qt6Packages.appstream-qt.installedTests)
-- kdePackages.mlt (qt6Packages.mlt)
-- kdePackages.mlt.dev (qt6Packages.mlt.dev)
-- kdePackages.poppler (qt6Packages.poppler)
-- kdePackages.poppler.dev (qt6Packages.poppler.dev)
-- kdePackages.qca (qt6Packages.qca)
-- kdePackages.qgpgme (qt6Packages.qgpgme)
-- kdePackages.qgpgme.dev (qt6Packages.qgpgme.dev)
-- kdePackages.qgpgme.info (qt6Packages.qgpgme.info)
-- qt6.qt3d (kdePackages.qt3d ,qt6Packages.qt3d)
-- qt6.qt3d.dev (kdePackages.qt3d.dev ,qt6Packages.qt3d.dev)
-- qt6.qt5compat (kdePackages.qt5compat ,qt6Packages.qt5compat)
-- qt6.qt5compat.dev (kdePackages.qt5compat.dev ,qt6Packages.qt5compat.dev)
-- qt6.qtbase (kdePackages.qtbase ,qt6Packages.qtbase)
-- qt6.qtbase.dev (kdePackages.qtbase.dev ,qt6Packages.qtbase.dev)
-- qt6.qtcharts (kdePackages.qtcharts ,qt6Packages.qtcharts)
-- qt6.qtcharts.dev (kdePackages.qtcharts.dev ,qt6Packages.qtcharts.dev)
-- qt6.qtconnectivity (kdePackages.qtconnectivity ,qt6Packages.qtconnectivity)
-- qt6.qtconnectivity.dev (kdePackages.qtconnectivity.dev ,qt6Packages.qtconnectivity.dev)
-- qt6.qtdatavis3d (kdePackages.qtdatavis3d ,qt6Packages.qtdatavis3d)
-- qt6.qtdatavis3d.dev (kdePackages.qtdatavis3d.dev ,qt6Packages.qtdatavis3d.dev)
-- qt6.qtdeclarative (kdePackages.qtdeclarative ,qt6Packages.qtdeclarative)
-- qt6.qtdeclarative.dev (kdePackages.qtdeclarative.dev ,qt6Packages.qtdeclarative.dev)
-- qt6.qtdoc (kdePackages.qtdoc ,qt6Packages.qtdoc)
-- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
-- qt6.qtgraphs (kdePackages.qtgraphs ,qt6Packages.qtgraphs)
-- qt6.qtgraphs.dev (kdePackages.qtgraphs.dev ,qt6Packages.qtgraphs.dev)
-- qt6.qtgrpc (kdePackages.qtgrpc ,qt6Packages.qtgrpc)
-- qt6.qtgrpc.dev (kdePackages.qtgrpc.dev ,qt6Packages.qtgrpc.dev)
-- qt6.qthttpserver (kdePackages.qthttpserver ,qt6Packages.qthttpserver)
-- qt6.qthttpserver.dev (kdePackages.qthttpserver.dev ,qt6Packages.qthttpserver.dev)
-- qt6.qtimageformats (kdePackages.qtimageformats ,qt6Packages.qtimageformats)
-- qt6.qtimageformats.dev (kdePackages.qtimageformats.dev ,qt6Packages.qtimageformats.dev)
-- kdePackages.qtkeychain (qt6Packages.qtkeychain)
-- qt6.qtlanguageserver (kdePackages.qtlanguageserver ,qt6Packages.qtlanguageserver)
-- qt6.qtlanguageserver.dev (kdePackages.qtlanguageserver.dev ,qt6Packages.qtlanguageserver.dev)
-- qt6.qtlocation (kdePackages.qtlocation ,qt6Packages.qtlocation)
-- qt6.qtlocation.dev (kdePackages.qtlocation.dev ,qt6Packages.qtlocation.dev)
-- qt6.qtlottie (kdePackages.qtlottie ,qt6Packages.qtlottie)
-- qt6.qtlottie.dev (kdePackages.qtlottie.dev ,qt6Packages.qtlottie.dev)
-- qt6.qtmqtt (kdePackages.qtmqtt ,qt6Packages.qtmqtt)
-- qt6.qtmqtt.dev (kdePackages.qtmqtt.dev ,qt6Packages.qtmqtt.dev)
-- qt6.qtmultimedia (kdePackages.qtmultimedia ,qt6Packages.qtmultimedia)
-- qt6.qtmultimedia.dev (kdePackages.qtmultimedia.dev ,qt6Packages.qtmultimedia.dev)
-- qt6.qtnetworkauth (kdePackages.qtnetworkauth ,qt6Packages.qtnetworkauth)
-- qt6.qtnetworkauth.dev (kdePackages.qtnetworkauth.dev ,qt6Packages.qtnetworkauth.dev)
-- qt6.qtpositioning (kdePackages.qtpositioning ,qt6Packages.qtpositioning)
-- qt6.qtpositioning.dev (kdePackages.qtpositioning.dev ,qt6Packages.qtpositioning.dev)
-- qt6.qtquick3d (kdePackages.qtquick3d ,qt6Packages.qtquick3d)
-- qt6.qtquick3d.dev (kdePackages.qtquick3d.dev ,qt6Packages.qtquick3d.dev)
-- qt6.qtquick3dphysics (kdePackages.qtquick3dphysics ,qt6Packages.qtquick3dphysics)
-- qt6.qtquick3dphysics.dev (kdePackages.qtquick3dphysics.dev ,qt6Packages.qtquick3dphysics.dev)
-- qt6.qtquickeffectmaker (kdePackages.qtquickeffectmaker ,qt6Packages.qtquickeffectmaker)
-- qt6.qtquickeffectmaker.dev (kdePackages.qtquickeffectmaker.dev ,qt6Packages.qtquickeffectmaker.dev)
-- qt6.qtquicktimeline (kdePackages.qtquicktimeline ,qt6Packages.qtquicktimeline)
-- qt6.qtquicktimeline.dev (kdePackages.qtquicktimeline.dev ,qt6Packages.qtquicktimeline.dev)
-- qt6.qtremoteobjects (kdePackages.qtremoteobjects ,qt6Packages.qtremoteobjects)
-- qt6.qtremoteobjects.dev (kdePackages.qtremoteobjects.dev ,qt6Packages.qtremoteobjects.dev)
-- qt6.qtscxml (kdePackages.qtscxml ,qt6Packages.qtscxml)
-- qt6.qtscxml.dev (kdePackages.qtscxml.dev ,qt6Packages.qtscxml.dev)
-- qt6.qtsensors (kdePackages.qtsensors ,qt6Packages.qtsensors)
-- qt6.qtsensors.dev (kdePackages.qtsensors.dev ,qt6Packages.qtsensors.dev)
-- qt6.qtserialbus (kdePackages.qtserialbus ,qt6Packages.qtserialbus)
-- qt6.qtserialbus.dev (kdePackages.qtserialbus.dev ,qt6Packages.qtserialbus.dev)
-- qt6.qtserialport (kdePackages.qtserialport ,qt6Packages.qtserialport)
-- qt6.qtserialport.dev (kdePackages.qtserialport.dev ,qt6Packages.qtserialport.dev)
-- qt6.qtshadertools (kdePackages.qtshadertools ,qt6Packages.qtshadertools)
-- qt6.qtshadertools.dev (kdePackages.qtshadertools.dev ,qt6Packages.qtshadertools.dev)
-- qt6.qtspeech (kdePackages.qtspeech ,qt6Packages.qtspeech)
-- qt6.qtspeech.dev (kdePackages.qtspeech.dev ,qt6Packages.qtspeech.dev)
-- qt6.qtsvg (kdePackages.qtsvg ,qt6Packages.qtsvg)
-- qt6.qtsvg.dev (kdePackages.qtsvg.dev ,qt6Packages.qtsvg.dev)
-- qt6.qttools (kdePackages.qttools ,qt6Packages.qttools)
-- qt6.qttools.dev (kdePackages.qttools.dev ,qt6Packages.qttools.dev)
-- qt6.qttranslations (kdePackages.qttranslations ,qt6Packages.qttranslations)
-- kdePackages.qtutilities (qt6Packages.qtutilities)
-- qt6.qtvirtualkeyboard (kdePackages.qtvirtualkeyboard ,qt6Packages.qtvirtualkeyboard)
-- qt6.qtvirtualkeyboard.dev (kdePackages.qtvirtualkeyboard.dev ,qt6Packages.qtvirtualkeyboard.dev)
-- qt6.qtwebchannel (kdePackages.qtwebchannel ,qt6Packages.qtwebchannel)
-- qt6.qtwebchannel.dev (kdePackages.qtwebchannel.dev ,qt6Packages.qtwebchannel.dev)
-- qt6.qtwebsockets (kdePackages.qtwebsockets ,qt6Packages.qtwebsockets)
-- qt6.qtwebsockets.dev (kdePackages.qtwebsockets.dev ,qt6Packages.qtwebsockets.dev)
-- qt6.qtwebview (kdePackages.qtwebview ,qt6Packages.qtwebview)
-- qt6.qtwebview.dev (kdePackages.qtwebview.dev ,qt6Packages.qtwebview.dev)
-- kdePackages.quazip (qt6Packages.quazip)
-- kdePackages.quazip.dev (qt6Packages.quazip.dev)
-- kdePackages.qzxing (qt6Packages.qzxing)
-- kdsingleapplication
-- libproxy
-- libproxy.dev
-- libproxy.devdoc
-- libre-graph-api-cpp-qt-client
-- libremines
-- librum
-- lxqt.lxqt-build-tools
-- mate.libmateweather
-- minizincide
-- mkvtoolnix
-- mkvtoolnix-cli
-- modrinth-app
-- mopidy-bandcamp
-- mopidy-bandcamp.dist
-- mopidy-iris
-- mopidy-iris.dist
-- mopidy-jellyfin
-- mopidy-jellyfin.dist
-- mopidy-local
-- mopidy-local.dist
-- mopidy-mopify
-- mopidy-mopify.dist
-- mopidy-mpd
-- mopidy-mpd.dist
-- mopidy-mpris
-- mopidy-mpris.dist
-- mopidy-muse
-- mopidy-muse.dist
-- mopidy-musicbox-webclient
-- mopidy-musicbox-webclient.dist
-- mopidy-notify
-- mopidy-notify.dist
-- mopidy-podcast
-- mopidy-podcast.dist
-- mopidy-scrobbler
-- mopidy-scrobbler.dist
-- mopidy-somafm
-- mopidy-somafm.dist
-- mopidy-soundcloud
-- mopidy-soundcloud.dist
-- mopidy-spotify
-- mopidy-spotify.dist
-- mopidy-subidy
-- mopidy-subidy.dist
-- mopidy-tidal
-- mopidy-tidal.dist
-- mopidy-tunein
-- mopidy-tunein.dist
-- mopidy-youtube
-- mopidy-youtube.dist
-- mopidy-ytmusic
-- mopidy-ytmusic.dist
-- nanovna-saver
-- nanovna-saver.dist
-- nitrokey-app2
-- nitrokey-app2.dist
-- notes
-- onionshare
-- onionshare.dist
-- pgmodeler
-- python311Packages.echo
-- python311Packages.echo.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pyqt6
-- python311Packages.pyqt6-charts
-- python311Packages.pyqt6-charts.dist
-- python311Packages.pyqt6.dev
-- python311Packages.pyqt6.dist
-- python311Packages.pyside6
-- python311Packages.shiboken6
-- python312Packages.echo
-- python312Packages.echo.dist
-- python312Packages.libfive
-- python312Packages.pyqt6
-- python312Packages.pyqt6-charts
-- python312Packages.pyqt6-charts.dist
-- python312Packages.pyqt6.dev
-- python312Packages.pyqt6.dist
-- python312Packages.pyside6
-- python312Packages.shiboken6
-- qalculate-qt
-- qbittorrent
-- qbittorrent-nox
-- qutebrowser-qt5
-- qutebrowser-qt5.dist
-- retool
-- retool.dist
-- ripes
-- shotcut
-- smb3-foundry
-- syncplay
-- syncthingtray-minimal
-- telegram-desktop
-- texstudio
-- time-decode
-- time-decode.dist
-- tipp10
-- viking
-- wireshark (wireshark-qt)
-- wireshark.dev (wireshark-qt.dev)
-- zint
-- zint.dev
-
-results from hydra-check on failed builds
+suggested changes
+```diff
+diff --git a/pkgs/games/corsix-th/default.nix b/pkgs/games/corsix-th/default.nix
+index d50c55a0718d..885de2612361 100644
+--- a/pkgs/games/corsix-th/default.nix
++++ b/pkgs/games/corsix-th/default.nix
+@@ -18,14 +18,14 @@
+ , nix-update-script
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "corsix-th";
+   version = "0.67";
+ 
+   src = fetchFromGitHub {
+     owner = "CorsixTH";
+     repo = "CorsixTH";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-WA/VJqHXzBfVUBNtxCVsGBRzSRQ0pvDvAy03ntc0KZE=";
+   };
+ 
+@@ -33,14 +33,12 @@ stdenv.mkDerivation rec {
+     ./darwin-cmake-no-fixup-bundle.patch
+   ];
+ 
+-  luaEnv = lua.withPackages(p: with p; [ luafilesystem lpeg luasec luasocket ]);
+   nativeBuildInputs = [ cmake doxygen makeWrapper ];
+ 
+   buildInputs = [
+     ffmpeg
+     freetype
+-    lua
+-    luaEnv
++    (lua.withPackages(p: with p; [ luafilesystem lpeg luasec luasocket ]))
+     SDL2
+     SDL2_mixer
+     timidity
+@@ -74,4 +72,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ hughobrien matteopacini ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+-}
++})
 ```
-Build Status for aw-qt.x86_64-darwin on master
-✖ (Failed) aw-qt-0.12.2 from 2024-05-22 - https://hydra.nixos.org/build/260730382
-Build Status for bambootracker-qt6.x86_64-darwin on master
-✖ (Failed) bambootracker-0.6.3 from 2024-05-22 - https://hydra.nixos.org/build/260489098
-Build Status for emacs29-pgtk.x86_64-darwin on master
-✖ (Failed) emacs-pgtk-29.3 from 2024-05-22 - https://hydra.nixos.org/build/260330436
-Build Status for hydrus.x86_64-darwin on master
-✖ (Dependency failed) python3.11-hydrus-572 from 2024-06-09 - https://hydra.nixos.org/build/262560632
-Build Status for hydrus.doc.x86_64-darwin on master
-⚠ This job is not a member of the latest evaluation of its jobset. This means it was removed or had an evaluation error.
-Build Status for kdePackages.qtpbfimageplugin.x86_64-darwin on master
-✖ (Failed) qtpbfimageplugin-3.0 from 2024-05-22 - https://hydra.nixos.org/build/260417106
-Build Status for ladybird.x86_64-darwin on master
-✖ (Failed) ladybird-0-unstable-2024-06-04 from 2024-06-09 - https://hydra.nixos.org/build/262613278
-Build Status for openusd.x86_64-darwin on master
-⚠ This job is not a member of the latest evaluation of its jobset. This means it was removed or had an evaluation error.
-Build Status for photoqt.x86_64-darwin on master
-✖ (Dependency failed) photoqt-4.5 from 2024-06-09 - https://hydra.nixos.org/build/262555175
-Build Status for pokefinder.x86_64-darwin on master
-✖ (Failed) pokefinder-4.1.2 from 2024-05-22 - https://hydra.nixos.org/build/260496190
-Build Status for python312Packages.pvextractor.x86_64-darwin on master
-✖ (Dependency failed) python3.12-pvextractor-0.4 from 2024-06-04 - https://hydra.nixos.org/build/262267697
-Build Status for quaternion.x86_64-darwin on master
-✖ (Failed) quaternion-0.0.96.1 from 2024-05-22 - https://hydra.nixos.org/build/260731272
-Build Status for transmission_4-qt6.x86_64-darwin on master
-✖ (Failed) transmission-4.0.6 from 2024-06-05 - https://hydra.nixos.org/build/262273831
-Build Status for transmission_4-qt6.apparmor.x86_64-darwin on master
-⚠ This job is not a member of the latest evaluation of its jobset. This means it was removed or had an evaluation error.
-Build Status for xca.x86_64-darwin on master
-✖ (Failed) xca-2.6.0 from 2024-05-22 - https://hydra.nixos.org/build/260443800
+alternatively if don't want to expand luaEnv can put it in a let.
+```nix
+buildInputs = let
+  luaEnv = lua.withPackages(p: with p; [ luafilesystem lpeg luasec luasocket ]);
+in
+[
+  ...
+  luaEnv
+  ...
+];
 ```

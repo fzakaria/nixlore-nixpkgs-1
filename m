@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add taskwarrior3 and taskchampion-sync-server
-Date: Mon, 10 Jun 2024 19:25:11 +0000
-Message-ID: <303632.c2159129235@nixpkgs.nixlore.dev>
-In-Reply-To: <303632@nixpkgs.nixlore.dev>
-References: <303632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
+Date: Tue, 11 Jun 2024 00:53:35 +0000
+Message-ID: <303758.c2159568663@nixpkgs.nixlore.dev>
+In-Reply-To: <303758@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303632#issuecomment-2159129235
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#issuecomment-2159568663
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A NixOS module, and a test is added at:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/318892
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4075

@@ -1,66 +1,16 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pahole: 1.26 -> 1.27
+Subject: [PATCH 0/8] flatpak: adopt; modernize
 Date: Tue, 11 Jun 2024 23:33:18 +0000
-Message-ID: <319160@nixpkgs.nixlore.dev>
+Message-ID: <319161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319160
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319161
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
-
-(Note I don't have enough cpu/disk to build a linux kernel with this, so letting ofborg do the work... Always a bit of a bet on staging. Maybe someday...)
-
-From the release e-mail:
-
-```
-        The v1.27 release of pahole and its friends is out, supporting
-parallel reproducible builds and encoding kernel kfuncs in BTF, allowing
-tools such as bpftrace to enumerate the available kfuncs and obtain its
-function signatures and return types.
-
-BTF encoder:
-
-- Inject kfunc decl tags into BTF from the BTF IDs ELF section in the Linux
-  kernel vmlinux file.
-  
-  This allows tools such as bpftools and pfunct to enumerate the available kfuncs
-  and to gets its function signature, the type of its return and of its
-  arguments. See the example in the BTF loader changes description, below.
-
-- Support parallel reproducible builds, where it doesn't matter how many
-  threads are used, the end BTF encoding result is the same.
-
-- Sanitize unsupported DWARF int type with greater-than-16 byte, as BTF doesn't
-  support it.
-
-BTF loader:
-
-- Initial support for BTF_KIND_DECL_TAG:
-
-  $ pfunct --prototypes -F btf vmlinux.btf.decl_tag,decl_tag_kfuncs | grep ^bpf_kfunc | head
-  bpf_kfunc void cubictcp_init(struct sock * sk);
-  bpf_kfunc void cubictcp_cwnd_event(struct sock * sk, enum tcp_ca_event event);
-  bpf_kfunc void cubictcp_cong_avoid(struct sock * sk, u32 ack, u32 acked);
-  bpf_kfunc u32 cubictcp_recalc_ssthresh(struct sock * sk);
-  bpf_kfunc void cubictcp_state(struct sock * sk, u8 new_state);
-  bpf_kfunc void cubictcp_acked(struct sock * sk, const struct ack_sample  * sample);
-  bpf_kfunc int bpf_iter_css_new(struct bpf_iter_css * it, struct cgroup_subsys_state * start, unsigned
-int flags);
-  bpf_kfunc struct cgroup_subsys_state * bpf_iter_css_next(struct bpf_iter_css * it);
-  bpf_kfunc void bpf_iter_css_destroy(struct bpf_iter_css * it);
-  bpf_kfunc s64 bpf_map_sum_elem_count(const struct bpf_map  * map);
-  $ pfunct --prototypes -F btf vmlinux.btf.decl_tag,decl_tag_kfuncs | grep ^bpf_kfunc | wc -l
-  116
-  $
-
-pretty printing:
-
-- Fix hole discovery with inheritance in C++.
-```
 
 ## Things done
 
@@ -69,6 +19,9 @@ pretty printing:
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
@@ -90,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/319160
-base-commit: 29409717c6eb53d1222139e972c1a585371fd481
+GitHub: https://github.com/NixOS/nixpkgs/pull/319161
+base-commit: f56c8069d6e296403c5b889b039f970bda640f52

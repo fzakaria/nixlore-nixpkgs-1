@@ -1,21 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libidn2
-Date: Tue, 11 Jun 2024 22:40:22 +0000
-Message-ID: <315742.c2161717870@nixpkgs.nixlore.dev>
-In-Reply-To: <315742@nixpkgs.nixlore.dev>
-References: <315742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-awatcher: init at 0.2.7
+Date: Tue, 11 Jun 2024 23:05:38 +0000
+Message-ID: <315864.c2161742654@nixpkgs.nixlore.dev>
+In-Reply-To: <315864@nixpkgs.nixlore.dev>
+References: <315864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315742#issuecomment-2161717870
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315864#issuecomment-2161742654
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be building on unstable. Do you mind bumping and trying again?
+> This is duplicate of #287858 (which is stalled), also here is a reference to the packaging request: #287826
+> 
+> @aikooo7 are you still interested in merging the PR?
 
-```
-[15:39:53] jon@jon-desktop /home/jon/projects/nixpkgs (master)
-$ nix-build -A libidn2
-/nix/store/kiqzr1v51rrqm9armhyfl9s9sv9vz9a6-libidn2-2.3.7-bin
-```
+My bad for being so much time out first of all.
+
+I had indeed some stuff to do in that pr that I didn't see, my bad. Everything should be fixed now and now I am also using the latest version.

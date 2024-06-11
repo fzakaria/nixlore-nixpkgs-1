@@ -1,29 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vpd: init at R117-15572.B
-Date: Tue, 11 Jun 2024 21:07:27 +0000
-Message-ID: <263902.rc1635482471@nixpkgs.nixlore.dev>
-In-Reply-To: <263902.patch.ccc9c2732870@nixpkgs.nixlore.dev>
-References: <263902@nixpkgs.nixlore.dev> <263902.patch.ccc9c2732870@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 21:07:39 +0000
+Message-ID: <263902.c2161601916@nixpkgs.nixlore.dev>
+In-Reply-To: <263902@nixpkgs.nixlore.dev>
+References: <263902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263902#discussion_r1635482471
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263902#issuecomment-2161601916
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vp/vpd/package.nix b/pkgs/by-name/vp/vpd/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "vpd";
-> +  version = "R117-15572.B";
-> +
-> +  src = fetchFromGitiles {
-> +    url = "https://chromium.googlesource.com/chromiumos/platform/vpd/";
-> +    rev = "0827891b4ea45375ca3d9fd395d3161bbd65144e";
+Result of `nixpkgs-review pr 263902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev = "release-R${version}";
-```
+  1 package built:
+
+- vpd

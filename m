@@ -1,17 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glamoroustoolkit: binaries do not work OOTB exact program not version locked (will DL lastest)
-Date: Tue, 11 Jun 2024 21:45:49 +0000
-Message-ID: <316017.c2161652496@nixpkgs.nixlore.dev>
-In-Reply-To: <316017@nixpkgs.nixlore.dev>
-References: <316017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-awatcher: init at 0.2.7
+Date: Tue, 11 Jun 2024 22:12:31 +0000
+Message-ID: <315864.rc1635537055@nixpkgs.nixlore.dev>
+In-Reply-To: <315864.patch.c96c1c39723c@nixpkgs.nixlore.dev>
+References: <315864@nixpkgs.nixlore.dev> <315864.patch.c96c1c39723c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316017#issuecomment-2161652496
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315864#discussion_r1635537055
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What changes are you talking about? If I want to update I can update via Nix. Or is the image self-updating at other times? 
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-When you open an image with glamoroustoolkit, the image is modified and you save the state back to the image file itself (this is how smalltalk based stuff works) that means you can't have the image inside nix store.
+Shouldn't this be in a separate commit?

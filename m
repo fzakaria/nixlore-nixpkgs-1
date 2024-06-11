@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pathob" <pathob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vaultwarden: add test for backup script
-Date: Tue, 11 Jun 2024 13:16:49 +0000
-Message-ID: <292857.c2160743407@nixpkgs.nixlore.dev>
-In-Reply-To: <292857@nixpkgs.nixlore.dev>
-References: <292857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.tuya-local: init at 2024.2.1
+Date: Tue, 11 Jun 2024 17:18:01 +0000
+Message-ID: <293004.c2161257251@nixpkgs.nixlore.dev>
+In-Reply-To: <293004@nixpkgs.nixlore.dev>
+References: <293004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292857#issuecomment-2160743407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293004#issuecomment-2161257251
+X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything except x86_64-linux failing is known because of selenium.
+Hi @traxys 
+
+I just found this PR and actually already got merged the same packages:
+
+- https://github.com/NixOS/nixpkgs/pull/310521
+- https://github.com/NixOS/nixpkgs/pull/311281
+
+So I would allow myself to close this PR here.

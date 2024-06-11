@@ -1,15 +1,15 @@
-From: "w3irdrobot" <w3irdrobot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] newsflash: 3.2.0 -> 3.3.0
-Date: Tue, 11 Jun 2024 03:33:44 +0000
-Message-ID: <316462.c2159715546@nixpkgs.nixlore.dev>
-In-Reply-To: <316462@nixpkgs.nixlore.dev>
-References: <316462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-05-31
+Date: Tue, 11 Jun 2024 08:24:25 +0000
+Message-ID: <316075.c2160100814@nixpkgs.nixlore.dev>
+In-Reply-To: <316075@nixpkgs.nixlore.dev>
+References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316462#issuecomment-2159715546
-X-GitHub-Login: w3irdrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075#issuecomment-2160100814
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we backport this to 24.05?
+@doronbehar: unless it's focused on fixing breakages, I wouldn't add it.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] attic-server: fix faulty meta attrs override for mainProgram
-Date: Tue, 11 Jun 2024 22:26:40 +0000
-Message-ID: <319072.merged.1718144800@nixpkgs.nixlore.dev>
-In-Reply-To: <319072@nixpkgs.nixlore.dev>
-References: <319072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igvm-tooling: remove accidentally committed log file
+Date: Tue, 11 Jun 2024 22:26:44 +0000
+Message-ID: <319120.merged.1718144804@nixpkgs.nixlore.dev>
+In-Reply-To: <319120@nixpkgs.nixlore.dev>
+References: <319120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319072
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319120
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ea2b3dd059f7b8c0e8fb95a29664464e235a792b.
+Merged into master as aa1ebca7ca0751bf0c53d46867938d1aeb1cb348.

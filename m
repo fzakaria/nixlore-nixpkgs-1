@@ -1,19 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] srgn: init at 0.12.0
-Date: Tue, 11 Jun 2024 22:27:43 +0000
-Message-ID: <308346.c2161705519@nixpkgs.nixlore.dev>
-In-Reply-To: <308346@nixpkgs.nixlore.dev>
-References: <308346@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 22:28:21 +0000
+Message-ID: <308346.rc1635547843@nixpkgs.nixlore.dev>
+In-Reply-To: <308346.rc1587049430@nixpkgs.nixlore.dev>
+References: <308346@nixpkgs.nixlore.dev> <308346.rc1587049430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308346#issuecomment-2161705519
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308346#discussion_r1635547843
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +  cargoHash = "sha256-jy7KHcdkI+T8GbT6gH9ppJhQvhv/NPe+jRWKuybtQC4=";
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    for shell in bash zsh fish; do
+> +      installShellCompletion --cmd ${lib.escapeShellArg meta.mainProgram} "--$shell" <("$out/bin/${meta.mainProgram}" --completions "$shell")
+> +    done
+> +  '';
 
-  1 package built:
-
-- srgn
+the unrolled version is more common to see in nixpkgs /shrug

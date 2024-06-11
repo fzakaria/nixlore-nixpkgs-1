@@ -1,17 +1,22 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atuin: 18.2.0 -> 18.3.0
-Date: Tue, 11 Jun 2024 19:08:47 +0000
-Message-ID: <319039.c2161434623@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 19:15:14 +0000
+Message-ID: <319039.c2161444273@nixpkgs.nixlore.dev>
 In-Reply-To: <319039@nixpkgs.nixlore.dev>
 References: <319039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319039#issuecomment-2161434623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319039#issuecomment-2161444273
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this might need `protoc` now.
+> Result of `nixpkgs-review pr 319039` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
 
-Yeah, was interrupted by work during my changes.
+Strange, on `b79dc36` I get:
+```
+0x4A6F@darwin01 ~/nixpkgs (git)-[master-atuin] % nix-build -A pkgs.atuin
+/nix/store/yd43rcpgx11nd6aqs81ykzm83xa4phk8-atuin-18.3.0
+```

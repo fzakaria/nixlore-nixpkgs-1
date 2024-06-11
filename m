@@ -1,19 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
-Date: Tue, 11 Jun 2024 14:54:00 +0000
-Message-ID: <319008.c2160971486@nixpkgs.nixlore.dev>
-In-Reply-To: <319008@nixpkgs.nixlore.dev>
-References: <319008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: split out the Darwin build into a separate expression
+Date: Tue, 11 Jun 2024 15:00:56 +0000
+Message-ID: <319047.rc1635047010@nixpkgs.nixlore.dev>
+In-Reply-To: <319047.patch.b0a82fe902ac@nixpkgs.nixlore.dev>
+References: <319047@nixpkgs.nixlore.dev> <319047.patch.b0a82fe902ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#issuecomment-2160971486
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319047#discussion_r1635047010
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -204,7 +173,7 @@ self = stdenv.mkDerivation {
+>      "out" "dev" "drivers"
+>    ] ++ lib.optionals enableOSMesa [
+>      "osmesa"
+> -  ] ++ lib.optionals stdenv.isLinux [
+> +  ] ++ [
+>      "driversdev"
 
-  1 package built:
-
-- mistral-rs
+I'd move this up to the unilateral section so it looks neater, even thought it causes a rebuild.

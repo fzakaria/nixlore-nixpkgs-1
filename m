@@ -1,31 +1,23 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] code-oss: init at 1.89.1
-Date: Tue, 11 Jun 2024 12:24:19 +0000
-Message-ID: <318673.rc1634769500@nixpkgs.nixlore.dev>
-In-Reply-To: <318673.patch.d7e55e7d5498@nixpkgs.nixlore.dev>
-References: <318673@nixpkgs.nixlore.dev> <318673.patch.d7e55e7d5498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.whirlpool-sixth-sense: 0.18.8 -> 0.18.9
+Date: Tue, 11 Jun 2024 12:24:48 +0000
+Message-ID: <318886.c2160629992@nixpkgs.nixlore.dev>
+In-Reply-To: <318886@nixpkgs.nixlore.dev>
+References: <318886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318673#discussion_r1634769500
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318886#issuecomment-2160629992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -35246,19 +35246,27 @@ with pkgs;
-> [...]
-> -  vscodium-fhs = vscodium.fhs;
-> -  vscodium-fhsWithPackages = vscodium.fhsWithPackages;
-> +    vscodium = callPackage ../applications/editors/vscode/vscodium.nix { };
-> +    vscode-oss = callPackage ../applications/editors/vscode/vscode-oss.nix { };
-> +    vscodium-fhs = vscodium.fhs;
-> +    vscodium-fhsWithPackages = vscodium.fhsWithPackages;
-> +  })
-> +  vscode vschde-fhs vscode-fhsWithPackages vscode-with-extensions
+Result of `nixpkgs-review pr 318886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  vscode vscode-fhs vscode-fhsWithPackages vscode-with-extensions
-```
+  5 packages built:
 
-typo, sorry.
+- home-assistant-component-tests.whirlpool
+- python311Packages.whirlpool-sixth-sense
+- python311Packages.whirlpool-sixth-sense.dist
+- python312Packages.whirlpool-sixth-sense
+- python312Packages.whirlpool-sixth-sense.dist

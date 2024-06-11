@@ -1,55 +1,36 @@
-From: "nelhage" <nelhage@users.noreply.github.com>
+From: "Nelson Elhage" <nelhage@nelhage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xidel: Set platforms to platforms.all
-Date: Tue, 11 Jun 2024 18:05:00 +0000
-Message-ID: <319106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xidel: Set platforms to platforms.all
+Date: Tue, 11 Jun 2024 18:05:01 +0000
+Message-ID: <319106.patch.850031ee9ce0@nixpkgs.nixlore.dev>
+In-Reply-To: <319106@nixpkgs.nixlore.dev>
+References: <319106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319106/commits/850031ee9ce0961aef02d46c61d81e5995217d1d
 X-GitHub-Login: nelhage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
-
-`xidel`: Set `platforms = platforms.all`
 
 The Linux-only `platforms` setting dates to 10 years ago in 7f06428544897f9064db5520433393a8cb16a72f, where it was accompanied by the comment
 
 > `# more platforms will be supported when we switch to source build`
 
 That switch happened in 2021 in d14ea1499b7a3e373bf53dd4aa631a9352344564. I've confirmed that the current package builds just fine on my `aarch64-darwin` laptop.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/xidel/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319106
-base-commit: d2aafe104763e6fed7d4037ffb3113caac5143f3
+diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
+index d7fefa2d495d..6a55a5d9e8b1 100644
+--- a/pkgs/tools/text/xidel/default.nix
++++ b/pkgs/tools/text/xidel/default.nix
+@@ -90,7 +90,7 @@ in stdenv.mkDerivation rec {
+     mainProgram = "xidel";
+     homepage = "https://www.videlibri.de/xidel.html";
+     license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = [ maintainers.bjornfor ];
+   };
+ }

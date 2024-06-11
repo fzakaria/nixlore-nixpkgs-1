@@ -1,15 +1,28 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt-shell-cli: init at unstable-2023-05-16
-Date: Fri, 07 Jun 2024 07:47:43 +0000
-Message-ID: <262916.merged.1717746463@nixpkgs.nixlore.dev>
-In-Reply-To: <262916@nixpkgs.nixlore.dev>
-References: <262916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyclonedds-cxx: init at v0.10.4
+Date: Tue, 11 Jun 2024 21:10:15 +0000
+Message-ID: <263036.rc1635484958@nixpkgs.nixlore.dev>
+In-Reply-To: <263036.patch.f2568e413271@nixpkgs.nixlore.dev>
+References: <263036@nixpkgs.nixlore.dev> <263036.patch.f2568e413271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036#discussion_r1635484958
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ed9cb9fe4b6172aa55bcfe5fbce8aa5227ad71.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10117,6 +10117,12 @@
+>      githubId = 36448130;
+>      name = "Michael Brantley";
+>    };
+> +  linbreux = {
+> +    email = "linbreux@gmail.com";
+> +    github = "linbreux";
+
+```suggestion
+    github = "Linbreux";
+```
+
+according to https://api.github.com/user/29354411

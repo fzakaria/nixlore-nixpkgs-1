@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nvidia: optionally disable setup commands for reverse sync
-Date: Tue, 11 Jun 2024 01:52:46 +0000
-Message-ID: <318521.c2159619256@nixpkgs.nixlore.dev>
-In-Reply-To: <318521@nixpkgs.nixlore.dev>
-References: <318521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 1.7.3 -> 1.8.1
+Date: Tue, 11 Jun 2024 02:36:59 +0000
+Message-ID: <318258.c2159659921@nixpkgs.nixlore.dev>
+In-Reply-To: <318258@nixpkgs.nixlore.dev>
+References: <318258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318521#issuecomment-2159619256
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318258#issuecomment-2159659921
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/when-i-boot-with-the-external-monitor-connected-xrandr-crashes-xorg/46619/2
+Can you please bump this to https://github.com/biomejs/biome/releases/tag/cli/v1.8.1?

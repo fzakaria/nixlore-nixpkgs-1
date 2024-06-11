@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nextcloud: add objectstore test, refactor testing structure
-Date: Tue, 11 Jun 2024 12:20:45 +0000
-Message-ID: <319048.rc1634764197@nixpkgs.nixlore.dev>
-In-Reply-To: <319048.patch.0b31ada92bde@nixpkgs.nixlore.dev>
-References: <319048@nixpkgs.nixlore.dev> <319048.patch.0b31ada92bde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
+Date: Tue, 11 Jun 2024 12:22:28 +0000
+Message-ID: <319008.c2160625328@nixpkgs.nixlore.dev>
+In-Reply-To: <319008@nixpkgs.nixlore.dev>
+References: <319008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319048#discussion_r1634764197
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#issuecomment-2160625328
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/with-objectstore.nix b/nixos/tests/nextcloud/with-objectstore.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +      };
-> +
-> +    };
-> +  };
-> +
-> +  testScript = let
-> +    withRcloneEnv = pkgs.writeScript "with-rclone-env" ''
-> +      #!${pkgs.runtimeShell}
+> @GaetanLepage glad to help! This is caused by an old version of our dependencies and not the Rust version. I just merged [EricLBuehler/mistral.rs#419](https://github.com/EricLBuehler/mistral.rs/pull/419) (and also just released 0.1.17) which locks our Candle version, so any breaking changes do not affect mistral.rs.
 
-```suggestion
-    withRcloneEnv = pkgs.writeShellScript "with-rclone-env" ''
-      #!${pkgs.runtimeShell}
-```
+Thank you so much for the very quick solution. Everything seems to work now !

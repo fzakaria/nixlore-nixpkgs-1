@@ -1,66 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] cinnamon.nemo: 6.0.2 -> 6.2.1
-Date: Tue, 11 Jun 2024 15:34:50 +0000
-Message-ID: <319091.patch.ec879d2cf30d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] cinnamon.nemo-extensions: 6.0.1 -> 6.2.0
+Date: Tue, 11 Jun 2024 15:34:51 +0000
+Message-ID: <319091.patch.4d5b83419d85@nixpkgs.nixlore.dev>
 In-Reply-To: <319091@nixpkgs.nixlore.dev>
 References: <319091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319091/commits/ec879d2cf30dd08b18b3fe1005402639d2a9e38c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319091/commits/4d5b83419d85ebcb0c70f7faa5edab23e1528a63
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo/compare/6.0.2...6.2.1
+https://github.com/linuxmint/nemo-extensions/compare/6.0.1...6.2.0
 ---
- pkgs/desktops/cinnamon/nemo/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/nemo-extensions/srcs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
-index fbc12c13dce0..94dacd9be01a 100644
---- a/pkgs/desktops/cinnamon/nemo/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo/default.nix
-@@ -13,6 +13,8 @@
- , cinnamon-desktop
- , xapp
- , libexif
-+, json-glib
-+, gtk-layer-shell
- , exempi
- , intltool
- , shared-mime-info
-@@ -22,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nemo";
--  version = "6.0.2";
-+  version = "6.2.1";
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix b/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
+index a5ab9dfe9b3e..3629b84b4a59 100644
+--- a/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
++++ b/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
+@@ -4,12 +4,12 @@ rec {
+   # When you bump this, you should make sure all nemo-extensions
+   # are actually using this file since we try to deal with tags
+   # like nemo-fileroller-5.6.1 according to upstream's wishes.
+-  version = "6.0.1";
++  version = "6.2.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "nemo-extensions";
      rev = version;
--    sha256 = "sha256-vSLFp0sgqGsZtcXdv82PVH0HcBbmcxrMySLFCBrLJpA=";
-+    sha256 = "sha256-c6asFiDpFctNn+ap0cRptdFbjv5blTaJqDuzZ1Je+3I=";
+-    sha256 = "sha256-zuE0SO5VJ2kKjK7JgsSf+wJgfyffTHhfICslEoPKK8Q=";
++    sha256 = "sha256-qghGgd+OWYiXvcGUfgiQT6rR4mJPAOfOtYB3lWLg4iA=";
    };
- 
-   patches = [
-@@ -49,6 +51,8 @@ stdenv.mkDerivation rec {
-     exempi
-     gvfs
-     libgsf
-+    json-glib
-+    gtk-layer-shell
-   ];
- 
-   nativeBuildInputs = [
-@@ -64,6 +68,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     # use locales from cinnamon-translations
-     "--localedir=${cinnamon-translations}/share/locale"
-+    # enabled by default in Mint packaging (see debian/rules)
-+    "-Dgtk_layer_shell=true"
-   ];
- 
-   postInstall = ''
+ }

@@ -1,24 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Tue, 11 Jun 2024 11:26:01 +0000
-Message-ID: <317772.c2160503383@nixpkgs.nixlore.dev>
-In-Reply-To: <317772@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cosmic-files_2024-02-28_=E2=86=92_master=3F?=
+Date: Tue, 11 Jun 2024 13:20:43 +0000
+Message-ID: <317752.c2160751678@nixpkgs.nixlore.dev>
+In-Reply-To: <317752@nixpkgs.nixlore.dev>
+References: <317752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#issuecomment-2160503383
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317752#issuecomment-2160751678
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PSA for those who came here via `git blame`:
+New PR:
 
-Use
-```
-nix build github:nixos/nixpkgs/refs/pull/<PR_NUMBER>/merge#htmlDocs.nixosManual.x86_64-linux
-```
-Instead of
-```
-nix build github:nixos/nixpkgs/refs/pull/<PR_NUMBER>/merge#htmlDocs.nixosManual
-```
+https://github.com/NixOS/nixpkgs/pull/319065

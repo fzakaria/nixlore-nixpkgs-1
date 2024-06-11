@@ -1,15 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sublime-music: 0.12.0 -> 0.12.0-unstable-2024-01-06
-Date: Tue, 11 Jun 2024 13:59:16 +0000
-Message-ID: <318319.c2160841776@nixpkgs.nixlore.dev>
-In-Reply-To: <318319@nixpkgs.nixlore.dev>
-References: <318319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/renovate: init
+Date: Tue, 11 Jun 2024 14:53:54 +0000
+Message-ID: <318384.r2110712925@nixpkgs.nixlore.dev>
+In-Reply-To: <318384@nixpkgs.nixlore.dev>
+References: <318384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318319#issuecomment-2160841776
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318384#pullrequestreview-2110712925
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you going to continue this PR?
+Approved.
+
+Awesome! Thanks for adding the module and test.
+I would appreciate it if you could add me as maintainers since I need to pay attention to them when updating the package.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

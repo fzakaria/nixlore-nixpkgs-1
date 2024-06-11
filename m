@@ -1,112 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] home-assistant: 2024.6.1 -> 2024.6.2
-Date: Tue, 11 Jun 2024 16:04:09 +0000
-Message-ID: <319096.patch.cd3a6df2ccc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python312Packages.homeassistant-stubs: 2024.6.1 -> 2024.6.2
+Date: Tue, 11 Jun 2024 16:04:10 +0000
+Message-ID: <319096.patch.ad9b1beb008c@nixpkgs.nixlore.dev>
 In-Reply-To: <319096@nixpkgs.nixlore.dev>
 References: <319096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319096/commits/cd3a6df2ccc3eaeb12f8f7009381ff6c2b3cbda6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319096/commits/ad9b1beb008c87ce4be87798a45781c51f4f0f0f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2024.6.2
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.6.2
 ---
- pkgs/servers/home-assistant/component-packages.nix | 8 +++++---
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- pkgs/servers/home-assistant/frontend.nix           | 4 ++--
- 3 files changed, 10 insertions(+), 8 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c4ef0e60adcc..dc3d6359cc85 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 5c624c2cad11..5a421a1f897b 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -8,7 +8,7 @@
  
- {
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
 -  version = "2024.6.1";
 +  version = "2024.6.2";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-@@ -3210,7 +3210,8 @@
-       pyopenuv
-     ];
-     "openweathermap" = ps: with ps; [
--    ]; # missing inputs: pyopenweathermap
-+      pyopenweathermap
-+    ];
-     "opnsense" = ps: with ps; [
-       pyopnsense
-     ];
-@@ -4762,7 +4763,7 @@
-       unifiled
-     ];
-     "unifiprotect" = ps: with ps; [
--      pyunifiprotect
-+      uiprotect
-       unifi-discovery
-     ];
-     "universal" = ps: with ps; [
-@@ -5724,6 +5725,7 @@
-     "opensky"
-     "opentherm_gw"
-     "openuv"
-+    "openweathermap"
-     "opnsense"
-     "opower"
-     "oralb"
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index ab903005f3e2..1bcb076b3061 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -533,7 +533,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+   pyproject = true;
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2024.6.1";
-+  hassVersion = "2024.6.2";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -551,13 +551,13 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
+   disabled = python.version != home-assistant.python.version;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      rev = "refs/tags/${version}";
--    hash = "sha256-T6qmmY7AIWUHwxD/WIrr9x685jrXzQ/1brTxWZTKsmw=";
-+    hash = "sha256-o37/Vfs9+0pxihfaInB6f8DI1uExbBcQse2841v6+Ec=";
+-    hash = "sha256-+zwhZ5og9OUb31gAZNbMM0ECswopZWKxhU+5lkjwaco=";
++    hash = "sha256-y1TiexWK5aJRa6Kfcdc8rPr+uueKJ2+4n2q6dCPCWjk=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Qp22sOVgxpbU9mglfK+IbWRvuyYm/jR70I4YvnDuF6s=";
-+    hash = "sha256-eGlPcB5U6yJZd/771xzqKKY7REnCsniDypGndlsGo/E=";
-   };
- 
-   build-system = with python.pkgs; [
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index e230de037c85..928479e6e0d2 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -4,7 +4,7 @@ buildPythonPackage rec {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20240605.0";
-+  version = "20240610.0";
-   format = "wheel";
- 
-   src = fetchPypi {
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-xuzaGS26BmUlJqfRD65Rc+NpQmyQ77nNLbPAyYuqGNo=";
-+    hash = "sha256-k4zUo439nfB71LVhv3Mfhj5mRD4Oduas+NHEyAqYBa4=";
-   };
- 
-   # there is nothing to strip in this package
+   build-system = [

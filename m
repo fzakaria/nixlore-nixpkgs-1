@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81: restore patch for libxml2 on darwin
-Date: Tue, 11 Jun 2024 06:10:07 +0000
-Message-ID: <318536.c2159872691@nixpkgs.nixlore.dev>
-In-Reply-To: <318536@nixpkgs.nixlore.dev>
-References: <318536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmsu: migrate to buildGoModule
+Date: Tue, 11 Jun 2024 06:16:39 +0000
+Message-ID: <318316.c2159881470@nixpkgs.nixlore.dev>
+In-Reply-To: <318316@nixpkgs.nixlore.dev>
+References: <318316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318536#issuecomment-2159872691
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318316#issuecomment-2159881470
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+> > You should probaly make the move to `pkgs/by-name` as a separate commit
+> 
+> I've always done like that. There is some motivation for doing so?
+
+The reason is that the way it is currently done, git won't recognize the rename and will handle package.nix as a new file. Following, history for that isn't connected to the history of the old file anymore. You can check this here: https://github.com/NixOS/nixpkgs/commits/f23f296e040706920d05aa1b7eb342014feb2cd7/pkgs/by-name/tm/tmsu/package.nix
+
+If the rename is recognized, github will show the file rename as part of the history and will link to the history of the file before the rename.

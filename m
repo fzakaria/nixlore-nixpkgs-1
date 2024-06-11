@@ -1,15 +1,32 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
-Date: Tue, 11 Jun 2024 20:31:38 +0000
-Message-ID: <318552.c2161558397@nixpkgs.nixlore.dev>
-In-Reply-To: <318552@nixpkgs.nixlore.dev>
-References: <318552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tbump: init at 6.11.0
+Date: Tue, 11 Jun 2024 20:59:22 +0000
+Message-ID: <318548.rc1635475568@nixpkgs.nixlore.dev>
+In-Reply-To: <318548.patch.7ca220b9f6dc@nixpkgs.nixlore.dev>
+References: <318548@nixpkgs.nixlore.dev> <318548.patch.7ca220b9f6dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2161558397
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318548#discussion_r1635475568
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was bored so I also packaged the 3.x version of Doomsday Engine. Was easier than I thought
+> diff --git a/pkgs/development/python-modules/cli-ui/default.nix b/pkgs/development/python-modules/cli-ui/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  prePatch = ''
+> +    substituteInPlace pyproject.toml \
+> +        --replace 'tabulate = "^0.8.3"' 'tabulate = ">=0.8.3"'
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    poetry-core
+> +  ];
+
+```suggestion
+  build-system = [
+    poetry-core
+    pythonRelaxDepsHook
+  ];
+```

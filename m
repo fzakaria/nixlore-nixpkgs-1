@@ -1,17 +1,17 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "atimofeev" <atimofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.0.0 -> 2.0.1
-Date: Tue, 11 Jun 2024 19:51:22 +0000
-Message-ID: <319074.r2111324391@nixpkgs.nixlore.dev>
-In-Reply-To: <319074@nixpkgs.nixlore.dev>
-References: <319074@nixpkgs.nixlore.dev>
+Subject: Re: gwe: NV-CONTROL X extension not found
+Date: Tue, 11 Jun 2024 20:03:44 +0000
+Message-ID: <319117.c2161517561@nixpkgs.nixlore.dev>
+In-Reply-To: <319117@nixpkgs.nixlore.dev>
+References: <319117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319074#pullrequestreview-2111324391
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319117#issuecomment-2161517561
+X-GitHub-Login: atimofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://gitlab.com/leinardi/gwe/-/issues/133 
 
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+Can't reproduce this on X11, must be Wayland-exclusive issue,

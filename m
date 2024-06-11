@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scrutiny: Default collector API url to configured host + port
-Date: Tue, 11 Jun 2024 07:46:03 +0000
-Message-ID: <318866.merged.1718091963@nixpkgs.nixlore.dev>
-In-Reply-To: <318866@nixpkgs.nixlore.dev>
-References: <318866@nixpkgs.nixlore.dev>
+Subject: Re: cargo-bolero: failure to link bolero, using Rust from Nixpkgs
+Date: Tue, 11 Jun 2024 07:49:50 +0000
+Message-ID: <318895.c2160032151@nixpkgs.nixlore.dev>
+In-Reply-To: <318895@nixpkgs.nixlore.dev>
+References: <318895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318866
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318895#issuecomment-2160032151
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b403d5f9c3dc03cc863c6c007ec5c9ed7275864.
+Thanks. Not sure how I missed it when searching it upstream.

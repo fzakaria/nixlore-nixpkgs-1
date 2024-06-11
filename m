@@ -1,49 +1,47 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "Valentin Chassignol" <valentin.chassignol@infomaniak.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kchat: 2.4.0 -> 3.3.1
-Date: Tue, 11 Jun 2024 12:17:58 +0000
-Message-ID: <319050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kchat: 2.4.0 -> 3.3.1
+Date: Tue, 11 Jun 2024 12:17:59 +0000
+Message-ID: <319050.patch.1d86418da726@nixpkgs.nixlore.dev>
+In-Reply-To: <319050@nixpkgs.nixlore.dev>
+References: <319050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319050/commits/1d86418da726035f4d88ffe17169d81dab2efa40
 X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update kchat to the latest version available.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kc/kchat/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319050
-base-commit: d60825471fde1fe68a1e5735126766d648ae8e15
+diff --git a/pkgs/by-name/kc/kchat/package.nix b/pkgs/by-name/kc/kchat/package.nix
+index 1eaf7650b6a1..22a3496f6a81 100644
+--- a/pkgs/by-name/kc/kchat/package.nix
++++ b/pkgs/by-name/kc/kchat/package.nix
+@@ -5,12 +5,12 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "kchat";
+-  version = "2.4.0";
++  version = "3.3.1";
+ 
+   src = fetchurl {
+     url = "https://download.storage5.infomaniak.com/kchat/kchat-desktop-${version}-linux-x86_64.AppImage";
+     name = "kchat-${version}.AppImage";
+-    hash = "sha256-8mkkHod7iBhHVAL/vQCVnmwVlPGikdHhtiEaFVIayrU=";
++    hash = "sha256-f9wWgZSPSMP7bLZGfR5F6l/eAVHVhRmF1c7S6/qLgIA=";
+   };
+ 
+   extraInstallCommands =
+@@ -24,7 +24,8 @@ appimageTools.wrapType2 rec {
+       cp -r ${contents}/usr/* "$out"
+       cp "${contents}/kchat-desktop.desktop" "$out/share/applications/"
+       mv "$out/bin/kchat" "$out/bin/${meta.mainProgram}" || true
+-      substituteInPlace $out/share/applications/kchat-desktop.desktop --replace 'Exec=AppRun' 'Exec=${meta.mainProgram}'
++      install -m 444 -D ${contents}/kchat-desktop.desktop $out/share/applications/kchat-desktop.desktop
++      substituteInPlace $out/share/applications/kchat-desktop.desktop --replace-fail 'Exec=AppRun' 'Exec=${meta.mainProgram}'
+     '';
+ 
+   meta = with lib; {

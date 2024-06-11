@@ -1,19 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio-exporter: remove
-Date: Tue, 11 Jun 2024 20:15:29 +0000
-Message-ID: <318841.r2111374250@nixpkgs.nixlore.dev>
-In-Reply-To: <318841@nixpkgs.nixlore.dev>
-References: <318841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] haskell.packages.*.yesod-csp: unbreak
+Date: Tue, 11 Jun 2024 20:30:53 +0000
+Message-ID: <319011.merged.1718137853@nixpkgs.nixlore.dev>
+In-Reply-To: <319011@nixpkgs.nixlore.dev>
+References: <319011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318841#pullrequestreview-2111374250
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319011
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-For me this looks OK.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Merged into release-24.05 as 3ec7a004b7035c4ac27992d3dea1124bb2328fa4.

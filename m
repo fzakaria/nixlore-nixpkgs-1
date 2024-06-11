@@ -1,29 +1,30 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Sat, 08 Jun 2024 16:04:39 +0000
-Message-ID: <264621.c2156087768@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctrtool: 0.7 -> 1.2.0
+Date: Tue, 11 Jun 2024 09:05:38 +0000
+Message-ID: <264915.rc1634482772@nixpkgs.nixlore.dev>
+In-Reply-To: <264915.patch.e111ee8f4672@nixpkgs.nixlore.dev>
+References: <264915@nixpkgs.nixlore.dev> <264915.patch.e111ee8f4672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-2156087768
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264915#discussion_r1634482772
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, looks like [this](https://github.com/NixOS/nixpkgs/commit/ec34e3d7407c7a0f5054277941f6cb7cb41002a1#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L20995-L20997) commit changed `ffmpeg_6-full` to not override 
+> diff --git a/pkgs/tools/archivers/ctrtool/default.nix b/pkgs/tools/archivers/ctrtool/default.nix
+> @@ -1,26 +1,33 @@
+> [...]
+> -  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "CXX=${stdenv.cc.targetPrefix}c++"];
+>    enableParallelBuilding = true;
+>  
+> +  preBuild = ''
+> +  make -j $NIX_BUILD_CORES deps
+> +  '';
+> +
+> +  env.NIX_CFLAGS_COMPILE = "-O0";
 
-> This is the config I use while this PR is still [underway](https://nixpk.gs/pr-tracker.html?pr=264621). Mostly copied from [here](https://github.com/RyanGibb/nixos/blob/0dbb10a2e7deee8b76129c9f32c07ad7bfb555a5/hosts/elephant/default.nix#L73).
-
-Changing overlay to:
-
+```suggestion
+  # workaround for https://github.com/3DSGuy/Project_CTR/issues/145
+  env.NIX_CFLAGS_COMPILE = "-O0";
 ```
-  nixpkgs.config.packageOverrides = prev: {
-    jellyfin-ffmpeg = prev.jellyfin-ffmpeg.overrideAttrs (_: {
-      withVpl = true;
-    });
-  };
-  ```
-  
-Fixes this. But with https://github.com/NixOS/nixpkgs/pull/315425 we can remove the overlay and use VA-API as a hardware transcoding method (e.g. in jellfin's settings), which will use oneVPL under the hood.

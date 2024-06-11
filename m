@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "365tuwe" <365tuwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: fix eval with virtualisation.docker.enableNvidia enabled
-Date: Tue, 11 Jun 2024 14:10:28 +0000
-Message-ID: <318924.r2110595165@nixpkgs.nixlore.dev>
-In-Reply-To: <318924@nixpkgs.nixlore.dev>
-References: <318924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh-password: add tests for ssh login with password
+Date: Tue, 11 Jun 2024 14:15:37 +0000
+Message-ID: <318997.r2110609100@nixpkgs.nixlore.dev>
+In-Reply-To: <318997@nixpkgs.nixlore.dev>
+References: <318997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318924#pullrequestreview-2110595165
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318997#pullrequestreview-2110609100
+X-GitHub-Login: 365tuwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
+Reviewed-by: 365tuwe <365tuwe@users.noreply.github.com>

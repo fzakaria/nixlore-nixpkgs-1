@@ -1,31 +1,17 @@
-From: "Daylin Morgan" <me@dayl.in>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zk: set main.Version build flag
-Date: Tue, 11 Jun 2024 19:44:38 +0000
-Message-ID: <319124.patch.5ec3dfe4b933@nixpkgs.nixlore.dev>
-In-Reply-To: <319124@nixpkgs.nixlore.dev>
-References: <319124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.11.0 -> 3.11.1
+Date: Tue, 11 Jun 2024 19:51:01 +0000
+Message-ID: <319113.r2111323196@nixpkgs.nixlore.dev>
+In-Reply-To: <319113@nixpkgs.nixlore.dev>
+References: <319113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319124/commits/5ec3dfe4b9330b7282249d371a0079871bff7135
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319113#pullrequestreview-2111323196
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
-index f9e318a657b7..a274ca210daf 100644
---- a/pkgs/applications/office/zk/default.nix
-+++ b/pkgs/applications/office/zk/default.nix
-@@ -17,7 +17,7 @@ buildGoModule rec {
- 
-   CGO_ENABLED = 1;
- 
--  ldflags = [ "-s" "-w" "-X=main.Build=${version}" ];
-+  ldflags = [ "-s" "-w" "-X=main.Build=${version}" "-X=main.Version=${version}"];
- 
-   tags = [ "fts5" ];
- 
+Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>

@@ -1,18 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
-Date: Tue, 11 Jun 2024 13:56:36 +0000
-Message-ID: <318786.rc1634942762@nixpkgs.nixlore.dev>
-In-Reply-To: <318786.patch.8a4e3469e6b8@nixpkgs.nixlore.dev>
-References: <318786@nixpkgs.nixlore.dev> <318786.patch.8a4e3469e6b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: fix eval with virtualisation.docker.enableNvidia enabled
+Date: Tue, 11 Jun 2024 13:56:42 +0000
+Message-ID: <318924.rc1634942931@nixpkgs.nixlore.dev>
+In-Reply-To: <318924.rc1634198743@nixpkgs.nixlore.dev>
+References: <318924@nixpkgs.nixlore.dev> <318924.rc1634198743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#discussion_r1634942762
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318924#discussion_r1634942931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -288,7 +288,7 @@ in
+>                softdep nvidia post: nvidia-uvm
+>              '';
+>            };
+> -          systemd.tmpfiles.rules = lib.mkIf config.virtualisation.docker.enableNvidia "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin";
+> +          systemd.tmpfiles.rules = lib.mkIf [ config.virtualisation.docker.enableNvidia "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin" ];
 
-Please remove all of `optional-dependencies`.
-See the changelog, https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D0.2.3.
+Bruh 🤦

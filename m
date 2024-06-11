@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumppad: 0.11.1 -> 0.11.2
-Date: Tue, 11 Jun 2024 20:50:33 +0000
-Message-ID: <318964.merged.1718139033@nixpkgs.nixlore.dev>
-In-Reply-To: <318964@nixpkgs.nixlore.dev>
-References: <318964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newman: 6.1.2 -> 6.1.3
+Date: Tue, 11 Jun 2024 20:50:59 +0000
+Message-ID: <318958.r2111434427@nixpkgs.nixlore.dev>
+In-Reply-To: <318958@nixpkgs.nixlore.dev>
+References: <318958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318958#pullrequestreview-2111434427
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff5075e5950ce403fd360a33fb82ba3e62027a20.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

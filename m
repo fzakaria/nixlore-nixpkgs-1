@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-docker: fix nix type error involving systemd.tmpfiles.rule
-Date: Tue, 11 Jun 2024 13:56:19 +0000
-Message-ID: <319041.closed.1718114179@nixpkgs.nixlore.dev>
-In-Reply-To: <319041@nixpkgs.nixlore.dev>
-References: <319041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain-community: 0.2.1 -> 0.2.4
+Date: Tue, 11 Jun 2024 13:56:36 +0000
+Message-ID: <318786.rc1634942762@nixpkgs.nixlore.dev>
+In-Reply-To: <318786.patch.8a4e3469e6b8@nixpkgs.nixlore.dev>
+References: <318786@nixpkgs.nixlore.dev> <318786.patch.8a4e3469e6b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318786#discussion_r1634942762
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+
+Please remove all of `optional-dependencies`.
+See the changelog, https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D0.2.3.

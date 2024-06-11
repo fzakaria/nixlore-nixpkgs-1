@@ -1,32 +1,52 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "ArtemChandragupta" <ArtemChandragupta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.tuya-device-sharing-sdk: Discuss downgrade to version 0.1.9
-Date: Tue, 11 Jun 2024 13:44:11 +0000
-Message-ID: <319067@nixpkgs.nixlore.dev>
+Subject: Build failure: Obsidian
+Date: Tue, 11 Jun 2024 13:46:20 +0000
+Message-ID: <319068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319067
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319068
+X-GitHub-Login: ArtemChandragupta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @aciceri @mweinelt
+### Steps To Reproduce
 
-I would like to discuss the following issue with you.
+Steps to reproduce the behavior:
+1. build *Obsidian*
 
-## Issue description
+### Build log
+```
+error: hash mismatch in fixed-output derivation '/nix/store/3h85946vxpk5npnaqwd9fhcnl3dx3qbf-obsidian-1.6.3.tar.gz.drv':
+         specified: sha256-Eq2cUXjp0XdVeR4t3oG2DUtsKOp3e3nPMMhznUc4BmE=
+            got:    sha256-ho8E2Iq+s/w8NjmxzZo/y5aj3MNgbyvIGjk3nSKPLDw=
+error: 1 dependencies of derivation '/nix/store/mw3s597jmh5vj246zv4a5j5ryd0js647-obsidian-1.6.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/0hrzz3ysa17pzrbr02h7gv5f86cq1g97-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2z273dbkpwlzcckbbxfjlrf7zv6m474w-nixos-system-nixos-24.11.20240609.c7b821b.drv' failed to build
+```
+### Additional context
 
-The python library tuya-device-sharing-sdk is currently packaged as version 0.2.0 [(link)](https://github.com/NixOS/nixpkgs/blob/8f5f49d8ad22689611fcbb62b1a79124a35cf67d/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix#L12), and used only by the Home Assistant component "Tuya". This works because of the way nixpkgs is currently "allocating" dependencies for official Home assistant components [(link)](https://github.com/NixOS/nixpkgs/blob/8f5f49d8ad22689611fcbb62b1a79124a35cf67d/pkgs/servers/home-assistant/component-packages.nix#L4716), totally ignoring version constraints of the component itself [(link)](https://github.com/search?q=repo%3Ahome-assistant%2Fcore%20tuya-device-sharing-sdk&type=code).
+On nixpkgs unstable. Firstly encountered ten minutes ago or something.
 
-I have packaged the custom component tuya-local with version 2024.5.2 for nixpks [(link)](https://github.com/NixOS/nixpkgs/blob/8f5f49d8ad22689611fcbb62b1a79124a35cf67d/pkgs/servers/home-assistant/custom-components/tuya_local/default.nix) that recently also added tuya-device-sharing-sdk as a dependency with a "hard constraint" on version 0.1.9 also [(link)](https://github.com/make-all/tuya-local/commit/8896547f6af5ea6f3252256e0dc94cc4e54aa983#diff-4d7c51b1efe9043e44439a949dfd92e5827321b34082903477fd04876edb7552) and the change got released with version 2024.6.0. As far as I know I cannot make nixpkgs build tuya-local with the new version 2024.6.0 because of the version mismatch of the tuya-device-sharing-sdk dependency, at least not without patching the version constraints.
+### Notify maintainers
 
-But in general, we should probably ask whether we really want to provide version 0.2.0 of the tuya-device-sharing-sdk library in nixpkgs. This version got "released" from a dev branch [(link)](https://github.com/tuya/tuya-device-sharing-sdk/tree/dev) and the maintainers of both, the official Tuya component and the custom tuya-local components obviously don't want to use this version.
+### Metadata
 
-My suggestion would be to downgrade the version to version 0.1.9 that is actually requested by its dependents.
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.3, NixOS, 24.11 (Vicuña), 24.11.20240607.051f920`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3dr5pyja36lvvrszhzffww1jwyrx6i09-source`
+```
+---
 
-What do you think? I'm willing to provide the PR.
+Add a :+1: [reaction] to [issues you find important].
 
-Thanks!
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/319067
+GitHub: https://github.com/NixOS/nixpkgs/issues/319068

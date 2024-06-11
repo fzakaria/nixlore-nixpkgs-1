@@ -1,15 +1,23 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Tue, 11 Jun 2024 19:13:42 +0000
-Message-ID: <316731.closed.1718133222@nixpkgs.nixlore.dev>
-In-Reply-To: <316731@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.covidsymptom: fix build
+Date: Tue, 11 Jun 2024 19:36:24 +0000
+Message-ID: <317033.rc1635389313@nixpkgs.nixlore.dev>
+In-Reply-To: <317033.rc1634690162@nixpkgs.nixlore.dev>
+References: <317033@nixpkgs.nixlore.dev> <317033.rc1634690162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317033#discussion_r1635389313
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1402,6 +1402,10 @@ let
+>        ];
+>      });
+>  
+> +    covidsymptom = old.covidsymptom.overrideAttrs (attrs: {
+> +      patches = [ ./patches/covidsymptom.patch ];
+
+:facepalm:

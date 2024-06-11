@@ -1,23 +1,44 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune3d: Fix darwin build
-Date: Tue, 11 Jun 2024 12:13:14 +0000
-Message-ID: <319014.r2110244233@nixpkgs.nixlore.dev>
-In-Reply-To: <319014@nixpkgs.nixlore.dev>
-References: <319014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: migrate to buildGoModule
+Date: Tue, 11 Jun 2024 12:14:02 +0000
+Message-ID: <318922.c2160608819@nixpkgs.nixlore.dev>
+In-Reply-To: <318922@nixpkgs.nixlore.dev>
+References: <318922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319014#pullrequestreview-2110244233
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318922#issuecomment-2160608819
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 318922` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for your effort!
+  1 package failed to build:
 
-I don't have a MacBook with up-to-date MacOS at hand - so I can't test your changes.
+- devcontainer
 
-Please have a look into the project's [flake.nix](https://github.com/dune3d/dune3d/blob/48b24ec90732929148589ab11b354bb2c0497891/flake.nix). It already has support for Darwin and might give you some inspiration.
+  22 packages built:
 
-See my comments down below:
+- airlift
+- airlift.dist
+- apptainer
+- apptainer-overriden-nixos
+- charliecloud
+- docker (docker_24)
+- docker-client
+- docker-gc
+- docker-sbom
+- docker_25
+- docker_26
+- fn-cli
+- nvidia-docker
+- pipework
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist

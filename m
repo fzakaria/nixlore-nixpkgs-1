@@ -1,34 +1,20 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: restrict access to dmesg
-Date: Tue, 11 Jun 2024 09:37:44 +0000
-Message-ID: <316161.r2109909273@nixpkgs.nixlore.dev>
-In-Reply-To: <316161@nixpkgs.nixlore.dev>
-References: <316161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add python undetected chromedriver
+Date: Tue, 11 Jun 2024 18:25:43 +0000
+Message-ID: <316536.c2161366394@nixpkgs.nixlore.dev>
+In-Reply-To: <316536@nixpkgs.nixlore.dev>
+References: <316536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316161#pullrequestreview-2109909273
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2161366394
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good in principle.
+Result of `nixpkgs-review pr 316536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-common-config.nix advises:
+  2 packages built:
 
-```
-# WARNING/NOTE: whenever you want to add an option here you need to either
-# * mark it as an optional one with `option`,
-# * or make sure it works for all the versions in nixpkgs,
-# * or check for which kernel versions it will work (using kernel
-#   changelog, google or whatever) and mark it with `whenOlder` or
-#   `whenAtLeast`.
-# Then do test your change by building all the kernels (or at least
-# their configs) in Nixpkgs or else you will guarantee lots and lots
-# of pain to users trying to switch to an older kernel because of some
-# hardware problems with a new one.
-```
-
-Thoughts on how this applies to this PR?
-
-Also, should this PR target `staging` rather than `master`, in light of `rebuild-linux: 2501-5000`?
+- python311Packages.undetected-chromedriver
+- python311Packages.undetected-chromedriver.dist

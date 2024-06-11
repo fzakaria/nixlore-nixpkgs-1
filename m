@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: split out the Darwin build into a separate expression
-Date: Tue, 11 Jun 2024 15:43:53 +0000
-Message-ID: <319047.r2110845076@nixpkgs.nixlore.dev>
-In-Reply-To: <319047@nixpkgs.nixlore.dev>
-References: <319047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] louvre: 1.2.1-2 -> 2.0.0-1
+Date: Tue, 11 Jun 2024 15:44:18 +0000
+Message-ID: <318962.r2110845986@nixpkgs.nixlore.dev>
+In-Reply-To: <318962@nixpkgs.nixlore.dev>
+References: <318962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319047#pullrequestreview-2110845076
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318962#pullrequestreview-2110845986
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Tested louvre-views, works!
+
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

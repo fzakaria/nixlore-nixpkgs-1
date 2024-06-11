@@ -1,64 +1,58 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] hyprwayland-scanner: 0.3.4 -> 0.3.10
-Date: Tue, 11 Jun 2024 20:44:41 +0000
-Message-ID: <319131.patch.83cc03fc76b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] hyprlandPlugins.hy3: 0.40.0 -> 0.41.0
+Date: Tue, 11 Jun 2024 20:44:42 +0000
+Message-ID: <319131.patch.9ad8ae35cef2@nixpkgs.nixlore.dev>
 In-Reply-To: <319131@nixpkgs.nixlore.dev>
 References: <319131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131/commits/83cc03fc76b66793b6c36175624a8cd2bc3a6ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131/commits/9ad8ae35cef28df8419031271044f3ad4cd1f4b5
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for Hyprland v41.0 release.
 ---
- pkgs/by-name/hy/hyprwayland-scanner/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../window-managers/hyprwm/hyprland/plugins.nix  | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprwayland-scanner/package.nix b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-index 1aebc8b62600..ec295b2d7285 100644
---- a/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-+++ b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-@@ -4,17 +4,18 @@
- , cmake
- , pkg-config
- , pugixml
-+, nix-update-script
- ,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprwayland-scanner";
--  version = "0.3.4";
-+  version = "0.3.10";
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+index 413de2576411..859ddf6dcecc 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+@@ -22,27 +22,27 @@ let
  
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprwayland-scanner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-D0pg+ZRwrt4lavZ97Ca8clsgbPA3duLj8iEM7riaIFY=";
-+    hash = "sha256-YxmfxHfWed1fosaa7fC1u7XoKp1anEZU+7Lh/ojRKoM=";
+   plugins = {
+     hy3 = { fetchFromGitHub, cmake, hyprland }:
+-      mkHyprlandPlugin hyprland {
++      mkHyprlandPlugin hyprland rec {
+         pluginName = "hy3";
+-        version = "0.40.0";
++        version = "0.41.0";
+ 
+         src = fetchFromGitHub {
+           owner = "outfoxxed";
+           repo = "hy3";
+-          rev = "hl0.40.0";
+-          hash = "sha256-Y9bIML3C5xyKKv+Yel4LUfSkScwGunOVZkg+Z1dPwHI=";
++          rev = "hl${version}";
++          hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
+         };
+ 
+         nativeBuildInputs = [ cmake ];
+ 
+         dontStrip = true;
+ 
+-        meta = with lib; {
++        meta = {
+           homepage = "https://github.com/outfoxxed/hy3";
+           description = "Hyprland plugin for an i3 / sway like manual tiling layout";
+-          license = licenses.gpl3;
+-          platforms = platforms.linux;
+-          maintainers = [ maintainers.aacebedo ];
++          license = lib.licenses.gpl3;
++          platforms = lib.platforms.linux;
++          maintainers = with lib.maintainers; [ aacebedo ];
+         };
+       };
    };
- 
-   nativeBuildInputs = [
-@@ -28,12 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     homepage = "https://github.com/hyprwm/hyprwayland-scanner";
-     description = "Hyprland version of wayland-scanner in and for C++";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ fufexan ];
-+    changelog = "https://github.com/hyprwm/hyprwayland-scanner/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ fufexan ];
-     mainProgram = "hyprwayland-scanner";
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
- })

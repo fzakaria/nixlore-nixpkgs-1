@@ -1,51 +1,65 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luarocks 3.11.0 -> 3.11.1
-Date: Tue, 11 Jun 2024 21:31:45 +0000
-Message-ID: <319144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luarocks 3.11.0 -> 3.11.1
+Date: Tue, 11 Jun 2024 21:31:46 +0000
+Message-ID: <319144.patch.3e8da9295cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <319144@nixpkgs.nixlore.dev>
+References: <319144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319144/commits/3e8da9295cf8372699b03193f442b0b34c468a14
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-cc @teto
-
-Needed to unblock https://github.com/nvim-neorocks/rocks.nvim/pull/244
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ pkgs/development/tools/misc/luarocks/default.nix    |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319144
-base-commit: 75cddf78e7ea64d4cfa044cc536f147ba2e34e98
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 42c90d8f550b..855ff0b89f13 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1941,16 +1941,16 @@ buildLuarocksPackage {
+ luarocks = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl }:
+ buildLuarocksPackage {
+   pname = "luarocks";
+-  version = "3.11.0-1";
++  version = "3.11.1-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/luarocks-3.11.0-1.rockspec";
+-    sha256 = "0pi55445dskpw6nhrq52589h4v39fsf23c0kp8d4zg2qaf6y2n38";
++    url    = "mirror://luarocks/luarocks-3.11.1-1.rockspec";
++    sha256 = "sha256-di00mD8txN7rjaVpvxzNbnQsAh6H16zUtJZapH7U4HU=";
+   }).outPath;
+   src = fetchFromGitHub {
+     owner = "luarocks";
+     repo = "luarocks";
+-    rev = "v3.11.0";
+-    hash = "sha256-mSwwBuLWoMT38iYaV/BTdDmmBz4heTRJzxBHC0Vrvc4=";
++    rev = "v3.11.1";
++    hash = "sha256-GglygI8HP+aDFEuucOkjQ2Pgfv4+jW+og+2vL3KoZCQ=";
+   };
+ 
+ 
+diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+index 29d0a94e301f..d71b6ec5b5cd 100644
+--- a/pkgs/development/tools/misc/luarocks/default.nix
++++ b/pkgs/development/tools/misc/luarocks/default.nix
+@@ -25,13 +25,13 @@ with two "luarocks" derivations.
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "luarocks";
+-  version = "3.11.0";
++  version = "3.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "luarocks";
+     repo = "luarocks";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mSwwBuLWoMT38iYaV/BTdDmmBz4heTRJzxBHC0Vrvc4=";
++    hash = "sha256-GglygI8HP+aDFEuucOkjQ2Pgfv4+jW+og+2vL3KoZCQ=";
+   };
+ 
+   patches = [

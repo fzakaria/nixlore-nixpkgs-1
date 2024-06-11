@@ -1,15 +1,15 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian fails to start with `The SUID sandbox helper binary was found, but is not configured correctly`
-Date: Mon, 10 Jun 2024 22:34:04 +0000
-Message-ID: <308128.closed.1718058844@nixpkgs.nixlore.dev>
-In-Reply-To: <308128@nixpkgs.nixlore.dev>
-References: <308128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.jupyter: 2024.2.0 -> 2024.5.0
+Date: Tue, 11 Jun 2024 09:11:40 +0000
+Message-ID: <308161.c2160199737@nixpkgs.nixlore.dev>
+In-Reply-To: <308161@nixpkgs.nixlore.dev>
+References: <308161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308128
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308161#issuecomment-2160199737
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes.

@@ -1,15 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vndr: migrate to buildGoModule
-Date: Tue, 11 Jun 2024 12:57:43 +0000
-Message-ID: <318798.c2160701747@nixpkgs.nixlore.dev>
-In-Reply-To: <318798@nixpkgs.nixlore.dev>
-References: <318798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
+Date: Tue, 11 Jun 2024 13:00:43 +0000
+Message-ID: <319008.c2160708122@nixpkgs.nixlore.dev>
+In-Reply-To: <319008@nixpkgs.nixlore.dev>
+References: <319008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318798#issuecomment-2160701747
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#issuecomment-2160708122
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester I think this should've gone to https://github.com/NixOS/nixpkgs/pull/318922
+Result of `nixpkgs-review pr 319008` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- mistral-rs

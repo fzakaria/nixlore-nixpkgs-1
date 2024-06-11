@@ -1,24 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-next] electron: fix build
-Date: Tue, 11 Jun 2024 19:27:00 +0000
-Message-ID: <318857.c2161462390@nixpkgs.nixlore.dev>
-In-Reply-To: <318857@nixpkgs.nixlore.dev>
-References: <318857@nixpkgs.nixlore.dev>
+Subject: Re: Hostname being set too late during bootup causes mismatching log metadata.
+Date: Tue, 11 Jun 2024 19:27:07 +0000
+Message-ID: <318907.c2161462544@nixpkgs.nixlore.dev>
+In-Reply-To: <318907@nixpkgs.nixlore.dev>
+References: <318907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318857#issuecomment-2161462390
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318907#issuecomment-2161462544
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`electron_27` and `electron_28` are based on `chromium` `M118` and `M120` respectively.
-Those won't build with `clang_18` unless we backport something like https://webrtc-review.googlesource.com/c/src/+/332240 to them.
+> I think the main reason was to have the initrds be more substitutable between different hosts as this would be a difference between all of them (when having different systems with only different hostnames).
 
-Can do the backporting, if you want me to.
+> set `systemd.hostname` on the kernel cmdline
 
-That should unblock it.
+It seems this is the best choice then, but maybe also
 
-But please be aware that `electron_27` is EOL since 2024-04-16, and `electron_28` since \*checks calendar\* today (2024-06-11).
+> adding the `hostname=` kernel parameter
 
-Edit: see https://www.electronjs.org/docs/latest/tutorial/electron-timelines#timeline
+as that's more standard and picked up even earlier in the boot process. Unless you're running an old kernel though. ([<5.19?](https://www.phoronix.com/news/Linux-Kernel-Hostname-Set))
+We could just set both.

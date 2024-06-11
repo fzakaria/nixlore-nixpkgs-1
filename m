@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
-Date: Tue, 11 Jun 2024 13:00:43 +0000
-Message-ID: <319008.c2160708122@nixpkgs.nixlore.dev>
-In-Reply-To: <319008@nixpkgs.nixlore.dev>
-References: <319008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Tue, 11 Jun 2024 13:00:58 +0000
+Message-ID: <319053.r2110396751@nixpkgs.nixlore.dev>
+In-Reply-To: <319053@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#issuecomment-2160708122
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#pullrequestreview-2110396751
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319008` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- mistral-rs
+I think it should be moved under `pkgs/development/python-modules`. This is not an application, this is a module.

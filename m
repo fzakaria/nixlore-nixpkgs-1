@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waylyrics: 0.3.10 -> 0.3.11
-Date: Tue, 11 Jun 2024 06:36:14 +0000
-Message-ID: <319003.patch.63ac8f591505@nixpkgs.nixlore.dev>
-In-Reply-To: <319003@nixpkgs.nixlore.dev>
-References: <319003@nixpkgs.nixlore.dev>
+Subject: Re: php-pdlib-1.1.0/lib/php/extensions/pdlib.so: undefined symbol: cblas_strsm when nextcloud-occ is used
+Date: Tue, 11 Jun 2024 06:38:56 +0000
+Message-ID: <318913.c2159911500@nixpkgs.nixlore.dev>
+In-Reply-To: <318913@nixpkgs.nixlore.dev>
+References: <318913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319003/commits/63ac8f5915054fba2f7aaaa31112604fefa15e94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2159911500
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/waylyrics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've been debugging this... but I don't think the issue comes from Nix.
 
-diff --git a/pkgs/applications/audio/waylyrics/default.nix b/pkgs/applications/audio/waylyrics/default.nix
-index 2fb67fdda38b..15cec6faa8a7 100644
---- a/pkgs/applications/audio/waylyrics/default.nix
-+++ b/pkgs/applications/audio/waylyrics/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "waylyrics";
--  version = "0.3.10";
-+  version = "0.3.11";
- 
-   src = fetchFromGitHub {
-     owner = "waylyrics";
-     repo = "waylyrics";
-     rev = "v${version}";
--    hash = "sha256-JqCnVkqua/qOZjE+XKj3PyrGwqk7IToYOhLN78fKdq0=";
-+    hash = "sha256-8jmB6kJUNHTT0w/1ADgjoMAP1zNpohsPl9FIGoh8UG4=";
-   };
- 
--  cargoHash = "sha256-fVwY+lkfg/O1sPM0C7NOdb8/pln96vBcmCAWh0pEPHI=";
-+  cargoHash = "sha256-hH9EQAH1uSD6uRUxKv7O3ewZsijrbCSWWY7EmC0Z7tI=";
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
-   buildInputs = [ openssl dbus ];
+```
+❯ nix build --expr '(builtins.getFlake "/home/pol/Code/NixOS/nixpkgs").legacyPackages.${builtins.currentSystem}.php83.extensions.pdlib' --impure -L
+❯ ll
+.rw-r--r--  37k pol 11 jun 08:10 CONTRIBUTING.md
+.rw-r--r-- 1,1k pol 11 jun 08:06 COPYING
+.rw-r--r--  971 pol 12 mar 10:38 default.nix
+drwxr-xr-x    - pol 11 jun 08:10 doc
+.rw-r--r-- 4,6k pol 11 jun 08:10 flake.nix
+drwxr-xr-x    - pol 11 jun 08:10 lib
+drwxr-xr-x    - pol 11 jun 08:10 maintainers
+drwxr-xr-x    - pol 11 jun 08:10 nixos
+drwxr-xr-x    - pol 11 jun 08:10 pkgs
+.rw-r--r-- 5,3k pol 11 jun 08:06 README.md
+lrwxrwxrwx    - pol 11 jun 08:36 result -> /nix/store/kql6nif5wycy7p73flw2ziy1c21bw227-php-pdlib-1.1.0
+❯ ldd ./result/lib/php/extensions/pdlib.so 
+        linux-vdso.so.1 (0x00007f5ab2908000)
+        libstdc++.so.6 => /nix/store/xvzz97yk73hw03v5dhhz3j47ggwf1yq1-gcc-13.2.0-lib/lib/../lib64/libstdc++.so.6 (0x00007f5ab2400000)
+        libm.so.6 => /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/libm.so.6 (0x00007f5ab2663000)
+        libc.so.6 => /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/libc.so.6 (0x00007f5ab2213000)
+        libgcc_s.so.1 => /nix/store/xvzz97yk73hw03v5dhhz3j47ggwf1yq1-gcc-13.2.0-lib/lib/../lib64/libgcc_s.so.1 (0x00007f5ab21ee000)
+        /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib64/ld-linux-x86-64.so.2 (0x00007f5ab290a000)
+❯
+```

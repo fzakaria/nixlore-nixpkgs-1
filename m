@@ -1,149 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1
-Date: Tue, 11 Jun 2024 20:44:46 +0000
-Message-ID: <319131.patch.0c7a9deaddae@nixpkgs.nixlore.dev>
-In-Reply-To: <319131@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua-language-server: 3.9.2 -> 3.9.3
+Date: Tue, 11 Jun 2024 20:44:52 +0000
+Message-ID: <319132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131/commits/0c7a9deaddaec0758aa8177fe1b5a1b187c5ffa4
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319132
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland/info.json   | 10 ++++----
- pkgs/by-name/hy/hyprland/package.nix | 36 ++++++++++++++++++++++------
- pkgs/by-name/hy/hyprland/update.sh   |  0
- 3 files changed, 34 insertions(+), 12 deletions(-)
- mode change 100644 => 100755 pkgs/by-name/hy/hyprland/update.sh
+## Description of changes
 
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index 4f9a2cf5b829..ef4aabbe6b03 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "",
--  "commit_hash": "",
--  "commit_message": "",
--  "date": "",
--  "tag": ""
-+  "branch": "main",
-+  "commit_hash": "9e781040d9067c2711ec2e9f5b47b76ef70762b3",
-+  "commit_message": "props: bump version to 0.41.1",
-+  "date": "2024-06-13",
-+  "tag": "v0.41.1"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 467d12e83a69..ae3e38de9a6c 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -9,21 +9,29 @@
- , binutils
- , cairo
- , epoll-shim
-+, expat
-+, fribidi
- , git
- , hyprcursor
- , hyprland-protocols
- , hyprlang
-+, hyprutils
- , hyprwayland-scanner
- , jq
- , libGL
- , libdrm
-+, libdatrie
- , libexecinfo
- , libinput
-+, libselinux
-+, libsepol
-+, libthai
- , libuuid
- , libxkbcommon
- , mesa
- , pango
- , pciutils
-+, pcre2
- , pkgconf
- , python3
- , systemd
-@@ -56,19 +64,22 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + lib.optionalString debug "-debug";
--  version = "0.40.0-unstable-2024-05-05";
-+  version = "0.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = finalAttrs.pname;
-     fetchSubmodules = true;
--    rev = "f15513309b24790099d42974274eb23f66f7c985";
--    hash = "sha256-zKOfgXPTlRqCR+EME4qjN9rgAnC3viI5KWx10dhKszw=";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-hLnnNBWP1Qjs1I3fndMgp8rbWJruxdnGTq77A4Rv4R4=";
-   };
- 
-   postPatch = ''
-     # Fix hardcoded paths to /usr installation
-     sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-+
-+    # Remove extra @PREFIX@ to fix pkg-config paths
-+    sed -i "s#@PREFIX@/##g" hyprland.pc.in
-   '';
- 
-   # variables used by generateVersion.sh script, and shown in `hyprctl version`
-@@ -106,13 +117,20 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     cairo
-+    expat
-+    fribidi
-     git
--    hyprcursor
-+    hyprcursor.dev
-     hyprland-protocols
-     hyprlang
-+    hyprutils
-     libGL
-+    libdatrie
-     libdrm
-     libinput
-+    libselinux
-+    libsepol
-+    libthai
-     libuuid
-     libxkbcommon
-     mesa
-@@ -120,6 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wayland-protocols
-     pango
-     pciutils
-+    pcre2
-     tomlplusplus
-     # for subproject wlroots-hyprland
-     seatd
-@@ -162,11 +181,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = ./update.sh;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/hyprwm/Hyprland";
-     description = "Dynamic tiling Wayland compositor that doesn't sacrifice on its looks";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ wozeparrot fufexan ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-+      wozeparrot
-+      fufexan
-+    ];
-     mainProgram = "Hyprland";
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/by-name/hy/hyprland/update.sh b/pkgs/by-name/hy/hyprland/update.sh
-old mode 100644
-new mode 100755
+Release: https://github.com/LuaLS/lua-language-server/releases/tag/3.9.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319132
+base-commit: 7206ff121caabcba39bc53e35f70ef31ed256c3e

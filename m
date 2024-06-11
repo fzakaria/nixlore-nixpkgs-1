@@ -1,65 +1,54 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nrf-udev: init at 1.0.1
-Date: Tue, 11 Jun 2024 09:30:07 +0000
-Message-ID: <319026.patch.7f28d49b484e@nixpkgs.nixlore.dev>
-In-Reply-To: <319026@nixpkgs.nixlore.dev>
-References: <319026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] molbar: init at 1.1.1
+Date: Tue, 11 Jun 2024 09:33:22 +0000
+Message-ID: <319027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319026/commits/7f28d49b484e533a449c1901e67ace29ca125e07
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319027
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nr/nrf-udev/package.nix | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/nr/nrf-udev/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/nr/nrf-udev/package.nix b/pkgs/by-name/nr/nrf-udev/package.nix
-new file mode 100644
-index 000000000000..848199811c08
---- /dev/null
-+++ b/pkgs/by-name/nr/nrf-udev/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gitUpdater
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "nrf-udev";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "NordicSemiconductor";
-+    repo = "nrf-udev";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-bEIAsz9ZwX6RTzhv5/waFZ5a3KlnwX4kQs29+475zN0=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r nrf-udev_*/lib $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = with lib; {
-+    description = "Udev rules for nRF (Nordic Semiconductor) development kits";
-+    homepage = "https://github.com/NordicSemiconductor/nrf-udev";
-+    changelog = "https://github.com/NordicSemiconductor/nrf-udev/releases/tag/${finalAttrs.src.rev}";
-+    license = licenses.unfree;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ h7x4 ];
-+  };
-+})
+This PR adds MolBar, a code to generate unique identifiers for molecular structures for machine learning and databases, and its dependency dscribe, a machine learning descriptor generator for molecules.
+
+https://github.com/SINGROUP/dscribe
+https://git.rwth-aachen.de/bannwarthlab/molbar
+
+The pytest checkphases require the C++ and Fortran libraries to be already installed. I couldn't convince pytest to find them in the checkPhase.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319027
+base-commit: c570c7fcf6190b955084c49bf8228076bfa0db31

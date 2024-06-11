@@ -1,19 +1,17 @@
-From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinzel: init at 0-unstable-2020-07-22
-Date: Tue, 11 Jun 2024 05:47:15 +0000
-Message-ID: <318987.patch.71efc8305f18@nixpkgs.nixlore.dev>
-In-Reply-To: <318987@nixpkgs.nixlore.dev>
-References: <318987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-workspaces: 0.3.1 -> 0.3.2
+Date: Tue, 11 Jun 2024 05:52:24 +0000
+Message-ID: <318955.r2109385560@nixpkgs.nixlore.dev>
+In-Reply-To: <318955@nixpkgs.nixlore.dev>
+References: <318955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318987/commits/71efc8305f187436814f6c7f6602f80d887605b8
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318955#pullrequestreview-2109385560
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 41568 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/71efc8305f187436814f6c7f6602f80d887605b8.patch
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

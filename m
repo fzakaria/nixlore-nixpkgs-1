@@ -1,86 +1,53 @@
-From: "Pankaj Raghav" <p.raghav@samsung.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: use linuxPackages_custom instead of linuxManualConfig
-Date: Tue, 11 Jun 2024 11:56:01 +0000
-Message-ID: <319046.patch.62a3ef3e6f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <319046@nixpkgs.nixlore.dev>
-References: <319046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mesa: split out the Darwin build into a separate expression
+Date: Tue, 11 Jun 2024 11:57:23 +0000
+Message-ID: <319047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319046/commits/62a3ef3e6f8c0e0c9e0c71dd1ae205626bc74394
-X-GitHub-Login: Panky-codes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319047
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linuxManualConfig involves more boilerplate to change the kernel. Use
-the wrapper linuxPackages_custom which is wrapper that takes an
-attribute sets and calls linuxManualConfig approrpriately.
+The way we build Mesa for Linux (and potentially others) is very, very different from the way we build Mesa on Darwin. In short, on Linux we generally want to build as much of it as possible, while on Darwin we want to build just enough of it to get GLX for legacy X applications.
 
-This is much easier for beginners to use instead of linuxManualConfig
-helper.
+So, split out the Darwin build into its own expression entirely, and give it just enough inputs and just enough feature flags to actually do the one thing we want it to do, and nothing else.
 
-Point to linuxManualConfig for further customizations.
+Then use the newly gained flexibility to remove most of the platform conditionals from the Linux expression.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- doc/packages/linux.section.md | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
-index 4c3b2a3b132a..90d14772134b 100644
---- a/doc/packages/linux.section.md
-+++ b/doc/packages/linux.section.md
-@@ -40,31 +40,29 @@ pkgs.linux_latest.override {
- ## Manual kernel configuration {#sec-manual-kernel-configuration}
- 
- Sometimes it may not be desirable to use kernels built with `pkgs.buildLinux`, especially if most of the common configuration has to be altered or disabled to achieve a kernel as expected by the target use case.
--An example of this is building a kernel for use in a VM or micro VM. You can use `pkgs.linuxManualConfig` in these cases. It requires the `src`, `version`, and `configfile` attributes to be specified.
-+An example of this is building a kernel for use in a VM or micro VM. You can use `pkgs.linuxPackages_custom` in these cases. It requires the `src`, `version`, and `configfile` attributes to be specified.
- 
- :::{.example #ex-using-linux-manual-config}
- 
--# Using `pkgs.linuxManualConfig` with a specific source, version, and config file
-+# Using `pkgs.linuxPackages_custom` with a specific source, version, and config file
- 
- ```nix
--{ pkgs, ... }: {
-+{ pkgs, ... }:
-+pkgs.linuxPackages_custom {
-   version = "6.1.55";
-   src = pkgs.fetchurl {
-     url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${version}.tar.xz";
-     hash = "sha256:1h0mzx52q9pvdv7rhnvb8g68i7bnlc9rf8gy9qn4alsxq4g28zm8";
-   };
-   configfile = ./path_to_config_file;
--  linux = pkgs.linuxManualConfig {
--    inherit version src configfile;
--    allowImportFromDerivation = true;
--  };
- }
- ```
- 
- If necessary, the version string can be slightly modified to explicitly mark it as a custom version. If you do so, ensure the `modDirVersion` attribute matches the source's version, otherwise the build will fail.
- 
- ```nix
--{ pkgs, ... }: {
-+{ pkgs, ... }:
-+pkgs.linuxPackages_custom {
-   version = "6.1.55-custom";
-   modDirVersion = "6.1.55";
-   src = pkgs.fetchurl {
-@@ -72,16 +70,12 @@ If necessary, the version string can be slightly modified to explicitly mark it
-     hash = "sha256:1h0mzx52q9pvdv7rhnvb8g68i7bnlc9rf8gy9qn4alsxq4g28zm8";
-   };
-   configfile = ./path_to_config_file;
--  linux = pkgs.linuxManualConfig {
--    inherit version modDirVersion src configfile;
--    allowImportFromDerivation = true;
--  };
- }
- ```
- 
- :::
- 
--Additional attributes can be used with `linuxManualConfig` for further customisation. You're encouraged to read [the `pkgs.linuxManualConfig` source code](https://github.com/NixOS/nixpkgs/blob/d77bda728d5041c1294a68fb25c79e2d161f62b9/pkgs/os-specific/linux/kernel/manual-config.nix) to understand how to use them.
-+Additional attributes can be used with `linuxManualConfig` for further customisation instead of `linuxPackages_custom`. You're encouraged to read [the `pkgs.linuxManualConfig` source code](https://github.com/NixOS/nixpkgs/blob/d77bda728d5041c1294a68fb25c79e2d161f62b9/pkgs/os-specific/linux/kernel/manual-config.nix) to understand how to use them.
- 
- To edit the `.config` file for Linux X.Y from within Nix, proceed as follows:
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319047
+base-commit: b00f262516fa3c491fb8d43cf98117f1d38fdd14

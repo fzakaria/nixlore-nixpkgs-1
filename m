@@ -1,15 +1,20 @@
-From: "asandikci" <asandikci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq crash when copying blocks
-Date: Fri, 07 Jun 2024 06:53:07 +0000
-Message-ID: <282430.c2154206909@nixpkgs.nixlore.dev>
-In-Reply-To: <282430@nixpkgs.nixlore.dev>
-References: <282430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: add dependency dbus-next
+Date: Tue, 11 Jun 2024 08:47:10 +0000
+Message-ID: <282511.c2160147487@nixpkgs.nixlore.dev>
+In-Reply-To: <282511@nixpkgs.nixlore.dev>
+References: <282511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282430#issuecomment-2154206909
-X-GitHub-Login: asandikci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282511#issuecomment-2160147487
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce with NixOS 24.05 + Wayland + KDE Plasma 6 + Logseq 0.10.9
+Result of `nixpkgs-review pr 282511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- thonny
+- thonny.dist

@@ -1,15 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.2.0 -> 18.3.0
-Date: Tue, 11 Jun 2024 12:56:08 +0000
-Message-ID: <319039.r2110384484@nixpkgs.nixlore.dev>
-In-Reply-To: <319039@nixpkgs.nixlore.dev>
-References: <319039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
+Date: Tue, 11 Jun 2024 12:56:12 +0000
+Message-ID: <319008.c2160698680@nixpkgs.nixlore.dev>
+In-Reply-To: <319008@nixpkgs.nixlore.dev>
+References: <319008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319039#pullrequestreview-2110384484
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#issuecomment-2160698680
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this might need `protoc` now.
+Result of `nixpkgs-review pr 319008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- mistral-rs

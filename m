@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
-Date: Tue, 11 Jun 2024 11:52:33 +0000
-Message-ID: <311433.c2160568810@nixpkgs.nixlore.dev>
-In-Reply-To: <311433@nixpkgs.nixlore.dev>
-References: <311433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/localsend: init
+Date: Tue, 11 Jun 2024 14:50:08 +0000
+Message-ID: <311189.rc1635029411@nixpkgs.nixlore.dev>
+In-Reply-To: <311189.patch.e69e59cbced2@nixpkgs.nixlore.dev>
+References: <311189@nixpkgs.nixlore.dev> <311189.patch.e69e59cbced2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#issuecomment-2160568810
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#discussion_r1635029411
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #319045
+> diff --git a/nixos/modules/programs/localsend.nix b/nixos/modules/programs/localsend.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  firewallPort = 53317;
+> +in {
+> +  options.programs.localsend = {
+> +    enable = mkEnableOption "localsend, an open source cross-platform alternative to AirDrop";
+> +
+> +    openFirewall = mkOption {
+> +      description = ''
+> +        Whether to open the firewall port ${builtins.toString firewallPort} for receiving files.
+
+```suggestion
+        Whether to open the firewall port ${toString firewallPort} for receiving files.
+```

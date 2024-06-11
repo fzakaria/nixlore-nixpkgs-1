@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Tue, 11 Jun 2024 01:58:46 +0000
-Message-ID: <317772.merged.1718071126@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 01:59:14 +0000
+Message-ID: <317772.c2159625093@nixpkgs.nixlore.dev>
 In-Reply-To: <317772@nixpkgs.nixlore.dev>
 References: <317772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#issuecomment-2159625093
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0feb1b84c07f00e6f2757b77658720070aac22f.
+Successfully created backport PR for `release-24.05`:
+- #318942

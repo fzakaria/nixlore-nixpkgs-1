@@ -1,15 +1,19 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/acme: check consistent account hash for legacy settings as well
-Date: Tue, 11 Jun 2024 21:13:18 +0000
-Message-ID: <318818.c2161607921@nixpkgs.nixlore.dev>
-In-Reply-To: <318818@nixpkgs.nixlore.dev>
-References: <318818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: use linuxPackages_custom instead of linuxManualConfig
+Date: Tue, 11 Jun 2024 21:21:52 +0000
+Message-ID: <319046.r2111475601@nixpkgs.nixlore.dev>
+In-Reply-To: <319046@nixpkgs.nixlore.dev>
+References: <319046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318818#issuecomment-2161607921
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319046#pullrequestreview-2111475601
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test acme
+Approved.
+
+Nice, thanks!
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

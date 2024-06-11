@@ -1,66 +1,49 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_cargo-bolero:_0.9.0_=E2=86=92_0.11.2?=
-Date: Tue, 11 Jun 2024 13:14:50 +0000
-Message-ID: <319064.patch.71efa22e55c6@nixpkgs.nixlore.dev>
-In-Reply-To: <319064@nixpkgs.nixlore.dev>
-References: <319064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosmic-files: unstable-2024-02-28 -> 0-unstable-2024-06-10
+Date: Tue, 11 Jun 2024 13:20:28 +0000
+Message-ID: <319065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319064/commits/71efa22e55c6fa00eace7c89e51fff0e977824b7
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319065
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to newly introduced `random` engine, it is possible to use it
-on rustc from Nixpkgs with `--sanitizer NONE --engine random`.
-Other engines do not work because of https://www.github.com/camshaft/bolero/issues/79.
-Honggfuzz is still disabled by default, and it got broken by binutils bump anyway
-https://www.github.com/camshaft/bolero/issues/233.
+## Description of changes
 
-- 0.10.0:
-  https://github.com/camshaft/bolero/compare/v0.9.0...36d41b8fea358b30afbc63f2c189ca608470c1fb
-- 0.11.0:
-  https://github.com/camshaft/bolero/compare/36d41b8fea358b30afbc63f2c189ca608470c1fb...be95281871ef6ba4bc95f10947af554dfe1aa1a4
-- 0.11.1:
-  https://www.github.com/camshaft/bolero/pull/230
-  https://github.com/camshaft/bolero/compare/be95281871ef6ba4bc95f10947af554dfe1aa1a4...004acbf825a14c02e70da9811ce99e5514d68c4f
-- 0.11.2:
-  https://github.com/camshaft/bolero/compare/004acbf825a14c02e70da9811ce99e5514d68c4f...b2f578f843714824b51e814e0dcecb71766ca314
+## Things done
 
-Also add update script.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-bolero/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-bolero/default.nix b/pkgs/development/tools/rust/cargo-bolero/default.nix
-index c242732b237b..550ced495ef2 100644
---- a/pkgs/development/tools/rust/cargo-bolero/default.nix
-+++ b/pkgs/development/tools/rust/cargo-bolero/default.nix
-@@ -1,18 +1,22 @@
--{ lib, rustPlatform, fetchCrate, libbfd, libopcodes, libunwind }:
-+{ lib, rustPlatform, fetchCrate, libbfd, libopcodes, libunwind, nix-update-script }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-bolero";
--  version = "0.9.0";
-+  version = "0.11.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-BuqbM55P/st+4XUSCwrqILUUCfwvSlxhKQFO+IZLa8U=";
-+    sha256 = "sha256-Xcu91CbIDBLSojWQJjvdFWJiqjMteAxF105lemCAipk=";
-   };
- 
--  cargoSha256 = "sha256-+TxMOKoId13meXqmr1QjDZMNqBnPEDQF1VSPheq8Ji0=";
-+  cargoSha256 = "sha256-QLtf42Il+XHWeaUdh8jNNWU1sXaVe82sYOKiHLoXw2M=";
- 
-   buildInputs = [ libbfd libopcodes libunwind ];
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = with lib; {
-     description = "Fuzzing and property testing front-end framework for Rust";
-     mainProgram = "cargo-bolero";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+Addresses issue: https://github.com/NixOS/nixpkgs/issues/317752
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319065
+base-commit: 22813ec765ae35fb174f78decdbb62429e0ab8dc

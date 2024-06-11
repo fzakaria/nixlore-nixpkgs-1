@@ -1,49 +1,109 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich-cli: 2.0.6 -> 2.2.4
-Date: Tue, 11 Jun 2024 21:52:56 +0000
-Message-ID: <319148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immich-cli: 2.0.6 -> 2.2.4
+Date: Tue, 11 Jun 2024 21:52:57 +0000
+Message-ID: <319148.patch.a8c07e63b496@nixpkgs.nixlore.dev>
+In-Reply-To: <319148@nixpkgs.nixlore.dev>
+References: <319148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319148/commits/a8c07e63b496e72ef23ac128409f70fdd43f92c7
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updates immich-cli to 2.2.4.
-An extra step was added to build the SDK, which is required in the newer release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/immich-cli/default.nix | 71 ++++++++++++++++++++------
+ 1 file changed, 55 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319148
-base-commit: 9ac814f96ac41463c3d0507bc0d8c54d43564303
+diff --git a/pkgs/tools/misc/immich-cli/default.nix b/pkgs/tools/misc/immich-cli/default.nix
+index 82d8e96ec798..21d0600d92b1 100644
+--- a/pkgs/tools/misc/immich-cli/default.nix
++++ b/pkgs/tools/misc/immich-cli/default.nix
+@@ -1,31 +1,70 @@
+ { lib
+ , buildNpmPackage
+ , fetchFromGitHub
++, testers
+ }:
+ 
+-buildNpmPackage {
+-  pname = "immich-cli";
+-  version = "2.0.6";
+-
++let
++  version = "2.2.4";
+   src = fetchFromGitHub {
+     owner = "immich-app";
+     repo = "immich";
+     # Using a fixed commit until upstream has release tags for cli.
+-    rev = "014adf175ad50a61f92804666940e267ab329064";
+-    hash = "sha256-MK3Watq5/Zp+rymCIfWxAXSgBPDE13g23uDnW7A5x9g=";
++    rev = "8c2195c8205156f6e3168cc52fa34db334568ea9";
++    hash = "sha256-Tseu6aIrYU4Af/jWDi2wDtP77n/aogp7Qkn9mosMaes=";
+   };
+-
+-  npmDepsHash = "sha256-ssxOXKE1t/bSb972w/cBeK61IrqPLmx9ODMn6D+2Ezw=";
+-
+-  postPatch = ''
+-    cd cli
+-  '';
+-
+-  meta = {
++  meta' = {
+     description = "CLI utilities for Immich to help upload images and videos";
+     homepage = "https://github.com/immich-app/immich";
+     license = lib.licenses.mit;
+-    mainProgram = "immich";
+     maintainers = with lib.maintainers; [ felschr pineapplehunter ];
++    mainProgram = "immich";
++  };
++
++  open-api-typescript-sdk = buildNpmPackage {
++    pname = "immich-cli-openapi-typescript-sdk";
++    inherit src version;
++
++    npmDepsHash = "sha256-WhNdFaFBwb6ehEQgbNJGdzPb3FdJk1Nefi8DcJfY9Wc=";
++
++    postPatch = ''
++      cd open-api/typescript-sdk
++    '';
++    meta = {
++      # using inherit for `builtin.unsafeGetAttrPos` to work correctly
++      inherit (meta')
++        description
++        homepage
++        license
++        maintainers;
++    };
++  };
++
++  immich-cli = buildNpmPackage {
++    pname = "immich-cli";
++    inherit src version;
++
++    npmDepsHash = "sha256-aSTN+I8B/aLT2ItGoyZTlbdn1VCK0ZmOb1QG7ZQuz+Q=";
++
++    postPatch = ''
++      ln -sv ${open-api-typescript-sdk}/lib/node_modules/@immich/sdk/{build,node_modules} open-api/typescript-sdk
++      cd cli
++    '';
++
++    passthru = {
++      inherit open-api-typescript-sdk;
++      tests.version = testers.testVersion { package = immich-cli; };
++    };
++
++    meta = {
++      # using inherit for `builtin.unsafeGetAttrPos` to work correctly
++      inherit (meta')
++        description
++        homepage
++        license
++        maintainers
++        mainProgram;
++    };
+   };
+-}
++in
++immich-cli

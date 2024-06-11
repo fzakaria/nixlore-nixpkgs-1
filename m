@@ -1,53 +1,65 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unl0kr: 2.0.0 -> 3.2.0
-Date: Tue, 11 Jun 2024 20:04:29 +0000
-Message-ID: <319126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unl0kr: 2.0.0 -> 3.2.0
+Date: Tue, 11 Jun 2024 20:04:30 +0000
+Message-ID: <319126.patch.9eabc0322f36@nixpkgs.nixlore.dev>
+In-Reply-To: <319126@nixpkgs.nixlore.dev>
+References: <319126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319126/commits/9eabc0322f36a217ae3cd2995625f9b4a5f023df
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- changelogs: <https://gitlab.com/postmarketOS/buffybox/-/releases>
-  - new themes
-  - UI fixes for the shutdown button
-  - update vendored lvgl to 2023-06-03
-- unl0kr has been moved to the buffybox umbrella project, [as announced in the old repo](https://gitlab.com/cherrypicker/unl0kr/-/commit/323629cfec302559b9c080a5a2c2eb0565fe7534)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux  (and `pkgCross.aarch64-multiplatform`, `pkgsCross.armv7l-hf-multiplatform`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/unl0kr/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319126
-base-commit: 77acdb554fe2b5f124afec9a8af9695fbc3c0340
+diff --git a/pkgs/by-name/un/unl0kr/package.nix b/pkgs/by-name/un/unl0kr/package.nix
+index 4f3589bd5973..3cda68f5819e 100644
+--- a/pkgs/by-name/un/unl0kr/package.nix
++++ b/pkgs/by-name/un/unl0kr/package.nix
+@@ -14,17 +14,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unl0kr";
+-  version = "2.0.0";
++  version = "3.2.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.com";
+-    owner = "cherrypicker";
+-    repo = "unl0kr";
++    owner = "postmarketOS";
++    repo = "buffybox";
+     rev = finalAttrs.version;
+-    fetchSubmodules = true;
+-    hash = "sha256-KPP4Ol1GCAWqdQYlNtKQD/jx8A/xuHdvKjcocPMqWa0=";
++    fetchSubmodules = true;  # to use its vendored lvgl
++    hash = "sha256-nZX7mSY9IBIhVNmOD6mXI1IF2TgyKLc00a8ADAvVLB0=";
+   };
+ 
++  sourceRoot = "source/unl0kr";
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -43,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libxkbcommon
+   ];
+ 
++  strictDeps = false;  # upstream incorrectly specifies `scdoc` as a runtime dependency
++
+   passthru = {
+     tests.unl0kr = nixosTests.systemd-initrd-luks-unl0kr;
+   };
+@@ -50,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Framebuffer-based disk unlocker for the initramfs based on LVGL";
+     mainProgram = "unl0kr";
+-    homepage = "https://gitlab.com/cherrypicker/unl0kr";
++    homepage = "https://gitlab.com/postmarketOS/buffybox";
+     license = licenses.gpl3Plus;
+     maintainers = [];
+     platforms = platforms.linux;

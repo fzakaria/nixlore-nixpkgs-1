@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newman: 6.1.2 -> 6.1.3
-Date: Tue, 11 Jun 2024 20:50:59 +0000
-Message-ID: <318958.r2111434427@nixpkgs.nixlore.dev>
-In-Reply-To: <318958@nixpkgs.nixlore.dev>
-References: <318958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] qq: 3.2.8 -> 3.2.9
+Date: Tue, 11 Jun 2024 20:51:02 +0000
+Message-ID: <318915.c2161582323@nixpkgs.nixlore.dev>
+In-Reply-To: <318915@nixpkgs.nixlore.dev>
+References: <318915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318958#pullrequestreview-2111434427
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318915#issuecomment-2161582323
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 318915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+  1 package built:
+
+- qq

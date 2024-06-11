@@ -1,25 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
-Date: Tue, 11 Jun 2024 06:49:33 +0000
-Message-ID: <315909.rc1634292210@nixpkgs.nixlore.dev>
-In-Reply-To: <315909.patch.ff28f01f77ad@nixpkgs.nixlore.dev>
-References: <315909@nixpkgs.nixlore.dev> <315909.patch.ff28f01f77ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescm: Fix self-inclusive src
+Date: Tue, 11 Jun 2024 08:28:55 +0000
+Message-ID: <315679.c2160109870@nixpkgs.nixlore.dev>
+In-Reply-To: <315679@nixpkgs.nixlore.dev>
+References: <315679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#discussion_r1634292210
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315679#issuecomment-2160109870
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -365,7 +365,7 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
->    _Default value:_ `{}`.
->  
->  `passthru` (Attribute Set; _optional_)
-> -: Specifies any extra [passthru](#var-stdenv-passthru) attributes for the derivation returned by `fetchurl`.
-> +: Specifies any extra [passthru](#chap-passthru) attributes for the derivation returned by `fetchurl`.
-
-```suggestion
-: Specifies any extra [`passthru`](#chap-passthru) attributes for the derivation returned by `fetchurl`.
-```
+@pbsds prevents accidentally committing node_modules when doing a update on the lockfile

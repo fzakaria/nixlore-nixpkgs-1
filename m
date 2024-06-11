@@ -1,15 +1,31 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subs2cia: init at 0.4.2
-Date: Tue, 11 Jun 2024 21:01:15 +0000
-Message-ID: <263958.c2161594835@nixpkgs.nixlore.dev>
-In-Reply-To: <263958@nixpkgs.nixlore.dev>
-References: <263958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpd: init at R117-15572.B
+Date: Tue, 11 Jun 2024 21:05:54 +0000
+Message-ID: <263902.rc1635481171@nixpkgs.nixlore.dev>
+In-Reply-To: <263902.patch.ccc9c2732870@nixpkgs.nixlore.dev>
+References: <263902@nixpkgs.nixlore.dev> <263902.patch.ccc9c2732870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263958#issuecomment-2161594835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263902#discussion_r1635481171
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you use pythonImportsCheck and swap the order for the two commits? You most likely will have to migrate to by-name as well due to the new CI checks
+> diff --git a/pkgs/by-name/vp/vpd/package.nix b/pkgs/by-name/vp/vpd/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, libuuid
+> +, makeWrapper
+> +, flashrom
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "vpd";
+> +  version = "R117-15572.B";
+
+```suggestion
+  version = "127-15917.B";
+```
+
+a bump, we strip the `R`, otherwise `lib.getVersion vpd.name` will misbehave

@@ -1,82 +1,49 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs-lib test `pkgs/top-level/release-attrpaths-superset.nix` infinite recurses on eval-system=aarch64-darwin
-Date: Tue, 11 Jun 2024 21:52:36 +0000
-Message-ID: <319147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich-cli: 2.0.6 -> 2.2.4
+Date: Tue, 11 Jun 2024 21:52:56 +0000
+Message-ID: <319148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319147
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319148
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Updates immich-cli to 2.2.4.
+An extra step was added to build the SDK, which is required in the newer release.
 
-We found (because it broke our build in Lix) that the following nixpkgs lib test is broken. It is run through some derivation in the test suite somewhere; finding that is an exercise to the reader, but it is included underneath `lib/tests/release.nix` somewhere.
+## Things done
 
-Run the following on any platform; it has been observed with this command on aarch64-darwin and x86_64-linux:
-
-```
-nix-instantiate --eval --system aarch64-darwin --strict --json pkgs/top-level/release-attrpaths-superset.nix -A names
-```
-
-Then you will get an infinite output deepening like the following:
-
-```
-trace: warning: tryEval failed at: freshBootstrapTools.test-pkgs.__splicedPackages.__splicedPackages.__splicedPackages.__splicedPackages.AAAAAASomeThingsFailToEvaluate
-trace: warning: tryEval failed at: freshBootstrapTools.test-pkgs.__splicedPackages.__splicedPackages.__splicedPackages.__splicedPackages.__splicedPackages.AAAAAASomeThingsFailToEvaluate
-```
-
-Eventually it will segfault or otherwise exceed the recursion limit.
-
-We checked that this reproduces on Lix `main`, Nix 2.18, and Nix 2.22, so it is not a Nix implementation bug for any reasonable value of "nix implementation".
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run the above command from a checkout of nixpkgs.
-2. ???
-3. Stack overflow!
-
-We don't think this is a regression from https://github.com/NixOS/nixpkgs/pull/317772, but instead, that broken stuff was exposed as broken by actually running it on other platforms than x86_64-linux.
-
-### Expected behavior
-
-Evaluate as normal as is the case for other values of `system`.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-Not really a maintainers list as I don't see one, but people who touched the file or the infra recently:
-
-@infinisil 
-@RossComputerGuy 
-@Gabriella439 
-@Ericson2314 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Note that this is *not* a Lix bug.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.23-1-lts, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0-lixpre20240611-8a3d063`
- - channels(jade): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/319147
+GitHub: https://github.com/NixOS/nixpkgs/pull/319148
+base-commit: 9ac814f96ac41463c3d0507bc0d8c54d43564303

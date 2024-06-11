@@ -1,53 +1,33 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] flake.nix: make checks friendly for non-x86_64-linux systems
-Date: Tue, 11 Jun 2024 01:59:17 +0000
-Message-ID: <318942.patch.b4c4caeb7d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lib/tests/release.nix: fix pkgs.lib error by passing lib
+Date: Tue, 11 Jun 2024 01:59:18 +0000
+Message-ID: <318942.patch.e4df0129a73d@nixpkgs.nixlore.dev>
 In-Reply-To: <318942@nixpkgs.nixlore.dev>
 References: <318942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318942/commits/b4c4caeb7d17ec7418fbf870844e867a9766c3bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318942/commits/e4df0129a73d91eca342c7313194654196f4c6aa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ebed2c8ea6d93b9279b835a20b604c58394f1de)
-
-Without the slightly backwards incompatible changes,
-see https://github.com/NixOS/nixpkgs/pull/317772#discussion_r1632475729
+(cherry picked from commit 8bb66a4929ed907ac592a70cf0d123c1bef11f5d)
 ---
- flake.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ lib/tests/release.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/flake.nix b/flake.nix
-index 90d249647896..43c9f00dea30 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -44,13 +44,14 @@
-           );
-       });
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index ea6263ebf014..084fbd94d34c 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -25,8 +25,7 @@ in
+       #   https://github.com/NixOS/nixpkgs/issues/272591
+       #
+       [(import ../../pkgs/test/release {
+-        inherit pkgs;
+-        pkgs-path = pkgs.path;
++        inherit pkgs lib nix;
+       })]
+     ;
  
--      checks.x86_64-linux = {
--        tarball = jobs.x86_64-linux.tarball;
-+      checks = forAllSystems (system: {
-+        tarball = jobs.${system}.tarball;
-+      } // lib.optionalAttrs (self.legacyPackages.${system}.stdenv.isLinux) {
-         # Test that ensures that the nixosSystem function can accept a lib argument
-         # Note: prefer not to extend or modify `lib`, especially if you want to share reusable modules
-         #       alternatives include: `import` a file, or put a custom library in an option or in `_module.args.<libname>`
-         nixosSystemAcceptsLib = (self.lib.nixosSystem {
--          pkgs = self.legacyPackages.x86_64-linux;
-+          pkgs = self.legacyPackages.${system};
-           lib = self.lib.extend (final: prev: {
-             ifThisFunctionIsMissingTheTestFails = final.id;
-           });
-@@ -66,7 +67,7 @@
-             })
-           ];
-         }).config.system.build.toplevel;
--      };
-+      });
- 
-       htmlDocs = {
-         nixpkgsManual = jobs.x86_64-linux.manual;

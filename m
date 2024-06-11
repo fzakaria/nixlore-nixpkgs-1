@@ -1,50 +1,109 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] ffado: reformat and fixup installation locations
-Date: Tue, 11 Jun 2024 06:34:16 +0000
-Message-ID: <318999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffado: Format expression
+Date: Tue, 11 Jun 2024 06:34:17 +0000
+Message-ID: <318999.patch.16f2eaa1588c@nixpkgs.nixlore.dev>
+In-Reply-To: <318999@nixpkgs.nixlore.dev>
+References: <318999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318999/commits/16f2eaa1588cdcb201ff6b8f4b85dedac58cf0ca
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Split of unrelated changes from https://github.com/NixOS/nixpkgs/pull/306407
-This makes it easier for those that need to cherry-pick fixes and also makes review easier.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/ffado/default.nix | 61 ++++++++++++++----------
+ 1 file changed, 37 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/318999
-base-commit: 7d7111ffdb3bf7f2cefa3ee1176ebf639c246f73
+diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
+index 1f7aa3abf0b6..f7549787f437 100644
+--- a/pkgs/os-specific/linux/ffado/default.nix
++++ b/pkgs/os-specific/linux/ffado/default.nix
+@@ -1,32 +1,44 @@
+-{ lib
+-, stdenv
+-, mkDerivation
+-, argp-standalone
+-, dbus
+-, dbus_cplusplus
+-, desktop-file-utils
+-, fetchurl
+-, fetchpatch
+-, glibmm
+-, libavc1394
+-, libconfig
+-, libiec61883
+-, libraw1394
+-, libxmlxx3
+-, pkg-config
+-, python3
+-, scons
+-, which
+-, wrapQtAppsHook
++{
++  lib,
++  stdenv,
++  mkDerivation,
++  argp-standalone,
++  dbus,
++  dbus_cplusplus,
++  desktop-file-utils,
++  fetchurl,
++  fetchpatch,
++  glibmm,
++  libavc1394,
++  libconfig,
++  libiec61883,
++  libraw1394,
++  libxmlxx3,
++  pkg-config,
++  python3,
++  scons,
++  which,
++  wrapQtAppsHook,
+ }:
+ 
+ let
+-  python = python3.withPackages (pkgs: with pkgs; [ pyqt5 dbus-python ]);
++  python = python3.withPackages (
++    pkgs: with pkgs; [
++      pyqt5
++      dbus-python
++    ]
++  );
+ in
+ mkDerivation rec {
+   pname = "ffado";
+   version = "2.4.8";
+ 
++  outputs = [
++    "out"
++    "bin"
++    "dev"
++  ];
++
+   src = fetchurl {
+     url = "http://www.ffado.org/files/libffado-${version}.tgz";
+     hash = "sha256-0iFXYyGctOoHCdc232Ud80/wV81tiS7ItiS0uLKyq2Y=";
+@@ -49,8 +61,6 @@ mkDerivation rec {
+     })
+   ];
+ 
+-  outputs = [ "out" "bin" "dev" ];
+-
+   nativeBuildInputs = [
+     desktop-file-utils
+     scons
+@@ -114,7 +124,10 @@ mkDerivation rec {
+     homepage = "http://www.ffado.org";
+     description = "FireWire audio drivers";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ goibhniu michojel ];
++    maintainers = with maintainers; [
++      goibhniu
++      michojel
++    ];
+     platforms = platforms.linux;
+   };
+ }

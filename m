@@ -1,20 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trunk-ng: 0.17.11 -> 0.17.16
-Date: Sat, 01 Jun 2024 18:23:15 +0000
-Message-ID: <276488.c2143539826@nixpkgs.nixlore.dev>
-In-Reply-To: <276488@nixpkgs.nixlore.dev>
-References: <276488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phantomsocks: unstable-2023-04-05 -> unstable-2023-11-30
+Date: Tue, 11 Jun 2024 08:57:47 +0000
+Message-ID: <276498.merged.1718096267@nixpkgs.nixlore.dev>
+In-Reply-To: <276498@nixpkgs.nixlore.dev>
+References: <276498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276488#issuecomment-2143539826
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276498
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope `/tmp` is definitely case-sensitive…
-
-```sh
-% (cd /tmp; touch foo Foo; ls ?oo)
-Foo foo
-```
+Merged into master as 7560119c9de1cdf727cf72f36dabeff91abc3d29.

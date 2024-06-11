@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tbump: init at 6.11.0
-Date: Tue, 11 Jun 2024 21:02:22 +0000
-Message-ID: <318548.rc1635478121@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 21:02:42 +0000
+Message-ID: <318548.rc1635478411@nixpkgs.nixlore.dev>
 In-Reply-To: <318548.r2111446530@nixpkgs.nixlore.dev>
 References: <318548@nixpkgs.nixlore.dev> <318548.r2111446530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318548#discussion_r1635478121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318548#discussion_r1635478411
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/tbump/default.nix b/pkgs/development/tools/tbump/default.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +        --replace 'tomlkit = "^0.11"' 'tomlkit = ">=0.11"'
-> +  '';
-> +
-> +  nativeBuildInputs = [
 > +    poetry-core
 > +  ];
 > +
 > +  propagatedBuildInputs = [
+> +    docopt
+> +    schema
+> +    packaging
+> +    poetry-core
 
-```suggestion
-  dependencies = [
-```
+Is `poetry-core` required in here?

@@ -1,61 +1,47 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Multiple libXNVCtrl in system after update
-Date: Tue, 11 Jun 2024 23:47:42 +0000
-Message-ID: <319167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.babel: adopt; modernize
+Date: Tue, 11 Jun 2024 23:52:06 +0000
+Message-ID: <319168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319167
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319168
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Greetings.
+## Description of changes
 
-I'm currently using the Nvidia beta 555.52.04 driver.
-After an update, NixOS replaced `libXNVCtrl-555.52.04` with `libXNVCtrl-390.157` and `libXNVCtrl-550.90.07`. According to [this pull request](https://github.com/NixOS/nixpkgs/pull/318092), this library is not tied to the driver version. However, now I have two versions of the library in my system, whereas before I had only `libXNVCtrl-555.52.04`, which matched my Nvidia driver version.
+## Things done
 
-I would prefer to have only one version of the library, ideally matching the Nvidia driver version, to avoid any unexpected behavior. Is there something I should do on my end to achieve this?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be nvidia user.
-2. Update nix flake and rebuild.
-3. two `libXNVCtrl` appear.
-
-### Expected behavior
-Having one `libXNVCtrl` in system and matched with nvidia driver version if possible.
-
-### Screenshots
-![изображение](https://github.com/NixOS/nixpkgs/assets/132572320/d2c4c4bb-d477-4901-953c-766a4848f25f)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@aidalgol @kira-bruneau  @Kiskae
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-  nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.3-xanmod1, NixOS, 24.11 (Vicuña), 24.11.20240609.c7b821b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix Super) 2.22.0pre20240422_5ecd820`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/rljkm6h18fjvavm6l17jiil8glphc44f-source`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/319167
+GitHub: https://github.com/NixOS/nixpkgs/pull/319168
+base-commit: 098f041e2c57faf952a8dd13d22a76677f9019fd

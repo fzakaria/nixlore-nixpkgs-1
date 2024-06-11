@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/vaultwarden: update state directory name, harden systemd unit
-Date: Tue, 11 Jun 2024 09:10:51 +0000
-Message-ID: <318933.rc1634490967@nixpkgs.nixlore.dev>
-In-Reply-To: <318933.patch.be53df723666@nixpkgs.nixlore.dev>
-References: <318933@nixpkgs.nixlore.dev> <318933.patch.be53df723666@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 09:14:16 +0000
+Message-ID: <318933.rc1634496221@nixpkgs.nixlore.dev>
+In-Reply-To: <318933.rc1634490967@nixpkgs.nixlore.dev>
+References: <318933@nixpkgs.nixlore.dev> <318933.rc1634490967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318933#discussion_r1634490967
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318933#discussion_r1634496221
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          ProtectSystem = "strict";
 > -        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
 
-We need to keep this at least when the port is < 1024
+Why would anyone need it to bind it to a privileged port though? I don't think that is a reasonable use case.

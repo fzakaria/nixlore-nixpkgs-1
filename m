@@ -1,133 +1,83 @@
-From: "K900" <me@0upti.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mesa: add llvmpipeHook for software rendering setup
-Date: Tue, 11 Jun 2024 11:57:26 +0000
-Message-ID: <319047.patch.b0a82fe902ac@nixpkgs.nixlore.dev>
-In-Reply-To: <319047@nixpkgs.nixlore.dev>
-References: <319047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/nextcloud: add objectstore test, refactor testing structure
+Date: Tue, 11 Jun 2024 12:01:57 +0000
+Message-ID: <319048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319047/commits/b0a82fe902ac966c231389c5c42ad4271c28fb1e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319048
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix       |  6 +++---
- pkgs/by-name/op/openscad-unstable/package.nix    |  7 ++++---
- pkgs/development/libraries/mesa/darwin.nix       |  3 +++
- pkgs/development/libraries/mesa/default.nix      |  6 ++++++
- pkgs/development/libraries/mesa/llvmpipe-hook.sh | 14 ++++++++++++++
- pkgs/tools/graphics/vulkan-cts/default.nix       |  6 +++---
- 6 files changed, 33 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/libraries/mesa/llvmpipe-hook.sh
+## Description of changes
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index e54cae9e56a2..18d76788dadf 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -341,10 +341,10 @@ stdenv.mkDerivation (finalAttrs: {
-       };
- 
-     tests = {
--      render = runCommand "${finalAttrs.pname}-test" { } ''
-+      render = runCommand "${finalAttrs.pname}-test" {
-+        nativeBuildInputs = [ mesa.llvmpipeHook ];
-+      } ''
-         set -euo pipefail
--        export LIBGL_DRIVERS_PATH=${mesa.drivers}/lib/dri
--        export __EGL_VENDOR_LIBRARY_FILENAMES=${mesa.drivers}/share/glvnd/egl_vendor.d/50_mesa.json
-         cat <<'PYTHON' > scene-config.py
-         import bpy
-         bpy.context.scene.eevee.taa_render_samples = 32
-diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-index e7f5255e2880..09514490ebf9 100644
---- a/pkgs/by-name/op/openscad-unstable/package.nix
-+++ b/pkgs/by-name/op/openscad-unstable/package.nix
-@@ -152,10 +152,11 @@ clangStdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  nativeCheckInputs = [
-+    mesa.llvmpipeHook
-+  ];
-+
-   checkPhase = ''
--    # for running mesa llvmpipe
--    export LIBGL_DRIVERS_PATH=${mesa.drivers}/lib/dri
--    export __EGL_VENDOR_LIBRARY_FILENAMES=${mesa.drivers}/share/glvnd/egl_vendor.d/50_mesa.json
-     # some fontconfig issues cause pdf output to have wrong font
-     ctest -j$NIX_BUILD_CORES -E pdfexporttest.\*
-   '';
-diff --git a/pkgs/development/libraries/mesa/darwin.nix b/pkgs/development/libraries/mesa/darwin.nix
-index 33dc690cc21f..8d292939f047 100644
---- a/pkgs/development/libraries/mesa/darwin.nix
-+++ b/pkgs/development/libraries/mesa/darwin.nix
-@@ -53,4 +53,7 @@ in stdenv.mkDerivation {
-     (lib.mesonEnable "glvnd" false)
-     (lib.mesonEnable "shared-glapi" true)
-   ];
-+
-+  # Don't need this on Darwin.
-+  passthru.llvmpipeHook = null;
- }
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index bac07a928a49..54329fe550c4 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -92,6 +92,7 @@
-     "intel-nullhw"
-   ]
- , mesa
-+, makeSetupHook
- }:
- 
- # When updating this package, please verify at least these build (assuming x86_64-linux):
-@@ -394,5 +395,10 @@ in stdenv.mkDerivation {
-       '';
-       disallowedRequisites = [ llvmPackages.llvm mesa.drivers ];
-     };
-+
-+    llvmpipeHook = makeSetupHook {
-+      name = "llvmpipe-hook";
-+      substitutions.drivers = mesa.drivers;
-+    } ./llvmpipe-hook.sh;
-   };
- }
-diff --git a/pkgs/development/libraries/mesa/llvmpipe-hook.sh b/pkgs/development/libraries/mesa/llvmpipe-hook.sh
-new file mode 100644
-index 000000000000..6217182b15e8
---- /dev/null
-+++ b/pkgs/development/libraries/mesa/llvmpipe-hook.sh
-@@ -0,0 +1,14 @@
-+# shellcheck shell=bash
-+
-+# https://docs.mesa3d.org/envvars.html
-+export LIBGL_ALWAYS_SOFTWARE=true
-+export LIBGL_DRIVERS_PATH=@drivers@/lib/dri
-+
-+# https://github.com/NVIDIA/libglvnd/blob/master/src/EGL/icd_enumeration.md
-+export __EGL_VENDOR_LIBRARY_FILENAMES=@drivers@/share/glvnd/egl_vendor.d/50_mesa.json
-+
-+# https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderInterfaceArchitecture.md
-+# glob because the filenames contain an architecture suffix
-+# echo is needed to force-expand the glob
-+VK_DRIVER_FILES="$(echo @drivers@/share/vulkan/icd.d/lvp_icd.*.json)"
-+export VK_DRIVER_FILES
-diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
-index 633adf528651..5bc5daa5d81b 100644
---- a/pkgs/tools/graphics/vulkan-cts/default.nix
-+++ b/pkgs/tools/graphics/vulkan-cts/default.nix
-@@ -106,9 +106,9 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru.updateScript = ./update.sh;
--  passthru.tests.lavapipe = runCommand "vulkan-cts-tests-lavapipe" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
--    # Expand the wildcard to pick the existing architecture
--    export VK_ICD_FILENAMES=$(echo ${mesa.drivers}/share/vulkan/icd.d/lvp_icd.*.json)
-+  passthru.tests.lavapipe = runCommand "vulkan-cts-tests-lavapipe" {
-+    nativeBuildInputs = [ finalAttrs.finalPackage mesa.llvmpipeHook ];
-+  } ''
-     deqp-vk -n dEQP-VK.api.smoke.triangle
-     touch $out
-   '';
+Closes #288323
+
+__Note:__ even though these are two separate changes, I recommend to review the full diff and not commit-by-commit.
+
+---
+
+Add testcase for the objectstore/s3 integration
+
+---
+
+The tests had very much duplication and some if it was even wrong! For
+instance, `withRcloneEnv` in the MySQL test didn't have the `"$@"` at
+the bottom to execute commands passed to it. Because of that, the MySQL
+testcase never checked whether files can be uploaded.
+
+Since tests are just another module-system I decided to abstract away
+common things by using it:
+
+* Define a base module with
+  * an empty `client` node and a `nextcloud` node with defaults
+    shared among all tests.
+  * rclone scripts that are used by all tests.
+  * a `testScript` checking upload/download. Additional checks can be
+    added via `test-helpers.extraTests`.
+
+* Make common information such as admin user & password shared via
+  options.
+
+Also, changed the following things:
+
+* The `name` of the final derivation also includes the Nextcloud major
+  it was tested against.
+
+* Improved the objecstore test by making sure the file was actually
+  uploaded into the bucket.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319048
+base-commit: 5806a0aeb9ed5ad6cfecd82a931ea54966e184f9

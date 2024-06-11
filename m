@@ -1,30 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syslinux: pick proposed patch to fix build on gnu-efi >= 3.0.17
-Date: Tue, 11 Jun 2024 05:05:11 +0000
-Message-ID: <318981.c2159801125@nixpkgs.nixlore.dev>
-In-Reply-To: <318981@nixpkgs.nixlore.dev>
-References: <318981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] python312Packages.nbxmpp: 4.5.4 -> 5.0.0, gajim: 1.8.4 -> 1.9.0
+Date: Tue, 11 Jun 2024 05:06:18 +0000
+Message-ID: <318982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318981#issuecomment-2159801125
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318982
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #318836.
 
-  1 package marked as broken and skipped:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- ocamlPackages.ocaml-freestanding
-
-  8 packages built:
-
-- bootiso
-- ipxe
-- solo5
-- solo5.debug
-- syslinux
-- unetbootin
-- wimlib
-- woeusb
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/318982
+base-commit: 26491e4f51ccd172e3f39852b15cf271828d825c

@@ -1,50 +1,47 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "Nikita Pedorich" <pedorich.n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packwiz: unstable-2023-08-28 -> 0-unstable-2024-05-27
-Date: Tue, 11 Jun 2024 14:13:54 +0000
-Message-ID: <319073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packwiz: unstable-2023-08-28 -> 0-unstable-2024-05-27
+Date: Tue, 11 Jun 2024 14:13:55 +0000
+Message-ID: <319073.patch.604ff7b6e7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <319073@nixpkgs.nixlore.dev>
+References: <319073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319073/commits/604ff7b6e7f9b9691c57c53e71bda907a8e4a26e
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update packwiz to the latest version. [Changelog](https://github.com/packwiz/packwiz/compare/b451a9b034fd414a2a8d9b306bb8e29fb25ad245...7b4be47578151c36e784306b36d251ec2590e50c)
-- Add `passthru.updateScript`. Tested with `nix run .#nix-update -- packwiz --version=branch`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Add updateScript
 ---
+ pkgs/tools/games/minecraft/packwiz/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319073
-base-commit: e2b2437022f4912a96dd2e1a68edf27a38588b31
+diff --git a/pkgs/tools/games/minecraft/packwiz/default.nix b/pkgs/tools/games/minecraft/packwiz/default.nix
+index 4be31296d9d5..08055ee4f335 100644
+--- a/pkgs/tools/games/minecraft/packwiz/default.nix
++++ b/pkgs/tools/games/minecraft/packwiz/default.nix
+@@ -2,18 +2,20 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
++, unstableGitUpdater
+ }:
+ 
+ buildGoModule {
+   pname = "packwiz";
+-  version = "unstable-2023-08-28";
++  version = "0-unstable-2024-05-27";
+ 
+   src = fetchFromGitHub {
+     owner = "packwiz";
+     repo = "packwiz";
+-    rev = "b451a9b034fd414a2a8d9b306bb8e29fb25ad245";
+-    sha256 = "sha256-Ly5z+h11yyhIgzhohjk2g8hQNEPkxxag9m7XYmTMfEQ=";
++    rev = "7b4be47578151c36e784306b36d251ec2590e50c";
++    sha256 = "sha256-XBp8Xv55R8rhhsQiWnOPH8c3fCpV/yq41ozJDcGdWfs=";
+   };
++  passthru.updateScript = unstableGitUpdater { };
+ 
+   vendorHash = "sha256-yL5pWbVqf6mEpgYsItLnv8nwSmoMP+SE0rX/s7u2vCg=";
+ 

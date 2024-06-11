@@ -1,24 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: split out the Darwin build into a separate expression
-Date: Tue, 11 Jun 2024 15:20:21 +0000
-Message-ID: <319047.rc1635080019@nixpkgs.nixlore.dev>
-In-Reply-To: <319047.rc1635047010@nixpkgs.nixlore.dev>
-References: <319047@nixpkgs.nixlore.dev> <319047.rc1635047010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune3d: Fix darwin build
+Date: Tue, 11 Jun 2024 15:21:17 +0000
+Message-ID: <319014.r2110789559@nixpkgs.nixlore.dev>
+In-Reply-To: <319014@nixpkgs.nixlore.dev>
+References: <319014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319047#discussion_r1635080019
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319014#pullrequestreview-2110789559
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -204,7 +173,7 @@ self = stdenv.mkDerivation {
->      "out" "dev" "drivers"
->    ] ++ lib.optionals enableOSMesa [
->      "osmesa"
-> -  ] ++ lib.optionals stdenv.isLinux [
-> +  ] ++ [
->      "driversdev"
+Approved.
 
-I'll do more cleanups in a follow-up PR to staging.
+> Result of `nixpkgs-review pr 319014` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package built:
+
+Same for x86_64-linux.
+
+LGTM.
+
+Reviewed-by: jue89 <jue89@users.noreply.github.com>

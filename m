@@ -1,15 +1,22 @@
-From: "nyanotech" <nyanotech@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: update hash
-Date: Tue, 11 Jun 2024 19:43:05 +0000
-Message-ID: <318699.c2161486626@nixpkgs.nixlore.dev>
-In-Reply-To: <318699@nixpkgs.nixlore.dev>
-References: <318699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg, ffmpeg_5: add patches for several CVEs
+Date: Tue, 11 Jun 2024 19:43:12 +0000
+Message-ID: <318912.rc1635395937@nixpkgs.nixlore.dev>
+In-Reply-To: <318912.rc1633922675@nixpkgs.nixlore.dev>
+References: <318912@nixpkgs.nixlore.dev> <318912.rc1633922675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318699#issuecomment-2161486626
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318912#discussion_r1635395937
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I don't think `sha256-okN5e2jvDgTlMX6Ut11eiEQtXxl18bD7nZvTEeO/Rsw=` was specified in any version of this in nixpkgs
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -395,22 +395,22 @@ stdenv.mkDerivation (finalAttrs: {
+>        --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
+>    '';
+>  
+> -  patches = map (patch: fetchpatch2 patch) ([ ]
+
+I just don't think it's a hugely useful piece of DRY in the first place, don't think we need the added complexity.

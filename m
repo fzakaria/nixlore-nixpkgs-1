@@ -1,15 +1,16 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: use linuxPackages_custom instead of linuxManualConfig
-Date: Tue, 11 Jun 2024 21:21:58 +0000
-Message-ID: <319046.merged.1718140918@nixpkgs.nixlore.dev>
-In-Reply-To: <319046@nixpkgs.nixlore.dev>
-References: <319046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.0.1 -> 3.0.2
+Date: Tue, 11 Jun 2024 21:28:31 +0000
+Message-ID: <318977.c2161626380@nixpkgs.nixlore.dev>
+In-Reply-To: <318977@nixpkgs.nixlore.dev>
+References: <318977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319046
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318977#issuecomment-2161626380
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce0c7abf814852a2e2831da198e1b44dac7c54f.
+Successfully created backport PR for `release-24.05`:
+- #319140

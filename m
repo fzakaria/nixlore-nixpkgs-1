@@ -1,61 +1,48 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Meshtastic CLI client doesn't work: ModuleNotFoundError: No module named 'packaging'
-Date: Tue, 11 Jun 2024 01:19:40 +0000
-Message-ID: <318938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.fish-you-should-use: init at 0-unstable-2022-02-13
+Date: Tue, 11 Jun 2024 01:21:49 +0000
+Message-ID: <318939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318938
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318939
+X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running the meshtastic CLI (python3Packages.meshtastic) fails with this error:
-```
-saiko@invader ~ % nix shell nixpkgs#python3Packages.meshtastic
-saiko@invader ~ % meshtastic 
-Traceback (most recent call last):
-  File "/nix/store/ryjs2hwqdlk1sb49v9wkhjz4iqdyjbfb-python3.11-meshtastic-2.3.4/bin/.meshtastic-wrapped", line 6, in <module>
-    from meshtastic.__main__ import main
-  File "/nix/store/ryjs2hwqdlk1sb49v9wkhjz4iqdyjbfb-python3.11-meshtastic-2.3.4/lib/python3.11/site-packages/meshtastic/__init__.py", line 81, in <module>
-    from meshtastic import (
-  File "/nix/store/ryjs2hwqdlk1sb49v9wkhjz4iqdyjbfb-python3.11-meshtastic-2.3.4/lib/python3.11/site-packages/meshtastic/util.py", line 16, in <module>
-    import packaging.version as pkg_version
-ModuleNotFoundError: No module named 'packaging'
-```
-It works if you run it using `nix-shell -p python3Packages.packaging python3Packages.meshtastic`.
+## Description of changes
+Adds [`fish-you-should-use`](https://github.com/paysonwallach/fish-you-should-use), a `fish` plugin that reminds users of set aliases when running equivalent commands.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `${python3Packages.meshtastic}/bin/meshtastic`.
+## Things done
 
-### Expected behavior
-The program runs correctly.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-
-### Notify maintainers
-
-@fabaff
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.28, NixOS, 24.05 (Uakari), 24.05.20240501.e166a07`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/318938
+GitHub: https://github.com/NixOS/nixpkgs/pull/318939
+base-commit: af41b494694d8fd3e4111de783f87a01e196abae

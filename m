@@ -1,56 +1,55 @@
-From: "qaristote" <qaristote@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `profiles/minimal.nix` module forces big rebuilds of packages
-Date: Tue, 11 Jun 2024 16:54:27 +0000
-Message-ID: <319102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prowlarr: after 'network-online.target'
+Date: Tue, 11 Jun 2024 16:57:05 +0000
+Message-ID: <319103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319102
-X-GitHub-Login: qaristote
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319103
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Importing the `profiles/minimal.nix` module forces some packages to be built locally because their derivations change. For some of these packages the build process is very resource consuming, hence not feasible for small machines, which are one of the targets of the `profiles/minimal.nix` module.
+## Description of changes
 
-### Additional context
-Here's an example: I have a router with low resources (4GB of RAM and a 2GB swap file) running NixOS under nixpkgs `release-24.05`, on which I enabled the Kea DHCP server. I have the `profiles/minimal.nix` module imported, and building my configuration locally results in the machine crashing as it runs out of memory. This happens because NixOS tries to build Kea locally, as it needs a version that is not cached:
-```
-❯ nixos-rebuild dry-build --flake . --impure 2>&1 >/dev/null | grep kea
-  /nix/store/6klgj1gdd6y2i94ijkd4q8h8qhraxga3-kea-2.4.1.drv
-  ...
-```
-When I disable the `profiles/minimal.nix` module, NixOS correctly fetches Kea from the cachix instance:
-```
-❯ nixos-rebuild dry-build --flake . --impure 2>&1 >/dev/null | grep kea
-  ...
-  /nix/store/jb5s4ifjiw4ajgjirylxg7v18j5zshk8-kea-2.4.1
-  ...
-```
-This version is indeed the one that's cached:
-```
-❯ nix build github:NixOS/nixpkgs/release-24.05#kea
-❯ ls -l result
-result -> /nix/store/jb5s4ifjiw4ajgjirylxg7v18j5zshk8-kea-2.4.1
-```
+This fixes the following warning: `trace: warning: prowlarr.service is ordered after 'network-online.target' but doesn't depend on it`
 
-[Here](https://gist.github.com/qaristote/a8afecac1898206c39377eff0cca423f)'s the result of comparing the two derivations with `nix-diff`: I don't understand all the differences but for instance one of them is the flag `--without-x` which is enabled because the minimal profile disables X.
+maybe related to #155475 ?
 
-### Steps To Reproduce
-Build a NixOS configuration with Kea enabled and the `profiles/minimal.nix` module imported.
+looking at the arch implementation: https://aur.archlinux.org/cgit/aur.git/tree/prowlarr.service?h=prowlarr
 
-### Expected behavior
-While it is expected that the derivations differ, small machines shouldn't have to build these kinds of big packages locally, so I would expect that packages built with the minimal profile imported be cached as well. Unless I'm mistaken and the point of this minimal profile isn't to be used on small machines ? In that case I feel like this should be documented [here](https://nixos.org/manual/nixos/stable/#sec-profile-minimal) for instance.
+but to official docs say: https://wiki.servarr.com/prowlarr/installation/linux
 
-### Notify maintainers
-Not sure who to notify here, @SuperSandro2000 perhaps ? Sorry for the noise.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/319102
+GitHub: https://github.com/NixOS/nixpkgs/pull/319103
+base-commit: 55666187a1d040436155930dba5ad59b41745c30

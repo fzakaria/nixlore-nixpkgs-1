@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
-Date: Tue, 11 Jun 2024 08:51:04 +0000
-Message-ID: <315909.merged.1718095864@nixpkgs.nixlore.dev>
-In-Reply-To: <315909@nixpkgs.nixlore.dev>
-References: <315909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.loon_shiny: fixed build
+Date: Tue, 11 Jun 2024 11:27:39 +0000
+Message-ID: <315853.merged.1718105259@nixpkgs.nixlore.dev>
+In-Reply-To: <315853@nixpkgs.nixlore.dev>
+References: <315853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315853
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ff9bbdb34236dc00362a81da5d8985d275633d1.
+Merged into r-updates as 1525660ab96ebb79d95c15c743c263f52f6bd521.

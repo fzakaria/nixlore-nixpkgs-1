@@ -1,15 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg-full-7.0.1
-Date: Wed, 12 Jun 2024 20:21:56 +0000
-Message-ID: <319337.c2163832963@nixpkgs.nixlore.dev>
-In-Reply-To: <319337@nixpkgs.nixlore.dev>
-References: <319337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-23.11] matrix-conduit: mark vulnerable]
+Date: Wed, 12 Jun 2024 20:22:15 +0000
+Message-ID: <319376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319337#issuecomment-2163832963
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319376
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a fix for it #319375
+Bot-based backport to `release-23.11`, triggered by a label in #306801.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319376
+base-commit: 91e4009948297974b44a482350f133cc65e3167d

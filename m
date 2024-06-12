@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensta: Add new package
-Date: Tue, 11 Jun 2024 14:02:04 +0000
-Message-ID: <298013.rc1634951394@nixpkgs.nixlore.dev>
-In-Reply-To: <298013.rc1632430237@nixpkgs.nixlore.dev>
-References: <298013@nixpkgs.nixlore.dev> <298013.rc1632430237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] python3Packages.pyinfra: 2.8 -> 2.9.2
+Date: Wed, 12 Jun 2024 12:02:56 +0000
+Message-ID: <297850.merged.1718193776@nixpkgs.nixlore.dev>
+In-Reply-To: <297850@nixpkgs.nixlore.dev>
+References: <297850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298013#discussion_r1634951394
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297850
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensta/package.nix b/pkgs/by-name/op/opensta/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +, fetchurl
-> +, tcl
-> +, tclreadline
-> +, zlib
-> +}:
-> +
-> +let
-> +  cudd = stdenv.mkDerivation rec {
-
-After that I wanna test it.
+Merged into release-23.11 as e6aff28cc12fdfc937826354f19527ad009a9ae8.

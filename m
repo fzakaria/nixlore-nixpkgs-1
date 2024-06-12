@@ -1,47 +1,164 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] segger-jlink: 796b -> 796k
-Date: Wed, 12 Jun 2024 15:51:11 +0000
-Message-ID: <319342.patch.96a36465896c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] segger-jlink: add `headless` variant
+Date: Wed, 12 Jun 2024 15:51:12 +0000
+Message-ID: <319342.patch.66fc9e60cf2b@nixpkgs.nixlore.dev>
 In-Reply-To: <319342@nixpkgs.nixlore.dev>
 References: <319342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319342/commits/96a36465896c176f3d6fc94abb290dccd5b540fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319342/commits/66fc9e60cf2bba5be74e1a4dc0a5c2d196a9a001
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/segger-jlink/source.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/se/segger-jlink/package.nix | 95 +++++++++++++-----------
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 53 insertions(+), 44 deletions(-)
+ mode change 100755 => 100644 pkgs/by-name/se/segger-jlink/package.nix
 
-diff --git a/pkgs/by-name/se/segger-jlink/source.nix b/pkgs/by-name/se/segger-jlink/source.nix
-index fef64e688351..89517ffb0073 100644
---- a/pkgs/by-name/se/segger-jlink/source.nix
-+++ b/pkgs/by-name/se/segger-jlink/source.nix
-@@ -1,19 +1,19 @@
- {
--  version = "796b";
-+  version = "796k";
-   x86_64-linux = {
-     name = "x86_64";
--    hash = "sha256-UsDP+wMS7ZeWMQBObwv5RxbwuWU8nLnHes7LEXK6imE=";
-+    hash = "sha256-GDmdKjMD9nJLPl4Qaxgrb5+b9CsUdyNqNak1JG4ERjo=";
-   };
-   i686-linux = {
-     name = "i386";
--    hash = "sha256-InNHXWAc6QZEWyEcTTUCRMDsKd0RtR8d7O0clWKuFo8=";
-+    hash = "sha256-8j2UkPtDyIA+mfXl4jIVp89CpGA+T4eU5IQ0GwROgwU=";
-   };
-   aarch64-linux = {
-     name = "arm64";
--    hash = "sha256-ueIGdqfuIRCuEwaPkgZMgghO9DU11IboLLMryg/mxQ8=";
-+    hash = "sha256-FIzg7vAPlhnjuKEm5uGa7a37srp1U0e4eqlG9C6q26s=";
-   };
-   armv7l-linux = {
-     name = "arm";
--    hash = "sha256-6nTQGQpkbqQntheQqiUAdVS4rp30nl2KRUn5Adsfeoo=";
-+    hash = "sha256-NceqkV54QVXEJr4pJ3nvY3zxSYb9Er0uQWQ4vaojkv8=";
-   };
- }
+diff --git a/pkgs/by-name/se/segger-jlink/package.nix b/pkgs/by-name/se/segger-jlink/package.nix
+old mode 100755
+new mode 100644
+index 7af48bf2e6d9..d3bd7a5123b1
+--- a/pkgs/by-name/se/segger-jlink/package.nix
++++ b/pkgs/by-name/se/segger-jlink/package.nix
+@@ -5,6 +5,7 @@
+ , udev
+ , config
+ , acceptLicense ? config.segger-jlink.acceptLicense or false
++, headless ? false
+ , fontconfig
+ , xorg
+ , makeDesktopItem
+@@ -120,10 +121,11 @@ in stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
++  ] ++ lib.optionals (!headless) [
+     copyDesktopItems
+   ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals (!headless) [
+     qt4-bundled
+   ];
+ 
+@@ -135,55 +137,60 @@ in stdenv.mkDerivation {
+   dontConfigure = true;
+   dontBuild = true;
+ 
+-  desktopItems = map (entry:
+-    (makeDesktopItem {
+-      name = entry;
+-      exec = entry;
+-      icon = "applications-utilities";
+-      desktopName = entry;
+-      genericName = "SEGGER ${entry}";
+-      categories = [ "Development" ];
+-      type = "Application";
+-      terminal = false;
+-      startupNotify = false;
+-    })
+-  ) [
+-    "JFlash"
+-    "JFlashLite"
+-    "JFlashSPI"
+-    "JLinkConfig"
+-    "JLinkGDBServer"
+-    "JLinkLicenseManager"
+-    "JLinkRTTViewer"
+-    "JLinkRegistration"
+-    "JLinkRemoteServer"
+-    "JLinkSWOViewer"
+-    "JLinkUSBWebServer"
+-    "JMem"
+-  ];
++  desktopItems = lib.optionals (!headless) (
++    map (entry:
++      (makeDesktopItem {
++        name = entry;
++        exec = entry;
++        icon = "applications-utilities";
++        desktopName = entry;
++        genericName = "SEGGER ${entry}";
++        categories = [ "Development" ];
++        type = "Application";
++        terminal = false;
++        startupNotify = false;
++      })
++    ) [
++      "JFlash"
++      "JFlashLite"
++      "JFlashSPI"
++      "JLinkConfig"
++      "JLinkGDBServer"
++      "JLinkLicenseManager"
++      "JLinkRTTViewer"
++      "JLinkRegistration"
++      "JLinkRemoteServer"
++      "JLinkSWOViewer"
++      "JLinkUSBWebServer"
++      "JMem"
++    ]
++  );
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    # Install binaries and runtime files into /opt/
+     mkdir -p $out/opt
+-    mv J* ETC GDBServer Firmwares $out/opt
+-
+-    # Link executables into /bin/
+-    mkdir -p $out/bin
+-    for binr in $out/opt/*Exe; do
+-      binrlink=''${binr#"$out/opt/"}
+-      ln -s $binr $out/bin/$binrlink
+-      # Create additional symlinks without "Exe" suffix
+-      binrlink=''${binrlink/%Exe}
+-      ln -s $binr $out/bin/$binrlink
+-    done
+ 
+-    # Copy special alias symlinks
+-    for slink in $(find $out/opt/. -type l); do
+-      cp -P -n $slink $out/bin || true
+-      rm $slink
+-    done
++    ${lib.optionalString (!headless) ''
++      # Install binaries and runtime files into /opt/
++      mv J* ETC GDBServer Firmwares $out/opt
++
++      # Link executables into /bin/
++      mkdir -p $out/bin
++      for binr in $out/opt/*Exe; do
++        binrlink=''${binr#"$out/opt/"}
++        ln -s $binr $out/bin/$binrlink
++        # Create additional symlinks without "Exe" suffix
++        binrlink=''${binrlink/%Exe}
++        ln -s $binr $out/bin/$binrlink
++      done
++
++      # Copy special alias symlinks
++      for slink in $(find $out/opt/. -type l); do
++        cp -P -n $slink $out/bin || true
++        rm $slink
++      done
++    ''}
+ 
+     # Install libraries
+     install -Dm444 libjlinkarm.so* -t $out/lib
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44f640d30b5a..a83648a0af94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12758,6 +12758,8 @@ with pkgs;
+ 
+   seehecht = callPackage ../tools/text/seehecht { };
+ 
++  segger-jlink-headless = callPackage ../by-name/se/segger-jlink/package.nix { headless = true; };
++
+   selectdefaultapplication = libsForQt5.callPackage ../applications/misc/selectdefaultapplication { };
+ 
+   semantic-release = callPackage ../development/tools/semantic-release {

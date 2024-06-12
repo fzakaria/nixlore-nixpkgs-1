@@ -1,166 +1,162 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] LibreArp: rename to librearp
-Date: Wed, 12 Jun 2024 04:43:02 +0000
-Message-ID: <319219.patch.84e6495c840a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] Literate: rename to literate
+Date: Wed, 12 Jun 2024 04:43:03 +0000
+Message-ID: <319219.patch.9af88ac6bee2@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/84e6495c840abd0d12caf390287d709477cae9f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/9af88ac6bee290b511c7f29e80c90d77fb02495e
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/LibreArp/default.nix | 53 --------------------
- pkgs/by-name/li/librearp/package.nix         | 53 ++++++++++++++++++++
- pkgs/top-level/aliases.nix                   |  1 +
- pkgs/top-level/all-packages.nix              |  2 -
- 4 files changed, 54 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/applications/audio/LibreArp/default.nix
- create mode 100644 pkgs/by-name/li/librearp/package.nix
+ pkgs/by-name/li/literate/dub-lock.json        |  3 ++
+ pkgs/by-name/li/literate/package.nix          | 40 +++++++++++++++++++
+ .../literate-programming/Literate/default.nix | 40 -------------------
+ .../Literate/dub-lock.json                    |  3 --
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 6 files changed, 44 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/li/literate/dub-lock.json
+ create mode 100644 pkgs/by-name/li/literate/package.nix
+ delete mode 100644 pkgs/development/tools/literate-programming/Literate/default.nix
+ delete mode 100644 pkgs/development/tools/literate-programming/Literate/dub-lock.json
 
-diff --git a/pkgs/applications/audio/LibreArp/default.nix b/pkgs/applications/audio/LibreArp/default.nix
-deleted file mode 100644
-index 0736745aaaf4..000000000000
---- a/pkgs/applications/audio/LibreArp/default.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{ stdenv, lib, fetchFromGitLab, cmake, pkg-config, cairo, libxkbcommon
--, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
--, alsa-lib, libjack2, lv2, gcc-unwrapped, curl}:
--
--stdenv.mkDerivation rec {
--  pname = "LibreArp";
--  version = "2.4";
--
--  src = fetchFromGitLab {
--    owner = "LibreArp";
--    repo = "LibreArp";
--    rev = version;
--    hash = "sha256-jEpES68NuHhelUq/L46CxEeadk3LbuPZ72JaGDbw8fg=";
--    fetchSubmodules = true;
--  };
--
--  nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [
--    cairo
--    libxkbcommon
--    xcbutilcursor
--    xcbutilkeysyms
--    xcbutil
--    libXrandr
--    libXinerama
--    libXcursor
--    alsa-lib
--    libjack2
--    lv2
--    curl
--  ];
--
--  cmakeFlags = [
--    "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
--    "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib"
--    "-DCMAKE_NM=${gcc-unwrapped}/bin/gcc-nm"
--  ];
--
--  installPhase = ''
--    mkdir -p $out/lib/vst3
--    cd LibreArp_artefacts/Release
--    cp -r VST3/LibreArp.vst3 $out/lib/vst3
--  '';
--
--  meta = with lib; {
--    description =
--      "A pattern-based arpeggio generator plugin.";
--    homepage = "https://librearp.gitlab.io/";
--    license = licenses.gpl3Plus;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ magnetophon ];
--  };
--}
-diff --git a/pkgs/by-name/li/librearp/package.nix b/pkgs/by-name/li/librearp/package.nix
+diff --git a/pkgs/by-name/li/literate/dub-lock.json b/pkgs/by-name/li/literate/dub-lock.json
 new file mode 100644
-index 000000000000..2393bdfa6c36
+index 000000000000..18a1e415e562
 --- /dev/null
-+++ b/pkgs/by-name/li/librearp/package.nix
-@@ -0,0 +1,53 @@
-+{ stdenv, lib, fetchFromGitLab, cmake, pkg-config, cairo, libxkbcommon
-+, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
-+, alsa-lib, libjack2, lv2, gcc-unwrapped, curl}:
++++ b/pkgs/by-name/li/literate/dub-lock.json
+@@ -0,0 +1,3 @@
++{
++  "dependencies": {}
++}
+diff --git a/pkgs/by-name/li/literate/package.nix b/pkgs/by-name/li/literate/package.nix
+new file mode 100644
+index 000000000000..29b177ec53a8
+--- /dev/null
++++ b/pkgs/by-name/li/literate/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildDubPackage,
++  fetchFromGitHub,
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "librearp";
-+  version = "2.4";
++buildDubPackage {
++  pname = "literate";
++  version = "unstable-2021-01-22";
 +
-+  src = fetchFromGitLab {
-+    owner = "LibreArp";
-+    repo = "LibreArp";
-+    rev = version;
-+    hash = "sha256-jEpES68NuHhelUq/L46CxEeadk3LbuPZ72JaGDbw8fg=";
++  src = fetchFromGitHub {
++    owner = "zyedidia";
++    repo = "Literate";
++    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
++    hash = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
 +    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [
-+    cairo
-+    libxkbcommon
-+    xcbutilcursor
-+    xcbutilkeysyms
-+    xcbutil
-+    libXrandr
-+    libXinerama
-+    libXcursor
-+    alsa-lib
-+    libjack2
-+    lv2
-+    curl
-+  ];
++  # as there aren't any non-local dub dependencies, this file just has any empty list
++  dubLock = ./dub-lock.json;
 +
-+  cmakeFlags = [
-+    "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
-+    "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib"
-+    "-DCMAKE_NM=${gcc-unwrapped}/bin/gcc-nm"
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/lib/vst3
-+    cd LibreArp_artefacts/Release
-+    cp -r VST3/LibreArp.vst3 $out/lib/vst3
++  # generate the actual .d source files defined in .lit files
++  preBuild = ''
++    make d-files
 +  '';
 +
-+  meta = with lib; {
-+    description =
-+      "A pattern-based arpeggio generator plugin.";
-+    homepage = "https://librearp.gitlab.io/";
-+    license = licenses.gpl3Plus;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ magnetophon ];
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bin/lit -t $out/bin
++    runHook preInstall
++  '';
++
++  meta = {
++    description = "Literate programming tool for any language";
++    homepage = "https://zyedidia.github.io/literate/";
++    license = lib.licenses.mit;
++    mainProgram = "lit";
++    platforms = lib.platforms.unix;
 +  };
 +}
+diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+deleted file mode 100644
+index 0892d9f64485..000000000000
+--- a/pkgs/development/tools/literate-programming/Literate/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  buildDubPackage,
+-  fetchFromGitHub,
+-}:
+-
+-buildDubPackage {
+-  pname = "Literate";
+-  version = "unstable-2021-01-22";
+-
+-  src = fetchFromGitHub {
+-    owner = "zyedidia";
+-    repo = "Literate";
+-    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
+-    hash = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
+-    fetchSubmodules = true;
+-  };
+-
+-  # as there aren't any non-local dub dependencies, this file just has any empty list
+-  dubLock = ./dub-lock.json;
+-
+-  # generate the actual .d source files defined in .lit files
+-  preBuild = ''
+-    make d-files
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 bin/lit -t $out/bin
+-    runHook preInstall
+-  '';
+-
+-  meta = {
+-    description = "Literate programming tool for any language";
+-    homepage = "https://zyedidia.github.io/literate/";
+-    license = lib.licenses.mit;
+-    mainProgram = "lit";
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/tools/literate-programming/Literate/dub-lock.json b/pkgs/development/tools/literate-programming/Literate/dub-lock.json
+deleted file mode 100644
+index 18a1e415e562..000000000000
+--- a/pkgs/development/tools/literate-programming/Literate/dub-lock.json
++++ /dev/null
+@@ -1,3 +0,0 @@
+-{
+-  "dependencies": {}
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 53e727a1b57b..af6d9fffc113 100644
+index af6d9fffc113..3b67651c2b73 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -679,6 +679,7 @@ mapAliases ({
-   librarian-puppet-go = throw "'librarian-puppet-go' has been removed, as it's upstream is unmaintained"; # Added 2024-06-10
-   libraw_unstable = throw "'libraw_unstable' has been removed, please use libraw"; # Added 2023-01-30
-   librdf = lrdf; # Added 2020-03-22
-+  LibreArp = librearp; # Added 2024-06-12
-   LibreArp-lv2 = librearp-lv2; # Added 2024-06-12
-   libressl_3_5 = throw "'libressl_3_5' has reached end-of-life "; # Added 2023-05-07
-   librtlsdr = rtl-sdr; # Added 2023-02-18
+@@ -702,6 +702,7 @@ mapAliases ({
+   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   lispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  Literate = literate; # Added 2024-06-12
+   llama = walk; # Added 2023-01-23
+ 
+   # Linux kernels
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 262c509fc892..26e542916e5f 100644
+index 26e542916e5f..aafa6a3bdb54 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31192,8 +31192,6 @@ with pkgs;
+@@ -18617,8 +18617,6 @@ with pkgs;
  
-   lemonade = callPackage ../applications/misc/lemonade { };
+   license-scanner = callPackage ../development/tools/license-scanner { };
  
--  LibreArp = callPackage ../applications/audio/LibreArp { };
+-  Literate = callPackage ../development/tools/literate-programming/Literate { };
 -
-   librespot = callPackage ../applications/audio/librespot {
-     withALSA = stdenv.isLinux;
-     withPulseAudio = config.pulseaudio or stdenv.isLinux;
+   md-tangle = callPackage ../development/tools/literate-programming/md-tangle { };
+ 
+   # NOTE: Override and set useIcon = false to use Awk instead of Icon.

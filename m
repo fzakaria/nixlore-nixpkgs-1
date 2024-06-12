@@ -1,23 +1,17 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: 3.0.20 -> 3.0.21, add maintainer
-Date: Wed, 12 Jun 2024 15:27:36 +0000
-Message-ID: <319262.c2163326328@nixpkgs.nixlore.dev>
-In-Reply-To: <319262@nixpkgs.nixlore.dev>
-References: <319262@nixpkgs.nixlore.dev>
+Subject: Re: loupe: argument list too long (error 7)
+Date: Wed, 12 Jun 2024 15:29:11 +0000
+Message-ID: <319321.c2163330000@nixpkgs.nixlore.dev>
+In-Reply-To: <319321@nixpkgs.nixlore.dev>
+References: <319321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319262#issuecomment-2163326328
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319321#issuecomment-2163330000
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. nix-update-script does not work?
+What's even weirder is that I cannot reproduce this myself after running the long command :facepalm:, I wasn't able to view any images (80% of the time, it sometimes shows the image correctly after a few retries) before that.
 
-No: `nix_update.errors.VersionError: Please specify the version. We can only get the latest version from codeberg/crates.io/gitea/github/gitlab/notabug/pypi/savannah/sourcehut/rubygems projects right now`
-
->     2. can't ryanbot catch this automatically? what's going on?
-
-fetchpatch: https://github.com/nix-community/nixpkgs-update/issues/427
-
-I think I will defer writing an update script until getting a response on that, since this issue probably affects quite a lot of packages.
+Should I close this issue?

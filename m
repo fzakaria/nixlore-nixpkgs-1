@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cottand" <cottand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
-Date: Wed, 12 Jun 2024 22:43:28 +0000
-Message-ID: <318506.c2164017283@nixpkgs.nixlore.dev>
-In-Reply-To: <318506@nixpkgs.nixlore.dev>
-References: <318506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: move alias to aliases.nix
+Date: Wed, 12 Jun 2024 22:55:47 +0000
+Message-ID: <318474.c2164027981@nixpkgs.nixlore.dev>
+In-Reply-To: <318474@nixpkgs.nixlore.dev>
+References: <318474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#issuecomment-2164017283
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318474#issuecomment-2164027981
+X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased since I merged the u-s-v change.
+@risicle sorry, tagging you too, as you have been merged this package in the past and we need a committer 🙏

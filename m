@@ -1,27 +1,17 @@
-From: "amyipdev" <amyipdev@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwalarmctl: init at 0.1.0
-Date: Wed, 12 Jun 2024 05:09:17 +0000
-Message-ID: <316279.rc1635822944@nixpkgs.nixlore.dev>
-In-Reply-To: <316279.rc1623947848@nixpkgs.nixlore.dev>
-References: <316279@nixpkgs.nixlore.dev> <316279.rc1623947848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslviewer: 1.6.8 -> 3.2.4
+Date: Wed, 12 Jun 2024 06:23:35 +0000
+Message-ID: <316405.c2162197048@nixpkgs.nixlore.dev>
+In-Reply-To: <316405@nixpkgs.nixlore.dev>
+References: <316405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316279#discussion_r1635822944
-X-GitHub-Login: amyipdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316405#issuecomment-2162197048
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pw/pwalarmctl/package.nix b/pkgs/by-name/pw/pwalarmctl/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    repo = "pwalarmd";
-> +    rev = "v${version}";
-> +    hash = "sha256-xoC1PtDQjkvoWb9x8A43ITo6xyYOv9hxH2pxiZBBvKI=";
-> +  };
-> +
-> +  configurePhase = ''
-> +    cargo check
-> +  '';
+> Also, please squash the fixup commits
 
-So, does something need to be changed?
+Done, I prefer to do it after finishing the review not mess it up.

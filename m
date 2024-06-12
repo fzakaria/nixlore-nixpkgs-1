@@ -1,38 +1,46 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] chromedriver: 125.0.6422.141 -> 126.0.6478.55
-Date: Wed, 12 Jun 2024 01:48:09 +0000
-Message-ID: <319193.patch.7daf0986f20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] chromium: extend release tarball excludes to keep size below 3 GB
+Date: Wed, 12 Jun 2024 01:48:10 +0000
+Message-ID: <319193.patch.bda04d27a0c0@nixpkgs.nixlore.dev>
 In-Reply-To: <319193@nixpkgs.nixlore.dev>
 References: <319193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319193/commits/7daf0986f20b4cea8bcfe2c265189f93df7107a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319193/commits/bda04d27a0c0a482d3506d74f367f96155392e66
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Starting with M126, the upstream release tarball includes two full
+Debian sysroots to compile chromium with:
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index feba3721ba63..c68dd0c24658 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -1,11 +1,11 @@
- {
-   stable = {
-     chromedriver = {
--      hash_darwin = "sha256-Zz2U5zQWScID7rAE6FmTADecs4zR430KZVen+hsl+KI=";
-+      hash_darwin = "sha256-a1gUAyNx0gKNZRKpQrsG3neKIy+xPquKUrzmcVbfQ54=";
-       hash_darwin_aarch64 =
--        "sha256-NhnJdnrzTj8gQiyp4PzmXHx6ltsxUVrz0AL9x8nGibA=";
--      hash_linux = "sha256-iyhxx7KIpGPMYgf/I1hLUK8M49kWmgTy+UOXf5WBEWY=";
--      version = "125.0.6422.141";
-+        "sha256-8OzxncQs/pXIo7dVLCgOlyO5jjTKRdTMoMaQsAiJeO8=";
-+      hash_linux = "sha256-lpYxCCjPacqZKiRMQrKdEaZJ8DO3jpbUK/6/j1i95a8=";
-+      version = "126.0.6478.55";
-     };
-     deps = {
-       gn = {
+~~~shell
+$ du -sh build/linux/debian_bullseye_*
+835M	build/linux/debian_bullseye_amd64-sysroot
+739M	build/linux/debian_bullseye_i386-sysroot
+~~~
+
+But they are huge and we don't need them.
+
+In order to stay below the current 3 GB tarball size limit that is
+dictated by hydra.nixos.org's max-output-limit, we add them to our
+exclude patterns.
+
+This is a no-op for < M126.
+---
+ .../networking/browsers/chromium/recompress-tarball.nix          | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix b/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix
+index 0e77dd230f65..e663c393d8dc 100644
+--- a/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix
++++ b/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix
+@@ -34,6 +34,7 @@ fetchurl ({
+       --one-top-level=source \
+       --exclude=third_party/llvm \
+       --exclude=third_party/rust-src \
++      --exclude='build/linux/debian_*-sysroot' \
+       --strip-components=1
+ 
+     tar \

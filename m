@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Wed, 12 Jun 2024 17:51:23 +0000
-Message-ID: <319131.rc1636877129@nixpkgs.nixlore.dev>
-In-Reply-To: <319131.rc1636364128@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev> <319131.rc1636364128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
+Date: Wed, 12 Jun 2024 17:52:11 +0000
+Message-ID: <319151.closed.1718214731@nixpkgs.nixlore.dev>
+In-Reply-To: <319151@nixpkgs.nixlore.dev>
+References: <319151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1636877129
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319151
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -53,41 +56,46 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
-> [...]
->      sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-> +
-> +    # Remove extra @PREFIX@ to fix pkg-config paths
-> +    sed -i "s#@PREFIX@/##g" hyprland.pc.in
->    '';
->  
->    # used by version.sh
-> -  DATE = "2024-05-05";
-
-Done in https://github.com/NixOS/nixpkgs/pull/319131/commits/f6b173654a0b22be3087e97d622f3b46603f92fd
+Closed without merging.

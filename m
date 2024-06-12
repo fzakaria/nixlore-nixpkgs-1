@@ -1,61 +1,80 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] ChowCentaur: rename to chow-centaur
-Date: Wed, 12 Jun 2024 04:42:51 +0000
-Message-ID: <319219.patch.1f2c759969c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] ChowPhaser: rename to chow-phaser
+Date: Wed, 12 Jun 2024 04:42:52 +0000
+Message-ID: <319219.patch.15e3685a7522@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/1f2c759969c1a3a5852d54506b581277d8c83195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/15e3685a7522aca92506512118c21d373468ac64
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/ChowCentaur/default.nix             | 53 -------------------
- .../audio/chow-centaur/default.nix            | 53 +++++++++++++++++++
+ .../applications/audio/ChowPhaser/default.nix | 76 -------------------
+ .../audio/chow-phaser/default.nix             | 76 +++++++++++++++++++
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 +-
- 4 files changed, 55 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/audio/ChowCentaur/default.nix
- create mode 100644 pkgs/applications/audio/chow-centaur/default.nix
+ 4 files changed, 78 insertions(+), 77 deletions(-)
+ delete mode 100644 pkgs/applications/audio/ChowPhaser/default.nix
+ create mode 100644 pkgs/applications/audio/chow-phaser/default.nix
 
-diff --git a/pkgs/applications/audio/ChowCentaur/default.nix b/pkgs/applications/audio/ChowCentaur/default.nix
+diff --git a/pkgs/applications/audio/ChowPhaser/default.nix b/pkgs/applications/audio/ChowPhaser/default.nix
 deleted file mode 100644
-index 80f5768dc157..000000000000
---- a/pkgs/applications/audio/ChowCentaur/default.nix
+index a828a1e1d041..000000000000
+--- a/pkgs/applications/audio/ChowPhaser/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, cairo, libxkbcommon
--, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
--, alsa-lib, libjack2, lv2, gcc-unwrapped }:
+@@ -1,76 +0,0 @@
+-{ alsa-lib, at-spi2-core, cmake, curl, dbus, libepoxy, fetchFromGitHub, freeglut
+-, freetype, gcc-unwrapped, gtk3, lib, libGL, libXcursor, libXdmcp, libXext
+-, libXinerama, libXrandr, libXtst, libdatrie, libjack2, libpsl, libselinux
+-, libsepol, libsysprof-capture, libthai, libxkbcommon, pcre, pkg-config
+-, python3, sqlite, stdenv }:
 -
 -stdenv.mkDerivation rec {
--  pname = "ChowCentaur";
--  version = "1.4.0";
+-  pname = "ChowPhaser";
+-  version = "1.1.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "jatinchowdhury18";
--    repo = "KlonCentaur";
+-    repo = "ChowPhaser";
 -    rev = "v${version}";
--    sha256 = "0mrzlf4a6f25xd7z9xanpyq7ybb4al01dzpjsgi0jkmlmadyhc4h";
 -    fetchSubmodules = true;
+-    sha256 = "sha256-9wo7ZFMruG3QNvlpILSvrFh/Sx6J1qnlWc8+aQyS4tQ=";
 -  };
 -
--  nativeBuildInputs = [ cmake pkg-config ];
+-  nativeBuildInputs = [ pkg-config cmake ];
+-
 -  buildInputs = [
--    cairo
--    libxkbcommon
--    xcbutilcursor
--    xcbutilkeysyms
--    xcbutil
--    libXrandr
--    libXinerama
--    libXcursor
 -    alsa-lib
+-    at-spi2-core
+-    curl
+-    dbus
+-    libepoxy
+-    freeglut
+-    freetype
+-    gtk3
+-    libGL
+-    libXcursor
+-    libXdmcp
+-    libXext
+-    libXinerama
+-    libXrandr
+-    libXtst
+-    libdatrie
 -    libjack2
--    lv2
+-    libpsl
+-    libselinux
+-    libsepol
+-    libsysprof-capture
+-    libthai
+-    libxkbcommon
+-    pcre
+-    python3
+-    sqlite
+-    gcc-unwrapped
 -  ];
 -
 -  cmakeFlags = [
@@ -65,56 +84,79 @@ index 80f5768dc157..000000000000
 -  ];
 -
 -  installPhase = ''
--    mkdir -p $out/lib/lv2 $out/lib/vst3
--    cd ChowCentaur/ChowCentaur_artefacts/Release
--    cp -r LV2/ChowCentaur.lv2 $out/lib/lv2
--    cp -r VST3/ChowCentaur.vst3 $out/lib/vst3
+-    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/bin $out/share/doc/ChowPhaser/
+-    cd ChowPhaserMono_artefacts/Release
+-    cp libChowPhaserMono_SharedCode.a  $out/lib
+-    cp -r VST3/ChowPhaserMono.vst3 $out/lib/vst3
+-    cp Standalone/ChowPhaserMono  $out/bin
+-    cd ../../ChowPhaserStereo_artefacts/Release
+-    cp libChowPhaserStereo_SharedCode.a  $out/lib
+-    cp -r VST3/ChowPhaserStereo.vst3 $out/lib/vst3
+-    cp Standalone/ChowPhaserStereo  $out/bin
 -  '';
 -
 -  meta = with lib; {
--    description =
--      "Digital emulation of the Klon Centaur guitar pedal using RNNs, Wave Digital Filters, and more";
--    homepage = "https://github.com/jatinchowdhury18/KlonCentaur";
--    license = licenses.bsd3;
--    platforms = [ "x86_64-linux" ];
+-    homepage = "https://github.com/jatinchowdhury18/ChowPhaser";
+-    description = "Phaser effect based loosely on the Schulte Compact Phasing 'A'";
+-    license = with licenses; [ bsd3 ];
 -    maintainers = with maintainers; [ magnetophon ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/audio/chow-centaur/default.nix b/pkgs/applications/audio/chow-centaur/default.nix
+diff --git a/pkgs/applications/audio/chow-phaser/default.nix b/pkgs/applications/audio/chow-phaser/default.nix
 new file mode 100644
-index 000000000000..481356cfe26c
+index 000000000000..6996b4fbb04d
 --- /dev/null
-+++ b/pkgs/applications/audio/chow-centaur/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, cairo, libxkbcommon
-+, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
-+, alsa-lib, libjack2, lv2, gcc-unwrapped }:
++++ b/pkgs/applications/audio/chow-phaser/default.nix
+@@ -0,0 +1,76 @@
++{ alsa-lib, at-spi2-core, cmake, curl, dbus, libepoxy, fetchFromGitHub, freeglut
++, freetype, gcc-unwrapped, gtk3, lib, libGL, libXcursor, libXdmcp, libXext
++, libXinerama, libXrandr, libXtst, libdatrie, libjack2, libpsl, libselinux
++, libsepol, libsysprof-capture, libthai, libxkbcommon, pcre, pkg-config
++, python3, sqlite, stdenv }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "chow-centaur";
-+  version = "1.4.0";
++  pname = "chow-phaser";
++  version = "1.1.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "jatinchowdhury18";
-+    repo = "KlonCentaur";
++    repo = "ChowPhaser";
 +    rev = "v${version}";
-+    sha256 = "0mrzlf4a6f25xd7z9xanpyq7ybb4al01dzpjsgi0jkmlmadyhc4h";
 +    fetchSubmodules = true;
++    sha256 = "sha256-9wo7ZFMruG3QNvlpILSvrFh/Sx6J1qnlWc8+aQyS4tQ=";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ pkg-config cmake ];
++
 +  buildInputs = [
-+    cairo
-+    libxkbcommon
-+    xcbutilcursor
-+    xcbutilkeysyms
-+    xcbutil
-+    libXrandr
-+    libXinerama
-+    libXcursor
 +    alsa-lib
++    at-spi2-core
++    curl
++    dbus
++    libepoxy
++    freeglut
++    freetype
++    gtk3
++    libGL
++    libXcursor
++    libXdmcp
++    libXext
++    libXinerama
++    libXrandr
++    libXtst
++    libdatrie
 +    libjack2
-+    lv2
++    libpsl
++    libselinux
++    libsepol
++    libsysprof-capture
++    libthai
++    libxkbcommon
++    pcre
++    python3
++    sqlite
++    gcc-unwrapped
 +  ];
 +
 +  cmakeFlags = [
@@ -124,43 +166,47 @@ index 000000000000..481356cfe26c
 +  ];
 +
 +  installPhase = ''
-+    mkdir -p $out/lib/lv2 $out/lib/vst3
-+    cd ChowCentaur/ChowCentaur_artefacts/Release
-+    cp -r LV2/ChowCentaur.lv2 $out/lib/lv2
-+    cp -r VST3/ChowCentaur.vst3 $out/lib/vst3
++    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/bin $out/share/doc/ChowPhaser/
++    cd ChowPhaserMono_artefacts/Release
++    cp libChowPhaserMono_SharedCode.a  $out/lib
++    cp -r VST3/ChowPhaserMono.vst3 $out/lib/vst3
++    cp Standalone/ChowPhaserMono  $out/bin
++    cd ../../ChowPhaserStereo_artefacts/Release
++    cp libChowPhaserStereo_SharedCode.a  $out/lib
++    cp -r VST3/ChowPhaserStereo.vst3 $out/lib/vst3
++    cp Standalone/ChowPhaserStereo  $out/bin
 +  '';
 +
 +  meta = with lib; {
-+    description =
-+      "Digital emulation of the Klon Centaur guitar pedal using RNNs, Wave Digital Filters, and more";
-+    homepage = "https://github.com/jatinchowdhury18/KlonCentaur";
-+    license = licenses.bsd3;
-+    platforms = [ "x86_64-linux" ];
++    homepage = "https://github.com/jatinchowdhury18/ChowPhaser";
++    description = "Phaser effect based loosely on the Schulte Compact Phasing 'A'";
++    license = with licenses; [ bsd3 ];
 +    maintainers = with maintainers; [ magnetophon ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 837dc03f3749..fe64868c0326 100644
+index fe64868c0326..6e3ee9718dd4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -178,6 +178,7 @@ mapAliases ({
-   chia-plotter = throw "chia-plotter has been removed. see https://github.com/NixOS/nixpkgs/pull/270254"; # Added 2023-11-30
+@@ -179,6 +179,7 @@ mapAliases ({
    chkservice = throw "chkservice has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-01-08
    chocolateDoom = chocolate-doom; # Added 2023-05-01
-+  ChowCentaur = chow-centaur; # Added 2024-06-12
+   ChowCentaur = chow-centaur; # Added 2024-06-12
++  ChowPhaser = chow-phaser; # Added 2024-06-12
    CHOWTapeModel = chow-tape-model; # Added 2024-06-12
    chrome-gnome-shell = gnome-browser-connector; # Added 2022-07-27
    chromiumBeta = throw "'chromiumBeta' has been removed due to the lack of maintenance in nixpkgs. Consider using 'chromium' instead."; # Added 2023-10-18
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20f445cfd027..c3fc7a3439eb 100644
+index c3fc7a3439eb..be62a4fd44cc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29980,7 +29980,7 @@ with pkgs;
- 
-   cgif = callPackage ../tools/graphics/cgif { };
- 
--  ChowCentaur  = callPackage ../applications/audio/ChowCentaur { };
-+  ChowCentaur  = callPackage ../applications/audio/chow-centaur { };
+@@ -29984,7 +29984,7 @@ with pkgs;
  
    ChowKick  = callPackage ../applications/audio/ChowKick { };
+ 
+-  ChowPhaser  = callPackage ../applications/audio/ChowPhaser { };
++  ChowPhaser  = callPackage ../applications/audio/chow-phaser { };
+ 
+   chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
  

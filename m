@@ -1,49 +1,52 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyperspeedcube: 1.0.6 -> 1.0.7
-Date: Wed, 12 Jun 2024 14:54:16 +0000
-Message-ID: <319339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperspeedcube: 1.0.6 -> 1.0.7
+Date: Wed, 12 Jun 2024 14:54:17 +0000
+Message-ID: <319339.patch.cd2255b9ed83@nixpkgs.nixlore.dev>
+In-Reply-To: <319339@nixpkgs.nixlore.dev>
+References: <319339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319339/commits/cd2255b9ed83c95b7aa474af122245af98be71eb
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to the latest version, fixes a crash in font rendering in certain cases.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyperspeedcube/Cargo.lock  | 2 +-
+ pkgs/by-name/hy/hyperspeedcube/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319339
-base-commit: 48b2f19db454883c88c537e9d12a2349620420d4
+diff --git a/pkgs/by-name/hy/hyperspeedcube/Cargo.lock b/pkgs/by-name/hy/hyperspeedcube/Cargo.lock
+index 2e8dfdac706b..b46dcd303c98 100644
+--- a/pkgs/by-name/hy/hyperspeedcube/Cargo.lock
++++ b/pkgs/by-name/hy/hyperspeedcube/Cargo.lock
+@@ -1434,7 +1434,7 @@ checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+ 
+ [[package]]
+ name = "hyperspeedcube"
+-version = "1.0.6"
++version = "1.0.7"
+ dependencies = [
+  "ambassador",
+  "anyhow",
+diff --git a/pkgs/by-name/hy/hyperspeedcube/package.nix b/pkgs/by-name/hy/hyperspeedcube/package.nix
+index 5b5c53b7708f..79cb640ce038 100644
+--- a/pkgs/by-name/hy/hyperspeedcube/package.nix
++++ b/pkgs/by-name/hy/hyperspeedcube/package.nix
+@@ -41,13 +41,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hyperspeedcube";
+-  version = "1.0.6";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "HactarCE";
+     repo = "Hyperspeedcube";
+     rev = "v${version}";
+-    hash = "sha256-FcQuXxVxiyI4hOKS70m62BtZMfN5FzGTLagS+2B3WdY=";
++    hash = "sha256-ykFf0dfc8j88Y25tx+G9lic09eHDz3WR+h6+owTeWbU=";
+   };
+ 
+   cargoLock = {

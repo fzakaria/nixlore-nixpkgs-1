@@ -1,30 +1,23 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oauth2-proxy: prevent redirect loop when running on single domain
-Date: Wed, 12 Jun 2024 11:43:30 +0000
-Message-ID: <319305.patch.b32992089fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <319305@nixpkgs.nixlore.dev>
-References: <319305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: removed electron version pin
+Date: Wed, 12 Jun 2024 11:46:41 +0000
+Message-ID: <319294.r2112785362@nixpkgs.nixlore.dev>
+In-Reply-To: <319294@nixpkgs.nixlore.dev>
+References: <319294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319305/commits/b32992089fd64fcde11b395ddaf89baefdfe4cf5
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319294#pullrequestreview-2112785362
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/oauth2-proxy-nginx.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/security/oauth2-proxy-nginx.nix b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-index 44bf56233e95..2dffeb993803 100644
---- a/nixos/modules/services/security/oauth2-proxy-nginx.nix
-+++ b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-@@ -73,6 +73,7 @@ in
-       virtualHosts.${cfg.domain}.locations."/oauth2/" = {
-         proxyPass = cfg.proxy;
-         extraConfig = ''
-+          auth_request off;
-           proxy_set_header X-Scheme                $scheme;
-           proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
-         '';
+lgtm
+
+i'm not too sure whether this is relevant, but there's an alpha version in the releases that apparently uses electron 30:
+https://github.com/obsidianmd/obsidian-releases/releases/tag/v1.6.3-e30
+should we use that?
+
+Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>

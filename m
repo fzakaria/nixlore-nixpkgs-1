@@ -1,33 +1,18 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.21.3 -> 0.22.0
-Date: Wed, 12 Jun 2024 12:56:23 +0000
-Message-ID: <319319.patch.105adbca0936@nixpkgs.nixlore.dev>
-In-Reply-To: <319319@nixpkgs.nixlore.dev>
-References: <319319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest-playwright: add telescope dependency
+Date: Wed, 12 Jun 2024 12:56:42 +0000
+Message-ID: <319314.c2162944372@nixpkgs.nixlore.dev>
+In-Reply-To: <319314@nixpkgs.nixlore.dev>
+References: <319314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319319/commits/105adbca09364b51fd1ee44deb6a0a8bdd21bf68
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319314#issuecomment-2162944372
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I dont see telescope used in their demo, it seems to use the native neovim TUI vim.select ? Ain't that a convenience dependency ?
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b356a1c1772e..2a36d7897879 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1492,8 +1492,8 @@ let
-         mktplcRef = {
-           name = "elixir-ls";
-           publisher = "JakeBecker";
--          version = "0.21.3";
--          hash = "sha256-C6QFlqMIcefQhzBuVd3CnQHHaDdM1de7j+a/06wZ9FQ=";
-+          version = "0.22.0";
-+          hash = "sha256-pus5rOyVgheiblvWrkM3H/GZifBzUGR++JiHN4aU/3I=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";
+From the logs of the nixvim test suite, it seems necessary:
+https://buildbot.nix-community.org/api/v2/logs/99776/raw_inline

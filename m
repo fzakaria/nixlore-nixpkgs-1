@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KCM Modules Unable to Open Directly From Plasma 6 Application Launcher or KRunner after KDE Frameworks 6.3.0 Update
-Date: Wed, 12 Jun 2024 16:32:01 +0000
-Message-ID: <319184.closed.1718209921@nixpkgs.nixlore.dev>
-In-Reply-To: <319184@nixpkgs.nixlore.dev>
-References: <319184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kio: resolve full paths to executables from the caller
+Date: Wed, 12 Jun 2024 16:32:33 +0000
+Message-ID: <319299.c2163467077@nixpkgs.nixlore.dev>
+In-Reply-To: <319299@nixpkgs.nixlore.dev>
+References: <319299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319184
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319299#issuecomment-2163467077
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can confirm that this patch fixes the problem for me

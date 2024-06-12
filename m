@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] libvpx: 1.14.0 -> 1.14.1
-Date: Wed, 12 Jun 2024 07:27:16 +0000
-Message-ID: <319254.patch.4b7f63594767@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] libvpx: add some key reverse-dependencies to passthru.tests
+Date: Wed, 12 Jun 2024 07:27:17 +0000
+Message-ID: <319254.patch.27390ed871a2@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/4b7f6359476718fc4a10b460eeed62d1fc0b41fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/27390ed871a2f5438dba24d59836c7524c725480
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f007929ef63f0ecb485c5f1bdd0dd1e5a0d2aaf)
+(cherry picked from commit 75ecc0a1ec8f27cee84fafd70496c77b576924f5)
 ---
- pkgs/development/libraries/libvpx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libvpx/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
-index dda6b13c1bf6..82f250876246 100644
+index 82f250876246..c9ef698e9883 100644
 --- a/pkgs/development/libraries/libvpx/default.nix
 +++ b/pkgs/development/libraries/libvpx/default.nix
-@@ -75,13 +75,13 @@ assert isCygwin -> unitTestsSupport && webmIOSupport && libyuvSupport;
+@@ -36,6 +36,10 @@
+ , experimentalSpatialSvcSupport ? false # Spatial scalable video coding
+ , experimentalFpMbStatsSupport ? false
+ , experimentalEmulateHardwareSupport ? false
++
++# for passthru.tests
++, ffmpeg
++, gst_all_1
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libvpx";
--  version = "1.14.0";
-+  version = "1.14.1";
+ let
+@@ -184,6 +188,11 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "webmproject";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-duU1exUg7JiKCtZfNxyb/y40hxsXeTIMShf9YounTWA=";
-+    hash = "sha256-Pfg7g4y/dqn2VKDQU1LnTJQSj1Tont9/8Je6ShDb2GQ=";
-   };
+   postInstall = ''moveToOutput bin "$bin" '';
  
-   postPatch = ''
++  passthru.tests = {
++    inherit (gst_all_1) gst-plugins-good;
++    ffmpeg = ffmpeg.override { withVpx = true; };
++  };
++
+   meta = with lib; {
+     description = "WebM VP8/VP9 codec SDK";
+     homepage    = "https://www.webmproject.org/";

@@ -1,43 +1,92 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: nixpkgs manual should warn against editing `nodePackages`
-Date: Wed, 12 Jun 2024 15:37:54 +0000
-Message-ID: <319341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv-unwrapped: fix build on x86_64-darwin
+Date: Wed, 12 Jun 2024 15:40:11 +0000
+Message-ID: <319273.r2113421018@nixpkgs.nixlore.dev>
+In-Reply-To: <319273@nixpkgs.nixlore.dev>
+References: <319273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319341
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319273#pullrequestreview-2113421018
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Approved.
 
-The [javascript packages in nixpkgs section](https://github.com/NixOS/nixpkgs/blob/86f23ca78b8ecc2c16ebbe8ef9b9e553e7f4c1fd/doc/languages-frameworks/javascript.section.md?plain=1#L98-L126) immediately starts covering `nodePackages`.
-This is no longer the recommended way to add nodejs packages.
+Result of `nixpkgs-review pr 319273` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-## Proposal
+  27 packages marked as broken and skipped:
 
-I think more focus should incentivize the use of [buildNpmPackage](https://nixos.org/manual/nixpkgs/unstable/#javascript-buildNpmPackage) by presenting it front and center as the recommended method.
+- anilibria-winmaclinux
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- ki
+- ki.dist
+- libsForQt5.tokodon
+- mnemosyne
+- mnemosyne.dist
+- mpc-qt
+- plasma5Packages.tokodon
+- python311Packages.flet
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python312Packages.flet
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- sublime-music
+- sublime-music.dist
 
-## Checklist
+  1 package failed to build:
 
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
+- supersonic
 
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+  36 packages built:
 
----
+- ani-cli
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- dmlive
+- dra-cla
+- ff2mpv-go
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- hydrus
+- hydrus.doc
+- invidtui
+- jellyfin-media-player
+- klipperscreen
+- mov-cli
+- mov-cli.dist
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.doc
+- mpv-unwrapped.man
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- somafm-cli
+- subtitleedit
+- tomato-c
+- wtwitch
+- youtube-tui
+- ytfzf
+- ytui-music
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319341
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

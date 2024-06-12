@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.9.1 -> 1.9.2
-Date: Wed, 12 Jun 2024 13:49:41 +0000
-Message-ID: <319311.rc1636502172@nixpkgs.nixlore.dev>
-In-Reply-To: <319311.rc1636446276@nixpkgs.nixlore.dev>
-References: <319311@nixpkgs.nixlore.dev> <319311.rc1636446276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest-playwright: add telescope dependency
+Date: Wed, 12 Jun 2024 13:49:50 +0000
+Message-ID: <319314.r2113090303@nixpkgs.nixlore.dev>
+In-Reply-To: <319314@nixpkgs.nixlore.dev>
+References: <319314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319311#discussion_r1636502172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319314#pullrequestreview-2113090303
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
-> @@ -33,13 +33,13 @@ lib.checkListOfEnum "where-is-my-sddm-theme: variant" validVariants variants
-> [...]
-> +  version = "1.9.2";
->  
->    src = fetchFromGitHub {
->      owner = "stepanzubkov";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    hash = "sha256-o9SpzSmHygHix3BUaMQRwLvgy2BdDsBXmiLDU+9u/6Q=";
-> +    repo = "where-is-my-sddm-theme";
+Approved.
 
-Using a plain ref works but is ambiguous and can conflict with a branch named the same.
+we tried to quickly add a test with @GaetanLepage but it seemed non trivial.
+Hopefully https://github.com/NixOS/nixpkgs/pull/319325 will fix some stuff. We can revisit later.
+
+Do as you prefer @GaetanLepage ;)
+
+Reviewed-by: teto <teto@users.noreply.github.com>

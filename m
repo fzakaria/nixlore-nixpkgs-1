@@ -1,49 +1,253 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sublime-music: 0.12.0 -> 0.12.0-unstable-2024-01-06
-Date: Wed, 12 Jun 2024 10:41:40 +0000
-Message-ID: <319297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sublime-music: move to pkgs/by-name
+Date: Wed, 12 Jun 2024 10:41:41 +0000
+Message-ID: <319297.patch.14f5ac461d08@nixpkgs.nixlore.dev>
+In-Reply-To: <319297@nixpkgs.nixlore.dev>
+References: <319297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319297/commits/14f5ac461d0842489bacbbd6cb813bdc0a64f4c1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Continuation of https://github.com/NixOS/nixpkgs/pull/318319 by @AndersonTorres
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/sublime-music/default.nix           | 103 ------------------
+ pkgs/by-name/su/sublime-music/package.nix     | 103 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 103 insertions(+), 105 deletions(-)
+ delete mode 100644 pkgs/applications/audio/sublime-music/default.nix
+ create mode 100644 pkgs/by-name/su/sublime-music/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319297
-base-commit: 4bf63184e220faf92f60d6946af6bd196a21b014
+diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
+deleted file mode 100644
+index a1c74abeca1c..000000000000
+--- a/pkgs/applications/audio/sublime-music/default.nix
++++ /dev/null
+@@ -1,103 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
+-, gobject-introspection
+-, gtk3
+-, pango
+-, wrapGAppsHook3
+-, chromecastSupport ? false
+-, serverSupport ? false
+-, keyringSupport ? true
+-, notifySupport ? true
+-, libnotify
+-, networkSupport ? true
+-, networkmanager
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "sublime-music";
+-  version = "0.12.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "sublime-music";
+-    repo = "sublime-music";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-FPzeFqDOcaiariz7qJwz6P3Wd+ZDxNP57uj+ptMtEyM=";
+-  };
+-
+-  postPatch = ''
+-    sed -i "/--cov/d" setup.cfg
+-    sed -i "/--no-cov-on-fail/d" setup.cfg
+-
+-    # https://github.com/sublime-music/sublime-music/commit/f477659d24e372ed6654501deebad91ae4b0b51c
+-    sed -i "s/python-mpv/mpv/g" pyproject.toml
+-  '';
+-
+-  build-system = with python3.pkgs; [
+-    flit-core
+-  ];
+-
+-  nativeBuildInputs = [
+-    gobject-introspection
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    gtk3
+-    pango
+-  ]
+-  ++ lib.optional notifySupport libnotify
+-  ++ lib.optional networkSupport networkmanager
+-  ;
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    bleach
+-    bottle
+-    dataclasses-json
+-    deepdiff
+-    levenshtein
+-    mpv
+-    peewee
+-    pychromecast
+-    pygobject3
+-    python-dateutil
+-    requests
+-    semver
+-    thefuzz
+-  ]
+-  ++ lib.optional keyringSupport keyring
+-  ;
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    # https://github.com/sublime-music/sublime-music/issues/439
+-    "test_get_music_directory"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "sublime_music"
+-  ];
+-
+-  postInstall = ''
+-    install -Dm444 sublime-music.desktop      -t $out/share/applications
+-    install -Dm444 sublime-music.metainfo.xml -t $out/share/metainfo
+-
+-    for size in 16 22 32 48 64 72 96 128 192 512 1024; do
+-        install -Dm444 logo/rendered/"$size".png \
+-          $out/share/icons/hicolor/"$size"x"$size"/apps/sublime-music.png
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    description = "GTK3 Subsonic/Airsonic client";
+-    homepage = "https://sublimemusic.app/";
+-    changelog = "https://github.com/sublime-music/sublime-music/blob/v${version}/CHANGELOG.rst";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ albakham sumnerevans ];
+-    mainProgram = "sublime-music";
+-  };
+-}
+diff --git a/pkgs/by-name/su/sublime-music/package.nix b/pkgs/by-name/su/sublime-music/package.nix
+new file mode 100644
+index 000000000000..a1c74abeca1c
+--- /dev/null
++++ b/pkgs/by-name/su/sublime-music/package.nix
+@@ -0,0 +1,103 @@
++{ lib
++, fetchFromGitHub
++, python3
++, gobject-introspection
++, gtk3
++, pango
++, wrapGAppsHook3
++, chromecastSupport ? false
++, serverSupport ? false
++, keyringSupport ? true
++, notifySupport ? true
++, libnotify
++, networkSupport ? true
++, networkmanager
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "sublime-music";
++  version = "0.12.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "sublime-music";
++    repo = "sublime-music";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-FPzeFqDOcaiariz7qJwz6P3Wd+ZDxNP57uj+ptMtEyM=";
++  };
++
++  postPatch = ''
++    sed -i "/--cov/d" setup.cfg
++    sed -i "/--no-cov-on-fail/d" setup.cfg
++
++    # https://github.com/sublime-music/sublime-music/commit/f477659d24e372ed6654501deebad91ae4b0b51c
++    sed -i "s/python-mpv/mpv/g" pyproject.toml
++  '';
++
++  build-system = with python3.pkgs; [
++    flit-core
++  ];
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++    pango
++  ]
++  ++ lib.optional notifySupport libnotify
++  ++ lib.optional networkSupport networkmanager
++  ;
++
++  propagatedBuildInputs = with python3.pkgs; [
++    bleach
++    bottle
++    dataclasses-json
++    deepdiff
++    levenshtein
++    mpv
++    peewee
++    pychromecast
++    pygobject3
++    python-dateutil
++    requests
++    semver
++    thefuzz
++  ]
++  ++ lib.optional keyringSupport keyring
++  ;
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # https://github.com/sublime-music/sublime-music/issues/439
++    "test_get_music_directory"
++  ];
++
++  pythonImportsCheck = [
++    "sublime_music"
++  ];
++
++  postInstall = ''
++    install -Dm444 sublime-music.desktop      -t $out/share/applications
++    install -Dm444 sublime-music.metainfo.xml -t $out/share/metainfo
++
++    for size in 16 22 32 48 64 72 96 128 192 512 1024; do
++        install -Dm444 logo/rendered/"$size".png \
++          $out/share/icons/hicolor/"$size"x"$size"/apps/sublime-music.png
++    done
++  '';
++
++  meta = with lib; {
++    description = "GTK3 Subsonic/Airsonic client";
++    homepage = "https://sublimemusic.app/";
++    changelog = "https://github.com/sublime-music/sublime-music/blob/v${version}/CHANGELOG.rst";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ albakham sumnerevans ];
++    mainProgram = "sublime-music";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9118b78eb842..74d8e0c99406 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34513,8 +34513,6 @@ with pkgs;
+     pythonBindings = true;
+   };
+ 
+-  sublime-music = callPackage ../applications/audio/sublime-music { };
+-
+   subtitlr = callPackage ../applications/audio/subtitlr { };
+ 
+   subunit = callPackage ../development/libraries/subunit { };

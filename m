@@ -1,128 +1,158 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] AMB-plugins: rename to amb-plugins
-Date: Wed, 12 Jun 2024 04:43:25 +0000
-Message-ID: <319219.patch.c0706785106e@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] OSCAR: rename to oscar
+Date: Wed, 12 Jun 2024 04:43:26 +0000
+Message-ID: <319219.patch.380a423499cf@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/c0706785106eb8fdce297f5748c3aeb94c3ced84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/380a423499cf026c37cef4206152d6a210db9a1e
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/AMB-plugins/default.nix             | 34 -------------------
- pkgs/by-name/am/amb-plugins/package.nix       | 34 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 4 files changed, 35 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/applications/audio/AMB-plugins/default.nix
- create mode 100644 pkgs/by-name/am/amb-plugins/package.nix
+ pkgs/applications/misc/OSCAR/default.nix | 49 ------------------------
+ pkgs/applications/misc/oscar/default.nix | 49 ++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 4 files changed, 51 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/applications/misc/OSCAR/default.nix
+ create mode 100644 pkgs/applications/misc/oscar/default.nix
 
-diff --git a/pkgs/applications/audio/AMB-plugins/default.nix b/pkgs/applications/audio/AMB-plugins/default.nix
+diff --git a/pkgs/applications/misc/OSCAR/default.nix b/pkgs/applications/misc/OSCAR/default.nix
 deleted file mode 100644
-index 97bd35264bb5..000000000000
---- a/pkgs/applications/audio/AMB-plugins/default.nix
+index 223fff1080e5..000000000000
+--- a/pkgs/applications/misc/OSCAR/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, stdenv, fetchurl, ladspaH
--}:
+@@ -1,49 +0,0 @@
+-{ lib, stdenv, mkDerivation, fetchFromGitLab, qmake, qtbase, qttools, qtserialport, libGLU }:
+-mkDerivation rec {
+-  pname = "OSCAR";
+-  version = "1.5.1";
 -
--stdenv.mkDerivation rec {
--  pname = "AMB-plugins";
--  version = "0.8.1";
--  src = fetchurl {
--    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "0x4blm4visjqj0ndqr0cg776v3b7lvplpc8cgi9n51llhavn0jpl";
+-  src = fetchFromGitLab {
+-    owner = "pholy";
+-    repo = "OSCAR-code";
+-    rev = "v${version}";
+-    sha256 = "sha256-FBHbPtMZeIgcR1pQflfEWK2FS8bquctXaeY/yaZofHg=";
 -  };
 -
--  buildInputs = [ ladspaH ];
--
--  patchPhase = ''
--    sed -i 's@/usr/bin/install@install@g' Makefile
--    sed -i 's@/bin/rm@rm@g' Makefile
--    sed -i 's@/usr/lib/ladspa@$(out)/lib/ladspa@g' Makefile
--    sed -i 's@g++@$(CXX)@g' Makefile
+-  buildInputs = [ qtbase qttools qtserialport libGLU ];
+-  nativeBuildInputs = [ qmake ];
+-  postPatch = ''
+-    substituteInPlace oscar/oscar.pro --replace "/bin/bash" "${stdenv.shell}"
 -  '';
 -
--  preInstall="mkdir -p $out/lib/ladspa";
+-  qmakeFlags = [ "OSCAR_QT.pro" ];
 -
--  meta = {
--    description = "Set of ambisonics ladspa plugins";
--    longDescription = ''
--      Mono and stereo to B-format panning, horizontal rotator, square, hexagon and cube decoders.
--    '';
--    version = version;
--    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.linux;
+-  installPhase = ''
+-    runHook preInstall
+-    install -d $out/bin
+-    install -d $out/share/OSCAR/Help
+-    install -d $out/share/OSCAR/Html
+-    install -d $out/share/OSCAR/Translations
+-    install -d $out/share/icons/OSCAR
+-    install -d $out/share/applications
+-    install -T oscar/OSCAR $out/bin/OSCAR
+-    # help browser was removed 'temporarily' in https://gitlab.com/pholy/OSCAR-code/-/commit/57c3e4c33ccdd2d0eddedbc24c0e4f2969da3841
+-    # install oscar/Help/* $out/share/OSCAR/Help
+-    install oscar/Html/* $out/share/OSCAR/Html
+-    install oscar/Translations/* $out/share/OSCAR/Translations
+-    install -T Building/Linux/OSCAR.png $out/share/icons/OSCAR/OSCAR.png
+-    install -T Building/Linux/OSCAR.desktop $out/share/applications/OSCAR.desktop
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.sleepfiles.com/OSCAR/";
+-    description = "Software for reviewing and exploring data produced by CPAP and related machines used in the treatment of sleep apnea";
+-    mainProgram = "OSCAR";
+-    license = licenses.gpl3Only;
+-    maintainers = [ maintainers.roconnor ];
+-    # Someone needs to create a suitable installPhase for Darwin and Windows.
+-    # See https://gitlab.com/pholy/OSCAR-code/-/tree/master/Building.
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/am/amb-plugins/package.nix b/pkgs/by-name/am/amb-plugins/package.nix
+diff --git a/pkgs/applications/misc/oscar/default.nix b/pkgs/applications/misc/oscar/default.nix
 new file mode 100644
-index 000000000000..63590c891697
+index 000000000000..22485469e8aa
 --- /dev/null
-+++ b/pkgs/by-name/am/amb-plugins/package.nix
-@@ -0,0 +1,34 @@
-+{ lib, stdenv, fetchurl, ladspaH
-+}:
++++ b/pkgs/applications/misc/oscar/default.nix
+@@ -0,0 +1,49 @@
++{ lib, stdenv, mkDerivation, fetchFromGitLab, qmake, qtbase, qttools, qtserialport, libGLU }:
++mkDerivation rec {
++  pname = "oscar";
++  version = "1.5.1";
 +
-+stdenv.mkDerivation rec {
-+  pname = "amb-plugins";
-+  version = "0.8.1";
-+  src = fetchurl {
-+    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
-+    sha256 = "0x4blm4visjqj0ndqr0cg776v3b7lvplpc8cgi9n51llhavn0jpl";
++  src = fetchFromGitLab {
++    owner = "pholy";
++    repo = "OSCAR-code";
++    rev = "v${version}";
++    sha256 = "sha256-FBHbPtMZeIgcR1pQflfEWK2FS8bquctXaeY/yaZofHg=";
 +  };
 +
-+  buildInputs = [ ladspaH ];
-+
-+  patchPhase = ''
-+    sed -i 's@/usr/bin/install@install@g' Makefile
-+    sed -i 's@/bin/rm@rm@g' Makefile
-+    sed -i 's@/usr/lib/ladspa@$(out)/lib/ladspa@g' Makefile
-+    sed -i 's@g++@$(CXX)@g' Makefile
++  buildInputs = [ qtbase qttools qtserialport libGLU ];
++  nativeBuildInputs = [ qmake ];
++  postPatch = ''
++    substituteInPlace oscar/oscar.pro --replace "/bin/bash" "${stdenv.shell}"
 +  '';
 +
-+  preInstall="mkdir -p $out/lib/ladspa";
++  qmakeFlags = [ "OSCAR_QT.pro" ];
 +
-+  meta = {
-+    description = "Set of ambisonics ladspa plugins";
-+    longDescription = ''
-+      Mono and stereo to B-format panning, horizontal rotator, square, hexagon and cube decoders.
-+    '';
-+    version = version;
-+    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.magnetophon ];
-+    platforms = lib.platforms.linux;
++  installPhase = ''
++    runHook preInstall
++    install -d $out/bin
++    install -d $out/share/OSCAR/Help
++    install -d $out/share/OSCAR/Html
++    install -d $out/share/OSCAR/Translations
++    install -d $out/share/icons/OSCAR
++    install -d $out/share/applications
++    install -T oscar/OSCAR $out/bin/OSCAR
++    # help browser was removed 'temporarily' in https://gitlab.com/pholy/OSCAR-code/-/commit/57c3e4c33ccdd2d0eddedbc24c0e4f2969da3841
++    # install oscar/Help/* $out/share/OSCAR/Help
++    install oscar/Html/* $out/share/OSCAR/Html
++    install oscar/Translations/* $out/share/OSCAR/Translations
++    install -T Building/Linux/OSCAR.png $out/share/icons/OSCAR/OSCAR.png
++    install -T Building/Linux/OSCAR.desktop $out/share/applications/OSCAR.desktop
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.sleepfiles.com/OSCAR/";
++    description = "Software for reviewing and exploring data produced by CPAP and related machines used in the treatment of sleep apnea";
++    mainProgram = "OSCAR";
++    license = licenses.gpl3Only;
++    maintainers = [ maintainers.roconnor ];
++    # Someone needs to create a suitable installPhase for Darwin and Windows.
++    # See https://gitlab.com/pholy/OSCAR-code/-/tree/master/Building.
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 85e38b54b81f..985b2fe18666 100644
+index 985b2fe18666..53603213c1aa 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -74,6 +74,7 @@ mapAliases ({
-   alsaPlugins = alsa-plugins; # Added 2021-06-10
-   alsaTools = alsa-tools; # Added 2021-06-10
-   alsaUtils = alsa-utils; # Added 2021-06-10
-+  AMB-plugins = amb-plugins; # Added 2024-06-12
-   amtk = throw "amtk has been renamed to libgedit-amtk and is now maintained by Gedit Technology"; # Added 2023-12-31
-   angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
-   ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
+@@ -994,6 +994,7 @@ mapAliases ({
+   onlyoffice-bin_7_2 = throw "onlyoffice-bin_7_2 has been renamed to onlyoffice-bin"; # Added 2024-02-05
+   onlyoffice-bin_7_5 = throw "onlyoffice-bin_7_5 has been renamed to onlyoffice-bin_latest (and updated from 7.5.x)"; # Added 2024-02-05
+   oroborus = throw "oroborus was removed, because it was abandoned years ago."; #Added 2023-09-10
++  OSCAR = oscar; # Added 2024-06-12
+   osxfuse = macfuse-stubs; # Added 2021-03-20
+   oxen = throw "'oxen' has been removed, because it was broken, outdated and unmaintained"; # Added 2023-12-09
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c301b8c023b..4cb43ac885cb 100644
+index 4cb43ac885cb..07a07d1d8390 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29504,8 +29504,6 @@ with pkgs;
-   amarok = libsForQt5.callPackage ../applications/audio/amarok { };
-   amarok-kf5 = amarok; # for compatibility
+@@ -39759,7 +39759,7 @@ with pkgs;
  
--  AMB-plugins = callPackage ../applications/audio/AMB-plugins { };
--
-   ams-lv2 = callPackage ../applications/audio/ams-lv2 { };
+   opkg-utils = callPackage ../tools/package-management/opkg-utils { };
  
-   androidStudioPackages = recurseIntoAttrs
+-  OSCAR = qt5.callPackage ../applications/misc/OSCAR { };
++  oscar = qt5.callPackage ../applications/misc/oscar { };
+ 
+   pgmanage = callPackage ../applications/misc/pgmanage { };
+ 

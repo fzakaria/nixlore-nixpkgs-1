@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg, ffmpeg_5: add patches for several CVEs
-Date: Wed, 12 Jun 2024 09:34:24 +0000
-Message-ID: <318912.c2162554942@nixpkgs.nixlore.dev>
-In-Reply-To: <318912@nixpkgs.nixlore.dev>
-References: <318912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: make fetchpatch urls reproducible
+Date: Wed, 12 Jun 2024 09:36:35 +0000
+Message-ID: <318783.c2162558950@nixpkgs.nixlore.dev>
+In-Reply-To: <318783@nixpkgs.nixlore.dev>
+References: <318783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318912#issuecomment-2162554942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318783#issuecomment-2162558950
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-318912-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-318912-to-staging-24.05
-git switch --create backport-318912-to-staging-24.05
-git cherry-pick -x 53ca42587f32f9cb663dc6c252f0517c7a6f66aa f959d366f1fc4276cf48891ec9cff1251badf4a0 59f7e20118f8d5b404a88cc0e3620bf83f348f7b
-```
+thanks for the bump, i forgot to check back and push after running `nixpkgs-review HEAD` to check for rebuilds

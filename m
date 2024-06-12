@@ -1,100 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "IRediTOTO" <IRediTOTO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.notebook: 7.2.0 -> 7.2.1
-Date: Wed, 12 Jun 2024 06:34:52 +0000
-Message-ID: <319226.c2162213116@nixpkgs.nixlore.dev>
-In-Reply-To: <319226@nixpkgs.nixlore.dev>
-References: <319226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.1.4 -> 1.1.13
+Date: Wed, 12 Jun 2024 06:41:52 +0000
+Message-ID: <319240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319226#issuecomment-2162213116
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319240
+X-GitHub-Login: IRediTOTO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319226` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  6 packages marked as broken and skipped:
+## Things done
 
-- python311Packages.jupyter-contrib-nbextensions
-- python311Packages.jupyter-contrib-nbextensions.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.tsfresh
-- python311Packages.tsfresh.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  15 packages failed to build:
+---
 
-- jupyter-all
-- python311Packages.einops
-- python311Packages.einops.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.nikola
-- python311Packages.nikola.dist
-- python311Packages.rotary-embedding-torch
-- python311Packages.rotary-embedding-torch.dist
-- python311Packages.xarray-einstats
-- python311Packages.xarray-einstats.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-- python312Packages.nikola
-- python312Packages.nikola.dist
+Add a :+1: [reaction] to [pull requests you find important].
 
-  55 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- ihaskell
-- jupyter
-- nbqa
-- nbqa.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.jupyter
-- python311Packages.jupyter-contrib-core
-- python311Packages.jupyter-contrib-core.dist
-- python311Packages.jupyter-nbextensions-configurator
-- python311Packages.jupyter-nbextensions-configurator.dist
-- python311Packages.jupyter.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.notebook
-- python311Packages.notebook.dist
-- python311Packages.notedown
-- python311Packages.notedown.dist
-- python311Packages.pydeck
-- python311Packages.pydeck.dist
-- python311Packages.pymoo
-- python311Packages.pymoo.dist
-- python311Packages.qgrid
-- python311Packages.qgrid.dist
-- streamlit (python311Packages.streamlit)
-- streamlit.dist (python311Packages.streamlit.dist)
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.vega
-- python311Packages.vega.dist
-- python312Packages.experiment-utilities
-- python312Packages.experiment-utilities.dist
-- python312Packages.jupyter-contrib-core
-- python312Packages.jupyter-contrib-core.dist
-- python312Packages.jupyter-nbextensions-configurator
-- python312Packages.jupyter-nbextensions-configurator.dist
-- python312Packages.jupytext
-- python312Packages.jupytext.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- python312Packages.notebook
-- python312Packages.notebook.dist
-- python312Packages.notedown
-- python312Packages.notedown.dist
-- python312Packages.pymoo
-- python312Packages.pymoo.dist
-- python312Packages.qgrid
-- python312Packages.qgrid.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- quarto
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319240
+base-commit: 0858a76ff8e8135ac6b9a153a3b22d8b5973c49c

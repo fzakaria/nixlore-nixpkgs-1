@@ -1,27 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorgrind: init at 0-unstable-2016-07-05
-Date: Wed, 12 Jun 2024 08:31:08 +0000
-Message-ID: <319261.rc1636045636@nixpkgs.nixlore.dev>
-In-Reply-To: <319261.patch.b2009235f917@nixpkgs.nixlore.dev>
-References: <319261@nixpkgs.nixlore.dev> <319261.patch.b2009235f917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpicker: 0.2.0 -> 0.3.0
+Date: Wed, 12 Jun 2024 08:31:42 +0000
+Message-ID: <319229.c2162420542@nixpkgs.nixlore.dev>
+In-Reply-To: <319229@nixpkgs.nixlore.dev>
+References: <319229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319261#discussion_r1636045636
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319229#issuecomment-2162420542
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colorgrind/package.nix b/pkgs/by-name/co/colorgrind/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = "colorgrind";
-> +    rev = "6b68367c9713075a40c6719cb24217e9437ffa74";
-> +    hash = "sha256-KVR2IeoAkaTXDjEndPvrKUzOf4Zkha20vcH4TTJqXfM=";
-> +  };
-> +
-> +  installPhase =
-> +    let
-> +      perl' = perl.withPackages (ps: [ ps.TermANSIColor ]);
+Result of `nixpkgs-review pr 319229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-error: attribute 'TermANSIColor' missing
+  3 packages failed to build:
+
+- grimblast
+- hyprpicker
+- xdg-desktop-portal-hyprland

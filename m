@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftlint: init at 0.55.1
-Date: Wed, 12 Jun 2024 14:42:12 +0000
-Message-ID: <318906.c2163200284@nixpkgs.nixlore.dev>
-In-Reply-To: <318906@nixpkgs.nixlore.dev>
-References: <318906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.10.1 -> 1.11.1
+Date: Wed, 12 Jun 2024 14:48:52 +0000
+Message-ID: <318854.r2113287050@nixpkgs.nixlore.dev>
+In-Reply-To: <318854@nixpkgs.nixlore.dev>
+References: <318854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318906#issuecomment-2163200284
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318854#pullrequestreview-2113287050
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1739
+Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>

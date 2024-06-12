@@ -1,192 +1,146 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/40] DisnixWebService: rename to disnix-web-service
-Date: Wed, 12 Jun 2024 04:42:55 +0000
-Message-ID: <319219.patch.10ce52a39c8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/40] FIL-plugins: rename to fil-plugins
+Date: Wed, 12 Jun 2024 04:42:56 +0000
+Message-ID: <319219.patch.4b513942c1f6@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/10ce52a39c8e85b13bda0b90ae473501f7c4bfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/4b513942c1f6b538960f21ec98fb225cef80ad1a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/di/disnix-web-service/package.nix | 66 +++++++++++++++++++
- .../disnix/DisnixWebService/default.nix       | 66 -------------------
+ .../audio/FIL-plugins/default.nix             | 43 -------------------
+ pkgs/by-name/fi/fil-plugins/package.nix       | 43 +++++++++++++++++++
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 4 files changed, 68 insertions(+), 67 deletions(-)
- create mode 100644 pkgs/by-name/di/disnix-web-service/package.nix
- delete mode 100644 pkgs/tools/package-management/disnix/DisnixWebService/default.nix
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 44 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/audio/FIL-plugins/default.nix
+ create mode 100644 pkgs/by-name/fi/fil-plugins/package.nix
 
-diff --git a/pkgs/by-name/di/disnix-web-service/package.nix b/pkgs/by-name/di/disnix-web-service/package.nix
-new file mode 100644
-index 000000000000..8253221f5940
---- /dev/null
-+++ b/pkgs/by-name/di/disnix-web-service/package.nix
-@@ -0,0 +1,66 @@
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, ant, jdk, xmlstarlet, axis2, dbus_java }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "disnix-web-service";
-+  version = "0.10.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "svanderburg";
-+    repo = "DisnixWebService";
-+    rev = "DisnixWebService-${finalAttrs.version}";
-+    hash = "sha256-zcYr2Ytx4pevSthTQLpnQ330wDxN9dWsZA20jbO6PxQ=";
-+  };
-+
-+  patches = [
-+    # Correct the DisnixWebService build for compatibility with Axis2 1.8.1
-+    # See https://github.com/svanderburg/DisnixWebService/pull/2
-+    (fetchpatch {
-+      url = "https://github.com/svanderburg/DisnixWebService/commit/cee99c6af744b5dda16728a70ebd2800f61871a0.patch";
-+      hash = "sha256-4rSEN8AwivUXUCIUYFBRIoE19jVDv+Vpgakmy8fR06A=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    ant
-+    jdk
-+    xmlstarlet
-+  ];
-+
-+  env = {
-+    PREFIX = "\${env.out}";
-+    AXIS2_LIB = "${axis2}/lib";
-+    AXIS2_WEBAPP = "${axis2}/webapps/axis2";
-+    DBUS_JAVA_LIB = "${dbus_java}/share/java";
-+  };
-+
-+  prePatch = ''
-+    # add modificationtime="0" to the <jar> and <war> tasks to achieve reproducibility
-+    xmlstarlet ed -L -a "//jar|//war" -t attr -n "modificationtime" -v "0" build.xml
-+
-+    sed -i -e "s|#JAVA_HOME=|JAVA_HOME=${jdk}|" \
-+       -e "s|#AXIS2_LIB=|AXIS2_LIB=${axis2}/lib|" \
-+        scripts/disnix-soap-client
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    ant
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ant install
-+    runHook postIntall
-+  '';
-+
-+  meta = {
-+    description = "SOAP interface and client for Disnix";
-+    mainProgram = "disnix-soap-client";
-+    homepage = "https://github.com/svanderburg/DisnixWebService";
-+    changelog = "https://github.com/svanderburg/DisnixWebService/blob/${finalAttrs.src.rev}/NEWS.txt";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.sander ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
+diff --git a/pkgs/applications/audio/FIL-plugins/default.nix b/pkgs/applications/audio/FIL-plugins/default.nix
 deleted file mode 100644
-index d11bc0958994..000000000000
---- a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
+index 7aec4cff3558..000000000000
+--- a/pkgs/applications/audio/FIL-plugins/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, ant, jdk, xmlstarlet, axis2, dbus_java }:
+@@ -1,43 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, ladspaH
+-}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "DisnixWebService";
--  version = "0.10.1";
+-stdenv.mkDerivation rec {
+-  pname = "FIL-plugins";
+-  version = "0.3.0";
 -
--  src = fetchFromGitHub {
--    owner = "svanderburg";
--    repo = "DisnixWebService";
--    rev = "DisnixWebService-${finalAttrs.version}";
--    hash = "sha256-zcYr2Ytx4pevSthTQLpnQ330wDxN9dWsZA20jbO6PxQ=";
+-  src = fetchurl {
+-    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
+-    hash = "sha256-HAvycSEZZfZwoVp3g7QWcwfbdyZKwWJKBuVmeWTajuk=";
 -  };
 -
--  patches = [
--    # Correct the DisnixWebService build for compatibility with Axis2 1.8.1
--    # See https://github.com/svanderburg/DisnixWebService/pull/2
--    (fetchpatch {
--      url = "https://github.com/svanderburg/DisnixWebService/commit/cee99c6af744b5dda16728a70ebd2800f61871a0.patch";
--      hash = "sha256-4rSEN8AwivUXUCIUYFBRIoE19jVDv+Vpgakmy8fR06A=";
--    })
--  ];
+-  buildInputs = [ ladspaH ];
 -
--  nativeBuildInputs = [
--    ant
--    jdk
--    xmlstarlet
--  ];
--
--  env = {
--    PREFIX = "\${env.out}";
--    AXIS2_LIB = "${axis2}/lib";
--    AXIS2_WEBAPP = "${axis2}/webapps/axis2";
--    DBUS_JAVA_LIB = "${dbus_java}/share/java";
--  };
--
--  prePatch = ''
--    # add modificationtime="0" to the <jar> and <war> tasks to achieve reproducibility
--    xmlstarlet ed -L -a "//jar|//war" -t attr -n "modificationtime" -v "0" build.xml
--
--    sed -i -e "s|#JAVA_HOME=|JAVA_HOME=${jdk}|" \
--       -e "s|#AXIS2_LIB=|AXIS2_LIB=${axis2}/lib|" \
--        scripts/disnix-soap-client
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace /usr/lib/ladspa "$out/lib/ladspa" \
+-      --replace g++             "$CXX"
 -  '';
 -
--  buildPhase = ''
--    runHook preBuild
--    ant
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    ant install
--    runHook postIntall
+-  preInstall = ''
+-    mkdir -p "$out/lib/ladspa"
 -  '';
 -
 -  meta = {
--    description = "SOAP interface and client for Disnix";
--    mainProgram = "disnix-soap-client";
--    homepage = "https://github.com/svanderburg/DisnixWebService";
--    changelog = "https://github.com/svanderburg/DisnixWebService/blob/${finalAttrs.src.rev}/NEWS.txt";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.sander ];
+-    description = "Four-band parametric equaliser, which has the nice property of being stable even while parameters are being changed";
+-    longDescription = ''
+-      Each section has an active/bypass switch, frequency, bandwidth and gain controls.
+-      There is also a global bypass switch and gain control.
+-      The 2nd order resonant filters are implemented using a Mitra-Regalia style lattice filter.
+-      All switches and controls are internally smoothed, so they can be used 'live' whithout any clicks or zipper noises.
+-      This should make this plugin a good candidate for use in systems that allow automation of plugin control ports, such as Ardour, or for stage use.
+-    '';
+-    version = version;
+-    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.magnetophon ];
 -    platforms = lib.platforms.linux;
 -  };
--})
+-}
+diff --git a/pkgs/by-name/fi/fil-plugins/package.nix b/pkgs/by-name/fi/fil-plugins/package.nix
+new file mode 100644
+index 000000000000..bd83f80b1071
+--- /dev/null
++++ b/pkgs/by-name/fi/fil-plugins/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchurl
++, ladspaH
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fil-plugins";
++  version = "0.3.0";
++
++  src = fetchurl {
++    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
++    hash = "sha256-HAvycSEZZfZwoVp3g7QWcwfbdyZKwWJKBuVmeWTajuk=";
++  };
++
++  buildInputs = [ ladspaH ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace /usr/lib/ladspa "$out/lib/ladspa" \
++      --replace g++             "$CXX"
++  '';
++
++  preInstall = ''
++    mkdir -p "$out/lib/ladspa"
++  '';
++
++  meta = {
++    description = "Four-band parametric equaliser, which has the nice property of being stable even while parameters are being changed";
++    longDescription = ''
++      Each section has an active/bypass switch, frequency, bandwidth and gain controls.
++      There is also a global bypass switch and gain control.
++      The 2nd order resonant filters are implemented using a Mitra-Regalia style lattice filter.
++      All switches and controls are internally smoothed, so they can be used 'live' whithout any clicks or zipper noises.
++      This should make this plugin a good candidate for use in systems that allow automation of plugin control ports, such as Ardour, or for stage use.
++    '';
++    version = version;
++    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++  };
++}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d80b71116867..9ba4040cd869 100644
+index 9ba4040cd869..fabc1572cdf0 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -264,6 +264,7 @@ mapAliases ({
-   dgsh = throw "'dgsh' has been removed, as it was broken and unmaintained"; # added 2024-05-09
-   dhcp = throw "dhcp (ISC DHCP) has been removed from nixpkgs, because it reached its end of life"; # Added 2023-04-04
-   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
-+  DisnixWebService = disnix-web-service; # Added 2024-06-12
-   dnnl = oneDNN; # Added 2020-04-22
-   docker-machine = throw "'docker-machine' has been removed, because the upstream project was archived"; # Added 2023-12-27
-   docker-machine-kvm = throw "'docker-machine-kvm' has been removed, because 'docker-machine' was archived upstream and removed"; # Added 2023-12-27
+@@ -378,6 +378,7 @@ mapAliases ({
+   fastnlo_toolkit = fastnlo-toolkit; # Added 2024-01-03
+   inherit (luaPackages) fennel; # Added 2022-09-24
+   fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve
++  FIL-plugins = fil-plugins; # Added 2024-06-12
+   findimagedupes = throw "findimagedupes has been removed because the perl bindings are no longer compatible"; # Added 2023-07-10
+   finger_bsd = bsd-finger;
+   fingerd_bsd = bsd-fingerd;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9405af8ddb0..04e0162158e6 100644
+index 04e0162158e6..b4fecaf29ebc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39726,7 +39726,7 @@ with pkgs;
+@@ -30600,8 +30600,6 @@ with pkgs;
  
-   disnixos = callPackage ../tools/package-management/disnix/disnixos { };
+   fig2dev = callPackage ../applications/graphics/fig2dev { };
  
--  DisnixWebService = callPackage ../tools/package-management/disnix/DisnixWebService {
-+  disnix-web-service = callPackage ../by-name/di/disnix-web-service/package.nix {
-     jdk = jdk8;
+-  FIL-plugins = callPackage ../applications/audio/FIL-plugins { };
+-
+   finalfrontier = callPackage ../applications/science/machine-learning/finalfrontier {
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
- 

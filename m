@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] chromium: fix building M125 with ninja 1.12
-Date: Wed, 12 Jun 2024 14:11:04 +0000
-Message-ID: <319332.merged.1718201464@nixpkgs.nixlore.dev>
-In-Reply-To: <319332@nixpkgs.nixlore.dev>
-References: <319332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sfwbar 1.0_beta13 -> 1.0_beta14
+Date: Wed, 12 Jun 2024 14:13:04 +0000
+Message-ID: <319293.c2163123404@nixpkgs.nixlore.dev>
+In-Reply-To: <319293@nixpkgs.nixlore.dev>
+References: <319293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319332
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319293#issuecomment-2163123404
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2ff09eadf5a41ffd4c1054c606a9455f974753a0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1738

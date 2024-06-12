@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.9.1 -> 1.9.2
-Date: Wed, 12 Jun 2024 17:00:13 +0000
-Message-ID: <319311.rc1636812594@nixpkgs.nixlore.dev>
-In-Reply-To: <319311.rc1636446276@nixpkgs.nixlore.dev>
-References: <319311@nixpkgs.nixlore.dev> <319311.rc1636446276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curtail: 1.9.1 -> 1.10.0
+Date: Wed, 12 Jun 2024 17:13:46 +0000
+Message-ID: <319141.merged.1718212426@nixpkgs.nixlore.dev>
+In-Reply-To: <319141@nixpkgs.nixlore.dev>
+References: <319141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319311#discussion_r1636812594
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319141
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
-> @@ -33,13 +33,13 @@ lib.checkListOfEnum "where-is-my-sddm-theme: variant" validVariants variants
-> [...]
-> +  version = "1.9.2";
->  
->    src = fetchFromGitHub {
->      owner = "stepanzubkov";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    hash = "sha256-o9SpzSmHygHix3BUaMQRwLvgy2BdDsBXmiLDU+9u/6Q=";
-> +    repo = "where-is-my-sddm-theme";
-
-Not necessarily, we could simply use a `let...in` clause.
+Merged into master as fbc538f6cd728268a6722549ee5955811fb855aa.

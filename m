@@ -1,27 +1,22 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nextcloud: add objectstore test, refactor testing structure
-Date: Wed, 12 Jun 2024 12:05:19 +0000
-Message-ID: <319048.rc1636343020@nixpkgs.nixlore.dev>
-In-Reply-To: <319048.rc1634768783@nixpkgs.nixlore.dev>
-References: <319048@nixpkgs.nixlore.dev> <319048.rc1634768783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emphasize luarocks "bootstrap" to avoid user confusion
+Date: Wed, 12 Jun 2024 12:52:43 +0000
+Message-ID: <318852.rc1636411748@nixpkgs.nixlore.dev>
+In-Reply-To: <318852.patch.bf4329ac2db6@nixpkgs.nixlore.dev>
+References: <318852@nixpkgs.nixlore.dev> <318852.patch.bf4329ac2db6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319048#discussion_r1636343020
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318852#discussion_r1636411748
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-> @@ -1,27 +1,27 @@
-> [...]
-> -in {
-> -  name = "nextcloud-basic";
-> +with import ../../lib/testing-python.nix { inherit system pkgs; };
-> +runTest ({ config, ... }: {
-> +  inherit name;
->    meta = with pkgs.lib.maintainers; {
-> -    maintainers = [ globin eqyiel ];
-> +    maintainers = [ globin eqyiel ma27 ];
+> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+> @@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    postInstall = ''
+>      sed -e "1s@.*@#! ${lua}/bin/lua$LUA_SUFFIX@" -i "$out"/bin/*
+>      substituteInPlace $out/etc/luarocks/* \
+> -     --replace '${lua.luaOnBuild}' '${lua}'
 
-I am still watching, just don't have enough free time to actively work on larger issues and generally don't want to interfere with low quality feedback. If there were urgent matters to be worked on, I'd still do so.
+@Artturin just wanted to confirm with you this was the correct choice and wont explode on crosscompilation

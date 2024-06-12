@@ -1,51 +1,75 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwacom: 2.11.0 -> 2.12.1
-Date: Wed, 12 Jun 2024 08:55:34 +0000
-Message-ID: <319276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwacom: 2.11.0 -> 2.12.2
+Date: Wed, 12 Jun 2024 08:55:35 +0000
+Message-ID: <319276.patch.de493c4f8cf6@nixpkgs.nixlore.dev>
+In-Reply-To: <319276@nixpkgs.nixlore.dev>
+References: <319276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319276/commits/de493c4f8cf6c208d86616c63c401d2405627b07
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Includes the libwacom-surface update.
-
 Closes: https://github.com/NixOS/nixpkgs/pull/317796
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libwacom/default.nix | 9 ++-------
+ pkgs/development/libraries/libwacom/surface.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319276
-base-commit: 5e49730c7417d9aa412c8b1e2d135d2b96c7d598
+diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+index 58c9b7c7f666..22aab5c66944 100644
+--- a/pkgs/development/libraries/libwacom/default.nix
++++ b/pkgs/development/libraries/libwacom/default.nix
+@@ -8,14 +8,13 @@
+ , udev
+ , libevdev
+ , libgudev
+-, libxml2
+ , python3
+ , valgrind
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libwacom";
+-  version = "2.11.0";
++  version = "2.12.2";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -23,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxwacom";
+     repo = "libwacom";
+     rev = "libwacom-${version}";
+-    hash = "sha256-TQOe954Zos3VpAG5M/O5je9dr8d4gOXIwy4xl3o+e1g=";
++    hash = "sha256-dxnXh+O/8q8ShsPbpqvaBPNQR6lJBphBolYTmcJEF/0=";
+   };
+ 
+   postPatch = ''
+@@ -53,10 +52,6 @@ stdenv.mkDerivation rec {
+     "-Dtests=${if doCheck then "enabled" else "disabled"}"
+   ];
+ 
+-  checkInputs = [
+-    libxml2
+-  ];
+-
+   nativeCheckInputs = [
+     valgrind
+     (python3.withPackages (ps: with ps; [
+diff --git a/pkgs/development/libraries/libwacom/surface.nix b/pkgs/development/libraries/libwacom/surface.nix
+index 54f5c424fda3..0d6ec49a6a5b 100644
+--- a/pkgs/development/libraries/libwacom/surface.nix
++++ b/pkgs/development/libraries/libwacom/surface.nix
+@@ -7,8 +7,8 @@ let
+   libwacom-surface = fetchFromGitHub {
+     owner = "linux-surface";
+     repo = "libwacom-surface";
+-    rev = "v2.10.0-1";
+-    hash = "sha256-5/9X20veXazXEdSDGY5aMGQixulqMlC5Av0NGOF9m98=";
++    rev = "v2.12.0-1";
++    hash = "sha256-z/qNXbe89/0GIDj0BDQY6xdjHKA9chAPpviHPtBLjFM=";
+   };
+ in libwacom.overrideAttrs (old: {
+   pname = "libwacom-surface";

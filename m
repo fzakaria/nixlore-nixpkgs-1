@@ -1,274 +1,484 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/40] ChowKick: rename to chow-kick
-Date: Wed, 12 Jun 2024 04:42:53 +0000
-Message-ID: <319219.patch.0d9354ab4e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/40] CoinMP: rename to coinmp
+Date: Wed, 12 Jun 2024 04:42:54 +0000
+Message-ID: <319219.patch.e6197ccffcff@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/0d9354ab4e2203f192736566a7f44ea9e016d38d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/e6197ccffcffaea30167bcc7aa4f0b292ad7c61a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ChowKick/default.nix  | 107 ------------------
- pkgs/applications/audio/chow-kick/default.nix | 107 ++++++++++++++++++
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   2 +-
- 4 files changed, 109 insertions(+), 108 deletions(-)
- delete mode 100644 pkgs/applications/audio/ChowKick/default.nix
- create mode 100644 pkgs/applications/audio/chow-kick/default.nix
+ ...terpret_cast-from-NULL-to-C-cast-see.patch | 95 +++++++++++++++++++
+ ...tatic_cast-for-static-cast-fixes-319.patch | 25 +++++
+ ...et_cast-of-NULL-to-C-style-case-fixe.patch | 26 +++++
+ pkgs/by-name/co/coinmp/package.nix            | 42 ++++++++
+ ...terpret_cast-from-NULL-to-C-cast-see.patch | 95 -------------------
+ ...tatic_cast-for-static-cast-fixes-319.patch | 25 -----
+ ...et_cast-of-NULL-to-C-style-case-fixe.patch | 26 -----
+ pkgs/development/libraries/CoinMP/default.nix | 42 --------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 10 files changed, 189 insertions(+), 190 deletions(-)
+ create mode 100644 pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+ create mode 100644 pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch
+ create mode 100644 pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
+ create mode 100644 pkgs/by-name/co/coinmp/package.nix
+ delete mode 100644 pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+ delete mode 100644 pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch
+ delete mode 100644 pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
+ delete mode 100644 pkgs/development/libraries/CoinMP/default.nix
 
-diff --git a/pkgs/applications/audio/ChowKick/default.nix b/pkgs/applications/audio/ChowKick/default.nix
-deleted file mode 100644
-index 0eec7ea32d32..000000000000
---- a/pkgs/applications/audio/ChowKick/default.nix
-+++ /dev/null
-@@ -1,107 +0,0 @@
--{ alsa-lib
--, at-spi2-core
--, brotli
--, cmake
--, curl
--, dbus
--, libepoxy
--, fetchFromGitHub
--, freeglut
--, freetype
--, gtk2-x11
--, lib
--, libGL
--, libXcursor
--, libXdmcp
--, libXext
--, libXinerama
--, libXrandr
--, libXtst
--, libdatrie
--, libjack2
--, libpsl
--, libselinux
--, libsepol
--, libsysprof-capture
--, libthai
--, libxkbcommon
--, lv2
--, pcre
--, pkg-config
--, python3
--, sqlite
--, stdenv
--, util-linuxMinimal
--, webkitgtk
--}:
--
--stdenv.mkDerivation rec {
--  pname = "ChowKick";
--  version = "1.1.1";
--
--  src = fetchFromGitHub {
--    owner = "Chowdhury-DSP";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0amnp0p7ckbbr9dcbdnld1ryv46kvza2dj8m6hzmi7c1s4df8x5q";
--    fetchSubmodules = true;
--  };
--
--  nativeBuildInputs = [
--    pkg-config
--    cmake
--  ];
--  buildInputs = [
--    alsa-lib
--    at-spi2-core
--    brotli
--    curl
--    dbus
--    libepoxy
--    freeglut
--    freetype
--    gtk2-x11
--    libGL
--    libXcursor
--    libXdmcp
--    libXext
--    libXinerama
--    libXrandr
--    libXtst
--    libdatrie
--    libjack2
--    libpsl
--    libselinux
--    libsepol
--    libsysprof-capture
--    libthai
--    libxkbcommon
--    lv2
--    pcre
--    python3
--    sqlite
--    util-linuxMinimal
--    webkitgtk
--  ];
--
--  cmakeFlags = [
--    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
--    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
--  ];
--
--  installPhase = ''
--    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/bin
--    cp -r ChowKick_artefacts/Release/LV2//${pname}.lv2 $out/lib/lv2
--    cp -r ChowKick_artefacts/Release/VST3/${pname}.vst3 $out/lib/vst3
--    cp ChowKick_artefacts/Release/Standalone/${pname}  $out/bin
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/Chowdhury-DSP/ChowKick";
--    description = "Kick synthesizer based on old-school drum machine circuits";
--    license = with licenses; [ bsd3 ];
--    maintainers = with maintainers; [ magnetophon ];
--    platforms = platforms.linux;
--    mainProgram = "ChowKick";
--  };
--}
-diff --git a/pkgs/applications/audio/chow-kick/default.nix b/pkgs/applications/audio/chow-kick/default.nix
+diff --git a/pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch b/pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
 new file mode 100644
-index 000000000000..1017e94c9720
+index 000000000000..fccba169df49
 --- /dev/null
-+++ b/pkgs/applications/audio/chow-kick/default.nix
-@@ -0,0 +1,107 @@
-+{ alsa-lib
-+, at-spi2-core
-+, brotli
-+, cmake
-+, curl
-+, dbus
-+, libepoxy
-+, fetchFromGitHub
-+, freeglut
-+, freetype
-+, gtk2-x11
-+, lib
-+, libGL
-+, libXcursor
-+, libXdmcp
-+, libXext
-+, libXinerama
-+, libXrandr
-+, libXtst
-+, libdatrie
-+, libjack2
-+, libpsl
-+, libselinux
-+, libsepol
-+, libsysprof-capture
-+, libthai
-+, libxkbcommon
-+, lv2
-+, pcre
-+, pkg-config
-+, python3
-+, sqlite
-+, stdenv
-+, util-linuxMinimal
-+, webkitgtk
-+}:
++++ b/pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+@@ -0,0 +1,95 @@
++From 0259f2b936ee0d9288ff39c509c69a66f5b13b80 Mon Sep 17 00:00:00 2001
++From: Stefan Vigerske <svigerske@gams.com>
++Date: Mon, 11 Mar 2019 16:34:25 +0000
++Subject: [PATCH 1/2] change more reinterpret_cast from NULL to C-cast, see
++ also #93
++
++---
++ Clp/src/AbcSimplex.cpp | 48 +++++++++++++++++++++---------------------
++ Clp/src/ClpModel.cpp   |  2 +-
++ 2 files changed, 25 insertions(+), 25 deletions(-)
++
++diff --git a/Clp/src/AbcSimplex.cpp b/Clp/src/AbcSimplex.cpp
++index 0eacd91e..1715e6d8 100644
++--- a/Clp/src/AbcSimplex.cpp
+++++ b/Clp/src/AbcSimplex.cpp
++@@ -368,19 +368,19 @@ AbcSimplex::gutsOfInitialize(int numberRows,int numberColumns,bool doMore)
++     // say Steepest pricing
++     abcDualRowPivot_ = new AbcDualRowSteepest();
++     abcPrimalColumnPivot_ = new AbcPrimalColumnSteepest();
++-    internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
+++    internalStatus_ = newArray((unsigned char *)NULL,
++ 			       sizeArray+maximumNumberTotal_);
++-    abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-    abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-    abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
++-    abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-    abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
++-    //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
++-    //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
++-    scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-    offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-    abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-    abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
+++    abcLower_ = newArray((double *)NULL,sizeArray);
+++    abcUpper_ = newArray((double *)NULL,sizeArray);
+++    abcCost_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
+++    abcDj_ = newArray((double *)NULL,sizeArray);
+++    abcSolution_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
+++    //fromExternal_ = newArray((int *)NULL,sizeArray);
+++    //toExternal_ = newArray((int *)NULL,sizeArray);
+++    scaleFromExternal_ = newArray((double *)NULL,sizeArray);
+++    offset_ = newArray((double *)NULL,sizeArray);
+++    abcPerturbation_ = newArray((double *)NULL,sizeArray);
+++    abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
++     // Fill perturbation array
++     setupPointers(maximumAbcNumberRows_,maximumAbcNumberColumns_);
++     fillPerturbation(0,maximumNumberTotal_);
++@@ -554,19 +554,19 @@ AbcSimplex::createSubProblem(int numberColumns,const int * whichColumn)
++   subProblem->maximumNumberTotal_= maximumAbcNumberRows_+numberColumns;
++   subProblem->numberTotalWithoutFixed_= subProblem->numberTotal_;
++   int sizeArray=2*subProblem->maximumNumberTotal_+maximumAbcNumberRows_;
++-  subProblem->internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
+++  subProblem->internalStatus_ = newArray((unsigned char *)NULL,
++ 					 sizeArray+subProblem->maximumNumberTotal_);
++-  subProblem->abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-  subProblem->abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-  subProblem->abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
++-  subProblem->abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-  subProblem->abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
++-  //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
++-  //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
++-  subProblem->scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-  subProblem->offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-  subProblem->abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
++-  subProblem->abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
+++  subProblem->abcLower_ = newArray((double *)NULL,sizeArray);
+++  subProblem->abcUpper_ = newArray((double *)NULL,sizeArray);
+++  subProblem->abcCost_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
+++  subProblem->abcDj_ = newArray((double *)NULL,sizeArray);
+++  subProblem->abcSolution_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
+++  //fromExternal_ = newArray((int *)NULL,sizeArray);
+++  //toExternal_ = newArray((int *)NULL,sizeArray);
+++  subProblem->scaleFromExternal_ = newArray((double *)NULL,sizeArray);
+++  subProblem->offset_ = newArray((double *)NULL,sizeArray);
+++  subProblem->abcPerturbation_ = newArray((double *)NULL,sizeArray);
+++  subProblem->abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
++   subProblem->setupPointers(maximumAbcNumberRows_,numberColumns);
++   // could use arrays - but for now be safe
++   int * backward = new int [numberFullColumns+numberRows_];
++diff --git a/Clp/src/ClpModel.cpp b/Clp/src/ClpModel.cpp
++index 1fc905c4..83aa3b63 100644
++--- a/Clp/src/ClpModel.cpp
+++++ b/Clp/src/ClpModel.cpp
++@@ -3845,7 +3845,7 @@ ClpModel::writeMps(const char *filename,
++      writer.setMpsData(*(matrix_->getPackedMatrix()), COIN_DBL_MAX,
++                        getColLower(), getColUpper(),
++                        objective,
++-                       reinterpret_cast<const char*> (NULL) /*integrality*/,
+++                       (const char*)NULL /*integrality*/,
++                        getRowLower(), getRowUpper(),
++                        columnNames, rowNames);
++      // Pass in array saying if each variable integer
++-- 
++2.37.3
++
+diff --git a/pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch b/pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch
+new file mode 100644
+index 000000000000..3f1790bd50c3
+--- /dev/null
++++ b/pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch
+@@ -0,0 +1,25 @@
++From b36a5bd502fbf6b8ad31b6bc35c7bab4aff24313 Mon Sep 17 00:00:00 2001
++From: Stefan Vigerske <svigerske@gams.com>
++Date: Mon, 20 Jul 2020 18:39:20 +0200
++Subject: [PATCH] use static_cast for static cast, fixes #319
++
++---
++ Cbc/src/CbcModel.cpp | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/Cbc/src/CbcModel.cpp b/Cbc/src/CbcModel.cpp
++index 8603942b..239bf0b4 100644
++--- a/Cbc/src/CbcModel.cpp
+++++ b/Cbc/src/CbcModel.cpp
++@@ -5357,7 +5357,7 @@ void CbcModel::branchAndBound(int doStatistics)
++         OsiClpSolverInterface * clpSolver
++         = dynamic_cast<OsiClpSolverInterface *> (solver_);
++         if (clpSolver)
++-            clpSolver->setFakeObjective(reinterpret_cast<double *> (NULL));
+++            clpSolver->setFakeObjective(static_cast<double *> (NULL));
++     }
++ #endif
++     moreSpecialOptions_ = saveMoreSpecialOptions;
++-- 
++2.37.3
++
+diff --git a/pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch b/pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
+new file mode 100644
+index 000000000000..b1ca1806b5a9
+--- /dev/null
++++ b/pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
+@@ -0,0 +1,26 @@
++From 4571de031e528bc145590d6a1be5ceb87bd8cdb5 Mon Sep 17 00:00:00 2001
++From: Stefan Vigerske <svigerske@gams.com>
++Date: Mon, 11 Mar 2019 16:29:20 +0000
++Subject: [PATCH 2/2] change reinterpret_cast of NULL to C-style case, fixes
++ #93
++
++---
++ Clp/src/OsiClp/OsiClpSolverInterface.cpp | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/Clp/src/OsiClp/OsiClpSolverInterface.cpp b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
++index 55dd4dcd..a0217d42 100644
++--- a/Clp/src/OsiClp/OsiClpSolverInterface.cpp
+++++ b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
++@@ -1448,7 +1448,7 @@ OsiClpSolverInterface::setupForRepeatedUse(int senseOfAdventure, int printOut)
++   if (stopPrinting) {
++     CoinMessages * messagesPointer = modelPtr_->messagesPointer();
++     // won't even build messages 
++-    messagesPointer->setDetailMessages(100,10000,reinterpret_cast<int *> (NULL));
+++    messagesPointer->setDetailMessages(100,10000,(int*)NULL);
++   }
++ #endif
++ }
++-- 
++2.37.3
++
+diff --git a/pkgs/by-name/co/coinmp/package.nix b/pkgs/by-name/co/coinmp/package.nix
+new file mode 100644
+index 000000000000..c6c0eb953acf
+--- /dev/null
++++ b/pkgs/by-name/co/coinmp/package.nix
+@@ -0,0 +1,42 @@
++{ lib, stdenv, fetchurl, fetchpatch }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "chow-kick";
-+  version = "1.1.1";
++  pname = "coinmp";
++  version = "1.8.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "Chowdhury-DSP";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0amnp0p7ckbbr9dcbdnld1ryv46kvza2dj8m6hzmi7c1s4df8x5q";
-+    fetchSubmodules = true;
++  src = fetchurl {
++    url = "https://www.coin-or.org/download/source/CoinMP/${pname}-${version}.tgz";
++    sha256 = "13d3j1sdcjzpijp4qks3n0zibk649ac3hhv88hkk8ffxrc6gnn9l";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+  ];
-+  buildInputs = [
-+    alsa-lib
-+    at-spi2-core
-+    brotli
-+    curl
-+    dbus
-+    libepoxy
-+    freeglut
-+    freetype
-+    gtk2-x11
-+    libGL
-+    libXcursor
-+    libXdmcp
-+    libXext
-+    libXinerama
-+    libXrandr
-+    libXtst
-+    libdatrie
-+    libjack2
-+    libpsl
-+    libselinux
-+    libsepol
-+    libsysprof-capture
-+    libthai
-+    libxkbcommon
-+    lv2
-+    pcre
-+    python3
-+    sqlite
-+    util-linuxMinimal
-+    webkitgtk
++  patches = [
++    # backport build fixes for pkgsMusl.CoinMP
++    (fetchpatch {
++      url = "https://github.com/coin-or/Cgl/commit/57d8c71cd50dc27a89eaeb4672499bca55f1fd72.patch";
++      extraPrefix = "Cgl/";
++      stripLen = 1;
++      hash = "sha256-NdwXpIL1w6kHVfhBFscTlpriQOfUXx860/4x7pK+698=";
++    })
++    # https://github.com/coin-or/Clp/commit/b637e1d633425ae21ec041bf7f9e06f56b741de0
++    ./0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
++    # https://github.com/coin-or/Clp/commit/e749fe6b11a90006d744af2ca2691220862e3a59
++    ./0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
++    # https://github.com/coin-or/Cbc/commit/584fd12fba6a562d49864f44bedd13ee32d06999
++    ./0001-use-static_cast-for-static-cast-fixes-319.patch
 +  ];
 +
-+  cmakeFlags = [
-+    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
-+    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
-+  ];
++  enableParallelBuilding = true;
 +
-+  installPhase = ''
-+    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/bin
-+    cp -r ChowKick_artefacts/Release/LV2//${pname}.lv2 $out/lib/lv2
-+    cp -r ChowKick_artefacts/Release/VST3/${pname}.vst3 $out/lib/vst3
-+    cp ChowKick_artefacts/Release/Standalone/${pname}  $out/bin
-+  '';
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    CXXFLAGS = "-std=c++14";
++  };
++
++  hardeningDisable = [ "format" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Chowdhury-DSP/ChowKick";
-+    description = "Kick synthesizer based on old-school drum machine circuits";
-+    license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ magnetophon ];
-+    platforms = platforms.linux;
-+    mainProgram = "ChowKick";
++    homepage = "https://projects.coin-or.org/CoinMP/";
++    description = "COIN-OR lightweight API for COIN-OR libraries CLP, CBC, and CGL";
++    platforms = platforms.unix;
++    license = licenses.epl10;
 +  };
 +}
+diff --git a/pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch b/pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+deleted file mode 100644
+index fccba169df49..000000000000
+--- a/pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
++++ /dev/null
+@@ -1,95 +0,0 @@
+-From 0259f2b936ee0d9288ff39c509c69a66f5b13b80 Mon Sep 17 00:00:00 2001
+-From: Stefan Vigerske <svigerske@gams.com>
+-Date: Mon, 11 Mar 2019 16:34:25 +0000
+-Subject: [PATCH 1/2] change more reinterpret_cast from NULL to C-cast, see
+- also #93
+-
+----
+- Clp/src/AbcSimplex.cpp | 48 +++++++++++++++++++++---------------------
+- Clp/src/ClpModel.cpp   |  2 +-
+- 2 files changed, 25 insertions(+), 25 deletions(-)
+-
+-diff --git a/Clp/src/AbcSimplex.cpp b/Clp/src/AbcSimplex.cpp
+-index 0eacd91e..1715e6d8 100644
+---- a/Clp/src/AbcSimplex.cpp
+-+++ b/Clp/src/AbcSimplex.cpp
+-@@ -368,19 +368,19 @@ AbcSimplex::gutsOfInitialize(int numberRows,int numberColumns,bool doMore)
+-     // say Steepest pricing
+-     abcDualRowPivot_ = new AbcDualRowSteepest();
+-     abcPrimalColumnPivot_ = new AbcPrimalColumnSteepest();
+--    internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
+-+    internalStatus_ = newArray((unsigned char *)NULL,
+- 			       sizeArray+maximumNumberTotal_);
+--    abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--    abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--    abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
+--    abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--    abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
+--    //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
+--    //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
+--    scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--    offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--    abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--    abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
+-+    abcLower_ = newArray((double *)NULL,sizeArray);
+-+    abcUpper_ = newArray((double *)NULL,sizeArray);
+-+    abcCost_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
+-+    abcDj_ = newArray((double *)NULL,sizeArray);
+-+    abcSolution_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
+-+    //fromExternal_ = newArray((int *)NULL,sizeArray);
+-+    //toExternal_ = newArray((int *)NULL,sizeArray);
+-+    scaleFromExternal_ = newArray((double *)NULL,sizeArray);
+-+    offset_ = newArray((double *)NULL,sizeArray);
+-+    abcPerturbation_ = newArray((double *)NULL,sizeArray);
+-+    abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
+-     // Fill perturbation array
+-     setupPointers(maximumAbcNumberRows_,maximumAbcNumberColumns_);
+-     fillPerturbation(0,maximumNumberTotal_);
+-@@ -554,19 +554,19 @@ AbcSimplex::createSubProblem(int numberColumns,const int * whichColumn)
+-   subProblem->maximumNumberTotal_= maximumAbcNumberRows_+numberColumns;
+-   subProblem->numberTotalWithoutFixed_= subProblem->numberTotal_;
+-   int sizeArray=2*subProblem->maximumNumberTotal_+maximumAbcNumberRows_;
+--  subProblem->internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
+-+  subProblem->internalStatus_ = newArray((unsigned char *)NULL,
+- 					 sizeArray+subProblem->maximumNumberTotal_);
+--  subProblem->abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--  subProblem->abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--  subProblem->abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
+--  subProblem->abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--  subProblem->abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
+--  //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
+--  //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
+--  subProblem->scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--  subProblem->offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--  subProblem->abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
+--  subProblem->abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
+-+  subProblem->abcLower_ = newArray((double *)NULL,sizeArray);
+-+  subProblem->abcUpper_ = newArray((double *)NULL,sizeArray);
+-+  subProblem->abcCost_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
+-+  subProblem->abcDj_ = newArray((double *)NULL,sizeArray);
+-+  subProblem->abcSolution_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
+-+  //fromExternal_ = newArray((int *)NULL,sizeArray);
+-+  //toExternal_ = newArray((int *)NULL,sizeArray);
+-+  subProblem->scaleFromExternal_ = newArray((double *)NULL,sizeArray);
+-+  subProblem->offset_ = newArray((double *)NULL,sizeArray);
+-+  subProblem->abcPerturbation_ = newArray((double *)NULL,sizeArray);
+-+  subProblem->abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
+-   subProblem->setupPointers(maximumAbcNumberRows_,numberColumns);
+-   // could use arrays - but for now be safe
+-   int * backward = new int [numberFullColumns+numberRows_];
+-diff --git a/Clp/src/ClpModel.cpp b/Clp/src/ClpModel.cpp
+-index 1fc905c4..83aa3b63 100644
+---- a/Clp/src/ClpModel.cpp
+-+++ b/Clp/src/ClpModel.cpp
+-@@ -3845,7 +3845,7 @@ ClpModel::writeMps(const char *filename,
+-      writer.setMpsData(*(matrix_->getPackedMatrix()), COIN_DBL_MAX,
+-                        getColLower(), getColUpper(),
+-                        objective,
+--                       reinterpret_cast<const char*> (NULL) /*integrality*/,
+-+                       (const char*)NULL /*integrality*/,
+-                        getRowLower(), getRowUpper(),
+-                        columnNames, rowNames);
+-      // Pass in array saying if each variable integer
+--- 
+-2.37.3
+-
+diff --git a/pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch b/pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch
+deleted file mode 100644
+index 3f1790bd50c3..000000000000
+--- a/pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From b36a5bd502fbf6b8ad31b6bc35c7bab4aff24313 Mon Sep 17 00:00:00 2001
+-From: Stefan Vigerske <svigerske@gams.com>
+-Date: Mon, 20 Jul 2020 18:39:20 +0200
+-Subject: [PATCH] use static_cast for static cast, fixes #319
+-
+----
+- Cbc/src/CbcModel.cpp | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/Cbc/src/CbcModel.cpp b/Cbc/src/CbcModel.cpp
+-index 8603942b..239bf0b4 100644
+---- a/Cbc/src/CbcModel.cpp
+-+++ b/Cbc/src/CbcModel.cpp
+-@@ -5357,7 +5357,7 @@ void CbcModel::branchAndBound(int doStatistics)
+-         OsiClpSolverInterface * clpSolver
+-         = dynamic_cast<OsiClpSolverInterface *> (solver_);
+-         if (clpSolver)
+--            clpSolver->setFakeObjective(reinterpret_cast<double *> (NULL));
+-+            clpSolver->setFakeObjective(static_cast<double *> (NULL));
+-     }
+- #endif
+-     moreSpecialOptions_ = saveMoreSpecialOptions;
+--- 
+-2.37.3
+-
+diff --git a/pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch b/pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
+deleted file mode 100644
+index b1ca1806b5a9..000000000000
+--- a/pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-From 4571de031e528bc145590d6a1be5ceb87bd8cdb5 Mon Sep 17 00:00:00 2001
+-From: Stefan Vigerske <svigerske@gams.com>
+-Date: Mon, 11 Mar 2019 16:29:20 +0000
+-Subject: [PATCH 2/2] change reinterpret_cast of NULL to C-style case, fixes
+- #93
+-
+----
+- Clp/src/OsiClp/OsiClpSolverInterface.cpp | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/Clp/src/OsiClp/OsiClpSolverInterface.cpp b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
+-index 55dd4dcd..a0217d42 100644
+---- a/Clp/src/OsiClp/OsiClpSolverInterface.cpp
+-+++ b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
+-@@ -1448,7 +1448,7 @@ OsiClpSolverInterface::setupForRepeatedUse(int senseOfAdventure, int printOut)
+-   if (stopPrinting) {
+-     CoinMessages * messagesPointer = modelPtr_->messagesPointer();
+-     // won't even build messages 
+--    messagesPointer->setDetailMessages(100,10000,reinterpret_cast<int *> (NULL));
+-+    messagesPointer->setDetailMessages(100,10000,(int*)NULL);
+-   }
+- #endif
+- }
+--- 
+-2.37.3
+-
+diff --git a/pkgs/development/libraries/CoinMP/default.nix b/pkgs/development/libraries/CoinMP/default.nix
+deleted file mode 100644
+index 7b829305b031..000000000000
+--- a/pkgs/development/libraries/CoinMP/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchpatch }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "CoinMP";
+-  version = "1.8.4";
+-
+-  src = fetchurl {
+-    url = "https://www.coin-or.org/download/source/CoinMP/${pname}-${version}.tgz";
+-    sha256 = "13d3j1sdcjzpijp4qks3n0zibk649ac3hhv88hkk8ffxrc6gnn9l";
+-  };
+-
+-  patches = [
+-    # backport build fixes for pkgsMusl.CoinMP
+-    (fetchpatch {
+-      url = "https://github.com/coin-or/Cgl/commit/57d8c71cd50dc27a89eaeb4672499bca55f1fd72.patch";
+-      extraPrefix = "Cgl/";
+-      stripLen = 1;
+-      hash = "sha256-NdwXpIL1w6kHVfhBFscTlpriQOfUXx860/4x7pK+698=";
+-    })
+-    # https://github.com/coin-or/Clp/commit/b637e1d633425ae21ec041bf7f9e06f56b741de0
+-    ./0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+-    # https://github.com/coin-or/Clp/commit/e749fe6b11a90006d744af2ca2691220862e3a59
+-    ./0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
+-    # https://github.com/coin-or/Cbc/commit/584fd12fba6a562d49864f44bedd13ee32d06999
+-    ./0001-use-static_cast-for-static-cast-fixes-319.patch
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  env = lib.optionalAttrs stdenv.cc.isClang {
+-    CXXFLAGS = "-std=c++14";
+-  };
+-
+-  hardeningDisable = [ "format" ];
+-
+-  meta = with lib; {
+-    homepage = "https://projects.coin-or.org/CoinMP/";
+-    description = "COIN-OR lightweight API for COIN-OR libraries CLP, CBC, and CGL";
+-    platforms = platforms.unix;
+-    license = licenses.epl10;
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6e3ee9718dd4..ae58336966ef 100644
+index ae58336966ef..d80b71116867 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -180,6 +180,7 @@ mapAliases ({
-   chocolateDoom = chocolate-doom; # Added 2023-05-01
-   ChowCentaur = chow-centaur; # Added 2024-06-12
-   ChowPhaser = chow-phaser; # Added 2024-06-12
-+  ChowKick = chow-kick; # Added 2024-06-12
-   CHOWTapeModel = chow-tape-model; # Added 2024-06-12
-   chrome-gnome-shell = gnome-browser-connector; # Added 2022-07-27
-   chromiumBeta = throw "'chromiumBeta' has been removed due to the lack of maintenance in nixpkgs. Consider using 'chromium' instead."; # Added 2023-10-18
+@@ -192,6 +192,7 @@ mapAliases ({
+   inherit (libsForQt5.mauiPackages) clip; # added 2022-05-17
+   clpm = throw "'clpm' has been removed from nixpkgs"; # Added 2024-04-01
+   clwrapperFunction = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  CoinMP = coinmp; # Added 2024-06-12
+   collada-dom = opencollada; # added 2024-02-21
+   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
+   cope = throw "'cope' has been removed, as it is broken in nixpkgs since it was added, and fixing it is not trivial"; # Added 2024-04-12
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be62a4fd44cc..3eca850a8b58 100644
+index 3eca850a8b58..a9405af8ddb0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29982,7 +29982,7 @@ with pkgs;
+@@ -20341,8 +20341,6 @@ with pkgs;
  
-   ChowCentaur  = callPackage ../applications/audio/chow-centaur { };
+   soxt = callPackage ../development/libraries/soxt { };
  
--  ChowKick  = callPackage ../applications/audio/ChowKick { };
-+  ChowKick  = callPackage ../applications/audio/chow-kick { };
- 
-   ChowPhaser  = callPackage ../applications/audio/chow-phaser { };
- 
+-  CoinMP = callPackage ../development/libraries/CoinMP { };
+-
+   coinlive = callPackage ../tools/misc/coinlive {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

@@ -1,28 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTest: Introduce IPv6
-Date: Wed, 12 Jun 2024 14:23:09 +0000
-Message-ID: <319308.rc1636573256@nixpkgs.nixlore.dev>
-In-Reply-To: <319308.rc1636525601@nixpkgs.nixlore.dev>
-References: <319308@nixpkgs.nixlore.dev> <319308.rc1636525601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
+Date: Wed, 12 Jun 2024 14:23:42 +0000
+Message-ID: <319131.rc1636574369@nixpkgs.nixlore.dev>
+In-Reply-To: <319131.rc1636364128@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev> <319131.rc1636364128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319308#discussion_r1636573256
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1636574369
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-> @@ -32,10 +32,19 @@ let
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+> @@ -53,41 +56,46 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
 > [...]
-> +              address = "192.168.${toString i.vlan}.${toString config.virtualisation.test.nodeNumber}";
->                prefixLength = 24;
-> -            }];
-> +            }
-> +          ];
-> +          ipv6.addresses = [
-> +            {
-> +              address = "2001:db8:${toString i.vlan}::${toString config.virtualisation.test.nodeNumber}";
+>      sed -i "s#/usr#$out#" src/render/OpenGL.cpp
+> +
+> +    # Remove extra @PREFIX@ to fix pkg-config paths
+> +    sed -i "s#@PREFIX@/##g" hyprland.pc.in
+>    '';
+>  
+>    # used by version.sh
+> -  DATE = "2024-05-05";
 
-Yeah, that prefix should be limited to examples in documentation.
-Using a ULA is better, but it need to be picked [randomly](https://en.wikipedia.org/wiki/Unique_local_address#Definition) to avoid interfering with existing tests.
+No, but you get the `.git` that could be used to extract the date. But again it turns the output nondeterministic as .git will change with upstream 🤔

@@ -1,46 +1,47 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/40] copyq: lowercase pname & finalAttrs
-Date: Wed, 12 Jun 2024 04:43:18 +0000
-Message-ID: <319219.patch.801f71f3511a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/40] costa: lowercase pname & finalAttrs
+Date: Wed, 12 Jun 2024 04:43:19 +0000
+Message-ID: <319219.patch.0934d74921e3@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/801f71f3511ab4aba20162f9a5bf3ce15b444675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/0934d74921e3ad08c223ca233b45f077d2ff1f4a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/copyq/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/costa/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
-index bb7201de590f..6b298032c7e4 100644
---- a/pkgs/applications/misc/copyq/default.nix
-+++ b/pkgs/applications/misc/copyq/default.nix
-@@ -15,14 +15,14 @@
- , kdePackages
+diff --git a/pkgs/by-name/co/costa/package.nix b/pkgs/by-name/co/costa/package.nix
+index 3dacce655055..e73e9852011f 100644
+--- a/pkgs/by-name/co/costa/package.nix
++++ b/pkgs/by-name/co/costa/package.nix
+@@ -7,14 +7,14 @@
+ , llvmPackages
  }:
  
 -stdenv.mkDerivation rec {
--  pname = "CopyQ";
+-  pname = "COSTA";
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "copyq";
-   version = "8.0.0";
++  pname = "costa";
+   version = "2.2.2";
  
    src = fetchFromGitHub {
-     owner = "hluk";
-     repo = "CopyQ";
+     owner = "eth-cscs";
+-    repo = pname;
 -    rev = "v${version}";
++    repo = "COSTA";
 +    rev = "v${finalAttrs.version}";
-     hash = "sha256-Ewunl4k9f0aDjilhKAsVxwR3S6uSZ1xwtu6ccNsNOgk=";
+     hash = "sha256-jiAyZXC7wiuEnOLsQFFLxhN3AsGXN09q/gHC2Hrb2gg=";
    };
  
-@@ -63,4 +63,4 @@ stdenv.mkDerivation rec {
+@@ -37,4 +37,4 @@ stdenv.mkDerivation rec {
      platforms = platforms.linux;
-     mainProgram = "copyq";
+     maintainers = [ maintainers.sheepforce ];
    };
 -}
 +})

@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] cups: 2.4.7 -> 2.4.8
-Date: Wed, 12 Jun 2024 07:26:50 +0000
-Message-ID: <319254.patch.80f8f3783b31@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Merge release-24.05 into staging-next-24.05
+Date: Wed, 12 Jun 2024 07:26:51 +0000
+Message-ID: <319254.patch.41af6b575f96@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/80f8f3783b31091c5806ac692ae669c3415b3877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/41af6b575f96c9b25250c7a7d7c387ab8e193c62
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36b16a08fe7e63698e121dce2adf6ff5d1c0a4e9)
----
- pkgs/misc/cups/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index c8df29776db9..8fae49e38ff5 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cups";
--  version = "2.4.7";
-+  version = "2.4.8";
- 
-   src = fetchurl {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "sha256-3VQijdkDUmQozn43lhr67SMK0xB4gUHadc66oINiz2w=";
-+    sha256 = "sha256-dcMmtLpzl178yaJQeMSwTNtO4zPKqtDQgj29UixkeaA=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+[nixlore: commit 41af6b575f96c9b25250c7a7d7c387ab8e193c62 is a merge and has no patch of its own.]

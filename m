@@ -1,30 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] check-cherry-picks workflow: don't run for staging-next PRs
-Date: Wed, 12 Jun 2024 20:11:30 +0000
-Message-ID: <319371.patch.205203322087@nixpkgs.nixlore.dev>
-In-Reply-To: <319371@nixpkgs.nixlore.dev>
-References: <319371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.7.0 -> 0.8.0
+Date: Wed, 12 Jun 2024 20:11:55 +0000
+Message-ID: <319362.c2163818412@nixpkgs.nixlore.dev>
+In-Reply-To: <319362@nixpkgs.nixlore.dev>
+References: <319362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319371/commits/205203322087c6caed9b9b3f960b356b4e845bae
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319362#issuecomment-2163818412
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/check-cherry-picks.yml | 1 +
- 1 file changed, 1 insertion(+)
+I won't be able to look at this tonight, but feel free to merge if it builds and basic stuff like logging in and chatting works. Voip has always been spotty due to upstream bugs. 
 
-diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-index 0bee949c3dbc..67a5506bcc19 100644
---- a/.github/workflows/check-cherry-picks.yml
-+++ b/.github/workflows/check-cherry-picks.yml
-@@ -4,6 +4,7 @@ on:
-     branches:
-      - 'release-**'
-      - 'staging-**'
-+     - '!staging-next'
- 
- permissions: {}
- 
+On 12 June 2024 21:55:54 CEST, Martin Weinelt ***@***.***> wrote:
+>> Noteably this is a CRITICAL vulnerability, I'm going to look try this immediately, if it boots I would suggest we merge it
+>
+>Only if you share the homeserver with untrusted users, but yes, not great.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/319362#issuecomment-2163793653
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>

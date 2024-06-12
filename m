@@ -1,8 +1,8 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-24.05] doc/haskell: Dedup and edit justStaticExecutables
-Date: Wed, 12 Jun 2024 22:45:04 +0000
-Message-ID: <319407.closed.1718232304@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 22:45:07 +0000
+Message-ID: <319407.reopened.1718232307@nixpkgs.nixlore.dev>
 In-Reply-To: <319407@nixpkgs.nixlore.dev>
 References: <319407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

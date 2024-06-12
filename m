@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-dns: 3.3.5 -> 3.3.6
-Date: Wed, 12 Jun 2024 14:33:06 +0000
-Message-ID: <319334.c2163172827@nixpkgs.nixlore.dev>
-In-Reply-To: <319334@nixpkgs.nixlore.dev>
-References: <319334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTest: Introduce IPv6
+Date: Wed, 12 Jun 2024 14:35:16 +0000
+Message-ID: <319308.rc1636593019@nixpkgs.nixlore.dev>
+In-Reply-To: <319308.rc1636525601@nixpkgs.nixlore.dev>
+References: <319308@nixpkgs.nixlore.dev> <319308.rc1636525601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319334#issuecomment-2163172827
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319308#discussion_r1636593019
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some unrelated regression is blocking the tests 💢 
+> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+> @@ -32,10 +32,19 @@ let
+> [...]
+> +              address = "192.168.${toString i.vlan}.${toString config.virtualisation.test.nodeNumber}";
+>                prefixLength = 24;
+> -            }];
+> +            }
+> +          ];
+> +          ipv6.addresses = [
+> +            {
+> +              address = "2001:db8:${toString i.vlan}::${toString config.virtualisation.test.nodeNumber}";
 
-EDIT: no, something wrong on my side apparently.
+Thanks for your review!
+It seems the default configuration prefers ULAs over IPv4 as well, so I don't have a strong opinion on that.
+Do you think I should change it right now, or is there a chance we might get another opinion?

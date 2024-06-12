@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.notebook: 7.2.0 -> 7.2.1
-Date: Wed, 12 Jun 2024 06:31:53 +0000
-Message-ID: <319226.c2162208560@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 06:34:52 +0000
+Message-ID: <319226.c2162213116@nixpkgs.nixlore.dev>
 In-Reply-To: <319226@nixpkgs.nixlore.dev>
 References: <319226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319226#issuecomment-2162208560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319226#issuecomment-2162213116
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319226` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 319226` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  6 packages marked as broken and skipped:
 
 - python311Packages.jupyter-contrib-nbextensions
 - python311Packages.jupyter-contrib-nbextensions.dist
@@ -22,21 +22,16 @@ Result of `nixpkgs-review pr 319226` run on aarch64-darwin [1](https://github.co
 - python311Packages.k-diffusion.dist
 - python311Packages.tsfresh
 - python311Packages.tsfresh.dist
-- tts
-- tts.dist
 
-  20 packages failed to build:
+  15 packages failed to build:
 
+- jupyter-all
 - python311Packages.einops
 - python311Packages.einops.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
 - python311Packages.mkdocs-jupyter
 - python311Packages.mkdocs-jupyter.dist
 - python311Packages.nikola
 - python311Packages.nikola.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
 - python311Packages.rotary-embedding-torch
 - python311Packages.rotary-embedding-torch.dist
 - python311Packages.xarray-einstats
@@ -45,14 +40,11 @@ Result of `nixpkgs-review pr 319226` run on aarch64-darwin [1](https://github.co
 - python312Packages.mkdocs-jupyter.dist
 - python312Packages.nikola
 - python312Packages.nikola.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
 
-  56 packages built:
+  55 packages built:
 
 - ihaskell
 - jupyter
-- jupyter-all
 - nbqa
 - nbqa.dist
 - python311Packages.ansible-kernel

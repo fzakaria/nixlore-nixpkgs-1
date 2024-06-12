@@ -1,38 +1,34 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] jansson: add updateScript
-Date: Wed, 12 Jun 2024 05:03:08 +0000
-Message-ID: <319221.patch.cc3f383f563c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] jansson: split outputs
+Date: Wed, 12 Jun 2024 05:03:09 +0000
+Message-ID: <319221.patch.7bde538b0985@nixpkgs.nixlore.dev>
 In-Reply-To: <319221@nixpkgs.nixlore.dev>
 References: <319221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319221/commits/cc3f383f563cbc007df91a1ec1277eee5696ff6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319221/commits/7bde538b09855752d07c1c0e3abf015031d941cc
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jansson/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ja/jansson/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ja/jansson/package.nix b/pkgs/by-name/ja/jansson/package.nix
-index 319ea782a140..17abf3ded3df 100644
+index 17abf3ded3df..bb0035b97669 100644
 --- a/pkgs/by-name/ja/jansson/package.nix
 +++ b/pkgs/by-name/ja/jansson/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  nix-update-script,
-   testers,
-   validatePkgConfig,
- }:
-@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -12,6 +12,11 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "jansson";
+   version = "2.14";
  
-   passthru = {
-     tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
++  outputs = [
++    "dev"
++    "out"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "akheron";
+     repo = "jansson";

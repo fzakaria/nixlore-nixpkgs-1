@@ -1,47 +1,185 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] rav1e: adopt; modernize
-Date: Wed, 12 Jun 2024 00:33:11 +0000
-Message-ID: <319175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rav1e: migrate to by-name
+Date: Wed, 12 Jun 2024 00:33:12 +0000
+Message-ID: <319175.patch.1cc5cb9434eb@nixpkgs.nixlore.dev>
+In-Reply-To: <319175@nixpkgs.nixlore.dev>
+References: <319175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319175/commits/1cc5cb9434eb7a6886684bffbcdf766b2db471dd
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/rav1e/package.nix  | 68 ++++++++++++++++++++++++++++++
+ pkgs/tools/video/rav1e/default.nix | 68 ------------------------------
+ pkgs/top-level/all-packages.nix    |  4 --
+ 3 files changed, 68 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/ra/rav1e/package.nix
+ delete mode 100644 pkgs/tools/video/rav1e/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319175
-base-commit: aa8d2944fc941ca0e1e2b05e01ebe62bbe3d8635
+diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
+new file mode 100644
+index 000000000000..d2e769568339
+--- /dev/null
++++ b/pkgs/by-name/ra/rav1e/package.nix
+@@ -0,0 +1,68 @@
++{ lib
++, rust
++, stdenv
++, rustPlatform
++, fetchCrate
++, pkg-config
++, cargo-c
++, libgit2
++, nasm
++, zlib
++, libiconv
++, darwin
++, buildPackages
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rav1e";
++  version = "0.7.1";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-Db7qb7HBAy6lniIiN07iEzURmbfNtuhmgJRv7OUagUM=";
++  };
++
++  cargoHash = "sha256-VyQ6n2kIJ7OjK6Xlf0T0GNsBvgESRETzKZDZzAn8ZuY=";
++
++  depsBuildBuild = [ pkg-config ];
++
++  nativeBuildInputs = [ cargo-c libgit2 nasm ];
++
++  buildInputs = [
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    libiconv
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  # Darwin uses `llvm-strip`, which results in link errors when using `-x` to strip the asm library
++  # and linking it with cctools ld64.
++  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
++    substituteInPlace build.rs --replace-fail '.arg("-x")' '.arg("-S")'
++  '';
++
++  checkType = "debug";
++
++  postBuild =  ''
++    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
++  '';
++
++  postInstall = ''
++    ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
++  '';
++
++  meta = with lib; {
++    description = "Fastest and safest AV1 encoder";
++    longDescription = ''
++      rav1e is an AV1 video encoder. It is designed to eventually cover all use
++      cases, though in its current form it is most suitable for cases where
++      libaom (the reference encoder) is too slow.
++      Features: https://github.com/xiph/rav1e#features
++    '';
++    homepage = "https://github.com/xiph/rav1e";
++    changelog = "https://github.com/xiph/rav1e/releases/tag/v${version}";
++    license = licenses.bsd2;
++    maintainers = [ ];
++    mainProgram = "rav1e";
++  };
++}
+diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+deleted file mode 100644
+index fae72b0266cb..000000000000
+--- a/pkgs/tools/video/rav1e/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{ lib
+-, rust
+-, stdenv
+-, rustPlatform
+-, fetchCrate
+-, pkg-config
+-, cargo-c
+-, libgit2
+-, nasm
+-, zlib
+-, libiconv
+-, Security
+-, buildPackages
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "rav1e";
+-  version = "0.7.1";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-Db7qb7HBAy6lniIiN07iEzURmbfNtuhmgJRv7OUagUM=";
+-  };
+-
+-  cargoHash = "sha256-VyQ6n2kIJ7OjK6Xlf0T0GNsBvgESRETzKZDZzAn8ZuY=";
+-
+-  depsBuildBuild = [ pkg-config ];
+-
+-  nativeBuildInputs = [ cargo-c libgit2 nasm ];
+-
+-  buildInputs = [
+-    zlib
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    libiconv
+-    Security
+-  ];
+-
+-  # Darwin uses `llvm-strip`, which results in link errors when using `-x` to strip the asm library
+-  # and linking it with cctools ld64.
+-  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
+-    substituteInPlace build.rs --replace-fail '.arg("-x")' '.arg("-S")'
+-  '';
+-
+-  checkType = "debug";
+-
+-  postBuild =  ''
+-    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-  '';
+-
+-  postInstall = ''
+-    ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Fastest and safest AV1 encoder";
+-    longDescription = ''
+-      rav1e is an AV1 video encoder. It is designed to eventually cover all use
+-      cases, though in its current form it is most suitable for cases where
+-      libaom (the reference encoder) is too slow.
+-      Features: https://github.com/xiph/rav1e#features
+-    '';
+-    homepage = "https://github.com/xiph/rav1e";
+-    changelog = "https://github.com/xiph/rav1e/releases/tag/v${version}";
+-    license = licenses.bsd2;
+-    maintainers = [ ];
+-    mainProgram = "rav1e";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a425eafd46c3..d31cb039b61c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6215,10 +6215,6 @@ with pkgs;
+     rainloop-community
+     rainloop-standard;
+ 
+-  rav1e = callPackage ../tools/video/rav1e {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   raven-reader = callPackage ../applications/networking/newsreaders/raven-reader { };
+ 
+   razergenie = libsForQt5.callPackage ../applications/misc/razergenie { };

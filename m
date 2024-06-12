@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python12Packages.pytest-regressions: remove unused disabledTestPathss
-Date: Wed, 12 Jun 2024 18:36:47 +0000
-Message-ID: <319351.c2163675939@nixpkgs.nixlore.dev>
-In-Reply-To: <319351@nixpkgs.nixlore.dev>
-References: <319351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: fix CVE-2024-37051
+Date: Wed, 12 Jun 2024 18:43:18 +0000
+Message-ID: <319290.rc1636932065@nixpkgs.nixlore.dev>
+In-Reply-To: <319290.rc1636454681@nixpkgs.nixlore.dev>
+References: <319290@nixpkgs.nixlore.dev> <319290.rc1636454681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319351#issuecomment-2163675939
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319290#discussion_r1636932065
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uhm, why did ofborg add the rebuild labels here? I don't anything that would cause that many rebuilds?
+> diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
+> @@ -166,91 +166,91 @@
+> [...]
+>        "update-channel": "MPS RELEASE",
+>        "url-template": "https://download.jetbrains.com/mps/{versionMajorMinor}/MPS-{version}.tar.gz",
+> -      "version": "2023.3",
+> +      "version": "2023.3.1",
+>        "sha256": "7f40c6a9b29e17e29fd2acb2e0d1d31d3353e28fce31a479dd81dd1b66c1fa8c",
+> -      "url": "https://download.jetbrains.com/mps/2023.3/MPS-2023.3.tar.gz",
+> -      "build_number": "233.13135.979"
+> +      "url": "https://download.jetbrains.com/mps/2023.3.1/MPS-2023.3.1.tar.gz",
 
-Ah... because of the spelling mistake, this was probably set as an environment variable in the builder before?
+Odd, should be fixed in https://github.com/NixOS/nixpkgs/pull/319290/commits/40dfc806d6a185257e2bb67b6704c0e15001a763

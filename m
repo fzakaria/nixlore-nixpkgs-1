@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-bin: 0.21.0 -> 0.22.0
-Date: Tue, 11 Jun 2024 22:51:15 +0000
-Message-ID: <317692.merged.1718146275@nixpkgs.nixlore.dev>
-In-Reply-To: <317692@nixpkgs.nixlore.dev>
-References: <317692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.52.15 -> 2.52.18
+Date: Wed, 12 Jun 2024 02:16:17 +0000
+Message-ID: <317587.c2161975060@nixpkgs.nixlore.dev>
+In-Reply-To: <317587@nixpkgs.nixlore.dev>
+References: <317587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317692
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317587#issuecomment-2161975060
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72bcc37370730970515179837da1dc0e622c1aae.
+Result of `nixpkgs-review pr 317587` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trealla

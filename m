@@ -1,36 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gruvbox-gtk-theme_unstable-2023-05-28_=E2=86=92?= =?utf-8?q?_unstable-2024-06-12?=
-Date: Wed, 12 Jun 2024 20:56:08 +0000
-Message-ID: <319381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.clickgen: 2.2.4 -> 2.2.5
+Date: Wed, 12 Jun 2024 20:56:18 +0000
+Message-ID: <319208.r2114204405@nixpkgs.nixlore.dev>
+In-Reply-To: <319208@nixpkgs.nixlore.dev>
+References: <319208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319381
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319208#pullrequestreview-2114204405
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gruvbox-gtk-theme
-- Latest released version: unstable-2024-06-12
+Approved.
 
-- Current version on the unstable channel: unstable-2023-05-28
-- Current version on the stable/release channel: unstable-2023-05-28
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@Math-42
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319381
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

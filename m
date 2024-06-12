@@ -1,58 +1,101 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lomiri.qtmir: 0.7.2-unstable-2024-01-08 -> 0.8.0-unstable-2024-03-06, switch to debian-upstream branch
-Date: Wed, 12 Jun 2024 12:56:58 +0000
-Message-ID: <319320.patch.2de3fb458009@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lomiri.qtmir: nixfmt-rfc-style
+Date: Wed, 12 Jun 2024 12:56:59 +0000
+Message-ID: <319320.patch.6355ddc8e8e4@nixpkgs.nixlore.dev>
 In-Reply-To: <319320@nixpkgs.nixlore.dev>
 References: <319320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319320/commits/2de3fb4580091e6c28e211ff811123b6c2616f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319320/commits/6355ddc8e8e44796c66bcc2303414e8982ac01cf
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri/development/qtmir/default.nix         | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../lomiri/development/qtmir/default.nix      | 69 +++++++++----------
+ 1 file changed, 34 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/development/qtmir/default.nix b/pkgs/desktops/lomiri/development/qtmir/default.nix
-index 654fd93fc59b..e22af6847699 100644
+index e22af6847699..88ac0b69de9c 100644
 --- a/pkgs/desktops/lomiri/development/qtmir/default.nix
 +++ b/pkgs/desktops/lomiri/development/qtmir/default.nix
-@@ -34,15 +34,15 @@
+@@ -1,35 +1,36 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, fetchpatch
+-, testers
+-, cmake
+-, cmake-extras
+-, pkg-config
+-, wrapQtAppsHook
+-, gsettings-qt
+-, gtest
+-, libqtdbustest
+-, libqtdbusmock
+-, libuuid
+-, lomiri-api
+-, lomiri-app-launch
+-, lomiri-url-dispatcher
+-, lttng-ust
+-, mir_2_15
+-, process-cpp
+-, qtbase
+-, qtdeclarative
+-, qtsensors
+-, valgrind
+-, protobuf
+-, glm
+-, boost
+-, properties-cpp
+-, glib
+-, validatePkgConfig
+-, wayland
+-, xwayland
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  fetchpatch,
++  testers,
++  cmake,
++  cmake-extras,
++  pkg-config,
++  wrapQtAppsHook,
++  gsettings-qt,
++  gtest,
++  libqtdbustest,
++  libqtdbusmock,
++  libuuid,
++  lomiri-api,
++  lomiri-app-launch,
++  lomiri-url-dispatcher,
++  lttng-ust,
++  mir_2_15,
++  process-cpp,
++  qtbase,
++  qtdeclarative,
++  qtsensors,
++  valgrind,
++  protobuf,
++  glm,
++  boost,
++  properties-cpp,
++  glib,
++  validatePkgConfig,
++  wayland,
++  xwayland,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   # Not regular qtmir, experimental support for Mir 2.x
--  # Currently following https://gitlab.com/ubports/development/core/qtmir/-/tree/personal/mariogrip/desktop-development
--  pname = "qtmir-mir2";
--  version = "0.7.2-unstable-2024-01-08";
-+  # Currently following https://gitlab.com/ubports/development/core/qtmir/-/tree/personal/sunweaver/debian-upstream
-+  pname = "qtmir-debian-upstream";
-+  version = "0.8.0-unstable-2024-03-06";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/qtmir";
--    rev = "ae0d87415d5c9ed2c4fd2284ba0807d23d564bb0";
--    hash = "sha256-fE8ttCC0FNavs91pASGGG7k7nKVg2lD3JK0WTmCA3gM=";
-+    rev = "de639c3a482ac6c59b9be02abb839a8c96158041";
-+    hash = "sha256-AKSzkGl6bAoR4I2lolNRUp67VS/PiZnrPpCYtTlKWKc=";
+@@ -153,8 +154,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.lgpl3Only;
+     maintainers = teams.lomiri.members;
+     platforms = platforms.linux;
+-    pkgConfigModules = [
+-      "qtmirserver"
+-    ];
++    pkgConfigModules = [ "qtmirserver" ];
    };
- 
-   outputs = [
-@@ -83,11 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}" \
--      --replace "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/plugins/platforms" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtPluginPrefix}/platforms" \
-+      --replace-fail "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}" \
-+      --replace-fail "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/plugins/platforms" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtPluginPrefix}/platforms" \
- 
-     substituteInPlace data/xwayland.qtmir.desktop \
--      --replace '/usr/bin/Xwayland' 'Xwayland'
-+      --replace-fail '/usr/bin/Xwayland' 'Xwayland'
-   '';
- 
-   strictDeps = true;
+ })

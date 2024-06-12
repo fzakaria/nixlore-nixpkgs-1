@@ -1,48 +1,49 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_061/100]_pythonPackages.shiboken2:_mark_as_broken_on_Pyt?= =?utf-8?q?hon_=E2=89=A5_3.12_(#315035)?=
-Date: Wed, 12 Jun 2024 07:26:46 +0000
-Message-ID: <319254.patch.3e92301cb2f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] glib: Apply fix for memory issues
+Date: Wed, 12 Jun 2024 07:26:47 +0000
+Message-ID: <319254.patch.9089677efac9@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/3e92301cb2f14c70c4f5464f20e19bdfeb9cbb58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/9089677efac9258bf9dadb54b1db88c7b4044e4c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shiboken2 uses distutils, which was removed in Python 3.12.
-This is the case in the currently packaged shiboken2 5.15.11,
-as well as in the latest 5.x upstream release 5.15.12.
+See https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4073 and related upstream issues for details.
 
-We can't use the 6.x releases, as those are for shiboken6,
-not shiboken2.
-
-(cherry picked from commit 13baded6aeb86c12029544a55d0311a243bd2858)
-
-Co-authored-by: Raphael Borun Das Gupta <git@raphael.dasgupta.ch>
+(cherry picked from commit 35f36cd087e6e6ab119407351f034e83159626ee)
 ---
- pkgs/development/python-modules/shiboken2/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/glib/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
-index 5d313334ae3a..abf29ffaff97 100644
---- a/pkgs/development/python-modules/shiboken2/default.nix
-+++ b/pkgs/development/python-modules/shiboken2/default.nix
-@@ -7,6 +7,7 @@
-   qt5,
-   libxcrypt,
-   llvmPackages_15,
-+  pythonAtLeast,
- }:
- 
- stdenv.mkDerivation {
-@@ -58,6 +59,6 @@ stdenv.mkDerivation {
-     ];
-     homepage = "https://wiki.qt.io/Qt_for_Python";
-     maintainers = with maintainers; [ gebner ];
--    broken = stdenv.isDarwin;
-+    broken = stdenv.isDarwin || pythonAtLeast "3.12";
-   };
- }
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index feef4630afd8..e9bef5697084 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , gettext
+ , meson
+ , ninja
+@@ -73,6 +74,15 @@ stdenv.mkDerivation (finalAttrs: {
+     ./quark_init_on_demand.patch
+     ./gobject_init_on_demand.patch
+   ] ++ [
++    # Fix double-free & segfault issues on menu and dbus connection action group export failures
++    # https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4073
++    # Remove when version > 2.80.2
++    (fetchpatch {
++      name = "GLib-Fix-memory-problems-on-gmenuexporter-and-gactiongroupexporter-error-paths.patch";
++      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/b9490a499a004618c883f180b1081a166ff1a86b.patch";
++      hash = "sha256-c6uZ9NEhg26/2RdgjQ4s5ErCDm5HH6T/tfJXTwh/H6o=";
++    })
++
+     # This patch lets GLib's GDesktopAppInfo API watch and notice changes
+     # to the Nix user and system profiles.  That way, the list of available
+     # applications shown by the desktop environment is immediately updated

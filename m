@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trivial: make pkgs.writeText always fixed output
-Date: Wed, 12 Jun 2024 04:27:18 +0000
-Message-ID: <318872.c2162081224@nixpkgs.nixlore.dev>
-In-Reply-To: <318872@nixpkgs.nixlore.dev>
-References: <318872@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: CONTRIBUTING.md links to GitHub CLI instead of git instructions
+Date: Wed, 12 Jun 2024 04:48:06 +0000
+Message-ID: <319031.c2162098272@nixpkgs.nixlore.dev>
+In-Reply-To: <319031@nixpkgs.nixlore.dev>
+References: <319031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#issuecomment-2162081224
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319031#issuecomment-2162098272
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build hello
+In the linked section of the instructions, GitHub CLI is mentioned under step 3, but so are SSH and HTTPS, which can both be used with git, rather than the GitHub CLI.

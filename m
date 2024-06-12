@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.12.5 -> 1.12.6
-Date: Wed, 12 Jun 2024 15:14:27 +0000
-Message-ID: <319340.c2163297051@nixpkgs.nixlore.dev>
-In-Reply-To: <319340@nixpkgs.nixlore.dev>
-References: <319340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] open-webui: 0.3.2 -> 0.3.3
+Date: Wed, 12 Jun 2024 15:15:18 +0000
+Message-ID: <319304.c2163298868@nixpkgs.nixlore.dev>
+In-Reply-To: <319304@nixpkgs.nixlore.dev>
+References: <319304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319340#issuecomment-2163297051
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304#issuecomment-2163298868
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319340` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- basedpyright
+@ofborg build open-webui

@@ -1,15 +1,23 @@
-From: "jobs62" <jobs62@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss-cacert fails to build with extra cert
-Date: Wed, 12 Jun 2024 10:45:56 +0000
-Message-ID: <309623.c2162692040@nixpkgs.nixlore.dev>
-In-Reply-To: <309623@nixpkgs.nixlore.dev>
-References: <309623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
+Date: Wed, 12 Jun 2024 17:09:05 +0000
+Message-ID: <309650.rc1636824354@nixpkgs.nixlore.dev>
+In-Reply-To: <309650.rc1591553186@nixpkgs.nixlore.dev>
+References: <309650@nixpkgs.nixlore.dev> <309650.rc1591553186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-2162692040
-X-GitHub-Login: jobs62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#discussion_r1636824354
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been able to build my bundle by using nix-prefetch-url to copy the extra certificat into the store and then use the store path in extraCertificateFiles
+> diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+> @@ -36,6 +37,8 @@ let
+>      compilerConfig
+>      packageSetConfig
+>      overrides
+> +  ] ++ lib.optionals stdenv.targetPlatform.isGhcjs [
+> +    (configurationJS { inherit pkgs haskellLib; })
+
+That’s unfortunate.

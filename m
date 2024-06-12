@@ -1,46 +1,37 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/40] cunit: lowercase pname & finalAttrs
-Date: Wed, 12 Jun 2024 04:43:21 +0000
-Message-ID: <319219.patch.6b03ee8b36b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/40] cutemarked-ng: lowercase pname
+Date: Wed, 12 Jun 2024 04:43:22 +0000
+Message-ID: <319219.patch.a0d7d1506cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/6b03ee8b36b080e86d8f2566e84b83aa41cc2222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/a0d7d1506cbdb9f479754724fb8bb6d52332382f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/cunit/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/office/cutemarked-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/cunit/default.nix b/pkgs/tools/misc/cunit/default.nix
-index 5b6f1de61b16..331588a93dce 100644
---- a/pkgs/tools/misc/cunit/default.nix
-+++ b/pkgs/tools/misc/cunit/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl, autoconf, automake, libtool, autoreconfHook}:
+diff --git a/pkgs/applications/office/cutemarked-ng/default.nix b/pkgs/applications/office/cutemarked-ng/default.nix
+index cd564199b016..bb1c143979c0 100644
+--- a/pkgs/applications/office/cutemarked-ng/default.nix
++++ b/pkgs/applications/office/cutemarked-ng/default.nix
+@@ -13,12 +13,12 @@
+ }:
  
--stdenv.mkDerivation rec {
--  pname = "CUnit";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cunit";
-   version = "2.1-3";
+ stdenv.mkDerivation rec {
+-  pname = "CuteMarkEd-NG";
++  pname = "cutemarked-ng";
+   version = "unstable-2021-07-29";
  
-   nativeBuildInputs = [ autoreconfHook autoconf automake ];
-   buildInputs = [libtool];
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/cunit/CUnit/${version}/${pname}-${version}.tar.bz2";
-+    url = "mirror://sourceforge/cunit/CUnit/${finalAttrs.version}/CUnit-${finalAttrs.version}.tar.bz2";
-     sha256 = "057j82da9vv4li4z5ri3227ybd18nzyq81f6gsvhifs5z0vr3cpm";
+   src = fetchFromGitHub {
+     owner = "Waqar144";
+-    repo = pname;
++    repo = "CuteMarkEd-NG";
+     rev = "9431ac603cef23d6f29e51e18f1eeee156f5bfb3";
+     sha256 = "sha256-w/D4C2ZYgI/7ZCDamTQlhrJ9vtvAMThgM/fopkdKWYc";
    };
- 
-@@ -26,4 +26,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.lgpl2;
-     platforms = lib.platforms.unix;
-   };
--}
-+})

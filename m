@@ -1,484 +1,192 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/40] CoinMP: rename to coinmp
-Date: Wed, 12 Jun 2024 04:42:54 +0000
-Message-ID: <319219.patch.e6197ccffcff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/40] DisnixWebService: rename to disnix-web-service
+Date: Wed, 12 Jun 2024 04:42:55 +0000
+Message-ID: <319219.patch.10ce52a39c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/e6197ccffcffaea30167bcc7aa4f0b292ad7c61a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/10ce52a39c8e85b13bda0b90ae473501f7c4bfae
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...terpret_cast-from-NULL-to-C-cast-see.patch | 95 +++++++++++++++++++
- ...tatic_cast-for-static-cast-fixes-319.patch | 25 +++++
- ...et_cast-of-NULL-to-C-style-case-fixe.patch | 26 +++++
- pkgs/by-name/co/coinmp/package.nix            | 42 ++++++++
- ...terpret_cast-from-NULL-to-C-cast-see.patch | 95 -------------------
- ...tatic_cast-for-static-cast-fixes-319.patch | 25 -----
- ...et_cast-of-NULL-to-C-style-case-fixe.patch | 26 -----
- pkgs/development/libraries/CoinMP/default.nix | 42 --------
+ .../by-name/di/disnix-web-service/package.nix | 66 +++++++++++++++++++
+ .../disnix/DisnixWebService/default.nix       | 66 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 10 files changed, 189 insertions(+), 190 deletions(-)
- create mode 100644 pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
- create mode 100644 pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch
- create mode 100644 pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
- create mode 100644 pkgs/by-name/co/coinmp/package.nix
- delete mode 100644 pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
- delete mode 100644 pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch
- delete mode 100644 pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
- delete mode 100644 pkgs/development/libraries/CoinMP/default.nix
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 68 insertions(+), 67 deletions(-)
+ create mode 100644 pkgs/by-name/di/disnix-web-service/package.nix
+ delete mode 100644 pkgs/tools/package-management/disnix/DisnixWebService/default.nix
 
-diff --git a/pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch b/pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+diff --git a/pkgs/by-name/di/disnix-web-service/package.nix b/pkgs/by-name/di/disnix-web-service/package.nix
 new file mode 100644
-index 000000000000..fccba169df49
+index 000000000000..8253221f5940
 --- /dev/null
-+++ b/pkgs/by-name/co/coinmp/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
-@@ -0,0 +1,95 @@
-+From 0259f2b936ee0d9288ff39c509c69a66f5b13b80 Mon Sep 17 00:00:00 2001
-+From: Stefan Vigerske <svigerske@gams.com>
-+Date: Mon, 11 Mar 2019 16:34:25 +0000
-+Subject: [PATCH 1/2] change more reinterpret_cast from NULL to C-cast, see
-+ also #93
++++ b/pkgs/by-name/di/disnix-web-service/package.nix
+@@ -0,0 +1,66 @@
++{ lib, stdenv, fetchFromGitHub, fetchpatch, ant, jdk, xmlstarlet, axis2, dbus_java }:
 +
-+---
-+ Clp/src/AbcSimplex.cpp | 48 +++++++++++++++++++++---------------------
-+ Clp/src/ClpModel.cpp   |  2 +-
-+ 2 files changed, 25 insertions(+), 25 deletions(-)
++stdenv.mkDerivation (finalAttrs: {
++  pname = "disnix-web-service";
++  version = "0.10.1";
 +
-+diff --git a/Clp/src/AbcSimplex.cpp b/Clp/src/AbcSimplex.cpp
-+index 0eacd91e..1715e6d8 100644
-+--- a/Clp/src/AbcSimplex.cpp
-++++ b/Clp/src/AbcSimplex.cpp
-+@@ -368,19 +368,19 @@ AbcSimplex::gutsOfInitialize(int numberRows,int numberColumns,bool doMore)
-+     // say Steepest pricing
-+     abcDualRowPivot_ = new AbcDualRowSteepest();
-+     abcPrimalColumnPivot_ = new AbcPrimalColumnSteepest();
-+-    internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
-++    internalStatus_ = newArray((unsigned char *)NULL,
-+ 			       sizeArray+maximumNumberTotal_);
-+-    abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-    abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-    abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
-+-    abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-    abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
-+-    //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
-+-    //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
-+-    scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-    offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-    abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-    abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
-++    abcLower_ = newArray((double *)NULL,sizeArray);
-++    abcUpper_ = newArray((double *)NULL,sizeArray);
-++    abcCost_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
-++    abcDj_ = newArray((double *)NULL,sizeArray);
-++    abcSolution_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
-++    //fromExternal_ = newArray((int *)NULL,sizeArray);
-++    //toExternal_ = newArray((int *)NULL,sizeArray);
-++    scaleFromExternal_ = newArray((double *)NULL,sizeArray);
-++    offset_ = newArray((double *)NULL,sizeArray);
-++    abcPerturbation_ = newArray((double *)NULL,sizeArray);
-++    abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
-+     // Fill perturbation array
-+     setupPointers(maximumAbcNumberRows_,maximumAbcNumberColumns_);
-+     fillPerturbation(0,maximumNumberTotal_);
-+@@ -554,19 +554,19 @@ AbcSimplex::createSubProblem(int numberColumns,const int * whichColumn)
-+   subProblem->maximumNumberTotal_= maximumAbcNumberRows_+numberColumns;
-+   subProblem->numberTotalWithoutFixed_= subProblem->numberTotal_;
-+   int sizeArray=2*subProblem->maximumNumberTotal_+maximumAbcNumberRows_;
-+-  subProblem->internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
-++  subProblem->internalStatus_ = newArray((unsigned char *)NULL,
-+ 					 sizeArray+subProblem->maximumNumberTotal_);
-+-  subProblem->abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-  subProblem->abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-  subProblem->abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
-+-  subProblem->abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-  subProblem->abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
-+-  //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
-+-  //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
-+-  subProblem->scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-  subProblem->offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-  subProblem->abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
-+-  subProblem->abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
-++  subProblem->abcLower_ = newArray((double *)NULL,sizeArray);
-++  subProblem->abcUpper_ = newArray((double *)NULL,sizeArray);
-++  subProblem->abcCost_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
-++  subProblem->abcDj_ = newArray((double *)NULL,sizeArray);
-++  subProblem->abcSolution_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
-++  //fromExternal_ = newArray((int *)NULL,sizeArray);
-++  //toExternal_ = newArray((int *)NULL,sizeArray);
-++  subProblem->scaleFromExternal_ = newArray((double *)NULL,sizeArray);
-++  subProblem->offset_ = newArray((double *)NULL,sizeArray);
-++  subProblem->abcPerturbation_ = newArray((double *)NULL,sizeArray);
-++  subProblem->abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
-+   subProblem->setupPointers(maximumAbcNumberRows_,numberColumns);
-+   // could use arrays - but for now be safe
-+   int * backward = new int [numberFullColumns+numberRows_];
-+diff --git a/Clp/src/ClpModel.cpp b/Clp/src/ClpModel.cpp
-+index 1fc905c4..83aa3b63 100644
-+--- a/Clp/src/ClpModel.cpp
-++++ b/Clp/src/ClpModel.cpp
-+@@ -3845,7 +3845,7 @@ ClpModel::writeMps(const char *filename,
-+      writer.setMpsData(*(matrix_->getPackedMatrix()), COIN_DBL_MAX,
-+                        getColLower(), getColUpper(),
-+                        objective,
-+-                       reinterpret_cast<const char*> (NULL) /*integrality*/,
-++                       (const char*)NULL /*integrality*/,
-+                        getRowLower(), getRowUpper(),
-+                        columnNames, rowNames);
-+      // Pass in array saying if each variable integer
-+-- 
-+2.37.3
-+
-diff --git a/pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch b/pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch
-new file mode 100644
-index 000000000000..3f1790bd50c3
---- /dev/null
-+++ b/pkgs/by-name/co/coinmp/0001-use-static_cast-for-static-cast-fixes-319.patch
-@@ -0,0 +1,25 @@
-+From b36a5bd502fbf6b8ad31b6bc35c7bab4aff24313 Mon Sep 17 00:00:00 2001
-+From: Stefan Vigerske <svigerske@gams.com>
-+Date: Mon, 20 Jul 2020 18:39:20 +0200
-+Subject: [PATCH] use static_cast for static cast, fixes #319
-+
-+---
-+ Cbc/src/CbcModel.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/Cbc/src/CbcModel.cpp b/Cbc/src/CbcModel.cpp
-+index 8603942b..239bf0b4 100644
-+--- a/Cbc/src/CbcModel.cpp
-++++ b/Cbc/src/CbcModel.cpp
-+@@ -5357,7 +5357,7 @@ void CbcModel::branchAndBound(int doStatistics)
-+         OsiClpSolverInterface * clpSolver
-+         = dynamic_cast<OsiClpSolverInterface *> (solver_);
-+         if (clpSolver)
-+-            clpSolver->setFakeObjective(reinterpret_cast<double *> (NULL));
-++            clpSolver->setFakeObjective(static_cast<double *> (NULL));
-+     }
-+ #endif
-+     moreSpecialOptions_ = saveMoreSpecialOptions;
-+-- 
-+2.37.3
-+
-diff --git a/pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch b/pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
-new file mode 100644
-index 000000000000..b1ca1806b5a9
---- /dev/null
-+++ b/pkgs/by-name/co/coinmp/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
-@@ -0,0 +1,26 @@
-+From 4571de031e528bc145590d6a1be5ceb87bd8cdb5 Mon Sep 17 00:00:00 2001
-+From: Stefan Vigerske <svigerske@gams.com>
-+Date: Mon, 11 Mar 2019 16:29:20 +0000
-+Subject: [PATCH 2/2] change reinterpret_cast of NULL to C-style case, fixes
-+ #93
-+
-+---
-+ Clp/src/OsiClp/OsiClpSolverInterface.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/Clp/src/OsiClp/OsiClpSolverInterface.cpp b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
-+index 55dd4dcd..a0217d42 100644
-+--- a/Clp/src/OsiClp/OsiClpSolverInterface.cpp
-++++ b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
-+@@ -1448,7 +1448,7 @@ OsiClpSolverInterface::setupForRepeatedUse(int senseOfAdventure, int printOut)
-+   if (stopPrinting) {
-+     CoinMessages * messagesPointer = modelPtr_->messagesPointer();
-+     // won't even build messages 
-+-    messagesPointer->setDetailMessages(100,10000,reinterpret_cast<int *> (NULL));
-++    messagesPointer->setDetailMessages(100,10000,(int*)NULL);
-+   }
-+ #endif
-+ }
-+-- 
-+2.37.3
-+
-diff --git a/pkgs/by-name/co/coinmp/package.nix b/pkgs/by-name/co/coinmp/package.nix
-new file mode 100644
-index 000000000000..c6c0eb953acf
---- /dev/null
-+++ b/pkgs/by-name/co/coinmp/package.nix
-@@ -0,0 +1,42 @@
-+{ lib, stdenv, fetchurl, fetchpatch }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "coinmp";
-+  version = "1.8.4";
-+
-+  src = fetchurl {
-+    url = "https://www.coin-or.org/download/source/CoinMP/${pname}-${version}.tgz";
-+    sha256 = "13d3j1sdcjzpijp4qks3n0zibk649ac3hhv88hkk8ffxrc6gnn9l";
++  src = fetchFromGitHub {
++    owner = "svanderburg";
++    repo = "DisnixWebService";
++    rev = "DisnixWebService-${finalAttrs.version}";
++    hash = "sha256-zcYr2Ytx4pevSthTQLpnQ330wDxN9dWsZA20jbO6PxQ=";
 +  };
 +
 +  patches = [
-+    # backport build fixes for pkgsMusl.CoinMP
++    # Correct the DisnixWebService build for compatibility with Axis2 1.8.1
++    # See https://github.com/svanderburg/DisnixWebService/pull/2
 +    (fetchpatch {
-+      url = "https://github.com/coin-or/Cgl/commit/57d8c71cd50dc27a89eaeb4672499bca55f1fd72.patch";
-+      extraPrefix = "Cgl/";
-+      stripLen = 1;
-+      hash = "sha256-NdwXpIL1w6kHVfhBFscTlpriQOfUXx860/4x7pK+698=";
++      url = "https://github.com/svanderburg/DisnixWebService/commit/cee99c6af744b5dda16728a70ebd2800f61871a0.patch";
++      hash = "sha256-4rSEN8AwivUXUCIUYFBRIoE19jVDv+Vpgakmy8fR06A=";
 +    })
-+    # https://github.com/coin-or/Clp/commit/b637e1d633425ae21ec041bf7f9e06f56b741de0
-+    ./0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
-+    # https://github.com/coin-or/Clp/commit/e749fe6b11a90006d744af2ca2691220862e3a59
-+    ./0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
-+    # https://github.com/coin-or/Cbc/commit/584fd12fba6a562d49864f44bedd13ee32d06999
-+    ./0001-use-static_cast-for-static-cast-fixes-319.patch
 +  ];
 +
-+  enableParallelBuilding = true;
++  nativeBuildInputs = [
++    ant
++    jdk
++    xmlstarlet
++  ];
 +
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    CXXFLAGS = "-std=c++14";
++  env = {
++    PREFIX = "\${env.out}";
++    AXIS2_LIB = "${axis2}/lib";
++    AXIS2_WEBAPP = "${axis2}/webapps/axis2";
++    DBUS_JAVA_LIB = "${dbus_java}/share/java";
 +  };
 +
-+  hardeningDisable = [ "format" ];
++  prePatch = ''
++    # add modificationtime="0" to the <jar> and <war> tasks to achieve reproducibility
++    xmlstarlet ed -L -a "//jar|//war" -t attr -n "modificationtime" -v "0" build.xml
 +
-+  meta = with lib; {
-+    homepage = "https://projects.coin-or.org/CoinMP/";
-+    description = "COIN-OR lightweight API for COIN-OR libraries CLP, CBC, and CGL";
-+    platforms = platforms.unix;
-+    license = licenses.epl10;
++    sed -i -e "s|#JAVA_HOME=|JAVA_HOME=${jdk}|" \
++       -e "s|#AXIS2_LIB=|AXIS2_LIB=${axis2}/lib|" \
++        scripts/disnix-soap-client
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    ant
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    ant install
++    runHook postIntall
++  '';
++
++  meta = {
++    description = "SOAP interface and client for Disnix";
++    mainProgram = "disnix-soap-client";
++    homepage = "https://github.com/svanderburg/DisnixWebService";
++    changelog = "https://github.com/svanderburg/DisnixWebService/blob/${finalAttrs.src.rev}/NEWS.txt";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.sander ];
++    platforms = lib.platforms.linux;
 +  };
-+}
-diff --git a/pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch b/pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
++})
+diff --git a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
 deleted file mode 100644
-index fccba169df49..000000000000
---- a/pkgs/development/libraries/CoinMP/0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
+index d11bc0958994..000000000000
+--- a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
 +++ /dev/null
-@@ -1,95 +0,0 @@
--From 0259f2b936ee0d9288ff39c509c69a66f5b13b80 Mon Sep 17 00:00:00 2001
--From: Stefan Vigerske <svigerske@gams.com>
--Date: Mon, 11 Mar 2019 16:34:25 +0000
--Subject: [PATCH 1/2] change more reinterpret_cast from NULL to C-cast, see
-- also #93
+@@ -1,66 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, ant, jdk, xmlstarlet, axis2, dbus_java }:
 -
-----
-- Clp/src/AbcSimplex.cpp | 48 +++++++++++++++++++++---------------------
-- Clp/src/ClpModel.cpp   |  2 +-
-- 2 files changed, 25 insertions(+), 25 deletions(-)
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "DisnixWebService";
+-  version = "0.10.1";
 -
--diff --git a/Clp/src/AbcSimplex.cpp b/Clp/src/AbcSimplex.cpp
--index 0eacd91e..1715e6d8 100644
----- a/Clp/src/AbcSimplex.cpp
--+++ b/Clp/src/AbcSimplex.cpp
--@@ -368,19 +368,19 @@ AbcSimplex::gutsOfInitialize(int numberRows,int numberColumns,bool doMore)
--     // say Steepest pricing
--     abcDualRowPivot_ = new AbcDualRowSteepest();
--     abcPrimalColumnPivot_ = new AbcPrimalColumnSteepest();
---    internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
--+    internalStatus_ = newArray((unsigned char *)NULL,
-- 			       sizeArray+maximumNumberTotal_);
---    abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---    abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---    abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
---    abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---    abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+maximumNumberTotal_);
---    //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
---    //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
---    scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---    offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---    abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---    abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
--+    abcLower_ = newArray((double *)NULL,sizeArray);
--+    abcUpper_ = newArray((double *)NULL,sizeArray);
--+    abcCost_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
--+    abcDj_ = newArray((double *)NULL,sizeArray);
--+    abcSolution_ = newArray((double *)NULL,sizeArray+maximumNumberTotal_);
--+    //fromExternal_ = newArray((int *)NULL,sizeArray);
--+    //toExternal_ = newArray((int *)NULL,sizeArray);
--+    scaleFromExternal_ = newArray((double *)NULL,sizeArray);
--+    offset_ = newArray((double *)NULL,sizeArray);
--+    abcPerturbation_ = newArray((double *)NULL,sizeArray);
--+    abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
--     // Fill perturbation array
--     setupPointers(maximumAbcNumberRows_,maximumAbcNumberColumns_);
--     fillPerturbation(0,maximumNumberTotal_);
--@@ -554,19 +554,19 @@ AbcSimplex::createSubProblem(int numberColumns,const int * whichColumn)
--   subProblem->maximumNumberTotal_= maximumAbcNumberRows_+numberColumns;
--   subProblem->numberTotalWithoutFixed_= subProblem->numberTotal_;
--   int sizeArray=2*subProblem->maximumNumberTotal_+maximumAbcNumberRows_;
---  subProblem->internalStatus_ = newArray(reinterpret_cast<unsigned char *>(NULL),
--+  subProblem->internalStatus_ = newArray((unsigned char *)NULL,
-- 					 sizeArray+subProblem->maximumNumberTotal_);
---  subProblem->abcLower_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---  subProblem->abcUpper_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---  subProblem->abcCost_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
---  subProblem->abcDj_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---  subProblem->abcSolution_ = newArray(reinterpret_cast<double *>(NULL),sizeArray+subProblem->maximumNumberTotal_);
---  //fromExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
---  //toExternal_ = newArray(reinterpret_cast<int *>(NULL),sizeArray);
---  subProblem->scaleFromExternal_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---  subProblem->offset_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---  subProblem->abcPerturbation_ = newArray(reinterpret_cast<double *>(NULL),sizeArray);
---  subProblem->abcPivotVariable_ = newArray(reinterpret_cast<int *>(NULL),maximumAbcNumberRows_);
--+  subProblem->abcLower_ = newArray((double *)NULL,sizeArray);
--+  subProblem->abcUpper_ = newArray((double *)NULL,sizeArray);
--+  subProblem->abcCost_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
--+  subProblem->abcDj_ = newArray((double *)NULL,sizeArray);
--+  subProblem->abcSolution_ = newArray((double *)NULL,sizeArray+subProblem->maximumNumberTotal_);
--+  //fromExternal_ = newArray((int *)NULL,sizeArray);
--+  //toExternal_ = newArray((int *)NULL,sizeArray);
--+  subProblem->scaleFromExternal_ = newArray((double *)NULL,sizeArray);
--+  subProblem->offset_ = newArray((double *)NULL,sizeArray);
--+  subProblem->abcPerturbation_ = newArray((double *)NULL,sizeArray);
--+  subProblem->abcPivotVariable_ = newArray((int *)NULL,maximumAbcNumberRows_);
--   subProblem->setupPointers(maximumAbcNumberRows_,numberColumns);
--   // could use arrays - but for now be safe
--   int * backward = new int [numberFullColumns+numberRows_];
--diff --git a/Clp/src/ClpModel.cpp b/Clp/src/ClpModel.cpp
--index 1fc905c4..83aa3b63 100644
----- a/Clp/src/ClpModel.cpp
--+++ b/Clp/src/ClpModel.cpp
--@@ -3845,7 +3845,7 @@ ClpModel::writeMps(const char *filename,
--      writer.setMpsData(*(matrix_->getPackedMatrix()), COIN_DBL_MAX,
--                        getColLower(), getColUpper(),
--                        objective,
---                       reinterpret_cast<const char*> (NULL) /*integrality*/,
--+                       (const char*)NULL /*integrality*/,
--                        getRowLower(), getRowUpper(),
--                        columnNames, rowNames);
--      // Pass in array saying if each variable integer
---- 
--2.37.3
--
-diff --git a/pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch b/pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch
-deleted file mode 100644
-index 3f1790bd50c3..000000000000
---- a/pkgs/development/libraries/CoinMP/0001-use-static_cast-for-static-cast-fixes-319.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--From b36a5bd502fbf6b8ad31b6bc35c7bab4aff24313 Mon Sep 17 00:00:00 2001
--From: Stefan Vigerske <svigerske@gams.com>
--Date: Mon, 20 Jul 2020 18:39:20 +0200
--Subject: [PATCH] use static_cast for static cast, fixes #319
--
-----
-- Cbc/src/CbcModel.cpp | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/Cbc/src/CbcModel.cpp b/Cbc/src/CbcModel.cpp
--index 8603942b..239bf0b4 100644
----- a/Cbc/src/CbcModel.cpp
--+++ b/Cbc/src/CbcModel.cpp
--@@ -5357,7 +5357,7 @@ void CbcModel::branchAndBound(int doStatistics)
--         OsiClpSolverInterface * clpSolver
--         = dynamic_cast<OsiClpSolverInterface *> (solver_);
--         if (clpSolver)
---            clpSolver->setFakeObjective(reinterpret_cast<double *> (NULL));
--+            clpSolver->setFakeObjective(static_cast<double *> (NULL));
--     }
-- #endif
--     moreSpecialOptions_ = saveMoreSpecialOptions;
---- 
--2.37.3
--
-diff --git a/pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch b/pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
-deleted file mode 100644
-index b1ca1806b5a9..000000000000
---- a/pkgs/development/libraries/CoinMP/0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From 4571de031e528bc145590d6a1be5ceb87bd8cdb5 Mon Sep 17 00:00:00 2001
--From: Stefan Vigerske <svigerske@gams.com>
--Date: Mon, 11 Mar 2019 16:29:20 +0000
--Subject: [PATCH 2/2] change reinterpret_cast of NULL to C-style case, fixes
-- #93
--
-----
-- Clp/src/OsiClp/OsiClpSolverInterface.cpp | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/Clp/src/OsiClp/OsiClpSolverInterface.cpp b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
--index 55dd4dcd..a0217d42 100644
----- a/Clp/src/OsiClp/OsiClpSolverInterface.cpp
--+++ b/Clp/src/OsiClp/OsiClpSolverInterface.cpp
--@@ -1448,7 +1448,7 @@ OsiClpSolverInterface::setupForRepeatedUse(int senseOfAdventure, int printOut)
--   if (stopPrinting) {
--     CoinMessages * messagesPointer = modelPtr_->messagesPointer();
--     // won't even build messages 
---    messagesPointer->setDetailMessages(100,10000,reinterpret_cast<int *> (NULL));
--+    messagesPointer->setDetailMessages(100,10000,(int*)NULL);
--   }
-- #endif
-- }
---- 
--2.37.3
--
-diff --git a/pkgs/development/libraries/CoinMP/default.nix b/pkgs/development/libraries/CoinMP/default.nix
-deleted file mode 100644
-index 7b829305b031..000000000000
---- a/pkgs/development/libraries/CoinMP/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib, stdenv, fetchurl, fetchpatch }:
--
--stdenv.mkDerivation rec {
--  pname = "CoinMP";
--  version = "1.8.4";
--
--  src = fetchurl {
--    url = "https://www.coin-or.org/download/source/CoinMP/${pname}-${version}.tgz";
--    sha256 = "13d3j1sdcjzpijp4qks3n0zibk649ac3hhv88hkk8ffxrc6gnn9l";
+-  src = fetchFromGitHub {
+-    owner = "svanderburg";
+-    repo = "DisnixWebService";
+-    rev = "DisnixWebService-${finalAttrs.version}";
+-    hash = "sha256-zcYr2Ytx4pevSthTQLpnQ330wDxN9dWsZA20jbO6PxQ=";
 -  };
 -
 -  patches = [
--    # backport build fixes for pkgsMusl.CoinMP
+-    # Correct the DisnixWebService build for compatibility with Axis2 1.8.1
+-    # See https://github.com/svanderburg/DisnixWebService/pull/2
 -    (fetchpatch {
--      url = "https://github.com/coin-or/Cgl/commit/57d8c71cd50dc27a89eaeb4672499bca55f1fd72.patch";
--      extraPrefix = "Cgl/";
--      stripLen = 1;
--      hash = "sha256-NdwXpIL1w6kHVfhBFscTlpriQOfUXx860/4x7pK+698=";
+-      url = "https://github.com/svanderburg/DisnixWebService/commit/cee99c6af744b5dda16728a70ebd2800f61871a0.patch";
+-      hash = "sha256-4rSEN8AwivUXUCIUYFBRIoE19jVDv+Vpgakmy8fR06A=";
 -    })
--    # https://github.com/coin-or/Clp/commit/b637e1d633425ae21ec041bf7f9e06f56b741de0
--    ./0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
--    # https://github.com/coin-or/Clp/commit/e749fe6b11a90006d744af2ca2691220862e3a59
--    ./0002-change-reinterpret_cast-of-NULL-to-C-style-case-fixe.patch
--    # https://github.com/coin-or/Cbc/commit/584fd12fba6a562d49864f44bedd13ee32d06999
--    ./0001-use-static_cast-for-static-cast-fixes-319.patch
 -  ];
 -
--  enableParallelBuilding = true;
+-  nativeBuildInputs = [
+-    ant
+-    jdk
+-    xmlstarlet
+-  ];
 -
--  env = lib.optionalAttrs stdenv.cc.isClang {
--    CXXFLAGS = "-std=c++14";
+-  env = {
+-    PREFIX = "\${env.out}";
+-    AXIS2_LIB = "${axis2}/lib";
+-    AXIS2_WEBAPP = "${axis2}/webapps/axis2";
+-    DBUS_JAVA_LIB = "${dbus_java}/share/java";
 -  };
 -
--  hardeningDisable = [ "format" ];
+-  prePatch = ''
+-    # add modificationtime="0" to the <jar> and <war> tasks to achieve reproducibility
+-    xmlstarlet ed -L -a "//jar|//war" -t attr -n "modificationtime" -v "0" build.xml
 -
--  meta = with lib; {
--    homepage = "https://projects.coin-or.org/CoinMP/";
--    description = "COIN-OR lightweight API for COIN-OR libraries CLP, CBC, and CGL";
--    platforms = platforms.unix;
--    license = licenses.epl10;
+-    sed -i -e "s|#JAVA_HOME=|JAVA_HOME=${jdk}|" \
+-       -e "s|#AXIS2_LIB=|AXIS2_LIB=${axis2}/lib|" \
+-        scripts/disnix-soap-client
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    ant
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    ant install
+-    runHook postIntall
+-  '';
+-
+-  meta = {
+-    description = "SOAP interface and client for Disnix";
+-    mainProgram = "disnix-soap-client";
+-    homepage = "https://github.com/svanderburg/DisnixWebService";
+-    changelog = "https://github.com/svanderburg/DisnixWebService/blob/${finalAttrs.src.rev}/NEWS.txt";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.sander ];
+-    platforms = lib.platforms.linux;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ae58336966ef..d80b71116867 100644
+index d80b71116867..9ba4040cd869 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -192,6 +192,7 @@ mapAliases ({
-   inherit (libsForQt5.mauiPackages) clip; # added 2022-05-17
-   clpm = throw "'clpm' has been removed from nixpkgs"; # Added 2024-04-01
-   clwrapperFunction = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-+  CoinMP = coinmp; # Added 2024-06-12
-   collada-dom = opencollada; # added 2024-02-21
-   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
-   cope = throw "'cope' has been removed, as it is broken in nixpkgs since it was added, and fixing it is not trivial"; # Added 2024-04-12
+@@ -264,6 +264,7 @@ mapAliases ({
+   dgsh = throw "'dgsh' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   dhcp = throw "dhcp (ISC DHCP) has been removed from nixpkgs, because it reached its end of life"; # Added 2023-04-04
+   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
++  DisnixWebService = disnix-web-service; # Added 2024-06-12
+   dnnl = oneDNN; # Added 2020-04-22
+   docker-machine = throw "'docker-machine' has been removed, because the upstream project was archived"; # Added 2023-12-27
+   docker-machine-kvm = throw "'docker-machine-kvm' has been removed, because 'docker-machine' was archived upstream and removed"; # Added 2023-12-27
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3eca850a8b58..a9405af8ddb0 100644
+index a9405af8ddb0..04e0162158e6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20341,8 +20341,6 @@ with pkgs;
+@@ -39726,7 +39726,7 @@ with pkgs;
  
-   soxt = callPackage ../development/libraries/soxt { };
+   disnixos = callPackage ../tools/package-management/disnix/disnixos { };
  
--  CoinMP = callPackage ../development/libraries/CoinMP { };
--
-   coinlive = callPackage ../tools/misc/coinlive {
-     inherit (darwin.apple_sdk.frameworks) Security;
+-  DisnixWebService = callPackage ../tools/package-management/disnix/DisnixWebService {
++  disnix-web-service = callPackage ../by-name/di/disnix-web-service/package.nix {
+     jdk = jdk8;
    };
+ 

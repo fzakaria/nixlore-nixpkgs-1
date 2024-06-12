@@ -1,27 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Wed, 12 Jun 2024 14:13:44 +0000
-Message-ID: <319131.rc1636556555@nixpkgs.nixlore.dev>
-In-Reply-To: <319131.rc1636364128@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev> <319131.rc1636364128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.notebook: 7.2.0 -> 7.2.1
+Date: Wed, 12 Jun 2024 14:15:24 +0000
+Message-ID: <319226.closed.1718201724@nixpkgs.nixlore.dev>
+In-Reply-To: <319226@nixpkgs.nixlore.dev>
+References: <319226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1636556555
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319226
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -53,41 +56,46 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
-> [...]
->      sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-> +
-> +    # Remove extra @PREFIX@ to fix pkg-config paths
-> +    sed -i "s#@PREFIX@/##g" hyprland.pc.in
->    '';
->  
->    # used by version.sh
-> -  DATE = "2024-05-05";
-
-I think that requires `leaveDotGit = true;` but it turns the output nondeterministic.
+Closed without merging.

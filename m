@@ -1,53 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.libknot: 3.3.5 -> 3.3.6
-Date: Wed, 12 Jun 2024 14:18:48 +0000
-Message-ID: <319334.patch.5e57e65ce429@nixpkgs.nixlore.dev>
-In-Reply-To: <319334@nixpkgs.nixlore.dev>
-References: <319334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
+Date: Wed, 12 Jun 2024 14:19:13 +0000
+Message-ID: <319131.rc1636566590@nixpkgs.nixlore.dev>
+In-Reply-To: <319131.rc1636364128@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev> <319131.rc1636364128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319334/commits/5e57e65ce4295a22fa7c36cf99e5233586773383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1636566590
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libknot/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+> @@ -53,41 +56,46 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
+> [...]
+>      sed -i "s#/usr#$out#" src/render/OpenGL.cpp
+> +
+> +    # Remove extra @PREFIX@ to fix pkg-config paths
+> +    sed -i "s#@PREFIX@/##g" hyprland.pc.in
+>    '';
+>  
+>    # used by version.sh
+> -  DATE = "2024-05-05";
 
-diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
-index eb7a21ea53ef..60c282a1e59b 100644
---- a/pkgs/development/python-modules/libknot/default.nix
-+++ b/pkgs/development/python-modules/libknot/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "libknot";
--  version = "3.3.5";
-+  version = "3.3.6";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nEeDawZ/kChHQA3qoEKy+R+Uy7ogNL3ows3Yzs5OhpY=";
-+    hash = "sha256-N96gdO5sezMyKt0QdX7ORg5DnEVSqb1j+WohvOHdYYU=";
-   };
- 
-   postPatch = ''
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-       --replace "libknot.so%s" "${lib.getLib knot-dns}/lib/libknot.so%s"
-   '';
- 
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
- 
-   pythonImportsCheck = [ "libknot" ];
- 
-@@ -35,6 +35,5 @@ buildPythonPackage rec {
-     homepage = "https://gitlab.nic.cz/knot/knot-dns/-/tree/master/python/libknot";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ hexa ];
--    mainProgram = "libknot";
-   };
- }
+Another thing, we can't just use this anymore, since we are moving to a tagged release.
+https://github.com/NixOS/nixpkgs/blob/07c3ec6a8975b940e96f1db59d5650a3b25bf73a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix#L78

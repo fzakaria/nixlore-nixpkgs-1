@@ -1,26 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMavenPackage: Add `overrideMavenAttrs` function and `buildOffline` documentation
-Date: Wed, 12 Jun 2024 11:20:04 +0000
-Message-ID: <313152.c2162757858@nixpkgs.nixlore.dev>
-In-Reply-To: <313152@nixpkgs.nixlore.dev>
-References: <313152@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 11:20:12 +0000
+Message-ID: <313152.rc1636287317@nixpkgs.nixlore.dev>
+In-Reply-To: <313152.rc1636271697@nixpkgs.nixlore.dev>
+References: <313152@nixpkgs.nixlore.dev> <313152.rc1636271697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#issuecomment-2162757858
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#discussion_r1636287317
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @roberth Any idea on how to make this work with finalAttrs? E.g.
-> 
-> ```nix
-> jd-cli.overrideMavenAttrs (finalAttrs: old: rec {
-> ...
-> ```
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
+> @@ -35,9 +35,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +          (drv // {
+> +            overrideMavenAttrs = newArgs: makeOverridableMavenPackage mavenRecipe (overrideWith newArgs);
+> +          })
+> +        else if builtins.isFunction drv then {
+> +          overrideMavenAttrs = newArgs: makeOverridableMavenPackage mavenRecipe (overrideWith newArgs);
+> +          __functor = self: drv;
+> +        }
+> +        else drv;
 
-I'm not 100% sure what it should mean, and while it could be done, the "architecture" - functions composed in sequence, but made overridable - does not make this easy, and requires that the logic to make that work have knowledge about all other relevant overriding functions, such as `overrideAttrs` or even others introduced via `passthru`.
-For this reason I'm proposing to change the architecture in
-- https://github.com/NixOS/nixpkgs/issues/273815
-
-I'm sure you could make it work for limited use cases, e.g. initially not supporting `overrideMavenAttrs` after `overrideAttrs` has been called; I just think effort is better spent on solving the root of the problem.
+Yes, we actually already discussed this during review when we met.

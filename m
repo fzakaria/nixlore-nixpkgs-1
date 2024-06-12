@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Backport (the rest of) #315121 to release-23.11
-Date: Wed, 12 Jun 2024 16:19:58 +0000
-Message-ID: <319345.merged.1718209198@nixpkgs.nixlore.dev>
-In-Reply-To: <319345@nixpkgs.nixlore.dev>
-References: <319345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.11] Linux kernel updates 2024-06-12
+Date: Wed, 12 Jun 2024 16:20:47 +0000
+Message-ID: <319346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319345
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319346
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 05b6ad83ffc2ea0e2484bc7f46c3acccec463a33.
+Bot-based backport to `release-23.11`, triggered by a label in #319306.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319346
+base-commit: 05b6ad83ffc2ea0e2484bc7f46c3acccec463a33

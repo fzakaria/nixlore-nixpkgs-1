@@ -1,39 +1,28 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xed-editor: 3.6.1 -> 3.6.2
-Date: Wed, 12 Jun 2024 14:22:58 +0000
-Message-ID: <319335.patch.713bb9ea9756@nixpkgs.nixlore.dev>
-In-Reply-To: <319335@nixpkgs.nixlore.dev>
-References: <319335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTest: Introduce IPv6
+Date: Wed, 12 Jun 2024 14:23:09 +0000
+Message-ID: <319308.rc1636573256@nixpkgs.nixlore.dev>
+In-Reply-To: <319308.rc1636525601@nixpkgs.nixlore.dev>
+References: <319308@nixpkgs.nixlore.dev> <319308.rc1636525601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319335/commits/713bb9ea9756540f3ebd2890ab7eee441bcb57a3
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319308#discussion_r1636573256
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xed/compare/3.6.1...3.6.2
----
- pkgs/applications/editors/xed-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+> @@ -32,10 +32,19 @@ let
+> [...]
+> +              address = "192.168.${toString i.vlan}.${toString config.virtualisation.test.nodeNumber}";
+>                prefixLength = 24;
+> -            }];
+> +            }
+> +          ];
+> +          ipv6.addresses = [
+> +            {
+> +              address = "2001:db8:${toString i.vlan}::${toString config.virtualisation.test.nodeNumber}";
 
-diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
-index 9034b2eb375c..d44b07292ca0 100644
---- a/pkgs/applications/editors/xed-editor/default.nix
-+++ b/pkgs/applications/editors/xed-editor/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xed-editor";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "xed";
-     rev = version;
--    sha256 = "sha256-RFauTXwiaSd+J8zoJQmib4bKNR4NC/LSCCqCHv8Hdr8=";
-+    sha256 = "sha256-+yY+vzDMeS4AMMAklzADD4/LAQgav3clM2CCK6xh47Q=";
-   };
- 
-   patches = [
+Yeah, that prefix should be limited to examples in documentation.
+Using a ULA is better, but it need to be picked [randomly](https://en.wikipedia.org/wiki/Unique_local_address#Definition) to avoid interfering with existing tests.

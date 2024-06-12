@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.9.1 -> 1.9.2
-Date: Wed, 12 Jun 2024 12:31:25 +0000
-Message-ID: <319311.c2162890903@nixpkgs.nixlore.dev>
-In-Reply-To: <319311@nixpkgs.nixlore.dev>
-References: <319311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
+Date: Wed, 12 Jun 2024 12:31:44 +0000
+Message-ID: <319131.c2162891476@nixpkgs.nixlore.dev>
+In-Reply-To: <319131@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319311#issuecomment-2162890903
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#issuecomment-2162891476
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- where-is-my-sddm-theme
+Fixes https://github.com/NixOS/nixpkgs/issues/317234.

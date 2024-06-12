@@ -1,26 +1,22 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygame-ce: 2.4.1 -> 2.5.0
-Date: Wed, 12 Jun 2024 13:39:34 +0000
-Message-ID: <319322.c2163037822@nixpkgs.nixlore.dev>
-In-Reply-To: <319322@nixpkgs.nixlore.dev>
-References: <319322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sfwbar 1.0_beta13 -> 1.0_beta14
+Date: Wed, 12 Jun 2024 13:40:29 +0000
+Message-ID: <319293.rc1636486667@nixpkgs.nixlore.dev>
+In-Reply-To: <319293.patch.3532ff0eaee8@nixpkgs.nixlore.dev>
+References: <319293@nixpkgs.nixlore.dev> <319293.patch.3532ff0eaee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319322#issuecomment-2163037822
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319293#discussion_r1636486667
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sf/sfwbar/package.nix b/pkgs/by-name/sf/sfwbar/package.nix
+> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+>      owner = "LBCrion";
+>      repo = pname;
 
-  8 packages built:
+this should be a string
 
-- python311Packages.pygame-ce
-- python311Packages.pygame-ce.dist
-- python311Packages.pygame-gui
-- python311Packages.pygame-gui.dist
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
+replace with the name of the repo

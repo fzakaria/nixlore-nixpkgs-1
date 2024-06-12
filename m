@@ -1,23 +1,29 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.6.4, build from source
-Date: Wed, 12 Jun 2024 05:17:47 +0000
-Message-ID: <318525.rc1635827889@nixpkgs.nixlore.dev>
-In-Reply-To: <318525.rc1632311413@nixpkgs.nixlore.dev>
-References: <318525@nixpkgs.nixlore.dev> <318525.rc1632311413@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 05:34:33 +0000
+Message-ID: <318525.rc1635838576@nixpkgs.nixlore.dev>
+In-Reply-To: <318525.patch.e7a879399b5f@nixpkgs.nixlore.dev>
+References: <318525@nixpkgs.nixlore.dev> <318525.patch.e7a879399b5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318525#discussion_r1635827889
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318525#discussion_r1635838576
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -234,6 +234,8 @@ mapAliases ({
->    clang_10 = throw "clang_10 has been removed from nixpkgs"; # Added 2024-01-26
->    clang_11 = throw "clang_11 has been removed from nixpkgs"; # Added 2023-01-24
+> diff --git a/pkgs/by-name/cl/clash-verge/package.nix b/pkgs/by-name/cl/clash-verge/package.nix
+> @@ -1,66 +1,116 @@
+> [...]
+> +    ln -sf ${lib.getExe clash-meta} $out/bin/clash-meta
+> +    # nixpkgs doesn't have clash-meta-alpha right now.
+> +    ln -sf ${lib.getExe clash-meta} $out/bin/clash-meta-alpha
 >  
-> +  clash-verge-rev = throw "clash-verge-rev has been renamed to clash-verge"; # Added 2024-06-09
+> -  passthru.updateScript = nix-update-script { };
+> +    ln -sf ${v2ray-geoip}/share/v2ray/geoip.dat $out/lib/clash-verge/resources
+> +    ln -sf ${v2ray-domain-list-community}/share/v2ray/geosite.dat $out/lib/clash-verge/resources
+> +    ln -sf ${dbip-country-lite}/share/dbip/dbip-country-lite.mmdb $out/lib/clash-verge/resources/Country.mmdb
 
-~~I think it should be called `clash-verge`. 
-https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v1.6.4~~
+```suggestion
+    ln -sf ${dbip-country-lite.mmdb} $out/lib/clash-verge/resources/Country.mmdb
+```

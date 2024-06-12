@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.77.0 -> 1.79.0
-Date: Wed, 12 Jun 2024 20:51:44 +0000
-Message-ID: <319114.merged.1718225504@nixpkgs.nixlore.dev>
-In-Reply-To: <319114@nixpkgs.nixlore.dev>
-References: <319114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2024-06-01T15-03-35Z -> 2024-06-10T16-44-15Z
+Date: Wed, 12 Jun 2024 20:52:06 +0000
+Message-ID: <319111.r2114197717@nixpkgs.nixlore.dev>
+In-Reply-To: <319111@nixpkgs.nixlore.dev>
+References: <319111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319111#pullrequestreview-2114197717
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f057ae51a48e7f15b5e788c940b015cfc81aaefb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

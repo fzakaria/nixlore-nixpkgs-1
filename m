@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: rename package to fit godot3
-Date: Wed, 12 Jun 2024 18:07:56 +0000
-Message-ID: <318609.c2163630119@nixpkgs.nixlore.dev>
-In-Reply-To: <318609@nixpkgs.nixlore.dev>
-References: <318609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onthespot: desktop file
+Date: Wed, 12 Jun 2024 18:09:22 +0000
+Message-ID: <318658.rc1636896407@nixpkgs.nixlore.dev>
+In-Reply-To: <318658.rc1636214784@nixpkgs.nixlore.dev>
+References: <318658@nixpkgs.nixlore.dev> <318658.rc1636214784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318609#issuecomment-2163630119
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318658#discussion_r1636896407
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My original goal was just to make the naming of `godot3` and `godot_4` consistent, so I'm also okay with renaming all `godot3` to `godot_3` in another PR.
+> diff --git a/pkgs/by-name/on/onthespot/package.nix b/pkgs/by-name/on/onthespot/package.nix
+> @@ -27,6 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+>    propagatedBuildInputs = with python3.pkgs; [
+>      charset-normalizer
+>      defusedxml
+> +    ffmpeg
+
+is this the right place to put it @SuperSandro2000 ?

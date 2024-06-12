@@ -1,15 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maturin: adopt; refactor; modernize
-Date: Wed, 12 Jun 2024 08:26:11 +0000
-Message-ID: <319173.c2162408691@nixpkgs.nixlore.dev>
-In-Reply-To: <319173@nixpkgs.nixlore.dev>
-References: <319173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] kdePackages.plasma-mobile: fix
+Date: Wed, 12 Jun 2024 08:26:22 +0000
+Message-ID: <319271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319173#issuecomment-2162408691
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319271
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 https://github.com/NixOS/nixpkgs/compare/c90a70ac43d97c8a313fd23412f2e7767268546a..afbcad747272742c0a06984cd52dbf395fb46d39 should have fixed the mass rebuild on darwin. i'll wait on ofborg, but this should be good for master still
+Bot-based backport to `release-24.05`, triggered by a label in #319070.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319271
+base-commit: ce84c61e85ea48f4c273e1e4b47fea0e7cd9cce9

@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] av1an: init at 0.4.2
-Date: Wed, 12 Jun 2024 11:55:27 +0000
-Message-ID: <292948.rc1636331064@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 12:17:13 +0000
+Message-ID: <292948.rc1636357660@nixpkgs.nixlore.dev>
 In-Reply-To: <292948.rc1621296167@nixpkgs.nixlore.dev>
 References: <292948@nixpkgs.nixlore.dev> <292948.rc1621296167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292948#discussion_r1636331064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292948#discussion_r1636357660
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  inherit (av1an-unwrapped) meta;
 
-this still hasn't been addressed @getchoo
+cc @justinlime

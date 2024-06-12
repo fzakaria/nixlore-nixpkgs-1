@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] rename packages to fit package naming conventions
-Date: Wed, 12 Jun 2024 13:47:29 +0000
-Message-ID: <319219.rc1636498435@nixpkgs.nixlore.dev>
-In-Reply-To: <319219.patch.5fea4e87f567@nixpkgs.nixlore.dev>
-References: <319219@nixpkgs.nixlore.dev> <319219.patch.5fea4e87f567@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_systemd_255.6_=E2=86=92_256.2?=
+Date: Wed, 12 Jun 2024 13:49:37 +0000
+Message-ID: <319328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219#discussion_r1636498435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319328
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/classicube/default.nix b/pkgs/games/classicube/default.nix
-> @@ -13,23 +13,23 @@
-> [...]
->    nativeBuildInputs = [ dos2unix makeWrapper copyDesktopItems ];
->  
->    desktopItems = [
->      (makeDesktopItem {
-> -      name = pname;
-> -      desktopName = pname;
-> +      name = finalAttrs.pname;
-> +      desktopName = finalAttrs.pname;
+- Package name: [systemd](https://systemd.io/)
+- Latest released version: [256.2](https://github.com/systemd/systemd/releases/tag/v256.2)
 
-This is most likely wrong, the desktop name should most likely stay capialized.
+- Current version on the unstable channel: [255.6](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/systemd/default.nix#L887)
+- Current version on the stable/release channel: [255.6](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/os-specific/linux/systemd/default.nix#L887)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319328

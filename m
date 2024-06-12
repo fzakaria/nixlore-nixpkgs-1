@@ -1,27 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tbump: init at 6.11.0
-Date: Wed, 12 Jun 2024 19:38:27 +0000
-Message-ID: <318548.rc1636987077@nixpkgs.nixlore.dev>
-In-Reply-To: <318548.rc1636947555@nixpkgs.nixlore.dev>
-References: <318548@nixpkgs.nixlore.dev> <318548.rc1636947555@nixpkgs.nixlore.dev>
+Subject: Re: Laptop enters suspend even when in use
+Date: Wed, 12 Jun 2024 19:48:10 +0000
+Message-ID: <318397.c2163782948@nixpkgs.nixlore.dev>
+In-Reply-To: <318397@nixpkgs.nixlore.dev>
+References: <318397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318548#discussion_r1636987077
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318397#issuecomment-2163782948
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cli-ui/default.nix b/pkgs/development/python-modules/cli-ui/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    pythonRelaxDepsHook
-> +  ];
-> +
-> +  build-system = [
-> +    poetry-core
-> +  ];
-> +
-> +  dependencies = with python3Packages; [
+Ive done a little more digging into journalctl and it appears that systemd.logind is the one starting the suspensions with
+```
+systemd-logind[1041]: System idle. Will suspend now.
+```
 
-Sorry ignore me, this comment was for the other file actually.
+Even further:
+It seems like loginctl IdleHint is always yes, no matter what is happening

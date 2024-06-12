@@ -1,40 +1,21 @@
-From: "yxnxs" <jmutze2004@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty-themes: 0-unstable-2024-05-28 -> 0-unstable-2024-06-12
-Date: Wed, 12 Jun 2024 09:07:07 +0000
-Message-ID: <319281.patch.27e59eb95041@nixpkgs.nixlore.dev>
-In-Reply-To: <319281@nixpkgs.nixlore.dev>
-References: <319281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove one year inactive maintainer kiwi
+Date: Wed, 12 Jun 2024 09:08:14 +0000
+Message-ID: <319269.c2162503108@nixpkgs.nixlore.dev>
+In-Reply-To: <319269@nixpkgs.nixlore.dev>
+References: <319269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319281/commits/27e59eb95041306f6b26fcee990dc2429823f344
-X-GitHub-Login: hyperpastel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319269#issuecomment-2162503108
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kitty's theme.nix to use the latest version
----
- pkgs/applications/terminal-emulators/kitty/themes.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> * all of them, but only when you accidentally notice
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/themes.nix b/pkgs/applications/terminal-emulators/kitty/themes.nix
-index ba4ba0756b61..47ac58652a15 100644
---- a/pkgs/applications/terminal-emulators/kitty/themes.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/themes.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "kitty-themes";
--  version = "0-unstable-2024-05-28";
-+  version = "0-unstable-2024-06-12";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty-themes";
--    rev = "891ca835de3112e69f1dfc87fd6cfab354a30f25";
--    hash = "sha256-Ah5qR5tMy1JlmT4rgYdHags4ZuuAOz1wzoByjo8T8TI=";
-+    rev = "9589f0dffc817d6e8b86a5b2dc56d7c3db201a9b";
-+    hash = "sha256-8bZkYFb/HOIg2Uk7b/Apn30AAlRF0ztLh27AUlHW6Wk=";
-   };
- 
-   dontConfigure = true;
+this one. I just checked bitwarden-desktop regarding an electron update and noticed that the existing updates where all done by one of the maintainers and then I checked the profile and didn't notice any activity in 2024 or 2023, so.. I guess that person is inactive for long enough to be removed.
+
+> Also how do you define inactivity?
+
+If you don't have any github activity in over a year, you are definitely inactive.

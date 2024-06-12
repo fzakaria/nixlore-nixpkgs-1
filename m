@@ -1,86 +1,63 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pydub: fix paths to `ffmpeg`, `ffplay` and `ffprobe`
-Date: Wed, 12 Jun 2024 11:43:00 +0000
-Message-ID: <319304.patch.803356101535@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] open-webui: 0.3.2 -> 0.3.3
+Date: Wed, 12 Jun 2024 11:43:01 +0000
+Message-ID: <319304.patch.7d13180fd17c@nixpkgs.nixlore.dev>
 In-Reply-To: <319304@nixpkgs.nixlore.dev>
 References: <319304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304/commits/8033561015355dd3c3cf419d81ead31e534d2138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304/commits/7d13180fd17c2f2489742830b3a55fc765328e92
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+diff: https://github.com/open-webui/open-webui/compare/v0.3.2..v0.3.3
+changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.3
 ---
- .../python-modules/pydub/default.nix          |  9 +++++-
- .../pydub/ffmpeg-fix-path.patch               | 28 +++++++++++++++++++
- 2 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch
+ pkgs/by-name/op/open-webui/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydub/default.nix b/pkgs/development/python-modules/pydub/default.nix
-index 4210e7663eb0..e9fa5c8f7063 100644
---- a/pkgs/development/python-modules/pydub/default.nix
-+++ b/pkgs/development/python-modules/pydub/default.nix
-@@ -7,6 +7,7 @@
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  substituteAll,
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index a4948115aa34..4018cf888f4c 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -7,19 +7,19 @@
  }:
+ let
+   pname = "open-webui";
+-  version = "0.3.2";
++  version = "0.3.3";
  
- buildPythonPackage rec {
-@@ -30,12 +31,18 @@ buildPythonPackage rec {
-       url = "https://github.com/jiaaro/pydub/commit/66c1bf7813ae8621a71484fdcdf609734c0d8efd.patch";
-       hash = "sha256-3OIzvTgGK3r4/s5y7izHvouB4uJEmjO6cgKvegtTf7A=";
-     })
-+    # Fix paths to ffmpeg, ffplay and ffprobe
-+    (substituteAll {
-+      src = ./ffmpeg-fix-path.patch;
-+      ffmpeg = lib.getExe ffmpeg-full;
-+      ffplay = lib.getExe' ffmpeg-full "ffplay";
-+      ffprobe = lib.getExe' ffmpeg-full "ffprobe";
-+    })
-   ];
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     rev = "v${version}";
+-    hash = "sha256-hUm4UUQUFoDRrAg+RqIo735iQs8304OUJlT91vILmXo=";
++    hash = "sha256-hEO00R96vOi4FlUY46ajBvw0PUc2hA7tAS+hldXNLzY=";
+   };
  
-   nativeBuildInputs = [ setuptools ];
+   frontend = buildNpmPackage {
+     inherit pname version src;
  
-   nativeCheckInputs = [
--    ffmpeg-full
-     pytestCheckHook
-   ];
+-    npmDepsHash = "sha256-VdGneemYLMuMczjQB6I35Ry2kyIuAe2IaeDus/NvzK8=";
++    npmDepsHash = "sha256-BeN9e74/D5jv+t214llmVhU/IJWfjRpUy5EFBAH+K4k=";
  
-diff --git a/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch b/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch
-new file mode 100644
-index 000000000000..1da979dcec8e
---- /dev/null
-+++ b/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch
-@@ -0,0 +1,28 @@
-+diff --git a/pydub/utils.py b/pydub/utils.py
-+index 2694f90..7764b3f 100644
-+--- a/pydub/utils.py
-++++ b/pydub/utils.py
-+@@ -172,7 +172,7 @@ def get_encoder_name():
-+     else:
-+         # should raise exception
-+         warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
-+-        return "ffmpeg"
-++        return "@ffmpeg@"
-+
-+
-+ def get_player_name():
-+@@ -186,7 +186,7 @@ def get_player_name():
-+     else:
-+         # should raise exception
-+         warn("Couldn't find ffplay or avplay - defaulting to ffplay, but may not work", RuntimeWarning)
-+-        return "ffplay"
-++        return "@ffplay@"
-+
-+
-+ def get_prober_name():
-+@@ -200,7 +200,7 @@ def get_prober_name():
-+     else:
-+         # should raise exception
-+         warn("Couldn't find ffprobe or avprobe - defaulting to ffprobe, but may not work", RuntimeWarning)
-+-        return "ffprobe"
-++        return "@ffprobe@"
+     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
+     # Until this is solved, running python packages from the browser will not work.
+@@ -73,6 +73,7 @@ python3.pkgs.buildPythonApplication rec {
+     boto3
+     chromadb
+     docx2txt
++    duckduckgo-search
+     extract-msg
+     fake-useragent
+     fastapi
+@@ -85,7 +86,6 @@ python3.pkgs.buildPythonApplication rec {
+     langchain-chroma
+     langchain-community
+     langfuse
+-    litellm
+     markdown
+     opencv4
+     openpyxl

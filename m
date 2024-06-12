@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-upower-notify: unstable-2016-03-10 -> 0-unstable-2019-01-06; migrate to buildGoModule
-Date: Wed, 12 Jun 2024 12:22:02 +0000
-Message-ID: <318082.r2112857640@nixpkgs.nixlore.dev>
-In-Reply-To: <318082@nixpkgs.nixlore.dev>
-References: <318082@nixpkgs.nixlore.dev>
+Subject: Re: OpenTabletDriver user service is missing
+Date: Wed, 12 Jun 2024 12:35:08 +0000
+Message-ID: <318274.c2162897846@nixpkgs.nixlore.dev>
+In-Reply-To: <318274@nixpkgs.nixlore.dev>
+References: <318274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318082#pullrequestreview-2112857640
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318274#issuecomment-2162897846
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+@Atemo-C if you're using the Hyprland HM module, it should already start `graphical-session.target`, by starting `hyprland-session.target` https://nix-community.github.io/home-manager/options.xhtml#opt-wayland.windowManager.hyprland.systemd.extraCommands

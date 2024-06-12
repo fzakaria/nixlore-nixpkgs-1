@@ -1,15 +1,15 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskellPackages.pdftotext
-Date: Wed, 12 Jun 2024 19:23:16 +0000
-Message-ID: <319365.c2163745724@nixpkgs.nixlore.dev>
-In-Reply-To: <319365@nixpkgs.nixlore.dev>
-References: <319365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.3 -> 0.3.4
+Date: Wed, 12 Jun 2024 19:25:13 +0000
+Message-ID: <319361.merged.1718220313@nixpkgs.nixlore.dev>
+In-Reply-To: <319361@nixpkgs.nixlore.dev>
+References: <319361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319365#issuecomment-2163745724
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319361
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn was nice meeting you at zurihac :) Do you have any idea or pointers on this one?
+Merged into master as 248cf690847cfd335e300980ef724543ea1b6f71.

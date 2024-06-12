@@ -1,52 +1,44 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.gitsigns-nvim: enable tests
-Date: Wed, 12 Jun 2024 21:58:43 +0000
-Message-ID: <319396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.gitsigns-nvim: enable tests
+Date: Wed, 12 Jun 2024 21:58:44 +0000
+Message-ID: <319396.patch.102303ebd720@nixpkgs.nixlore.dev>
+In-Reply-To: <319396@nixpkgs.nixlore.dev>
+References: <319396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319396/commits/102303ebd7202869f13254531c3786ec2cc210da
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+enable tests on haskell-tools
 
-## Description of changes
-
-Makefile targets of https://github.com/lewis6991/gitsigns.nvim/ relies on https://github.com/lewis6991/nvim-test but we can use busted straightaway. Upstream could be changed to use nlua or clarify nvim-test CLI
-
-Related: https://github.com/lewis6991/gitsigns.nvim/issues/913
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+post-rebase
 ---
+ pkgs/development/lua-modules/overrides.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319396
-base-commit: 3802a937da577a99662c86ba36398b588e501f59
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 60095997cade..e910b6a8fc15 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -161,6 +161,18 @@ in
+     '';
+   });
+ 
++  gitsigns-nvim = prev.gitsigns-nvim.overrideAttrs {
++    doCheck = true;
++    # We shall skip the official testsuite that relies on nvim-test and call busted ourselves
++    # https://github.com/lewis6991/gitsigns.nvim/blob/main/Makefile#L25C1-L27C23
++    # TODO need busted
++    checkPhase = ''
++      runHook preCheck
++      make test
++      runHook postCheck
++    '';
++  };
++
+   http = prev.http.overrideAttrs (oa: {
+     patches = [
+       (fetchpatch {

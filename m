@@ -1,78 +1,40 @@
-From: "Wout De Puysseleir" <woutdp@gmail.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_17: init at 1.17.0
-Date: Wed, 12 Jun 2024 12:47:07 +0000
-Message-ID: <319316.patch.88abc8f5a7d9@nixpkgs.nixlore.dev>
-In-Reply-To: <319316@nixpkgs.nixlore.dev>
-References: <319316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: collate grammars
+Date: Wed, 12 Jun 2024 12:47:18 +0000
+Message-ID: <319233.c2162921675@nixpkgs.nixlore.dev>
+In-Reply-To: <319233@nixpkgs.nixlore.dev>
+References: <319233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319316/commits/88abc8f5a7d923d62b3735c1157e60024516cd9b
-X-GitHub-Login: woutdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319233#issuecomment-2162921675
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/default.nix     | 5 +++++
- pkgs/development/interpreters/elixir/1.17.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix               | 2 +-
- pkgs/top-level/beam-packages.nix              | 2 +-
- 4 files changed, 15 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/interpreters/elixir/1.17.nix
+> I wonder what's the trade-off between copying the files into a new store path (less individual runtime dependencies, duplication of files in the store) versus symlinking from the new store path to the existing ones (avoids duplication of files in the store, keeps all individual store paths as runtime dependencies).
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index d94bdf2b2d8e..8b93f09dd92d 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -45,6 +45,11 @@ let
-       # BEAM-based languages.
-       elixir = elixir_1_16;
- 
-+      elixir_1_17 = lib'.callElixir ../interpreters/elixir/1.17.nix {
-+        inherit erlang;
-+        debugInfo = true;
-+      };
-+
-       elixir_1_16 = lib'.callElixir ../interpreters/elixir/1.16.nix {
-         inherit erlang;
-         debugInfo = true;
-diff --git a/pkgs/development/interpreters/elixir/1.17.nix b/pkgs/development/interpreters/elixir/1.17.nix
-new file mode 100644
-index 000000000000..2e79b6b0c7e3
---- /dev/null
-+++ b/pkgs/development/interpreters/elixir/1.17.nix
-@@ -0,0 +1,8 @@
-+{ mkDerivation }:
-+mkDerivation {
-+  version = "1.17.0";
-+  sha256 = "sha256-RBylCfD+aCsvCqWUIvqXi3izNqqQoNfQNnQiZxz0Igg=";
-+  # https://hexdocs.pm/elixir/1.17.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-+  minimumOTPVersion = "25";
-+  escriptPath = "lib/elixir/scripts/generate_app.escript";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0def6bf6c19..8fb21dd9a2ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17177,7 +17177,7 @@ with pkgs;
- 
-   inherit (beam.interpreters)
-     erlang erlang_27 erlang_26 erlang_25 erlang_24
--    elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
-+    elixir elixir_1_17 elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
-     elixir-ls;
- 
-   erlang_nox = beam_nox.interpreters.erlang;
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index d0b8b276812d..45900c8b06e2 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -61,7 +61,7 @@ in
-     # access for example elixir built with different version of Erlang, use
-     # `beam.packages.erlang_24.elixir`.
-     inherit (self.packages.erlang)
--      elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
-+      elixir elixir_1_17 elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
-   };
- 
-   # Helper function to generate package set with a specific Erlang version.
+It wasn't my intention to change this, good catch. Considering `withAllGrammars` is ~190 MB I think we should avoid duplication (although this sort of thing should be optimized away by `nix store optimise`?).
+
+```text
+4.3M   ┌── ocaml_interface.so│█                                          │   2%
+4.8M   ├── tlaplus.so        │██                                         │   3%
+4.8M   ├── ocaml.so          │██                                         │   3%
+5.0M   ├── slang.so          │██                                         │   3%
+5.4M   ├── c_sharp.so        │██                                         │   3%
+5.4M   ├── julia.so          │██                                         │   3%
+7.3M   ├── objc.so           │██                                         │   4%
+8.7M   ├── nim.so            │██                                         │   5%
+ 11M   ├── gnuplot.so        │███                                        │   6%
+ 17M   ├── verilog.so        │████                                       │   9%
+188M ┌─┴ parser              │██████████████████████████████████████████ │ 100%
+
+```
+
+> The startup time should be the same in both cases, I guess, assuming that resolving the symlinks is very cheap.
+
+There's no measurable performance impact, as far as I can tell. 
+
+I've changed `cp` to `ln -s` for consistency with `grammarToPlugin`.
+
+https://github.com/NixOS/nixpkgs/blob/2b32fd65a31d54e9858734ad488df2a6434b4e8a/pkgs/applications/editors/neovim/utils.nix#L221-L230

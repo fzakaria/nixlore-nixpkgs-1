@@ -1,13 +1,13 @@
-From: "Sail0rd" <Sail0rd@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.natural: init at 0.2.0
-Date: Wed, 12 Jun 2024 15:38:14 +0000
-Message-ID: <318827.rc1636700548@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 15:40:28 +0000
+Message-ID: <318827.rc1636703571@nixpkgs.nixlore.dev>
 In-Reply-To: <318827.rc1636040790@nixpkgs.nixlore.dev>
 References: <318827@nixpkgs.nixlore.dev> <318827.rc1636040790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827#discussion_r1636700548
-X-GitHub-Login: Sail0rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827#discussion_r1636703571
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.2.0";
 > +  format = "setuptools";
 
-Sorry to ask but then how can I fix the build issue 😅 i'm not really experienced when building python packages with nix
+Could you please provide some debug information like error log? I didn’t meet build issue with my suggestions.

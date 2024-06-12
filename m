@@ -1,19 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-networkd: add PREF64 related options
-Date: Wed, 12 Jun 2024 10:29:04 +0000
-Message-ID: <318604.r2112610323@nixpkgs.nixlore.dev>
-In-Reply-To: <318604@nixpkgs.nixlore.dev>
-References: <318604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Wed, 12 Jun 2024 10:34:05 +0000
+Message-ID: <319053.rc1636221989@nixpkgs.nixlore.dev>
+In-Reply-To: <319053.patch.9e732be6c84b@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev> <319053.patch.9e732be6c84b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318604#pullrequestreview-2112610323
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1636221989
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +in
+> +buildPythonPackage {
+> +  pname = "rapidocr-onnxruntime";
+> +  inherit version src;
+> +  pyproject = true;
+> +
+> +  sourceRoot = "${src.name}/python";
+> +  patches = [ ./setup-py-patch.patch ];
 
-LGTM, but I'd like to give @hax404 a chance to also review the test additions.
-
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+I think the patch will require a comment explaining why it is needed.

@@ -1,31 +1,25 @@
-From: "What are you searching?" <goddeadbb@gmail.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: 1.1.4 -> 1.1.13
-Date: Wed, 12 Jun 2024 06:41:53 +0000
-Message-ID: <319240.patch.cece4848aede@nixpkgs.nixlore.dev>
-In-Reply-To: <319240@nixpkgs.nixlore.dev>
-References: <319240@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Obsidian
+Date: Wed, 12 Jun 2024 06:42:44 +0000
+Message-ID: <319068.c2162227655@nixpkgs.nixlore.dev>
+In-Reply-To: <319068@nixpkgs.nixlore.dev>
+References: <319068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319240/commits/cece4848aede43b69314e5489aecfdccc3df66ac
-X-GitHub-Login: IRediTOTO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319068#issuecomment-2162227655
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+For understanding how nix hashes things, the place to start is probably [here](https://nixos.wiki/wiki/Nix_Hash).
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index 019ed6641101..62b06f7fd7c0 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- stdenvNoCC.mkDerivation rec {
--  version = "1.1.10";
-+  version = "1.1.13";
-   pname = "bun";
- 
-   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+> As for what happened I want to check my understanding. Are you saying that the reason it broke was because a change was made to obsidian 1.6.3 which changed the hash, you created this pr with the updated hash about an hour later
+
+exactly; normally people wouldn't push an updated copy of something over an existing version (as opposed to bumping the version number to go with it). idk if you've already looked, but if you open [obsidian's release page for this](https://github.com/obsidianmd/obsidian-releases/releases/tag/v1.6.3) that I linked in my pr, you can see that the linux files were updated more recently than the others.
+
+and, well, I wasn't deliberately fast, I just happened to pick that time to bump my machine up to nixpkgs master, and then ran into the hash mismatch error, and started digging from there; wrong place at the right time 😛 
+
+> and now people on every branch besides nixos-unstable are able to get it (because the binaries haven't been compiled for the new hash yet on nixos-unstable?)
+
+Someone earlier had linked https://nixpk.gs/pr-tracker.html?pr=318699 which shows the unstable ones, but there's also the branches and associated channels for, eg, non-unstable nixos (but I don't think any of those had the bad obsidian hash).

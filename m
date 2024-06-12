@@ -1,15 +1,15 @@
-From: "cottand" <cottand@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: move alias to aliases.nix
-Date: Wed, 12 Jun 2024 22:55:47 +0000
-Message-ID: <318474.c2164027981@nixpkgs.nixlore.dev>
-In-Reply-To: <318474@nixpkgs.nixlore.dev>
-References: <318474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.10 -> 2.2.0
+Date: Wed, 12 Jun 2024 22:58:52 +0000
+Message-ID: <318538.merged.1718233132@nixpkgs.nixlore.dev>
+In-Reply-To: <318538@nixpkgs.nixlore.dev>
+References: <318538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318474#issuecomment-2164027981
-X-GitHub-Login: cottand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318538
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle sorry, tagging you too, as you have been merged this package in the past and we need a committer 🙏
+Merged into master as 825fc0ae4b3a11c938c0506c56c60b09810a53f9.

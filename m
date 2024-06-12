@@ -1,30 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pretalx: relax requests constraint
-Date: Wed, 12 Jun 2024 19:32:14 +0000
-Message-ID: <319366.patch.93d2d5b7d3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <319366@nixpkgs.nixlore.dev>
-References: <319366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: fix CVE-2024-37051
+Date: Wed, 12 Jun 2024 19:32:22 +0000
+Message-ID: <319290.rc1636981214@nixpkgs.nixlore.dev>
+In-Reply-To: <319290.rc1636454681@nixpkgs.nixlore.dev>
+References: <319290@nixpkgs.nixlore.dev> <319290.rc1636454681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319366/commits/93d2d5b7d3d665f4dc9a55f71bff511447b5dade
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319290#discussion_r1636981214
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pretalx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
+> @@ -166,91 +166,91 @@
+> [...]
+>        "update-channel": "MPS RELEASE",
+>        "url-template": "https://download.jetbrains.com/mps/{versionMajorMinor}/MPS-{version}.tar.gz",
+> -      "version": "2023.3",
+> +      "version": "2023.3.1",
+>        "sha256": "7f40c6a9b29e17e29fd2acb2e0d1d31d3353e28fce31a479dd81dd1b66c1fa8c",
+> -      "url": "https://download.jetbrains.com/mps/2023.3/MPS-2023.3.tar.gz",
+> -      "build_number": "233.13135.979"
+> +      "url": "https://download.jetbrains.com/mps/2023.3.1/MPS-2023.3.1.tar.gz",
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 4674812339ae..afe7a3cadfb0 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -96,6 +96,7 @@ python.pkgs.buildPythonApplication rec {
-     "pillow"
-     "python-dateutil"
-     "reportlab"
-+    "requests"
-     "rules"
-   ];
- 
+Updated the hash with what's found at `https://download.jetbrains.com/mps/2023.3/MPS-2023.3.1.tar.gz.sha256`, built with `nix build .#jetbrains.mps` and it succeeds.

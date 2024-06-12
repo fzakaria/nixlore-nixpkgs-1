@@ -1,49 +1,79 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] system_stats: init at 3.0
-Date: Wed, 12 Jun 2024 07:31:45 +0000
-Message-ID: <319256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] system_stats: init at 3.0
+Date: Wed, 12 Jun 2024 07:31:46 +0000
+Message-ID: <319256.patch.da694466aab6@nixpkgs.nixlore.dev>
+In-Reply-To: <319256@nixpkgs.nixlore.dev>
+References: <319256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319256/commits/da694466aab6da413c1edd3d2f41c8cd921b5e4a
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-homepage: https://github.com/EnterpriseDB/system_stats
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/default.nix   |  2 +
+ .../sql/postgresql/ext/system_stats.nix       | 40 +++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/system_stats.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319256
-base-commit: 66a9a80d837038f9c77099668bf255025891784f
+diff --git a/pkgs/servers/sql/postgresql/ext/default.nix b/pkgs/servers/sql/postgresql/ext/default.nix
+index 6166bda6b41d..383eee05b3ef 100644
+--- a/pkgs/servers/sql/postgresql/ext/default.nix
++++ b/pkgs/servers/sql/postgresql/ext/default.nix
+@@ -74,6 +74,8 @@ self: super: {
+ 
+     smlar = super.callPackage ./smlar.nix { };
+ 
++    system_stats = super.callPackage ./system_stats.nix { };
++
+     temporal_tables = super.callPackage ./temporal_tables.nix { };
+ 
+     timescaledb = super.callPackage ./timescaledb.nix { };
+diff --git a/pkgs/servers/sql/postgresql/ext/system_stats.nix b/pkgs/servers/sql/postgresql/ext/system_stats.nix
+new file mode 100644
+index 000000000000..bc2a0973b95f
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/system_stats.nix
+@@ -0,0 +1,40 @@
++{
++  fetchFromGitHub,
++  lib,
++  stdenv,
++  postgresql,
++}:
++stdenv.mkDerivation rec {
++  pname = "system_stats";
++  version = "3.0";
++
++  buildInputs = [ postgresql ];
++
++  src = fetchFromGitHub {
++    owner = "EnterpriseDB";
++    repo = "system_stats";
++    rev = "v${version}";
++    hash = "sha256-LuX7/LOi0rl6L/kjbjq7rr2zPcGIOYB7hdZBNJ9xqak=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{lib,share/postgresql/extension}
++
++    cp *${postgresql.dlSuffix} $out/lib
++    cp *.sql     $out/share/postgresql/extension
++    cp *.control $out/share/postgresql/extension
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Postgres extension for exposing system metrics such as CPU, memory and disk information";
++    homepage = "https://github.com/EnterpriseDB/system_stats";
++    changelog = "https://github.com/EnterpriseDB/system_stats/raw/v${version}/CHANGELOG.md";
++    maintainers = with maintainers; [ shivaraj-bh ];
++    platforms = postgresql.meta.platforms;
++    license = licenses.postgresql;
++  };
++}

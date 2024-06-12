@@ -1,52 +1,86 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sfwbar 1.0_beta13 -> 1.0_beta14
-Date: Wed, 12 Jun 2024 10:02:42 +0000
-Message-ID: <319293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sfwbar: 1.0_beta13 -> 1.0_beta14
+Date: Wed, 12 Jun 2024 10:02:43 +0000
+Message-ID: <319293.patch.9add0986c865@nixpkgs.nixlore.dev>
+In-Reply-To: <319293@nixpkgs.nixlore.dev>
+References: <319293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319293/commits/9add0986c865cf7e984fad731c79d5d8cf20a1e6
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #319278
-
-+ [Release notes](https://github.com/LBCrion/sfwbar/releases/tag/v1.0_beta14)
-
-Updated location of package definition to `pkgs/by-name/`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/sfwbar/default.nix | 44 ++++++++++++-----------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319293
-base-commit: 80e25971100e1417fa68e01127cb627d48abc8e1
+diff --git a/pkgs/applications/misc/sfwbar/default.nix b/pkgs/applications/misc/sfwbar/default.nix
+index bc96dbe2c317..d4cd21a9cb00 100644
+--- a/pkgs/applications/misc/sfwbar/default.nix
++++ b/pkgs/applications/misc/sfwbar/default.nix
+@@ -1,18 +1,18 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, gtk3
+-, meson
+-, ninja
+-, json_c
+-, pkg-config
+-, gtk-layer-shell
+-, libpulseaudio
+-, libmpdclient
+-, libxkbcommon
+-, alsa-lib
+-, makeWrapper
+-,
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gtk3,
++  meson,
++  ninja,
++  json_c,
++  pkg-config,
++  gtk-layer-shell,
++  libpulseaudio,
++  libmpdclient,
++  libxkbcommon,
++  alsa-lib,
++  makeWrapper,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "sfwbar";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "LBCrion";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-7oiuTEqdXDReKdakJX6+HRaSi1XovM+MkHFkaFZtq64=";
++    hash = "sha256-4brP1SXaWq/L0D87rvlrWhLU1oFPSwNNxBSzRr4jsTM=";
+   };
+ 
+   buildInputs = [
+@@ -47,12 +47,16 @@ stdenv.mkDerivation rec {
+       --suffix XDG_DATA_DIRS : $out/share
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/LBCrion/sfwbar";
+     description = "Flexible taskbar application for wayland compositors, designed with a stacking layout in mind";
++    changelog = "https://github.com/LBCrion/sfwbar/releases/tag/v${version}";
+     mainProgram = "sfwbar";
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ NotAShelf ];
+-    license = licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      luftmensch-luftmensch
++      NotAShelf
++    ];
++    license = lib.licenses.gpl3Only;
+   };
+ }

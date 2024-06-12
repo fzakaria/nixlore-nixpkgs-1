@@ -1,32 +1,36 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python12Packages.pytest-regressions: remove unused disabledTestPathss
-Date: Wed, 12 Jun 2024 17:58:43 +0000
-Message-ID: <319351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python12Packages.pytest-regressions: remove unused disabledTestPathss
+Date: Wed, 12 Jun 2024 17:58:44 +0000
+Message-ID: <319351.patch.f6aa38f89b79@nixpkgs.nixlore.dev>
+In-Reply-To: <319351@nixpkgs.nixlore.dev>
+References: <319351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319351/commits/f6aa38f89b7989cde9312fef262b985053acda0a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in #271586 (@mweinelt), but never used due to the spelling mistake of a double s.
-
-`python312Packages.pytest-regressions`  builds fine, though.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was added in #271586, but never used due to the spelling mistake of
+a double s.
 ---
+ .../python-modules/pytest-regressions/default.nix            | 5 -----
+ 1 file changed, 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319351
-base-commit: d7cfd8c02928954141567bbb8849379df1bb2af7
+diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
+index eb0afeda5e22..9c109021be28 100644
+--- a/pkgs/development/python-modules/pytest-regressions/default.nix
++++ b/pkgs/development/python-modules/pytest-regressions/default.nix
+@@ -47,11 +47,6 @@ buildPythonPackage rec {
+     "ignore::DeprecationWarning"
+   ];
+ 
+-  disabledTestPathss = lib.optionals (pythonAtLeast "3.12") [
+-    # AttributeError: partially initialized module 'pandas' has no attribute '_pandas_datetime_CAPI' (most likely due to a circular import)
+-    "tests/test_num_regression.py"
+-  ];
+-
+   pythonImportsCheck = [
+     "pytest_regressions"
+     "pytest_regressions.plugin"

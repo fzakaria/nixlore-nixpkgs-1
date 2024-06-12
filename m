@@ -1,49 +1,66 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ride: add patch to support later electron versions
-Date: Wed, 12 Jun 2024 09:21:40 +0000
-Message-ID: <319284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ride: add patch to support later electron versions
+Date: Wed, 12 Jun 2024 09:21:41 +0000
+Message-ID: <319284.patch.3c90a59f3803@nixpkgs.nixlore.dev>
+In-Reply-To: <319284@nixpkgs.nixlore.dev>
+References: <319284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319284/commits/3c90a59f3803c5c1467688a668db78b3317a4da4
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Related: https://github.com/NixOS/nixpkgs/pull/319252
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ri/ride/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319284
-base-commit: 97f0d68d8e57cd11bf9b325e31e42b42bd3be907
+diff --git a/pkgs/by-name/ri/ride/package.nix b/pkgs/by-name/ri/ride/package.nix
+index 55ad02104ba9..52adbc5387d0 100644
+--- a/pkgs/by-name/ri/ride/package.nix
++++ b/pkgs/by-name/ri/ride/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   substituteAll,
+   jq,
+   moreutils,
+@@ -10,7 +11,7 @@
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+-  electron_27,
++  electron,
+ }:
+ 
+ let
+@@ -30,9 +31,6 @@ let
+   };
+ 
+   platformInfo = platformInfos.${stdenv.system};
+-
+-  # Electron 27 is the latest version that works as of RIDE version 4.5.4097
+-  electron = electron_27;
+ in
+ buildNpmPackage rec {
+   pname = "ride";
+@@ -45,9 +43,15 @@ buildNpmPackage rec {
+     hash = "sha256-xR+HVC1JVrPkgPhIJZxdTVG52+QbanmD1c/uO5l84oc=";
+   };
+ 
+-  npmDepsHash = "sha256-EG3pZkjDGBI2dDaQZ6351+oU4xfHd6HNB8eD7ErpYIg=";
++  npmDepsHash = "sha256-h+48/9h7/cD8woyA0UCLtzKuE9jCrfpDk6IeoDWnYik=";
+ 
+   patches = [
++    # Adds support for electron versions >=28
++    (fetchpatch {
++      name = "bump-electron-version.patch";
++      url = "https://github.com/Dyalog/ride/commit/de42ebbd5036cfe0c7e6604296e87cc57ac9d365.patch";
++      hash = "sha256-5iKSNcxOOo2fKNvy3Rv+AlH3psYhLWLWUY0l8M6mAD4=";
++    })
+     # Fix info in the "about" page, set electron version, set local-cache as zipdir
+     (substituteAll {
+       src = ./mk.patch;

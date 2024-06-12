@@ -1,54 +1,64 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] haskellPackages.hercules-ci-cnix-expr: 0.3.6.2 -> 0.3.6.4
-Date: Wed, 12 Jun 2024 21:30:31 +0000
-Message-ID: <319390.patch.196d3fdd2ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] haskellPackages.hercules-ci-cnix-api: 0.8.3.0 -> 0.8.4.0
+Date: Wed, 12 Jun 2024 21:30:32 +0000
+Message-ID: <319390.patch.b061bebc7b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <319390@nixpkgs.nixlore.dev>
 References: <319390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319390/commits/196d3fdd2ccbe0744367279899aca1b2fbdd384e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319390/commits/b061bebc7b7e205dfbb85c4010b58713f94b9bb1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hercules-ci-cnix-expr.nix                 | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix
+ .../replacements-by-name/hercules-ci-api.nix  | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-api.nix
 
-diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix
+diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-api.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-api.nix
 new file mode 100644
-index 000000000000..9e8e975b2dda
+index 000000000000..edd3ac13b10e
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix
-@@ -0,0 +1,29 @@
-+{ mkDerivation, aeson, base, boost, bytestring, Cabal
-+, cabal-pkg-config-version-hook, conduit, containers, directory
-+, exceptions, filepath, hercules-ci-cnix-store, hspec
-+, hspec-discover, inline-c, inline-c-cpp, lib, nix, process
-+, protolude, QuickCheck, scientific, temporary, text, unliftio
-+, unordered-containers, vector
++++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-api.nix
+@@ -0,0 +1,39 @@
++{ mkDerivation, aeson, base, bytestring, containers, cookie
++, exceptions, hashable, hercules-ci-api-core, hspec, http-api-data
++, http-media, insert-ordered-containers, lens, lens-aeson, lib
++, memory, network-uri, openapi3, profunctors, protolude, QuickCheck
++, quickcheck-classes, servant, servant-auth, servant-auth-swagger
++, servant-openapi3, servant-swagger, servant-swagger-ui-core
++, string-conv, swagger2, text, time, uuid, vector
 +}:
 +mkDerivation {
-+  pname = "hercules-ci-cnix-expr";
-+  version = "0.3.6.4";
-+  sha256 = "6cc5cc25bd5a246ac81bd1d7903951c01ba21eff025705b71e0421976325ad50";
-+  setupHaskellDepends = [ base Cabal cabal-pkg-config-version-hook ];
++  pname = "hercules-ci-api";
++  version = "0.8.4.0";
++  sha256 = "6e7701d374ba9c3fc0491985f67e1d4a1ac477cc1eff6e37e1dcdc00e29a45dc";
++  isLibrary = true;
++  isExecutable = true;
 +  libraryHaskellDepends = [
-+    aeson base bytestring conduit containers directory exceptions
-+    filepath hercules-ci-cnix-store inline-c inline-c-cpp protolude
-+    scientific text unliftio unordered-containers vector
++    aeson base bytestring containers cookie exceptions hashable
++    hercules-ci-api-core http-api-data http-media lens lens-aeson
++    memory network-uri openapi3 profunctors servant servant-auth
++    servant-auth-swagger servant-openapi3 servant-swagger
++    servant-swagger-ui-core string-conv swagger2 text time uuid
 +  ];
-+  librarySystemDepends = [ boost ];
-+  libraryPkgconfigDepends = [ nix ];
++  executableHaskellDepends = [
++    aeson base bytestring containers cookie exceptions hashable
++    http-api-data http-media insert-ordered-containers lens memory
++    network-uri openapi3 profunctors servant servant-auth
++    servant-auth-swagger servant-openapi3 servant-swagger
++    servant-swagger-ui-core string-conv swagger2 text time uuid
++  ];
 +  testHaskellDepends = [
-+    aeson base bytestring containers filepath hercules-ci-cnix-store
-+    hspec process protolude QuickCheck scientific temporary text
-+    unordered-containers vector
++    aeson base bytestring containers exceptions hashable
++    hercules-ci-api-core hspec http-api-data http-media protolude
++    QuickCheck quickcheck-classes servant servant-auth string-conv text
++    time uuid vector
 +  ];
-+  testToolDepends = [ hspec-discover ];
-+  homepage = "https://docs.hercules-ci.com";
-+  description = "Bindings for the Nix evaluator";
++  homepage = "https://github.com/hercules-ci/hercules-ci-agent#readme";
++  description = "Hercules CI API definition with Servant";
 +  license = lib.licenses.asl20;
++  mainProgram = "hercules-gen-swagger";
 +}

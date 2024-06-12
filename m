@@ -1,36 +1,29 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python12Packages.pytest-regressions: remove unused disabledTestPathss
-Date: Wed, 12 Jun 2024 20:17:51 +0000
-Message-ID: <319374.patch.61eaf7be2262@nixpkgs.nixlore.dev>
-In-Reply-To: <319374@nixpkgs.nixlore.dev>
-References: <319374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.7.0 -> 0.8.0
+Date: Wed, 12 Jun 2024 20:18:42 +0000
+Message-ID: <319362.c2163828288@nixpkgs.nixlore.dev>
+In-Reply-To: <319362@nixpkgs.nixlore.dev>
+References: <319362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319374/commits/61eaf7be2262c82ec665ba46866a681d3e317275
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319362#issuecomment-2163828288
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in #271586, but never used due to the spelling mistake of
-a double s.
----
- .../python-modules/pytest-regressions/default.nix            | 5 -----
- 1 file changed, 5 deletions(-)
+Oh, this is conduit, not nheko, sorry for the last message.
 
-diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
-index eb0afeda5e22..9c109021be28 100644
---- a/pkgs/development/python-modules/pytest-regressions/default.nix
-+++ b/pkgs/development/python-modules/pytest-regressions/default.nix
-@@ -47,11 +47,6 @@ buildPythonPackage rec {
-     "ignore::DeprecationWarning"
-   ];
- 
--  disabledTestPathss = lib.optionals (pythonAtLeast "3.12") [
--    # AttributeError: partially initialized module 'pandas' has no attribute '_pandas_datetime_CAPI' (most likely due to a circular import)
--    "tests/test_num_regression.py"
--  ];
--
-   pythonImportsCheck = [
-     "pytest_regressions"
-     "pytest_regressions.plugin"
+I'm not sure how much has changed here between the releases. 
+
+On 12 June 2024 21:55:54 CEST, Martin Weinelt ***@***.***> wrote:
+>> Noteably this is a CRITICAL vulnerability, I'm going to look try this immediately, if it boots I would suggest we merge it
+>
+>Only if you share the homeserver with untrusted users, but yes, not great.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/319362#issuecomment-2163793653
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>

@@ -1,19 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "erri120" <erri120@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.materialyoucolor: init at 2.0.9
-Date: Wed, 12 Jun 2024 08:18:52 +0000
-Message-ID: <318929.r2112298343@nixpkgs.nixlore.dev>
-In-Reply-To: <318929@nixpkgs.nixlore.dev>
-References: <318929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Wed, 12 Jun 2024 08:19:41 +0000
+Message-ID: <318647.c2162396259@nixpkgs.nixlore.dev>
+In-Reply-To: <318647@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318929#pullrequestreview-2112298343
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#issuecomment-2162396259
+X-GitHub-Login: erri120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+I'm guessing you're running into a dependency issue. We don't directly reference `Microsoft.Extensions.DependencyInjection`. Instead we reference both `Microsoft.Extensions.DependencyInjection.Abstraction` and `Microsoft.Extensions.Hosting`. As such, `Microsoft.Extensions.DependencyInjection` is a transient dependency, and with enough version fuckery, this might be the problem.

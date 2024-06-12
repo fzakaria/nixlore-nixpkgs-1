@@ -1,27 +1,19 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Wed, 12 Jun 2024 14:23:42 +0000
-Message-ID: <319131.rc1636574369@nixpkgs.nixlore.dev>
-In-Reply-To: <319131.rc1636364128@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev> <319131.rc1636364128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devcontainer: 0.60.0 -> 0.64.0 and fix build
+Date: Wed, 12 Jun 2024 14:24:18 +0000
+Message-ID: <319211.r2113204715@nixpkgs.nixlore.dev>
+In-Reply-To: <319211@nixpkgs.nixlore.dev>
+References: <319211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1636574369
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319211#pullrequestreview-2113204715
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -53,41 +56,46 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
-> [...]
->      sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-> +
-> +    # Remove extra @PREFIX@ to fix pkg-config paths
-> +    sed -i "s#@PREFIX@/##g" hyprland.pc.in
->    '';
->  
->    # used by version.sh
-> -  DATE = "2024-05-05";
+Approved.
 
-No, but you get the `.git` that could be used to extract the date. But again it turns the output nondeterministic as .git will change with upstream 🤔
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

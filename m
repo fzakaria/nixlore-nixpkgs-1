@@ -1,17 +1,20 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pahole: 1.26 -> 1.27
-Date: Wed, 12 Jun 2024 12:53:42 +0000
-Message-ID: <319160.c2162938157@nixpkgs.nixlore.dev>
-In-Reply-To: <319160@nixpkgs.nixlore.dev>
-References: <319160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.05.21.16.09.stable_02 -> 0.2024.06.04.08.02.stable_02
+Date: Wed, 12 Jun 2024 12:54:43 +0000
+Message-ID: <319318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319160#issuecomment-2162938157
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW @delroth -- they added --btf_features=+reproducible_build to build the BTF output in a consistent manner even with multiple threads; I'll send a patch to enable it by default if SOURCE_DATE_EPOCH is set at which point we'll be able to drop the threading-reproducibility.patch
+Bot-based backport to `release-24.05`, triggered by a label in #317831.
 
-That wasn't so bad so updated patch. The output is identical to -j1 output from what I could see.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319318
+base-commit: 8874bf0895395ce5cea475494ecd63b96179b051

@@ -1,52 +1,66 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arkenfox-userjs: init at 126.1
-Date: Wed, 12 Jun 2024 07:34:20 +0000
-Message-ID: <319258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arkenfox-userjs: init at 126.1
+Date: Wed, 12 Jun 2024 07:34:21 +0000
+Message-ID: <319258.patch.ffc1e44c32d7@nixpkgs.nixlore.dev>
+In-Reply-To: <319258@nixpkgs.nixlore.dev>
+References: <319258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319258/commits/ffc1e44c32d7be18dc918f83dee1b7ec84485a2b
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/arkenfox/user.js
-
-Revived https://github.com/NixOS/nixpkgs/pull/190127
-cc: @linsui do you still want to maintain this?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arkenfox-userjs/package.nix | 41 +++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ar/arkenfox-userjs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319258
-base-commit: aa8d2944fc941ca0e1e2b05e01ebe62bbe3d8635
+diff --git a/pkgs/by-name/ar/arkenfox-userjs/package.nix b/pkgs/by-name/ar/arkenfox-userjs/package.nix
+new file mode 100644
+index 000000000000..04ac83fce1a6
+--- /dev/null
++++ b/pkgs/by-name/ar/arkenfox-userjs/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchurl,
++  stdenvNoCC,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "arkenfox-userjs";
++  version = "126.1";
++
++  src = fetchurl {
++    url = "https://raw.githubusercontent.com/arkenfox/user.js/${finalAttrs.version}/user.js";
++    hash = "sha256-XRtG0iLKh8uqbeX7Rc2H6VJwZYJoNZPBlAfZEfrSCP4=";
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 $src $out/user.js
++    install -Dm644 $src $out/user.cfg
++    substituteInPlace $out/user.cfg \
++      --replace-fail "user_pref" "defaultPref"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A comprehensive user.js template for configuration and hardening";
++    homepage = "https://github.com/arkenfox/user.js";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      linsui
++      Guanran928
++    ];
++    platforms = lib.platforms.all;
++  };
++})

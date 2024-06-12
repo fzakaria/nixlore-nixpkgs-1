@@ -1,40 +1,43 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] haskell.compiler: simplify whitespace for make/native-bignum GHCs
-Date: Wed, 12 Jun 2024 07:26:15 +0000
-Message-ID: <319254.patch.b6a888196ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] haskell.packages.ghc865Binary.exceptions: fix eval
+Date: Wed, 12 Jun 2024 07:26:16 +0000
+Message-ID: <319254.patch.1ae8221350c6@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/b6a888196ece31005f83ee8fcf41a9cc3aa64bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/1ae8221350c6a021d180a0a1f191287119a8b21a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conditional whitespace was only necessary to prevent rebuilds. We can
-now revert this since it doesn't make a functional difference.
+Without the change the eval fails as:
 
-(cherry picked from commit 131d97df5ca3bf217c439350468789cdcdb1125d)
+    $ nix build --no-link -f. haskell.packages.ghc865Binary.exceptions
+    error: attribute 'exceptions_0_10_7' missing
+           at pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix:98:16:
+               97|   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
+               98|   exceptions = self.exceptions_0_10_7;
+                 |                ^
+               99|
+           Did you mean exceptions_0_10_8?
+
+(cherry picked from commit 8b65aca289e03baf613e1160726b9f1a4a3d0079)
 ---
- .../development/compilers/ghc/common-make-native-bignum.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-index b02aa37f3134..44b67357f115 100644
---- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-+++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-@@ -285,12 +285,8 @@ stdenv.mkDerivation (rec {
-     # LLVM backend on Darwin needs clang: https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/codegens.html#llvm-code-generator-fllvm
-     export CLANG="${buildTargetLlvmPackages.clang}/bin/${buildTargetLlvmPackages.clang.targetPrefix}clang"
-   ''
--  + lib.optionalString (version == "9.0.2" || lib.versionAtLeast version "9.4") ''
--
--  '' + ''
-+  + ''
-     echo -n "${buildMK}" > mk/build.mk
--  '' + lib.optionalString (lib.versionAtLeast version "9.4") ''
--
-   ''
-   + lib.optionalString (lib.versionOlder version "9.2" || lib.versionAtLeast version "9.4") ''
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index b19a5e9b1d90..4a194192ee4b 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -95,7 +95,7 @@ self: super: {
+   ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser super.ghc-lib-parser-ex;
+ 
+   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
+-  exceptions = self.exceptions_0_10_7;
++  exceptions = self.exceptions_0_10_8;
+ 
+   # vector 0.12.2 indroduced doctest checks that don’t work on older compilers
+   vector = dontCheck super.vector;

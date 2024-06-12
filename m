@@ -1,31 +1,46 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/40] ants: lowercase pname
-Date: Wed, 12 Jun 2024 04:43:10 +0000
-Message-ID: <319219.patch.739f4a35e2d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/40] antweakbar: lowercase pname and finalAttrs
+Date: Wed, 12 Jun 2024 04:43:11 +0000
+Message-ID: <319219.patch.3f91b858be86@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/739f4a35e2d1fa5f42f7b6afc779711d70cc5719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/3f91b858be86e98d09550070b162ec90951658d7
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/ants/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/AntTweakBar/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/ants/default.nix b/pkgs/applications/science/biology/ants/default.nix
-index c4b932f6dbae..09f75cc7e614 100644
---- a/pkgs/applications/science/biology/ants/default.nix
-+++ b/pkgs/applications/science/biology/ants/default.nix
-@@ -9,7 +9,7 @@
- }:
+diff --git a/pkgs/development/libraries/AntTweakBar/default.nix b/pkgs/development/libraries/AntTweakBar/default.nix
+index 6c1eeff94118..8c456039885f 100644
+--- a/pkgs/development/libraries/AntTweakBar/default.nix
++++ b/pkgs/development/libraries/AntTweakBar/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchurl, unzip, xorg, libGLU, libGL }:
  
- stdenv.mkDerivation (finalAttrs: {
--  pname = "ANTs";
-+  pname = "ants";
-   version = "2.5.2";
+-stdenv.mkDerivation rec {
+-  pname = "AntTweakBar";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "anttweakbar";
+   version = "1.16";
  
-   src = fetchFromGitHub {
+   nativeBuildInputs = [ unzip ];
+   buildInputs = [ xorg.libX11 libGLU libGL ];
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/anttweakbar/AntTweakBar_${lib.replaceStrings ["."] [""] version}.zip";
++    url = "mirror://sourceforge/project/anttweakbar/AntTweakBar_${lib.replaceStrings ["."] [""] finalAttrs.version}.zip";
+     sha256 = "0z3frxpzf54cjs07m6kg09p7nljhr7140f4pznwi7srwq4cvgkpv";
+   };
+ 
+@@ -32,4 +32,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.razvan ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

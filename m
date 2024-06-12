@@ -1,49 +1,64 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: fix warnings blocking CI
-Date: Wed, 12 Jun 2024 13:59:56 +0000
-Message-ID: <319330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fix warnings blocking CI
+Date: Wed, 12 Jun 2024 13:59:57 +0000
+Message-ID: <319330.patch.9d4024c3f388@nixpkgs.nixlore.dev>
+In-Reply-To: <319330@nixpkgs.nixlore.dev>
+References: <319330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319330/commits/9d4024c3f388ad1e88616210086b35421385ad42
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#319205 caused an unfortunate [error in hydra](https://hydra.nixos.org/build/262707613/nixlog/1/tail), this should fix that by removing the warning completely.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ol/ollama/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319330
-base-commit: 97f0d68d8e57cd11bf9b325e31e42b42bd3be907
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 7bbd80019a06..41cf1cd2f3a5 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -70,17 +70,16 @@ let
+       "but they are mutually exclusive; falling back to cpu"
+     ])
+     (!(config.rocmSupport && config.cudaSupport));
+-  validateLinux = api: (lib.warnIfNot stdenv.isLinux
+-    "building ollama with `${api}` is only supported on linux; falling back to cpu"
+-    stdenv.isLinux);
+   shouldEnable = assert accelIsValid;
+     mode: fallback:
+-      ((acceleration == mode)
+-      || (fallback && acceleration == null && validateFallback))
+-      && (validateLinux mode);
++      (acceleration == mode)
++      || (fallback && acceleration == null && validateFallback);
+ 
+-  enableRocm = shouldEnable "rocm" config.rocmSupport;
+-  enableCuda = shouldEnable "cuda" config.cudaSupport;
++  rocmRequested = shouldEnable "rocm" config.rocmSupport;
++  cudaRequested = shouldEnable "cuda" config.cudaSupport;
++
++  enableRocm = rocmRequested && stdenv.isLinux;
++  enableCuda = cudaRequested && stdenv.isLinux;
+ 
+ 
+   rocmLibs = [
+@@ -209,13 +208,13 @@ goBuild ((lib.optionalAttrs enableRocm {
+ 
+   meta = {
+     description = "Get up and running with large language models locally"
+-      + lib.optionalString enableRocm ", using ROCm for AMD GPU acceleration"
+-      + lib.optionalString enableCuda ", using CUDA for NVIDIA GPU acceleration";
++      + lib.optionalString rocmRequested ", using ROCm for AMD GPU acceleration"
++      + lib.optionalString cudaRequested ", using CUDA for NVIDIA GPU acceleration";
+     homepage = "https://github.com/ollama/ollama";
+     changelog = "https://github.com/ollama/ollama/releases/tag/v${version}";
+     license = licenses.mit;
+     platforms =
+-      if (enableRocm || enableCuda) then platforms.linux
++      if (rocmRequested || cudaRequested) then platforms.linux
+       else platforms.unix;
+     mainProgram = "ollama";
+     maintainers = with maintainers; [ abysssol dit7ya elohmeier roydubnium ];

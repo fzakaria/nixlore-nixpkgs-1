@@ -1,32 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Package.duckduckgo-search: fix build failure
-Date: Wed, 12 Jun 2024 14:01:35 +0000
-Message-ID: <310576.rc1636523907@nixpkgs.nixlore.dev>
-In-Reply-To: <310576.patch.28440a293f47@nixpkgs.nixlore.dev>
-References: <310576@nixpkgs.nixlore.dev> <310576.patch.28440a293f47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xss-lock: add warning for startx
+Date: Wed, 12 Jun 2024 14:20:02 +0000
+Message-ID: <310880.c2163140420@nixpkgs.nixlore.dev>
+In-Reply-To: <310880@nixpkgs.nixlore.dev>
+References: <310880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310576#discussion_r1636523907
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310880#issuecomment-2163140420
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-> @@ -1,57 +1,85 @@
-> [...]
-> +      cargoDeps = rustPlatform.fetchCargoTarball {
-> +        inherit (final) src;
-> +        name = "${old.pname}-${final.version}";
-> +        hash = "sha256-ilGq+/gPSuNwURUWy2ZxInzmUv+PxYMxd8esxrMpr2o=";
-> +      };
-> +    }
-> +  );
-> +in
+The warning here doesn't cause any blocking issues, but would be an annoyance for somebody who has it working. As the creator of this PR, I definitely feel bad about that (sorry!).
 
-Could you please not add the overridden python package to `dependencies`?
-It causes package conflicts when installed in the same environment as other packages.
-For example, https://github.com/NixOS/nixpkgs/pull/319304
-> Only unversioned attributes (e.g. pydantic, but not pypdantic_1) can be included in dependencies, since due to PYTHONPATH limitations we can only ever support a single version for libraries without running into duplicate module name conflicts.
+I didn't reproduce it, but I take @rnhmjoj's word that it does work if doing the necessary import of the DISPLAY and other environment variables. The issue is, I can see a lot of people don't do that. The only place this is documented is on the wiki I think(?). I didn't come across it when trying to get it working.
 
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines
+Maybe the startx approach is for really advanced users anyway, and they should expect to have to figure out things like this on their own. I think detecting it at runtime is probably the only way that would work, not sure how to do that exactly.

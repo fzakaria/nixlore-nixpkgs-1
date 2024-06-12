@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.clickgen: 2.2.4 -> 2.2.5
-Date: Wed, 12 Jun 2024 20:56:24 +0000
-Message-ID: <319208.merged.1718225784@nixpkgs.nixlore.dev>
-In-Reply-To: <319208@nixpkgs.nixlore.dev>
-References: <319208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.11] matrix-conduit: mark vulnerable]
+Date: Wed, 12 Jun 2024 20:57:13 +0000
+Message-ID: <319376.c2163887394@nixpkgs.nixlore.dev>
+In-Reply-To: <319376@nixpkgs.nixlore.dev>
+References: <319376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319208
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319376#issuecomment-2163887394
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fe77f41991850d435a41fe363cf1c8abff19a3f.
+No chance to get it to build with a) old rust b) old rocksdb.

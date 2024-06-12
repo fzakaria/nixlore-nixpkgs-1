@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vaultwarden: add test for backup script
-Date: Wed, 12 Jun 2024 08:22:08 +0000
-Message-ID: <292857.rc1636032658@nixpkgs.nixlore.dev>
-In-Reply-To: <292857.rc1635764473@nixpkgs.nixlore.dev>
-References: <292857@nixpkgs.nixlore.dev> <292857.rc1635764473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] av1an: init at 0.4.2
+Date: Wed, 12 Jun 2024 11:55:27 +0000
+Message-ID: <292948.rc1636331064@nixpkgs.nixlore.dev>
+In-Reply-To: <292948.rc1621296167@nixpkgs.nixlore.dev>
+References: <292948@nixpkgs.nixlore.dev> <292948.rc1621296167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292857#discussion_r1636032658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292948#discussion_r1636331064
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-> @@ -184,15 +174,36 @@ let
+> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +          server.succeed("PYTHONUNBUFFERED=1 test-runner | systemd-cat -t test-runner")
+> +    #  package = av1an;
+> +    #  inherit (av1an-unwrapped) version;
+> +    #};
 > +
-> +      with subtest("Run the backup script"):
-> +          server.start_job("backup-vaultwarden.service")
+> +    updateScript = nix-update-script { };
+> +  };
 > +
-> +      with subtest("Check that backup exists"):
-> +          server.succeed('[ -d "/var/lib/vaultwarden/backups" ]')
-> +          server.succeed('[ -f "/var/lib/vaultwarden/backups/db.sqlite3" ]')
+> +  inherit (av1an-unwrapped) meta;
 
-```suggestion
-          server.succeed('[ -f "/var/lib/vaultwarden/backups/db.sqlite3" ]')
-          server.succeed('[ -f "/var/lib/vaultwarden/backups/attachments" ]')
-```
+this still hasn't been addressed @getchoo

@@ -1,55 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.137.6 -> 0.138.6
-Date: Wed, 12 Jun 2024 14:44:50 +0000
-Message-ID: <319336.c2163214062@nixpkgs.nixlore.dev>
-In-Reply-To: <319336@nixpkgs.nixlore.dev>
-References: <319336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devcontainer: 0.60.0 -> 0.64.0 and fix build
+Date: Wed, 12 Jun 2024 14:45:32 +0000
+Message-ID: <319211.rc1636615015@nixpkgs.nixlore.dev>
+In-Reply-To: <319211.rc1636596920@nixpkgs.nixlore.dev>
+References: <319211@nixpkgs.nixlore.dev> <319211.rc1636596920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319336#issuecomment-2163214062
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319211#discussion_r1636615015
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are several issues with the current upstream desktop file generation: [zed-industries/zed#12707](https://github.com/zed-industries/zed/issues/12707)
+> diff --git a/pkgs/by-name/de/devcontainer/package.nix b/pkgs/by-name/de/devcontainer/package.nix
+> @@ -1,40 +1,46 @@
+> [...]
+> +  version = "0.64.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "devcontainers";
+>      repo = "cli";
+> -    rev = "v${finalAttrs.version}";
+> -    hash = "sha256-/QznJhw+DYwnj/kdP6f4liJlOFhNQO0y7r4i55bJPug=";
+> +    rev = "refs/tags/v${finalAttrs.version}";
 
-Ok. But this does not look like regression from what we currently have:
+This format explicitly specifies that its a tag not a branch.
 
-This is what the old file was:
-
-```
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Zed
-GenericName=Text Editor
-Comment=A high-performance, multiplayer code editor.
-TryExec=zed
-StartupNotify=true
-Exec=zed
-Icon=zed
-Categories=TextEditor;Development;IDE;
-Keywords=zed;
-MimeType=text/plain;inode/directory;
-```
-
-And the new zed desktop file seems to be the same
-
-```
- [Desktop Entry]
- Version=1.0
- Type=Application
- Name=Zed
- GenericName=Text Editor
- Comment=A high-performance, multiplayer code editor.
- TryExec=zed
- StartupNotify=true
- Exec=zed 
- Icon=zed
- Categories=Utility;TextEditor;Development;IDE;
- Keywords=zed;
- MimeType=text/plain;inode/directory;
-```
-
-I would like to limit the scope on updating zed and not fixing upstream bugs.
+It's better to be explicit, if for some reason, upstream creates a branch with the version name. Hash won't change and this will be more reproducible.

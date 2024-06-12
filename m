@@ -1,43 +1,40 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] rPackages.SharedObject: fix build
-Date: Wed, 12 Jun 2024 21:26:41 +0000
-Message-ID: <319388.patch.e68ebc7c8db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] rPackages.Rhisat2: remove backport and disable parallel building
+Date: Wed, 12 Jun 2024 21:26:42 +0000
+Message-ID: <319388.patch.c56c1481e02f@nixpkgs.nixlore.dev>
 In-Reply-To: <319388@nixpkgs.nixlore.dev>
 References: <319388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/e68ebc7c8db2f33c80c228a44331f9f271ec10c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/c56c1481e02f3564f5f1e4e513f3cac746185c58
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/r-modules/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index e8661762215c..a71b9900b78e 100644
+index a71b9900b78e..532f904553ea 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1739,6 +1739,20 @@ let
-       postPatch = "patchShebangs configure";
+@@ -1334,15 +1334,8 @@ let
+       '';
      });
  
-+    SharedObject = old.SharedObject.overrideAttrs (attrs: {
-+      # backport PR resolving build issues: https://github.com/Jiefei-Wang/SharedObject/pull/17
-+      patches = let inherit (pkgs) fetchpatch; in [
-+        (fetchpatch {
-+          url = "https://github.com/Jiefei-Wang/SharedObject/pull/17/commits/50c4b2964649d7f5a14d843bd7089ab62650fcd3.patch";
-+          sha256 = "sha256-zn535IeOYRvyQ2yxgoGEq2wccrl9xdu9nREmy7sV+PQ=";
-+        })
-+        (fetchpatch {
-+          url = "https://github.com/Jiefei-Wang/SharedObject/pull/17/commits/bf096a39858e9210cbe246d4b136905d4cfbfaf4.patch";
-+          sha256 = "sha256-Z+BZOkFnLgIBiVuPsAHp7bMXzADcvuHV4hILdmLvd+k=";
-+        })
-+      ];
-+    });
-+
-     httr2 = old.httr2.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
+-    # backported patch from 1.9
+-    Rhisat2= old.Rhisat2.overrideAttrs (attrs: {
+-      patches = [ (pkgs.fetchpatch {
+-        url = "https://github.com/fmicompbio/Rhisat2/commit/a0f27b018831b39f080f99e6db8a4b876fd56fc3.patch";
+-        sha256 = "sha256-FbYkP/WFmbfQmxArkHgushgVgY0XSypbK8Z5ivQK8k4=";
+-      }) ];
+-      env = (attrs.env or { }) // {
+-        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -w";
+-      };
++    Rhisat2 = old.Rhisat2.overrideAttrs (attrs: {
++      enableParallelBuilding = false;
      });
+ 
+     s2 = old.s2.overrideAttrs (attrs: {

@@ -1,25 +1,17 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.10.1 -> 1.11.1
-Date: Wed, 12 Jun 2024 16:27:13 +0000
-Message-ID: <318854.c2163457604@nixpkgs.nixlore.dev>
-In-Reply-To: <318854@nixpkgs.nixlore.dev>
-References: <318854@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.haskellPackages; changing a packages revision doens't update its pkg-db id
+Date: Wed, 12 Jun 2024 16:34:26 +0000
+Message-ID: <318837.c2163470249@nixpkgs.nixlore.dev>
+In-Reply-To: <318837@nixpkgs.nixlore.dev>
+References: <318837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318854#issuecomment-2163457604
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318837#issuecomment-2163470249
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You wrote:
+What kind of changes do you do where recompilation is needed and the package db surface does not change. It sounds kinda rare to me. e.g. how does a revision matter to a downstream package?
 
-> Client now uses jellyfin-web provided by server.
-
-The changelog says: 
-
-> This release switches Jellyfin Media Player to always use the external web client so that updates to jellyfin-web take effect immediately instead of when I get a chance to release the application.
-> 
-> Note: It is normal to have to log into your servers again after installing this update.
-
-Correct me if I'm wrong, but the local jellyfin-media-player still needs access to a local jellyfin-web instance, right?
+What I struggle with is that sometimes Cabal doesn’t notice changes to the package db surface. E.g. No build plan because of a missing dependency -> I update the Nix shell -> cabal doesn’t pick up the now available package -> cabal clean -> now it works

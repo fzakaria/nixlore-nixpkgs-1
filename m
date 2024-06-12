@@ -1,15 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vue-language-server: init at 2.0.21
-Date: Wed, 12 Jun 2024 07:42:49 +0000
-Message-ID: <319134.r2112216265@nixpkgs.nixlore.dev>
-In-Reply-To: <319134@nixpkgs.nixlore.dev>
-References: <319134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: 0.14.1 -> 0.15.1
+Date: Wed, 12 Jun 2024 07:43:40 +0000
+Message-ID: <319195.c2162328775@nixpkgs.nixlore.dev>
+In-Reply-To: <319195@nixpkgs.nixlore.dev>
+References: <319195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319134#pullrequestreview-2112216265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319195#issuecomment-2162328775
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See above comment
+Result of `nixpkgs-review pr 319195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- devcontainer
+
+  23 packages built:
+
+- airlift
+- airlift.dist
+- apptainer
+- apptainer-overriden-nixos
+- charliecloud
+- docker (docker_24)
+- docker-buildx
+- docker-client
+- docker-gc
+- docker-sbom
+- docker_25
+- docker_26
+- fn-cli
+- nvidia-docker
+- pipework
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist

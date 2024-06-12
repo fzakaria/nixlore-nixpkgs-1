@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scc: 3.3.3 -> 3.3.4
-Date: Wed, 12 Jun 2024 19:48:35 +0000
-Message-ID: <312366.merged.1718221715@nixpkgs.nixlore.dev>
-In-Reply-To: <312366@nixpkgs.nixlore.dev>
-References: <312366@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox-modules 7.0.12-6.9
+Date: Wed, 12 Jun 2024 21:51:33 +0000
+Message-ID: <312336.c2163962675@nixpkgs.nixlore.dev>
+In-Reply-To: <312336@nixpkgs.nixlore.dev>
+References: <312336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312366
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312336#issuecomment-2163962675
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1d86d927267ed91bf1cc056a672030c906c543c.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/thinkpad-t14s-wont-power-down/46809/10

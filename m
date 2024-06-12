@@ -1,12 +1,12 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] rPackages.fingerPro: fixed build
-Date: Wed, 12 Jun 2024 21:27:00 +0000
-Message-ID: <319388.patch.29af2e1c17b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] rPackages.libstable4u: fixed build
+Date: Wed, 12 Jun 2024 21:27:01 +0000
+Message-ID: <319388.patch.1bf608e490eb@nixpkgs.nixlore.dev>
 In-Reply-To: <319388@nixpkgs.nixlore.dev>
 References: <319388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/29af2e1c17b99567ae04719f9a1e81f6578a94a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/1bf608e490ebc997596fcf4f475141deeb61f9fd
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f12bf96a8ee7..87377b3cc931 100644
+index f12bf96a8ee7..c360daea7478 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -347,6 +347,7 @@ let
-     fangs = [ pkgs.cargo ];
-     fftw = [ pkgs.fftw.dev ];
-     fftwtools = with pkgs; [ fftw.dev pkg-config ];
-+    fingerPro = [ pkgs.gsl ];
-     Formula = [ pkgs.gmp ];
-     gdalraster = [ pkgs.pkg-config ];
-     gdtools = with pkgs; [ cairo.dev fontconfig.lib freetype.dev ];
+@@ -379,6 +379,7 @@ let
+     kza = [ pkgs.fftw.dev ];
+     leidenAlg = [ pkgs.gmp.dev ];
+     Libra = [ pkgs.gsl ];
++    libstable4u = [ pkgs.gsl ];
+     LOMAR = [ pkgs.gmp.dev ];
+     littler = [ pkgs.libdeflate ];
+     lpsymphony = with pkgs; [ pkg-config gfortran gettext ];

@@ -1,46 +1,40 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/40] automaticcomponenttoolkit: lowercase pname
-Date: Wed, 12 Jun 2024 04:43:13 +0000
-Message-ID: <319219.patch.c88a35d32d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/40] bend: lowercase pname and description fix
+Date: Wed, 12 Jun 2024 04:43:14 +0000
+Message-ID: <319219.patch.ed0dd9cf1e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/c88a35d32d5b0d3b05889bf4dafdb5248393a80c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/ed0dd9cf1e5f2eaa24e4670afa63542dbb6b544f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/automaticcomponenttoolkit/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/be/bend/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/automaticcomponenttoolkit/default.nix b/pkgs/development/tools/misc/automaticcomponenttoolkit/default.nix
-index 59a9914891d7..2d3627e1f97c 100644
---- a/pkgs/development/tools/misc/automaticcomponenttoolkit/default.nix
-+++ b/pkgs/development/tools/misc/automaticcomponenttoolkit/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, lib, fetchFromGitHub, go }:
+diff --git a/pkgs/by-name/be/bend/package.nix b/pkgs/by-name/be/bend/package.nix
+index d904cd852874..84bc2eb921e6 100644
+--- a/pkgs/by-name/be/bend/package.nix
++++ b/pkgs/by-name/be/bend/package.nix
+@@ -7,7 +7,7 @@
+ }:
  
--stdenv.mkDerivation rec {
--  pname = "AutomaticComponentToolkit";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "automaticcomponenttoolkit";
-   version = "1.6.0";
+ rustPlatform.buildRustPackage rec {
+-  pname = "Bend";
++  pname = "bend";
+   version = "0.2.22";
  
    src = fetchFromGitHub {
-     owner = "Autodesk";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "AutomaticComponentToolkit";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "1r0sbw82cf9dbcj3vgnbd4sc1lklzvijic2z5wgkvs21azcm0yzh";
-   };
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
+   '';
  
-@@ -31,4 +31,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ gebner ];
-     platforms = platforms.all;
-   };
--}
-+})
+   meta = {
+-    description = "Bend is a massively parallel, high-level programming language";
++    description = "Massively parallel, high-level programming language";
+     homepage = "https://higherorderco.com/";
+     license = lib.licenses.asl20;
+     mainProgram = "bend";

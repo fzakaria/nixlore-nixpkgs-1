@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bbbenji" <bbbenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `nodePackages.rollup` failed to execute, NixOS 23.11
-Date: Mon, 10 Jun 2024 14:48:41 +0000
-Message-ID: <294183.c2158572248@nixpkgs.nixlore.dev>
-In-Reply-To: <294183@nixpkgs.nixlore.dev>
-References: <294183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filezilla: 3.66.4 -> 3.66.5
+Date: Wed, 12 Jun 2024 07:42:32 +0000
+Message-ID: <294481.c2162326713@nixpkgs.nixlore.dev>
+In-Reply-To: <294481@nixpkgs.nixlore.dev>
+References: <294481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294183#issuecomment-2158572248
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294481#issuecomment-2162326713
+X-GitHub-Login: bbbenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still broken in nixos 24.05
+3 months later, I finally figured it out. My nixpkgs' refs were pinned to specific commits in flake.lock. I had to run `nix flake update` and then rebuild.

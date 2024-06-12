@@ -1,57 +1,66 @@
-From: "sanzoghenzo" <sanzoghenzo@users.noreply.github.com>
+From: "Andrea Ghensi" <andrea.ghensi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi-upnext: init at 1.1.9+matrix1
-Date: Wed, 12 Jun 2024 06:27:55 +0000
-Message-ID: <319239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi-upnext: init at 1.1.9+matrix1
+Date: Wed, 12 Jun 2024 06:27:56 +0000
+Message-ID: <319239.patch.7e6aaafc5870@nixpkgs.nixlore.dev>
+In-Reply-To: <319239@nixpkgs.nixlore.dev>
+References: <319239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239/commits/7e6aaafc5870dc9be9a767c91504c6b8147be71c
 X-GitHub-Login: sanzoghenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the Up Next kodi addon to kodi packages.
-
-Pinging @aanderse who has been very kind supporting me while testing this (see [this forum discussion](https://discourse.nixos.org/t/how-to-add-custom-kodi-plugins-yet-another-how-to-use-a-custom-derivation-in-my-flake-post/46238))
-
-## Description of changes
-
-Up Next Kodi addon, taken directly form the Kodi repository.
-
-[more info](https://kodi.wiki/view/Add-on:Up_Next)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've tested it in a virtual machine and on my HTPC (see link to the discussion above)
-
+This adds the Up Next kodi addon to kodi packages
 ---
+ .../video/kodi/addons/upnext/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/upnext/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319239
-base-commit: d2d8e9a2fffbd91d24e4e583c3e345b10fab3c21
+diff --git a/pkgs/applications/video/kodi/addons/upnext/default.nix b/pkgs/applications/video/kodi/addons/upnext/default.nix
+new file mode 100644
+index 000000000000..dccfce4c3f0f
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/upnext/default.nix
+@@ -0,0 +1,26 @@
++{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript }:
++
++buildKodiAddon rec {
++  pname = "upnext";
++  namespace = "service.upnext";
++  version = "1.1.9+matrix.1";
++
++  src = fetchzip {
++    url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
++    sha256 = "sha256-oNUk80MEzK6Qssn1KjT6psPTazISRoUif1IMo+BKJxo=";
++  };
++
++  passthru = {
++    pythonPath = "resources/lib";
++    updateScript = addonUpdateScript {
++      attrPath = "kodi.packages.upnext";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/im85288/service.upnext";
++    description = "Up Next - Proposes to play the next episode automatically";
++    license = licenses.gpl2Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index c9c8fe3b6a67..0206b80b268e 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -119,6 +119,8 @@ let
+ 
+     osmc-skin = callPackage ../applications/video/kodi/addons/osmc-skin { };
+ 
++    upnext = callPackage ../applications/video/kodi/addons/upnext { };
++
+     vfs-libarchive = callPackage ../applications/video/kodi/addons/vfs-libarchive { };
+ 
+     vfs-rar = callPackage ../applications/video/kodi/addons/vfs-rar { };

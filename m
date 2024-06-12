@@ -1,45 +1,52 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.latest: 2.22.1 -> 2.23.0
-Date: Wed, 12 Jun 2024 21:55:52 +0000
-Message-ID: <319395.patch.17e2421e08da@nixpkgs.nixlore.dev>
-In-Reply-To: <319395@nixpkgs.nixlore.dev>
-References: <319395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.gitsigns-nvim: enable tests
+Date: Wed, 12 Jun 2024 21:58:43 +0000
+Message-ID: <319396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319395/commits/17e2421e08da31b1c79aa795f1e12babd19cf328
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319396
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/NixOS/nix/blob/2.23.0/doc/manual/src/release-notes/rl-2.23.md
----
- pkgs/tools/package-management/nix/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 1eeecab4e7ec..5f2a9dadfd6b 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -176,6 +176,12 @@ in lib.makeExtensible (self: ({
-     self_attribute_name = "nix_2_22";
-   };
- 
-+  nix_2_23 = common {
-+    version = "2.23.0";
-+    hash = "sha256-cRCwRDxR8rEQQEvGjIH8g0krJd4ZFJrdgmPXkv65S/Y=";
-+    self_attribute_name = "nix_2_23";
-+  };
-+
-   git = common rec {
-     version = "2.23.0";
-     suffix = "pre20240526_${lib.substring 0 8 src.rev}";
-@@ -188,7 +194,7 @@ in lib.makeExtensible (self: ({
-     self_attribute_name = "git";
-   };
- 
--  latest = self.nix_2_22;
-+  latest = self.nix_2_23;
- 
-   # The minimum Nix version supported by Nixpkgs
-   # Note that some functionality *might* have been backported into this Nix version,
+## Description of changes
+
+Makefile targets of https://github.com/lewis6991/gitsigns.nvim/ relies on https://github.com/lewis6991/nvim-test but we can use busted straightaway. Upstream could be changed to use nlua or clarify nvim-test CLI
+
+Related: https://github.com/lewis6991/gitsigns.nvim/issues/913
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319396
+base-commit: 3802a937da577a99662c86ba36398b588e501f59

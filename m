@@ -1,17 +1,16 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Wed, 12 Jun 2024 10:46:52 +0000
-Message-ID: <319053.c2162693713@nixpkgs.nixlore.dev>
-In-Reply-To: <319053@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyprland: enable xdg.portal by default + use lib.mkDefault for enableWlrPortal
+Date: Wed, 12 Jun 2024 11:09:15 +0000
+Message-ID: <318759.c2162737184@nixpkgs.nixlore.dev>
+In-Reply-To: <318759@nixpkgs.nixlore.dev>
+References: <318759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2162693713
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318759#issuecomment-2162737184
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, looks like the tests use some models that are not bundled with the Git repo — how are you even supposed to get them, then?
-
-EDIT: Apparently you're supposed to get them from https://huggingface.co/SWHL/RapidOCR/tree/main/PP-OCRv4, requiring each build to download >200MiB of models... Is the tradeoff of getting all the models working worth it?
+Is there anything more that I need to do to get this merged? :)
+@SuperSandro2000 do you have merging rights or should I ping someone else?

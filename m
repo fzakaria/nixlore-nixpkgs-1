@@ -1,36 +1,19 @@
-From: "guzz46" <guzz46@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_sfwbar_1.0=5Fbeta13_=E2=86=92_1.0=5Fbeta14?=
-Date: Wed, 12 Jun 2024 08:56:17 +0000
-Message-ID: <319278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misconfig-mapper: 1.3.0 -> 1.3.1
+Date: Wed, 12 Jun 2024 08:59:29 +0000
+Message-ID: <319199.r2112398913@nixpkgs.nixlore.dev>
+In-Reply-To: <319199@nixpkgs.nixlore.dev>
+References: <319199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319278
-X-GitHub-Login: guzz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319199#pullrequestreview-2112398913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: sfwbar
-- Latest released version: 1.0_beta14
+Approved.
 
-- Current version on the unstable channel: 1.0_beta13
-- Current version on the stable/release channel: 1.0_beta13
+Change looks good to me.
 
-- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-NotAShelf
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319278
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,36 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DictXiong" <DictXiong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut: 4.4.3 -> 4.5.0
-Date: Wed, 12 Jun 2024 02:05:57 +0000
-Message-ID: <319200.patch.799c6d78e96b@nixpkgs.nixlore.dev>
-In-Reply-To: <319200@nixpkgs.nixlore.dev>
-References: <319200@nixpkgs.nixlore.dev>
+Subject: nvidia-container-toolkit-cdi-generator should not mount nvidia-powerd when nvidia driver == 470
+Date: Wed, 12 Jun 2024 02:10:57 +0000
+Message-ID: <319201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319200/commits/799c6d78e96b01abebf4f478e9e04445b75dbcea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319201
+X-GitHub-Login: DictXiong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/micronaut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The `nvidia-container-toolkit-cdi-generator` service will ask docker to mount the binary `nvidia-powerd` which is not provided by the Nvidia driver v470.
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 7e9e83ea6fb3..35dfd3efac54 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "4.4.3";
-+  version = "4.5.0";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
--    sha256 = "sha256-lRZs/+oClNdSGapBDt9hROfergHi1cGeP5jlkL8LWxs=";
-+    sha256 = "sha256-zmXBP0lCviqlMhKdbmZeko9XR0AJY9R+YkkKXAA2NW8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+https://github.com/NixOS/nixpkgs/blob/47b604b07d1e8146d5398b42d3306fdebd343986/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix#L95
+
+Using NixOS 24.05 with nixpkgs `47b604b0`.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```nix
+      nixpkgs.config.nvidia.acceptLicense = true;
+      hardware.nvidia = {
+        package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
+        modesetting.enable = false;
+        powerManagement.enable = true;
+        powerManagement.finegrained = false;
+        open = false;
+        nvidiaSettings = true;
+      };
+      hardware.opengl = {
+        enable = true;
+        driSupport = true;
+        driSupport32Bit = true;
+      };
+      hardware.nvidia-container-toolkit.enable = true;
+      services.xserver.videoDrivers = [ "nvidia" ];
+```
+### Expected behavior
+`nvidia-powerd` should not be mounted when the binary is missing.
+
+### Screenshots
+https://github.com/NixOS/nixpkgs/assets/41772157/ebc5d5d0-3d17-4b2d-a7c6-c63dc1c00844
+
+https://github.com/NixOS/nixpkgs/assets/41772157/cbe8aa6e-86d2-456e-85a9-9d11b6493362
+
+### Notify maintainers
+@ereslibre
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240611.47b604b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/0vpk9v6rj551q42ym4h9qrdx9xxxhcsg-source`
+```
+---
+
+Edited: a workaround
+```nix
+      systemd.services.nvidia-container-toolkit-cdi-generator = {
+        path = [ pkgs.jq pkgs.moreutils ];
+        postStart = ''
+         jq '."containerEdits"."mounts" |= map(select(."containerPath" != "/usr/bin/nvidia-powerd"))' /run/cdi/nvidia-container-toolkit.json | sponge /run/cdi/nvidia-container-toolkit.json
+        '';
+      };
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319201

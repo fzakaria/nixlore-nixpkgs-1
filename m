@@ -1,51 +1,177 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Backport 24.05: support Haskell `disallowGhcReference` without enabling
-Date: Wed, 12 Jun 2024 10:29:41 +0000
-Message-ID: <319295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskell.lib.compose.justStaticExecutables: Forbid references to GHC
+Date: Wed, 12 Jun 2024 10:29:42 +0000
+Message-ID: <319295.patch.ad11ffd4372c@nixpkgs.nixlore.dev>
+In-Reply-To: <319295@nixpkgs.nixlore.dev>
+References: <319295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319295/commits/ad11ffd4372cc994c3bb50c70ba9b5ac8c89e4ec
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This makes `justStaticExecutables` error if the produced store path
+contains references to GHC. This is almost always erroneous and due to
+the generated `Paths_*` module being imported. This helps prevent
+`justStaticExecutables` from producing binaries with closure sizes in
+the gigabytes.
 
-Keep `overrideCabal` API compatible with Nixpkgs unstable.
+See: https://github.com/NixOS/nixpkgs/issues/164630
 
-This backports the mechanism from #304352 but does not enable it.
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit d2618822ab1a3f7bcae64fb49c36a51b09a03f1f)
+(minus release note)
 ---
+ doc/languages-frameworks/haskell.section.md   | 61 ++++++++++++++++---
+ .../haskell-modules/generic-builder.nix       | 32 +++++++++-
+ .../haskell-modules/lib/compose.nix           |  3 +-
+ 3 files changed, 86 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319295
-base-commit: 7aef0f8b42e6c0596794252e470ae30d56b833c8
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index dde55c329a4a..e363e90854ad 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -923,14 +923,59 @@ for this to work.
+ 
+ `justStaticExecutables drv`
+ : Only build and install the executables produced by `drv`, removing everything
+-that may refer to other Haskell packages' store paths (like libraries and
+-documentation). This dramatically reduces the closure size of the resulting
+-derivation. Note that the executables are only statically linked against their
+-Haskell dependencies, but will still link dynamically against libc, GMP and
+-other system library dependencies. If dependencies use their Cabal-generated
+-`Paths_*` module, this may not work as well if GHC's dead code elimination
+-is unable to remove the references to the dependency's store path that module
+-contains.
++  that may refer to other Haskell packages' store paths (like libraries and
++  documentation). This dramatically reduces the closure size of the resulting
++  derivation. Note that the executables are only statically linked against their
++  Haskell dependencies, but will still link dynamically against libc, GMP and
++  other system library dependencies.
++
++  If the library being built or its dependencies use their Cabal-generated
++  `Paths_*` module, this may not work as well if GHC's dead code elimination is
++  unable to remove the references to the dependency's store path that module
++  contains. (See [nixpkgs#164630][164630] for more information.)
++
++  Importing the `Paths_*` module may cause builds to fail with this message:
++
++  ```
++  error: output '/nix/store/64k8iw0ryz76qpijsnl9v87fb26v28z8-my-haskell-package-1.0.0.0' is not allowed to refer to the following paths:
++           /nix/store/5q5s4a07gaz50h04zpfbda8xjs8wrnhg-ghc-9.6.3
++  ```
++
++  If that happens, first disable the check for GHC references and rebuild the
++  derivation:
++
++  ```nix
++  pkgs.haskell.lib.overrideCabal
++    (pkgs.haskell.lib.justStaticExecutables my-haskell-package)
++    (drv: {
++      disallowGhcReference = false;
++    })
++  ```
++
++  Then use `strings` to determine which libraries are responsible:
++
++  ```
++  $ nix-build ...
++  $ strings result/bin/my-haskell-binary | grep /nix/store/
++  ...
++  /nix/store/n7ciwdlg8yyxdhbrgd6yc2d8ypnwpmgq-hs-opentelemetry-sdk-0.0.3.6/bin
++  ...
++  ```
++
++  Finally, use `remove-references-to` to delete those store paths from the produced output:
++
++  ```nix
++  pkgs.haskell.lib.overrideCabal
++    (pkgs.haskell.lib.justStaticExecutables my-haskell-package)
++    (drv: {
++      postInstall = ''
++        ${drv.postInstall or ""}
++        remove-references-to -t ${pkgs.haskellPackages.hs-opentelemetry-sdk}
++      '';
++    })
++  ```
++
++[164630]: https://github.com/NixOS/nixpkgs/issues/164630
+ 
+ `enableSeparateBinOutput drv`
+ : Install executables produced by `drv` to a separate `bin` output. This
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index f9acdd0f4a27..280d42b81289 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -110,6 +110,28 @@ in
+   # build products from that prior build as a starting point for accelerating
+   # this build
+ , previousIntermediates ? null
++  # References to these store paths are forbidden in the produced output.
++, disallowedRequisites ? []
++  # Whether to allow the produced output to refer to `ghc`.
++  #
++  # This is used by `haskell.lib.justStaticExecutables` to help prevent static
++  # Haskell binaries from having erroneous dependencies on GHC.
++  #
++  # Generated `Paths_*` modules include paths for the runtime library
++  # directory (and similar) of the package being built. If the `Paths_*`
++  # module is imported, this creates a dependency from the static binary
++  # being built to the _library_ being built (which is dynamically linked
++  # and depends on the GHC used to build it).
++  #
++  # To avoid this:
++  # 1. Build the impacted derivation.
++  # 2. Run `strings` on the built binary of the impacted derivation to
++  #    locate the store paths it depends on.
++  # 3. Add `remove-references-to -t ${bad-store-path-in-binary}` to the
++  #    impacted derivation's `postInstall`.
++  #
++  # See: https://github.com/NixOS/nixpkgs/issues/164630
++, disallowGhcReference ? false
+ , # Cabal 3.8 which is shipped by default for GHC >= 9.3 always calls
+   # `pkg-config --libs --static` as part of the configure step. This requires
+   # Requires.private dependencies of pkg-config dependencies to be present in
+@@ -645,9 +667,17 @@ stdenv.mkDerivation ({
+     runHook postInstallIntermediates
+   '';
+ 
++  disallowedRequisites =
++    disallowedRequisites
++    ++ (
++      if disallowGhcReference
++      then [ghc]
++      else []
++    );
++
+   passthru = passthru // rec {
+ 
+-    inherit pname version;
++    inherit pname version disallowGhcReference;
+ 
+     compiler = ghc;
+ 
+diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
+index 09cee08b91c1..492091ef35fc 100644
+--- a/pkgs/development/haskell-modules/lib/compose.nix
++++ b/pkgs/development/haskell-modules/lib/compose.nix
+@@ -290,7 +290,7 @@ rec {
+   /* link executables statically against haskell libs to reduce
+      closure size
+    */
+-  justStaticExecutables = overrideCabal (drv: {
++ justStaticExecutables = overrideCabal (drv: {
+     enableSharedExecutables = false;
+     enableLibraryProfiling = false;
+     isLibrary = false;
+@@ -300,6 +300,7 @@ rec {
+       # Remove every directory which could have links to other store paths.
+       rm -rf $out/lib $out/nix-support $out/share/doc
+     '';
++    disallowGhcReference = true;
+   });
+ 
+   /* Build a source distribution tarball instead of using the source files

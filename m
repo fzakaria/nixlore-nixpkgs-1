@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-24.05] openssl_3: 3.0.13 -> 3.0.14;openssl_3_2: 3.2.1 -> 3.2.2;openssl_3_3: 3.3.0 -> 3.3.1
-Date: Wed, 12 Jun 2024 09:34:57 +0000
-Message-ID: <319289@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/8]_ocamlPackages.stdcompat:_disable_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.2?=
+Date: Wed, 12 Jun 2024 09:34:58 +0000
+Message-ID: <319289.patch.4ddd18e213cc@nixpkgs.nixlore.dev>
+In-Reply-To: <319289@nixpkgs.nixlore.dev>
+References: <319289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319289/commits/4ddd18e213ccf22025845dcf5ccda7eb297f7823
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #317238.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4cfa6a587963d8b7c402e488f432e48c9bcec76b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/319289
-base-commit: af338423c9bdd17bdd1382437ed4a988003cbc52
+ pkgs/development/ocaml-modules/stdcompat/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
+index 33e93967e192..23eeca421f5e 100644
+--- a/pkgs/development/ocaml-modules/stdcompat/default.nix
++++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
+@@ -1,8 +1,12 @@
+ { buildDunePackage
++, ocaml
+ , lib
+ , fetchurl
+ }:
+ 
++lib.throwIf (lib.versionAtLeast ocaml.version "5.2")
++  "stdcompat is not available for OCaml ${ocaml.version}"
++
+ buildDunePackage rec {
+   pname = "stdcompat";
+   version = "19";

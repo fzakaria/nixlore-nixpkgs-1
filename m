@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.105 -> 9.2.106
-Date: Wed, 12 Jun 2024 15:02:04 +0000
-Message-ID: <319280.merged.1718204524@nixpkgs.nixlore.dev>
-In-Reply-To: <319280@nixpkgs.nixlore.dev>
-References: <319280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.12.5 -> 1.12.6
+Date: Wed, 12 Jun 2024 15:03:23 +0000
+Message-ID: <319340.c2163272794@nixpkgs.nixlore.dev>
+In-Reply-To: <319340@nixpkgs.nixlore.dev>
+References: <319340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319280
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319340#issuecomment-2163272794
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f23ca78b8ecc2c16ebbe8ef9b9e553e7f4c1fd.
+Result of `nixpkgs-review pr 319340` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- basedpyright

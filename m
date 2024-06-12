@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] common-updater-scripts/u-s-v: support --ignore-same-version
-Date: Wed, 12 Jun 2024 22:41:07 +0000
-Message-ID: <318589.merged.1718232067@nixpkgs.nixlore.dev>
-In-Reply-To: <318589@nixpkgs.nixlore.dev>
-References: <318589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240604 -> 20240610
+Date: Wed, 12 Jun 2024 22:56:22 +0000
+Message-ID: <318649.merged.1718232982@nixpkgs.nixlore.dev>
+In-Reply-To: <318649@nixpkgs.nixlore.dev>
+References: <318649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318589
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318649
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7987842fec1cd1f81cf481bcfdd00b8809831381.
+Merged into master as bd377a4d361d9c00b223e13da28e7dbf922b33e0.

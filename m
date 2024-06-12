@@ -1,59 +1,49 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cavalier Don't work as expected
-Date: Wed, 12 Jun 2024 19:57:04 +0000
-Message-ID: <319369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.66.4 -> 1.68.0
+Date: Wed, 12 Jun 2024 20:01:25 +0000
+Message-ID: <319370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319369
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319370
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The Cavalier app does not seem to work. When I install it through configuration.nix and the same if I install it through nix-shell -p. I also tried adding libGL and dotnet, but nothing.
+## Description of changes
 
-### Steps To Reproduce
-```bash
-# install cavalier
-nix-shell -p cavalier libGL
-```
-```bash
-[AURA] Listening to commands.
-UnhandledException - unhandled exception: System.DllNotFoundException: Unable to load shared library 'libGL.so.1' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: 
-/nix/store/46rvnkdnbsgj47cgkjx904hymbrw987x-cavalier-2024.1.0/lib/cavalier/libGL.so.1: cannot open shared object file: No such file or directory
-/nix/store/wzpmhmjxv1rvh8z8zlliga2yql1y5ax8-dotnet-runtime-8.0.6/shared/Microsoft.NETCore.App/8.0.6/libGL.so.1: cannot open shared object file: No such file or directory
-/nix/store/46rvnkdnbsgj47cgkjx904hymbrw987x-cavalier-2024.1.0/lib/cavalier/liblibGL.so.1: cannot open shared object file: No such file or directory
-/nix/store/wzpmhmjxv1rvh8z8zlliga2yql1y5ax8-dotnet-runtime-8.0.6/shared/Microsoft.NETCore.App/8.0.6/liblibGL.so.1: cannot open shared object file: No such file or directory
-/nix/store/46rvnkdnbsgj47cgkjx904hymbrw987x-cavalier-2024.1.0/lib/cavalier/libGL.so.1.so: cannot open shared object file: No such file or directory
-/nix/store/wzpmhmjxv1rvh8z8zlliga2yql1y5ax8-dotnet-runtime-8.0.6/shared/Microsoft.NETCore.App/8.0.6/libGL.so.1.so: cannot open shared object file: No such file or directory
-/nix/store/46rvnkdnbsgj47cgkjx904hymbrw987x-cavalier-2024.1.0/lib/cavalier/liblibGL.so.1.so: cannot open shared object file: No such file or directory
-/nix/store/wzpmhmjxv1rvh8z8zlliga2yql1y5ax8-dotnet-runtime-8.0.6/shared/Microsoft.NETCore.App/8.0.6/liblibGL.so.1.so: cannot open shared object file: No such file or directory
+https://github.com/tailscale/tailscale/releases/tag/v1.68.0
 
-   at NickvisionCavalier.GNOME.Views.DrawingView.glClear(UInt32 mask)
-   at NickvisionCavalier.GNOME.Views.DrawingView.OnRender(GLArea sender, RenderSignalArgs e) in /build/source/NickvisionCavalier.GNOME/Views/DrawingView.cs:line 203
-   at GObject.ReturningSignal`3.<>c__DisplayClass11_0.<Connect>b__0(Value returnValue, Value[] parameters)
-   at GObject.Closure.InternalCallback(IntPtr closure, IntPtr returnValuePtr, UInt32 nParamValues, ValueData[] paramValuesData, IntPtr invocationHint, IntPtr userData)
+## Things done
 
-```
-### Notify maintainers
-
-@zendo
-
-### Metadata
-```bash
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.3, NixOS, 24.11 (Vicuña), 24.11.20240607.051f920`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/3dr5pyja36lvvrszhzffww1jwyrx6i09-source`
-```
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/319369
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319370
+base-commit: 9d0b1700fbb4bffea4ed4f30706113f6f17ce19a

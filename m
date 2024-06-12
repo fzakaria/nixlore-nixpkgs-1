@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron*: mark older versions as EOL
-Date: Wed, 12 Jun 2024 08:07:26 +0000
-Message-ID: <319252.c2162373532@nixpkgs.nixlore.dev>
-In-Reply-To: <319252@nixpkgs.nixlore.dev>
-References: <319252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tocpdf: init at 0.3.3
+Date: Wed, 12 Jun 2024 08:07:57 +0000
+Message-ID: <319145.r2112259058@nixpkgs.nixlore.dev>
+In-Reply-To: <319145@nixpkgs.nixlore.dev>
+References: <319145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319252#issuecomment-2162373532
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319145#pullrequestreview-2112259058
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-28 is also EOL now.  EDIT: and more urgently, it's about to get broken: https://hydra.nixos.org/build/262684505
+Thanks for PR! some suggestions

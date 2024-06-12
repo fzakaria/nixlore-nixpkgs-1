@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-05-31
-Date: Wed, 12 Jun 2024 16:49:23 +0000
-Message-ID: <316075.merged.1718210963@nixpkgs.nixlore.dev>
-In-Reply-To: <316075@nixpkgs.nixlore.dev>
-References: <316075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskellPackages.jsaddle-hello: fix on darwin
+Date: Wed, 12 Jun 2024 17:23:05 +0000
+Message-ID: <316277.c2163556203@nixpkgs.nixlore.dev>
+In-Reply-To: <316277@nixpkgs.nixlore.dev>
+References: <316277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316277#issuecomment-2163556203
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d428a527691a17bb0cc31a167841c2610da308a.
+sterni apparently wants to comment on this as well. I think this largely makes sense.

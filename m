@@ -1,61 +1,44 @@
-From: "Malte Poll" <1780588+malt3@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dazel: init at 0.0.42
-Date: Wed, 12 Jun 2024 09:14:20 +0000
-Message-ID: <319282.patch.c727732f6602@nixpkgs.nixlore.dev>
-In-Reply-To: <319282@nixpkgs.nixlore.dev>
-References: <319282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.105 -> 9.2.106
+Date: Wed, 12 Jun 2024 09:16:27 +0000
+Message-ID: <319280.c2162520126@nixpkgs.nixlore.dev>
+In-Reply-To: <319280@nixpkgs.nixlore.dev>
+References: <319280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319282/commits/c727732f6602a28f07bb5f1cacbe0304b4989856
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319280#issuecomment-2162520126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dazel/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/dazel/default.nix
+Result of `nixpkgs-review pr 319280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/dazel/default.nix b/pkgs/development/tools/dazel/default.nix
-new file mode 100644
-index 000000000000..f19d46969783
---- /dev/null
-+++ b/pkgs/development/tools/dazel/default.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+}:
-+buildPythonApplication rec {
-+  version = "0.0.42";
-+  pname = "dazel";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-JE7+GS7DpuFoC2LK3dvYvjtOdzRxFMHzgZRfvrGBDtQ=";
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/nadirizr/dazel";
-+    description = "Run Google's bazel inside a docker container via a seamless proxy.";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      malt3
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9118b78eb842..928e2446a540 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3630,6 +3630,8 @@ with pkgs;
- 
-   cyclonedx-python = callPackage ../tools/misc/cyclonedx-python { };
- 
-+  dazel = python3Packages.callPackage ../development/tools/dazel { };
-+
-   dcap = callPackage ../tools/networking/dcap { };
- 
-   deltachat-cursed = callPackage ../applications/networking/instant-messengers/deltachat-cursed { };
+  26 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

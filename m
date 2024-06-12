@@ -1,49 +1,69 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pwvucontrol: 0.4.1 -> 0.4.2
-Date: Wed, 12 Jun 2024 21:21:10 +0000
-Message-ID: <319387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pwvucontrol: 0.4.1 -> 0.4.2
+Date: Wed, 12 Jun 2024 21:21:11 +0000
+Message-ID: <319387.patch.167bab824510@nixpkgs.nixlore.dev>
+In-Reply-To: <319387@nixpkgs.nixlore.dev>
+References: <319387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319387/commits/167bab824510c0a7b306020b180760ebe28fbb33
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/saivert/pwvucontrol/compare/0.4.1...0.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/pwvucontrol/Cargo.lock  | 4 ++--
+ pkgs/applications/audio/pwvucontrol/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319387
-base-commit: df98ab81f908bed57c443a58ec5230f7f7de9bd3
+diff --git a/pkgs/applications/audio/pwvucontrol/Cargo.lock b/pkgs/applications/audio/pwvucontrol/Cargo.lock
+index 2740dac51e13..c07b91890643 100644
+--- a/pkgs/applications/audio/pwvucontrol/Cargo.lock
++++ b/pkgs/applications/audio/pwvucontrol/Cargo.lock
+@@ -1229,7 +1229,7 @@ dependencies = [
+ [[package]]
+ name = "wireplumber"
+ version = "0.1.0"
+-source = "git+https://github.com/arcnmx/wireplumber.rs.git?rev=341b0c4e8d177f5f21c109cf88cca4f2dc1f853a#341b0c4e8d177f5f21c109cf88cca4f2dc1f853a"
++source = "git+https://github.com/arcnmx/wireplumber.rs.git?rev=2c0ee463d029d3562ee66db90554c5af573565c1#2c0ee463d029d3562ee66db90554c5af573565c1"
+ dependencies = [
+  "bitflags 2.4.1",
+  "gio",
+@@ -1245,7 +1245,7 @@ dependencies = [
+ [[package]]
+ name = "wireplumber-sys"
+ version = "0.1.0"
+-source = "git+https://github.com/arcnmx/wireplumber.rs.git?rev=341b0c4e8d177f5f21c109cf88cca4f2dc1f853a#341b0c4e8d177f5f21c109cf88cca4f2dc1f853a"
++source = "git+https://github.com/arcnmx/wireplumber.rs.git?rev=2c0ee463d029d3562ee66db90554c5af573565c1#2c0ee463d029d3562ee66db90554c5af573565c1"
+ dependencies = [
+  "gio-sys",
+  "glib-sys",
+diff --git a/pkgs/applications/audio/pwvucontrol/default.nix b/pkgs/applications/audio/pwvucontrol/default.nix
+index 98601453bbf2..11601cc6f92f 100644
+--- a/pkgs/applications/audio/pwvucontrol/default.nix
++++ b/pkgs/applications/audio/pwvucontrol/default.nix
+@@ -34,19 +34,19 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "pwvucontrol";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "saivert";
+     repo = "pwvucontrol";
+     rev = version;
+-    hash = "sha256-soxB8pbbyYe1EXtopq1OjoklEDJrwK6od4nFLDwb8LY=";
++    hash = "sha256-cWNWdCMk9hF8Nzq2UFBEKSx1zS8JlplMG7B5gv7BaZA=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+-      "wireplumber-0.1.0" = "sha256-+LZ8xKok2AOegW8WvfrfZGXuQB4xHrLNshcTOHab+xQ=";
++      "wireplumber-0.1.0" = "sha256-r3p4OpmMgiFgjn1Fj4LeMOhx6R2UWollIdJRy/0kiNM=";
+     };
+   };
+ 

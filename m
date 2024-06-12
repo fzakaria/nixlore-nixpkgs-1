@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtools: 4.0.43 -> 4.0.44
-Date: Wed, 12 Jun 2024 09:39:46 +0000
-Message-ID: <316820.merged.1718185186@nixpkgs.nixlore.dev>
-In-Reply-To: <316820@nixpkgs.nixlore.dev>
-References: <316820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencl-info: drop
+Date: Wed, 12 Jun 2024 12:08:07 +0000
+Message-ID: <316996.r2112829029@nixpkgs.nixlore.dev>
+In-Reply-To: <316996@nixpkgs.nixlore.dev>
+References: <316996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316820
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316996#pullrequestreview-2112829029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24c5f20298ec3dd8aced9af9e9e6c69e7505dedd.
+Please add an aliases.nix entry

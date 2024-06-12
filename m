@@ -1,26 +1,19 @@
-From: "amuricys" <amuricys@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.mitmproxy-macos
-Date: Tue, 11 Jun 2024 09:33:59 +0000
-Message-ID: <291753.c2160257261@nixpkgs.nixlore.dev>
-In-Reply-To: <291753@nixpkgs.nixlore.dev>
-References: <291753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubioath-flutter: add darwin support
+Date: Wed, 12 Jun 2024 20:39:42 +0000
+Message-ID: <291598.c2163860122@nixpkgs.nixlore.dev>
+In-Reply-To: <291598@nixpkgs.nixlore.dev>
+References: <291598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291753#issuecomment-2160257261
-X-GitHub-Login: amuricys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291598#issuecomment-2163860122
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also getting it:
+> I'm not _super_ excited about this, because it isn't a from-source build. How much effort would it be to do a from-source build for Darwin? I guess that maybe the Flutter infrastructure in nixpkgs isn't there yet?
+> 
+> Failing that, please split the two derivations into a linux.nix and a darwin.nix and rather than putting two quite different things into the same file. This does maybe run the risk that the Darwin version will get out of sync with the Linux variant, though.
 
-```
-nix-shell -p nix-info --run "nix-info -m"
-these 3 paths will be fetched (1.03 MiB download, 8.17 MiB unpacked):
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.5.0, macOS 14.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/nix/store/7a56nns2g9wnic8d2yd1np1wj5y8z9y9-source`
- ```
+I agree with all that. You should also be concerned whether the tools like `nixpkgs-update` and `nix-update` will still be able to find the correct version and hashes to update. I'm closing this as OP didn't respond in more than 3 months, and there is a merge conflict.

@@ -1,38 +1,36 @@
-From: "Samuel Hierholzer (Adfinis AG)" <samuel.hierholzer@adfinis.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] oama: 0.13.3 -> 0.14
-Date: Wed, 12 Jun 2024 08:06:30 +0000
-Message-ID: <319267.patch.946aac85464e@nixpkgs.nixlore.dev>
-In-Reply-To: <319267@nixpkgs.nixlore.dev>
-References: <319267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tocpdf: init at 0.3.3
+Date: Wed, 12 Jun 2024 08:06:56 +0000
+Message-ID: <319145.rc1636012431@nixpkgs.nixlore.dev>
+In-Reply-To: <319145.patch.4098898ff6d5@nixpkgs.nixlore.dev>
+References: <319145@nixpkgs.nixlore.dev> <319145.patch.4098898ff6d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319267/commits/946aac85464ea2273fb3531df86a3396c3d8f291
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319145#discussion_r1636012431
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oa/oama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/to/tocpdf/package.nix b/pkgs/by-name/to/tocpdf/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Automatic CLI tool for generating outline of PDFs based on the table of contents";
+> +    homepage = "https://github.com/kszenes/tocPDF";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ dansbandit ];
+> +    mainProgram = "tocPDF";
+> +  };
 
-diff --git a/pkgs/by-name/oa/oama/package.nix b/pkgs/by-name/oa/oama/package.nix
-index 32e2ad210fb9..9ae95c58dc25 100644
---- a/pkgs/by-name/oa/oama/package.nix
-+++ b/pkgs/by-name/oa/oama/package.nix
-@@ -11,13 +11,13 @@ let
- in
- haskellPackages.mkDerivation rec {
-   pname = "oama";
--  version = "0.13.3";
-+  version = "0.14";
- 
-   src = fetchFromGitHub {
-     owner = "pdobsan";
-     repo = pname;
-     rev = version;
--    hash = "sha256-6/Bx8CwBhpjHBVWT5XqrPDVIKAq/hNwo2oildl513UI=";
-+    hash = "sha256-ADtXgGq0h5wUiCGavHXGnPYsGjwxqrnD6NsSCA2bsME=";
-   };
- 
-   isLibrary = false;
+```suggestion
+  meta = {
+    description = "Automatic CLI tool for generating outline of PDFs based on the table of contents";
+    homepage = "https://github.com/kszenes/tocPDF";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ dansbandit ];
+    mainProgram = "tocPDF";
+  };
+```
+could you avoid `with lib` here? It may cause a confusion. refer: https://github.com/NixOS/nixpkgs/issues/208242

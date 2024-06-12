@@ -1,31 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nextcloud: add objectstore test, refactor testing structure
-Date: Wed, 12 Jun 2024 11:19:15 +0000
-Message-ID: <319048.rc1636286180@nixpkgs.nixlore.dev>
-In-Reply-To: <319048.rc1634768783@nixpkgs.nixlore.dev>
-References: <319048@nixpkgs.nixlore.dev> <319048.rc1634768783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trivial: make pkgs.writeText always fixed output
+Date: Wed, 12 Jun 2024 11:19:35 +0000
+Message-ID: <318872.rc1636286602@nixpkgs.nixlore.dev>
+In-Reply-To: <318872.rc1635842160@nixpkgs.nixlore.dev>
+References: <318872@nixpkgs.nixlore.dev> <318872.rc1635842160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319048#discussion_r1636286180
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#discussion_r1636286602
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-> @@ -1,27 +1,27 @@
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -127,7 +127,14 @@ rec {
 > [...]
-> -in {
-> -  name = "nextcloud-basic";
-> +with import ../../lib/testing-python.nix { inherit system pkgs; };
-> +runTest ({ config, ... }: {
-> +  inherit name;
->    meta = with pkgs.lib.maintainers; {
-> -    maintainers = [ globin eqyiel ];
-> +    maintainers = [ globin eqyiel ma27 ];
+>    # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
+> -  writeText = name: text: writeTextFile { inherit name text; };
+> +  writeText = name: text: writeTextFile {
+> +    inherit name text;
+> +    derivationArgs = rec {
+> +      outputHashAlgo = "sha256";
+> +      outputHashMode = "flat";
+> +      outputHash = builtins.hashString outputHashAlgo (builtins.toString text);
 
-I don't really want to offboard people on my own, even if it's just for a single package. That includes inhibiting PRs to await feedback on this (with a reasonable timeout). While (temporarily) revoking commit access is fine, removing people from all packages seems a little more painful (if I'm gone for a year, I don't want to re-add myself everywhere!).
+> Aren't all inputs to writeText already pure? Do rebuilds really happen without FODs?
 
-In other words, I don't think ad-hoc actions help much here, we'd need a defined process for that.
+`writeText` just calls `writeTextFile` under the hood, which uses `runCommand` (which uses `stdenv.mkDerivation`, right?).  So calls to `writeText` will rebuild whenever something in `runCommand` / `stdenv.mkDerivation` changes, right?
 
-For now, a maintainer doesn't have too much power & responsibilities, though it may be desirable, so I don't see the benefit of this as of now.
+> Converting all uses of writeText to FOD would require hashes to be specified everywhere throughout NixOS and Home Manager configuration.
+
+Like Sandro said, it is not necessary to manually specify hashes in calls to `writeText`, since the input text is available in Nix, and then the `builtins.hashString` function is used to automatically calculate the hash.
+
+> Name shouldn't change the hash of the FOD, can it?
+
+I don't think that names changes cause hash changes.  However, I believe that the derivation will get rebuilt if the name changes, even if the hash doesn't change.  (I talk about this a little bit in https://functor.tokyo/blog/2023-07-24-fodonuts).

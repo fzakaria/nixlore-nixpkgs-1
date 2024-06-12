@@ -1,47 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.orjson: 3.10.1 -> 3.10.3
-Date: Wed, 12 Jun 2024 11:42:57 +0000
-Message-ID: <319304.patch.9681f01d0389@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.curl-cffi: 0.6.4 -> 0.7.0
+Date: Wed, 12 Jun 2024 11:42:58 +0000
+Message-ID: <319304.patch.c6e1d0bf0fe6@nixpkgs.nixlore.dev>
 In-Reply-To: <319304@nixpkgs.nixlore.dev>
 References: <319304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304/commits/9681f01d0389d586c6b29d1ab10d430d360ae03f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304/commits/c6e1d0bf0fe6369e45e345f32f4d6b8b961679b3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/orjson/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/curl-cffi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
-index 75440aeaa860..5bb2acb5dfd8 100644
---- a/pkgs/development/python-modules/orjson/default.nix
-+++ b/pkgs/development/python-modules/orjson/default.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
+index de769f3bcf3e..76a4566cce7c 100644
+--- a/pkgs/development/python-modules/curl-cffi/default.nix
++++ b/pkgs/development/python-modules/curl-cffi/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "orjson";
--  version = "3.10.1";
-+  version = "3.10.3";
-   pyproject = true;
+   pname = "curl-cffi";
+-  version = "0.6.4";
++  version = "0.7.0";
  
-   disabled = pythonOlder "3.8";
-@@ -40,13 +40,13 @@ buildPythonPackage rec {
-     owner = "ijl";
-     repo = "orjson";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vEJriLd7f+zlYcMIyhDTkq2kmNc5MaNLHo0qMLS5hro=";
-+    hash = "sha256-bK6wA8P/IXEbiuJAx7psd0nUUKjR1jX4scFfJr1MBAk=";
+   src = fetchFromGitHub {
+     owner = "yifeikong";
+     repo = "curl_cffi";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-bNBpZAIdfub2osByo827RBw/gouCmNt8uVN0y1KdcUk=";
++    hash = "sha256-txrJNUzswAPeH4Iazn0iKJI0Rqk0HHRoDrtTfDHKMoo=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-yQkpjedHwgsZiiZEzYV66aa9RepCFW0PBqtD29tfoMI=";
-+    hash = "sha256-ilGq+/gPSuNwURUWy2ZxInzmUv+PxYMxd8esxrMpr2o=";
-   };
- 
-   maturinBuildFlags = [ "--interpreter ${python.executable}" ];
+   patches = [ ./use-system-libs.patch ];

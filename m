@@ -1,17 +1,32 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple libXNVCtrl in system after update
-Date: Wed, 12 Jun 2024 16:16:32 +0000
-Message-ID: <319167.c2163438656@nixpkgs.nixlore.dev>
-In-Reply-To: <319167@nixpkgs.nixlore.dev>
-References: <319167@nixpkgs.nixlore.dev>
+Subject: Package request: git-it-electron
+Date: Wed, 12 Jun 2024 16:18:39 +0000
+Message-ID: <319344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319167#issuecomment-2163438656
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319344
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VeilSilence thanks for noticing!
+**Project description**
 
-The impure deployment of the library via `hardware.opengl.extraPackages` was a compromise, and so, to an extent, is the new approach. Multiple versions of the library sneaking into the closure is a possible side-effect, maybe we could polish this further. Could you post the outputs of `nix why-depends /run/current-system /nix/store/.../libXNVCTRL-...so` for each version of the library? You can also use `nixpkgs#nix-tree` for the purpose
+[Git-it (Desktop App)](https://github.com/jlord/git-it-electron) is a desktop (Mac, Windows and Linux) app that teaches you how to use Git and GitHub on the command line.
+
+**Metadata**
+
+* homepage URL: https://github.com/jlord/git-it-electron
+* source URL: https://github.com/jlord/git-it-electron
+* license: [BSD-2-Clause license](https://github.com/jlord/git-it-electron/blob/0638829f615ff407ddf669f8efe66701ecba4fcc/LICENSE) (`lib.licenses.bsd2`)
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319344

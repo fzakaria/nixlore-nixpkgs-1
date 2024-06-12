@@ -1,43 +1,20 @@
-From: "seth" <getchoo@tuta.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] libmatroska: add updateScript
-Date: Wed, 12 Jun 2024 04:21:50 +0000
-Message-ID: <319214.patch.c8fbf33c873a@nixpkgs.nixlore.dev>
-In-Reply-To: <319214@nixpkgs.nixlore.dev>
-References: <319214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] OCaml: disable a few broken packages
+Date: Wed, 12 Jun 2024 04:22:57 +0000
+Message-ID: <319215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319214/commits/c8fbf33c873af6fdcea138fa4f013346eda5d0f4
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319215
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmatroska/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #317361.
 
-diff --git a/pkgs/by-name/li/libmatroska/package.nix b/pkgs/by-name/li/libmatroska/package.nix
-index 0dbd5ccc2eda..8de6786dfa64 100644
---- a/pkgs/by-name/li/libmatroska/package.nix
-+++ b/pkgs/by-name/li/libmatroska/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   libebml,
-+  nix-update-script,
-   pkg-config,
-   testers,
-   validatePkgConfig,
-@@ -38,6 +39,12 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     tests.pkg-config = testers.hasPkgConfigModules { package = libmatroska; };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "release-(.*)"
-+      ];
-+    };
-   };
- 
-   meta = {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319215
+base-commit: 2975732531b5fa6e728f837c6f090335cbef5285

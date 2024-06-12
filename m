@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove one year inactive maintainer kiwi
-Date: Wed, 12 Jun 2024 22:22:26 +0000
-Message-ID: <319269.c2163997071@nixpkgs.nixlore.dev>
-In-Reply-To: <319269@nixpkgs.nixlore.dev>
-References: <319269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: Dedup and edit justStaticExecutables
+Date: Wed, 12 Jun 2024 22:25:42 +0000
+Message-ID: <319298.merged.1718231142@nixpkgs.nixlore.dev>
+In-Reply-To: <319298@nixpkgs.nixlore.dev>
+References: <319298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319269#issuecomment-2163997071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319298
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO it doesn't make sense to do this without an established policy. Also, having a stale maintainer entry is strictly more useful than having none at all.
+Merged into master as 299bd6aa7c19638cc3f6b26b5e0ec6ab9103849b.

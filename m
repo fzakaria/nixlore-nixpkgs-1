@@ -1,58 +1,107 @@
 From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] neovim.tests: test lua transitive deps are available
-Date: Wed, 12 Jun 2024 13:35:17 +0000
-Message-ID: <319325.patch.6fe1fd542191@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] neovimUtils.packDir: init: extend vimUtils.packDir
+Date: Wed, 12 Jun 2024 13:35:18 +0000
+Message-ID: <319325.patch.390ca00b5b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <319325@nixpkgs.nixlore.dev>
 References: <319325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325/commits/6fe1fd542191f08e7890ca1414f6b22cfb404664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325/commits/390ca00b5b2d6fa4b2fd16bcfe3550f27b7a0021
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As reported in several issues, lua plugin dependencies are not visible
-from neovim. This adds a test to make sure nvim can see jsregexp when luasnip is part of the wrapper
-see https://github.com/NixOS/nixpkgs/issues/306367 or https://github.com/NixOS/nixpkgs/issues/318925
-for details
----
- .../editors/neovim/tests/default.nix          | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+in order for neovim to catch plugins dependencies, we fork
+vimUtils.packDir as `neovimUtils.packDir` to merge the various plugins
+nix-support/propagated-build-inputs files in the packDir derivation
+$out/nix-support/propagated-build-inputs where there was previously
+none.
 
-diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
-index b07f517ea474..c2e6b565de28 100644
---- a/pkgs/applications/editors/neovim/tests/default.nix
-+++ b/pkgs/applications/editors/neovim/tests/default.nix
-@@ -43,6 +43,14 @@ let
-     '';
-   };
+Having a fork allows us to experiment without impacting vim plugins.
+
+Once we are more confident this doesn't break stuff and/or the
+implementation is final, we can merge the fork back or replace one by
+the other.
+---
+ pkgs/applications/editors/neovim/utils.nix   | 24 ++++++++++++++++++++
+ pkgs/applications/editors/neovim/wrapper.nix | 11 ++++++---
+ 2 files changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 8f9a5b880032..902d62d9486a 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -229,12 +229,36 @@ let
+         ln -s ${grammar}/parser $out/parser/${name}.so
+       '');
  
-+  nvim-with-luasnip = wrapNeovim2 "-with-lua-packages" (makeNeovimConfig {
-+    plugins = [ {
-+        plugin = vimPlugins.luasnip;
++  /*
++    Fork of vimUtils.packDir that additionnally generates a propagated-build-inputs-file that
++    can be used by the lua hooks to generate a proper LUA_PATH
 +
-+      }
-+    ];
-+  });
++    Generates a packpath folder as expected by vim
++       Example:
++       packDir ( {myVimPackage = { start = [ vimPlugins.vim-fugitive ]; opt = []; }; })
++       => "/nix/store/xxxxx-pack-dir"
++  */
++  packDir = packages:
++  let
++    rawPackDir = vimUtils.packDir packages;
 +
-   nvimAutoDisableWrap = makeNeovimConfig { };
++  in
++    rawPackDir.override ({
++    postBuild = ''
++      mkdir $out/nix-support
++      for i in $(find -L $out -name propagated-build-inputs ); do
++        cat "$i" >> $out/nix-support/propagated-build-inputs
++      done
++      '';});
++
++
+ in
+ {
+   inherit makeNeovimConfig;
+   inherit generateProviderRc;
+   inherit legacyWrapper;
+   inherit grammarToPlugin;
++  inherit packDir;
  
-   wrapNeovim2 = suffix: config:
-@@ -281,4 +289,16 @@ rec {
-     export HOME=$TMPDIR
-     ${nvim_with_opt_plugin}/bin/nvim -i NONE +quit! -e
-   '';
+   inherit buildNeovimPlugin;
+   buildNeovimPluginFrom2Nix = lib.warn "buildNeovimPluginFrom2Nix was renamed to buildNeovimPlugin" buildNeovimPlugin;
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index e877f1e1f764..14d5c51319f5 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -24,6 +24,8 @@ let
+     , withNodeJs ? false
+     , withPerl ? false
+     , rubyEnv ? null
 +
-+  inherit nvim-with-luasnip;
++    # wether to create symlinks in $out/bin/vi(m) -> $out/bin/nvim
+     , vimAlias ? false
+     , viAlias ? false
+ 
+@@ -45,6 +47,8 @@ let
+   stdenv.mkDerivation (finalAttrs:
+   let
+ 
++    finalPackdir = neovimUtils.packDir packpathDirs;
 +
-+  # check that bringing in one plugin with lua deps makes those deps visible from wrapper
-+  # for instance luasnip has a dependency on jsregexp
-+  can_require_transitive_deps =
-+    runTest nvim-with-luasnip ''
-+    export HOME=$TMPDIR
-+    cat ${nvim-with-luasnip}/bin/nvim
-+    ${nvim-with-luasnip}/bin/nvim -i NONE --cmd "lua require'jsregexp'" -e
-+  '';
-+
- })
+     rcContent = ''
+       ${luaRcContent}
+     '' + lib.optionalString (!isNull neovimRcContent) ''
+@@ -58,9 +62,10 @@ let
+           [
+             "--add-flags" ''--cmd "lua ${providerLuaRc}"''
+             # (lib.intersperse "|" hostProviderViml)
+-          ] ++ lib.optionals (packpathDirs.myNeovimPackages.start != [] || packpathDirs.myNeovimPackages.opt != []) [
+-            "--add-flags" ''--cmd "set packpath^=${vimUtils.packDir packpathDirs}"''
+-            "--add-flags" ''--cmd "set rtp^=${vimUtils.packDir packpathDirs}"''
++          ]
++          ++ lib.optionals (packpathDirs.myNeovimPackages.start != [] || packpathDirs.myNeovimPackages.opt != []) [
++            "--add-flags" ''--cmd "set packpath^=${finalPackdir}"''
++            "--add-flags" ''--cmd "set rtp^=${finalPackdir}"''
+           ]
+           ;
+ 

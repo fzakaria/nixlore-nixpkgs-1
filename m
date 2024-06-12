@@ -1,15 +1,15 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
-Date: Wed, 12 Jun 2024 13:00:53 +0000
-Message-ID: <301260.c2162953071@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 13:29:19 +0000
+Message-ID: <301260.merged.1718198959@nixpkgs.nixlore.dev>
 In-Reply-To: <301260@nixpkgs.nixlore.dev>
 References: <301260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#issuecomment-2162953071
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @SuperSandro2000 @markuskowa - can we get this merged finally? :)
+Merged into master as 375801cfcba34b1b2d4360cf54817a114e1411f0.

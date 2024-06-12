@@ -1,85 +1,31 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] haskellPackages.cabal2nix-unstable: 2024-04-21 -> 2024-05-20
-Date: Wed, 12 Jun 2024 07:26:11 +0000
-Message-ID: <319254.patch.380916842c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] haskellPackages.sv2v: remove broken flag
+Date: Wed, 12 Jun 2024 07:26:12 +0000
+Message-ID: <319254.patch.6ab0196eb26c@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/380916842c44fe995af481897a4be215cc68ce2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/6ab0196eb26c2441274fb2b5ca3ee038152aa797
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haddock overrides aren't ported over since the package is marked as
-broken anyways.
-
-(cherry picked from commit 22d071984e45e6ef7397a18bdd8c6eaed4a1b08d)
+(cherry picked from commit 99d1eeda31f0d49ae03cf776253a9c6f13d1a60d)
 ---
- .../haskell-modules/cabal2nix-unstable.nix           |  6 +++---
- .../development/haskell-modules/hackage-packages.nix | 12 ++++--------
- 2 files changed, 7 insertions(+), 11 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-index b16a9abfe8a2..55894a0ea2a9 100644
---- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-+++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-@@ -8,10 +8,10 @@
- }:
- mkDerivation {
-   pname = "cabal2nix";
--  version = "unstable-2024-04-21";
-+  version = "unstable-2024-05-20";
-   src = fetchzip {
--    url = "https://github.com/NixOS/cabal2nix/archive/f8e6bf749a158a5ed866c57deee907b5f16c38e5.tar.gz";
--    sha256 = "0c73mvza65iy46fv8c8cadsy7klk4jzmimm1mfdavvm8i2cr5476";
-+    url = "https://github.com/NixOS/cabal2nix/archive/79b73778680e2ae27302dce430beee302299f496.tar.gz";
-+    sha256 = "0xjrnf9x1f4jl4bsxc6kv5q7rsbn3vs0ddidj9qf6mzzzqxq14p3";
-   };
-   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
-   isLibrary = true;
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ea6e08c197e6..e99aa6e7c113 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -134244,7 +134244,7 @@ self: {
-      }) {};
- 
-   "haddock_2_23_1" = callPackage
--    ({ mkDerivation, base, filepath, haddock-api }:
-+    ({ mkDerivation, base, filepath, haddock-api, haddock-test }:
-      mkDerivation {
-        pname = "haddock";
-        version = "2.23.1";
-@@ -134252,9 +134252,7 @@ self: {
-        isLibrary = false;
-        isExecutable = true;
-        executableHaskellDepends = [ base haddock-api ];
--       testHaskellDepends = [ base filepath ];
--       doCheck = false;
--       preCheck = "unset GHC_PACKAGE_PATH";
-+       testHaskellDepends = [ base filepath haddock-test ];
-        description = "A documentation-generation tool for Haskell libraries";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
-@@ -134262,7 +134260,7 @@ self: {
-      }) {};
- 
-   "haddock" = callPackage
--    ({ mkDerivation, base, filepath, haddock-api }:
-+    ({ mkDerivation, base, filepath, haddock-api, haddock-test }:
-      mkDerivation {
-        pname = "haddock";
-        version = "2.29.1";
-@@ -134270,9 +134268,7 @@ self: {
-        isLibrary = false;
-        isExecutable = true;
-        executableHaskellDepends = [ base haddock-api ];
--       testHaskellDepends = [ base filepath ];
--       doCheck = false;
--       preCheck = "unset GHC_PACKAGE_PATH";
-+       testHaskellDepends = [ base filepath haddock-test ];
-        description = "A documentation-generation tool for Haskell libraries";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d2fd55ccc26a..b5e948acb2cd 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5795,7 +5795,6 @@ broken-packages:
+   - supplemented # failure in job https://hydra.nixos.org/build/233237397 at 2023-09-02
+   - supply-chain-core # failure in job https://hydra.nixos.org/build/252715612 at 2024-03-16
+   - surjective # failure in job https://hydra.nixos.org/build/233242908 at 2023-09-02
+-  - sv2v # failure in job https://hydra.nixos.org/build/233190750 at 2023-09-02
+   - sv-core # failure in job https://hydra.nixos.org/build/233217245 at 2023-09-02
+   - SVD2HS # failure in job https://hydra.nixos.org/build/233248575 at 2023-09-02
+   - svfactor # failure in job https://hydra.nixos.org/build/233256743 at 2023-09-02

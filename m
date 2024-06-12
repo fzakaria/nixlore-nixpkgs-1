@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] [Manual Backport release-23.11] Linux Hardened Kernels 2024-05-20
-Date: Wed, 12 Jun 2024 16:30:33 +0000
-Message-ID: <316231.c2163463437@nixpkgs.nixlore.dev>
-In-Reply-To: <316231@nixpkgs.nixlore.dev>
-References: <316231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwalarmctl: init at 0.1.0
+Date: Wed, 12 Jun 2024 16:35:30 +0000
+Message-ID: <316279.merged.1718210130@nixpkgs.nixlore.dev>
+In-Reply-To: <316279@nixpkgs.nixlore.dev>
+References: <316279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316231#issuecomment-2163463437
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316279
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I guess I was being careless.
+Merged into master as 6cf459662c2fb65916deb117aa9e533dc12b606f.

@@ -1,57 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromedriver,chromium: 125.0.6422.141 -> 126.0.6478.55, rebase patches, extend tarball exclude
-Date: Wed, 12 Jun 2024 13:26:03 +0000
-Message-ID: <319193.c2163007828@nixpkgs.nixlore.dev>
-In-Reply-To: <319193@nixpkgs.nixlore.dev>
-References: <319193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
+Date: Wed, 12 Jun 2024 13:26:11 +0000
+Message-ID: <319131.rc1636463118@nixpkgs.nixlore.dev>
+In-Reply-To: <319131.rc1636364128@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev> <319131.rc1636364128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319193#issuecomment-2163007828
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1636463118
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+> @@ -53,41 +56,46 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
+> [...]
+>      sed -i "s#/usr#$out#" src/render/OpenGL.cpp
+> +
+> +    # Remove extra @PREFIX@ to fix pkg-config paths
+> +    sed -i "s#@PREFIX@/##g" hyprland.pc.in
+>    '';
+>  
+>    # used by version.sh
+> -  DATE = "2024-05-05";
 
-  22 packages built:
+I thought that was for just unstable git Hyprland?
 
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- fast-cli
-- grafana-kiosk
-- mermaid-cli
-- mermaid-filter
-- percollate
-- playwright-test
-- puppeteer-cli
-- python311Packages.pytest-playwright
-- python311Packages.pytest-playwright.dist
-- python312Packages.pytest-playwright
-- python312Packages.pytest-playwright.dist
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- vhs
-- wayback
-
-~~~shell
-# git describe --abbrev=40
-24.05-pre-86657-g698c1d1aeb6a1dc2d86f2fc1e9c418379e90a2e8
-# nix-build nixos/tests/chromium.nix -A stable
-/nix/store/za6yxs5hjcirwbm57n5q9l5zq6nyaxq3-vm-test-run-chromium-stable
-~~~
-
-Video playback under wayland seems to work, but repeats the same console line over and over.
-Should be fine for now, but something we need to keep an eye on.
-
-~~~
-[1164835:1164973:0612/151914.875133:ERROR:gbm_pixmap_wayland.cc(82)] Cannot create bo with format= YUV_420_BIPLANAR and usage=SCANOUT_CPU_READ_WRITE
-[1164835:1164973:0612/151914.875324:ERROR:gbm_pixmap_wayland.cc(82)] Cannot create bo with format= YUV_420_BIPLANAR and usage=SCANOUT_CPU_READ_WRITE
-[1164835:1164973:0612/151914.876169:ERROR:gbm_pixmap_wayland.cc(82)] Cannot create bo with format= YUV_420_BIPLANAR and usage=SCANOUT_CPU_READ_WRITE
-[1164835:1164973:0612/151914.888329:ERROR:gbm_pixmap_wayland.cc(82)] Cannot create bo with format= YUV_420_BIPLANAR and usage=SCANOUT_CPU_READ_WRITE
-~~~
+Is there a way to do automate it, perhaps on the source side, a file to fetch which contains the date?

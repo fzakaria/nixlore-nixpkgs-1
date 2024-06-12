@@ -1,51 +1,118 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] where-is-my-sddm-theme: 1.9.1 -> 1.9.2
-Date: Wed, 12 Jun 2024 12:26:45 +0000
-Message-ID: <319311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] where-is-my-sddm-theme: 1.9.1 -> 1.9.2
+Date: Wed, 12 Jun 2024 12:26:46 +0000
+Message-ID: <319311.patch.165080a7138a@nixpkgs.nixlore.dev>
+In-Reply-To: <319311@nixpkgs.nixlore.dev>
+References: <319311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319311/commits/165080a7138aa6410c28c37c55ed97235bb6719e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ships the fix to https://github.com/stepanzubkov/where-is-my-sddm-theme/issues/32.
-
-cc @name-snrl
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/stepanzubkov/where-is-my-sddm-theme/compare/v1.9.1...v1.9.2
 ---
+ .../wh/where-is-my-sddm-theme/package.nix     | 85 ++++++++++---------
+ 1 file changed, 43 insertions(+), 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319311
-base-commit: f587de5d7f8736cef6e106163d65273d3f70516e
+diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+index bc3ff4646af6..7ef69e5b1342 100644
+--- a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
++++ b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+@@ -31,51 +31,52 @@ in
+ 
+ lib.checkListOfEnum "where-is-my-sddm-theme: variant" validVariants variants
+ 
+-stdenvNoCC.mkDerivation rec {
+-  pname = "where-is-my-sddm-theme";
+-  version = "1.9.1";
++  stdenvNoCC.mkDerivation
++  (finalAttrs: {
++    pname = "where-is-my-sddm-theme";
++    version = "1.9.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "stepanzubkov";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-o9SpzSmHygHix3BUaMQRwLvgy2BdDsBXmiLDU+9u/6Q=";
+-  };
++    src = fetchFromGitHub {
++      owner = "stepanzubkov";
++      repo = "where-is-my-sddm-theme";
++      rev = "refs/tags/v${finalAttrs.version}";
++      hash = "sha256-7I8ucPuPPpUH/KyJoiwlfS7r4Bsh8ZnkHdOEED12TOQ=";
++    };
+ 
+-  propagatedUserEnvPkgs =
+-    [ ]
+-    ++ lib.optional (lib.elem "qt5" variants) [ libsForQt5.qtgraphicaleffects ]
+-    ++ lib.optional (lib.elem "qt6" variants) [
+-      qt6.qt5compat
+-      qt6.qtsvg
+-    ];
++    propagatedUserEnvPkgs =
++      [ ]
++      ++ lib.optionals (lib.elem "qt5" variants) [ libsForQt5.qtgraphicaleffects ]
++      ++ lib.optionals (lib.elem "qt6" variants) [
++        qt6.qt5compat
++        qt6.qtsvg
++      ];
+ 
+-  installPhase =
+-    ''
+-      mkdir -p $out/share/sddm/themes/
+-    ''
+-    + lib.optionalString (lib.elem "qt6" variants) (
+-      ''
+-        cp -r where_is_my_sddm_theme/ $out/share/sddm/themes/
+-      ''
+-      + lib.optionalString (lib.isAttrs themeConfig) ''
+-        ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme/theme.conf.user
+-      ''
+-    )
+-    + lib.optionalString (lib.elem "qt5" variants) (
+-      ''
+-        cp -r where_is_my_sddm_theme_qt5/ $out/share/sddm/themes/
++    installPhase =
+       ''
+-      + lib.optionalString (lib.isAttrs themeConfig) ''
+-        ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme_qt5/theme.conf.user
++        mkdir -p $out/share/sddm/themes/
+       ''
+-    );
++      + lib.optionalString (lib.elem "qt6" variants) (
++        ''
++          cp -r where_is_my_sddm_theme/ $out/share/sddm/themes/
++        ''
++        + lib.optionalString (lib.isAttrs themeConfig) ''
++          ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme/theme.conf.user
++        ''
++      )
++      + lib.optionalString (lib.elem "qt5" variants) (
++        ''
++          cp -r where_is_my_sddm_theme_qt5/ $out/share/sddm/themes/
++        ''
++        + lib.optionalString (lib.isAttrs themeConfig) ''
++          ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme_qt5/theme.conf.user
++        ''
++      );
+ 
+-  meta = with lib; {
+-    description = "Most minimalistic SDDM theme among all themes";
+-    homepage = "https://github.com/stepanzubkov/where-is-my-sddm-theme";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ name-snrl ];
+-  };
+-}
++    meta = {
++      description = "Most minimalistic SDDM theme among all themes";
++      homepage = "https://github.com/stepanzubkov/where-is-my-sddm-theme";
++      license = lib.licenses.mit;
++      platforms = lib.platforms.linux;
++      maintainers = with lib.maintainers; [ name-snrl ];
++    };
++  })

@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python3Packages.mpv: 1.0.4 -> 1.0.6
-Date: Wed, 12 Jun 2024 10:26:26 +0000
-Message-ID: <319251.merged.1718187986@nixpkgs.nixlore.dev>
-In-Reply-To: <319251@nixpkgs.nixlore.dev>
-References: <319251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libopus: adopt; modernize
+Date: Wed, 12 Jun 2024 10:29:34 +0000
+Message-ID: <319174.merged.1718188174@nixpkgs.nixlore.dev>
+In-Reply-To: <319174@nixpkgs.nixlore.dev>
+References: <319174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319251
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319174
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 7aef0f8b42e6c0596794252e470ae30d56b833c8.
+Merged into master as c78934cbc4941f49bbef5c0ba7808103898bf915.

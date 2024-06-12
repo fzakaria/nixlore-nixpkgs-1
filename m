@@ -1,17 +1,19 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpicker: 0.2.0 -> 0.3.0
-Date: Wed, 12 Jun 2024 14:57:25 +0000
-Message-ID: <319229.r2113311332@nixpkgs.nixlore.dev>
-In-Reply-To: <319229@nixpkgs.nixlore.dev>
-References: <319229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.12.5 -> 1.12.6
+Date: Wed, 12 Jun 2024 15:00:41 +0000
+Message-ID: <319340.c2163266605@nixpkgs.nixlore.dev>
+In-Reply-To: <319340@nixpkgs.nixlore.dev>
+References: <319340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319229#pullrequestreview-2113311332
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319340#issuecomment-2163266605
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 319340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+  1 package built:
+
+- basedpyright

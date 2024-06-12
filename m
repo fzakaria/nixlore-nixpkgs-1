@@ -1,51 +1,90 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_bitwarden-desktop:_2024.5.0_->_2024.6.0,_drop_inact?= =?utf-8?q?ive_maintainer,_li=E2=80=A6?=
-Date: Wed, 12 Jun 2024 13:58:02 +0000
-Message-ID: <319329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: 2024.5.0 -> 2024.6.0, drop inactive maintainer, little cleanup
+Date: Wed, 12 Jun 2024 13:58:03 +0000
+Message-ID: <319329.patch.b9f5a7d565f0@nixpkgs.nixlore.dev>
+In-Reply-To: <319329@nixpkgs.nixlore.dev>
+References: <319329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319329/commits/b9f5a7d565f08ae12960840d6d8da40c31a0ff13
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ttle cleanup
-
-## Description of changes
-
-see #319252
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319329
-base-commit: 375801cfcba34b1b2d4360cf54817a114e1411f0
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 9ae3e52f3b94..93e0d743ab94 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -3,7 +3,7 @@
+ , cargo
+ , copyDesktopItems
+ , dbus
+-, electron_28
++, electron_29
+ , fetchFromGitHub
+ , glib
+ , gnome
+@@ -24,18 +24,18 @@
+ }:
+ 
+ let
+-  description = "A secure and free password manager for all of your devices";
++  description = "Secure and free password manager for all of your devices";
+   icon = "bitwarden";
+-  electron = electron_28;
++  electron = electron_29;
+ in buildNpmPackage rec {
+   pname = "bitwarden-desktop";
+-  version = "2024.5.0";
++  version = "2024.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-ozR46snGD5yl98FslmnTeQmd2on/0bQPEnqJ0t8wx70=";
++    hash = "sha256-qiUUrs23WHE3+KFsWDknuDSA6M3Zwjz9Jdjq6mn5XkE=";
+   };
+ 
+   patches = [
+@@ -60,7 +60,7 @@ in buildNpmPackage rec {
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-gprJGOE/uSSM3NHpcbelB7sueObEl4o522WRHIRFmwo=";
++  npmDepsHash = "sha256-Mgd15eFJtWoBqFFCsjmsnlNbcg5NDs1U7DlMkE0hIb8=";
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+@@ -76,7 +76,7 @@ in buildNpmPackage rec {
+       patches;
+     patchFlags = [ "-p4" ];
+     sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-FA7B+bipYSxwIGvn/v9+wG3Km6lrwV58LbxsMlDK8q0=";
++    hash = "sha256-BL+j2hMwb3QGgS29Y6LjqnKscH+tEXMCOyivilHHwVI=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
+ 
+@@ -159,7 +159,7 @@ in buildNpmPackage rec {
+     cp -r locales resources{,.pak} $out/opt/Bitwarden
+     popd
+ 
+-    makeWrapper '${electron}/bin/electron' "$out/bin/bitwarden" \
++    makeWrapper '${lib.getExe electron}' "$out/bin/bitwarden" \
+       --add-flags $out/opt/Bitwarden/resources/app.asar \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+       --set-default ELECTRON_IS_DEV 0 \
+@@ -192,7 +192,7 @@ in buildNpmPackage rec {
+     inherit description;
+     homepage = "https://bitwarden.com";
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ amarshall kiwi ];
++    maintainers = with lib.maintainers; [ amarshall ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "bitwarden";
+   };

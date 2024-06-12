@@ -1,15 +1,27 @@
-From: "triarius" <triarius@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Install app on macOS for neovide
-Date: Wed, 12 Jun 2024 12:23:55 +0000
-Message-ID: <319061.c2162876400@nixpkgs.nixlore.dev>
-In-Reply-To: <319061@nixpkgs.nixlore.dev>
-References: <319061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpicker: 0.2.0 -> 0.3.0
+Date: Wed, 12 Jun 2024 12:25:48 +0000
+Message-ID: <319229.rc1636368411@nixpkgs.nixlore.dev>
+In-Reply-To: <319229.patch.d6fdae54872a@nixpkgs.nixlore.dev>
+References: <319229@nixpkgs.nixlore.dev> <319229.patch.d6fdae54872a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319061#issuecomment-2162876400
-X-GitHub-Login: triarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319229#discussion_r1636368411
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the informative comments @matteo-pacini. Looks I was a bit premature in making this PR. I thought it would work because I followed what was done in https://github.com/NixOS/nixpkgs/blob/57d6973abba7ea108bac64ae7629e7431e0199b6/pkgs/applications/terminal-emulators/alacritty/default.nix#L94-L98, and it did indeed work on my machine. I'll educate myself a bit, and hopefully I can fix this. Meanwhile, I'll mark this PR as a draft.
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
+> @@ -24,20 +24,19 @@
+> [...]
+> +    hash = "sha256-BYQF1zM6bJ44ag9FJ0aTSkhOTY9U7uRdp3SmRCs5fJM=";
+>    };
+>  
+>    cmakeBuildType = if debug then "Debug" else "Release";
+>  
+>    nativeBuildInputs = [
+>      cmake
+> -    ninja
+
+I'd recommend leaving ninja here, as upstream build instructions recommend building with Ninja, and we don't want to diverge too much.

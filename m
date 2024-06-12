@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cross compilation onnxruntime
-Date: Tue, 11 Jun 2024 22:45:09 +0000
-Message-ID: <306042.c2161722231@nixpkgs.nixlore.dev>
-In-Reply-To: <306042@nixpkgs.nixlore.dev>
-References: <306042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-js-debug: init at 1.90.0
+Date: Wed, 12 Jun 2024 09:59:30 +0000
+Message-ID: <305824.rc1636176695@nixpkgs.nixlore.dev>
+In-Reply-To: <305824.rc1623615589@nixpkgs.nixlore.dev>
+References: <305824@nixpkgs.nixlore.dev> <305824.rc1623615589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306042#issuecomment-2161722231
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305824#discussion_r1636176695
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One initial thought, would be to add an additional `dev` output, which then should get picked up by the default build to add them as a `NIX_CLFAGS_COMPILE`, and then the headers should at least be available. Linking of pre-built artifacts is bit trickery (e.g. `libnumpy.so` if it exists).
+> diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  npmDepsHash = "sha256-M4h2p8GLVjBDla0ile1jKWF6wPSdgcumx2GKm9KGmlw=";
+> +
+> +  nativeBuildInputs = [ pkg-config nodePackages.node-gyp ];
+> +
+> +  buildInputs = [ libsecret ];
+> +
+> +  postPatch = ''
+> +    ${jq}/bin/jq '
+
+When I initially created this PR, I had the same issue, but it works fine, now.

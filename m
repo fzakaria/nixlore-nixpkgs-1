@@ -1,42 +1,29 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.plasma-mobile: fix for services.displayManager.sessionPackages
-Date: Wed, 12 Jun 2024 08:26:23 +0000
-Message-ID: <319271.patch.951d396712d9@nixpkgs.nixlore.dev>
-In-Reply-To: <319271@nixpkgs.nixlore.dev>
-References: <319271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorgrind: init at 0-unstable-2016-07-05
+Date: Wed, 12 Jun 2024 08:27:50 +0000
+Message-ID: <319261.rc1636041168@nixpkgs.nixlore.dev>
+In-Reply-To: <319261.patch.b2009235f917@nixpkgs.nixlore.dev>
+References: <319261@nixpkgs.nixlore.dev> <319261.patch.b2009235f917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319271/commits/951d396712d9517ffbfb9cb413aae65245a6536d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319261#discussion_r1636041168
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 23480eaa8de723701d3ebae440b06d016c7d3e53)
----
- pkgs/kde/plasma/plasma-mobile/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/co/colorgrind/package.nix b/pkgs/by-name/co/colorgrind/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    in
+> +    ''
+> +      install -Dm755 -t $out/bin colorgrind
+> +      substituteInPlace $out/bin/colorgrind \
+> +        --replace-fail "#!/usr/bin/perl" "#!${lib.getExe perl'}"
+> +    '';
+> +
+> +  meta = {
 
-diff --git a/pkgs/kde/plasma/plasma-mobile/default.nix b/pkgs/kde/plasma/plasma-mobile/default.nix
-index 92bb1d66d5e3..8c6766e13b03 100644
---- a/pkgs/kde/plasma/plasma-mobile/default.nix
-+++ b/pkgs/kde/plasma/plasma-mobile/default.nix
-@@ -2,10 +2,18 @@
-   mkKdeDerivation,
-   pkg-config,
-   qtsensors,
-+  plasma-workspace,
- }:
- mkKdeDerivation {
-   pname = "plasma-mobile";
- 
-   extraNativeBuildInputs = [pkg-config];
-   extraBuildInputs = [qtsensors];
-+  postFixup = ''
-+    substituteInPlace "$out/share/wayland-sessions/plasma-mobile.desktop" \
-+      --replace-fail \
-+        "$out/libexec/plasma-dbus-run-session-if-needed" \
-+        "${plasma-workspace}/libexec/plasma-dbus-run-session-if-needed"
-+  '';
-+  passthru.providedSessions = [ "plasma-mobile" ];
- }
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+
+meta.maintainers must be set for new packages.

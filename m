@@ -1,72 +1,109 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] xz: 5.4.6 -> 5.4.7
-Date: Wed, 12 Jun 2024 07:26:59 +0000
-Message-ID: <319254.patch.a38f664b4efa@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] texlivePackages: use proper multioutput derivations
+Date: Wed, 12 Jun 2024 07:27:00 +0000
+Message-ID: <319254.patch.637e8d887cd5@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/a38f664b4efa3218cc7cda1848f726805ed213d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/637e8d887cd534bcedaac9ad043095b78cd8a596
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tukaani-project/xz/releases/tag/v5.4.7
----
- pkgs/tools/compression/xz/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+TeX Live packages under `texlivePackages` are now left as simple
+multioutput derivations (without changes done in `passthru`). This
+should ensure that all outputs are copied in the binary caches.
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 4431a178ac02..87a27d348fd5 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -11,14 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xz";
--  version = "5.4.6"; # Beware of CVE-2024-3094 and related risks!!!
-+  version = "5.4.7";
- 
-   src = fetchurl {
--    url = with finalAttrs;
--      # The original URL has been taken down.
--      # "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.bz2";
--      "mirror://sourceforge/lzmautils/xz-${version}.tar.bz2";
--    sha256 = "sha256-kThRsnTo4dMXgeyUnxwj6NvPDs9uc6JDbcIXad0+b0k=";
-+    url = with finalAttrs; "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
-+    hash = "sha256-AWGCxwu1x8nrNGUDDjp/a6ol4XsOjAr+kncuYCGEPOI=";
-   };
- 
-   strictDeps = true;
-@@ -46,10 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       set -eu -o pipefail
- 
--      # Expect the text in format of '>xz-5.2.6.tar.bz2</a>'
-+      # Expect the text in format of '>xz-5.2.6.tar.xz</a>'
-       # We pick first match where a stable release goes first.
-       new_version="$(curl -s https://tukaani.org/xz/ |
--          pcregrep -o1 '>xz-([0-9.]+)[.]tar[.]bz2</a>' |
-+          pcregrep -o1 '>xz-([0-9.]+)[.]tar[.]xz</a>' |
-           head -n1)"
-       update-source-version ${finalAttrs.pname} "$new_version"
+(cherry picked from commit 637c1c82bfb005a48d2a0e9defe2c93b95d8f71d)
+---
+ .../tex/texlive/build-texlive-package.nix     | 49 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 30 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+index c5a55cf0f9c9..e289f9171c15 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+@@ -62,7 +62,7 @@ let
+     # TeX Live packages should not be installed directly into the user profile
+     outputsToInstall = [ ];
+     longDescription = ''
+-      This package cannot be installed directly. Please use `texlive.withPackages`.
++      This package cannot be installed or used directly. Please use `texlive.withPackages (ps: [ ps.${lib.strings.escapeNixIdentifier pname} ])`.
      '';
-@@ -60,8 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # discourage nix-env from matching this package
+     priority = 10;
+@@ -152,7 +152,7 @@ let
  
-   meta = with lib; {
-     homepage = "https://tukaani.org/xz/";
-+    changelog = "https://github.com/tukaani-project/xz/releases/tag/v${finalAttrs.version}";
-     description = "A general-purpose data compression software, successor of LZMA";
+   # fake derivation for resolving dependencies in the absence of a "tex" containers
+   fakeTeX = passthru
+-    // { inherit meta; tlOutputName = "tex"; }
++    // { inherit meta; tlOutputName = "tex"; inherit build; }
+     // outputDrvs;
+ 
+   containers = rec {
+@@ -214,22 +214,31 @@ let
+           ln -s {"$texdoc"/doc,"$out"/share}/info
+         '') [ "out" ] // outputDrvs;
+   };
+-in
+-if outputs == [ ] then removeAttrs fakeTeX [ "outputSpecified" ] else
+-runCommand name
+-  {
+-    __structuredAttrs = true;
+-    inherit meta outputDrvs outputs;
+-    passthru = removeAttrs passthru [ "outputSpecified" ];
 -
-     longDescription =
-       '' XZ Utils is free general-purpose data compression software with high
-          compression ratio.  XZ Utils were written for POSIX-like systems,
-@@ -75,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
-          create 30 % smaller output than gzip and 15 % smaller output than
-          bzip2.
-       '';
--
-     license = with licenses; [ gpl2Plus lgpl21Plus ];
-     maintainers = with maintainers; [ sander ];
-     platforms = platforms.all;
+-    # force output name in case "out" is missing
+-    nativeBuildInputs = lib.optional (! hasBinfiles)
+-      (writeShellScript "force-output.sh" ''
++
++  # multioutput derivation to be exported under texlivePackages
++  # to make Hydra build all containers
++  build = runCommand name
++    {
++      __structuredAttrs = true;
++      inherit meta outputDrvs;
++      outputs = if outputs != [ ] then outputs else [ "out" ];
++      passthru = removeAttrs passthru [ "outputSpecified" ] // { inherit build; };
++
++      # force output name in case "out" is missing
++      preHook = lib.optionalString (!hasBinfiles && outputs != [ ]) ''
+         export out="''${${builtins.head outputs}-}"
+-      '');
+-  }
+-  ''
+-    for outputName in ''${!outputs[@]} ; do
+-      ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
+-    done
+-  '' // outputDrvs
++      '';
++    }
++    # each output is just a symlink to the corresponding container
++    # if the container is missing (that is, outputs == [ ]), create a file, to prevent passing the package to .withPackages
++    ''
++      for outputName in ''${!outputs[@]} ; do
++        if [[ -z ''${outputDrvs[$outputName]} ]] ; then
++          ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
++        else
++          touch "''${outputs[$outputName]}"
++        fi
++      done
++    '';
++in
++if outputs == [ ] then removeAttrs fakeTeX [ "outputSpecified" ] else build // outputDrvs
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd468f5be92f..4870872b27db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5278,7 +5278,7 @@ with pkgs;
+   # TeX Live; see https://nixos.org/nixpkgs/manual/#sec-language-texlive
+   texlive = callPackage ../tools/typesetting/tex/texlive { };
+   inherit (texlive.schemes) texliveBasic texliveBookPub texliveConTeXt texliveFull texliveGUST texliveInfraOnly texliveMedium texliveMinimal texliveSmall texliveTeTeX;
+-  texlivePackages = recurseIntoAttrs (lib.filterAttrs (_: lib.isDerivation) texlive.pkgs);
++  texlivePackages = recurseIntoAttrs (lib.mapAttrs (_: v: v.build) texlive.pkgs);
+ 
+   fop = callPackage ../tools/typesetting/fop { };
+ 

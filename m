@@ -1,160 +1,132 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] SP800-90B_EntropyAssessment: rename to sp800-90b-entropyassessment
-Date: Wed, 12 Jun 2024 04:43:05 +0000
-Message-ID: <319219.patch.32a0b2154f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] SkypeExport: rename to skypeexport
+Date: Wed, 12 Jun 2024 04:43:06 +0000
+Message-ID: <319219.patch.dca9db1d1c31@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/32a0b2154f566ff5700a3f9c7c286db0e9fb22f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/dca9db1d1c312b96f57f0a38a1975be175642b9b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sp800-90b-entropyassessment/package.nix   | 50 +++++++++++++++++++
- .../SP800-90B_EntropyAssessment/default.nix   | 50 -------------------
+ .../SkypeExport/default.nix                   | 36 -------------------
+ pkgs/by-name/sk/skypeexport/package.nix       | 36 +++++++++++++++++++
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 51 insertions(+), 52 deletions(-)
- create mode 100644 pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix
- delete mode 100644 pkgs/tools/misc/SP800-90B_EntropyAssessment/default.nix
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 37 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/SkypeExport/default.nix
+ create mode 100644 pkgs/by-name/sk/skypeexport/package.nix
 
-diff --git a/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix b/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix
-new file mode 100644
-index 000000000000..5440a4f4841c
---- /dev/null
-+++ b/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, bzip2
-+, libdivsufsort
-+, jsoncpp
-+, openssl
-+, mpfr
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sp800-90b-entropyassessment";
-+  version = "1.1.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "usnistgov";
-+    repo = "SP800-90B_EntropyAssessment";
-+    rev = "v${version}";
-+    hash = "sha256-KZQ7kC0PbBkjLEQZIqYakQ91OvCxruhdfUwiRHtno3w=";
-+  };
-+
-+  buildInputs = [ bzip2 libdivsufsort jsoncpp openssl mpfr ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "-march=native" ""
-+  '';
-+
-+  sourceRoot = "${src.name}/cpp";
-+
-+  makeFlags = [
-+    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-+    "ARCH=${stdenv.hostPlatform.linuxArch}"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp ea_* $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/usnistgov/SP800-90B_EntropyAssessment";
-+    description = "Implementation of min-entropy assessment methods included in Special Publication 800-90B";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.nistSoftware;
-+    maintainers = with lib.maintainers; [ orichter thillux ];
-+  };
-+}
-diff --git a/pkgs/tools/misc/SP800-90B_EntropyAssessment/default.nix b/pkgs/tools/misc/SP800-90B_EntropyAssessment/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix b/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix
 deleted file mode 100644
-index 3c18621d712d..000000000000
---- a/pkgs/tools/misc/SP800-90B_EntropyAssessment/default.nix
+index de70f49fe604..000000000000
+--- a/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, bzip2
--, libdivsufsort
--, jsoncpp
--, openssl
--, mpfr
--}:
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, boost }:
 -
 -stdenv.mkDerivation rec {
--  pname = "SP800-90B_EntropyAssessment";
--  version = "1.1.6";
+-  pname = "SkypeExport";
+-  version = "1.4.0";
 -
 -  src = fetchFromGitHub {
--    owner = "usnistgov";
--    repo = "SP800-90B_EntropyAssessment";
+-    owner = "Temptin";
+-    repo = "SkypeExport";
 -    rev = "v${version}";
--    hash = "sha256-KZQ7kC0PbBkjLEQZIqYakQ91OvCxruhdfUwiRHtno3w=";
+-    sha256 = "1ilkh0s3dz5cp83wwgmscnfmnyck5qcwqg1yxp9zv6s356dxnbak";
 -  };
 -
--  buildInputs = [ bzip2 libdivsufsort jsoncpp openssl mpfr ];
--
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace "-march=native" ""
--  '';
--
--  sourceRoot = "${src.name}/cpp";
--
--  makeFlags = [
--    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
--    "ARCH=${stdenv.hostPlatform.linuxArch}"
+-  patches = [
+-    (fetchpatch {
+-      name = "boost167.patch";
+-      url = "https://github.com/Temptin/SkypeExport/commit/ef60f2e4fc9e4a5764c8d083a73b585457bc10b1.patch";
+-      sha256 = "sha256-t+/v7c66OULmQCD/sNt+iDJeQ/6UG0CJ8uQY2PVSFQo=";
+-    })
 -  ];
 -
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/bin
--    cp ea_* $out/bin
--    runHook postInstall
--  '';
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ boost ];
 -
--  meta = {
--    homepage = "https://github.com/usnistgov/SP800-90B_EntropyAssessment";
--    description = "Implementation of min-entropy assessment methods included in Special Publication 800-90B";
--    platforms = lib.platforms.linux;
--    license = lib.licenses.nistSoftware;
--    maintainers = with lib.maintainers; [ orichter thillux ];
+-  preConfigure = "cd src/SkypeExport/_gccbuild/linux";
+-  installPhase = "install -Dt $out/bin SkypeExport";
+-
+-  meta = with lib; {
+-    description = "Export Skype history to HTML";
+-    mainProgram = "SkypeExport";
+-    homepage = "https://github.com/Temptin/SkypeExport";
+-    license = licenses.gpl2;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ yana ];
 -  };
 -}
+diff --git a/pkgs/by-name/sk/skypeexport/package.nix b/pkgs/by-name/sk/skypeexport/package.nix
+new file mode 100644
+index 000000000000..ea1e94094bd2
+--- /dev/null
++++ b/pkgs/by-name/sk/skypeexport/package.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, boost }:
++
++stdenv.mkDerivation rec {
++  pname = "skypeexport";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "Temptin";
++    repo = "SkypeExport";
++    rev = "v${version}";
++    sha256 = "1ilkh0s3dz5cp83wwgmscnfmnyck5qcwqg1yxp9zv6s356dxnbak";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "boost167.patch";
++      url = "https://github.com/Temptin/SkypeExport/commit/ef60f2e4fc9e4a5764c8d083a73b585457bc10b1.patch";
++      sha256 = "sha256-t+/v7c66OULmQCD/sNt+iDJeQ/6UG0CJ8uQY2PVSFQo=";
++    })
++  ];
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ boost ];
++
++  preConfigure = "cd src/SkypeExport/_gccbuild/linux";
++  installPhase = "install -Dt $out/bin SkypeExport";
++
++  meta = with lib; {
++    description = "Export Skype history to HTML";
++    mainProgram = "SkypeExport";
++    homepage = "https://github.com/Temptin/SkypeExport";
++    license = licenses.gpl2;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ yana ];
++  };
++}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 001d43150681..76375879b53a 100644
+index 76375879b53a..272f13ea4bd5 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1236,6 +1236,7 @@ mapAliases ({
-   solr = throw "'solr' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-03-16
-   soundOfSorting = sound-of-sorting; # Added 2023-07-07
-   soundux = throw "'soundux' has been removed, as it is unmaintained."; # Added on 2024-02-14
-+  SP800-90B_EntropyAssessment = sp800-90b-entropyassessment; # Added on 2024-06-12
-   spark2 = throw "'spark2' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
-   spark_2_4 = throw "'spark_2_4' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
-   spark_3_1 = throw "'spark_3_1' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+@@ -1227,6 +1227,7 @@ mapAliases ({
+   shipyard = jumppad; # Added 2023-06-06
+   signumone-ks = throw "signumone-ks has been removed from nixpkgs because the developers stopped offering the binaries"; # Added 2023-08-17
+   simplenote = throw "'simplenote' has been removed because it is no longer maintained and insecure"; # Added 2023-10-09
++  SkypeExport = skypeexport; # Added 2024-06-12
+   slack-dark = slack; # Added 2020-03-27
+   slmenu = throw "slmenu has been removed (upstream is gone)"; # Added 2023-04-06
+   slurm-llnl = slurm; # renamed July 2017
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bb73184cd9e..7a3681149941 100644
+index 7a3681149941..c7d14fe5a5ea 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39755,8 +39755,6 @@ with pkgs;
+@@ -34214,8 +34214,6 @@ with pkgs;
  
-   sndio = callPackage ../misc/sndio { };
+   skypeforlinux = callPackage ../applications/networking/instant-messengers/skypeforlinux { };
  
--  SP800-90B_EntropyAssessment = callPackage ../tools/misc/SP800-90B_EntropyAssessment { };
+-  SkypeExport = callPackage ../applications/networking/instant-messengers/SkypeExport { };
 -
-   sticky = callPackage ../applications/misc/sticky { };
+   slingshot = callPackage ../tools/misc/slingshot { };
  
-   stork = darwin.apple_sdk_11_0.callPackage ../applications/misc/stork {
+   slop = callPackage ../tools/misc/slop { };

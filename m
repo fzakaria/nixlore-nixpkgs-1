@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.2.0 -> 18.3.0
-Date: Wed, 12 Jun 2024 08:32:41 +0000
-Message-ID: <319039.rc1636047654@nixpkgs.nixlore.dev>
-In-Reply-To: <319039.patch.b79dc362ea62@nixpkgs.nixlore.dev>
-References: <319039@nixpkgs.nixlore.dev> <319039.patch.b79dc362ea62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.natural: init at 0.2.0
+Date: Wed, 12 Jun 2024 08:40:25 +0000
+Message-ID: <318827.rc1636058277@nixpkgs.nixlore.dev>
+In-Reply-To: <318827.patch.b2d959d25b46@nixpkgs.nixlore.dev>
+References: <318827@nixpkgs.nixlore.dev> <318827.patch.b2d959d25b46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319039#discussion_r1636047654
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827#discussion_r1636058277
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-> @@ -4,43 +4,51 @@
+> diff --git a/pkgs/development/python-modules/natural/default.nix b/pkgs/development/python-modules/natural/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
->      libiconv
->      darwin.apple_sdk_11_0.frameworks.AppKit
->      darwin.apple_sdk_11_0.frameworks.Security
->      darwin.apple_sdk_11_0.frameworks.SystemConfiguration
->    ];
->  
-> +  preBuild = ''
-> +    export PROTOC=${protobuf}/bin/protoc
+> +  src = fetchFromGitHub {
+> +    owner = "tehmaze";
+> +    repo = "natural";
+> +    rev = "${version}";
+> +    hash = "sha256-DERFKDGVUPcjYAxiTYWgWkPp+Myd/9CNytQWgRya570=";
+> +  };
+> +
+> +  doCheck = false;
 
-This should probably be buildPackages.protobuf or cross won't work
+please add a comment to explain why `doCheck` should be `false`.
+
+It seems there are `nose` tests. https://github.com/tehmaze/natural/blob/7d62ab06835096ca380b89e6204646a89a0b49da/Makefile#L9

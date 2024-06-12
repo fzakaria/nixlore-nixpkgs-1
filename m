@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskellPackages.jsaddle-hello: fix on darwin
-Date: Wed, 12 Jun 2024 17:23:05 +0000
-Message-ID: <316277.c2163556203@nixpkgs.nixlore.dev>
-In-Reply-To: <316277@nixpkgs.nixlore.dev>
-References: <316277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unigine-heaven: Set mainProgram to heaven
+Date: Wed, 12 Jun 2024 17:50:43 +0000
+Message-ID: <316428.c2163602095@nixpkgs.nixlore.dev>
+In-Reply-To: <316428@nixpkgs.nixlore.dev>
+References: <316428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316277#issuecomment-2163556203
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316428#issuecomment-2163602095
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sterni apparently wants to comment on this as well. I think this largely makes sense.
+@barinov274

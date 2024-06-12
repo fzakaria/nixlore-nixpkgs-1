@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/amdvlk: init module
-Date: Wed, 12 Jun 2024 20:45:02 +0000
-Message-ID: <318175.merged.1718225102@nixpkgs.nixlore.dev>
-In-Reply-To: <318175@nixpkgs.nixlore.dev>
-References: <318175@nixpkgs.nixlore.dev>
+Subject: Re: Laptop enters suspend even when in use
+Date: Wed, 12 Jun 2024 20:58:44 +0000
+Message-ID: <318397.c2163889801@nixpkgs.nixlore.dev>
+In-Reply-To: <318397@nixpkgs.nixlore.dev>
+References: <318397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318397#issuecomment-2163889801
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7082d01967a175edff2d312fc6138878c8f409aa.
+This appears to be an issue of my WM not managing idle state or something similar. Since this appears to be unrelated to NixOS, other than the logind configuration option, I will close this.

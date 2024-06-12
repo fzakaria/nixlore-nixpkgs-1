@@ -1,91 +1,51 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "StefanoDeVuono" <StefanoDeVuono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskellPackages.hercules-ci-agent: 0.10.2 -> 0.10.4
-Date: Wed, 12 Jun 2024 21:30:33 +0000
-Message-ID: <319390.patch.297e4fdabbe3@nixpkgs.nixlore.dev>
-In-Reply-To: <319390@nixpkgs.nixlore.dev>
-References: <319390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octavePackages.statistics: 1.6.0 -> 1.6.7
+Date: Wed, 12 Jun 2024 21:34:51 +0000
+Message-ID: <319391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319390/commits/297e4fdabbe312343c5f706a4ed4a71907f35faa
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319391
+X-GitHub-Login: StefanoDeVuono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hercules-ci-agent.nix                     | 66 +++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix
-new file mode 100644
-index 000000000000..ffa5f704cb85
---- /dev/null
-+++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix
-@@ -0,0 +1,66 @@
-+{ mkDerivation, aeson, async, attoparsec, base, base64-bytestring
-+, bifunctors, binary, binary-conduit, boost, bytestring, Cabal
-+, cabal-pkg-config-version-hook, cachix, cachix-api, conduit
-+, conduit-extra, containers, directory, dlist, exceptions
-+, file-embed, filepath, hercules-ci-api, hercules-ci-api-agent
-+, hercules-ci-api-core, hercules-ci-cnix-expr
-+, hercules-ci-cnix-store, hostname, hspec, hspec-discover
-+, http-client, http-client-tls, http-conduit, HUnit, inline-c
-+, inline-c-cpp, katip, lens, lens-aeson, lib, lifted-async
-+, lifted-base, monad-control, mtl, network, network-uri, nix
-+, optparse-applicative, process, process-extras, profunctors
-+, protolude, QuickCheck, safe-exceptions, scientific, servant
-+, servant-auth-client, servant-client, servant-client-core, stm
-+, tagged, temporary, text, time, tls, tomland, transformers
-+, transformers-base, unbounded-delays, unix, unliftio
-+, unliftio-core, unordered-containers, uuid, vector, websockets
-+, wuss
-+}:
-+mkDerivation {
-+  pname = "hercules-ci-agent";
-+  version = "0.10.4";
-+  sha256 = "8daf98cb6817bc08cc1bcde0275fb9c4dc1727449b3d797a99e64ed009be54af";
-+  isLibrary = true;
-+  isExecutable = true;
-+  setupHaskellDepends = [ base Cabal cabal-pkg-config-version-hook ];
-+  libraryHaskellDepends = [
-+    aeson async base binary binary-conduit bytestring conduit
-+    containers directory dlist exceptions file-embed filepath
-+    hercules-ci-api-agent hercules-ci-api-core hercules-ci-cnix-expr
-+    hercules-ci-cnix-store katip lens lens-aeson lifted-async
-+    lifted-base monad-control mtl network network-uri process
-+    process-extras protolude safe-exceptions stm tagged temporary text
-+    time tls transformers transformers-base unbounded-delays unix
-+    unliftio unliftio-core uuid vector websockets wuss
-+  ];
-+  executableHaskellDepends = [
-+    aeson async attoparsec base base64-bytestring bifunctors binary
-+    binary-conduit bytestring cachix cachix-api conduit conduit-extra
-+    containers directory dlist exceptions filepath hercules-ci-api
-+    hercules-ci-api-agent hercules-ci-api-core hercules-ci-cnix-expr
-+    hercules-ci-cnix-store hostname http-client http-client-tls
-+    http-conduit inline-c inline-c-cpp katip lens lens-aeson
-+    lifted-async lifted-base monad-control mtl network network-uri
-+    optparse-applicative process process-extras profunctors protolude
-+    safe-exceptions scientific servant servant-auth-client
-+    servant-client servant-client-core stm temporary text time tomland
-+    transformers transformers-base unix unliftio unliftio-core
-+    unordered-containers uuid vector websockets wuss
-+  ];
-+  executableSystemDepends = [ boost ];
-+  executablePkgconfigDepends = [ nix ];
-+  testHaskellDepends = [
-+    aeson async attoparsec base bifunctors binary binary-conduit
-+    bytestring conduit containers exceptions filepath
-+    hercules-ci-api-agent hercules-ci-api-core hercules-ci-cnix-store
-+    hspec HUnit katip lens lens-aeson lifted-async lifted-base
-+    monad-control mtl process profunctors protolude QuickCheck
-+    safe-exceptions scientific stm tagged temporary text tomland
-+    transformers transformers-base unliftio-core unordered-containers
-+    uuid vector
-+  ];
-+  testToolDepends = [ hspec-discover ];
-+  homepage = "https://docs.hercules-ci.com";
-+  description = "Runs Continuous Integration tasks on your machines";
-+  license = lib.licenses.asl20;
-+}
+Upgrade octavePackages.statistics from version 1.6.0 to version 1.6.7
+
+## Things done
+
+Version bump.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319391
+base-commit: a9d164fed4d92ccacfdd55c383bcca3cc4a69619

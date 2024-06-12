@@ -1,324 +1,166 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/40] CHOWTapeModel: rename to chow-tape-model
-Date: Wed, 12 Jun 2024 04:42:50 +0000
-Message-ID: <319219.patch.fcd8bb3844f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/40] ChowCentaur: rename to chow-centaur
+Date: Wed, 12 Jun 2024 04:42:51 +0000
+Message-ID: <319219.patch.1f2c759969c1@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/fcd8bb3844f28b4c90d52c8bdf1a46764bbb1cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/1f2c759969c1a3a5852d54506b581277d8c83195
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/CHOWTapeModel/default.nix           | 132 ------------------
- pkgs/by-name/ch/chow-tape-model/package.nix   | 132 ++++++++++++++++++
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   2 -
- 4 files changed, 133 insertions(+), 134 deletions(-)
- delete mode 100644 pkgs/applications/audio/CHOWTapeModel/default.nix
- create mode 100644 pkgs/by-name/ch/chow-tape-model/package.nix
+ .../audio/ChowCentaur/default.nix             | 53 -------------------
+ .../audio/chow-centaur/default.nix            | 53 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 55 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/applications/audio/ChowCentaur/default.nix
+ create mode 100644 pkgs/applications/audio/chow-centaur/default.nix
 
-diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
+diff --git a/pkgs/applications/audio/ChowCentaur/default.nix b/pkgs/applications/audio/ChowCentaur/default.nix
 deleted file mode 100644
-index 29c1b82d9d0e..000000000000
---- a/pkgs/applications/audio/CHOWTapeModel/default.nix
+index 80f5768dc157..000000000000
+--- a/pkgs/applications/audio/ChowCentaur/default.nix
 +++ /dev/null
-@@ -1,132 +0,0 @@
--{ alsa-lib
--, at-spi2-core
--, cmake
--, curl
--, dbus
--, libepoxy
--, fetchFromGitHub
--, freeglut
--, freetype
--, gtk3
--, lib
--, libGL
--, libXcursor
--, libXdmcp
--, libXext
--, libXinerama
--, libXrandr
--, libXtst
--, libdatrie
--, libjack2
--, libpsl
--, libselinux
--, libsepol
--, libsysprof-capture
--, libthai
--, libuuid
--, libxkbcommon
--, lv2
--, pcre
--, pcre2
--, pkg-config
--, python3
--, sqlite
--, gcc11Stdenv
--, webkitgtk
--}:
--let
--  # JUCE version in submodules is incompatible with GCC12
--  # See here: https://forum.juce.com/t/build-fails-on-fedora-wrong-c-version/50902/2
--  stdenv = gcc11Stdenv;
--in
+@@ -1,53 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, cairo, libxkbcommon
+-, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
+-, alsa-lib, libjack2, lv2, gcc-unwrapped }:
+-
 -stdenv.mkDerivation rec {
--  pname = "CHOWTapeModel";
--  version = "2.11.4";
+-  pname = "ChowCentaur";
+-  version = "1.4.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "jatinchowdhury18";
--    repo = "AnalogTapeModel";
+-    repo = "KlonCentaur";
 -    rev = "v${version}";
--    sha256 = "sha256-WriHi68Y6hAsrwE+74JtVlAKUR9lfTczj6UK9h2FOGM=";
+-    sha256 = "0mrzlf4a6f25xd7z9xanpyq7ybb4al01dzpjsgi0jkmlmadyhc4h";
 -    fetchSubmodules = true;
 -  };
 -
--  nativeBuildInputs = [ pkg-config cmake ];
--
+-  nativeBuildInputs = [ cmake pkg-config ];
 -  buildInputs = [
--    alsa-lib
--    at-spi2-core
--    curl
--    dbus
--    libepoxy
--    freeglut
--    freetype
--    gtk3
--    libGL
--    libXcursor
--    libXdmcp
--    libXext
--    libXinerama
--    libXrandr
--    libXtst
--    libdatrie
--    libjack2
--    libpsl
--    libselinux
--    libsepol
--    libsysprof-capture
--    libthai
--    libuuid
+-    cairo
 -    libxkbcommon
+-    xcbutilcursor
+-    xcbutilkeysyms
+-    xcbutil
+-    libXrandr
+-    libXinerama
+-    libXcursor
+-    alsa-lib
+-    libjack2
 -    lv2
--    pcre
--    pcre2
--    python3
--    sqlite
--    webkitgtk
 -  ];
 -
--  # Link-time-optimization fails without these
 -  cmakeFlags = [
--    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
--    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
--    "-DCMAKE_NM=${stdenv.cc.cc}/bin/gcc-nm"
+-    "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
+-    "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib"
+-    "-DCMAKE_NM=${gcc-unwrapped}/bin/gcc-nm"
 -  ];
--
--  cmakeBuildType = "Release";
--
--  postPatch = "cd Plugin";
 -
 -  installPhase = ''
--    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/lib/clap $out/bin $out/share/doc/CHOWTapeModel/
--    cd CHOWTapeModel_artefacts/${cmakeBuildType}
--    cp -r LV2/CHOWTapeModel.lv2 $out/lib/lv2
--    cp -r VST3/CHOWTapeModel.vst3 $out/lib/vst3
--    cp -r CLAP/CHOWTapeModel.clap $out/lib/clap
--    cp Standalone/CHOWTapeModel  $out/bin
--    cp ../../../../Manual/ChowTapeManual.pdf $out/share/doc/CHOWTapeModel/
+-    mkdir -p $out/lib/lv2 $out/lib/vst3
+-    cd ChowCentaur/ChowCentaur_artefacts/Release
+-    cp -r LV2/ChowCentaur.lv2 $out/lib/lv2
+-    cp -r VST3/ChowCentaur.vst3 $out/lib/vst3
 -  '';
 -
--  # JUCE dlopens these, make sure they are in rpath
--  # Otherwise, segfault will happen
--  NIX_LDFLAGS = (toString [
--    "-lX11"
--    "-lXext"
--    "-lXcursor"
--    "-lXinerama"
--    "-lXrandr"
--  ]);
--
 -  meta = with lib; {
--    homepage = "https://github.com/jatinchowdhury18/AnalogTapeModel";
 -    description =
--      "Physical modelling signal processing for analog tape recording. LV2, VST3, CLAP, and standalone";
--    license = with licenses; [ gpl3Only ];
+-      "Digital emulation of the Klon Centaur guitar pedal using RNNs, Wave Digital Filters, and more";
+-    homepage = "https://github.com/jatinchowdhury18/KlonCentaur";
+-    license = licenses.bsd3;
+-    platforms = [ "x86_64-linux" ];
 -    maintainers = with maintainers; [ magnetophon ];
--    platforms = platforms.linux;
--    # error: 'vvtanh' was not declared in this scope; did you mean 'tanh'?
--    # error: no matching function for call to 'juce::dsp::SIMDRegister<double>::SIMDRegister(xsimd::simd_batch_traits<xsimd::batch<double, 2> >::batch_bool_type)'
--    broken = stdenv.isAarch64; # since 2021-12-27 on hydra (update to 2.10): https://hydra.nixos.org/build/162558991
--    mainProgram = "CHOWTapeModel";
 -  };
 -}
-diff --git a/pkgs/by-name/ch/chow-tape-model/package.nix b/pkgs/by-name/ch/chow-tape-model/package.nix
+diff --git a/pkgs/applications/audio/chow-centaur/default.nix b/pkgs/applications/audio/chow-centaur/default.nix
 new file mode 100644
-index 000000000000..fd4762013e5d
+index 000000000000..481356cfe26c
 --- /dev/null
-+++ b/pkgs/by-name/ch/chow-tape-model/package.nix
-@@ -0,0 +1,132 @@
-+{ alsa-lib
-+, at-spi2-core
-+, cmake
-+, curl
-+, dbus
-+, libepoxy
-+, fetchFromGitHub
-+, freeglut
-+, freetype
-+, gtk3
-+, lib
-+, libGL
-+, libXcursor
-+, libXdmcp
-+, libXext
-+, libXinerama
-+, libXrandr
-+, libXtst
-+, libdatrie
-+, libjack2
-+, libpsl
-+, libselinux
-+, libsepol
-+, libsysprof-capture
-+, libthai
-+, libuuid
-+, libxkbcommon
-+, lv2
-+, pcre
-+, pcre2
-+, pkg-config
-+, python3
-+, sqlite
-+, gcc11Stdenv
-+, webkitgtk
-+}:
-+let
-+  # JUCE version in submodules is incompatible with GCC12
-+  # See here: https://forum.juce.com/t/build-fails-on-fedora-wrong-c-version/50902/2
-+  stdenv = gcc11Stdenv;
-+in
++++ b/pkgs/applications/audio/chow-centaur/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, cairo, libxkbcommon
++, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
++, alsa-lib, libjack2, lv2, gcc-unwrapped }:
++
 +stdenv.mkDerivation rec {
-+  pname = "chow-tape-model";
-+  version = "2.11.4";
++  pname = "chow-centaur";
++  version = "1.4.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "jatinchowdhury18";
-+    repo = "AnalogTapeModel";
++    repo = "KlonCentaur";
 +    rev = "v${version}";
-+    sha256 = "sha256-WriHi68Y6hAsrwE+74JtVlAKUR9lfTczj6UK9h2FOGM=";
++    sha256 = "0mrzlf4a6f25xd7z9xanpyq7ybb4al01dzpjsgi0jkmlmadyhc4h";
 +    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [ pkg-config cmake ];
-+
++  nativeBuildInputs = [ cmake pkg-config ];
 +  buildInputs = [
-+    alsa-lib
-+    at-spi2-core
-+    curl
-+    dbus
-+    libepoxy
-+    freeglut
-+    freetype
-+    gtk3
-+    libGL
-+    libXcursor
-+    libXdmcp
-+    libXext
-+    libXinerama
-+    libXrandr
-+    libXtst
-+    libdatrie
-+    libjack2
-+    libpsl
-+    libselinux
-+    libsepol
-+    libsysprof-capture
-+    libthai
-+    libuuid
++    cairo
 +    libxkbcommon
++    xcbutilcursor
++    xcbutilkeysyms
++    xcbutil
++    libXrandr
++    libXinerama
++    libXcursor
++    alsa-lib
++    libjack2
 +    lv2
-+    pcre
-+    pcre2
-+    python3
-+    sqlite
-+    webkitgtk
 +  ];
 +
-+  # Link-time-optimization fails without these
 +  cmakeFlags = [
-+    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
-+    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
-+    "-DCMAKE_NM=${stdenv.cc.cc}/bin/gcc-nm"
++    "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
++    "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib"
++    "-DCMAKE_NM=${gcc-unwrapped}/bin/gcc-nm"
 +  ];
-+
-+  cmakeBuildType = "Release";
-+
-+  postPatch = "cd Plugin";
 +
 +  installPhase = ''
-+    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/lib/clap $out/bin $out/share/doc/CHOWTapeModel/
-+    cd CHOWTapeModel_artefacts/${cmakeBuildType}
-+    cp -r LV2/CHOWTapeModel.lv2 $out/lib/lv2
-+    cp -r VST3/CHOWTapeModel.vst3 $out/lib/vst3
-+    cp -r CLAP/CHOWTapeModel.clap $out/lib/clap
-+    cp Standalone/CHOWTapeModel  $out/bin
-+    cp ../../../../Manual/ChowTapeManual.pdf $out/share/doc/CHOWTapeModel/
++    mkdir -p $out/lib/lv2 $out/lib/vst3
++    cd ChowCentaur/ChowCentaur_artefacts/Release
++    cp -r LV2/ChowCentaur.lv2 $out/lib/lv2
++    cp -r VST3/ChowCentaur.vst3 $out/lib/vst3
 +  '';
 +
-+  # JUCE dlopens these, make sure they are in rpath
-+  # Otherwise, segfault will happen
-+  NIX_LDFLAGS = (toString [
-+    "-lX11"
-+    "-lXext"
-+    "-lXcursor"
-+    "-lXinerama"
-+    "-lXrandr"
-+  ]);
-+
 +  meta = with lib; {
-+    homepage = "https://github.com/jatinchowdhury18/AnalogTapeModel";
 +    description =
-+      "Physical modelling signal processing for analog tape recording. LV2, VST3, CLAP, and standalone";
-+    license = with licenses; [ gpl3Only ];
++      "Digital emulation of the Klon Centaur guitar pedal using RNNs, Wave Digital Filters, and more";
++    homepage = "https://github.com/jatinchowdhury18/KlonCentaur";
++    license = licenses.bsd3;
++    platforms = [ "x86_64-linux" ];
 +    maintainers = with maintainers; [ magnetophon ];
-+    platforms = platforms.linux;
-+    # error: 'vvtanh' was not declared in this scope; did you mean 'tanh'?
-+    # error: no matching function for call to 'juce::dsp::SIMDRegister<double>::SIMDRegister(xsimd::simd_batch_traits<xsimd::batch<double, 2> >::batch_bool_type)'
-+    broken = stdenv.isAarch64; # since 2021-12-27 on hydra (update to 2.10): https://hydra.nixos.org/build/162558991
-+    mainProgram = "CHOWTapeModel";
 +  };
 +}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 456587e1f475..837dc03f3749 100644
+index 837dc03f3749..fe64868c0326 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
 @@ -178,6 +178,7 @@ mapAliases ({
    chia-plotter = throw "chia-plotter has been removed. see https://github.com/NixOS/nixpkgs/pull/270254"; # Added 2023-11-30
    chkservice = throw "chkservice has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-01-08
    chocolateDoom = chocolate-doom; # Added 2023-05-01
-+  CHOWTapeModel = chow-tape-model; # Added 2024-06-12
++  ChowCentaur = chow-centaur; # Added 2024-06-12
+   CHOWTapeModel = chow-tape-model; # Added 2024-06-12
    chrome-gnome-shell = gnome-browser-connector; # Added 2022-07-27
    chromiumBeta = throw "'chromiumBeta' has been removed due to the lack of maintenance in nixpkgs. Consider using 'chromium' instead."; # Added 2023-10-18
-   chromiumDev = throw "'chromiumDev' has been removed due to the lack of maintenance in nixpkgs. Consider using 'chromium' instead."; # Added 2023-10-18
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3957c89dfa42..20f445cfd027 100644
+index 20f445cfd027..c3fc7a3439eb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29986,8 +29986,6 @@ with pkgs;
+@@ -29980,7 +29980,7 @@ with pkgs;
  
-   ChowPhaser  = callPackage ../applications/audio/ChowPhaser { };
+   cgif = callPackage ../tools/graphics/cgif { };
  
--  CHOWTapeModel = callPackage ../applications/audio/CHOWTapeModel { };
--
-   chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
+-  ChowCentaur  = callPackage ../applications/audio/ChowCentaur { };
++  ChowCentaur  = callPackage ../applications/audio/chow-centaur { };
  
-   chuck = callPackage ../applications/audio/chuck {
+   ChowKick  = callPackage ../applications/audio/ChowKick { };
+ 

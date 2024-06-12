@@ -1,19 +1,45 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron*: mark older versions as EOL
-Date: Wed, 12 Jun 2024 23:31:28 +0000
-Message-ID: <319252.c2164063621@nixpkgs.nixlore.dev>
-In-Reply-To: <319252@nixpkgs.nixlore.dev>
-References: <319252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magnetico: fix build
+Date: Wed, 12 Jun 2024 23:36:43 +0000
+Message-ID: <319416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319252#issuecomment-2164063621
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319416
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't we usually remove the EOL `electron-source` versions and mark the binary `electron_*-bin` version EOL? Not both?
-> 
-> See #295672 ([c45702d](https://github.com/NixOS/nixpkgs/commit/c45702dfc951818ae096aafc34b0eea990bc9a36) and [1f9c426](https://github.com/NixOS/nixpkgs/commit/1f9c426744ca908110a8ab392352c843ca07a7c3)).
+## Description of changes
 
-I opened #319415 for what I meant, including version conditional cleanups in both the underlying `chromium` derivation and `electron-source`.
+Fix build errors
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested via `magnetico.tests`
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319416
+base-commit: 1529afe87a9216697a0aff6aa600d98282978cb4

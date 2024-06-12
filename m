@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] altdns: init at unstable-2021-09-09
-Date: Fri, 26 Apr 2024 12:16:05 +0000
-Message-ID: <280967.merged.1714133765@nixpkgs.nixlore.dev>
-In-Reply-To: <280967@nixpkgs.nixlore.dev>
-References: <280967@nixpkgs.nixlore.dev>
+Subject: Re: Package request: VSCode JS Debug
+Date: Wed, 12 Jun 2024 19:15:14 +0000
+Message-ID: <281031.closed.1718219714@nixpkgs.nixlore.dev>
+In-Reply-To: <281031@nixpkgs.nixlore.dev>
+References: <281031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280967
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281031
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22a3b4334281adf89b94939465a3923ae8dd78cb.
+Closed.

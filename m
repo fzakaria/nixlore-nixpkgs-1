@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.opower: 0.4.7 -> 0.5.0
-Date: Wed, 12 Jun 2024 20:50:34 +0000
-Message-ID: <319125.merged.1718225434@nixpkgs.nixlore.dev>
-In-Reply-To: <319125@nixpkgs.nixlore.dev>
-References: <319125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk: set main.Version build flag
+Date: Wed, 12 Jun 2024 20:50:56 +0000
+Message-ID: <319124.r2114195372@nixpkgs.nixlore.dev>
+In-Reply-To: <319124@nixpkgs.nixlore.dev>
+References: <319124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319124#pullrequestreview-2114195372
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d33c7f0379b19d6385de38294ed6a15c38203c66.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

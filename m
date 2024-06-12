@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.openafs: Patch for Linux kernel 6.9, 6.10
-Date: Wed, 12 Jun 2024 18:52:23 +0000
-Message-ID: <317045.c2163699706@nixpkgs.nixlore.dev>
-In-Reply-To: <317045@nixpkgs.nixlore.dev>
-References: <317045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/less: set default lessopen preprocessor to null
+Date: Wed, 12 Jun 2024 20:10:51 +0000
+Message-ID: <316979.c2163816789@nixpkgs.nixlore.dev>
+In-Reply-To: <316979@nixpkgs.nixlore.dev>
+References: <316979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317045#issuecomment-2163699706
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316979#issuecomment-2163816789
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> this should also remove defaultText and set example, for consistency
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4081
+@eclairevoyant thanks for the review, this is now included in the PR

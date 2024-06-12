@@ -1,39 +1,37 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] gst_all_1.gst-plugins-ugly: 1.24.2 -> 1.24.3
-Date: Wed, 12 Jun 2024 07:26:35 +0000
-Message-ID: <319254.patch.dfa97a162cc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] gst_all_1.gst-libav: 1.24.2 -> 1.24.3
+Date: Wed, 12 Jun 2024 07:26:36 +0000
+Message-ID: <319254.patch.ec9bd6f5f8cd@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/dfa97a162cc342653de9e5552e531a0a789efd8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/ec9bd6f5f8cd24c6d4601c47aada36ef4c1ae830
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88114562716d367f52966bd932606ad30eb75788)
+(cherry picked from commit f46730494e67ede49798fbe2cb00e78f9134899e)
 ---
- pkgs/development/libraries/gstreamer/ugly/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/libav/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index 40b6e169c225..0b39bad01020 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -25,13 +25,13 @@
+diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
+index 35d0b461d9bc..872627009e21 100644
+--- a/pkgs/development/libraries/gstreamer/libav/default.nix
++++ b/pkgs/development/libraries/gstreamer/libav/default.nix
+@@ -18,11 +18,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-ugly";
+   pname = "gst-libav";
 -  version = "1.24.2";
 +  version = "1.24.3";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-RdqYvxBAyUcv1Z9icSgt4lo3IauFt4qq+BBJSVUPvvU=";
-+    hash = "sha256-TJUTQcTGSGMLb+EjTsET2B3S0khSm/K1R44K0HfIDtM=";
+-    hash = "sha256-lig4ZI4Uzop4Miqxb4TH2E2Gpte+u2V0rAXeqEp8fJs=";
++    hash = "sha256-2cWxUkaKRcH6g1FBBCIJCnGScHrXTS4aQ2f1JU4YjZE=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "dev" ];

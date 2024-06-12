@@ -1,17 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/less: set default lessopen preprocessor to null
-Date: Wed, 12 Jun 2024 20:10:51 +0000
-Message-ID: <316979.c2163816789@nixpkgs.nixlore.dev>
-In-Reply-To: <316979@nixpkgs.nixlore.dev>
-References: <316979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: update the network list as supported by lighthouse 4.6.0
+Date: Wed, 12 Jun 2024 20:27:57 +0000
+Message-ID: <316875.c2163842190@nixpkgs.nixlore.dev>
+In-Reply-To: <316875@nixpkgs.nixlore.dev>
+References: <316875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316979#issuecomment-2163816789
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316875#issuecomment-2163842190
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this should also remove defaultText and set example, for consistency
-
-@eclairevoyant thanks for the review, this is now included in the PR
+[LGTM](https://github.com/sigp/lighthouse/blob/v4.6.0/common/eth2_config/src/lib.rs#L277-L344).

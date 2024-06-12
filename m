@@ -1,162 +1,210 @@
 From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/40] Literate: rename to literate
-Date: Wed, 12 Jun 2024 04:43:03 +0000
-Message-ID: <319219.patch.9af88ac6bee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/40] MIDIVisualizer: rename to midivisualizer
+Date: Wed, 12 Jun 2024 04:43:04 +0000
+Message-ID: <319219.patch.2b402d1f4251@nixpkgs.nixlore.dev>
 In-Reply-To: <319219@nixpkgs.nixlore.dev>
 References: <319219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/9af88ac6bee290b511c7f29e80c90d77fb02495e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219/commits/2b402d1f425167ab980a5951f9f6f8766d8594b9
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/literate/dub-lock.json        |  3 ++
- pkgs/by-name/li/literate/package.nix          | 40 +++++++++++++++++++
- .../literate-programming/Literate/default.nix | 40 -------------------
- .../Literate/dub-lock.json                    |  3 --
+ .../audio/midi-visualizer/default.nix         | 75 -------------------
+ .../audio/midivisualizer/default.nix          | 75 +++++++++++++++++++
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 6 files changed, 44 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/li/literate/dub-lock.json
- create mode 100644 pkgs/by-name/li/literate/package.nix
- delete mode 100644 pkgs/development/tools/literate-programming/Literate/default.nix
- delete mode 100644 pkgs/development/tools/literate-programming/Literate/dub-lock.json
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 77 insertions(+), 76 deletions(-)
+ delete mode 100644 pkgs/applications/audio/midi-visualizer/default.nix
+ create mode 100644 pkgs/applications/audio/midivisualizer/default.nix
 
-diff --git a/pkgs/by-name/li/literate/dub-lock.json b/pkgs/by-name/li/literate/dub-lock.json
-new file mode 100644
-index 000000000000..18a1e415e562
---- /dev/null
-+++ b/pkgs/by-name/li/literate/dub-lock.json
-@@ -0,0 +1,3 @@
-+{
-+  "dependencies": {}
-+}
-diff --git a/pkgs/by-name/li/literate/package.nix b/pkgs/by-name/li/literate/package.nix
-new file mode 100644
-index 000000000000..29b177ec53a8
---- /dev/null
-+++ b/pkgs/by-name/li/literate/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildDubPackage,
-+  fetchFromGitHub,
-+}:
-+
-+buildDubPackage {
-+  pname = "literate";
-+  version = "unstable-2021-01-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "zyedidia";
-+    repo = "Literate";
-+    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
-+    hash = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
-+    fetchSubmodules = true;
-+  };
-+
-+  # as there aren't any non-local dub dependencies, this file just has any empty list
-+  dubLock = ./dub-lock.json;
-+
-+  # generate the actual .d source files defined in .lit files
-+  preBuild = ''
-+    make d-files
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 bin/lit -t $out/bin
-+    runHook preInstall
-+  '';
-+
-+  meta = {
-+    description = "Literate programming tool for any language";
-+    homepage = "https://zyedidia.github.io/literate/";
-+    license = lib.licenses.mit;
-+    mainProgram = "lit";
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+diff --git a/pkgs/applications/audio/midi-visualizer/default.nix b/pkgs/applications/audio/midi-visualizer/default.nix
 deleted file mode 100644
-index 0892d9f64485..000000000000
---- a/pkgs/development/tools/literate-programming/Literate/default.nix
+index a7a8843f46e6..000000000000
+--- a/pkgs/applications/audio/midi-visualizer/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  buildDubPackage,
--  fetchFromGitHub,
+@@ -1,75 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, libX11
+-, glfw
+-, makeWrapper
+-, libXrandr
+-, libXinerama
+-, libXcursor
+-, gtk3
+-, ffmpeg-full
+-, AppKit
+-, Carbon
+-, Cocoa
+-, CoreAudio
+-, CoreMIDI
+-, CoreServices
+-, Kernel
 -}:
 -
--buildDubPackage {
--  pname = "Literate";
--  version = "unstable-2021-01-22";
+-stdenv.mkDerivation rec {
+-  pname = "MIDIVisualizer";
+-  version = "7.0";
 -
 -  src = fetchFromGitHub {
--    owner = "zyedidia";
--    repo = "Literate";
--    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
--    hash = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
--    fetchSubmodules = true;
+-    owner = "kosua20";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-wfPSPH+E9cErVvfJZqHttFtjiUYJopM/u6w6NpRHifE=";
 -  };
 -
--  # as there aren't any non-local dub dependencies, this file just has any empty list
--  dubLock = ./dub-lock.json;
+-  nativeBuildInputs = [ cmake pkg-config makeWrapper];
 -
--  # generate the actual .d source files defined in .lit files
--  preBuild = ''
--    make d-files
+-  buildInputs = [
+-    glfw
+-    ffmpeg-full
+-  ] ++ lib.optionals stdenv.isLinux [
+-    libX11
+-    libXrandr
+-    libXinerama
+-    libXcursor
+-    gtk3
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    AppKit
+-    Carbon
+-    Cocoa
+-    CoreAudio
+-    CoreMIDI
+-    CoreServices
+-    Kernel
+-  ];
+-
+-  installPhase = if stdenv.isDarwin then ''
+-    mkdir -p $out/Applications $out/bin
+-    cp -r MIDIVisualizer.app $out/Applications/
+-    ln -s ../Applications/MIDIVisualizer.app/Contents/MacOS/MIDIVisualizer $out/bin/
+-  '' else ''
+-    mkdir -p $out/bin
+-    cp MIDIVisualizer $out/bin
+-
+-    wrapProgram $out/bin/MIDIVisualizer \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS"
 -  '';
 -
--  installPhase = ''
--    runHook preInstall
--    install -Dm755 bin/lit -t $out/bin
--    runHook preInstall
--  '';
--
--  meta = {
--    description = "Literate programming tool for any language";
--    homepage = "https://zyedidia.github.io/literate/";
--    license = lib.licenses.mit;
--    mainProgram = "lit";
--    platforms = lib.platforms.unix;
+-  meta = with lib; {
+-    description = "Small MIDI visualizer tool, using OpenGL";
+-    mainProgram = "MIDIVisualizer";
+-    homepage = "https://github.com/kosua20/MIDIVisualizer";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.ericdallo ];
 -  };
 -}
-diff --git a/pkgs/development/tools/literate-programming/Literate/dub-lock.json b/pkgs/development/tools/literate-programming/Literate/dub-lock.json
-deleted file mode 100644
-index 18a1e415e562..000000000000
---- a/pkgs/development/tools/literate-programming/Literate/dub-lock.json
-+++ /dev/null
-@@ -1,3 +0,0 @@
--{
--  "dependencies": {}
--}
+diff --git a/pkgs/applications/audio/midivisualizer/default.nix b/pkgs/applications/audio/midivisualizer/default.nix
+new file mode 100644
+index 000000000000..f444ee58d35c
+--- /dev/null
++++ b/pkgs/applications/audio/midivisualizer/default.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, libX11
++, glfw
++, makeWrapper
++, libXrandr
++, libXinerama
++, libXcursor
++, gtk3
++, ffmpeg-full
++, AppKit
++, Carbon
++, Cocoa
++, CoreAudio
++, CoreMIDI
++, CoreServices
++, Kernel
++}:
++
++stdenv.mkDerivation rec {
++  pname = "midivisualizer";
++  version = "7.0";
++
++  src = fetchFromGitHub {
++    owner = "kosua20";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-wfPSPH+E9cErVvfJZqHttFtjiUYJopM/u6w6NpRHifE=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config makeWrapper];
++
++  buildInputs = [
++    glfw
++    ffmpeg-full
++  ] ++ lib.optionals stdenv.isLinux [
++    libX11
++    libXrandr
++    libXinerama
++    libXcursor
++    gtk3
++  ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    Carbon
++    Cocoa
++    CoreAudio
++    CoreMIDI
++    CoreServices
++    Kernel
++  ];
++
++  installPhase = if stdenv.isDarwin then ''
++    mkdir -p $out/Applications $out/bin
++    cp -r MIDIVisualizer.app $out/Applications/
++    ln -s ../Applications/MIDIVisualizer.app/Contents/MacOS/MIDIVisualizer $out/bin/
++  '' else ''
++    mkdir -p $out/bin
++    cp MIDIVisualizer $out/bin
++
++    wrapProgram $out/bin/MIDIVisualizer \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS"
++  '';
++
++  meta = with lib; {
++    description = "Small MIDI visualizer tool, using OpenGL";
++    mainProgram = "MIDIVisualizer";
++    homepage = "https://github.com/kosua20/MIDIVisualizer";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.ericdallo ];
++  };
++}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index af6d9fffc113..3b67651c2b73 100644
+index 3b67651c2b73..001d43150681 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -702,6 +702,7 @@ mapAliases ({
-   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   lispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-+  Literate = literate; # Added 2024-06-12
-   llama = walk; # Added 2023-01-23
- 
-   # Linux kernels
+@@ -835,6 +835,7 @@ mapAliases ({
+   meme = meme-image-generator; # Added 2021-04-21
+   mess = throw "'mess' has been renamed to/replaced by 'mame'"; # Converted to throw 2023-09-10
+   microsoft_gsl = microsoft-gsl; # Added 2023-05-26
++  MIDIVisualizer = midivisualizer; # Added 2024-06-12
+   migraphx = throw "'migraphx' has been replaced with 'rocmPackages.migraphx'"; # Added 2023-10-08
+   minishift = throw "'minishift' has been removed as it was discontinued upstream. Use 'crc' to setup a microshift cluster instead"; # Added 2023-12-30
+   miopen = throw "'miopen' has been replaced with 'rocmPackages.miopen'"; # Added 2023-10-08
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26e542916e5f..aafa6a3bdb54 100644
+index aafa6a3bdb54..4bb73184cd9e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18617,8 +18617,6 @@ with pkgs;
+@@ -23301,7 +23301,7 @@ with pkgs;
  
-   license-scanner = callPackage ../development/tools/license-scanner { };
+   micropython = callPackage ../development/interpreters/micropython { };
  
--  Literate = callPackage ../development/tools/literate-programming/Literate { };
--
-   md-tangle = callPackage ../development/tools/literate-programming/md-tangle { };
+-  MIDIVisualizer = darwin.apple_sdk_11_0.callPackage ../applications/audio/midi-visualizer {
++  midivisualizer = darwin.apple_sdk_11_0.callPackage ../applications/audio/midivisualizer {
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit Cocoa Carbon CoreAudio CoreMIDI CoreServices Kernel;
+   };
  
-   # NOTE: Override and set useIcon = false to use Awk instead of Icon.

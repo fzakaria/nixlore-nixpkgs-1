@@ -1,19 +1,15 @@
-From: "Johannes Jeising" <johannes.jeising@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sphinx-immaterial: init at 0.12.2
-Date: Wed, 12 Jun 2024 17:55:19 +0000
-Message-ID: <319350.patch.f45db8852809@nixpkgs.nixlore.dev>
-In-Reply-To: <319350@nixpkgs.nixlore.dev>
-References: <319350@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: nixpkgs manual should warn against editing `nodePackages`
+Date: Wed, 12 Jun 2024 17:57:31 +0000
+Message-ID: <319341.c2163613364@nixpkgs.nixlore.dev>
+In-Reply-To: <319341@nixpkgs.nixlore.dev>
+References: <319341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319350/commits/f45db8852809eb1deb8e2dc2783e6456263c3962
-X-GitHub-Login: jsqu4re
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319341#issuecomment-2163613364
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 41574 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f45db8852809eb1deb8e2dc2783e6456263c3962.patch
+We should probably just remove that section entirely, and keep contribution instructions in-repo...

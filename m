@@ -1,42 +1,48 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_060/100]_gtk3:_3.24.41_=E2=86=92_3.24.42?=
-Date: Wed, 12 Jun 2024 07:26:45 +0000
-Message-ID: <319254.patch.da01cf73e30f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_061/100]_pythonPackages.shiboken2:_mark_as_broken_on_Pyt?= =?utf-8?q?hon_=E2=89=A5_3.12_(#315035)?=
+Date: Wed, 12 Jun 2024 07:26:46 +0000
+Message-ID: <319254.patch.3e92301cb2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/da01cf73e30fa583806460be12adffc03c453423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/3e92301cb2f14c70c4f5464f20e19bdfeb9cbb58
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.41...3.24.42
-(cherry picked from commit 81736c5f250fd815a68f1bd999a7de4710884b85)
----
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+shiboken2 uses distutils, which was removed in Python 3.12.
+This is the case in the currently packaged shiboken2 5.15.11,
+as well as in the latest 5.x upstream release 5.15.12.
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index b2b156051bf8..5664332898e1 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -64,7 +64,7 @@ in
+We can't use the 6.x releases, as those are for shiboken6,
+not shiboken2.
+
+(cherry picked from commit 13baded6aeb86c12029544a55d0311a243bd2858)
+
+Co-authored-by: Raphael Borun Das Gupta <git@raphael.dasgupta.ch>
+---
+ pkgs/development/python-modules/shiboken2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
+index 5d313334ae3a..abf29ffaff97 100644
+--- a/pkgs/development/python-modules/shiboken2/default.nix
++++ b/pkgs/development/python-modules/shiboken2/default.nix
+@@ -7,6 +7,7 @@
+   qt5,
+   libxcrypt,
+   llvmPackages_15,
++  pythonAtLeast,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+3";
--  version = "3.24.41";
-+  version = "3.24.42";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
-   outputBin = "dev";
-@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version;
-   in fetchurl {
-     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "sha256-R9phSHrzCHqUvEkpb9AlygvAL5bvBsVW58iYi9ZRtvo=";
-+    sha256 = "sha256-UPifYVCS1N0Bu9dZcZ+L04Dl8Un2/XipRyXi3hEjd+I=";
+ stdenv.mkDerivation {
+@@ -58,6 +59,6 @@ stdenv.mkDerivation {
+     ];
+     homepage = "https://wiki.qt.io/Qt_for_Python";
+     maintainers = with maintainers; [ gebner ];
+-    broken = stdenv.isDarwin;
++    broken = stdenv.isDarwin || pythonAtLeast "3.12";
    };
- 
-   patches = [
+ }

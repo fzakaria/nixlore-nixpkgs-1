@@ -1,22 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
-Date: Wed, 12 Jun 2024 06:15:31 +0000
-Message-ID: <318552.rc1635870572@nixpkgs.nixlore.dev>
-In-Reply-To: <318552.rc1635655110@nixpkgs.nixlore.dev>
-References: <318552@nixpkgs.nixlore.dev> <318552.rc1635655110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.6.4, build from source
+Date: Wed, 12 Jun 2024 07:08:39 +0000
+Message-ID: <318525.rc1635928502@nixpkgs.nixlore.dev>
+In-Reply-To: <318525.patch.e7a879399b5f@nixpkgs.nixlore.dev>
+References: <318525@nixpkgs.nixlore.dev> <318525.patch.e7a879399b5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#discussion_r1635870572
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318525#discussion_r1635928502
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3674,6 +3674,8 @@ with pkgs;
->  
->    dpt-rp1-py = callPackage ../tools/misc/dpt-rp1-py { };
->  
-> +  doomsday-engine3 = callPackage ../by-name/do/doomsday-engine/3.x.nix { };
+> diff --git a/pkgs/by-name/cl/clash-verge/package.nix b/pkgs/by-name/cl/clash-verge/package.nix
+> @@ -1,66 +1,116 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+> +      --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+> +
+> +    # correct path for resources
+> +    substituteInPlace $cargoDepsCopy/tauri-utils-*/src/platform.rs \
+> +       --replace-fail "\"/usr" "\"$out"
 
-makes total sense
+```suggestion
+      --replace-fail "\"/usr" "\"$out"
+```

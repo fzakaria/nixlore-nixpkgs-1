@@ -1,15 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: 2.7.0.post2 -> 2.8.0
-Date: Wed, 12 Jun 2024 19:51:26 +0000
-Message-ID: <318155.merged.1718221886@nixpkgs.nixlore.dev>
-In-Reply-To: <318155@nixpkgs.nixlore.dev>
-References: <318155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tbump: init at 6.11.0
+Date: Wed, 12 Jun 2024 20:04:15 +0000
+Message-ID: <318548.r2114111462@nixpkgs.nixlore.dev>
+In-Reply-To: <318548@nixpkgs.nixlore.dev>
+References: <318548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318155
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318548#pullrequestreview-2114111462
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d0b1700fbb4bffea4ed4f30706113f6f17ce19a.
+Approved.
+
+LGTM! Congrats for your first PR... keep them coming!
+
+Welcome to the Nix family! Be careful, it's addictive :)
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

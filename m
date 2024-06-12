@@ -1,22 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: add overridden versions of ollama to `all-packages.nix`
-Date: Wed, 12 Jun 2024 12:51:18 +0000
-Message-ID: <319205.c2162933282@nixpkgs.nixlore.dev>
-In-Reply-To: <319205@nixpkgs.nixlore.dev>
-References: <319205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: 3.0.20 -> 3.0.21, add maintainer
+Date: Wed, 12 Jun 2024 12:53:12 +0000
+Message-ID: <319262.c2162937141@nixpkgs.nixlore.dev>
+In-Reply-To: <319262@nixpkgs.nixlore.dev>
+References: <319262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319205#issuecomment-2162933282
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319262#issuecomment-2162937141
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-nix build -f pkgs/top-level/release.nix release-checks
-#              ^^ nixpkgs jobset ^^     ^^ job name ^^
-```
-or with the old CLI
-```bash
-nix-build pkgs/top-level/release.nix -A release-checks
-```
+1. nix-update-script does not work?
+2. can't ryanbot catch this automatically? what's going on?

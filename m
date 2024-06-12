@@ -1,30 +1,38 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] rPackages.arcgisutils: fixed build
-Date: Wed, 12 Jun 2024 21:26:06 +0000
-Message-ID: <319388.patch.6209d8dc0aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] rPackages.ratioOfQsprays: fixed build
+Date: Wed, 12 Jun 2024 21:26:07 +0000
+Message-ID: <319388.patch.76e5860619b4@nixpkgs.nixlore.dev>
 In-Reply-To: <319388@nixpkgs.nixlore.dev>
 References: <319388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/6209d8dc0aeab22e3565c19a84cba58d9a2b43f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/76e5860619b467a4cd5cee8088c6119340ea31aa
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 80df4bbe8dd4..cade8f48a3ab 100644
+index 80df4bbe8dd4..d7965c7a1d12 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -461,6 +461,7 @@ let
-     string2path = [ pkgs.cargo ];
-     terra = with pkgs; [ gdal proj geos ];
-     tok = [ pkgs.cargo ];
-+    arcgisutils = with pkgs; [ cargo rustc ];
-     apcf = with pkgs; [ geos ];
-     SemiCompRisks = [ pkgs.gsl ];
-     showtext = with pkgs; [ zlib libpng icu freetype.dev ];
+@@ -544,6 +544,7 @@ let
+     ragg = [ pkgs.pkg-config ];
+     qqconf = [ pkgs.pkg-config ];
+     qspray = [ pkgs.pkg-config ];
++    ratioOfQsprays = [ pkgs.pkg-config ];
+     vapour = [ pkgs.pkg-config ];
+   };
+ 
+@@ -739,6 +740,7 @@ let
+     qqconf = [ pkgs.fftw.dev ];
+     spFW = [ pkgs.fftw.dev ];
+     qspray = with pkgs; [ gmp.dev mpfr.dev ];
++    ratioOfQsprays = with pkgs; [ gmp.dev mpfr.dev ];
+     vapour = with pkgs; [ proj.dev gdal ];
+     MedianaDesigner = [ pkgs.zlib.dev ];
+     ChemmineOB = [ pkgs.eigen ];

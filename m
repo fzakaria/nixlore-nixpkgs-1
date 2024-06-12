@@ -1,22 +1,26 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-06-03 -> 2024-06-11
-Date: Wed, 12 Jun 2024 21:22:14 +0000
-Message-ID: <319386.c2163924149@nixpkgs.nixlore.dev>
-In-Reply-To: <319386@nixpkgs.nixlore.dev>
-References: <319386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspellDicts.*: add licensing information ; aspellDicts.en-science: point sources and homepage to archive.org
+Date: Wed, 12 Jun 2024 21:24:18 +0000
+Message-ID: <319302.rc1637110874@nixpkgs.nixlore.dev>
+In-Reply-To: <319302.rc1636793862@nixpkgs.nixlore.dev>
+References: <319302@nixpkgs.nixlore.dev> <319302.rc1636793862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319386#issuecomment-2163924149
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319302#discussion_r1637110874
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
+> @@ -713,6 +788,12 @@ in rec {
+>      fullName = "Polish";
+>      filename = "aspell6";
+>      sha256 = "0kap4kh6bqbb22ypja1m5z3krc06vv4n0hakiiqmv20anzy42xq1";
+> +    meta.license = with lib.licenses; [
+> +      gpl2Only
+> +      lgpl21Only
+> +      mpl11
+> +      cc-by-10 # not exactly but close enough
 
-  4 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
+should be added to lib/license.nix in that case.

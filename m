@@ -1,18 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] open-webui: 0.3.2 -> 0.3.3
-Date: Wed, 12 Jun 2024 15:17:34 +0000
-Message-ID: <319304.c2163303980@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 15:18:46 +0000
+Message-ID: <319304.c2163306597@nixpkgs.nixlore.dev>
 In-Reply-To: <319304@nixpkgs.nixlore.dev>
 References: <319304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304#issuecomment-2163303980
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319304#issuecomment-2163306597
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are already there actually.
+> I'm not sure which packages propagate them
 
-Yes, it actually works fine for now. I'm not sure which packages propagate them, however, if they stop providing them, `open-webui` will be broken.
-I have seen many PRs like "add missing dependencies".
+I mean, they are in `open-webui` already :)
+
+- `extract_msg`: https://github.com/NixOS/nixpkgs/blob/7d13180fd17c2f2489742830b3a55fc765328e92/pkgs/by-name/op/open-webui/package.nix#L77
+- `pydub`: https://github.com/NixOS/nixpkgs/blob/7d13180fd17c2f2489742830b3a55fc765328e92/pkgs/by-name/op/open-webui/package.nix#L97

@@ -1,51 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] haskell.packages.ghcjs.exceptions: fix eval
-Date: Wed, 12 Jun 2024 07:26:17 +0000
-Message-ID: <319254.patch.17b4dfdb2ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] haskellPackages.chs-cabal: downgrade to 0.1.1.1 to fix build
+Date: Wed, 12 Jun 2024 07:26:18 +0000
+Message-ID: <319254.patch.d22955dd966f@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/17b4dfdb2ad76f3a945e5440f95986dee3410631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/d22955dd966fd3200d210d1ad2c35adb81b9ab04
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
-
-    $ nix build --no-link -f. haskell.packages.ghcjs.exceptions
-    error:
-           … in the left operand of the update (//) operator
-             at pkgs/development/haskell-modules/lib/compose.nix:40:7:
-               39|     mkDerivation = drv: (args.mkDerivation drv).override f;
-               40|   })) // {
-                 |       ^
-               41|     overrideScope = scope: overrideCabal f (drv.overrideScope scope);
-
-           error: attribute 'exceptions_0_10_7' missing
-           at pkgs/development/haskell-modules/configuration-ghcjs.nix:30:26:
-               29|   stm = doJailbreak self.stm_2_5_3_1;
-               30|   exceptions = dontCheck self.exceptions_0_10_7;
-                 |                          ^
-               31|
-           Did you mean exceptions_0_10_8?
-
-(cherry picked from commit b1f5c64b80ab3f28b29fdc54d50bceca0ff784df)
+(cherry picked from commit f909eba353bb45673f970d564ba6df60288d1466)
 ---
- pkgs/development/haskell-modules/configuration-ghcjs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-index f90f3094ab9e..c74fdb09232c 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-@@ -27,7 +27,7 @@ self: super:
-   # GHCJS does not ship with the same core packages as GHC.
-   # https://github.com/ghcjs/ghcjs/issues/676
-   stm = doJailbreak self.stm_2_5_3_1;
--  exceptions = dontCheck self.exceptions_0_10_7;
-+  exceptions = dontCheck self.exceptions_0_10_8;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index b5e948acb2cd..c59064f0ac8c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -764,7 +764,6 @@ broken-packages:
+   - ChristmasTree # failure in job https://hydra.nixos.org/build/233259648 at 2023-09-02
+   - chronograph # failure in job https://hydra.nixos.org/build/233232822 at 2023-09-02
+   - chr-parse # failure in job https://hydra.nixos.org/build/233243933 at 2023-09-02
+-  - chs-cabal # failure in job https://hydra.nixos.org/build/259964491 at 2024-05-19
+   - chunky # failure in job https://hydra.nixos.org/build/233216440 at 2023-09-02
+   - church # failure in job https://hydra.nixos.org/build/233223920 at 2023-09-02
+   - church-maybe # failure in job https://hydra.nixos.org/build/233258572 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 65ffeba0ae9c..d5be691e5969 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -35,6 +35,7 @@ default-package-overrides:
+   - extensions < 0.1.0.2 # Incompatible with Cabal < 3.12, the newest extensions version is only needed on ghc 9.10
+   # 2024-05-10: need to match hlegder from stackage
+   - hledger-ui < 1.33
++  - chs-cabal < 0.1.1.2 # Incompatible with Cabal < 3.12
  
- ## OTHER PACKAGES
  
+ extra-packages:

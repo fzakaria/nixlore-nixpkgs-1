@@ -1,55 +1,52 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] chromium: fix building M125 with ninja 1.12
-Date: Wed, 12 Jun 2024 14:04:32 +0000
-Message-ID: <319332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: fix building M125 with ninja 1.12
+Date: Wed, 12 Jun 2024 14:04:33 +0000
+Message-ID: <319332.patch.83b4a2178fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <319332@nixpkgs.nixlore.dev>
+References: <319332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319332/commits/83b4a2178fb79a24a27f53e72f28b11ba27f2835
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Solves the following build error:
 
 ~~~
-FAILED: obj/chrome/browser/devtools/devtools/devtools_window.o In file included from ../../chrome/browser/devtools/devtools_window.cc:32: ../../chrome/browser/file_select_helper.h:16:10: fatal error: 'components/enterprise/buildflags/buildflags.h' file not found
+FAILED: obj/chrome/browser/devtools/devtools/devtools_window.o
+In file included from ../../chrome/browser/devtools/devtools_window.cc:32:
+../../chrome/browser/file_select_helper.h:16:10: fatal error: 'components/enterprise/buildflags/buildflags.h' file not found
  16 | #include "components/enterprise/buildflags/buildflags.h"
     |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~
 
-Can be removed once `chromium` and `ungoogled-chromium` are both on `M126`, since the patch is from `M126`.
+Can be removed once chromium and ungoogled-chromium are both on M126,
+since the patch is from M126.
 
 https://issues.chromium.org/issues/336911498
 https://chromium-review.googlesource.com/c/chromium/src/+/5487538
-
-https://github.com/NixOS/nixpkgs/pull/316075#issuecomment-2156324180
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/319332
-base-commit: fddadbd2340aeff204b094f2c7a30205dff08389
+ pkgs/applications/networking/browsers/chromium/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index a7955b7e61f2..936d3bd75c5d 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -259,6 +259,14 @@ let
+       # We also need enable_widevine_cdm_component to be false. Unfortunately it isn't exposed as gn
+       # flag (declare_args) so we simply hardcode it to false.
+       ./patches/widevine-disable-auto-download-allow-bundle.patch
++    ] ++ lib.optionals (versionRange "125" "126") [
++      # Fix building M125 with ninja 1.12. Not needed for M126+.
++      # https://issues.chromium.org/issues/336911498
++      # https://chromium-review.googlesource.com/c/chromium/src/+/5487538
++      (githubPatch {
++        commit = "a976cb05b4024b7a6452d1541378d718cdfe33e6";
++        hash = "sha256-K2PSeJAvhGH2/Yp63/4mJ85NyqXqDDkMWY+ptrpgmOI=";
++      })
+     ] ++ [
+       # Required to fix the build with a more recent wayland-protocols version
+       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):

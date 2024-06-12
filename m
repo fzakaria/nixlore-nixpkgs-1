@@ -1,109 +1,43 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] texlivePackages: use proper multioutput derivations
-Date: Wed, 12 Jun 2024 07:27:00 +0000
-Message-ID: <319254.patch.637e8d887cd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] openjdk: 21+35 -> 21.0.3+9
+Date: Wed, 12 Jun 2024 07:27:01 +0000
+Message-ID: <319254.patch.29f0418eac69@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/637e8d887cd534bcedaac9ad043095b78cd8a596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/29f0418eac698a6f07542a2cb81728cc3dec0376
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TeX Live packages under `texlivePackages` are now left as simple
-multioutput derivations (without changes done in `passthru`). This
-should ensure that all outputs are copied in the binary caches.
-
-(cherry picked from commit 637c1c82bfb005a48d2a0e9defe2c93b95d8f71d)
+(cherry picked from commit cc817ea5d54f791649587115b1bbc69a998e9626)
 ---
- .../tex/texlive/build-texlive-package.nix     | 49 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 30 insertions(+), 21 deletions(-)
+ pkgs/development/compilers/openjdk/21.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index c5a55cf0f9c9..e289f9171c15 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -62,7 +62,7 @@ let
-     # TeX Live packages should not be installed directly into the user profile
-     outputsToInstall = [ ];
-     longDescription = ''
--      This package cannot be installed directly. Please use `texlive.withPackages`.
-+      This package cannot be installed or used directly. Please use `texlive.withPackages (ps: [ ps.${lib.strings.escapeNixIdentifier pname} ])`.
-     '';
-     # discourage nix-env from matching this package
-     priority = 10;
-@@ -152,7 +152,7 @@ let
- 
-   # fake derivation for resolving dependencies in the absence of a "tex" containers
-   fakeTeX = passthru
--    // { inherit meta; tlOutputName = "tex"; }
-+    // { inherit meta; tlOutputName = "tex"; inherit build; }
-     // outputDrvs;
- 
-   containers = rec {
-@@ -214,22 +214,31 @@ let
-           ln -s {"$texdoc"/doc,"$out"/share}/info
-         '') [ "out" ] // outputDrvs;
+diff --git a/pkgs/development/compilers/openjdk/21.nix b/pkgs/development/compilers/openjdk/21.nix
+index 623ac281acf7..160b3da4c8ee 100644
+--- a/pkgs/development/compilers/openjdk/21.nix
++++ b/pkgs/development/compilers/openjdk/21.nix
+@@ -14,8 +14,8 @@
+ let
+   version = {
+     feature = "21";
+-    interim = "";
+-    build = "35";
++    interim = ".0.3";
++    build = "9";
    };
--in
--if outputs == [ ] then removeAttrs fakeTeX [ "outputSpecified" ] else
--runCommand name
--  {
--    __structuredAttrs = true;
--    inherit meta outputDrvs outputs;
--    passthru = removeAttrs passthru [ "outputSpecified" ];
--
--    # force output name in case "out" is missing
--    nativeBuildInputs = lib.optional (! hasBinfiles)
--      (writeShellScript "force-output.sh" ''
-+
-+  # multioutput derivation to be exported under texlivePackages
-+  # to make Hydra build all containers
-+  build = runCommand name
-+    {
-+      __structuredAttrs = true;
-+      inherit meta outputDrvs;
-+      outputs = if outputs != [ ] then outputs else [ "out" ];
-+      passthru = removeAttrs passthru [ "outputSpecified" ] // { inherit build; };
-+
-+      # force output name in case "out" is missing
-+      preHook = lib.optionalString (!hasBinfiles && outputs != [ ]) ''
-         export out="''${${builtins.head outputs}-}"
--      '');
--  }
--  ''
--    for outputName in ''${!outputs[@]} ; do
--      ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
--    done
--  '' // outputDrvs
-+      '';
-+    }
-+    # each output is just a symlink to the corresponding container
-+    # if the container is missing (that is, outputs == [ ]), create a file, to prevent passing the package to .withPackages
-+    ''
-+      for outputName in ''${!outputs[@]} ; do
-+        if [[ -z ''${outputDrvs[$outputName]} ]] ; then
-+          ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
-+        else
-+          touch "''${outputs[$outputName]}"
-+        fi
-+      done
-+    '';
-+in
-+if outputs == [ ] then removeAttrs fakeTeX [ "outputSpecified" ] else build // outputDrvs
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd468f5be92f..4870872b27db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5278,7 +5278,7 @@ with pkgs;
-   # TeX Live; see https://nixos.org/nixpkgs/manual/#sec-language-texlive
-   texlive = callPackage ../tools/typesetting/tex/texlive { };
-   inherit (texlive.schemes) texliveBasic texliveBookPub texliveConTeXt texliveFull texliveGUST texliveInfraOnly texliveMedium texliveMinimal texliveSmall texliveTeTeX;
--  texlivePackages = recurseIntoAttrs (lib.filterAttrs (_: lib.isDerivation) texlive.pkgs);
-+  texlivePackages = recurseIntoAttrs (lib.mapAttrs (_: v: v.build) texlive.pkgs);
  
-   fop = callPackage ../tools/typesetting/fop { };
+   # when building a headless jdk, also bootstrap it with a headless jdk
+@@ -29,7 +29,7 @@ let
+       owner = "openjdk";
+       repo = "jdk${version.feature}u";
+       rev = "jdk-${version.feature}${version.interim}+${version.build}";
+-      hash = "sha256-fA8nRWBuTL87S8mwapmNfCPPQoI2aKHjbHJ6PDN3khs=";
++      hash = "sha256-zRN16lrc5gtDlTVIQJRRx103w/VbRkatCLeEc9AXWPE=";
+     };
  
+     nativeBuildInputs = [ pkg-config autoconf unzip ensureNewerSourcesForZipFilesHook ];

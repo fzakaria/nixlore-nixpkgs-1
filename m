@@ -1,93 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Hexadecimaaal" <Hexadecimaaal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coq:_8.19.1_=E2=86=92_8.19.2?=
-Date: Wed, 12 Jun 2024 02:41:52 +0000
-Message-ID: <318799.c2161995877@nixpkgs.nixlore.dev>
-In-Reply-To: <318799@nixpkgs.nixlore.dev>
-References: <318799@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop crashes on receiving screenshare
+Date: Wed, 12 Jun 2024 02:48:19 +0000
+Message-ID: <318973.c2162001486@nixpkgs.nixlore.dev>
+In-Reply-To: <318973@nixpkgs.nixlore.dev>
+References: <318973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318799#issuecomment-2161995877
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318973#issuecomment-2162001486
+X-GitHub-Login: Hexadecimaaal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Unable to reproduce on amdgpu, maybe driver specific?
 
-  43 packages failed to build:
+yeah, i'm on i915, my card is an 8086:a7a0 Intel Corporation Raptor Lake-P [Iris Xe Graphics] (rev 04). (thus the filename iris_dri.so i presume)
 
-- compcert (coqPackages.compcert)
-- compcert.doc (coqPackages.compcert.doc)
-- compcert.lib (coqPackages.compcert.lib)
-- compcert.man (coqPackages.compcert.man)
-- coqPackages.CoLoR
-- coqPackages.HoTT
-- coqPackages.ITree
-- coqPackages.QuickChick
-- coqPackages.VST
-- coqPackages.coq-elpi
-- coqPackages.coquelicot
-- coqPackages.corn
-- coqPackages.deriving
-- coqPackages.extructures
-- coqPackages.flocq
-- coqPackages.fourcolor
-- coqPackages.gappalib
-- coqPackages.hierarchy-builder
-- coqPackages.interval
-- coqPackages.math-classes
-- coqPackages.mathcomp
-- coqPackages.mathcomp-algebra
-- coqPackages.mathcomp-algebra-tactics
-- coqPackages.mathcomp-analysis
-- coqPackages.mathcomp-character
-- coqPackages.mathcomp-classical
-- coqPackages.mathcomp-field
-- coqPackages.mathcomp-fingroup
-- coqPackages.mathcomp-infotheo
-- coqPackages.mathcomp-real-closed
-- coqPackages.mathcomp-solvable
-- coqPackages.mathcomp-word
-- coqPackages.mathcomp-zify
-- coqPackages.metacoq
-- coqPackages.metacoq-erasure
-- coqPackages.metacoq-pcuic
-- coqPackages.metacoq-safechecker
-- coqPackages.metacoq-template-coq
-- coqPackages.multinomials
-- coqPackages.paco
-- coqPackages.vcfloat
-- coqPackages.zorns-lemma
-- framac
+now that i checked i'm still on telegram-desktop 5.0.1, will upgrade and try to reproduce again.
 
-  29 packages built:
+> Looks similar to https://github.com/telegramdesktop/tdesktop/issues/26089
 
-- coq (coqPackages.coq ,coq_8_19)
-- coqPackages.Cheerios
-- coqPackages.InfSeqExt
-- coqPackages.LibHyps
-- coqPackages.StructTact
-- coqPackages.aac-tactics
-- coqPackages.bignums
-- coqPackages.ceres
-- coqPackages.coq-ext-lib
-- coqPackages.coq-lsp
-- coqPackages.coq-record-update
-- coqPackages.coqide
-- coqPackages.coqprime
-- coqPackages.dpdgraph
-- coqPackages.equations
-- coqPackages.iris
-- coqPackages.iris-named-props
-- coqPackages.itauto
-- coqPackages.mathcomp-bigenough
-- coqPackages.mathcomp-finmap
-- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
-- coqPackages.paramcoq
-- coqPackages.parsec
-- coqPackages.reglang
-- coqPackages.serapi
-- coqPackages.simple-io
-- coqPackages.stdpp
-- coqPackages.vscoq-language-server
-- satallax
+yes, the stacktrace does look very similar. the issue references https://github.com/telegramdesktop/tdesktop/issues/25706 and in which the reason was put to be:
+
+> There was a change in Qt 6.4.1 making tdesktop GL code crash (https://github.com/qt/qtbase/commit/81252ea92ada20f97305278471c4fbb702213b9f), it's reverted in tdesktop's Qt patchset, but all third-party builds are affected. If you want crash-less experience, switch to one of the official builds.

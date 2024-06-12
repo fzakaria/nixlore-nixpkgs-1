@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencl-info: drop
-Date: Wed, 12 Jun 2024 12:08:07 +0000
-Message-ID: <316996.r2112829029@nixpkgs.nixlore.dev>
-In-Reply-To: <316996@nixpkgs.nixlore.dev>
-References: <316996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.openafs: Patch for Linux kernel 6.9, 6.10
+Date: Wed, 12 Jun 2024 18:52:23 +0000
+Message-ID: <317045.c2163699706@nixpkgs.nixlore.dev>
+In-Reply-To: <317045@nixpkgs.nixlore.dev>
+References: <317045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316996#pullrequestreview-2112829029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317045#issuecomment-2163699706
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add an aliases.nix entry
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4081

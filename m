@@ -1,44 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pipewire: 1.0.6 -> 1.0.7
-Date: Wed, 12 Jun 2024 07:26:00 +0000
-Message-ID: <319254.patch.32f795fd1954@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Merge pull request #314363 from NixOS/backport-314249-to-staging-24.05
+Date: Wed, 12 Jun 2024 07:26:01 +0000
+Message-ID: <319254.patch.c5a340240a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/32f795fd19541848743328a1f9dd09242898026b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/c5a340240a8aa5a894f16d7ab8442fc320473613
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.0.6...1.0.7
-
-Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.0.7
-(cherry picked from commit 0a35ee2d584673a80ee87b3561d908629037e799)
----
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 2c2442547ebb..c3532d93683d 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -75,7 +75,7 @@ assert ldacbtSupport -> bluezSupport;
- 
- stdenv.mkDerivation(finalAttrs: {
-   pname = "pipewire";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   outputs = [
-     "out"
-@@ -91,7 +91,7 @@ stdenv.mkDerivation(finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = finalAttrs.version;
--    sha256 = "sha256-JrKSsYCMNRHHh92Sn/03Bq2gPaXNYTqmwaLXkE0axdA=";
-+    sha256 = "sha256-YzI+hkX1ZdeTfxuKaw5P9OYPtkWtUg9cNo32wLCgjNU=";
-   };
- 
-   patches = [
+[nixlore: commit c5a340240a8aa5a894f16d7ab8442fc320473613 is a merge and has no patch of its own.]

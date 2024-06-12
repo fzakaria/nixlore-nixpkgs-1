@@ -1,19 +1,19 @@
-From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: where_is_my_sddm theme not being used despite being set.
-Date: Wed, 12 Jun 2024 02:26:40 +0000
-Message-ID: <319181.c2161983960@nixpkgs.nixlore.dev>
-In-Reply-To: <319181@nixpkgs.nixlore.dev>
-References: <319181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 2.4.0 -> 2.5.0
+Date: Wed, 12 Jun 2024 02:26:59 +0000
+Message-ID: <319203.c2161984219@nixpkgs.nixlore.dev>
+In-Reply-To: <319203@nixpkgs.nixlore.dev>
+References: <319203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319181#issuecomment-2161983960
-X-GitHub-Login: ElrohirGT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319203#issuecomment-2161984219
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right! This made the theme appear!
+Result of `nixpkgs-review pr 319203` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The only problem I have now is I can't login when using the new theme, it appears like I'm writing the password incorrectly but I'm not I swear.
+  1 package built:
 
-How can i diagnose what the error is?
+- nom

@@ -1,69 +1,15 @@
-From: "Gerd Flaig" <gefla@pond.sub.org>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Annotate substituteStream deprecation warning
-Date: Wed, 12 Jun 2024 07:27:09 +0000
-Message-ID: <319254.patch.59a39f68c1ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge pull request #316914 from NixOS/backport-314553-to-staging-24.05
+Date: Wed, 12 Jun 2024 07:27:10 +0000
+Message-ID: <319254.patch.f95512bdc06b@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/59a39f68c1eae14e58ecd135288579bdd41be02e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/f95512bdc06b608b75b9f05ae1e9e46ac1814780
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the derivation name to the warning to make debugging easier.
-
-(cherry picked from commit 1949b0d16bbab48228392c590457069693edadee)
----
- pkgs/stdenv/generic/setup.sh | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 45c73d7709c6..d7521b1ad5da 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -830,7 +830,7 @@ substituteStream() {
-                 # deprecated 2023-11-22
-                 # this will either get removed, or switch to the behaviour of --replace-fail in the future
-                 if ! "$_substituteStream_has_warned_replace_deprecation"; then
--                    echo "substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. ($description)" >&2
-+                    echo "substituteStream() in derivation $name: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. ($description)" >&2
-                     _substituteStream_has_warned_replace_deprecation=true
-                 fi
-                 replace_mode='--replace-warn'
-@@ -845,9 +845,9 @@ substituteStream() {
-                 if [ "$pattern" != "$replacement" ]; then
-                     if [ "${!var}" == "$savedvar" ]; then
-                         if [ "$replace_mode" == --replace-warn ]; then
--                            printf "substituteStream(): WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-+                            printf "substituteStream() in derivation $name: WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                         elif [ "$replace_mode" == --replace-fail ]; then
--                            printf "substituteStream(): ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-+                            printf "substituteStream() in derivation $name: ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                             return 1
-                         fi
-                     fi
-@@ -859,11 +859,11 @@ substituteStream() {
-                 shift 2
-                 # check if the used nix attribute name is a valid bash name
-                 if ! [[ "$varName" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
--                    echo "substituteStream(): ERROR: substitution variables must be valid Bash names, \"$varName\" isn't." >&2
-+                    echo "substituteStream() in derivation $name: ERROR: substitution variables must be valid Bash names, \"$varName\" isn't." >&2
-                     return 1
-                 fi
-                 if [ -z ${!varName+x} ]; then
--                    echo "substituteStream(): ERROR: variable \$$varName is unset" >&2
-+                    echo "substituteStream() in derivation $name: ERROR: variable \$$varName is unset" >&2
-                     return 1
-                 fi
-                 pattern="@$varName@"
-@@ -879,7 +879,7 @@ substituteStream() {
-                 ;;
- 
-             *)
--                echo "substituteStream(): ERROR: Invalid command line argument: $1" >&2
-+                echo "substituteStream() in derivation $name: ERROR: Invalid command line argument: $1" >&2
-                 return 1
-                 ;;
-         esac
+[nixlore: commit f95512bdc06b608b75b9f05ae1e9e46ac1814780 is a merge and has no patch of its own.]

@@ -1,25 +1,43 @@
-From: "Hexadecimaaal" <Hexadecimaaal@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop crashes on receiving screenshare
-Date: Wed, 12 Jun 2024 02:48:19 +0000
-Message-ID: <318973.c2162001486@nixpkgs.nixlore.dev>
-In-Reply-To: <318973@nixpkgs.nixlore.dev>
-References: <318973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] duckdb: add maintainer; fix: cross, cmake install dirs; remove update script
+Date: Wed, 12 Jun 2024 03:08:42 +0000
+Message-ID: <319030.c2162018476@nixpkgs.nixlore.dev>
+In-Reply-To: <319030@nixpkgs.nixlore.dev>
+References: <319030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318973#issuecomment-2162001486
-X-GitHub-Login: Hexadecimaaal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319030#issuecomment-2162018476
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unable to reproduce on amdgpu, maybe driver specific?
+@siraben can you share the build errors? it seems like duckdb is failing for you on linux but the build failure is not reproducible on the ofborg builds nor my 2 local machines. i assume the freebsd cross failure you reported is due to the same reason your linux builds are failing.
 
-yeah, i'm on i915, my card is an 8086:a7a0 Intel Corporation Raptor Lake-P [Iris Xe Graphics] (rev 04). (thus the filename iris_dri.so i presume)
+Result of `nixpkgs-review pr 319030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-now that i checked i'm still on telegram-desktop 5.0.1, will upgrade and try to reproduce again.
+  23 packages built:
 
-> Looks similar to https://github.com/telegramdesktop/tdesktop/issues/26089
-
-yes, the stacktrace does look very similar. the issue references https://github.com/telegramdesktop/tdesktop/issues/25706 and in which the reason was put to be:
-
-> There was a change in Qt 6.4.1 making tdesktop GL code crash (https://github.com/qt/qtbase/commit/81252ea92ada20f97305278471c4fbb702213b9f), it's reverted in tdesktop's Qt patchset, but all third-party builds are affected. If you want crash-less experience, switch to one of the official builds.
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- mycli
+- mycli.dist
+- open-webui
+- open-webui.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- python312Packages.duckdb
+- python312Packages.duckdb.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- sbclPackages.duckdb
+- vimPlugins.nvim-dbee

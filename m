@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.7.2 -> 1.7.3
-Date: Wed, 12 Jun 2024 01:13:39 +0000
-Message-ID: <319187.patch.882faa698920@nixpkgs.nixlore.dev>
-In-Reply-To: <319187@nixpkgs.nixlore.dev>
-References: <319187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.181.0 -> 0.182.0
+Date: Wed, 12 Jun 2024 01:25:52 +0000
+Message-ID: <319162.c2161886686@nixpkgs.nixlore.dev>
+In-Reply-To: <319162@nixpkgs.nixlore.dev>
+References: <319162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319187/commits/882faa69892023c54b901ae92a82598572f0b7c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319162#issuecomment-2161886686
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/clusterctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
-index 6026cf02905b..4cdb78db4fd7 100644
---- a/pkgs/applications/networking/cluster/clusterctl/default.nix
-+++ b/pkgs/applications/networking/cluster/clusterctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-ZZkDc5INjUoNc9zcwbOa9WRIkkLr9bm3mohsSe3tKI4=";
-+    hash = "sha256-CqUAySELc9jMQD6+BCgnvajEDv8FjU4Ita7v0EFrPug=";
-   };
- 
-   vendorHash = "sha256-ALRnccGjPGuAITtuz79Cao95NhvSczAzspSMXytlw+A=";
+@NixOS/nixpkgs-merge-bot merge

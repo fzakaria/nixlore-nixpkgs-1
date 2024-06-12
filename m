@@ -1,80 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] linux-rt_6_6: 6.6.31-rt31 -> 6.6.32-rt32
-Date: Wed, 12 Jun 2024 16:19:43 +0000
-Message-ID: <319345.patch.c1a75a9c3e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] linux_latest-libre: 19569 -> 19575
+Date: Wed, 12 Jun 2024 16:19:44 +0000
+Message-ID: <319345.patch.ecaab279a1ca@nixpkgs.nixlore.dev>
 In-Reply-To: <319345@nixpkgs.nixlore.dev>
 References: <319345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319345/commits/c1a75a9c3e35cc178052c5560874f9a1d5ed2d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319345/commits/ecaab279a1ca9a9608cc0ba5cf8bd0f6e448ad67
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e192371fb05ff4f9ed9729610d1b01f581ef03f4)
+(cherry picked from commit a21294b60b45847b27b227e5d5876e71e3a00d72)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-index 5c185e9a2d72..f7f21a71263b 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "6.1.91-rt31"; # updated by ./update-rt.sh
-+  version = "6.1.92-rt32"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "1v2d5syxwwqlhvjzxk003qz9sr18r0n8dgg976vbi492r9iww2l8";
-+    sha256 = "1j9n8gk76nn4gw42iba5zgghr360gb9n1mslr5dyv76wpwkz86ch";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1p8i0rv4vzm1h50g08mm7a5zbxyaibqs2894nwvalhb4dfj1vas7";
-+      sha256 = "00qa6l4jvkdny276jnwnra5dkagnp3qr43amf2mpqx3kdfw28g1q";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index fa3fe59c134b..2f035b259b60 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "6.6.31-rt31"; # updated by ./update-rt.sh
-+  version = "6.6.32-rt32"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "080wwrc231fbf43hvvygddmdxdspyw23jc5vnd6fr5ccdybgzv6n";
-+    sha256 = "1qbc8dqmk2xs1cz968rysw5xvhq3lj8g0pxp48fr2qbzy3m29a5a";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0pj4j420ac9khw7wk6k3bcgdvcmi7p3lwycaa896q2fscz47zf01";
-+      sha256 = "0hv2z6d2gw7hqfzw6dgrzxlirk4yifcxbmx71hxlvd9l2vgp72q5";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 3ee93bb04e06..4bb2ebda3d02 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19569";
+-    sha256 = "0nm3vzzfwx3g8scgwyszjbf7sa08kwd1xyq4v1m5py63pma7p80r";
++    rev = "19575";
++    sha256 = "1f826x8a6nmqcjcplg5x4rcqkr3p886abxhyqir8a102ymnh7wkw";
+   }
+ , ...
+ }:

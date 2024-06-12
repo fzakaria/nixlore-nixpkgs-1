@@ -1,36 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.stdcompat:_disable_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.2?=
-Date: Wed, 12 Jun 2024 04:22:58 +0000
-Message-ID: <319215.patch.c052640d3e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.torch: mark as broken
+Date: Wed, 12 Jun 2024 04:22:59 +0000
+Message-ID: <319215.patch.f2f69e42d213@nixpkgs.nixlore.dev>
 In-Reply-To: <319215@nixpkgs.nixlore.dev>
 References: <319215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319215/commits/c052640d3e49735de58844712492dba53f2398ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319215/commits/f2f69e42d213fc3f02a5e2427f89cdbfe4011ee1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4cfa6a587963d8b7c402e488f432e48c9bcec76b)
+(cherry picked from commit 70259624fb9acb93d4baaf7339c2e65f1e5a6818)
 ---
- pkgs/development/ocaml-modules/stdcompat/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/ocaml-modules/torch/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
-index 33e93967e192..23eeca421f5e 100644
---- a/pkgs/development/ocaml-modules/stdcompat/default.nix
-+++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
-@@ -1,8 +1,12 @@
- { buildDunePackage
-+, ocaml
- , lib
- , fetchurl
- }:
- 
-+lib.throwIf (lib.versionAtLeast ocaml.version "5.2")
-+  "stdcompat is not available for OCaml ${ocaml.version}"
-+
- buildDunePackage rec {
-   pname = "stdcompat";
-   version = "19";
+diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
+index 5acef0f2a72c..f24a4fe96819 100644
+--- a/pkgs/development/ocaml-modules/torch/default.nix
++++ b/pkgs/development/ocaml-modules/torch/default.nix
+@@ -64,5 +64,6 @@ buildDunePackage rec {
+     description = "Ocaml bindings to Pytorch";
+     maintainers = [ maintainers.bcdarwin ];
+     license = licenses.asl20;
++    broken = true; # Not compatible with libtorch ≥ 2.3.0
+   };
+ }

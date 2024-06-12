@@ -1,49 +1,47 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "James Atkins" <james@jamesatkins.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river: add flag for debug build
-Date: Wed, 12 Jun 2024 22:32:33 +0000
-Message-ID: <319404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river: add flag for debug build
+Date: Wed, 12 Jun 2024 22:32:34 +0000
+Message-ID: <319404.patch.620818fd47b0@nixpkgs.nixlore.dev>
+In-Reply-To: <319404@nixpkgs.nixlore.dev>
+References: <319404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319404/commits/620818fd47b02cd664ea263c515e19e8e8c23106
 X-GitHub-Login: james-atkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I was reporting a bug and needed to create a [debug build of river](https://codeberg.org/river/river/issues/new?template=.gitea%2fissue_template%2fbug.yml) without symbols stripped. This PR adds a `withDebugBuild` flag that can be overridden to easily do this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add withDebugBuild flag that creates a debug build of river and does not
+strip symbols.
 ---
+ pkgs/by-name/ri/river/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319404
-base-commit: 7950c8d688ebb5c751a1314ca723df2a8e3ca536
+diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+index 886ec6a18d08..af6b978cf940 100644
+--- a/pkgs/by-name/ri/river/package.nix
++++ b/pkgs/by-name/ri/river/package.nix
+@@ -18,6 +18,7 @@
+ , zig_0_12
+ , withManpages ? true
+ , xwaylandSupport ? true
++, withDebugBuild ? false
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -57,11 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ lib.optional xwaylandSupport libX11;
+ 
+   dontConfigure = true;
++  dontStrip = withDebugBuild;
+ 
+-  zigBuildFlags = [
++  zigBuildFlags = with lib; [
+     "--system"
+     "${finalAttrs.deps}"
+-  ] ++ lib.optional withManpages "-Dman-pages" ++ lib.optional xwaylandSupport "-Dxwayland";
++  ] ++ optional withManpages "-Dman-pages" ++ optional xwaylandSupport "-Dxwayland" ++ optional withDebugBuild "-Doptimize=Debug";
+ 
+   postInstall = ''
+     install contrib/river.desktop -Dt $out/share/wayland-sessions

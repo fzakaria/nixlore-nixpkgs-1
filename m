@@ -1,19 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nextcloud: add objectstore test, refactor testing structure
-Date: Wed, 12 Jun 2024 09:01:12 +0000
-Message-ID: <319048.c2162486612@nixpkgs.nixlore.dev>
-In-Reply-To: <319048@nixpkgs.nixlore.dev>
-References: <319048@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc on staging
+Date: Wed, 12 Jun 2024 09:02:12 +0000
+Message-ID: <318674.c2162488860@nixpkgs.nixlore.dev>
+In-Reply-To: <318674@nixpkgs.nixlore.dev>
+References: <318674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319048#issuecomment-2162486612
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2162488860
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I first tried to review this commit by commit which turned out to be not the best way.
+> That's weird, because `cc-wrapper` is _full_ of things that assume a single specific target platform, which is why I decided we could get away with `hardeningUnsupportedFlagsByTargetPlatform` operating at the `meta` level instead of having to sniff target platform at compiler invocation time (please god no). So really, I'm amazed it works at all.
 
-Sorry, my assumption is still somehow that people are reviewing the full diff by default (i.e. unless stated otherwise in the PR's description). Added a note for other reviewers.
-
-There are distinct changes though so I don't think squashing makes much sense here.
+Most of them are just irrelevant for weird targets like bpf or wasm32-unknown-unknown, and get ignored.  It's only recently that Clang has started producing errors rather than either warning or ignoring them.  I think it's a good experience if we're able to support at least those targets, because it's not like there's a bpf stdenv.

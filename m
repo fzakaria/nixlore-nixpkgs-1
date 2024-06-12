@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] Linux kernel updates 2024-06-12
-Date: Wed, 12 Jun 2024 16:13:21 +0000
-Message-ID: <319343.merged.1718208801@nixpkgs.nixlore.dev>
-In-Reply-To: <319343@nixpkgs.nixlore.dev>
-References: <319343@nixpkgs.nixlore.dev>
+Subject: Re: Multiple libXNVCtrl in system after update
+Date: Wed, 12 Jun 2024 16:16:32 +0000
+Message-ID: <319167.c2163438656@nixpkgs.nixlore.dev>
+In-Reply-To: <319167@nixpkgs.nixlore.dev>
+References: <319167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319343
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319167#issuecomment-2163438656
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as cc54fb41d13736e92229c21627ea4f22199fee6b.
+@VeilSilence thanks for noticing!
+
+The impure deployment of the library via `hardware.opengl.extraPackages` was a compromise, and so, to an extent, is the new approach. Multiple versions of the library sneaking into the closure is a possible side-effect, maybe we could polish this further. Could you post the outputs of `nix why-depends /run/current-system /nix/store/.../libXNVCTRL-...so` for each version of the library? You can also use `nixpkgs#nix-tree` for the purpose

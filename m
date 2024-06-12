@@ -1,17 +1,15 @@
 From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redocly: 1.12.0 -> 1.14.0
-Date: Wed, 12 Jun 2024 21:46:17 +0000
-Message-ID: <318431.r2114282568@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 21:46:24 +0000
+Message-ID: <318431.c2163956517@nixpkgs.nixlore.dev>
 In-Reply-To: <318431@nixpkgs.nixlore.dev>
 References: <318431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318431#pullrequestreview-2114282568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318431#issuecomment-2163956517
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: szlend <szlend@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

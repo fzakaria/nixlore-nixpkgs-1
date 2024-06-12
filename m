@@ -1,31 +1,30 @@
-From: "Bruno Rodrigues" <b-rodrigues@linux.fritz.box>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] rPackages.quarto: use replace-fail instead of replace and update pattern
-Date: Wed, 12 Jun 2024 21:26:04 +0000
-Message-ID: <319388.patch.e555b9f29781@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] rPackages.RNifti: fixed build
+Date: Wed, 12 Jun 2024 21:26:05 +0000
+Message-ID: <319388.patch.408d80432dee@nixpkgs.nixlore.dev>
 In-Reply-To: <319388@nixpkgs.nixlore.dev>
 References: <319388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/e555b9f29781adb5cf706aac3272c02f34a638a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/408d80432dee15b26a60aa02f3f69e33d24b1499
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 80df4bbe8dd4..01c39be2812a 100644
+index 80df4bbe8dd4..29069fedb361 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1303,7 +1303,7 @@ let
-       propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.quarto ];
-       postPatch = ''
-         substituteInPlace "R/quarto.R" \
--          --replace "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = NA)" "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
-+          --replace-fail "Sys.getenv(\"QUARTO_PATH\", unset = NA_character_)" "Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
-       '';
-     });
- 
+@@ -364,6 +364,7 @@ let
+     hellorust = [ pkgs.cargo ];
+     h5vc = with pkgs; [ zlib.dev bzip2.dev xz.dev ];
+     yyjsonr = with pkgs; [ zlib.dev ];
++    RNifti = with pkgs; [ zlib.dev ];
+     highs = [ pkgs.which pkgs.cmake ];
+     rbedrock = [ pkgs.zlib.dev pkgs.which pkgs.cmake ];
+     HiCseg = [ pkgs.gsl ];

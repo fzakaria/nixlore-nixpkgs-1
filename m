@@ -1,75 +1,76 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] Revert "util-linux: try to fix parallel build failures"
-Date: Wed, 12 Jun 2024 07:25:57 +0000
-Message-ID: <319254.patch.859bea850606@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] Revert "util-linux: 2.39.3 -> 2.40.1"
+Date: Wed, 12 Jun 2024 07:25:58 +0000
+Message-ID: <319254.patch.bad5b872dc8c@nixpkgs.nixlore.dev>
 In-Reply-To: <319254@nixpkgs.nixlore.dev>
 References: <319254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/859bea8506069184ff7fc1a855236b7bc8b9fdb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319254/commits/bad5b872dc8c23236b40c0b0afe8d0a359711a7b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit cb8fa2b758f8b3f5b7dfacf46d877ef1635938ea.
+This reverts commit 57bdbabed57431940bafd22371c910c187213ea2.
 
 Too many issues with 2.40 for now — we're reverting to 2.39.
 
-(cherry picked from commit 7a870b7464dc985c34577340b7daf49c210074f7)
+Fixes: https://github.com/NixOS/nixpkgs/pull/311988
+(cherry picked from commit 0dbb16a0030a6f30a94217c6ae3d48e5e95c717a)
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 23 ++-----------------
- 1 file changed, 2 insertions(+), 21 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 4f957dfcc167..642480b670c7 100644
+index 642480b670c7..ba989b41a6ca 100644
 --- a/pkgs/os-specific/linux/util-linux/default.nix
 +++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -1,5 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, gtk-doc, pkg-config
--, zlib, shadow
-+{ lib, stdenv, fetchurl, pkg-config, zlib, shadow
+@@ -2,7 +2,6 @@
  , capabilitiesSupport ? stdenv.isLinux
  , libcap_ng
  , libxcrypt
-@@ -19,11 +18,7 @@
- , memstreamHook
- , gitUpdater
- }:
--let
--  # Temporarily avoid applying the patches on systems where already we have binaries
--  # (in particular x86_64-linux and aarch64-linux) as the package is a huge rebuild there.
--  avoidRebuild = stdenv.isLinux && stdenv.is64bit;
--in
-+
+-, sqlite
+ , ncursesSupport ? true
+ , ncurses
+ , pamSupport ? true
+@@ -21,11 +20,11 @@
+ 
  stdenv.mkDerivation rec {
    pname = "util-linux" + lib.optionalString (!nlsSupport && !ncursesSupport && !systemdSupport) "-minimal";
-   version = "2.40.1";
-@@ -35,19 +30,6 @@ stdenv.mkDerivation rec {
+-  version = "2.40.1";
++  version = "2.39.3";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/util-linux-${version}.tar.xz";
+-    hash = "sha256-WeZ2qlPMtEtsOfD/4BqPonSJHJG+8UdHUvrZJGHe8k8=";
++    hash = "sha256-e2YF5I0aSfQ8xLTPxZ8xPQ3VQC+kC5aBC9Vy4Wff7Q8=";
+   };
  
    patches = [
-     ./rtcwake-search-PATH-for-shutdown.patch
--  ] ++ lib.optionals (!avoidRebuild) [
--    # Backports of patches that hopefully fix an intermittent parallel
--    # build failure.
--    (fetchpatch {
--      name = "pam_lastlog2:-drop-duplicate-assignment-pam_lastlog2_la_LDFLAGS.patch";
--      url = "https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git/patch/?id=290748729dc3edf9ea1c680c8954441a5e367a44";
--      hash = "sha256-Hi+SrT8UovZyCWf6Jc7s3dc6YLyfOfgqohOEnc7aJq4=";
--    })
--    (fetchpatch {
--      name = "libuuid:-drop-duplicate-assignment-liuuid_la_LDFLAGS";
--      url = "https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git/patch/?id=597e8b246ae31366514ead6cca240a09fe5e1528";
--      hash = "sha256-QCx3MD/57x2tV1SlJ79EYyxafhaEH4UC+Dt24DA6P8I=";
--    })
-   ];
+@@ -41,7 +40,7 @@ stdenv.mkDerivation rec {
+   separateDebugInfo = true;
  
-   # We separate some of the utilities into their own outputs. This
-@@ -98,7 +80,6 @@ stdenv.mkDerivation rec {
-   ];
+   postPatch = ''
+-    patchShebangs tests/run.sh tools/all_syscalls
++    patchShebangs tests/run.sh
  
+     substituteInPlace sys-utils/eject.c \
+       --replace "/bin/umount" "$bin/bin/umount"
+@@ -60,7 +59,6 @@ stdenv.mkDerivation rec {
+     "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin"
+     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
+     "--disable-su" # provided by shadow
+-    "--with-tmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
+     (lib.enableFeature writeSupport "write")
+     (lib.enableFeature nlsSupport "nls")
+     (lib.withFeature ncursesSupport "ncursesw")
+@@ -82,7 +80,7 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [ pkg-config installShellFiles ]
--    ++ lib.optionals (!avoidRebuild) [ autoreconfHook gtk-doc ]
      ++ lib.optionals translateManpages [ po4a ];
  
-   buildInputs = [ zlib libxcrypt sqlite ]
+-  buildInputs = [ zlib libxcrypt sqlite ]
++  buildInputs = [ zlib libxcrypt ]
+     ++ lib.optionals pamSupport [ pam ]
+     ++ lib.optionals capabilitiesSupport [ libcap_ng ]
+     ++ lib.optionals ncursesSupport [ ncurses ]

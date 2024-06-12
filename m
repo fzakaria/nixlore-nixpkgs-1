@@ -1,47 +1,213 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] diesel-cli: adopt; modernize
-Date: Wed, 12 Jun 2024 09:30:04 +0000
-Message-ID: <319288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] diesel-cli: migrate to by-name
+Date: Wed, 12 Jun 2024 09:30:05 +0000
+Message-ID: <319288.patch.8ad3581ac982@nixpkgs.nixlore.dev>
+In-Reply-To: <319288@nixpkgs.nixlore.dev>
+References: <319288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319288/commits/8ad3581ac9829a9b2edfb0f1ce2763e7c1a7cfd8
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/diesel-cli/package.nix        | 82 +++++++++++++++++++
+ pkgs/development/tools/diesel-cli/default.nix | 82 -------------------
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 82 insertions(+), 86 deletions(-)
+ create mode 100644 pkgs/by-name/di/diesel-cli/package.nix
+ delete mode 100644 pkgs/development/tools/diesel-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319288
-base-commit: ba6e3dc802f4035a3346fc747c2436198ecfa9e9
+diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
+new file mode 100644
+index 000000000000..5851076b132d
+--- /dev/null
++++ b/pkgs/by-name/di/diesel-cli/package.nix
+@@ -0,0 +1,82 @@
++{ lib
++, sqliteSupport ? true
++, postgresqlSupport ? true
++, mysqlSupport ? true
++, rustPlatform
++, fetchCrate
++, installShellFiles
++, darwin
++, pkg-config
++, openssl
++, stdenv
++, libiconv
++, sqlite
++, postgresql
++, libmysqlclient
++, zlib
++}:
++
++assert lib.assertMsg (sqliteSupport == true || postgresqlSupport == true || mysqlSupport == true)
++  "support for at least one database must be enabled";
++
++let
++  inherit (lib) optional optionals optionalString;
++in
++
++rustPlatform.buildRustPackage rec {
++  pname = "diesel-cli";
++  version = "2.1.1";
++
++  src = fetchCrate {
++    inherit version;
++    crateName = "diesel_cli";
++    hash = "sha256-fpvC9C30DJy5ih+sFTTMoiykUHqG6OzDhF9jvix1Ctg=";
++  };
++
++  cargoHash = "sha256-nPmUCww8sOJwnG7+uIflLPgT87xPX0s7g0AcuDKhY2I=";
++
++  nativeBuildInputs = [ installShellFiles pkg-config ];
++
++  buildInputs = [ openssl ]
++    ++ optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security
++    ++ optional (stdenv.isDarwin && mysqlSupport) libiconv
++    ++ optional sqliteSupport sqlite
++    ++ optional postgresqlSupport postgresql
++    ++ optionals mysqlSupport [ libmysqlclient zlib ];
++
++  buildNoDefaultFeatures = true;
++  buildFeatures = optional sqliteSupport "sqlite"
++    ++ optional postgresqlSupport "postgres"
++    ++ optional mysqlSupport "mysql";
++
++  checkPhase = ''
++    runHook preCheck
++  '' + optionalString sqliteSupport ''
++    cargo check --features sqlite
++  '' + optionalString postgresqlSupport ''
++    cargo check --features postgres
++  '' + optionalString mysqlSupport ''
++    cargo check --features mysql
++  '' + ''
++    runHook postCheck
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd diesel \
++      --bash <($out/bin/diesel completions bash) \
++      --fish <($out/bin/diesel completions fish) \
++      --zsh <($out/bin/diesel completions zsh)
++  '';
++
++  # Fix the build with mariadb, which otherwise shows "error adding symbols:
++  # DSO missing from command line" errors for libz and libssl.
++  NIX_LDFLAGS = optionalString mysqlSupport "-lz -lssl -lcrypto";
++
++  meta = with lib; {
++    description = "Database tool for working with Rust projects that use Diesel";
++    homepage = "https://github.com/diesel-rs/diesel/tree/master/diesel_cli";
++    license = with licenses; [ mit asl20 ];
++    maintainers = with maintainers; [ ];
++    mainProgram = "diesel";
++  };
++}
+diff --git a/pkgs/development/tools/diesel-cli/default.nix b/pkgs/development/tools/diesel-cli/default.nix
+deleted file mode 100644
+index 458f0ea32951..000000000000
+--- a/pkgs/development/tools/diesel-cli/default.nix
++++ /dev/null
+@@ -1,82 +0,0 @@
+-{ lib
+-, sqliteSupport ? true
+-, postgresqlSupport ? true
+-, mysqlSupport ? true
+-, rustPlatform
+-, fetchCrate
+-, installShellFiles
+-, pkg-config
+-, openssl
+-, stdenv
+-, Security
+-, libiconv
+-, sqlite
+-, postgresql
+-, libmysqlclient
+-, zlib
+-}:
+-
+-assert lib.assertMsg (sqliteSupport == true || postgresqlSupport == true || mysqlSupport == true)
+-  "support for at least one database must be enabled";
+-
+-let
+-  inherit (lib) optional optionals optionalString;
+-in
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "diesel-cli";
+-  version = "2.1.1";
+-
+-  src = fetchCrate {
+-    inherit version;
+-    crateName = "diesel_cli";
+-    hash = "sha256-fpvC9C30DJy5ih+sFTTMoiykUHqG6OzDhF9jvix1Ctg=";
+-  };
+-
+-  cargoHash = "sha256-nPmUCww8sOJwnG7+uIflLPgT87xPX0s7g0AcuDKhY2I=";
+-
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
+-
+-  buildInputs = [ openssl ]
+-    ++ optional stdenv.isDarwin Security
+-    ++ optional (stdenv.isDarwin && mysqlSupport) libiconv
+-    ++ optional sqliteSupport sqlite
+-    ++ optional postgresqlSupport postgresql
+-    ++ optionals mysqlSupport [ libmysqlclient zlib ];
+-
+-  buildNoDefaultFeatures = true;
+-  buildFeatures = optional sqliteSupport "sqlite"
+-    ++ optional postgresqlSupport "postgres"
+-    ++ optional mysqlSupport "mysql";
+-
+-  checkPhase = ''
+-    runHook preCheck
+-  '' + optionalString sqliteSupport ''
+-    cargo check --features sqlite
+-  '' + optionalString postgresqlSupport ''
+-    cargo check --features postgres
+-  '' + optionalString mysqlSupport ''
+-    cargo check --features mysql
+-  '' + ''
+-    runHook postCheck
+-  '';
+-
+-  postInstall = ''
+-    installShellCompletion --cmd diesel \
+-      --bash <($out/bin/diesel completions bash) \
+-      --fish <($out/bin/diesel completions fish) \
+-      --zsh <($out/bin/diesel completions zsh)
+-  '';
+-
+-  # Fix the build with mariadb, which otherwise shows "error adding symbols:
+-  # DSO missing from command line" errors for libz and libssl.
+-  NIX_LDFLAGS = optionalString mysqlSupport "-lz -lssl -lcrypto";
+-
+-  meta = with lib; {
+-    description = "Database tool for working with Rust projects that use Diesel";
+-    homepage = "https://github.com/diesel-rs/diesel/tree/master/diesel_cli";
+-    license = with licenses; [ mit asl20 ];
+-    maintainers = with maintainers; [ ];
+-    mainProgram = "diesel";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9118b78eb842..c83b5974c456 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4899,10 +4899,6 @@ with pkgs;
+ 
+   dieharder = callPackage ../tools/security/dieharder { };
+ 
+-  diesel-cli = callPackage ../development/tools/diesel-cli {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   digitemp = callPackage ../tools/misc/digitemp { };
+ 
+   dijo = callPackage ../tools/misc/dijo {

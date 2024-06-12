@@ -1,15 +1,19 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM Hangs, goes black and the keyboard pauses when trying to type in my password (vmware guest)
-Date: Wed, 12 Jun 2024 15:36:34 +0000
-Message-ID: <282155.c2163346299@nixpkgs.nixlore.dev>
-In-Reply-To: <282155@nixpkgs.nixlore.dev>
-References: <282155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-dart: add passthru.updateScript
+Date: Wed, 12 Jun 2024 20:20:37 +0000
+Message-ID: <282445.r2114143983@nixpkgs.nixlore.dev>
+In-Reply-To: <282445@nixpkgs.nixlore.dev>
+References: <282445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282155#issuecomment-2163346299
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282445#pullrequestreview-2114143983
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Might be the fix: https://github.com/torvalds/linux/commit/7ef91dcba172441582962602ff6899bfec6078b7~~ it's not
+Approved.
+
+Sorry for being a poor communicator, I meant you could revert it to `default.nix`. This works too, but you're the package maintainer so I leave the choice to you.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

@@ -1,47 +1,173 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libtheora: adopt; modernize
-Date: Wed, 12 Jun 2024 00:46:30 +0000
-Message-ID: <319176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libtheora: migrate to by-name
+Date: Wed, 12 Jun 2024 00:46:31 +0000
+Message-ID: <319176.patch.1327403cbe97@nixpkgs.nixlore.dev>
+In-Reply-To: <319176@nixpkgs.nixlore.dev>
+References: <319176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319176/commits/1327403cbe97566c648e22879850a5ed631c5a01
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/libtheora/mingw-remove-export.patch    | 18 +++++++++
+ pkgs/by-name/li/libtheora/package.nix         | 37 +++++++++++++++++++
+ .../libraries/libtheora/default.nix           | 37 -------------------
+ .../libtheora/mingw-remove-export.patch       | 18 ---------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 55 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/by-name/li/libtheora/mingw-remove-export.patch
+ create mode 100644 pkgs/by-name/li/libtheora/package.nix
+ delete mode 100644 pkgs/development/libraries/libtheora/default.nix
+ delete mode 100644 pkgs/development/libraries/libtheora/mingw-remove-export.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319176
-base-commit: 7b01c5da3c8242c7f5ea836c5250f220efc424ba
+diff --git a/pkgs/by-name/li/libtheora/mingw-remove-export.patch b/pkgs/by-name/li/libtheora/mingw-remove-export.patch
+new file mode 100644
+index 000000000000..bf0ffc07fc43
+--- /dev/null
++++ b/pkgs/by-name/li/libtheora/mingw-remove-export.patch
+@@ -0,0 +1,18 @@
++diff --git a/win32/xmingw32/libtheoradec-all.def b/win32/xmingw32/libtheoradec-all.def
++index 566eeb3..4a2e766 100644
++--- a/win32/xmingw32/libtheoradec-all.def
+++++ b/win32/xmingw32/libtheoradec-all.def
++@@ -1,4 +1,3 @@
++-EXPORTS
++ ; Old alpha API
++ 	theora_version_string @ 1
++ 	theora_version_number @ 2
++diff --git a/win32/xmingw32/libtheoraenc-all.def b/win32/xmingw32/libtheoraenc-all.def
++index 36d2dad..d1da2f4 100644
++--- a/win32/xmingw32/libtheoraenc-all.def
+++++ b/win32/xmingw32/libtheoraenc-all.def
++@@ -1,4 +1,3 @@
++-EXPORTS
++ ; Old alpha API
++ 	theora_encode_init @ 1
++ 	theora_encode_YUVin @ 2
+diff --git a/pkgs/by-name/li/libtheora/package.nix b/pkgs/by-name/li/libtheora/package.nix
+new file mode 100644
+index 000000000000..d529c22c9f67
+--- /dev/null
++++ b/pkgs/by-name/li/libtheora/package.nix
+@@ -0,0 +1,37 @@
++{ lib, stdenv, fetchurl, libogg, libvorbis, pkg-config, autoreconfHook, fetchpatch }:
++
++stdenv.mkDerivation rec {
++  pname = "libtheora";
++  version = "1.1.1";
++
++  src = fetchurl {
++    url = "https://downloads.xiph.org/releases/theora/${pname}-${version}.tar.gz";
++    sha256 = "0swiaj8987n995rc7hw0asvpwhhzpjiws8kr3s6r44bqqib2k5a0";
++  };
++
++  patches = [
++    # fix error in autoconf scripts
++    (fetchpatch {
++      url = "https://github.com/xiph/theora/commit/28cc6dbd9b2a141df94f60993256a5fca368fa54.diff";
++      sha256 = "16jqrq4h1b3krj609vbpzd5845cvkbh3mwmjrcdg35m490p19x9k";
++    })
++  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    ./mingw-remove-export.patch
++  ];
++
++  configureFlags = [ "--disable-examples" ];
++
++  outputs = [ "out" "dev" "devdoc" ];
++  outputDoc = "devdoc";
++
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++  propagatedBuildInputs = [ libogg libvorbis ];
++
++  meta = with lib; {
++    homepage = "https://www.theora.org/";
++    description = "Library for Theora, a free and open video compression format";
++    license = licenses.bsd3;
++    maintainers = [ ];
++    platforms = platforms.unix ++ platforms.windows;
++  };
++}
+diff --git a/pkgs/development/libraries/libtheora/default.nix b/pkgs/development/libraries/libtheora/default.nix
+deleted file mode 100644
+index d529c22c9f67..000000000000
+--- a/pkgs/development/libraries/libtheora/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchurl, libogg, libvorbis, pkg-config, autoreconfHook, fetchpatch }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libtheora";
+-  version = "1.1.1";
+-
+-  src = fetchurl {
+-    url = "https://downloads.xiph.org/releases/theora/${pname}-${version}.tar.gz";
+-    sha256 = "0swiaj8987n995rc7hw0asvpwhhzpjiws8kr3s6r44bqqib2k5a0";
+-  };
+-
+-  patches = [
+-    # fix error in autoconf scripts
+-    (fetchpatch {
+-      url = "https://github.com/xiph/theora/commit/28cc6dbd9b2a141df94f60993256a5fca368fa54.diff";
+-      sha256 = "16jqrq4h1b3krj609vbpzd5845cvkbh3mwmjrcdg35m490p19x9k";
+-    })
+-  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
+-    ./mingw-remove-export.patch
+-  ];
+-
+-  configureFlags = [ "--disable-examples" ];
+-
+-  outputs = [ "out" "dev" "devdoc" ];
+-  outputDoc = "devdoc";
+-
+-  nativeBuildInputs = [ pkg-config autoreconfHook ];
+-  propagatedBuildInputs = [ libogg libvorbis ];
+-
+-  meta = with lib; {
+-    homepage = "https://www.theora.org/";
+-    description = "Library for Theora, a free and open video compression format";
+-    license = licenses.bsd3;
+-    maintainers = [ ];
+-    platforms = platforms.unix ++ platforms.windows;
+-  };
+-}
+diff --git a/pkgs/development/libraries/libtheora/mingw-remove-export.patch b/pkgs/development/libraries/libtheora/mingw-remove-export.patch
+deleted file mode 100644
+index bf0ffc07fc43..000000000000
+--- a/pkgs/development/libraries/libtheora/mingw-remove-export.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/win32/xmingw32/libtheoradec-all.def b/win32/xmingw32/libtheoradec-all.def
+-index 566eeb3..4a2e766 100644
+---- a/win32/xmingw32/libtheoradec-all.def
+-+++ b/win32/xmingw32/libtheoradec-all.def
+-@@ -1,4 +1,3 @@
+--EXPORTS
+- ; Old alpha API
+- 	theora_version_string @ 1
+- 	theora_version_number @ 2
+-diff --git a/win32/xmingw32/libtheoraenc-all.def b/win32/xmingw32/libtheoraenc-all.def
+-index 36d2dad..d1da2f4 100644
+---- a/win32/xmingw32/libtheoraenc-all.def
+-+++ b/win32/xmingw32/libtheoraenc-all.def
+-@@ -1,4 +1,3 @@
+--EXPORTS
+- ; Old alpha API
+- 	theora_encode_init @ 1
+- 	theora_encode_YUVin @ 2
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 235ca173d66e..1ff4f5f452dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22442,8 +22442,6 @@ with pkgs;
+ 
+   libthai = callPackage ../development/libraries/libthai { };
+ 
+-  libtheora = callPackage ../development/libraries/libtheora { };
+-
+   libthreadar = callPackage ../development/libraries/libthreadar { };
+ 
+   libticables2 = callPackage ../development/libraries/libticables2 { };

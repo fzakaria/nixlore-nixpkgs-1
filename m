@@ -1,19 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: 2024.6.1 -> 2024.6.2
-Date: Wed, 12 Jun 2024 12:18:26 +0000
-Message-ID: <319096.r2112850071@nixpkgs.nixlore.dev>
-In-Reply-To: <319096@nixpkgs.nixlore.dev>
-References: <319096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
+Date: Wed, 12 Jun 2024 12:20:58 +0000
+Message-ID: <319131.c2162870940@nixpkgs.nixlore.dev>
+In-Reply-To: <319131@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319096#pullrequestreview-2112850071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#issuecomment-2162870940
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @fufexan can hyprland-protocols be safely removed since v40.0 does not use it anymore?
 
-deployed and LGTM
+@JohnRTitor you mean the package or the build input? I don't think we should remove the package as there's still a possibility that we'll drop the git submodule upstream in the future.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+
+
+> @fufexan given that 0.40.0 has some issues with external monitors, can this be backported to the stable channel?
+
+Definitely.

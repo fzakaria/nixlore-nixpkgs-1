@@ -1,33 +1,31 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] rPackages.Colossus: fixed build
-Date: Wed, 12 Jun 2024 21:26:10 +0000
-Message-ID: <319388.patch.779cbe5f4162@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] rPackages.unrtf: fixed build
+Date: Wed, 12 Jun 2024 21:26:11 +0000
+Message-ID: <319388.patch.fe028ad1f576@nixpkgs.nixlore.dev>
 In-Reply-To: <319388@nixpkgs.nixlore.dev>
 References: <319388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/779cbe5f41621044cea6a9c42739b3a0fe354c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319388/commits/fe028ad1f576beb52d0087353186c2fccf1c2306
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 80df4bbe8dd4..3a1dcbf33641 100644
+index 80df4bbe8dd4..07fb6df4b5a5 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1157,6 +1157,10 @@ let
-       preConfigure = "patchShebangs configure";
-     });
- 
-+    Colossus = old.Colossus.overrideAttrs (_: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-    gmailr = old.gmailr.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-     });
+@@ -553,7 +553,7 @@ let
+     island = [ pkgs.gsl.dev ];
+     svKomodo = [ pkgs.which ];
+     ulid = [ pkgs.zlib.dev ];
+-    unrtf = with pkgs; [ xz.dev bzip2.dev zlib.dev icu.dev ];
++    unrtf = with pkgs; [ xz.dev bzip2.dev zlib.dev icu.dev libdeflate ];
+     nat = [ pkgs.which ];
+     nat_templatebrains = [ pkgs.which ];
+     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.isDarwin [ pkgs.darwin.binutils ];

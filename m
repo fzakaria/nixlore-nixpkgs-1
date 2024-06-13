@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mpv-unwrapped
-Date: Thu, 13 Jun 2024 17:12:29 +0000
-Message-ID: <319270.closed.1718298749@nixpkgs.nixlore.dev>
-In-Reply-To: <319270@nixpkgs.nixlore.dev>
-References: <319270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcsh: 6.24.12 -> 6.24.13
+Date: Thu, 13 Jun 2024 17:14:25 +0000
+Message-ID: <319543.merged.1718298865@nixpkgs.nixlore.dev>
+In-Reply-To: <319543@nixpkgs.nixlore.dev>
+References: <319543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319543
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e619b7f8cf907f8578129e809f8766b4b28712ab.

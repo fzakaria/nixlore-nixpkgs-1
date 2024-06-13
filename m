@@ -1,17 +1,22 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "perstarkse" <perstarkse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hostname being set too late during bootup causes mismatching log metadata.
-Date: Thu, 13 Jun 2024 09:07:05 +0000
-Message-ID: <318907.c2165070260@nixpkgs.nixlore.dev>
-In-Reply-To: <318907@nixpkgs.nixlore.dev>
-References: <318907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codecrafters-cli: init at 29
+Date: Thu, 13 Jun 2024 09:16:34 +0000
+Message-ID: <318847.c2165090611@nixpkgs.nixlore.dev>
+In-Reply-To: <318847@nixpkgs.nixlore.dev>
+References: <318847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318907#issuecomment-2165070260
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318847#issuecomment-2165090611
+X-GitHub-Login: perstarkse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's the downside. Although, the cmdline is only baked into the UKI which is not in the nix store anyway. This way we could substitute the initrd and have differing hostnames.
+1 package built:
+codecrafters-cli
 
-I must mention, however, that I personally don't care about the substitutability of the initrd. My main focus was to keep the state as it was before, but if people decide it's time to change that, I'm not opposed to that ;)
+Result of `nixpkgs-review pr 318847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- codecrafters-cli

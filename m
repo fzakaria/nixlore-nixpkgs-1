@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcsh: 6.24.12 -> 6.24.13
-Date: Thu, 13 Jun 2024 10:55:23 +0000
-Message-ID: <319543.r2115455543@nixpkgs.nixlore.dev>
-In-Reply-To: <319543@nixpkgs.nixlore.dev>
-References: <319543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Linux kernel updates 2024-06-12
+Date: Thu, 13 Jun 2024 10:58:56 +0000
+Message-ID: <319306.c2165319238@nixpkgs.nixlore.dev>
+In-Reply-To: <319306@nixpkgs.nixlore.dev>
+References: <319306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319543#pullrequestreview-2115455543
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319306#issuecomment-2165319238
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+https://discourse.nixos.org/t/new-to-nixos-and-i-have-a-question/46946/2

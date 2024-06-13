@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.7.5 -> 0.7.6
-Date: Thu, 13 Jun 2024 17:39:21 +0000
-Message-ID: <319419.merged.1718300361@nixpkgs.nixlore.dev>
-In-Reply-To: <319419@nixpkgs.nixlore.dev>
-References: <319419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 2.6.10 -> 2.6.11
+Date: Thu, 13 Jun 2024 17:39:49 +0000
+Message-ID: <319418.r2116533140@nixpkgs.nixlore.dev>
+In-Reply-To: <319418@nixpkgs.nixlore.dev>
+References: <319418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319418#pullrequestreview-2116533140
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d733f7063d01fc56cc151018d0fe0e6a4e5f53c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,33 +1,17 @@
-From: "P." <d.ol.rod@tutanota.com>
+From: "RGBCube" <RGBCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whalebird: removed electron version pin
-Date: Thu, 13 Jun 2024 14:33:50 +0000
-Message-ID: <319575.patch.139abc7ef60c@nixpkgs.nixlore.dev>
-In-Reply-To: <319575@nixpkgs.nixlore.dev>
-References: <319575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 5.3.1 -> 5.4.0
+Date: Thu, 13 Jun 2024 14:40:03 +0000
+Message-ID: <319565.r2116008769@nixpkgs.nixlore.dev>
+In-Reply-To: <319565@nixpkgs.nixlore.dev>
+References: <319565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319575/commits/139abc7ef60c42c861647ddb98653d4c7b5314d0
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319565#pullrequestreview-2116008769
+X-GitHub-Login: RGBCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34e81a12718f..b839ef42ae1e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35558,9 +35558,7 @@ with pkgs;
- 
-   wgnord = callPackage ../applications/networking/wgnord/default.nix { };
- 
--  whalebird = callPackage ../applications/misc/whalebird {
--    electron = electron_27;
--  };
-+  whalebird = callPackage ../applications/misc/whalebird { };
- 
-   windowlab = callPackage ../applications/window-managers/windowlab { };
- 
+Reviewed-by: RGBCube <RGBCube@users.noreply.github.com>

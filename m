@@ -1,19 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.1.42 -> 0.1.43
-Date: Thu, 13 Jun 2024 10:19:46 +0000
-Message-ID: <319531.c2165236084@nixpkgs.nixlore.dev>
-In-Reply-To: <319531@nixpkgs.nixlore.dev>
-References: <319531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] rename packages to fit package naming conventions
+Date: Thu, 13 Jun 2024 10:20:21 +0000
+Message-ID: <319219.rc1637968241@nixpkgs.nixlore.dev>
+In-Reply-To: <319219.rc1636497707@nixpkgs.nixlore.dev>
+References: <319219@nixpkgs.nixlore.dev> <319219.rc1636497707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319531#issuecomment-2165236084
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319219#discussion_r1637968241
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abysssol please consider adding link to release log / diff 
+> diff --git a/pkgs/tools/misc/cunit/default.nix b/pkgs/tools/misc/cunit/default.nix
+> @@ -1,14 +1,14 @@
+>  { lib, stdenv, fetchurl, autoconf, automake, libtool, autoreconfHook}:
+>  
+> -stdenv.mkDerivation rec {
 
-as per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
-
-something like a45d61da22a36e22b1d43f369cd3ed462cc677a8
+ok im going to split this up

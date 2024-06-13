@@ -1,23 +1,15 @@
 From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
-Date: Thu, 13 Jun 2024 10:29:31 +0000
-Message-ID: <310617.rc1637979532@nixpkgs.nixlore.dev>
-In-Reply-To: <310617.rc1637091159@nixpkgs.nixlore.dev>
-References: <310617@nixpkgs.nixlore.dev> <310617.rc1637091159@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 10:59:40 +0000
+Message-ID: <310617.c2165320775@nixpkgs.nixlore.dev>
+In-Reply-To: <310617@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1637979532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2165320775
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18118,9 +18118,11 @@ with pkgs;
->  
->    b4 = callPackage ../development/tools/b4 { };
->  
-> -  babeltrace = callPackage ../development/tools/misc/babeltrace/v1.nix { };
-> +  babeltracePackages = callPackage ../development/tools/misc/babeltrace { };
-
-This was recommended [here](https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-1922860408). It think that using the recommended `babeltraceVersions` would be better than current `babeltracePackages` so I changed it.
+So I addressed most of the @doronbehar's comments including squashing commits together and updating commit titles to trigger ofborg. Now, I'm running `nixpkgs-review`. I'll post the results once it finishes.

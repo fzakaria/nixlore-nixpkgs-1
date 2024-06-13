@@ -1,15 +1,37 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hostname being set too late during bootup causes mismatching log metadata.
-Date: Thu, 13 Jun 2024 08:50:22 +0000
-Message-ID: <318907.c2165033652@nixpkgs.nixlore.dev>
-In-Reply-To: <318907@nixpkgs.nixlore.dev>
-References: <318907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.natural: init at 0.2.0
+Date: Thu, 13 Jun 2024 08:52:26 +0000
+Message-ID: <318827.rc1637841619@nixpkgs.nixlore.dev>
+In-Reply-To: <318827.patch.b2d959d25b46@nixpkgs.nixlore.dev>
+References: <318827@nixpkgs.nixlore.dev> <318827.patch.b2d959d25b46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318907#issuecomment-2165033652
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827#discussion_r1637841619
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not? Most people use https://github.com/nix-community/lanzaboote for that which signs whatever UKI you have locally with a local key
+> diff --git a/pkgs/development/python-modules/natural/default.nix b/pkgs/development/python-modules/natural/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  build-system = [ setuptools ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tehmaze";
+> +    repo = "natural";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-DERFKDGVUPcjYAxiTYWgWkPp+Myd/9CNytQWgRya570=";
+> +  };
+
+```suggestion
+
+  src = fetchFromGitHub {
+    owner = "tehmaze";
+    repo = "natural";
+    rev = "refs/tags/${version}";
+    hash = "sha256-DERFKDGVUPcjYAxiTYWgWkPp+Myd/9CNytQWgRya570=";
+  };
+
+  build-system = [ setuptools ];
+```

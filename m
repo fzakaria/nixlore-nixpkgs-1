@@ -1,38 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regal: 0.23.0 -> 0.23.1
-Date: Thu, 13 Jun 2024 15:14:43 +0000
-Message-ID: <319586.patch.ae296293ac21@nixpkgs.nixlore.dev>
-In-Reply-To: <319586@nixpkgs.nixlore.dev>
-References: <319586@nixpkgs.nixlore.dev>
+Subject: tracker-miners: not indexing music files
+Date: Thu, 13 Jun 2024 15:14:45 +0000
+Message-ID: <319587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319586/commits/ae296293ac2142a48c69d7760a9c9757289bf94c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319587
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+GNOME Music appears empty, but there are music files in my music folder.
 
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index bf4aea56b25f..812a9f8a2f91 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   name = "regal";
--  version = "0.23.0";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "StyraInc";
-     repo = "regal";
-     rev = "v${version}";
--    hash = "sha256-isivyYBxYinHQKfuLNyfXB1MNqdqNwu5iqsUd+WRwq8=";
-+    hash = "sha256-ui4SY8HNpS5CV2zh84w8CYZmZAoNOPxIj/eG+KvKlwI=";
-   };
- 
-   vendorHash = "sha256-I0aJFvJmmnxlqgeETOyg2/mjGX8lUJz99t56Qe+9uZg=";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Deploy NixOS with flake `gilab:yajoman/minfra/7d6b0bc5cceee0b02be1695a7faa0047f6acbfc6#nixosConfigurations.yajothink`
+2. Log in.
+3. Add music files in music folder.
+4. Open GNOME Music.
+
+### Expected behavior
+Music shows up.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/973709/9d6b04a3-ceea-46d7-bc66-4246f541942c)
+
+### Additional context
+```
+> systemctl status --user tracker-miner-fs-3.service 
+● tracker-miner-fs-3.service - Tracker file system data miner
+     Loaded: loaded (/etc/systemd/user/tracker-miner-fs-3.service; linked-runtime; preset: enabled)
+     Active: active (running) since Thu 2024-06-13 15:08:41 WEST; 1h 1min ago
+   Main PID: 5861 (.tracker-miner-)
+      Tasks: 10 (limit: 18759)
+     Memory: 22.3M (peak: 95.1M swap: 5.0M swap peak: 12.0M)
+        CPU: 1.749s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/background.slice/tracker-miner-fs-3.service
+             └─5861 /nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-miner-fs-3
+
+jun 13 15:08:41 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 15:08:48 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 15:58:32 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 15:58:38 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 16:02:44 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 16:02:48 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 16:09:01 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 16:09:01 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 16:09:05 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+jun 13 16:09:05 yajothink .tracker-miner-[5861]: Could not launch metadata extractor: Falló al ejecutar el proceso hijo «/nix/store/5934niqv7svsvnj3f80xgim7dw2x8bbk-tracker-miners-3.7.3/libexec/tracker-extract-3» (Permission denied)
+```
+One new line of those appears every time I drop a music file on the music folder.
+
+### Notify maintainers
+
+@bobby285271 @hedning @jtojnar @dasj19
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240609.2819fff`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/giq1qbcwfx5gq0g9jf6id0b3m55a860j-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319587

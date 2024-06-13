@@ -1,46 +1,38 @@
-From: "repomaa" <repomaa@users.noreply.github.com>
+From: "Joakim Repomaa" <joakim.repomaa@mocoapp.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ksoloti: init at 1.0.12-8
-Date: Thu, 13 Jun 2024 15:15:30 +0000
-Message-ID: <319591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add repomaa
+Date: Thu, 13 Jun 2024 15:15:31 +0000
+Message-ID: <319591.patch.dcc54fb22786@nixpkgs.nixlore.dev>
+In-Reply-To: <319591@nixpkgs.nixlore.dev>
+References: <319591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591/commits/dcc54fb2278621999dc0a3f1bb4f38a63acd054e
 X-GitHub-Login: repomaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the package "ksoloti", which is graphical software to create so called patches for the ksoloti and axoloti platforms. See https://ksoloti.github.io 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319591
-base-commit: 1bc74de165c1c70b3d95cafe78b79a5b230b2926
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fb60d7fa4e1d..8c26675635e1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17475,6 +17475,15 @@
+     githubId = 3302;
+     name = "Renzo Carbonara";
+   };
++  repomaa = {
++    name = "Joakim Repomaa";
++    email = "nixpkgs@pimeys.pm";
++    github = "repomaa";
++    githubId = 1074324;
++    keys = [{
++      fingerprint = "F0AF 1CE3 4733 B223 17A8  937D 0555 7F53 CD3C 6458";
++    }];
++  };
+   rettetdemdativ = {
+     email = "michael@koeppl.dev";
+     github = "rettetdemdativ";

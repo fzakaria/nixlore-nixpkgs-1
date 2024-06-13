@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.47.0 -> 1.48.1
-Date: Thu, 13 Jun 2024 19:55:28 +0000
-Message-ID: <319640.patch.f0cf42451765@nixpkgs.nixlore.dev>
-In-Reply-To: <319640@nixpkgs.nixlore.dev>
-References: <319640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/freshrss: fix reload when config changes
+Date: Thu, 13 Jun 2024 19:57:48 +0000
+Message-ID: <319629.merged.1718308668@nixpkgs.nixlore.dev>
+In-Reply-To: <319629@nixpkgs.nixlore.dev>
+References: <319629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319640/commits/f0cf424517650dd7eb44643e49d39259f1dcad46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319629
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/komikku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
-index ffc612a33bfc..d14504d3b777 100644
---- a/pkgs/applications/graphics/komikku/default.nix
-+++ b/pkgs/applications/graphics/komikku/default.nix
-@@ -19,7 +19,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.47.0";
-+  version = "1.48.1";
- 
-   format = "other";
- 
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     rev = "v${version}";
--    hash = "sha256-ZYQjH3NUPeq5XgCZ6L78lJpgbK69ZMf2AzztbCgbYBo=";
-+    hash = "sha256-U4MmVK75tPYJStJ0RRjfbzSbpGLJ07rJg6ClHI+tAfM=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-24.05 as 171d55c5959ef046f1fc05f9b68faa844c457f5b.

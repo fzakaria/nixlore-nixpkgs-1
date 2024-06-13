@@ -1,36 +1,22 @@
-From: "Kimmo Suominen" <kimmo@suominen.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcsh: 6.24.12 -> 6.24.13
-Date: Thu, 13 Jun 2024 10:47:05 +0000
-Message-ID: <319543.patch.1a3cb5fc1535@nixpkgs.nixlore.dev>
-In-Reply-To: <319543@nixpkgs.nixlore.dev>
-References: <319543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python: automate pythonRelaxDepsHook
+Date: Thu, 13 Jun 2024 10:47:46 +0000
+Message-ID: <319432.rc1638000999@nixpkgs.nixlore.dev>
+In-Reply-To: <319432.patch.dcbea14e571d@nixpkgs.nixlore.dev>
+References: <319432@nixpkgs.nixlore.dev> <319432.patch.dcbea14e571d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319543/commits/1a3cb5fc1535a5d803dab11f1e87969ba5e7d5db
-X-GitHub-Login: suominen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319432#discussion_r1638000999
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tc/tcsh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -290,6 +295,8 @@ let
+>      ] ++ optionals (python.pythonAtLeast "3.3") [
+>        # Optionally enforce PEP420 for python3
+>        pythonNamespacesHook
+> +    ] ++ lib.optionals (isTrue (attrs.pythonRelaxDeps or false) || isNonEmptyList (attrs.pythonRelaxDeps or []) || isNonEmptyList (attrs.pythonRemoveDeps or [])) [
 
-diff --git a/pkgs/by-name/tc/tcsh/package.nix b/pkgs/by-name/tc/tcsh/package.nix
-index 352f15ce4c78..1db0fb69e7e8 100644
---- a/pkgs/by-name/tc/tcsh/package.nix
-+++ b/pkgs/by-name/tc/tcsh/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tcsh";
--  version = "6.24.12";
-+  version = "6.24.13";
- 
-   src = fetchurl {
-     url = "mirror://tcsh/tcsh-${finalAttrs.version}.tar.gz";
--    hash = "sha256-4ycM6WZ/1b0qBGaHZZ/PX9ameBMm+Abr1yTx4cnNQYU=";
-+    hash = "sha256-HpJ9UunIXRYr+YXyTRPGzO3pvriA2G/sSS7RVIClxxo=";
-   };
- 
-   strictDeps = true;
+`pythonRemoveDeps` can also be set as a boolean.

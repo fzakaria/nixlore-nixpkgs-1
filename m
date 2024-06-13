@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.osmnx:_1.9.1_=E2=86=92_1.9.3?=
-Date: Thu, 13 Jun 2024 21:30:19 +0000
-Message-ID: <318305.c2166827353@nixpkgs.nixlore.dev>
-In-Reply-To: <318305@nixpkgs.nixlore.dev>
-References: <318305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsix-th: darwin build, add maintainer
+Date: Thu, 13 Jun 2024 22:22:13 +0000
+Message-ID: <318535.c2166889659@nixpkgs.nixlore.dev>
+In-Reply-To: <318535@nixpkgs.nixlore.dev>
+References: <318535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318305#issuecomment-2166827353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318535#issuecomment-2166889659
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4086
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1745

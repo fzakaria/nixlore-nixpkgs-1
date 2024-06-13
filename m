@@ -1,19 +1,15 @@
-From: "rotten777" <rotten777@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: DevToys
-Date: Thu, 13 Jun 2024 14:13:22 +0000
-Message-ID: <319515.c2165798492@nixpkgs.nixlore.dev>
-In-Reply-To: <319515@nixpkgs.nixlore.dev>
-References: <319515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] nixos/amdvlk: init module
+Date: Thu, 13 Jun 2024 14:19:20 +0000
+Message-ID: <319512.c2165814834@nixpkgs.nixlore.dev>
+In-Reply-To: <319512@nixpkgs.nixlore.dev>
+References: <319512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319515#issuecomment-2165798492
-X-GitHub-Login: rotten777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319512#issuecomment-2165814834
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm looking forward to this one as well. I got this GitHub repository to build manually with the pkg dotnet-sdk_8 installed and by adjusting the shell scripts to fix the path for bash... so it shouldn't be too hard to package. 
-
-If I weren't an ignorant on how to do it, it would be done already. 
-
-Thanks in advance to anyone who helps
+I'm also on board with closing this and merging the 24.05 backport, which in effect means nixos-hardware softly drops support for 23.11 two weeks early.

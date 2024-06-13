@@ -1,97 +1,29 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
-Date: Thu, 13 Jun 2024 11:46:05 +0000
-Message-ID: <310617.c2165423916@nixpkgs.nixlore.dev>
-In-Reply-To: <310617@nixpkgs.nixlore.dev>
-References: <310617@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 14:06:33 +0000
+Message-ID: <310617.rc1638284300@nixpkgs.nixlore.dev>
+In-Reply-To: <310617.rc1637091159@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev> <310617.rc1637091159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2165423916
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1638284300
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310617` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18118,9 +18118,11 @@ with pkgs;
+>  
+>    b4 = callPackage ../development/tools/b4 { };
+>  
+> -  babeltrace = callPackage ../development/tools/misc/babeltrace/v1.nix { };
+> +  babeltracePackages = callPackage ../development/tools/misc/babeltrace { };
 
-  16 packages marked as broken and skipped:
+> This was recommended [here](https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-1922860408). It think that using the recommended `babeltraceVersions` would be better than current `babeltracePackages` so I changed it.
 
-- linuxKernel.packages.linux_4_19.perf
-- linuxKernel.packages.linux_4_19.perf.debug
-- linuxKernel.packages.linux_4_19_hardened.perf
-- linuxKernel.packages.linux_4_19_hardened.perf.debug
-- linuxPackages_4_19_hardened.perf
-- linuxPackages_4_19_hardened.perf.debug
-- rocmPackages.mivisionx
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-hip
-- rocmPackages_5.mivisionx
-- rocmPackages_5.mivisionx-cpu
-- rocmPackages_5.mivisionx-hip
-- rocmPackages_5.mivisionx-opencl
-- rocmPackages_6.mivisionx
-- rocmPackages_6.mivisionx-cpu
-- rocmPackages_6.mivisionx-hip
+I liked most this option:
 
-  60 packages built:
+> * Use something like `inherit (callPackages ...) babeltrace babeltrace 2`
 
-- babeltrace
-- babeltrace2
-- cargo-flamegraph
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- ceph.dev (ceph-dev.dev)
-- ceph.doc (ceph-dev.doc)
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man (ceph-dev.man)
-- hotspot
-- linuxPackages_5_10_hardened.perf (linuxKernel.packages.linux_5_10.perf)
-- linuxPackages_5_10_hardened.perf.debug (linuxKernel.packages.linux_5_10.perf.debug)
-- linuxPackages_5_15_hardened.perf (linuxKernel.packages.linux_5_15.perf)
-- linuxPackages_5_15_hardened.perf.debug (linuxKernel.packages.linux_5_15.perf.debug)
-- linuxKernel.packages.linux_5_4.perf
-- linuxKernel.packages.linux_5_4.perf.debug
-- linuxPackages_5_4_hardened.perf (linuxKernel.packages.linux_5_4_hardened.perf)
-- linuxPackages_5_4_hardened.perf.debug (linuxKernel.packages.linux_5_4_hardened.perf.debug)
-- linuxKernel.packages.linux_6_1.perf
-- linuxKernel.packages.linux_6_1.perf.debug
-- linuxPackages_6_1_hardened.perf (linuxKernel.packages.linux_6_1_hardened.perf)
-- linuxPackages_6_1_hardened.perf.debug (linuxKernel.packages.linux_6_1_hardened.perf.debug)
-- linuxPackages.perf (linuxKernel.packages.linux_6_6.perf)
-- linuxPackages.perf.debug (linuxKernel.packages.linux_6_6.perf.debug)
-- linuxPackages_hardened.perf (linuxPackages_6_6_hardened.perf)
-- linuxPackages_hardened.perf.debug (linuxPackages_6_6_hardened.perf.debug)
-- linuxKernel.packages.linux_6_8.perf
-- linuxKernel.packages.linux_6_8.perf.debug
-- linuxPackages_6_8_hardened.perf (linuxKernel.packages.linux_6_8_hardened.perf)
-- linuxPackages_6_8_hardened.perf.debug (linuxKernel.packages.linux_6_8_hardened.perf.debug)
-- linuxPackages_latest.perf (linuxKernel.packages.linux_6_9.perf)
-- linuxPackages_latest.perf.debug (linuxKernel.packages.linux_6_9.perf.debug)
-- linuxPackages_6_9_hardened.perf (linuxKernel.packages.linux_6_9_hardened.perf)
-- linuxPackages_6_9_hardened.perf.debug (linuxKernel.packages.linux_6_9_hardened.perf.debug)
-- linuxPackages_latest-libre.perf (linuxKernel.packages.linux_latest_libre.perf)
-- linuxPackages_latest-libre.perf.debug (linuxKernel.packages.linux_latest_libre.perf.debug)
-- linuxPackages-libre.perf (linuxKernel.packages.linux_libre.perf)
-- linuxPackages-libre.perf.debug (linuxKernel.packages.linux_libre.perf.debug)
-- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
-- linuxPackages_lqx.perf.debug (linuxKernel.packages.linux_lqx.perf.debug)
-- linuxPackages_xanmod.perf (linuxKernel.packages.linux_xanmod.perf)
-- linuxPackages_xanmod.perf.debug (linuxKernel.packages.linux_xanmod.perf.debug)
-- linuxPackages_xanmod_latest.perf (linuxKernel.packages.linux_xanmod_latest.perf ,linuxPackages_xanmod_stable.perf)
-- linuxPackages_xanmod_latest.perf.debug (linuxKernel.packages.linux_xanmod_latest.perf.debug ,linuxPackages_xanmod_stable.perf.debug)
-- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
-- linuxPackages_zen.perf.debug (linuxKernel.packages.linux_zen.perf.debug)
-- lttv
-- python311Packages.babeltrace
-- python311Packages.babeltrace2
-- python312Packages.babeltrace
-- python312Packages.babeltrace2
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- qtcreator
-- rocmPackages.rocgdb (rocmPackages_6.rocgdb)
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
+I think there is no value in a `babeltracePackages` attribute set, when the attributes within this attribute set don't interact with each other, and there are just 2 of them. Also note it creates a bit more noise when you `nix search`.

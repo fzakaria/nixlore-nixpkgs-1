@@ -1,47 +1,34 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: remove redundant buildGoModule argument from callPackage site
-Date: Thu, 13 Jun 2024 19:12:57 +0000
-Message-ID: <319633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: remove obsolete argument from callPackage
+Date: Thu, 13 Jun 2024 19:12:58 +0000
+Message-ID: <319633.patch.21fd1a38193e@nixpkgs.nixlore.dev>
+In-Reply-To: <319633@nixpkgs.nixlore.dev>
+References: <319633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319633/commits/21fd1a38193e18e2cfd3669179cf4ba827797f21
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-the default version was raised to Go 1.22 in https://github.com/NixOS/nixpkgs/pull/290212, so it is no longer necessary to set it explicitly.
-
-This PR is a no-op as far as the evaluated package is concerned; its hash stays identical.
-
-(@numinit since ofborg won't pick this up I'm pinging you manually)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the default version was raised to Go 1.22 in
+94ed0781e9f270a2d4a040f8e827f724cc54946f, so it is no longer
+necessary to set it explicitly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/319633
-base-commit: 157a32caba6f58cf147a5b10ef063599f559c9f5
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f06962f5fad6..a441543ae3e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25841,7 +25841,7 @@ with pkgs;
+ 
+   matrix-alertmanager = callPackage ../servers/monitoring/matrix-alertmanager { };
+ 
+-  mattermost = callPackage ../servers/mattermost { buildGoModule = buildGo122Module; };
++  mattermost = callPackage ../servers/mattermost { };
+   matterircd = callPackage ../servers/mattermost/matterircd.nix { };
+   matterbridge = callPackage ../servers/matterbridge { };
+ 

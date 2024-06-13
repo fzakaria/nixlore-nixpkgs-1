@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/amdvlk: init module
-Date: Thu, 13 Jun 2024 08:27:55 +0000
-Message-ID: <318175.c2164985270@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 08:32:11 +0000
+Message-ID: <318175.c2164994291@nixpkgs.nixlore.dev>
 In-Reply-To: <318175@nixpkgs.nixlore.dev>
 References: <318175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175#issuecomment-2164985270
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175#issuecomment-2164994291
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we'll need a backport to 23.11, it'll go EOL soon. 
+I at least still run two amdgpu machines with nixos-hardware/common-amd-gpu on 2311 which are too busy running builds for me to upgrade them.
 
-For backport to 24.05, it should be added to 24.05 release notes.
+I was of the impression that the release notes are frozen after release. Please correct me if I am wrong.

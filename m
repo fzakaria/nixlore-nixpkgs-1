@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-pubsub: 2.21.4 -> 2.21.5
-Date: Thu, 13 Jun 2024 16:00:43 +0000
-Message-ID: <319601.patch.5e2f3b11252c@nixpkgs.nixlore.dev>
-In-Reply-To: <319601@nixpkgs.nixlore.dev>
-References: <319601@nixpkgs.nixlore.dev>
+Subject: Package request: zig-tools.nvim
+Date: Thu, 13 Jun 2024 16:07:00 +0000
+Message-ID: <319602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319601/commits/5e2f3b11252c494aa4041fc7fe5b39ff3b9d2b33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319602
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-pubsub/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-index 8ba2f84e072f..4f4877e3589a 100644
---- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-pubsub";
--  version = "2.21.4";
-+  version = "2.21.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LLjHaYrb/qBEjbbIm3iqchf84HweN7RtPlNfoWM/OuY=";
-+    hash = "sha256-T6lufyADWczEnPZlfjGsNfXm5V0A+7PO36ZykDz3WyQ=";
-   };
- 
-   build-system = [ setuptools ];
+Zig development tools for Neovim.
+
+**Metadata**
+
+* homepage URL: https://github.com/NTBBloodbath/zig-tools.nvim
+* source URL: https://github.com/NTBBloodbath/zig-tools.nvim
+* license: gpl3
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319602

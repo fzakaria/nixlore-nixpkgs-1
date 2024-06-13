@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 9.1.1 -> 9.3.0
-Date: Thu, 13 Jun 2024 07:17:21 +0000
-Message-ID: <319042.merged.1718263041@nixpkgs.nixlore.dev>
-In-Reply-To: <319042@nixpkgs.nixlore.dev>
-References: <319042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinzel: init at 0-unstable-2020-07-22
+Date: Thu, 13 Jun 2024 07:21:07 +0000
+Message-ID: <318987.rc1637689581@nixpkgs.nixlore.dev>
+In-Reply-To: <318987.rc1637097647@nixpkgs.nixlore.dev>
+References: <318987@nixpkgs.nixlore.dev> <318987.rc1637097647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319042
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318987#discussion_r1637689581
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50bcab6dc7e0be6bc815801e714c071013e06b7a.
+> diff --git a/pkgs/by-name/ci/cinzel/package.nix b/pkgs/by-name/ci/cinzel/package.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenvNoCC, fetchFromGitHub, rename }:
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "cinzel";
+> +  version = "dd59849";
+
+Also should update the PR title :p

@@ -1,69 +1,84 @@
 From: "trungtruong1" <truonghuytrung2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mobsql: init at 0.5.0
-Date: Thu, 13 Jun 2024 15:33:44 +0000
-Message-ID: <319598.patch.1c0273b58f07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] transito: init at 0.5.0
+Date: Thu, 13 Jun 2024 15:33:45 +0000
+Message-ID: <319598.patch.5648f2935081@nixpkgs.nixlore.dev>
 In-Reply-To: <319598@nixpkgs.nixlore.dev>
 References: <319598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319598/commits/1c0273b58f071d79e20cd77f53b3cad651248bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319598/commits/5648f293508194779ccb991c6f66185eb9be3bbd
 X-GitHub-Login: trungtruong1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mobsql/package.nix | 44 ++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/mo/mobsql/package.nix
+ pkgs/by-name/tr/transito/package.nix | 59 ++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/tr/transito/package.nix
 
-diff --git a/pkgs/by-name/mo/mobsql/package.nix b/pkgs/by-name/mo/mobsql/package.nix
+diff --git a/pkgs/by-name/tr/transito/package.nix b/pkgs/by-name/tr/transito/package.nix
 new file mode 100644
-index 000000000000..f0f368fed3bc
+index 000000000000..82e65e06fa6c
 --- /dev/null
-+++ b/pkgs/by-name/mo/mobsql/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/tr/transito/package.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildGoModule
 +, fetchFromSourcehut
++, pkg-config
++, vulkan-headers
++, libxkbcommon
++, wayland
++, xorg
++, libGL
 +}:
 +
 +buildGoModule rec {
-+  pname = "mobsql";
++  pname = "transito";
 +  version = "0.5.0";
 +
 +  src = fetchFromSourcehut {
 +    owner = "~mil";
-+    repo = "mobsql";
++    repo = "transito";
 +    rev = "v${version}";
-+    hash = "sha256-OKwl9SudYUGAjR8l3y7BCSmCIuDo7IKosh02TedLvnQ=";
++    hash = "sha256-EM7hnHZjchpRzjl+iCBeLqLcyZhIS2Tl9opDx/w7Dcw=";
 +  };
 +
 +  proxyVendor = true;
 +
-+  vendorHash = "sha256-4Ajo9+MOHh8sew0380kEl4i29UaF7bMm83WomcExH80=";
++  vendorHash = "sha256-8GLtZxn8q0VAmgs8fwqLNriKiRr2VjgvfFx9QdR4x5I=";
 +
-+  buildPhase = ''
-+    runHook preBuild
-+    go build -o $GOPATH/bin/${pname} -tags=sqlite_math_functions cli/mobsqlcli.go
-+    runHook postBuild
-+  '';
++  doCheck = true;
 +
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
++  nativeBuildInputs = [
++    pkg-config
++  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    go test -v ./...
-+  '';
++  buildInputs = [
++    vulkan-headers
++    libxkbcommon
++    wayland
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXfixes
++    libGL
++  ];
++
++  ldflags = [
++    "-X git.sr.ht/~mil/transito/uipages/pageconfig.Commit=${version}"
++  ];
++
++  tags = [
++    "sqlite_math_functions"
++  ];
 +
 +  meta = with lib; {
-+    description = "Load Mobility Databases source GTFS feed archives into a SQLite database";
-+    homepage = "https://git.sr.ht/~mil/mobsql";
++    description = "Data-provider-agnostic public transportation app";
++    homepage = "https://git.sr.ht/~mil/transito";
 +    license = licenses.gpl3Plus;
 +    maintainers = [ maintainers.trungtruong1 ];
-+    mainProgram = "mobsql";
++    mainProgram = "transito";
 +    platforms = platforms.unix;
 +  };
 +}

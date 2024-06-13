@@ -1,53 +1,122 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] config.rust: update references from rustc
-Date: Thu, 13 Jun 2024 18:15:10 +0000
-Message-ID: <319624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] config.rust: update references from rustc
+Date: Thu, 13 Jun 2024 18:15:11 +0000
+Message-ID: <319624.patch.50261c0602f9@nixpkgs.nixlore.dev>
+In-Reply-To: <319624@nixpkgs.nixlore.dev>
+References: <319624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319624/commits/50261c0602f9df33074dae65c871d354517db4f7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rustc.config` is called `rust.rustcTarget` now, and `{rustc -> rust}.platform`.
+`rustc.config` is called `rust.rustcTarget` now, and
+`{rustc -> rust}.platform`.
 
 This is the new way (tm), and is preferred since
 https://github.com/NixOS/nixpkgs/pull/271707 -
-though the documentation still is outdated, and some expressions in nixpkgs were using the old interface.
+though the documentation still is outdated, and some expressions in
+nixpkgs were using the old interface.
 
 This updates both.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (`rust-hypervisor-firmware`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/rust.section.md           | 14 +++++++-------
+ lib/systems/examples.nix                           |  6 +++---
+ .../rust-hypervisor-firmware/default.nix           |  4 ++--
+ 3 files changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319624
-base-commit: fbd6c7cb8d330a5013279d7b39987cf5d4e3fcb5
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 8a1007b7bb8a..e12bbe02bfb5 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -254,7 +254,7 @@ By default, it takes the `stdenv.hostPlatform.config` and replaces components
+ where they are known to differ. But there are ways to customize the argument:
+ 
+  - To choose a different target by name, define
+-   `stdenv.hostPlatform.rustc.config` as that name (a string), and that
++   `stdenv.hostPlatform.rust.rustcTarget` as that name (a string), and that
+    name will be used instead.
+ 
+    For example:
+@@ -262,7 +262,7 @@ where they are known to differ. But there are ways to customize the argument:
+    ```nix
+    import <nixpkgs> {
+      crossSystem = (import <nixpkgs/lib>).systems.examples.armhf-embedded // {
+-       rustc.config = "thumbv7em-none-eabi";
++       rust.rustcTarget = "thumbv7em-none-eabi";
+      };
+    }
+    ```
+@@ -274,10 +274,10 @@ where they are known to differ. But there are ways to customize the argument:
+    ```
+ 
+  - To pass a completely custom target, define
+-   `stdenv.hostPlatform.rustc.config` with its name, and
+-   `stdenv.hostPlatform.rustc.platform` with the value.  The value will be
++   `stdenv.hostPlatform.rust.rustcTarget` with its name, and
++   `stdenv.hostPlatform.rust.platform` with the value.  The value will be
+    serialized to JSON in a file called
+-   `${stdenv.hostPlatform.rustc.config}.json`, and the path of that file
++   `${stdenv.hostPlatform.rust.rustcTarget}.json`, and the path of that file
+    will be used instead.
+ 
+    For example:
+@@ -285,8 +285,8 @@ where they are known to differ. But there are ways to customize the argument:
+    ```nix
+    import <nixpkgs> {
+      crossSystem = (import <nixpkgs/lib>).systems.examples.armhf-embedded // {
+-       rustc.config = "thumb-crazy";
+-       rustc.platform = { foo = ""; bar = ""; };
++       rust.rustcTarget = "thumb-crazy";
++       rust.platform = { foo = ""; bar = ""; };
+      };
+    }
+    ```
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 79ec4461e419..6a9427b2d9de 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -59,7 +59,7 @@ rec {
+ 
+   armv7a-android-prebuilt = {
+     config = "armv7a-unknown-linux-androideabi";
+-    rustc.config = "armv7-linux-androideabi";
++    rust.rustcTarget = "armv7-linux-androideabi";
+     sdkVer = "28";
+     ndkVer = "24";
+     useAndroidPrebuilt = true;
+@@ -67,7 +67,7 @@ rec {
+ 
+   aarch64-android-prebuilt = {
+     config = "aarch64-unknown-linux-android";
+-    rustc.config = "aarch64-linux-android";
++    rust.rustcTarget = "aarch64-linux-android";
+     sdkVer = "28";
+     ndkVer = "24";
+     useAndroidPrebuilt = true;
+@@ -207,7 +207,7 @@ rec {
+   aarch64-embedded = {
+     config = "aarch64-none-elf";
+     libc = "newlib";
+-    rustc.config = "aarch64-unknown-none";
++    rust.rustcTarget = "aarch64-unknown-none";
+   };
+ 
+   aarch64be-embedded = {
+diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+index 3441b625c45e..8b408cc96ed4 100644
+--- a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
++++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+@@ -17,8 +17,8 @@ let
+   cross = import ../../../.. {
+     system = hostPlatform.system;
+     crossSystem = lib.systems.examples."${arch}-embedded" // {
+-      rustc.config = "${arch}-unknown-none";
+-      rustc.platform = lib.importJSON target;
++      rust.rustcTarget = "${arch}-unknown-none";
++      rust.platform = lib.importJSON target;
+     };
+   };
+ 

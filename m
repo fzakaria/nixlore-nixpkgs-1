@@ -1,88 +1,111 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/47] nautilus-python: Clean up
-Date: Thu, 13 Jun 2024 21:48:14 +0000
-Message-ID: <319659.patch.c7c4be759dcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/47] nautilus: Format
+Date: Thu, 13 Jun 2024 21:48:15 +0000
+Message-ID: <319659.patch.98c35c10ff76@nixpkgs.nixlore.dev>
 In-Reply-To: <319659@nixpkgs.nixlore.dev>
 References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/c7c4be759dcc21757fa0f6ab7123542296597773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/98c35c10ff7659dd2782139c538fa92bac397c26
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Format with nixpkgs-fmt
-- Convert to finalAttrs pattern
 ---
- pkgs/by-name/na/nautilus-python/package.nix | 42 ++++++++++++---------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ pkgs/by-name/na/nautilus/package.nix | 79 +++++++++++++++-------------
+ 1 file changed, 42 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/by-name/na/nautilus-python/package.nix b/pkgs/by-name/na/nautilus-python/package.nix
-index 44e519fd52b8..993d3e2933af 100644
---- a/pkgs/by-name/na/nautilus-python/package.nix
-+++ b/pkgs/by-name/na/nautilus-python/package.nix
-@@ -1,26 +1,32 @@
--{ stdenv
--, lib
--, substituteAll
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index d556e66741b4..46454e1a12a2 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -1,46 +1,51 @@
+-{ lib
+-, stdenv
 -, fetchurl
 -, meson
 -, ninja
 -, pkg-config
--, gtk-doc
+-, gi-docgen
 -, docbook-xsl-nons
--, docbook_xml_dtd_412
--, python3
--, nautilus
+-, gettext
+-, desktop-file-utils
+-, wrapGAppsHook4
+-, gtk4
+-, libadwaita
+-, libportal-gtk4
 -, gnome
+-, gnome-autoar
+-, glib-networking
+-, shared-mime-info
+-, libnotify
+-, libexif
+-, libjxl
+-, libseccomp
+-, librsvg
+-, webp-pixbuf-loader
+-, tracker
+-, tracker-miners
+-, gexiv2
+-, libselinux
+-, libcloudproviders
+-, gdk-pixbuf
+-, substituteAll
+-, gnome-desktop
+-, gst_all_1
+-, gsettings-desktop-schemas
+-, gnome-user-share
+-, gobject-introspection
 +{
-+  stdenv,
 +  lib,
-+  substituteAll,
++  stdenv,
 +  fetchurl,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  gtk-doc,
++  gi-docgen,
 +  docbook-xsl-nons,
-+  docbook_xml_dtd_412,
-+  python3,
-+  nautilus,
++  gettext,
++  desktop-file-utils,
++  wrapGAppsHook4,
++  gtk4,
++  libadwaita,
++  libportal-gtk4,
 +  gnome,
++  gnome-autoar,
++  glib-networking,
++  shared-mime-info,
++  libnotify,
++  libexif,
++  libjxl,
++  libseccomp,
++  librsvg,
++  webp-pixbuf-loader,
++  tracker,
++  tracker-miners,
++  gexiv2,
++  libselinux,
++  libcloudproviders,
++  gdk-pixbuf,
++  substituteAll,
++  gnome-desktop,
++  gst_all_1,
++  gsettings-desktop-schemas,
++  gnome-user-share,
++  gobject-introspection,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs:{
-   pname = "nautilus-python";
-   version = "4.0.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nautilus";
+   version = "46.2";
  
--  outputs = [ "out" "dev" "doc" "devdoc" ];
+-  outputs = [ "out" "dev" "devdoc" ];
 +  outputs = [
 +    "out"
 +    "dev"
-+    "doc"
 +    "devdoc"
 +  ];
  
    src = fetchurl {
--    url = "mirror://gnome/sources/nautilus-python/${lib.versions.majorMinor version}/nautilus-python-${version}.tar.xz";
-+    url = "mirror://gnome/sources/nautilus-python/${lib.versions.majorMinor finalAttrs.version}/nautilus-python-${finalAttrs.version}.tar.xz";
-     hash = "sha256-/EnBBPsyoK0ZWmawE2eEzRnRDYs+jVnV7n9z6PlOko8=";
-   };
- 
-@@ -51,7 +57,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "nautilus-python";
-     };
-   };
- 
-@@ -62,4 +68,4 @@ stdenv.mkDerivation rec {
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-   };
--}
-+})
+     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";

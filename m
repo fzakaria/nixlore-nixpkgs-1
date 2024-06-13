@@ -1,22 +1,17 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Thu, 13 Jun 2024 14:23:43 +0000
-Message-ID: <319131.rc1638312491@nixpkgs.nixlore.dev>
-In-Reply-To: <319131.patch.2d88a5f17a11@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev> <319131.patch.2d88a5f17a11@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 14:24:49 +0000
+Message-ID: <319131.r2115958418@nixpkgs.nixlore.dev>
+In-Reply-To: <319131@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1638312491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#pullrequestreview-2115958418
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -96,46 +114,45 @@ stdenv.mkDerivation (finalAttrs: {
->      "dev"
->    ];
->  
-> -  buildInputs = [
+Changes requested.
 
-Same here.
+Please also squash the commits per-package.

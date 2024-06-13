@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
-Date: Thu, 13 Jun 2024 14:17:02 +0000
-Message-ID: <310617.c2165808196@nixpkgs.nixlore.dev>
-In-Reply-To: <310617@nixpkgs.nixlore.dev>
-References: <310617@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 14:22:59 +0000
+Message-ID: <310617.rc1638311301@nixpkgs.nixlore.dev>
+In-Reply-To: <310617.rc1637089697@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev> <310617.rc1637089697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2165808196
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1638311301
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also not sure that the right thing to do here is to separate the expressions for the v1 and version 2 attributes... If they are separate, they might eventually change through out time differently. If the current `common.nix` would have been very complicated, I'd agree it would be smarter to share a `common.nix` file, like what they do with the different Thunderbird variants, and the chromium and Firefox variants... This is such a simple and classic expression that it doesn't worth it IMO.
+> diff --git a/pkgs/development/python-modules/babeltrace2/default.nix b/pkgs/development/python-modules/babeltrace2/default.nix
+> @@ -0,0 +1,17 @@
+> +{ toPythonModule
+> +, python
+> +, babeltrace2
+> +, swig
+> +}:
+> +
+> +toPythonModule (babeltrace2.overrideAttrs ({ nativeBuildInputs ? [ ], configureFlags ? [ ], ... }: {
+
+> I also find it very confusing the `nativeBuildInputs ? []` and `configureFlags ? []` function...
+
+Yeah, I thought that this is a bit awkward. I'll try to come up with a cleaner solution. Perhaps splitting v1 and v2 as you suggest.

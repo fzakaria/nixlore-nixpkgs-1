@@ -1,15 +1,17 @@
-From: "ASHGOLDOFFICIAL" <ASHGOLDOFFICIAL@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyscraper: init at 3.14.0
-Date: Thu, 13 Jun 2024 12:31:19 +0000
-Message-ID: <319150.c2165523482@nixpkgs.nixlore.dev>
-In-Reply-To: <319150@nixpkgs.nixlore.dev>
-References: <319150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] nixos/amdvlk: init module
+Date: Thu, 13 Jun 2024 12:32:08 +0000
+Message-ID: <319512.c2165525298@nixpkgs.nixlore.dev>
+In-Reply-To: <319512@nixpkgs.nixlore.dev>
+References: <319512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319150#issuecomment-2165523482
-X-GitHub-Login: ASHGOLDOFFICIAL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319512#issuecomment-2165525298
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This program require `7z` (found in `p7zip`) during runtime (for some operations). How can I make it available for it? If `p7zip` is installed on my system, it finds it. But I would like not to install `p7zip` system-wide. I tried different `buildInputs`, `path` (I don't know what it actually do), no success so far.
+> 23.11 is so late in its release cycle. Do we really want to add a new feature to it?
+
+I really not into it either, hence why i propose https://github.com/NixOS/nixpkgs/pull/319555

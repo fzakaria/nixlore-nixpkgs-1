@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.9.3 -> 0.10.0
-Date: Thu, 13 Jun 2024 09:35:13 +0000
-Message-ID: <319476.c2165132289@nixpkgs.nixlore.dev>
-In-Reply-To: <319476@nixpkgs.nixlore.dev>
-References: <319476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-source.electron_{27,28}: remove instead of marking them as EOL, remove no longer needed version conditionals
+Date: Thu, 13 Jun 2024 09:35:23 +0000
+Message-ID: <319415.merged.1718271323@nixpkgs.nixlore.dev>
+In-Reply-To: <319415@nixpkgs.nixlore.dev>
+References: <319415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319476#issuecomment-2165132289
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319415
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+Merged into master as fb9cdbda70e96d8570f351fd385862f50a009717.

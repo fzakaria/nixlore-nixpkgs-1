@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pympress: fix gstreamer support
-Date: Thu, 13 Jun 2024 09:12:10 +0000
-Message-ID: <319525.r2115231365@nixpkgs.nixlore.dev>
-In-Reply-To: <319525@nixpkgs.nixlore.dev>
-References: <319525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama.tests: fix the eval
+Date: Thu, 13 Jun 2024 09:18:42 +0000
+Message-ID: <319518.c2165096353@nixpkgs.nixlore.dev>
+In-Reply-To: <319518@nixpkgs.nixlore.dev>
+References: <319518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319525#pullrequestreview-2115231365
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319518#issuecomment-2165096353
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+AFAIU it's an ofborg bug not to distinguish syntactic eval failures from failures like unsupported platforms or version range asserts. I personally think it ought to be fixed.

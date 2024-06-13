@@ -1,15 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] irrd: 4.4.2 -> 4.4.4; fix build
-Date: Thu, 13 Jun 2024 15:27:40 +0000
-Message-ID: <319522.merged.1718292460@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 15:28:12 +0000
+Message-ID: <319522.c2166008073@nixpkgs.nixlore.dev>
 In-Reply-To: <319522@nixpkgs.nixlore.dev>
 References: <319522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319522
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319522#issuecomment-2166008073
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18214ff3c973768c304c686bdf3b61393d452ce0.
+Successfully created backport PR for `release-24.05`:
+- #319593

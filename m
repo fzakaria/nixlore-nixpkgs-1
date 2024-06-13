@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "devplayer0" <devplayer0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/piped: init module
-Date: Thu, 13 Jun 2024 09:35:39 +0000
-Message-ID: <317817.c2165133143@nixpkgs.nixlore.dev>
-In-Reply-To: <317817@nixpkgs.nixlore.dev>
-References: <317817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL: add libcaca video driver
+Date: Thu, 13 Jun 2024 09:39:57 +0000
+Message-ID: <317580.c2165142130@nixpkgs.nixlore.dev>
+In-Reply-To: <317580@nixpkgs.nixlore.dev>
+References: <317580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317817#issuecomment-2165133143
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317580#issuecomment-2165142130
+X-GitHub-Login: devplayer0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Now it is OK to merge. You can undraft.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4084
+Thanks :)

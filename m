@@ -1,15 +1,26 @@
-From: "presto8" <presto8@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xss-lock: add warning for startx
-Date: Thu, 13 Jun 2024 01:42:32 +0000
-Message-ID: <310880.c2164194434@nixpkgs.nixlore.dev>
-In-Reply-To: <310880@nixpkgs.nixlore.dev>
-References: <310880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
+Date: Thu, 13 Jun 2024 10:14:00 +0000
+Message-ID: <310617.rc1637956670@nixpkgs.nixlore.dev>
+In-Reply-To: <310617.rc1637085722@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev> <310617.rc1637085722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310880#issuecomment-2164194434
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1637956670
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see #319435 and maybe we can continue the conversation over there?
+> diff --git a/pkgs/development/tools/misc/babeltrace/common.nix b/pkgs/development/tools/misc/babeltrace/common.nix
+> @@ -0,0 +1,43 @@
+> +{ lib
+> +, stdenv
+> +, fetchzip
+> +, autoreconfHook
+> +, pkg-config
+> +, glib
+> +, elfutils
+> +
+
+Yes, this simplify things.

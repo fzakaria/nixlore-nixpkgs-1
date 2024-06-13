@@ -1,27 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "medv" <medv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nautilus: Add NixOS module and pass extensions thru wrapper
-Date: Thu, 13 Jun 2024 11:33:12 +0000
-Message-ID: <319535.rc1638055099@nixpkgs.nixlore.dev>
-In-Reply-To: <319535.patch.b896cba908d4@nixpkgs.nixlore.dev>
-References: <319535@nixpkgs.nixlore.dev> <319535.patch.b896cba908d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.4 -> 1.1.13
+Date: Thu, 13 Jun 2024 11:35:18 +0000
+Message-ID: <319240.c2165398853@nixpkgs.nixlore.dev>
+In-Reply-To: <319240@nixpkgs.nixlore.dev>
+References: <319240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319535#discussion_r1638055099
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319240#issuecomment-2165398853
+X-GitHub-Login: medv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-> @@ -35,105 +37,121 @@
-> [...]
-> +    inherit
-> +      makeWrapper
-> +      symlinkJoin
-> +      nautilusExtensions
-> +      lib
-> +      ;
-> +    nautilus = unwrapped;
-> +  }
+https://github.com/NixOS/nixpkgs/pull/317957
 
-Maybe we can put this logic in the service, and expose in `pkgs` both `nautilus-with-extensions` and `nautilus`? This way also the diff will be smaller.
+Take a look at the diff here. You need to generate the hashes.
+If you are unaware, you can also wait for 4-5 days and a 1.1.13 PR will be automatically created by @r-ryantm. It is not required to wait for these to be merged, you can use the PR refs / commit hash as an input in your flake - it will only cost you the compilation compute which in the case of bun is little.

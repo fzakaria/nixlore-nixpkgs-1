@@ -1,59 +1,29 @@
-From: "tmarkov" <tmarkov@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sway and Hyprland modules incompatible
-Date: Thu, 13 Jun 2024 18:44:58 +0000
-Message-ID: <319630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ksoloti: init at 1.0.12-8
+Date: Thu, 13 Jun 2024 18:45:39 +0000
+Message-ID: <319591.rc1638730589@nixpkgs.nixlore.dev>
+In-Reply-To: <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
+References: <319591@nixpkgs.nixlore.dev> <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319630
-X-GitHub-Login: tmarkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#discussion_r1638730589
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It is impossible to have both sway and hyprland enabled at the same time.
+> diff --git a/pkgs/by-name/ks/ksoloti/package.nix b/pkgs/by-name/ks/ksoloti/package.nix
+> @@ -0,0 +1,181 @@
+> [...]
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "Ksoloti";
+> +      exec = "ksoloti";
+> +      icon = "ksoloti";
+> +      desktopName = "Ksoloti";
+> +      comment = "Ksoloti patcher";
 
-### Steps To Reproduce
+```suggestion
+      comment = meta.description;
 ```
-programs.sway.enable = true;
-programs.hyprland.enable = true;
-```
-then nixos-rebuild results in:
-```
-...
-error: The option `xdg.portal.wlr.enable' has conflicting definition values:
-       - In `/nix/store/dydg48djlykksz8cxq0xjplyxpa9pvf4-source/nixos/modules/programs/wayland/sway.nix': true
-       - In `/nix/store/dydg48djlykksz8cxq0xjplyxpa9pvf4-source/nixos/modules/programs/wayland/hyprland.nix': false
-       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-```
-### Expected behavior
-Have a system with both sway and hyprland available simultaneously.
-
-### Additional context
-
-Caused by #315827.
-
-### Notify maintainers
-
-@wozeparrot @fufexan
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.1, NixOS, 24.05 (Uakari), 24.05.20240517.4a6b83b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/0aavdx9m5ms1cj5pb1dx0brbrbigy8ij-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319630

@@ -1,51 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/47] Move various packages out of gnome scope
-Date: Thu, 13 Jun 2024 21:48:08 +0000
-Message-ID: <319659@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/47] gnome: Mention that the scope should not get new packages
+Date: Thu, 13 Jun 2024 21:48:09 +0000
+Message-ID: <319659.patch.b0a6721b1d57@nixpkgs.nixlore.dev>
+In-Reply-To: <319659@nixpkgs.nixlore.dev>
+References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/b0a6721b1d57febd79942f414eaa4096197e6086
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Mainly, the consensus of GNOME maintainers a long time ago was that the scope is more trouble than it’s worth:
 
-We have been slowly disbanding it since it offers little benefit.
-
-Extracted from https://github.com/NixOS/nixpkgs/pull/319535
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - nixosTests.{gnome,gnome-xorg,cinnamon,pantheon}
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Overlays are even harder (`overrideScope` required).
+- Referring to non-leaf packages outside the scope is annoying – `callPackage` can only inject the scope, and overriding the dependencies requires modifying the scope.
+- Attributes already have `gnome-` as prefix so it would be duplicated in the scope name.
+- Selection criteria are unclear – should this just be core package set?
+- Upstream package status is fluent – what should we do if an app becomes a part of core, what if it gets removed?
+- Main benefit was ability to update all GNOME packages at once but we still needed to do libraries like GLib or GTK manually. Nowadays we use [predicate matching on `updateScript` name](https://github.com/NixOS/nixpkgs/blob/517d8466ca9e858f12ba1a99c5e6ae355dbc45c1/maintainers/scripts/update.nix#L165) but there is still room for improvement (e.g. adding tags).
 ---
+ pkgs/desktops/gnome/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319659
-base-commit: 87878822b1eddb41f87274f10054e7a48ecd7209
+diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
+index 85a78c6d18fd..e0aedd09f4d9 100644
+--- a/pkgs/desktops/gnome/default.nix
++++ b/pkgs/desktops/gnome/default.nix
+@@ -1,5 +1,6 @@
+ { config, pkgs, lib }:
+ 
++# NOTE: New packages should generally go to top-level instead of here!
+ lib.makeScope pkgs.newScope (self: with self; {
+   updateScript = callPackage ./update.nix { };
+ 

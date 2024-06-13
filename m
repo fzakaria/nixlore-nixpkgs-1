@@ -1,19 +1,15 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librandombytes: init at 20240318
-Date: Thu, 13 Jun 2024 18:07:24 +0000
-Message-ID: <317781.c2166470813@nixpkgs.nixlore.dev>
-In-Reply-To: <317781@nixpkgs.nixlore.dev>
-References: <317781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.21.1 -> 7.21.2
+Date: Thu, 13 Jun 2024 18:16:43 +0000
+Message-ID: <317905.merged.1718302603@nixpkgs.nixlore.dev>
+In-Reply-To: <317905@nixpkgs.nixlore.dev>
+References: <317905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317781#issuecomment-2166470813
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317905
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317781` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- librandombytes
+Merged into master as 22e4a3f630daaa9c34b30f01dbdbc046e76cb5cc.

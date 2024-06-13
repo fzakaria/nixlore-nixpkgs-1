@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama.tests: fix the eval
-Date: Thu, 13 Jun 2024 11:21:19 +0000
-Message-ID: <319518.closed.1718277679@nixpkgs.nixlore.dev>
-In-Reply-To: <319518@nixpkgs.nixlore.dev>
-References: <319518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igvm-tooling: add katexochen as maintainer
+Date: Thu, 13 Jun 2024 11:22:07 +0000
+Message-ID: <319536.r2115508826@nixpkgs.nixlore.dev>
+In-Reply-To: <319536@nixpkgs.nixlore.dev>
+References: <319536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319518
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319536#pullrequestreview-2115508826
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: malt3 <malt3@users.noreply.github.com>

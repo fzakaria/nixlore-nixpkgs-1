@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Thu, 13 Jun 2024 07:53:45 +0000
-Message-ID: <319053.c2164898799@nixpkgs.nixlore.dev>
-In-Reply-To: <319053@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev>
+Subject: Re: postgres fails to start when template database with collation version mismatch is needed at startup
+Date: Thu, 13 Jun 2024 07:57:18 +0000
+Message-ID: <318777.c2164908593@nixpkgs.nixlore.dev>
+In-Reply-To: <318777@nixpkgs.nixlore.dev>
+References: <318777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2164898799
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318777#issuecomment-2164908593
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ModuleNotFoundError: No module named 'rapidocr_onnxruntime'
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@natsukium Do you have an idea on how we could fix this?
+https://discourse.nixos.org/t/nextcloud-failed-to-run-since-recent-update/46938/1

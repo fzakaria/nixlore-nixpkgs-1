@@ -1,19 +1,19 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] 24.11 rename codeName to Vicuna
-Date: Thu, 13 Jun 2024 18:24:49 +0000
-Message-ID: <318511.c2166505685@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 18:36:26 +0000
+Message-ID: <318511.c2166525728@nixpkgs.nixlore.dev>
 In-Reply-To: <318511@nixpkgs.nixlore.dev>
 References: <318511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318511#issuecomment-2166505685
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318511#issuecomment-2166525728
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What makes it hard is when everyone has already concluded there's nothing left to do
+Correct me if I'm wrong, but updating to Vicuña breaks _running_ any package using the popular Azure Core .NET library, including third-party packages that we have no control over, even ones that might've ran perfectly fine for years without changes. So even if we had patches for Nixpkgs (which we don't yet, and it [might be tricky](https://github.com/NixOS/nixpkgs/issues/315574#issuecomment-2158886489) and take a while), _every_ use site would have to update their Nixpkgs pin to fix it too.
 
-Nobody has said that there's nothing left to do. This is a simple solution that we can use to make dotnet work, while we wait for a fix upstream or for someone to submit a patch to nixpkgs. 
+On the other hand, we can save this trouble for so many users with this inconsequential _one-character_ change on our side. Yes, there's multiple solutions (there always is), but there's also tradeoffs involved, and in this case they clearly favor this one imo.
 
-That being said, in the small chance than neither of those 2 things happen when it gets closer to the 24.11 release, perhaps it would be a good idea to make the original issue a blocker for release until upstream is fixed, or a patch is submitted. In the unlikely case that it's a lot closer to release without a solution, then maybe the discussion should happen again about the name. Given that the goal is to have the nix constitutional assembly together by September, there's at least some chance there will be more community structure to discuss problems like this before the next release.
+And if somebody really wants to have a meaningful impact on language diversity, I recommend investing that energy into localisation support for our documentation and error messages!

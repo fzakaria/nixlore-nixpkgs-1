@@ -1,19 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/amdvlk: `hardware.amdgpu.amdvlk` -> `hardware.amdvlk`
-Date: Thu, 13 Jun 2024 13:10:34 +0000
-Message-ID: <319555.c2165627863@nixpkgs.nixlore.dev>
-In-Reply-To: <319555@nixpkgs.nixlore.dev>
-References: <319555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python: automate pythonRelaxDepsHook
+Date: Thu, 13 Jun 2024 13:11:05 +0000
+Message-ID: <319432.rc1638191474@nixpkgs.nixlore.dev>
+In-Reply-To: <319432.patch.dcbea14e571d@nixpkgs.nixlore.dev>
+References: <319432@nixpkgs.nixlore.dev> <319432.patch.dcbea14e571d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319555#issuecomment-2165627863
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319432#discussion_r1638191474
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I specifically named it as a submodule of `amdgpu` as I plan to add new modules under the family. And really, let's be real, there wouldn't be any `amdvlk` driver without `amdgpu`.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -290,6 +295,11 @@ let
+>      ] ++ optionals (python.pythonAtLeast "3.3") [
+>        # Optionally enforce PEP420 for python3
+>        pythonNamespacesHook
+> +    ] ++ lib.optionals (
+> +      isTrue (attrs.pythonRelaxDeps or false) || isNonEmptyList (attrs.pythonRelaxDeps or []) ||
+> +      isTrue (attrs.pythonRemoveDeps or false) || isNonEmptyList (attrs.pythonRemoveDeps or [])
 
-`hardware.nvidia` in nixpkgs is pretty much complete while `hardware.amdgpu` did not exist, until now. This would have been solved in future one way or another. And this collision would have occurred anyway, since nixos-hardware is not versioned. 
+Is this expression equivalent to this one?
 
-I'd recommend closing this and going down the backporting and removing duplicate (from nixos-hardware) route. Keeping both module is not sustainable.
+```nix
+attrs?pythonRelaxDeps || attrs?pythonRemoveDeps
+```

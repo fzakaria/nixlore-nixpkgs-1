@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] nixos/amdvlk: init module
-Date: Thu, 13 Jun 2024 09:00:11 +0000
-Message-ID: <319512.c2165054906@nixpkgs.nixlore.dev>
-In-Reply-To: <319512@nixpkgs.nixlore.dev>
-References: <319512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2023-05-28 -> 0-unstable-2024-06-12
+Date: Thu, 13 Jun 2024 09:02:26 +0000
+Message-ID: <319517.c2165059878@nixpkgs.nixlore.dev>
+In-Reply-To: <319517@nixpkgs.nixlore.dev>
+References: <319517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319512#issuecomment-2165054906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319517#issuecomment-2165059878
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-23.11 is so late in its release cycle. Do we really want to add a new feature to it?
+commit message needs to match version

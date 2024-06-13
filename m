@@ -1,41 +1,25 @@
-From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishin: upgrade electron to v30
-Date: Thu, 13 Jun 2024 03:46:20 +0000
-Message-ID: <319470.patch.5e4fd0a2a241@nixpkgs.nixlore.dev>
-In-Reply-To: <319470@nixpkgs.nixlore.dev>
-References: <319470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove one year inactive maintainer kiwi
+Date: Thu, 13 Jun 2024 03:50:23 +0000
+Message-ID: <319269.c2164309699@nixpkgs.nixlore.dev>
+In-Reply-To: <319269@nixpkgs.nixlore.dev>
+References: <319269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319470/commits/5e4fd0a2a241359dff7caaeb361f85c097781967
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319269#issuecomment-2164309699
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses #319252: v27 has been EOL since 2024/04/16.
----
- pkgs/applications/audio/feishin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [committers] would generally (I think) want to wait for review from a maintainer if there is one
 
-diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
-index 90561314fec9..98a0c5edebce 100644
---- a/pkgs/applications/audio/feishin/default.nix
-+++ b/pkgs/applications/audio/feishin/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
--  electron_27,
-+  electron_30,
-   darwin,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -20,7 +20,7 @@ let
-     hash = "sha256-eNGHrSF/MgRHh0CVc0l8denZIbAnPXwFCZJZcvF+Xtc=";
-   };
- 
--  electron = electron_27;
-+  electron = electron_30;
- in
- buildNpmPackage {
-   inherit pname version;
+Realistically there is no onboarding for committers, and even most _contributors_ are aware that maintainers aren't necessarily active despite being listed, so I wouldn't generalise along these lines for committers.
+
+But I agree that it'd cause confusion for _end users_. Maintainership should simply be an accurate reflection of the state of care for the package, not some kind of exclusive ownership - former maintainers are welcome to contribute without being maintainer, or come back as maintainer, should they choose so in the future.
+
+Besides, maintainership is fluid, so as long as maintainers are notified in such removal PRs after extended inactivity, and don't respond for (say) a week after the tag, I don't see a major issue personally.
+
+> Certainly though having a formal process would be best.
+
+which is pending the rfc

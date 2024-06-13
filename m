@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.0.39 -> 0.1.0
-Date: Thu, 13 Jun 2024 14:34:37 +0000
-Message-ID: <318862.c2165859019@nixpkgs.nixlore.dev>
-In-Reply-To: <318862@nixpkgs.nixlore.dev>
-References: <318862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyprland: enable xdg.portal by default + use lib.mkDefault for enableWlrPortal
+Date: Thu, 13 Jun 2024 15:12:11 +0000
+Message-ID: <318759.r2116097169@nixpkgs.nixlore.dev>
+In-Reply-To: <318759@nixpkgs.nixlore.dev>
+References: <318759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318862#issuecomment-2165859019
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318759#pullrequestreview-2116097169
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318862` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- rio
-- rio.terminfo
+Could make the commit easier to grep for by using `nixos/hyprland:` instead of `hyprland module:`. See the [file history](https://github.com/NixOS/nixpkgs/commits/release-24.05/nixos/modules/programs/wayland/hyprland.nix).

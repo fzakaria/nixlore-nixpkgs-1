@@ -1,32 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vgmtrans
-Date: Thu, 13 Jun 2024 18:46:03 +0000
-Message-ID: <319631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ksoloti: init at 1.0.12-8
+Date: Thu, 13 Jun 2024 18:50:36 +0000
+Message-ID: <319591.rc1638736050@nixpkgs.nixlore.dev>
+In-Reply-To: <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
+References: <319591@nixpkgs.nixlore.dev> <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319631
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#discussion_r1638736050
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17475,6 +17475,15 @@
+> [...]
+> +  repomaa = {
+> +    name = "Joakim Repomaa";
+> +    email = "nixpkgs@pimeys.pm";
+> +    github = "repomaa";
+> +    githubId = 1074324;
+> +    keys = [{
+> +      fingerprint = "F0AF 1CE3 4733 B223 17A8  937D 0555 7F53 CD3C 6458";
+> +    }];
 
-VGMTrans converts a music files used in console video games into standard midi and dls/sf2 files. It also plays these files in-program.
+- [x] Verified `githubId`: https://api.github.com/user/1074324
+- [x] Verified gpg key: `gh api /users/repomaa/gpg_keys | jq '.[0].raw_key' -r | gpg --show-keys`
 
-**Metadata**
+:+1: 
 
-* homepage URL: https://github.com/vgmtrans/vgmtrans
-* source URL: https://github.com/vgmtrans/vgmtrans
-* license: zlib/libpng
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319631
+Could you put this in another commit with the message `maintainers: add repomaa`?

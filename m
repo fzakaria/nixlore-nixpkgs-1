@@ -1,29 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trivial: make pkgs.writeText always fixed output
-Date: Thu, 13 Jun 2024 17:08:45 +0000
-Message-ID: <318872.rc1638598234@nixpkgs.nixlore.dev>
-In-Reply-To: <318872.patch.9f4b1064c6c9@nixpkgs.nixlore.dev>
-References: <318872@nixpkgs.nixlore.dev> <318872.patch.9f4b1064c6c9@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs cross compiling for raspberry pi armv6l
+Date: Thu, 13 Jun 2024 17:11:21 +0000
+Message-ID: <319036.c2166343485@nixpkgs.nixlore.dev>
+In-Reply-To: <319036@nixpkgs.nixlore.dev>
+References: <319036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#discussion_r1638598234
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319036#issuecomment-2166343485
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -127,7 +127,14 @@ rec {
-> [...]
->    # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
-> -  writeText = name: text: writeTextFile { inherit name text; };
-> +  writeText = name: text: writeTextFile {
-> +    inherit name text;
-> +    derivationArgs = rec {
-> +      outputHashAlgo = "sha256";
-> +      outputHashMode = "flat";
-> +      outputHash = builtins.hashString outputHashAlgo (builtins.toString text);
+I hacked around this problem:
 
-```suggestion
-      outputHash = builtins.hashString outputHashAlgo text;
+```nix
+    preBuild = lib.optionalString isCross ''
+      mkdir deps/v8/gnu
+      touch deps/v8/gnu/stubs-32.h
+    '';
 ```
+
+This actually seems to work!
+
+But now I run into a new Problem:
+
+```
+/nix/store/bgcaxhhxswzvmxjbbgvvaximm5hwghz1-binutils-2.41/bin/ld: /build/node-v20.12.2/out/Release/obj.host/deps/simdutf/libsimdutf.a: error adding symbols: archive has no index; run ranlib to add one
+collect2: error: ld returned 1 exit status
+```
+
+Has anyone an idea how to fix this?

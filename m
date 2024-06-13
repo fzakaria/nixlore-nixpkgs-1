@@ -1,31 +1,35 @@
 From: "peigongdsd" <51317171+peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Add peigongdsd to maintainers
-Date: Thu, 13 Jun 2024 21:14:18 +0000
-Message-ID: <319654.patch.eb24c8d40dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Update maintainer-list.nix
+Date: Thu, 13 Jun 2024 21:14:19 +0000
+Message-ID: <319654.patch.f0f565f9a12f@nixpkgs.nixlore.dev>
 In-Reply-To: <319654@nixpkgs.nixlore.dev>
 References: <319654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319654/commits/eb24c8d40dec7237cb20bc722784a005e9c8a103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319654/commits/f0f565f9a12f3cff8be25400675f52359ee52401
 X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/kvmtool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
-index 80e74e7d205b..b3e20aacd4e0 100644
---- a/pkgs/applications/virtualization/kvmtool/default.nix
-+++ b/pkgs/applications/virtualization/kvmtool/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
-     description = "Lightweight tool for hosting KVM guests";
-     homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git/tree/README";
-     license = licenses.gpl2Only;
--    maintainers = with maintainers; [ astro mfrw ];
-+    maintainers = with maintainers; [ astro mfrw peigongdsd ];
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     mainProgram = "lkvm";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 897b3b6d93a0..7dd0f6cdcc64 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16010,6 +16010,12 @@
+     githubId = 920910;
+     name = "peelz";
    };
++  peigongdsd = {
++    email = "peigong2013@outlook.com";
++    github = "peigongdsd";
++    githubId = 	51317171;
++    name = "Peilin Lee";
++  };
+   pelme = {
+     email = "andreas@pelme.se";
+     github = "pelme";

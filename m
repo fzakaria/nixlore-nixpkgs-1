@@ -1,53 +1,45 @@
-From: "blotero" <blotero@users.noreply.github.com>
+From: "Brandon Lotero" <blotero@fluidattacks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: 13.2.0 -> 13.11.0
-Date: Thu, 13 Jun 2024 23:22:32 +0000
-Message-ID: <319676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cypress: 13.2.0 -> 13.11.0
+Date: Thu, 13 Jun 2024 23:22:33 +0000
+Message-ID: <319676.patch.c27cab79f15b@nixpkgs.nixlore.dev>
+In-Reply-To: <319676@nixpkgs.nixlore.dev>
+References: <319676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319676/commits/c27cab79f15be9390d754332336ae174733f6001
 X-GitHub-Login: blotero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Dump from cypress 13.2.0 to 13.11.0
-
-Changelog: https://docs.cypress.io/guides/references/changelog#13-11-0
-
-## Things done
-
-Changed checksum for aarch64-linux and x86_64-linux.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/cypress/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319676
-base-commit: 50cb79953316d86bff74e80ead61abc304b04639
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+index 8ce3c5aef739..3a3392300d95 100644
+--- a/pkgs/development/web/cypress/default.nix
++++ b/pkgs/development/web/cypress/default.nix
+@@ -18,11 +18,11 @@ let
+   availableBinaries = {
+     x86_64-linux = {
+       platform = "linux-x64";
+-      checksum = "sha256-9o0nprGcJhudS1LNm+T7Vf0Dwd1RBauYKI+w1FBQ3ZM=";
++      checksum = "sha256-nimnr5JYlgdudbXGV+b0Hit8bZjZw+MY2C2qSlyx2cg=";
+     };
+     aarch64-linux = {
+       platform = "linux-arm64";
+-      checksum = "sha256-aW3cUZqAdiOLzOC9BQM/bTkDVyw24Dx9nBSXgbiKe4c=";
++      checksum = "sha256-QTDpVs4Fv+CsLxhrUxY1cYHyOqW7bXbAo3Nn4axV55c=";
+     };
+   };
+   inherit (stdenv.hostPlatform) system;
+@@ -30,7 +30,7 @@ let
+   inherit (binary) platform checksum;
+ in stdenv.mkDerivation rec {
+   pname = "cypress";
+-  version = "13.2.0";
++  version = "13.11.0";
+ 
+   src = fetchzip {
+     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";

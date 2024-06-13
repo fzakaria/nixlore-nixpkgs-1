@@ -1,17 +1,17 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtsls: init at 0.2.3
-Date: Thu, 13 Jun 2024 07:21:17 +0000
-Message-ID: <319501.c2164794912@nixpkgs.nixlore.dev>
-In-Reply-To: <319501@nixpkgs.nixlore.dev>
-References: <319501@nixpkgs.nixlore.dev>
+Subject: Re: Ollama: only sometimes running on GPU
+Date: Thu, 13 Jun 2024 07:28:16 +0000
+Message-ID: <319303.c2164821200@nixpkgs.nixlore.dev>
+In-Reply-To: <319303@nixpkgs.nixlore.dev>
+References: <319303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319501#issuecomment-2164794912
-X-GitHub-Login: wizardlink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319303#issuecomment-2164821200
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't ran the `nixpkgs-review` test successfully, but it fails at 05d7f5e6d9a7, so not sure what I should do here.
+The nature of this problem makes me think it could be a bug in upstream ollama; I'm not sure if this has anything to do with nix or not.  I think it could be a good idea to create an issue on ollama's repo.
 
-Also haven't added myself to `maintainers.nix`, I don't think it would be relevant here? I also have a PR (#297598) with it being added, so maybe that should stay just there.
+If you want, you could try building the unstable version of ollama, which is currently 0.1.42. Maybe that won't have this issue? If so, it might be time for me to backport the more recent version of ollama to stable nixos.

@@ -1,17 +1,29 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Thu, 13 Jun 2024 16:55:38 +0000
-Message-ID: <319053.c2166253546@nixpkgs.nixlore.dev>
-In-Reply-To: <319053@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trivial: make pkgs.writeText always fixed output
+Date: Thu, 13 Jun 2024 17:08:45 +0000
+Message-ID: <318872.rc1638598234@nixpkgs.nixlore.dev>
+In-Reply-To: <318872.patch.9f4b1064c6c9@nixpkgs.nixlore.dev>
+References: <318872@nixpkgs.nixlore.dev> <318872.patch.9f4b1064c6c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2166253546
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#discussion_r1638598234
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pluiedev Hope you don't mind me pushing a commit, it is mainly for helping you. I didn't rebased it myself so it's easier to pickup from where you left.
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -127,7 +127,14 @@ rec {
+> [...]
+>    # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
+> -  writeText = name: text: writeTextFile { inherit name text; };
+> +  writeText = name: text: writeTextFile {
+> +    inherit name text;
+> +    derivationArgs = rec {
+> +      outputHashAlgo = "sha256";
+> +      outputHashMode = "flat";
+> +      outputHash = builtins.hashString outputHashAlgo (builtins.toString text);
 
-All good! I'm physically not feeling that well today so I really do appreciate that help haha
+```suggestion
+      outputHash = builtins.hashString outputHashAlgo text;
+```

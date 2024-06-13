@@ -1,29 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
-Date: Thu, 13 Jun 2024 14:06:33 +0000
-Message-ID: <310617.rc1638284300@nixpkgs.nixlore.dev>
-In-Reply-To: <310617.rc1637091159@nixpkgs.nixlore.dev>
-References: <310617@nixpkgs.nixlore.dev> <310617.rc1637091159@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 14:12:09 +0000
+Message-ID: <310617.rc1638293779@nixpkgs.nixlore.dev>
+In-Reply-To: <310617.rc1637089697@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev> <310617.rc1637089697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1638284300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1638293779
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18118,9 +18118,11 @@ with pkgs;
->  
->    b4 = callPackage ../development/tools/b4 { };
->  
-> -  babeltrace = callPackage ../development/tools/misc/babeltrace/v1.nix { };
-> +  babeltracePackages = callPackage ../development/tools/misc/babeltrace { };
+> diff --git a/pkgs/development/python-modules/babeltrace2/default.nix b/pkgs/development/python-modules/babeltrace2/default.nix
+> @@ -0,0 +1,17 @@
+> +{ toPythonModule
+> +, python
+> +, babeltrace2
+> +, swig
+> +}:
+> +
+> +toPythonModule (babeltrace2.overrideAttrs ({ nativeBuildInputs ? [ ], configureFlags ? [ ], ... }: {
 
-> This was recommended [here](https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-1922860408). It think that using the recommended `babeltraceVersions` would be better than current `babeltracePackages` so I changed it.
+> The interface is for covering the differences between v1 and v2. Overriding is used for changes in Python package builds. If we extend the interface from the first commit to also allow conditional building of Python packages (e.g. by adding `enablePython` as you suggest bellow), this would complicate the expression a lot. I find it more manageable to use overrides here.
 
-I liked most this option:
+Personally it feels more complicated to me to use 2 different overriding schemes, and scattering the logic between different files. After all both derivations are built from the same source. I also find it very confusing the `nativeBuildInputs ? []` and `configureFlags ? []` function... What is the value given by reading these? 
 
-> * Use something like `inherit (callPackages ...) babeltrace babeltrace 2`
-
-I think there is no value in a `babeltracePackages` attribute set, when the attributes within this attribute set don't interact with each other, and there are just 2 of them. Also note it creates a bit more noise when you `nix search`.
+If you hadn't had used a function with two attribute sets as arguments it would have been at least more readable.

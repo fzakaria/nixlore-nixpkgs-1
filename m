@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python3Packages.pyinfra: 2.8 -> 2.9.2
-Date: Wed, 12 Jun 2024 12:02:56 +0000
-Message-ID: <297850.merged.1718193776@nixpkgs.nixlore.dev>
-In-Reply-To: <297850@nixpkgs.nixlore.dev>
-References: <297850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zenergy: init at 0-unstable-2024-10-10
+Date: Thu, 13 Jun 2024 16:53:08 +0000
+Message-ID: <297598.rc1638545560@nixpkgs.nixlore.dev>
+In-Reply-To: <297598.patch.b78661a7c167@nixpkgs.nixlore.dev>
+References: <297598@nixpkgs.nixlore.dev> <297598.patch.b78661a7c167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297850
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297598#discussion_r1638545560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e6aff28cc12fdfc937826354f19527ad009a9ae8.
+> diff --git a/pkgs/os-specific/linux/zenergy/default.nix b/pkgs/os-specific/linux/zenergy/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Based on AMD_ENERGY driver, but with some jiffies added so non-root users can read it safely.";
+> +    homepage = "https://github.com/BoukeHaarsma23/zenergy";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ wizardlink ];
+> +    platforms = platforms.linux;
+> +    outputsToInstall = [ "out" ];
+
+```suggestion
+```
+That's also the default

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi-upnext: init at 1.1.9+matrix1
-Date: Thu, 13 Jun 2024 18:09:55 +0000
-Message-ID: <319239.c2166475914@nixpkgs.nixlore.dev>
-In-Reply-To: <319239@nixpkgs.nixlore.dev>
-References: <319239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.33.0 -> 1.34.0
+Date: Thu, 13 Jun 2024 18:14:51 +0000
+Message-ID: <319451.merged.1718302491@nixpkgs.nixlore.dev>
+In-Reply-To: <319451@nixpkgs.nixlore.dev>
+References: <319451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239#issuecomment-2166475914
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319451
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-add-custom-kodi-plugins-yet-another-how-to-use-a-custom-derivation-in-my-flake-post/46238/11
+Merged into master as fbd6c7cb8d330a5013279d7b39987cf5d4e3fcb5.

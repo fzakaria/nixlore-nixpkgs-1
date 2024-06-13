@@ -1,261 +1,324 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/47] simple-scan: Move from gnome scope to top-level
-Date: Thu, 13 Jun 2024 21:48:27 +0000
-Message-ID: <319659.patch.fedc161645a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/47] gnome-common: Move from gnome scope to top-level
+Date: Thu, 13 Jun 2024 21:48:28 +0000
+Message-ID: <319659.patch.0fc6f66f88f1@nixpkgs.nixlore.dev>
 In-Reply-To: <319659@nixpkgs.nixlore.dev>
 References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/fedc161645a93a75219fadc81705e875dbf08824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/0fc6f66f88f16f9401d64d5a16a09ed35fb34d1a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Most of maintained software moved from Autotools to Meson by now.
 ---
- .../services/x11/desktop-managers/gnome.nix   |  2 +-
- pkgs/by-name/si/simple-scan/package.nix       | 89 +++++++++++++++++++
- .../gnome/core/simple-scan/default.nix        | 89 -------------------
- pkgs/desktops/gnome/default.nix               |  3 +-
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 91 insertions(+), 94 deletions(-)
- create mode 100644 pkgs/by-name/si/simple-scan/package.nix
- delete mode 100644 pkgs/desktops/gnome/core/simple-scan/default.nix
+ .../applications/graphics/glabels/default.nix |  4 ++--
+ .../misc/notify-osd-customizable/default.nix  |  4 ++--
+ pkgs/applications/misc/plank/default.nix      |  4 ++--
+ pkgs/applications/video/byzanz/default.nix    |  4 ++--
+ pkgs/by-name/gn/gnome-common/package.nix      | 21 +++++++++++++++++++
+ .../gnome/core/gnome-common/default.nix       | 21 -------------------
+ pkgs/desktops/gnome/default.nix               |  3 +--
+ pkgs/development/libraries/bamf/default.nix   |  4 ++--
+ .../libraries/keybinder/default.nix           |  4 ++--
+ .../libraries/keybinder3/default.nix          |  4 ++--
+ pkgs/development/libraries/libepc/default.nix |  3 ++-
+ .../libraries/osm-gps-map/default.nix         |  6 +++---
+ pkgs/top-level/all-packages.nix               |  8 ++-----
+ 13 files changed, 43 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/gn/gnome-common/package.nix
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-common/default.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index e9ae8692adbf..694160702e23 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -417,7 +417,7 @@ in
-             pkgs.loupe
-             pkgs.nautilus
-             pkgs.gnome-connections
--            simple-scan
-+            pkgs.simple-scan
-             pkgs.snapshot
-             totem
-             yelp
-diff --git a/pkgs/by-name/si/simple-scan/package.nix b/pkgs/by-name/si/simple-scan/package.nix
+diff --git a/pkgs/applications/graphics/glabels/default.nix b/pkgs/applications/graphics/glabels/default.nix
+index 461e1882d378..f5e026c75b71 100644
+--- a/pkgs/applications/graphics/glabels/default.nix
++++ b/pkgs/applications/graphics/glabels/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, barcode, gnome, autoreconfHook
++{ lib, stdenv, fetchurl, fetchpatch, barcode, gnome, gnome-common, autoreconfHook
+ , gtk3, gtk-doc, libxml2, librsvg , libtool, libe-book, gsettings-desktop-schemas
+ , intltool, itstool, makeWrapper, pkg-config, yelp-tools, qrencode
+ }:
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper intltool ];
+   buildInputs = [
+     barcode gtk3 gtk-doc yelp-tools
+-    gnome.gnome-common gsettings-desktop-schemas
++    gnome-common gsettings-desktop-schemas
+     itstool libxml2 librsvg libe-book libtool qrencode
+   ];
+ 
+diff --git a/pkgs/applications/misc/notify-osd-customizable/default.nix b/pkgs/applications/misc/notify-osd-customizable/default.nix
+index 49f6cf478fbb..20fe2ad6d82b 100644
+--- a/pkgs/applications/misc/notify-osd-customizable/default.nix
++++ b/pkgs/applications/misc/notify-osd-customizable/default.nix
+@@ -2,7 +2,7 @@
+ , dbus-glib
+ , fetchurl
+ , glib
+-, gnome
++, gnome-common
+ , libnotify
+ , libtool
+ , libwnck
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config makeWrapper libtool ];
+   buildInputs = [
+     glib libwnck libnotify dbus-glib
+-    gsettings-desktop-schemas gnome.gnome-common
++    gsettings-desktop-schemas gnome-common
+   ];
+ 
+   configureFlags = [ "--libexecdir=$(out)/bin" ];
+diff --git a/pkgs/applications/misc/plank/default.nix b/pkgs/applications/misc/plank/default.nix
+index 69be975be0ba..cd03f1521abf 100644
+--- a/pkgs/applications/misc/plank/default.nix
++++ b/pkgs/applications/misc/plank/default.nix
+@@ -5,7 +5,7 @@
+ , cairo
+ , dconf
+ , glib
+-, gnome
++, gnome-common
+ , gtk3
+ , libwnck
+ , libX11
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook
+     gettext
+-    gnome.gnome-common
++    gnome-common
+     libxml2 # xmllint
+     pkg-config
+     vala
+diff --git a/pkgs/applications/video/byzanz/default.nix b/pkgs/applications/video/byzanz/default.nix
+index bc88c2481467..a19f03727023 100644
+--- a/pkgs/applications/video/byzanz/default.nix
++++ b/pkgs/applications/video/byzanz/default.nix
+@@ -3,7 +3,7 @@
+ , wrapGAppsHook3
+ , cairo
+ , glib
+-, gnome
++, gnome-common
+ , gst_all_1
+ , gtk3
+ , intltool
+@@ -37,7 +37,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ pkg-config intltool ];
+   buildInputs = [
+     which
+-    gnome.gnome-common
++    gnome-common
+     glib
+     libtool
+     cairo
+diff --git a/pkgs/by-name/gn/gnome-common/package.nix b/pkgs/by-name/gn/gnome-common/package.nix
 new file mode 100644
-index 000000000000..e7f2954ca39f
+index 000000000000..0f9a1269b6ba
 --- /dev/null
-+++ b/pkgs/by-name/si/simple-scan/package.nix
-@@ -0,0 +1,89 @@
-+{ lib, stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkg-config
-+, gettext
-+, itstool
-+, python3
-+, wrapGAppsHook4
-+, cairo
-+, gdk-pixbuf
-+, colord
-+, glib
-+, libadwaita
-+, gtk4
-+, gusb
-+, packagekit
-+, libwebp
-+, libxml2
-+, sane-backends
-+, vala
-+, gnome
-+, gobject-introspection
-+}:
++++ b/pkgs/by-name/gn/gnome-common/package.nix
+@@ -0,0 +1,21 @@
++{ lib, stdenv, fetchurl, which, gnome, autoconf, automake }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "simple-scan";
-+  version = "46.0";
++  pname = "gnome-common";
++  version = "3.18.0";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    hash = "sha256-wW5lkBQv5WO+UUMSKzu7U/awCn2p2VL2HEf6Jve08Kk=";
++    url = "mirror://gnome/sources/gnome-common/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "22569e370ae755e04527b76328befc4c73b62bfd4a572499fde116b8318af8cf";
 +  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    gettext
-+    itstool
-+    pkg-config
-+    python3
-+    wrapGAppsHook4
-+    libxml2
-+    gobject-introspection # For setup hook
-+    vala
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    gdk-pixbuf
-+    colord
-+    glib
-+    gusb
-+    libadwaita
-+    gtk4
-+    libwebp
-+    packagekit
-+    sane-backends
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs data/meson_compile_gschema.py
-+  '';
-+
-+  doCheck = true;
 +
 +  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = "simple-scan";
-+    };
++    updateScript = gnome.updateScript { packageName = "gnome-common"; };
 +  };
 +
++  propagatedBuildInputs = [ which autoconf automake ]; # autogen.sh which is using gnome-common tends to require which
++
 +  meta = with lib; {
-+    description = "Simple scanning utility";
-+    mainProgram = "simple-scan";
-+    longDescription = ''
-+      A really easy way to scan both documents and photos. You can crop out the
-+      bad parts of a photo and rotate it if it is the wrong way round. You can
-+      print your scans, export them to pdf, or save them in a range of image
-+      formats. Basically a frontend for SANE - which is the same backend as
-+      XSANE uses. This means that all existing scanners will work and the
-+      interface is well tested.
-+    '';
-+    homepage = "https://gitlab.gnome.org/GNOME/simple-scan";
-+    license = licenses.gpl3Plus;
 +    maintainers = teams.gnome.members;
-+    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/desktops/gnome/core/simple-scan/default.nix b/pkgs/desktops/gnome/core/simple-scan/default.nix
+diff --git a/pkgs/desktops/gnome/core/gnome-common/default.nix b/pkgs/desktops/gnome/core/gnome-common/default.nix
 deleted file mode 100644
-index e7f2954ca39f..000000000000
---- a/pkgs/desktops/gnome/core/simple-scan/default.nix
+index a9d28fcd4cfc..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-common/default.nix
 +++ /dev/null
-@@ -1,89 +0,0 @@
--{ lib, stdenv
--, fetchurl
--, meson
--, ninja
--, pkg-config
--, gettext
--, itstool
--, python3
--, wrapGAppsHook4
--, cairo
--, gdk-pixbuf
--, colord
--, glib
--, libadwaita
--, gtk4
--, gusb
--, packagekit
--, libwebp
--, libxml2
--, sane-backends
--, vala
--, gnome
--, gobject-introspection
--}:
+@@ -1,21 +0,0 @@
+-{ lib, stdenv, fetchurl, which, gnome, autoconf, automake }:
 -
 -stdenv.mkDerivation rec {
--  pname = "simple-scan";
--  version = "46.0";
+-  pname = "gnome-common";
+-  version = "3.18.0";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-wW5lkBQv5WO+UUMSKzu7U/awCn2p2VL2HEf6Jve08Kk=";
+-    url = "mirror://gnome/sources/gnome-common/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "22569e370ae755e04527b76328befc4c73b62bfd4a572499fde116b8318af8cf";
 -  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    gettext
--    itstool
--    pkg-config
--    python3
--    wrapGAppsHook4
--    libxml2
--    gobject-introspection # For setup hook
--    vala
--  ];
--
--  buildInputs = [
--    cairo
--    gdk-pixbuf
--    colord
--    glib
--    gusb
--    libadwaita
--    gtk4
--    libwebp
--    packagekit
--    sane-backends
--  ];
--
--  postPatch = ''
--    patchShebangs data/meson_compile_gschema.py
--  '';
--
--  doCheck = true;
 -
 -  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "simple-scan";
--    };
+-    updateScript = gnome.updateScript { packageName = "gnome-common"; attrPath = "gnome.gnome-common"; };
 -  };
 -
+-  propagatedBuildInputs = [ which autoconf automake ]; # autogen.sh which is using gnome-common tends to require which
+-
 -  meta = with lib; {
--    description = "Simple scanning utility";
--    mainProgram = "simple-scan";
--    longDescription = ''
--      A really easy way to scan both documents and photos. You can crop out the
--      bad parts of a photo and rotate it if it is the wrong way round. You can
--      print your scans, export them to pdf, or save them in a range of image
--      formats. Basically a frontend for SANE - which is the same backend as
--      XSANE uses. This means that all existing scanners will work and the
--      interface is well tested.
--    '';
--    homepage = "https://gitlab.gnome.org/GNOME/simple-scan";
--    license = licenses.gpl3Plus;
 -    maintainers = teams.gnome.members;
--    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 886442d5fabc..eaa7640be846 100644
+index eaa7640be846..800c2478033a 100644
 --- a/pkgs/desktops/gnome/default.nix
 +++ b/pkgs/desktops/gnome/default.nix
-@@ -116,8 +116,6 @@ in
+@@ -44,8 +44,6 @@ in
  
-   rygel = callPackage ./core/rygel { };
+   gnome-control-center = callPackage ./core/gnome-control-center { };
  
--  simple-scan = callPackage ./core/simple-scan { };
+-  gnome-common = callPackage ./core/gnome-common { };
 -
-   sushi = callPackage ./core/sushi { };
+   gnome-dictionary = callPackage ./core/gnome-dictionary { };
  
-   totem = callPackage ./core/totem { };
-@@ -251,6 +249,7 @@ in
-   nautilus = lib.warn "The ‘gnome.nautilus’ was moved to top-level. Please use ‘pkgs.nautilus’ directly." pkgs.nautilus; # Added on 2024-06-13.
-   nautilus-python = lib.warn "The ‘gnome.nautilus-python’ was moved to top-level. Please use ‘pkgs.nautilus-python’ directly." pkgs.nautilus-python; # Added on 2024-06-13.
-   seahorse = lib.warn "The ‘gnome.seahorse’ was moved to top-level. Please use ‘pkgs.seahorse’ directly." pkgs.seahorse; # Added on 2024-06-22.
-+  simple-scan = lib.warn "The ‘gnome.simple-scan’ was moved to top-level. Please use ‘pkgs.simple-scan’ directly." pkgs.simple-scan; # Added on 2024-06-22.
+   gnome-disk-utility = callPackage ./core/gnome-disk-utility { };
+@@ -241,6 +239,7 @@ in
+   file-roller = lib.warn "The ‘gnome.file-roller’ was moved to top-level. Please use ‘pkgs.file-roller’ directly." pkgs.file-roller; # Added on 2024-06-13.
+   ghex = lib.warn "The ‘gnome.ghex’ was moved to top-level. Please use ‘pkgs.ghex’ directly." pkgs.ghex; # Added on 2024-06-22.
+   gnome-autoar = lib.warn "The ‘gnome.gnome-autoar’ was moved to top-level. Please use ‘pkgs.gnome-autoar’ directly." pkgs.gnome-autoar; # Added on 2024-06-13.
++  gnome-common = lib.warn "The ‘gnome.gnome-common’ was moved to top-level. Please use ‘pkgs.gnome-common’ directly." pkgs.gnome-common; # Added on 2024-06-22.
+   gnome-calculator = lib.warn "The ‘gnome.gnome-calculator’ was moved to top-level. Please use ‘pkgs.gnome-calculator’ directly." pkgs.gnome-calculator; # Added on 2024-06-22.
+   gnome-calendar = lib.warn "The ‘gnome.gnome-calendar’ was moved to top-level. Please use ‘pkgs.gnome-calendar’ directly." pkgs.gnome-calendar; # Added on 2024-06-22.
+   gnome-screenshot = lib.warn "The ‘gnome.gnome-screenshot’ was moved to top-level. Please use ‘pkgs.gnome-screenshot’ directly." pkgs.gnome-screenshot; # Added on 2024-06-22.
+diff --git a/pkgs/development/libraries/bamf/default.nix b/pkgs/development/libraries/bamf/default.nix
+index 8b1195442963..ce9a3d118973 100644
+--- a/pkgs/development/libraries/bamf/default.nix
++++ b/pkgs/development/libraries/bamf/default.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , autoreconfHook
+ , gitUpdater
+-, gnome
++, gnome-common
+ , which
+ , fetchgit
+ , libgtop
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+     dbus
+     docbook_xsl
+-    gnome.gnome-common
++    gnome-common
+     gobject-introspection
+     gtk-doc
+     pkg-config
+diff --git a/pkgs/development/libraries/keybinder/default.nix b/pkgs/development/libraries/keybinder/default.nix
+index 2efbf85d47c7..38b1dafa0066 100644
+--- a/pkgs/development/libraries/keybinder/default.nix
++++ b/pkgs/development/libraries/keybinder/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, gnome
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, gnome-common
+ , gtk-doc, gtk2, lua, gobject-introspection
+ }:
  
- #### Removals
-   anjuta = throw "`anjuta` was removed after not being maintained upstream and losing control of its official domain."; # 2024-01-16
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config autoconf automake gobject-introspection ];
+ 
+   buildInputs = [
+-    libtool gnome.gnome-common gtk-doc gtk2
++    libtool gnome-common gtk-doc gtk2
+     lua
+   ];
+ 
+diff --git a/pkgs/development/libraries/keybinder3/default.nix b/pkgs/development/libraries/keybinder3/default.nix
+index e7bbd2b131d5..3ee266ee3a18 100644
+--- a/pkgs/development/libraries/keybinder3/default.nix
++++ b/pkgs/development/libraries/keybinder3/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, gnome
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, gnome-common
+ , gtk-doc, gtk3, libX11, libXext, libXrender, gobject-introspection
+ }:
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     automake
+     libtool
+     pkg-config
+-    gnome.gnome-common
++    gnome-common
+     gtk-doc
+     gobject-introspection
+   ];
+diff --git a/pkgs/development/libraries/libepc/default.nix b/pkgs/development/libraries/libepc/default.nix
+index c9a1d09172a9..11cc35b2e509 100644
+--- a/pkgs/development/libraries/libepc/default.nix
++++ b/pkgs/development/libraries/libepc/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , fetchurl
+ , autoreconfHook
++, gnome-common
+ , pkg-config
+ , intltool
+ , gtk-doc
+@@ -32,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+-    gnome.gnome-common
++    gnome-common
+     pkg-config
+     intltool
+     gtk-doc
+diff --git a/pkgs/development/libraries/osm-gps-map/default.nix b/pkgs/development/libraries/osm-gps-map/default.nix
+index 9fa4bf10f47f..1a13f6d48bb3 100644
+--- a/pkgs/development/libraries/osm-gps-map/default.nix
++++ b/pkgs/development/libraries/osm-gps-map/default.nix
+@@ -1,4 +1,4 @@
+-{ cairo, fetchzip, glib, gnome, gtk3, gobject-introspection, pkg-config, lib, stdenv }:
++{ cairo, fetchzip, glib, gnome, gnome-common, gtk3, gobject-introspection, pkg-config, lib, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "osm-gps-map";
+@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" "doc" ];
+ 
+-  nativeBuildInputs = [ pkg-config gobject-introspection ];
++  nativeBuildInputs = [ pkg-config gobject-introspection gnome-common ];
+ 
+   buildInputs = [
+     cairo glib
+-    gnome.gnome-common gtk3 gnome.libsoup
++    gtk3 gnome.libsoup
+   ];
+ 
+   meta = with lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0e2bd66cb55..c6ffb5b256e8 100644
+index c6ffb5b256e8..9634e94fd8e0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34050,8 +34050,6 @@ with pkgs;
+@@ -6756,9 +6756,7 @@ with pkgs;
+     libsbsms_2_3_0
+   ;
  
-   sic-image-cli = callPackage ../tools/graphics/sic-image-cli { };
+-  libskk = callPackage ../development/libraries/libskk {
+-    inherit (gnome) gnome-common;
+-  };
++  libskk = callPackage ../development/libraries/libskk { };
  
--  simple-scan = gnome.simple-scan;
--
-   sioyek = libsForQt5.callPackage ../applications/misc/sioyek { };
+   m17-cxx-demod = callPackage ../applications/radio/m17-cxx-demod { };
  
-   siproxd = callPackage ../applications/networking/siproxd { };
+@@ -10141,9 +10139,7 @@ with pkgs;
+ 
+   libite = callPackage ../development/libraries/libite { };
+ 
+-  liblangtag = callPackage ../development/libraries/liblangtag {
+-    inherit (gnome) gnome-common;
+-  };
++  liblangtag = callPackage ../development/libraries/liblangtag { };
+ 
+   liblouis = callPackage ../development/libraries/liblouis { };
+ 

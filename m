@@ -1,109 +1,166 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/47] gnome-calendar: Move from gnome scope to top-level
-Date: Thu, 13 Jun 2024 21:48:25 +0000
-Message-ID: <319659.patch.0daa38a8fce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/47] seahorse: Move from gnome scope to top-level
+Date: Thu, 13 Jun 2024 21:48:26 +0000
+Message-ID: <319659.patch.f622b52aaa55@nixpkgs.nixlore.dev>
 In-Reply-To: <319659@nixpkgs.nixlore.dev>
 References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/0daa38a8fce86dba22c6460a108c34b3f07e48d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/f622b52aaa5512403ca226f90502b9d7723541d7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../x11/desktop-managers/cinnamon.nix         |  2 +-
- .../services/x11/desktop-managers/gnome.nix   |  2 +-
- pkgs/by-name/gn/gnome-calendar/package.nix    | 66 ++++++++++++++++++
- .../gnome/apps/gnome-calendar/default.nix     | 67 -------------------
- pkgs/desktops/gnome/default.nix               |  3 +-
- 5 files changed, 69 insertions(+), 71 deletions(-)
- create mode 100644 pkgs/by-name/gn/gnome-calendar/package.nix
- delete mode 100644 pkgs/desktops/gnome/apps/gnome-calendar/default.nix
+ nixos/modules/programs/seahorse.nix           |   6 +-
+ .../services/x11/desktop-managers/gnome.nix   |   2 +-
+ pkgs/by-name/se/seahorse/package.nix          | 114 +++++++++++++++++
+ pkgs/desktops/gnome/apps/seahorse/default.nix | 115 ------------------
+ pkgs/desktops/gnome/default.nix               |   3 +-
+ 5 files changed, 119 insertions(+), 121 deletions(-)
+ create mode 100644 pkgs/by-name/se/seahorse/package.nix
+ delete mode 100644 pkgs/desktops/gnome/apps/seahorse/default.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index d27f084f63d2..2dbb60a27f2b 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -233,7 +233,7 @@ in
-       programs.gnome-terminal.enable = mkDefault (notExcluded pkgs.gnome-terminal);
-       programs.file-roller.enable = mkDefault (notExcluded pkgs.file-roller);
+diff --git a/nixos/modules/programs/seahorse.nix b/nixos/modules/programs/seahorse.nix
+index 53fff50e0a8b..3f6ec8c1a6a6 100644
+--- a/nixos/modules/programs/seahorse.nix
++++ b/nixos/modules/programs/seahorse.nix
+@@ -21,14 +21,14 @@
  
--      environment.systemPackages = with pkgs // pkgs.gnome // pkgs.cinnamon; utils.removePackagesByName [
-+      environment.systemPackages = with pkgs // pkgs.cinnamon; utils.removePackagesByName [
-         # cinnamon team apps
-         bulky
-         warpinator
+   config = lib.mkIf config.programs.seahorse.enable {
+ 
+-    programs.ssh.askPassword = lib.mkDefault "${pkgs.gnome.seahorse}/libexec/seahorse/ssh-askpass";
++    programs.ssh.askPassword = lib.mkDefault "${pkgs.seahorse}/libexec/seahorse/ssh-askpass";
+ 
+     environment.systemPackages = [
+-      pkgs.gnome.seahorse
++      pkgs.seahorse
+     ];
+ 
+     services.dbus.packages = [
+-      pkgs.gnome.seahorse
++      pkgs.seahorse
+     ];
+ 
+   };
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 5273f51d81f5..428bcab3807d 100644
+index 428bcab3807d..e9ae8692adbf 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -403,7 +403,7 @@ in
-             epiphany
-             pkgs.gnome-text-editor
-             pkgs.gnome-calculator
--            gnome-calendar
-+            pkgs.gnome-calendar
-             gnome-characters
-             gnome-clocks
-             pkgs.gnome-console
-diff --git a/pkgs/by-name/gn/gnome-calendar/package.nix b/pkgs/by-name/gn/gnome-calendar/package.nix
+@@ -436,7 +436,7 @@ in
+       programs.file-roller.enable = notExcluded pkgs.file-roller;
+       programs.geary.enable = notExcluded pkgs.gnome.geary;
+       programs.gnome-disks.enable = notExcluded pkgs.gnome.gnome-disk-utility;
+-      programs.seahorse.enable = notExcluded pkgs.gnome.seahorse;
++      programs.seahorse.enable = notExcluded pkgs.seahorse;
+       services.gnome.sushi.enable = notExcluded pkgs.gnome.sushi;
+ 
+       # VTE shell integration for gnome-console
+diff --git a/pkgs/by-name/se/seahorse/package.nix b/pkgs/by-name/se/seahorse/package.nix
 new file mode 100644
-index 000000000000..a751ee382271
+index 000000000000..2ebc5bae4d0b
 --- /dev/null
-+++ b/pkgs/by-name/gn/gnome-calendar/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/se/seahorse/package.nix
+@@ -0,0 +1,114 @@
 +{ stdenv
 +, lib
++, fetchpatch
 +, fetchurl
++, vala
 +, meson
 +, ninja
++, libpwquality
 +, pkg-config
-+, wrapGAppsHook4
-+, libgweather
-+, geoclue2
-+, gettext
-+, libxml2
-+, gnome
-+, gtk4
-+, evolution-data-server-gtk4
-+, libical
-+, libsoup_3
++, gtk3
 +, glib
++, glib-networking
++, wrapGAppsHook3
++, itstool
++, gnupg
++, desktop-file-utils
++, libsoup_3
++, gnome
++, gpgme
++, python3
++, openldap
++, gcr
++, libsecret
++, avahi
++, p11-kit
++, openssh
 +, gsettings-desktop-schemas
-+, libadwaita
++, libhandy
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "gnome-calendar";
-+  version = "46.1";
++  pname = "seahorse";
++  version = "43.0";
 +
 +  src = fetchurl {
 +    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    hash = "sha256-mGH/e4q9W3sgaQulXrdULH7FNLVmJp4ptbHoWMFhCJc=";
++    hash = "sha256-Wx0b+6dPNlgifzyC4pbzMN0PzR70Y2tqIYIo/uXqgy0=";
 +  };
++
++  patches = [
++    (fetchpatch {
++      name = "gpg-2.4.patch";
++      url = "https://gitlab.gnome.org/GNOME/seahorse/-/commit/9260c74779be3d7a378db0671af862ffa3573d42.patch";
++      hash = "sha256-4QiFgH4jC1ucmA9fFozUQZ3Mat76SgpYkMpRz80RH64=";
++    })
++  ];
 +
 +  nativeBuildInputs = [
 +    meson
 +    ninja
 +    pkg-config
-+    gettext
-+    libxml2
-+    wrapGAppsHook4
++    vala
++    itstool
++    wrapGAppsHook3
++    python3
++    openssh
++    gnupg
++    desktop-file-utils
++    gcr
 +  ];
 +
 +  buildInputs = [
-+    gtk4
-+    evolution-data-server-gtk4
-+    libical
-+    libsoup_3
++    gtk3
 +    glib
-+    libgweather
-+    geoclue2
++    glib-networking
++    gcr
 +    gsettings-desktop-schemas
-+    libadwaita
++    gpgme
++    libsecret
++    avahi
++    libsoup_3
++    p11-kit
++    openldap
++    libpwquality
++    libhandy
 +  ];
++
++  doCheck = true;
++
++  postPatch = ''
++    patchShebangs build-aux/gpg_check_version.py
++  '';
++
++  preCheck = ''
++    # Add “org.gnome.crypto.pgp” GSettings schema to path
++    # to make it available for “gpgme-backend” test.
++    # It is used by Seahorse’s internal “common” library.
++    addToSearchPath XDG_DATA_DIRS "${glib.getSchemaDataDirPath gcr}"
++    # The same test also requires home directory so that it can store settings.
++    export HOME=$TMPDIR
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      # Pick up icons from Gcr
++      --prefix XDG_DATA_DIRS : "${gcr}/share"
++    )
++  '';
 +
 +  passthru = {
 +    updateScript = gnome.updateScript {
@@ -112,70 +169,118 @@ index 000000000000..a751ee382271
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://apps.gnome.org/Calendar/";
-+    description = "Simple and beautiful calendar application for GNOME";
-+    mainProgram = "gnome-calendar";
++    homepage = "https://gitlab.gnome.org/GNOME/seahorse";
++    description = "Application for managing encryption keys and passwords in the GnomeKeyring";
++    mainProgram = "seahorse";
 +    maintainers = teams.gnome.members;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
+diff --git a/pkgs/desktops/gnome/apps/seahorse/default.nix b/pkgs/desktops/gnome/apps/seahorse/default.nix
 deleted file mode 100644
-index d56c8114bd04..000000000000
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
+index 4cbc455c3da9..000000000000
+--- a/pkgs/desktops/gnome/apps/seahorse/default.nix
 +++ /dev/null
-@@ -1,67 +0,0 @@
+@@ -1,115 +0,0 @@
 -{ stdenv
 -, lib
+-, fetchpatch
 -, fetchurl
+-, vala
 -, meson
 -, ninja
+-, libpwquality
 -, pkg-config
--, wrapGAppsHook4
--, libgweather
--, geoclue2
--, gettext
--, libxml2
--, gnome
--, gtk4
--, evolution-data-server-gtk4
--, libical
--, libsoup_3
+-, gtk3
 -, glib
+-, glib-networking
+-, wrapGAppsHook3
+-, itstool
+-, gnupg
+-, desktop-file-utils
+-, libsoup_3
+-, gnome
+-, gpgme
+-, python3
+-, openldap
+-, gcr
+-, libsecret
+-, avahi
+-, p11-kit
+-, openssh
 -, gsettings-desktop-schemas
--, libadwaita
+-, libhandy
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gnome-calendar";
--  version = "46.1";
+-  pname = "seahorse";
+-  version = "43.0";
 -
 -  src = fetchurl {
 -    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-mGH/e4q9W3sgaQulXrdULH7FNLVmJp4ptbHoWMFhCJc=";
+-    hash = "sha256-Wx0b+6dPNlgifzyC4pbzMN0PzR70Y2tqIYIo/uXqgy0=";
 -  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "gpg-2.4.patch";
+-      url = "https://gitlab.gnome.org/GNOME/seahorse/-/commit/9260c74779be3d7a378db0671af862ffa3573d42.patch";
+-      hash = "sha256-4QiFgH4jC1ucmA9fFozUQZ3Mat76SgpYkMpRz80RH64=";
+-    })
+-  ];
 -
 -  nativeBuildInputs = [
 -    meson
 -    ninja
 -    pkg-config
--    gettext
--    libxml2
--    wrapGAppsHook4
+-    vala
+-    itstool
+-    wrapGAppsHook3
+-    python3
+-    openssh
+-    gnupg
+-    desktop-file-utils
+-    gcr
 -  ];
 -
 -  buildInputs = [
--    gtk4
--    evolution-data-server-gtk4
--    libical
--    libsoup_3
+-    gtk3
 -    glib
--    libgweather
--    geoclue2
+-    glib-networking
+-    gcr
 -    gsettings-desktop-schemas
--    libadwaita
+-    gpgme
+-    libsecret
+-    avahi
+-    libsoup_3
+-    p11-kit
+-    openldap
+-    libpwquality
+-    libhandy
 -  ];
+-
+-  doCheck = true;
+-
+-  postPatch = ''
+-    patchShebangs build-aux/gpg_check_version.py
+-  '';
+-
+-  preCheck = ''
+-    # Add “org.gnome.crypto.pgp” GSettings schema to path
+-    # to make it available for “gpgme-backend” test.
+-    # It is used by Seahorse’s internal “common” library.
+-    addToSearchPath XDG_DATA_DIRS "${glib.getSchemaDataDirPath gcr}"
+-    # The same test also requires home directory so that it can store settings.
+-    export HOME=$TMPDIR
+-  '';
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      # Pick up icons from Gcr
+-      --prefix XDG_DATA_DIRS : "${gcr}/share"
+-    )
+-  '';
 -
 -  passthru = {
 -    updateScript = gnome.updateScript {
@@ -185,32 +290,32 @@ index d56c8114bd04..000000000000
 -  };
 -
 -  meta = with lib; {
--    homepage = "https://apps.gnome.org/Calendar/";
--    description = "Simple and beautiful calendar application for GNOME";
--    mainProgram = "gnome-calendar";
+-    homepage = "https://gitlab.gnome.org/GNOME/seahorse";
+-    description = "Application for managing encryption keys and passwords in the GnomeKeyring";
+-    mainProgram = "seahorse";
 -    maintainers = teams.gnome.members;
--    license = licenses.gpl3Plus;
--    platforms = platforms.unix;
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 9fb3c1be51c1..264c109eb46a 100644
+index 264c109eb46a..886442d5fabc 100644
 --- a/pkgs/desktops/gnome/default.nix
 +++ b/pkgs/desktops/gnome/default.nix
-@@ -137,8 +137,6 @@ in
+@@ -159,8 +159,6 @@ in
  
-   gnome-boxes = callPackage ./apps/gnome-boxes { };
+   polari = callPackage ./apps/polari { };
  
--  gnome-calendar = callPackage ./apps/gnome-calendar { };
+-  seahorse = callPackage ./apps/seahorse { };
 -
-   gnome-characters = callPackage ./apps/gnome-characters { };
+   vinagre = callPackage ./apps/vinagre { };
  
-   gnome-clocks = callPackage ./apps/gnome-clocks { };
-@@ -248,6 +246,7 @@ in
-   ghex = lib.warn "The ‘gnome.ghex’ was moved to top-level. Please use ‘pkgs.ghex’ directly." pkgs.ghex; # Added on 2024-06-22.
-   gnome-autoar = lib.warn "The ‘gnome.gnome-autoar’ was moved to top-level. Please use ‘pkgs.gnome-autoar’ directly." pkgs.gnome-autoar; # Added on 2024-06-13.
-   gnome-calculator = lib.warn "The ‘gnome.gnome-calculator’ was moved to top-level. Please use ‘pkgs.gnome-calculator’ directly." pkgs.gnome-calculator; # Added on 2024-06-22.
-+  gnome-calendar = lib.warn "The ‘gnome.gnome-calendar’ was moved to top-level. Please use ‘pkgs.gnome-calendar’ directly." pkgs.gnome-calendar; # Added on 2024-06-22.
-   gnome-screenshot = lib.warn "The ‘gnome.gnome-screenshot’ was moved to top-level. Please use ‘pkgs.gnome-screenshot’ directly." pkgs.gnome-screenshot; # Added on 2024-06-22.
-   gnome-terminal = lib.warn "The ‘gnome.gnome-terminal’ was moved to top-level. Please use ‘pkgs.gnome-terminal’ directly." pkgs.gnome-terminal; # Added on 2024-06-13.
+ #### Dev http://ftp.gnome.org/pub/GNOME/devtools/
+@@ -252,6 +250,7 @@ in
    gnome-user-share = lib.warn "The ‘gnome.gnome-user-share’ was moved to top-level. Please use ‘pkgs.gnome-user-share’ directly." pkgs.gnome-user-share; # Added on 2024-06-13.
+   nautilus = lib.warn "The ‘gnome.nautilus’ was moved to top-level. Please use ‘pkgs.nautilus’ directly." pkgs.nautilus; # Added on 2024-06-13.
+   nautilus-python = lib.warn "The ‘gnome.nautilus-python’ was moved to top-level. Please use ‘pkgs.nautilus-python’ directly." pkgs.nautilus-python; # Added on 2024-06-13.
++  seahorse = lib.warn "The ‘gnome.seahorse’ was moved to top-level. Please use ‘pkgs.seahorse’ directly." pkgs.seahorse; # Added on 2024-06-22.
+ 
+ #### Removals
+   anjuta = throw "`anjuta` was removed after not being maintained upstream and losing control of its official domain."; # 2024-01-16

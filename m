@@ -1,33 +1,38 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux_xanmod: 6.8.11 -> 6.9.4
-Date: Thu, 13 Jun 2024 19:34:25 +0000
-Message-ID: <319637.patch.81c471044048@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xanmod-kernels: enable RCU_BOOST and RCU_EXP_KTHREAD
+Date: Thu, 13 Jun 2024 19:34:26 +0000
+Message-ID: <319637.patch.7697d0de1d80@nixpkgs.nixlore.dev>
 In-Reply-To: <319637@nixpkgs.nixlore.dev>
 References: <319637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319637/commits/81c471044048c3a67b6bd6e46cb96fb46ee13b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319637/commits/7697d0de1d8092bac622c2398dd1fc44eccc9ad5
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+follows commit https://gitlab.com/xanmod/linux/-/commit/0be69880f250f6a498eed3ad709d384457c7f5c8
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index e818dc61572c..af5d76c1713c 100644
+index af5d76c1713c..b2c4d0a6a669 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
+@@ -46,6 +46,14 @@ let
+       HZ = freeform "250";
+       HZ_250 = yes;
+       HZ_1000 = no;
++
++      # RCU_BOOST and RCU_EXP_KTHREAD
++      RCU_EXPERT = yes;
++      RCU_FANOUT = freeform "64";
++      RCU_FANOUT_LEAF = freeform "16";
++      RCU_BOOST = yes;
++      RCU_BOOST_DELAY = freeform "0";
++      RCU_EXP_KTHREAD = yes;
+     };
  
-   mainVariant = {
--    version = "6.8.11";
--    hash = "sha256-nEAUw7qFXab7J6x8coSsoB2meeOX4TQver2WztkFJJI=";
-+    version = "6.9.4";
-+    hash = "sha256-gY0t77aPWOuRZFESNp0OLIsjLAv+rf0NHbab9WF2VtA=";
-     variant = "main";
-   };
- 
+     extraMeta = {

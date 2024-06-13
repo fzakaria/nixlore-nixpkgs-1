@@ -1,17 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.25 -> 0.11.26
-Date: Thu, 13 Jun 2024 14:49:55 +0000
-Message-ID: <319580.r2116035576@nixpkgs.nixlore.dev>
-In-Reply-To: <319580@nixpkgs.nixlore.dev>
-References: <319580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Gear 24.05 -> 24.05.1
+Date: Thu, 13 Jun 2024 14:50:17 +0000
+Message-ID: <319566.c2165902572@nixpkgs.nixlore.dev>
+In-Reply-To: <319566@nixpkgs.nixlore.dev>
+References: <319566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319580#pullrequestreview-2116035576
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319566#issuecomment-2165902572
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-319566-to-release-24.05 origin/release-24.05
+cd .worktree/backport-319566-to-release-24.05
+git switch --create backport-319566-to-release-24.05
+git cherry-pick -x da21712bc7424c4c1bb15649cc6fe6751b8d8e12
+```

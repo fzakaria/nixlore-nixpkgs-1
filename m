@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hyprland: enable xdg.portal by default + use lib.mkDefault for enableWlrPortal
-Date: Thu, 13 Jun 2024 21:15:56 +0000
-Message-ID: <318759.c2166809018@nixpkgs.nixlore.dev>
-In-Reply-To: <318759@nixpkgs.nixlore.dev>
-References: <318759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.0.39 -> 0.1.0
+Date: Thu, 13 Jun 2024 21:15:57 +0000
+Message-ID: <318862.c2166809052@nixpkgs.nixlore.dev>
+In-Reply-To: <318862@nixpkgs.nixlore.dev>
+References: <318862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318759#issuecomment-2166809018
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318862#issuecomment-2166809052
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, they're fine separate. Also please add "fixes https://github.com/NixOS/nixpkgs/issues/319630" in the PR description.
+Wait, why was this change targetting `staging` ?

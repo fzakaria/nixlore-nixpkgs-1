@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hyprland: enable xdg.portal by default + use lib.mkDefault for enableWlrPortal
-Date: Thu, 13 Jun 2024 22:39:57 +0000
-Message-ID: <318759.r2117138265@nixpkgs.nixlore.dev>
-In-Reply-To: <318759@nixpkgs.nixlore.dev>
-References: <318759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] duckdb: add maintainer; fix: cross, cmake install dirs; remove update script
+Date: Thu, 13 Jun 2024 23:27:33 +0000
+Message-ID: <319030.c2166948654@nixpkgs.nixlore.dev>
+In-Reply-To: <319030@nixpkgs.nixlore.dev>
+References: <319030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318759#pullrequestreview-2117138265
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319030#issuecomment-2166948654
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Looks like even with specifying a lower number of cores (4, 1), my builder keeps failing 😬. Definitely something on my end.

@@ -1,49 +1,18 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can not nixos-install a system with `system.etc.overlay.enable = true`
-Date: Thu, 13 Jun 2024 09:47:57 +0000
-Message-ID: <319533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 16.10.6 -> 16.11.4
+Date: Thu, 13 Jun 2024 09:49:25 +0000
+Message-ID: <319486.c2165162921@nixpkgs.nixlore.dev>
+In-Reply-To: <319486@nixpkgs.nixlore.dev>
+References: <319486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319533
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319486#issuecomment-2165162921
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+I'm confused about this test
+@ofBorg build nixosTests.gitlab
 
-After #319524  bricking my machine I'm trying to `nixos-install` now. However `nixos-install` also doesn't work.
-
-### Steps To Reproduce
-
-set `system.etc.overlay.enable = true` in `configuration.nix` and run `nixos-install`
-
-https://github.com/NixOS/nixpkgs/assets/628387/33c7a3f6-4210-42b5-bc00-d02c66a00757
-
-### Expected behavior
-
-NixOS-install succeeds
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319533
+As what I see is failure since the last staging-next (PR #316075), with lots of "Early termination of worker" and the test timing out (locally and [on Hydra](https://hydra.nixos.org/build/263071477)).  This PR doesn't help that issue, according to my testing, but the CI here looked like success :-/  This test failure blocks `nixos-unstable` now, BTW.

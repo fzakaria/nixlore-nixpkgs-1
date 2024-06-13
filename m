@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.dsview dsview-1.3.1 ModuleNotFoundError
-Date: Thu, 13 Jun 2024 20:02:25 +0000
-Message-ID: <319411.c2166668276@nixpkgs.nixlore.dev>
-In-Reply-To: <319411@nixpkgs.nixlore.dev>
-References: <319411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wstunnel: 9.6.2 -> 9.7.0
+Date: Thu, 13 Jun 2024 20:07:03 +0000
+Message-ID: <319516.c2166675644@nixpkgs.nixlore.dev>
+In-Reply-To: <319516@nixpkgs.nixlore.dev>
+References: <319516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319411#issuecomment-2166668276
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319516#issuecomment-2166675644
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Semnodime Can you check if the above PR fixes the issue. I'm not able to test it right now as I don't have access to a DSLogic device ATM.
+That's fine, I'll rebase on top of it

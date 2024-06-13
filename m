@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] azure-cli-extensions.monitor-control-service: 1.0.1 -> 1.0.2
-Date: Thu, 13 Jun 2024 06:15:07 +0000
-Message-ID: <319492.patch.ae46a2c4612c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] azure-cli-extensions.nginx: 2.0.0b2 -> 2.0.0b4
+Date: Thu, 13 Jun 2024 06:15:08 +0000
+Message-ID: <319492.patch.2312e9a251a5@nixpkgs.nixlore.dev>
 In-Reply-To: <319492@nixpkgs.nixlore.dev>
 References: <319492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319492/commits/ae46a2c4612ce3d621b566c1151552b78fffd7bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319492/commits/2312e9a251a5656e24f332016159e8525d30a85e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 6147d78a6fe1..07f9c2db7ee0 100644
+index 07f9c2db7ee0..4e5f379c2109 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -673,9 +673,9 @@
+@@ -708,9 +708,9 @@
    };
-   monitor-control-service = mkAzExtension rec {
-     pname = "monitor-control-service";
--    version = "1.0.1";
-+    version = "1.0.2";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_control_service-${version}-py3-none-any.whl";
--    sha256 = "66475eb79c577ea566c74f986b9ef6af936580beb02dde622701370323d430a3";
-+    sha256 = "e0a271c65997120e0022baf51e63c2feec4df3235258a6243a60ff069315b84a";
-     description = "Microsoft Azure Command-Line Tools MonitorClient Extension";
+   nginx = mkAzExtension rec {
+     pname = "nginx";
+-    version = "2.0.0b2";
++    version = "2.0.0b4";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/nginx-${version}-py2.py3-none-any.whl";
+-    sha256 = "7f26070f348d7af3132974f4393fb993eba5293ae18494af6a868e85aa34103c";
++    sha256 = "5327d108083910acbc066b46b8aaf7cb9355bc6e82b4857c706e9990074b512c";
+     description = "Microsoft Azure Command-Line Tools Nginx Extension";
    };
-   network-analytics = mkAzExtension rec {
+   notification-hub = mkAzExtension rec {

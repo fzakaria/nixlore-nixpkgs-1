@@ -1,62 +1,64 @@
 From: =?utf-8?q?Matthias_Ri=C3=9Fe?= <m.risse@fz-juelich.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pythonPackages.pygeoif: init at 0.7
-Date: Thu, 13 Jun 2024 15:13:17 +0000
-Message-ID: <319585.patch.da64014176eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pythonPackages.fastkml: init at 0.12
+Date: Thu, 13 Jun 2024 15:13:18 +0000
+Message-ID: <319585.patch.7153e40271d7@nixpkgs.nixlore.dev>
 In-Reply-To: <319585@nixpkgs.nixlore.dev>
 References: <319585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319585/commits/da64014176ebf6ceed6c71824d9e4cf1c62b05ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319585/commits/7153e40271d77835f97ac36b22f57a688163f01c
 X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygeoif/0.7.nix            | 23 +++++++++++++++++++
+ .../python-modules/fastkml/default.nix        | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygeoif/0.7.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastkml/default.nix
 
-diff --git a/pkgs/development/python-modules/pygeoif/0.7.nix b/pkgs/development/python-modules/pygeoif/0.7.nix
+diff --git a/pkgs/development/python-modules/fastkml/default.nix b/pkgs/development/python-modules/fastkml/default.nix
 new file mode 100644
-index 000000000000..1b76a4ec54a6
+index 000000000000..8ccca6d2f9bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygeoif/0.7.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, setuptools }:
++++ b/pkgs/development/python-modules/fastkml/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, setuptools, python-dateutil, pygeoif_0_7 }:
 +
 +buildPythonPackage rec {
-+  pname = "pygeoif";
-+  version = "0.7";
++  pname = "fastkml";
++  version = "0.12";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-EaoMBx04vvpK870SPvqDSr4II6hz83RPCgcKRAJa/gQ=";
++    hash = "sha256-NNjrL3e1VAAnQ7uL5WePidjs6lpk3tFIACj0NAXYtjg=";
 +  };
 +
 +  nativeBuildInputs = [ setuptools ];
 +
++  propagatedBuildInputs = [ python-dateutil pygeoif_0_7 ];
++
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/cleder/pygeoif";
-+    description = "Basic implementation of the __geo_interface__";
++    homepage = "https://github.com/cleder/fastkml";
++    description = "Fast KML processing for python";
 +    license = licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ matrss ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b4f587e8116..052ca7c6aa4b 100644
+index 052ca7c6aa4b..7d1f0cb45a80 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11205,6 +11205,8 @@ self: super: with self; {
+@@ -4195,6 +4195,8 @@ self: super: with self; {
+     inherit (self) python;
+   });
  
-   pygdbmi = callPackage ../development/python-modules/pygdbmi { };
- 
-+  pygeoif_0_7 = callPackage ../development/python-modules/pygeoif/0.7.nix { };
++  fastkml = callPackage ../development/python-modules/fastkml { };
 +
-   pygeoip = callPackage ../development/python-modules/pygeoip { };
+   fastnumbers = callPackage ../development/python-modules/fastnumbers { };
  
-   pygetwindow = callPackage ../development/python-modules/pygetwindow { };
+   fastparquet = callPackage ../development/python-modules/fastparquet { };

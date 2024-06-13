@@ -1,26 +1,58 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Per-dataset password timeouts
-Date: Thu, 13 Jun 2024 06:19:37 +0000
-Message-ID: <319494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] azure-cli-extensions: update package set
+Date: Thu, 13 Jun 2024 06:21:02 +0000
+Message-ID: <319492.c2164571097@nixpkgs.nixlore.dev>
+In-Reply-To: <319492@nixpkgs.nixlore.dev>
+References: <319492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319494
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319492#issuecomment-2164571097
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a proposal for an enhancement of the API for [boot.zfs.passwordTimeout](https://search.nixos.org/options?channel=24.05&show=boot.zfs.passwordTimeout&from=50&size=50&sort=relevance&type=packages&query=zfs).
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Systems with a lot of ZFS pools often have different levels of importance for different encrypted datasets. For example, I have an `rpool`, which is absolutely critical for the system to boot, alongside a `storage` pool that stores on an external hard drive -- which isn't necessary for boot. It would be helpful to be able to tell NixOS to wait indefinitely for the `rpool`, but to timeout for the non-critical `storage` pool.
+  40 packages built:
 
-Ideally, one would be able to set a _default_ timeout, and then override it per-dataset.
-
-This way, remotely managed systems aren't locked up with waiting for non-essential datasets, while critical ones can still wait for you (and be managed over SSH, potentially).
-
-Relevant maintainers:
-@ReneHollander
-@raitobezarius
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319494
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.aks-preview.dist
+- azure-cli-extensions.amg
+- azure-cli-extensions.amg.dist
+- azure-cli-extensions.apic-extension
+- azure-cli-extensions.apic-extension.dist
+- azure-cli-extensions.bastion
+- azure-cli-extensions.bastion.dist
+- azure-cli-extensions.connectedmachine
+- azure-cli-extensions.connectedmachine.dist
+- azure-cli-extensions.connectedvmware
+- azure-cli-extensions.connectedvmware.dist
+- azure-cli-extensions.datafactory
+- azure-cli-extensions.datafactory.dist
+- azure-cli-extensions.dataprotection
+- azure-cli-extensions.dataprotection.dist
+- azure-cli-extensions.devcenter
+- azure-cli-extensions.devcenter.dist
+- azure-cli-extensions.front-door
+- azure-cli-extensions.front-door.dist
+- azure-cli-extensions.managednetworkfabric
+- azure-cli-extensions.managednetworkfabric.dist
+- azure-cli-extensions.monitor-control-service
+- azure-cli-extensions.monitor-control-service.dist
+- azure-cli-extensions.nginx
+- azure-cli-extensions.nginx.dist
+- azure-cli-extensions.self-help
+- azure-cli-extensions.self-help.dist
+- azure-cli-extensions.spring
+- azure-cli-extensions.spring.dist
+- azure-cli-extensions.stack-hci-vm
+- azure-cli-extensions.stack-hci-vm.dist
+- azure-cli-extensions.storage-actions
+- azure-cli-extensions.storage-actions.dist
+- azure-cli-extensions.support
+- azure-cli-extensions.support.dist
+- azure-cli-extensions.traffic-collector
+- azure-cli-extensions.traffic-collector.dist
+- azure-cli-extensions.virtual-network-manager
+- azure-cli-extensions.virtual-network-manager.dist

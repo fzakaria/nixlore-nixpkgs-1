@@ -1,129 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.plotly: 5.21.0 -> 5.22.0
-Date: Thu, 13 Jun 2024 00:23:29 +0000
-Message-ID: <309166.c2164132471@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 00:23:40 +0000
+Message-ID: <309166.merged.1718238220@nixpkgs.nixlore.dev>
 In-Reply-To: <309166@nixpkgs.nixlore.dev>
 References: <309166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309166#issuecomment-2164132471
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309166
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages marked as broken and skipped:
-
-- python311Packages.kmapper
-- python311Packages.kmapper.dist
-- python311Packages.scikit-tda
-- python311Packages.scikit-tda.dist
-- python312Packages.kmapper
-- python312Packages.kmapper.dist
-- python312Packages.scikit-tda
-- python312Packages.scikit-tda.dist
-
-  100 packages built:
-
-- apkleaks
-- apkleaks.dist
-- checkov
-- checkov.dist
-- cve-bin-tool
-- cve-bin-tool.dist
-- das
-- das.dist
-- deeptools
-- deeptools.dist
-- hp2p
-- jadx
-- picosnitch
-- picosnitch.dist
-- python311Packages.atomman
-- python311Packages.atomman.dist
-- python311Packages.ax
-- python311Packages.ax.dist
-- python311Packages.catboost
-- python311Packages.catboost.dist
-- python311Packages.chart-studio
-- python311Packages.chart-studio.dist
-- python311Packages.compressai
-- python311Packages.compressai.dist
-- python311Packages.cufflinks
-- python311Packages.cufflinks.dist
-- python311Packages.dash
-- python311Packages.dash.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.igraph
-- python311Packages.igraph.dist
-- python311Packages.leidenalg
-- python311Packages.leidenalg.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.orange3
-- python311Packages.orange3.dist
-- python311Packages.plotly
-- python311Packages.plotly.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python311Packages.pymatgen
-- python311Packages.pymatgen.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.sumo
-- python311Packages.sumo.dist
-- python311Packages.synergy
-- python311Packages.synergy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python312Packages.atomman
-- python312Packages.atomman.dist
-- python312Packages.ax
-- python312Packages.ax.dist
-- python312Packages.catboost
-- python312Packages.catboost.dist
-- python312Packages.compressai
-- python312Packages.compressai.dist
-- python312Packages.dash
-- python312Packages.dash.dist
-- python312Packages.experiment-utilities
-- python312Packages.experiment-utilities.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.igraph
-- python312Packages.igraph.dist
-- python312Packages.leidenalg
-- python312Packages.leidenalg.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.plotly
-- python312Packages.plotly.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.synergy
-- python312Packages.synergy.dist
-- quark-engine
-- quark-engine.dist
-- skytemple
-- skytemple.dist
-- theharvester
-- theharvester.dist
+Merged into master as d868cf572cfb4739b303ef3f01d9ead329aba776.

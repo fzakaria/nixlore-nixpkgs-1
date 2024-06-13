@@ -1,98 +1,98 @@
-From: "Roland Coeurjoly" <rolandcoeurjoly@gmail.com>
+From: "imad.nyc" <me@imad.nyc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] Set platforms for lib25519, libcpucycles and librandombytes
-Date: Thu, 13 Jun 2024 17:37:40 +0000
-Message-ID: <319618.patch.811a5072973c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] Fixed patch for libcpucycles
+Date: Thu, 13 Jun 2024 17:37:41 +0000
+Message-ID: <319618.patch.c53eae8909c6@nixpkgs.nixlore.dev>
 In-Reply-To: <319618@nixpkgs.nixlore.dev>
 References: <319618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319618/commits/811a5072973c2b1689d3cc083ee559393fed036b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319618/commits/c53eae8909c671878033c9cd96d175815fd790da
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lib25519/package.nix     | 40 +++++++++++++++++-------
- pkgs/by-name/li/libcpucycles/package.nix |  6 +---
- 2 files changed, 30 insertions(+), 16 deletions(-)
+ .../environment-variable-tools.patch          | 59 +++++++++++++++++++
+ pkgs/by-name/li/libcpucycles/package.nix      |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/li/libcpucycles/environment-variable-tools.patch
 
-diff --git a/pkgs/by-name/li/lib25519/package.nix b/pkgs/by-name/li/lib25519/package.nix
-index a854bf980f7f..28c8e9e56ff9 100644
---- a/pkgs/by-name/li/lib25519/package.nix
-+++ b/pkgs/by-name/li/lib25519/package.nix
-@@ -1,10 +1,11 @@
--{ stdenv
--, lib
--, python3
--, openssl
--, fetchzip
--, librandombytes
--, libcpucycles
-+{
-+  stdenv,
-+  lib,
-+  python3,
-+  openssl,
-+  fetchzip,
-+  librandombytes,
-+  libcpucycles,
- }:
- stdenv.mkDerivation (prev: {
-   pname = "lib25519";
-@@ -31,11 +32,13 @@ stdenv.mkDerivation (prev: {
-   # NOTE: the librandombytes library has required specific CFLAGS defined:
-   # https://randombytes.cr.yp.to/librandombytes-20240318/compilers/default.html
-   # - `-Qunused-arguments` suppress clang warning
--  env.NIX_CFLAGS_COMPILE = toString
--    (lib.optionals stdenv.cc.isClang [ "-Qunused-arguments" ]);
-+  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [ "-Qunused-arguments" ]);
- 
-   nativeBuildInputs = [ python3 ];
--  buildInputs = [ librandombytes libcpucycles ];
-+  buildInputs = [
-+    librandombytes
-+    libcpucycles
-+  ];
- 
-   meta = {
-     homepage = "https://randombytes.cr.yp.to/";
-@@ -54,6 +57,21 @@ stdenv.mkDerivation (prev: {
-       imadnyc
-       jleightcap
-     ];
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    platforms = [
-+      "i686-linux"
-+      "x86_64-linux"
-+      "armv7a-linux"
-+      "aarch64-linux"
-+      # Cannot support 32 bit MIPS because options in libcpucycles only supports mips64: https://cpucycles.cr.yp.to/libcpucycles-20240318/cpucycles/options.html
-+      "mips64-linux"
-+      "mips64el-linux"
-+      # powerpc-linux (32 bits) is supported by upstream project but not by nix
-+      "powerpc64-linux"
-+      "powerpc64le-linux"
-+      "riscv32-linux"
-+      "riscv64-linux"
-+      "s390x-linux"
-+      # Upstream package supports sparc, but nix does not
-+    ] ++ lib.platforms.darwin; # Work on MacOS X mentioned: https://randombytes.cr.yp.to/download.html
-   };
- })
+diff --git a/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch b/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch
+new file mode 100644
+index 000000000000..b194e68c06b7
+--- /dev/null
++++ b/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch
+@@ -0,0 +1,59 @@
++diff --git a/configure b/configure
++index 87d5c14..5e2a1a4 100755
++--- a/configure
+++++ b/configure
++@@ -112,21 +112,26 @@ def compilerversion(c):
++   except:
++     pass
++ 
++-firstcompiler = None
++-
++-with open('compilers/default') as f:
++-  for c in f.readlines():
++-    c = c.strip()
++-    cv = compilerversion(c)
++-    if cv == None:
++-      print('skipping default compiler %s' % c)
++-      continue
++-    print('using default compiler %s' % c)
++-    firstcompiler = c
++-    break
++-
++-if firstcompiler is None:
++-  raise ValueError('did not find a working compiler')
+++if c := os.getenv("CC"):
+++  firstcompiler = c
+++  print('using default compiler %s' % c)
+++else:
+++  firstcompiler = None
+++
+++  with open('compilers/default') as f:
+++    for c in f.readlines():
+++      c = c.strip()
+++      cv = compilerversion(c)
+++      if cv == None:
+++        print('skipping default compiler %s' % c)
+++        continue
+++      print('using default compiler %s' % c)
+++      firstcompiler = c
+++      break
+++
+++  if firstcompiler is None:
+++    raise ValueError('did not find a working compiler')
+++
++ 
++ with open('build/%s/scripts/compiledefault' % host,'w') as f:
++   f.write('#!/bin/sh\n')
++diff --git a/scripts-build/staticlib b/scripts-build/staticlib
++index bb23658..111ab13 100755
++--- a/scripts-build/staticlib
+++++ b/scripts-build/staticlib
++@@ -1,6 +1,6 @@
++ #!/bin/sh
++ 
++ rm -f package/lib/libcpucycles.a
++-ar cr package/lib/libcpucycles.a "$@"
++-ranlib package/lib/libcpucycles.a || :
+++${AR:-ar} cr package/lib/libcpucycles.a "$@"
+++${RANLIB:-ranlib} package/lib/libcpucycles.a || :
++ chmod 644 package/lib/libcpucycles.a
 diff --git a/pkgs/by-name/li/libcpucycles/package.nix b/pkgs/by-name/li/libcpucycles/package.nix
-index 18f7d1a4f002..8f9d44d9cc75 100644
+index 8f9d44d9cc75..4e88903de66d 100644
 --- a/pkgs/by-name/li/libcpucycles/package.nix
 +++ b/pkgs/by-name/li/libcpucycles/package.nix
-@@ -46,10 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-       imadnyc
-       jleightcap
-     ];
--    # list of architectures it supports, but currentlly untested with nix https://cpucycles.cr.yp.to/libcpucycles-20240318/cpucycles/options.html
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--    ] ++ lib.platforms.darwin;
-+    inherit (librandombytes.meta) platforms;
+@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Fb73EOHGgEehZJwTCtCG12xwyiqtDXFs9eFDsHBQiDo=";
    };
- })
+ 
++  patches = [ ./environment-variable-tools.patch ];
++
+   postPatch = ''
+     patchShebangs configure
+     patchShebangs scripts-build

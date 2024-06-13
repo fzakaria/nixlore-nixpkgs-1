@@ -1,22 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onthespot: desktop file
-Date: Thu, 13 Jun 2024 08:44:05 +0000
-Message-ID: <318658.rc1637829292@nixpkgs.nixlore.dev>
-In-Reply-To: <318658.rc1636214784@nixpkgs.nixlore.dev>
-References: <318658@nixpkgs.nixlore.dev> <318658.rc1636214784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Thu, 13 Jun 2024 08:44:23 +0000
+Message-ID: <319053.rc1637829702@nixpkgs.nixlore.dev>
+In-Reply-To: <319053.rc1637813208@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev> <319053.rc1637813208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318658#discussion_r1637829292
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1637829702
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onthespot/package.nix b/pkgs/by-name/on/onthespot/package.nix
-> @@ -27,6 +28,7 @@ python3.pkgs.buildPythonApplication rec {
->    propagatedBuildInputs = with python3.pkgs; [
->      charset-normalizer
->      defusedxml
-> +    ffmpeg
+> diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    onnxruntime
+> +  ];
+> +
+> +  # Don't use vendored OpenCV
+> +  pythonRemoveDeps = [ "opencv-python" ];
+> +
+> +  # FIXME: Why isn't this working???
+> +  #pythonImportsCheck = [ "rapidocr_onnxruntime" ];
 
-I would prefer ’--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}’ since this is what I know is typically used in this case. What do you think?
+Well, of course it's a blocker, as it doesn't even work :sweat_smile:

@@ -1,47 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pycfmodel: 0.22.0 -> 1.0.0, cfripper: 1.15.6 -> 1.15.7
-Date: Thu, 13 Jun 2024 05:44:13 +0000
-Message-ID: <319487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pycfmodel: 0.22.0 -> 1.0.0
+Date: Thu, 13 Jun 2024 05:44:14 +0000
+Message-ID: <319487.patch.f0151408bcde@nixpkgs.nixlore.dev>
+In-Reply-To: <319487@nixpkgs.nixlore.dev>
+References: <319487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319487/commits/f0151408bcded8581e87c29cf9b7c8cdfbe9c354
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Skyscanner/pycfmodel/releases/tag/v1.0.0
 ---
+ .../python-modules/pycfmodel/default.nix      | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319487
-base-commit: 89e91c7717cce557872d26c9d937d13d84753094
+diff --git a/pkgs/development/python-modules/pycfmodel/default.nix b/pkgs/development/python-modules/pycfmodel/default.nix
+index f361b3803bca..a2798e8199e6 100644
+--- a/pkgs/development/python-modules/pycfmodel/default.nix
++++ b/pkgs/development/python-modules/pycfmodel/default.nix
+@@ -6,26 +6,31 @@
+   pydantic,
+   pytestCheckHook,
+   pythonOlder,
++  pythonRelaxDepsHook,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pycfmodel";
+-  version = "0.22.0";
++  version = "1.0.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Skyscanner";
+     repo = "pycfmodel";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-NLi94W99LhrBXNFItMfJczV9EZlgvmvkavrfDQJs0YU=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-iCjOSwW6rdG3H4e/B/um+QioP45nOr9OcPAwXxZs3mU=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  pythonRelaxDeps = [ "pydantic" ];
+ 
+-  propagatedBuildInputs = [ pydantic ];
++  build-system = [ setuptools ];
++
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
++  dependencies = [ pydantic ];
+ 
+   nativeCheckInputs = [
+     httpx
+@@ -39,6 +44,10 @@ buildPythonPackage rec {
+     "test_valid_es_domain_from_aws_documentation_examples_resource_can_be_built"
+     "test_valid_opensearch_domain_from_aws_documentation_examples_resource_can_be_built"
+     "test_resolve_booleans_different_properties_for_generic_resource"
++    "test_loose_ip"
++    "test_extra_fields_not_allowed_s3_bucket"
++    "test_raise_error_if_invalid_fields_in_resource"
++    ""
+   ];
+ 
+   pythonImportsCheck = [ "pycfmodel" ];
+@@ -49,6 +58,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/Skyscanner/pycfmodel/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+-    broken = versionAtLeast pydantic.version "2";
+   };
+ }

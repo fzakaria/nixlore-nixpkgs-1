@@ -1,37 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama.tests: fix the eval
-Date: Thu, 13 Jun 2024 09:22:03 +0000
-Message-ID: <319518.c2165103623@nixpkgs.nixlore.dev>
-In-Reply-To: <319518@nixpkgs.nixlore.dev>
-References: <319518@nixpkgs.nixlore.dev>
+Subject: Re: Ollama: only sometimes running on GPU
+Date: Thu, 13 Jun 2024 09:22:12 +0000
+Message-ID: <319303.c2165103991@nixpkgs.nixlore.dev>
+In-Reply-To: <319303@nixpkgs.nixlore.dev>
+References: <319303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319518#issuecomment-2165103623
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319303#issuecomment-2165103991
+X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-319518/nixpkgs]$ nix-build -A ollama.tests
-error:
-       … while calling the 'derivationStrict' builtin
+> The nature of this problem makes me think it could be a bug in upstream ollama; I'm not sure if this has anything to do with nix or not. I think it could be a good idea to create an issue on ollama's repo.
+> 
+> If you want, you could try building the unstable version of ollama, which is currently 0.1.42. Maybe that won't have this issue? If so, it might be time for me to backport the more recent version of ollama to stable nixos.
 
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'ollama-0.1.42'
-         whose name attribute is located at /home/kirillvr/.cache/nixpkgs-review/pr-319518/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:331:7
-
-       … while evaluating attribute 'CUDACXX' of derivation 'ollama-0.1.42'
-
-         at /home/kirillvr/.cache/nixpkgs-review/pr-319518/nixpkgs/pkgs/by-name/ol/ollama/package.nix:139:3:
-
-          138|   CUDA_LIB_DIR = "${cudaToolkit}/lib";
-          139|   CUDACXX = "${cudaToolkit}/bin/nvcc";
-             |   ^
-          140|   CUDAToolkit_ROOT = cudaToolkit;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘cuda-merged-12.2’ in /home/kirillvr/.cache/nixpkgs-review/pr-319518/nixpkgs/pkgs/development/cuda-modules/cudatoolkit/redist-wrapper.nix:83 has an unfree license (‘CUDA EULA’), refusing to evaluate.
-```
+I'll give it a try

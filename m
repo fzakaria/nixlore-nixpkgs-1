@@ -1,33 +1,63 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "lcoogan" <lcoogan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] crosstest.sh: drop
-Date: Thu, 13 Jun 2024 17:37:51 +0000
-Message-ID: <319618.patch.50873c5f8271@nixpkgs.nixlore.dev>
-In-Reply-To: <319618@nixpkgs.nixlore.dev>
-References: <319618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Marked hledger-iadd not broken
+Date: Thu, 13 Jun 2024 17:42:18 +0000
+Message-ID: <319619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319618/commits/50873c5f82716a29feeb1997c81034a8fb4028cd
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319619
+X-GitHub-Login: lcoogan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- crosstest.sh | 8 --------
- 1 file changed, 8 deletions(-)
- delete mode 100755 crosstest.sh
+- **haskellPackages.leveldb-haskell: unbreak**
+- **haskellPackages.selda: unbreak**
+- **haskellPackages.scat: unbreak**
+- **haskell.compiler.ghc96: hadrian patch fix for fully_static**
+- **haskellPackages.lens-sop: fix build**
+- **fix Spock-core haskellPackage**
+- **haskellPackages: build with RTS -A64M options**
+- **haskell.compiler.ghc948: fix expression file name**
+- **haskell.compiler.*: calculate tool path using common function**
+- **Marked hledger-iadd as no longer broken**
 
-diff --git a/crosstest.sh b/crosstest.sh
-deleted file mode 100755
-index b0caf1749969..000000000000
---- a/crosstest.sh
-+++ /dev/null
-@@ -1,8 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p bash
--set -eux
--
--nix-build -A "librandombytes"
--nix-build -I nixpkgs=$PWD -E 'with import <nixpkgs> {}; librandombytes.override({stdenv = clangStdenv;})'
--nix-build -A "pkgsCross.aarch64-multiplatform.librandombytes"
--nix-build -I nixpkgs=$PWD -E 'with import <nixpkgs> {}; pkgsCross.aarch64-multiplatform.librandombytes.override({stdenv = clangStdenv;})'
+## Description of changes
+
+hledger-iadd builds and runs successfully on the latest haskell-updates branch,
+so I marked it as not broken. I ran `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`,
+but it's taking forever, and this is such a minor change so I decided to end up
+submitting this.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319619
+base-commit: 5243bf695be051ec78d18a41ef6dbc44c5d64cb9

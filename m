@@ -1,56 +1,29 @@
-From: "Spencer Heywood" <github@heywoodlh.io>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] create-dmg: init at 1.2.2
-Date: Thu, 13 Jun 2024 18:35:08 +0000
-Message-ID: <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
-In-Reply-To: <319628@nixpkgs.nixlore.dev>
-References: <319628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ksoloti: init at 1.0.12-8
+Date: Thu, 13 Jun 2024 18:35:30 +0000
+Message-ID: <319591.rc1638718229@nixpkgs.nixlore.dev>
+In-Reply-To: <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
+References: <319591@nixpkgs.nixlore.dev> <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628/commits/9345170f02a7866bf3dc0a18f04772784f2a8003
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#discussion_r1638718229
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/create-dmg/package.nix | 31 ++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/cr/create-dmg/package.nix
+> diff --git a/pkgs/by-name/ks/ksoloti/package.nix b/pkgs/by-name/ks/ksoloti/package.nix
+> @@ -0,0 +1,181 @@
+> [...]
+> +      --set axoloti_home AXOLOTI_HOME
+> +
+> +    substituteInPlace $out/opt/ksoloti/Ksoloti.sh --replace "'AXOLOTI_HOME'" '"$XDG_DATA_HOME/ksoloti"'
+> +    mkdir -p $out/bin
+> +    ln -s $out/opt/ksoloti/Ksoloti.sh $out/bin/ksoloti
+> +
+> +    mkdir -p $out/lib/udev/rules.d
+> +    cp platform_linux/49-axoloti.rules $out/lib/udev/rules.d
 
-diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
-new file mode 100644
-index 000000000000..c1a242369c70
---- /dev/null
-+++ b/pkgs/by-name/cr/create-dmg/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "create-dmg";
-+  version = "1.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "create-dmg";
-+    repo = "create-dmg";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-oWrQT9nuFcJRwwXd5q4IqhG7M77aaazBG0+JSHAzPvw=";
-+  };
-+
-+  dontBuild = true;
-+
-+  installFlags = [ "prefix=$(out)" ];
-+
-+  meta = {
-+    description = "Shell script to build fancy DMGs";
-+    homepage = "https://github.com/create-dmg/create-dmg";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ heywoodlh ];
-+    changelog = "https://github.com/create-dmg/create-dmg/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "create-dmg";
-+  };
-+})
+```suggestion
+    install -Dm444platform_linux/49-axoloti.rules -t $out/lib/udev/rules.d
+```

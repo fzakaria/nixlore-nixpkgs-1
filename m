@@ -1,19 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "d4rkstar" <d4rkstar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.skops: init at 0.9.0
-Date: Thu, 13 Jun 2024 03:26:01 +0000
-Message-ID: <317010.r2114604249@nixpkgs.nixlore.dev>
-In-Reply-To: <317010@nixpkgs.nixlore.dev>
-References: <317010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
+Date: Thu, 13 Jun 2024 05:36:44 +0000
+Message-ID: <316731.c2164440872@nixpkgs.nixlore.dev>
+In-Reply-To: <316731@nixpkgs.nixlore.dev>
+References: <316731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317010#pullrequestreview-2114604249
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#issuecomment-2164440872
+X-GitHub-Login: d4rkstar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Thank you @AndersonTorres !

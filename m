@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Thu, 13 Jun 2024 08:39:43 +0000
-Message-ID: <319053.rc1637823198@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 08:42:00 +0000
+Message-ID: <319053.rc1637826481@nixpkgs.nixlore.dev>
 In-Reply-To: <319053.rc1637813208@nixpkgs.nixlore.dev>
 References: <319053@nixpkgs.nixlore.dev> <319053.rc1637813208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1637823198
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1637826481
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  # FIXME: Why isn't this working???
 > +  #pythonImportsCheck = [ "rapidocr_onnxruntime" ];
 
-Same as before: ModuleNotFoundError: No module named 'rapidocr_onnxruntime'.
-Though, I think I found a reason for that — somehow the `__init__,py` and `main.py` are just completely missing from the built wheel. Given this project uses a very unconventional layout, I wonder if we're missing something again...
+This is a blocker.
+```shell
+$ nix-shell -p 'python311.withPackages (ps: with ps; [rapidocr-onnxruntime])' -I nixpkgs=. --run 'python -c "import rapidocr_onnxruntime"'
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'rapidocr_onnxruntime'
+```

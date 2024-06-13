@@ -1,53 +1,124 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nautilus: Add NixOS module and pass extensions thru wrapper
-Date: Thu, 13 Jun 2024 09:58:31 +0000
-Message-ID: <319535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gnome: Move nautilus to separate module
+Date: Thu, 13 Jun 2024 09:58:32 +0000
+Message-ID: <319535.patch.568bfaaa083f@nixpkgs.nixlore.dev>
+In-Reply-To: <319535@nixpkgs.nixlore.dev>
+References: <319535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319535/commits/568bfaaa083f7b18ea47e6d6358cf07dc9d66655
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-No more environment variables pointing to global locations. This will allow easy creation of self-contained Nautilus installations with extensions (e.g. for nix-shell or Home manager).
-
-The environment variable will be set by a wrapper configured via `nautilusExtensions` argument of the derivation, that can be changed using `.override` mechanism. This is also what to Thunar does. I decided to not create a separate entrypoint like `gimp-with-plugins` since we Nautilus extension are a more open set and we can just not wrap when the building with the default empty list of extensions.
-
-`nautilus` and is now expected to be managed through `programs.nautilus.enable` NixOS option. Additionally, binary Nautilus extensions will no longer be picked up from `environment.systemPackages`, they need to be installed through `programs.nautilus.extensions`. (This does not apply to `nautilus-python` scripts, which should be installed through as before.)
-
-Also includes some cleanups.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will make it easier to configure in non-GNOME DEs.
+Also necessary for upcoming easy installation of extensions.
 ---
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/nautilus.nix           | 32 +++++++++++++++++++
+ .../services/desktop-managers/gnome.nix       | 10 +-----
+ 4 files changed, 36 insertions(+), 9 deletions(-)
+ create mode 100644 nixos/modules/programs/nautilus.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319535
-base-commit: 0fd0f1eb711a04738f639e8ddbeef0cbb183a3a6
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 97a2961d1870..aa0d191a3a54 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -44,6 +44,8 @@
+ 
+ - [tap](https://github.com/bluesky-social/indigo/tree/main/cmd/tap), an ATProtocol firehose synchronisation utility. Available as [services.tap](#opt-services.tap.enable).
+ 
++- `nautilus` (GNOME Files) is now expected to be managed through [](#opt-programs.nautilus.enable) NixOS option.
++
+ - [Nezha](https://github.com/nezhahq/nezha), a self-hosted, lightweight server and website monitoring and O&M tool. Available as [services.nezha](#opt-services.nezha.enable).
+ 
+ - [Noctalia](https://noctalia.dev), a sleek and customizable desktop shell crafted for Wayland. Available as [programs.noctalia](#opt-programs.noctalia.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 112eeb651005..e083eb45bfe2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -279,6 +279,7 @@
+   ./programs/msmtp.nix
+   ./programs/mtr.nix
+   ./programs/nano.nix
++  ./programs/nautilus.nix
+   ./programs/nautilus-open-any-terminal.nix
+   ./programs/nbd.nix
+   ./programs/neovim.nix
+diff --git a/nixos/modules/programs/nautilus.nix b/nixos/modules/programs/nautilus.nix
+new file mode 100644
+index 000000000000..bd25422aa1e8
+--- /dev/null
++++ b/nixos/modules/programs/nautilus.nix
+@@ -0,0 +1,32 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
++
++let
++  cfg = config.programs.nautilus;
++  package = pkgs.nautilus;
++in
++
++{
++  options = {
++    programs.nautilus = {
++      enable = lib.mkEnableOption "Nautilus file manager";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ package ];
++    services.dbus.packages = [ package ];
++
++    # Let nautilus find extensions
++    # TODO: Create nautilus-with-extensions package
++    environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-4";
++
++    environment.pathsToLink = [
++      "/share/nautilus-python/extensions"
++    ];
++  };
++}
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index d6537622102f..1ce982cc4926 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -487,7 +487,6 @@ in
+         pkgs.gnome-tecla
+         pkgs.gnome-weather
+         pkgs.loupe
+-        pkgs.nautilus
+         pkgs.papers
+         pkgs.gnome-connections
+         pkgs.showtime
+@@ -501,6 +500,7 @@ in
+       # enable that program module if the package hasn't been excluded
+       # through `environment.gnome.excludePackages`
+       programs.gnome-disks.enable = notExcluded pkgs.gnome-disk-utility;
++      programs.nautilus.enable = notExcluded pkgs.nautilus;
+       programs.seahorse.enable = notExcluded pkgs.seahorse;
+       services.gnome.sushi.enable = notExcluded pkgs.sushi;
+ 
+@@ -514,16 +514,8 @@ in
+       programs.bash.vteIntegration = mkDefault true;
+       programs.zsh.vteIntegration = mkDefault true;
+ 
+-      # Let nautilus find extensions
+-      # TODO: Create nautilus-with-extensions package
+-      environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-4";
+-
+       # Override default mimeapps for nautilus
+       environment.sessionVariables.XDG_DATA_DIRS = [ "${mimeAppsList}/share" ];
+-
+-      environment.pathsToLink = [
+-        "/share/nautilus-python/extensions"
+-      ];
+     })
+ 
+     (lib.mkIf serviceCfg.games.enable {

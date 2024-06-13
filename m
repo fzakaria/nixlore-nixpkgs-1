@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.5.0 -> 1.6.0
-Date: Thu, 13 Jun 2024 15:42:59 +0000
-Message-ID: <319574.merged.1718293379@nixpkgs.nixlore.dev>
-In-Reply-To: <319574@nixpkgs.nixlore.dev>
-References: <319574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] irrd: 4.4.2 -> 4.4.4; fix build
+Date: Thu, 13 Jun 2024 15:51:37 +0000
+Message-ID: <319593.merged.1718293897@nixpkgs.nixlore.dev>
+In-Reply-To: <319593@nixpkgs.nixlore.dev>
+References: <319593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319574
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319593
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 880aa14c832370655aa986572f2d044b6ee4edae.
+Merged into release-24.05 as faefecaf6b18777001d111dc9d8c1ce3c0bc434e.

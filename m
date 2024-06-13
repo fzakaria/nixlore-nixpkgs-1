@@ -1,19 +1,17 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord withVencord override not working
-Date: Thu, 13 Jun 2024 16:54:02 +0000
-Message-ID: <318608.c2166245389@nixpkgs.nixlore.dev>
-In-Reply-To: <318608@nixpkgs.nixlore.dev>
-References: <318608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Thu, 13 Jun 2024 16:55:38 +0000
+Message-ID: <319053.c2166253546@nixpkgs.nixlore.dev>
+In-Reply-To: <319053@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318608#issuecomment-2166245389
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2166253546
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As far as I know I've set up right the unstable in my flake:
+> @pluiedev Hope you don't mind me pushing a commit, it is mainly for helping you. I didn't rebased it myself so it's easier to pickup from where you left.
 
-That could still be a `nixos-unstable` locked before the fix.
-
-When was the last time you updated that Nixpkgs input in your flake lockfile, and/or what commit is listed in the lockfile entry for Nixpkgs?
+All good! I'm physically not feeling that well today so I really do appreciate that help haha

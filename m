@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nebula: 1.9.2 -> 1.9.3
-Date: Thu, 13 Jun 2024 23:28:37 +0000
-Message-ID: <319678.patch.3d14daacb944@nixpkgs.nixlore.dev>
-In-Reply-To: <319678@nixpkgs.nixlore.dev>
-References: <319678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
+Date: Thu, 13 Jun 2024 23:34:31 +0000
+Message-ID: <319628.c2166955608@nixpkgs.nixlore.dev>
+In-Reply-To: <319628@nixpkgs.nixlore.dev>
+References: <319628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319678/commits/3d14daacb94468c75b1cc5f3719f1defacc73ef8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2166955608
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nebula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
-index 12e93981ef2d..0f6c0cc8b754 100644
---- a/pkgs/tools/networking/nebula/default.nix
-+++ b/pkgs/tools/networking/nebula/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "nebula";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "slackhq";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-G4v1lCGTEPOfYeHWl8xy2TowloRefKFAc/P17zWB9kk=";
-+    hash = "sha256-+RferzOPlx7UuqpckQBY/RDO9gptknhuan+Es0Vf/yM=";
-   };
- 
-   vendorHash = "sha256-4BnFvA0dxsEK7ictDUZ6nol6PtM54kk9dwKPTQbRUR0=";
+@AndersonTorres thanks for the feedback, I believe I've addressed your feedback on the most recent commit

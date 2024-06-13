@@ -1,51 +1,56 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasmusic-toolbar: init at 1.2.1
-Date: Thu, 13 Jun 2024 22:37:13 +0000
-Message-ID: <319671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasmusic-toolbar: init at 1.2.1
+Date: Thu, 13 Jun 2024 22:37:14 +0000
+Message-ID: <319671.patch.4ece7b95fc20@nixpkgs.nixlore.dev>
+In-Reply-To: <319671@nixpkgs.nixlore.dev>
+References: <319671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319671/commits/4ece7b95fc20d758f840e2b356d058bc04029aed
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a new package plasmusic-toolbar, a KDE Plasma widget
-
-Updated version of #305534
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plasmusic-toolbar/package.nix | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plasmusic-toolbar/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319671
-base-commit: 00d80d13810dbfea8ab4ed1009b09100cca86ba8
+diff --git a/pkgs/by-name/pl/plasmusic-toolbar/package.nix b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
+new file mode 100644
+index 000000000000..17bd0239a119
+--- /dev/null
++++ b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, kdePackages
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "plasmusic-toolbar";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "ccatterina";
++    repo = "plasmusic-toolbar";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-yc6hUi5tICpG3SacYnWVApYQXPN4Yrw6+BFd9ghlqxA=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/plasma/plasmoids/plasmusic-toolbar
++    cp -r src/* $out/share/plasma/plasmoids/plasmusic-toolbar
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "KDE Plasma widget that shows currently playing song information and provide playback controls.";
++    homepage = "https://github.com/ccatterina/plasmusic-toolbar";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    inherit (kdePackages.kwindowsystem.meta) platforms;
++  };
++})

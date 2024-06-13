@@ -1,18 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irrd: 4.4.2 -> 4.4.4; fix build
-Date: Thu, 13 Jun 2024 12:03:47 +0000
-Message-ID: <319522.c2165461524@nixpkgs.nixlore.dev>
-In-Reply-To: <319522@nixpkgs.nixlore.dev>
-References: <319522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ad-miner: 1.2.0 -> 1.4.0
+Date: Thu, 13 Jun 2024 12:05:10 +0000
+Message-ID: <319550.c2165464439@nixpkgs.nixlore.dev>
+In-Reply-To: <319550@nixpkgs.nixlore.dev>
+References: <319550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319522#issuecomment-2165461524
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319550#issuecomment-2165464439
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I disagree, I prefer the `with;` syntax as-is.
+Result of `nixpkgs-review pr 319550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not a blocker. But to clarify, nested `with` suggestion is not based on syntax, but in avoiding issues in static analysis and some quirks like:
-https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242
+  2 packages built:
+
+- ad-miner
+- ad-miner.dist

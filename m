@@ -1,29 +1,32 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ksoloti: init at 1.0.12-8
-Date: Thu, 13 Jun 2024 18:45:39 +0000
-Message-ID: <319591.rc1638730589@nixpkgs.nixlore.dev>
-In-Reply-To: <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
-References: <319591@nixpkgs.nixlore.dev> <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
+Subject: Package request: vgmtrans
+Date: Thu, 13 Jun 2024 18:46:03 +0000
+Message-ID: <319631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#discussion_r1638730589
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319631
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ks/ksoloti/package.nix b/pkgs/by-name/ks/ksoloti/package.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "Ksoloti";
-> +      exec = "ksoloti";
-> +      icon = "ksoloti";
-> +      desktopName = "Ksoloti";
-> +      comment = "Ksoloti patcher";
+**Project description**
 
-```suggestion
-      comment = meta.description;
-```
+VGMTrans converts a music files used in console video games into standard midi and dls/sf2 files. It also plays these files in-program.
+
+**Metadata**
+
+* homepage URL: https://github.com/vgmtrans/vgmtrans
+* source URL: https://github.com/vgmtrans/vgmtrans
+* license: zlib/libpng
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319631

@@ -1,53 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/amdvlk: `hardware.amdgpu.amdvlk` -> `hardware.amdvlk`
-Date: Thu, 13 Jun 2024 12:17:01 +0000
-Message-ID: <319555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/amdvlk: `hardware.amdgpu.amdvlk` -> `hardware.amdvlk`
+Date: Thu, 13 Jun 2024 12:17:02 +0000
+Message-ID: <319555.patch.a25aac3f8e30@nixpkgs.nixlore.dev>
+In-Reply-To: <319555@nixpkgs.nixlore.dev>
+References: <319555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319555/commits/a25aac3f8e302e3bdb0d4bb7b21b7e890927dbc5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-To avoid name option collisions with nixos-hardware.
-
-context: https://github.com/NixOS/nixos-hardware/pull/977 https://github.com/NixOS/nixpkgs/pull/318175
-
-conficts with and closes https://github.com/NixOS/nixpkgs/pull/319510 https://github.com/NixOS/nixpkgs/pull/319512
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To avoid option collisions with the nixos-hardware options.
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 +-
+ nixos/modules/services/hardware/amdvlk.nix        | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319555
-base-commit: c9b3406603b62db1df60dc28d18a69ce41749729
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 7777df071b18..a4da1040c5ff 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -4,7 +4,7 @@
+ 
+ ## Highlights {#sec-release-24.11-highlights}
+ 
+-- [AMDVLK](https://github.com/GPUOpen-Drivers/AMDVLK), AMD's open source Vulkan driver, is now available to be configured as `hardware.amdgpu.amdvlk` option.
++- [AMDVLK](https://github.com/GPUOpen-Drivers/AMDVLK), AMD's open source Vulkan driver, is now available as [hardware.amdvlk](options.html#opt-hardware.amdvlk.enable).
+   This also allows configuring runtime settings of AMDVLK and enabling experimental features.
+ 
+ ## New Services {#sec-release-24.11-new-services}
+diff --git a/nixos/modules/services/hardware/amdvlk.nix b/nixos/modules/services/hardware/amdvlk.nix
+index 20879f2f21b4..b4594cad9f37 100644
+--- a/nixos/modules/services/hardware/amdvlk.nix
++++ b/nixos/modules/services/hardware/amdvlk.nix
+@@ -1,9 +1,9 @@
+ { config, lib, pkgs, ... }:
+ 
+ let
+-  cfg = config.hardware.amdgpu.amdvlk;
++  cfg = config.hardware.amdvlk;
+ in {
+-  options.hardware.amdgpu.amdvlk = {
++  options.hardware.amdvlk = {
+     enable = lib.mkEnableOption "AMDVLK Vulkan driver";
+ 
+     package = lib.mkPackageOption pkgs "amdvlk" { };

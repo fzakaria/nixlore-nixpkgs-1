@@ -1,41 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: use headless ghostscript
-Date: Thu, 13 Jun 2024 09:30:10 +0000
-Message-ID: <319530.patch.f50c22a7f284@nixpkgs.nixlore.dev>
-In-Reply-To: <319530@nixpkgs.nixlore.dev>
-References: <319530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] chromedriver,chromium: 125.0.6422.141 -> 126.0.6478.55, rebase patches, extend tarball exclude
+Date: Thu, 13 Jun 2024 09:30:14 +0000
+Message-ID: <319392.c2165121795@nixpkgs.nixlore.dev>
+In-Reply-To: <319392@nixpkgs.nixlore.dev>
+References: <319392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319530/commits/f50c22a7f284d257a97320d755947e94a2c612f7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319392#issuecomment-2165121795
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we don't need cups or X
----
- pkgs/applications/office/paperless-ngx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 319392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index a0764c940e3a..58456daac0e3 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -7,7 +7,7 @@
- , python3
- , giflib
- , darwin
--, ghostscript
-+, ghostscript_headless
- , imagemagickBig
- , jbig2enc
- , optipng
-@@ -55,7 +55,7 @@ let
- 
- 
-   path = lib.makeBinPath [
--    ghostscript
-+    ghostscript_headless
-     imagemagickBig
-     jbig2enc
-     optipng
+  22 packages built:
+
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- vhs
+- wayback
+
+~~~shell
+# git describe --abbrev=40
+24.05-pre-80216-g972508235794382cdd01db597094a20b38364e8d
+# nix-build nixos/tests/chromium.nix -A stable
+/nix/store/z1ya623scakksb3j4brsjvp204h4fiv3-vm-test-run-chromium-stable
+~~~

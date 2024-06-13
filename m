@@ -1,32 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop-beta: 7.12.0-beta.2 -> 7.13.0-beta.1
-Date: Thu, 13 Jun 2024 11:25:06 +0000
-Message-ID: <319546.patch.15f7be54278e@nixpkgs.nixlore.dev>
-In-Reply-To: <319546@nixpkgs.nixlore.dev>
-References: <319546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irrd: 4.4.2 -> 4.4.4; fix build
+Date: Thu, 13 Jun 2024 11:25:50 +0000
+Message-ID: <319522.rc1638046529@nixpkgs.nixlore.dev>
+In-Reply-To: <319522.rc1638042663@nixpkgs.nixlore.dev>
+References: <319522@nixpkgs.nixlore.dev> <319522.rc1638042663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319546/commits/15f7be54278e6e5b22d39b762869a2e24abe7e21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319522#discussion_r1638046529
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
+> @@ -119,8 +128,15 @@ py.pkgs.buildPythonPackage rec {
+>      asgi-logger
+>      wtforms-bootstrap5
+>      email-validator
+> +    jinja2
+>    ] ++ py.pkgs.uvicorn.optional-dependencies.standard;
+>  
+> +  postPatch = ''
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-index 5f84fa7dd9aa..f982124cb843 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop-beta";
-   dir = "Signal Beta";
--  version = "7.12.0-beta.2";
-+  version = "7.13.0-beta.1";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
--  hash = "sha256-Hpg9pkRXbwF5uKhLzn1cfHTzlYmsZd5tndtwVFcL7iU=";
-+  hash = "sha256-DvYRvIA+rg4RKXbqWjWj7oFnfLboEiMeP7HgGYkRBDM=";
- }
+Done

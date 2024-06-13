@@ -1,20 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nex: migrate to buildGoModule
-Date: Thu, 13 Jun 2024 17:53:00 +0000
-Message-ID: <318094.c2166443176@nixpkgs.nixlore.dev>
-In-Reply-To: <318094@nixpkgs.nixlore.dev>
-References: <318094@nixpkgs.nixlore.dev>
+Subject: Re: OpenTabletDriver user service is missing
+Date: Thu, 13 Jun 2024 17:58:17 +0000
+Message-ID: <318274.c2166452537@nixpkgs.nixlore.dev>
+In-Reply-To: <318274@nixpkgs.nixlore.dev>
+References: <318274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318094#issuecomment-2166443176
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318274#issuecomment-2166452537
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The thing is that one should not have to use the Home Manager module for it to work, but that is a different issue to be reported.
 
-  2 packages built:
-
-- mgmt
-- nex
+If you're talking about a Hyprland issue, we know about this. It's been discussed in https://github.com/hyprwm/Hyprland/pull/5648, until the author decided to close the PR. I will follow up with a fix when I have more free time.

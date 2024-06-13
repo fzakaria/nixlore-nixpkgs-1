@@ -1,19 +1,26 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Sail0rd" <Sail0rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Thu, 13 Jun 2024 08:08:22 +0000
-Message-ID: <319053.c2164939755@nixpkgs.nixlore.dev>
-In-Reply-To: <319053@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.natural: init at 0.2.0
+Date: Thu, 13 Jun 2024 08:15:20 +0000
+Message-ID: <318827.rc1637787535@nixpkgs.nixlore.dev>
+In-Reply-To: <318827.rc1636040790@nixpkgs.nixlore.dev>
+References: <318827@nixpkgs.nixlore.dev> <318827.rc1636040790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2164939755
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827#discussion_r1637787535
+X-GitHub-Login: Sail0rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ModuleNotFoundError: No module named 'rapidocr_onnxruntime'
-> 
-> @natsukium Do you have an idea on how we could fix this?
+> diff --git a/pkgs/development/python-modules/natural/default.nix b/pkgs/development/python-modules/natural/default.nix
+> @@ -0,0 +1,25 @@
+> +{ buildPythonPackage
+> +, fetchFromGitHub
+> +, lib
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "natural";
+> +  version = "0.2.0";
+> +  format = "setuptools";
 
-I suspect that the wheel isn't actually built correctly unless the models are bundled with it — I tried adding some of the models and the build process actually added those to the wheel, so that might be the reason why
+you were right I didn't, that fixed it, thank you 😄 but is there any documentation on how to package python other than the `python.section.md` ?

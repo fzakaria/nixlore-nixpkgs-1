@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.0.6 -> 1.0.7
-Date: Thu, 13 Jun 2024 10:16:08 +0000
-Message-ID: <319513.merged.1718273768@nixpkgs.nixlore.dev>
-In-Reply-To: <319513@nixpkgs.nixlore.dev>
-References: <319513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluent-gtk-theme: 2024-04-28 -> 2024-06-12
+Date: Thu, 13 Jun 2024 10:16:11 +0000
+Message-ID: <319509.r2115374442@nixpkgs.nixlore.dev>
+In-Reply-To: <319509@nixpkgs.nixlore.dev>
+References: <319509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319513
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319509#pullrequestreview-2115374442
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 149a5595745219bbe84801635c371f32cf32c2a3.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

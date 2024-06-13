@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cilium-cli: 0.16.9 -> 0.16.10
-Date: Thu, 13 Jun 2024 22:52:48 +0000
-Message-ID: <319674.patch.87fceeef349f@nixpkgs.nixlore.dev>
-In-Reply-To: <319674@nixpkgs.nixlore.dev>
-References: <319674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ananicy-cpp: support wrapped applications
+Date: Thu, 13 Jun 2024 22:56:41 +0000
+Message-ID: <319634.rc1639027420@nixpkgs.nixlore.dev>
+In-Reply-To: <319634.patch.3565fd8bf698@nixpkgs.nixlore.dev>
+References: <319634@nixpkgs.nixlore.dev> <319634.patch.3565fd8bf698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319674/commits/87fceeef349f88f132713431400ed8841d05f2af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319634#discussion_r1639027420
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/cilium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/an/ananicy-cpp/match-wrappers.patch b/pkgs/by-name/an/ananicy-cpp/match-wrappers.patch
+> @@ -0,0 +1,24 @@
+> [...]
+> +@@ -29,7 +30,10 @@ void Worker::work(const std::stop_token &stop_token) {
+> +   while (!stop_token.stop_requested()) {
+> +     while ((proc = process_queue->poll(500ms)).has_value()) {
+> +       const auto &p = proc.value();
+> +-      const auto &rule = rules->get_rule(p.name);
+> ++      auto name = p.name;
+> ++      if (utils::regex::is_str_matching_regex(name, "^\\..+-wrap(p(ed?)?)?$"))
+> ++        name = name.substr(1, name.find_last_of('-') - 1);
 
-diff --git a/pkgs/applications/networking/cluster/cilium/default.nix b/pkgs/applications/networking/cluster/cilium/default.nix
-index 6ae9b8eef5a1..7ea0c3c6905b 100644
---- a/pkgs/applications/networking/cluster/cilium/default.nix
-+++ b/pkgs/applications/networking/cluster/cilium/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cilium-cli";
--  version = "0.16.9";
-+  version = "0.16.10";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-aER0VLYkHV0mPM4uBaKLPVmQ+Re5KUm8/01l87wMnF8=";
-+    hash = "sha256-SgAqq9tT4Rtg1AvoUsDvR5cCLIOuHwNUFN2NOheciYw=";
-   };
- 
-   vendorHash = null;
+So it matches -wrapped and then removes the -wrapped right?
+
+What's up with the `(p(ed?)?)`?

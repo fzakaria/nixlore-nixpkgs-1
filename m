@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python: automate pythonRelaxDepsHook
-Date: Thu, 13 Jun 2024 15:19:02 +0000
-Message-ID: <319432.closed.1718291942@nixpkgs.nixlore.dev>
-In-Reply-To: <319432@nixpkgs.nixlore.dev>
-References: <319432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irrd: 4.4.2 -> 4.4.4; fix build
+Date: Thu, 13 Jun 2024 15:27:40 +0000
+Message-ID: <319522.merged.1718292460@nixpkgs.nixlore.dev>
+In-Reply-To: <319522@nixpkgs.nixlore.dev>
+References: <319522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319432
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319522
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 18214ff3c973768c304c686bdf3b61393d452ce0.

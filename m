@@ -1,26 +1,15 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.natural: init at 0.2.0
-Date: Thu, 13 Jun 2024 08:18:48 +0000
-Message-ID: <318827.rc1637792386@nixpkgs.nixlore.dev>
-In-Reply-To: <318827.rc1636040790@nixpkgs.nixlore.dev>
-References: <318827@nixpkgs.nixlore.dev> <318827.rc1636040790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Thu, 13 Jun 2024 08:26:21 +0000
+Message-ID: <319053.c2164981400@nixpkgs.nixlore.dev>
+In-Reply-To: <319053@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827#discussion_r1637792386
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2164981400
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/natural/default.nix b/pkgs/development/python-modules/natural/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildPythonPackage
-> +, fetchFromGitHub
-> +, lib
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "natural";
-> +  version = "0.2.0";
-> +  format = "setuptools";
-
-As far as I know, there are no beginner friendly tutorial on how to package a python module with nix. The best I could found is looking at other package for now
+Well, adding the models didn't fix the import check but at least now all tests work :tada:

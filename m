@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins/copilot-vim: specify license (unfree)
-Date: Wed, 12 Jun 2024 20:17:02 +0000
-Message-ID: <279864.c2163825918@nixpkgs.nixlore.dev>
-In-Reply-To: <279864@nixpkgs.nixlore.dev>
-References: <279864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Thu, 13 Jun 2024 09:27:14 +0000
+Message-ID: <279789.c2165115220@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279864#issuecomment-2163825918
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2165115220
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #319373
+> Yeah, apply at runtime workaround should probably be removed. I've tried it on KDE Plasma, it's likely overriding too late (or does not do hotplug). I see incorrect refresh rate in display settings, despite `display-edid-apply.service` finishing without errors. Correct values appear after manual `echo 1 > /sys/kernel/debug/dri/.../trigger_hotplug`
+
+Yeah I've also observed it sometimes not working, seems like it needs to settle in before hotplug works depending on the display manager/something else.

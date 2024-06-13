@@ -1,48 +1,38 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "Makuru" <Makuru@Makuru.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add @makuru-dd to maintainers of abandoned project `TiDB`.
-Date: Thu, 13 Jun 2024 10:34:49 +0000
-Message-ID: <319540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Makuru
+Date: Thu, 13 Jun 2024 10:34:50 +0000
+Message-ID: <319540.patch.ce5f2b929874@nixpkgs.nixlore.dev>
+In-Reply-To: <319540@nixpkgs.nixlore.dev>
+References: <319540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319540/commits/ce5f2b92987420063723f78efc8449c8e68d1132
 X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I Have seen that the package `tidb` is abandoned and would like to maintain it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319540
-base-commit: 5db8c2c5e6ba70026378bcd08e3a0142e59bbf90
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fb60d7fa4e1d..5d0f63954098 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12590,6 +12590,15 @@
+     githubId = 2321672;
+     name = "Makise Kurisu";
+   };
++  Makuru = {
++    email = "makuru@makuru.org";
++    github = "makuru-dd";
++    githubId = 58048293;
++    name = "Makuru";
++    keys = [{
++      fingerprint = "5B22 7123 362F DEF1 8F79  BF2B 4792 3A0F EEB5 51C7";
++    }];
++  };
+   malbarbo = {
+     email = "malbarbo@gmail.com";
+     github = "malbarbo";

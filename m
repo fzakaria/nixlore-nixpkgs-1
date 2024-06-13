@@ -1,27 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nautilus: Add NixOS module and pass extensions thru wrapper
-Date: Thu, 13 Jun 2024 11:31:17 +0000
-Message-ID: <319535.rc1638052784@nixpkgs.nixlore.dev>
-In-Reply-To: <319535.patch.b896cba908d4@nixpkgs.nixlore.dev>
-References: <319535@nixpkgs.nixlore.dev> <319535.patch.b896cba908d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irrd: 4.4.2 -> 4.4.4; fix build
+Date: Thu, 13 Jun 2024 11:32:09 +0000
+Message-ID: <319522.c2165391745@nixpkgs.nixlore.dev>
+In-Reply-To: <319522@nixpkgs.nixlore.dev>
+References: <319522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319535#discussion_r1638052784
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319522#issuecomment-2165391745
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nautilus/wrapper.nix b/pkgs/by-name/na/nautilus/wrapper.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  paths = [ nautilus ] ++ nautilusExtensions;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postBuild = ''
-> +    wrapProgram "$out/bin/nautilus" \
-> +      --set "NAUTILUS_4_EXTENSION_DIR" "$out/lib/nautilusx-3"
+Result of `nixpkgs-review pr 319522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This seems a bit like a version mismatch..
+  2 packages built:
+
+- irrd
+- irrd.dist

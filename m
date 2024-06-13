@@ -1,52 +1,33 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "chn" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] utterly-round-plasma-style: update, utterly-nord-plasma: fix installation
-Date: Thu, 13 Jun 2024 07:52:59 +0000
-Message-ID: <319506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] utterly-round-plasma-style: update
+Date: Thu, 13 Jun 2024 07:53:00 +0000
+Message-ID: <319506.patch.9320ef944f68@nixpkgs.nixlore.dev>
+In-Reply-To: <319506@nixpkgs.nixlore.dev>
+References: <319506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319506/commits/9320ef944f68fffc2d8400841a94b2c3594329c7
 X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`utterly-round-plasma-style` was updated to support plasma 6.
-
-The name of the install directory of `utterly-nord-plasma` was modified to be in line with `Id` in themes' `metadata.json`, otherwise the theme will not shown in plasma config.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-List of open PRs: https://github.com/NixOS/nixpkgs/pulls
-Reviewing guidelines: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#reviewing-contributions
--->
-
 ---
+ pkgs/data/themes/utterly-round-plasma-style/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319506
-base-commit: f4e066c33aea85896ea005378b5b92d4c433bb0c
+diff --git a/pkgs/data/themes/utterly-round-plasma-style/default.nix b/pkgs/data/themes/utterly-round-plasma-style/default.nix
+index 57a06ac52828..7510183b10f3 100644
+--- a/pkgs/data/themes/utterly-round-plasma-style/default.nix
++++ b/pkgs/data/themes/utterly-round-plasma-style/default.nix
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "HimDek";
+     repo = pname;
+-    rev = "c3677d5223286f69871f6745cdb3b71367229d40";
+-    hash = "sha256-mlqRMz0cAZnnM4xE6p7fMzhGlqCQcM4FxmDlVnbGUgQ=";
++    rev = "6280f69781b7fa9613b7a9c502d8d61e11fefca5";
++    hash = "sha256-b0vah/rkcJH01bnDOGXQ04vrRR1c1Ijgc2HPBmToLuc=";
+   };
+ 
+   installPhase = ''

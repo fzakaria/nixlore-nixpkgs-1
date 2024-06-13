@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: upgrade electron to v30
-Date: Thu, 13 Jun 2024 07:53:56 +0000
-Message-ID: <319470.c2164899252@nixpkgs.nixlore.dev>
-In-Reply-To: <319470@nixpkgs.nixlore.dev>
-References: <319470@nixpkgs.nixlore.dev>
+Subject: Re: Package request: immich
+Date: Thu, 13 Jun 2024 07:56:47 +0000
+Message-ID: <319497.c2164907124@nixpkgs.nixlore.dev>
+In-Reply-To: <319497@nixpkgs.nixlore.dev>
+References: <319497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319470#issuecomment-2164899252
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319497#issuecomment-2164907124
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Duplicate of https://github.com/NixOS/nixpkgs/issues/267869

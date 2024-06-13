@@ -1,366 +1,244 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flutterPackages: support beta releases
-Date: Thu, 13 Jun 2024 21:48:23 +0000
-Message-ID: <319660.patch.cdd31bb72651@nixpkgs.nixlore.dev>
-In-Reply-To: <319660@nixpkgs.nixlore.dev>
-References: <319660@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/47] gnome-calculator: Move from gnome scope to top-level
+Date: Thu, 13 Jun 2024 21:48:24 +0000
+Message-ID: <319659.patch.66c4983d670a@nixpkgs.nixlore.dev>
+In-Reply-To: <319659@nixpkgs.nixlore.dev>
+References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319660/commits/cdd31bb7265194b7ee2dbed5ab8fce45c079bb17
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/66c4983d670ac6df77673f86dee7f7dd1014550f
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/flutter/default.nix        | 14 ++++++++++
- .../development/compilers/flutter/default.nix | 17 +++++++-----
- .../compilers/flutter/flutter-tools.nix       | 18 +++++++++++++
- .../development/compilers/flutter/flutter.nix |  5 ++--
- .../flutter/update/get-dart-hashes.nix.in     |  9 ++++---
- .../compilers/flutter/update/update.py        | 27 +++++++++++++------
- .../compilers/flutter/versions/3_13/data.json |  1 +
- .../compilers/flutter/versions/3_16/data.json |  1 +
- .../compilers/flutter/versions/3_19/data.json |  1 +
- .../compilers/flutter/versions/3_22/data.json |  1 +
- 10 files changed, 74 insertions(+), 20 deletions(-)
+ .../services/x11/desktop-managers/gnome.nix   |  2 +-
+ nixos/tests/plotinus.nix                      |  2 +-
+ pkgs/by-name/gn/gnome-calculator/package.nix  | 80 ++++++++++++++++++
+ .../gnome/core/gnome-calculator/default.nix   | 81 -------------------
+ pkgs/desktops/gnome/default.nix               |  3 +-
+ 5 files changed, 83 insertions(+), 85 deletions(-)
+ create mode 100644 pkgs/by-name/gn/gnome-calculator/package.nix
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-calculator/default.nix
 
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index 49929fd87754..dd4341c675dc 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -67,6 +67,20 @@ let
-             exit 1
-           fi
-         '';
-+        # https://github.com/dart-lang/pub/blob/e1fbda73d1ac597474b82882ee0bf6ecea5df108/lib/src/sdk/dart.dart#L80
-+        "dart" = name: runCommand "dart-sdk-${name}" { passthru.packageRoot = "."; } ''
-+          for path in '${flutter.dart}/pkg/${name}'; do
-+            if [ -d "$path" ]; then
-+              ln -s "$path" "$out"
-+              break
-+            fi
-+          done
-+
-+          if [ ! -e "$out" ]; then
-+            echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
-+            exit 1
-+          fi
-+        '';
-       };
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index de539d88623f..5273f51d81f5 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -402,7 +402,7 @@ in
+             baobab
+             epiphany
+             pkgs.gnome-text-editor
+-            gnome-calculator
++            pkgs.gnome-calculator
+             gnome-calendar
+             gnome-characters
+             gnome-clocks
+diff --git a/nixos/tests/plotinus.nix b/nixos/tests/plotinus.nix
+index b6ebab9b0198..5c52abf9c720 100644
+--- a/nixos/tests/plotinus.nix
++++ b/nixos/tests/plotinus.nix
+@@ -9,7 +9,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
  
-       extraPackageConfigSetup = ''
-diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-index 6d2d90466033..fd18f9500288 100644
---- a/pkgs/development/compilers/flutter/default.nix
-+++ b/pkgs/development/compilers/flutter/default.nix
-@@ -14,28 +14,29 @@ let
-     , patches
-     , pubspecLock
-     , artifactHashes
-+    , channel
-     }:
-     let
-       args = {
--        inherit version engineVersion patches pubspecLock artifactHashes;
-+        inherit version engineVersion patches pubspecLock artifactHashes channel;
+     { imports = [ ./common/x11.nix ];
+       programs.plotinus.enable = true;
+-      environment.systemPackages = [ pkgs.gnome.gnome-calculator pkgs.xdotool ];
++      environment.systemPackages = [ pkgs.gnome-calculator pkgs.xdotool ];
+     };
  
-         dart = dart.override {
-           version = dartVersion;
-           sources = {
-             "${dartVersion}-x86_64-linux" = fetchzip {
--              url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
-+              url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
-               sha256 = dartHash.x86_64-linux;
-             };
-             "${dartVersion}-aarch64-linux" = fetchzip {
--              url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-linux-arm64-release.zip";
-+              url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-linux-arm64-release.zip";
-               sha256 = dartHash.aarch64-linux;
-             };
-             "${dartVersion}-x86_64-darwin" = fetchzip {
--              url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-macos-x64-release.zip";
-+              url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-macos-x64-release.zip";
-               sha256 = dartHash.x86_64-darwin;
-             };
-             "${dartVersion}-aarch64-darwin" = fetchzip {
--              url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-macos-arm64-release.zip";
-+              url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-macos-arm64-release.zip";
-               sha256 = dartHash.aarch64-darwin;
-             };
-           };
-@@ -65,8 +66,12 @@ let
-         patches = (getPatches ./patches) ++ (getPatches (versionDir + "/patches"));
-       } // data))))
-     (builtins.readDir ./versions);
+   testScript = ''
+diff --git a/pkgs/by-name/gn/gnome-calculator/package.nix b/pkgs/by-name/gn/gnome-calculator/package.nix
+new file mode 100644
+index 000000000000..577a8245426a
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-calculator/package.nix
+@@ -0,0 +1,80 @@
++{ stdenv
++, lib
++, appstream
++, meson
++, ninja
++, vala
++, gettext
++, itstool
++, fetchurl
++, pkg-config
++, libxml2
++, gtk4
++, glib
++, gtksourceview5
++, wrapGAppsHook4
++, gnome
++, mpfr
++, gmp
++, libsoup_3
++, libmpc
++, libadwaita
++, gsettings-desktop-schemas
++, libgee
++}:
 +
-+  stableFlutterVersions = lib.attrsets.filterAttrs (_: v: v.channel == "stable") flutterVersions;
-+  betaFlutterVersions = lib.attrsets.filterAttrs (_: v: v.channel == "beta") flutterVersions;
- in
- flutterVersions // {
--  stable = flutterVersions.${lib.last (lib.naturalSort (builtins.attrNames flutterVersions))};
-+  beta = flutterVersions.${lib.last (lib.naturalSort (builtins.attrNames betaFlutterVersions))};
-+  stable = flutterVersions.${lib.last (lib.naturalSort (builtins.attrNames stableFlutterVersions))};
-   inherit wrapFlutter mkFlutter;
- }
-diff --git a/pkgs/development/compilers/flutter/flutter-tools.nix b/pkgs/development/compilers/flutter/flutter-tools.nix
-index cf35ed8cbc45..306765cd0a42 100644
---- a/pkgs/development/compilers/flutter/flutter-tools.nix
-+++ b/pkgs/development/compilers/flutter/flutter-tools.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , systemPlatform
- , buildDartApplication
-+, runCommand
- , git
- , which
- , dart
-@@ -54,5 +55,22 @@ buildDartApplication.override { inherit dart; } rec {
-     popd
-   '';
- 
-+  sdkSourceBuilders = {
-+    # https://github.com/dart-lang/pub/blob/e1fbda73d1ac597474b82882ee0bf6ecea5df108/lib/src/sdk/dart.dart#L80
-+    "dart" = name: runCommand "dart-sdk-${name}" { passthru.packageRoot = "."; } ''
-+      for path in '${dart}/pkg/${name}'; do
-+        if [ -d "$path" ]; then
-+          ln -s "$path" "$out"
-+          break
-+        fi
-+      done
++stdenv.mkDerivation rec {
++  pname = "gnome-calculator";
++  version = "46.1";
 +
-+      if [ ! -e "$out" ]; then
-+        echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
-+        exit 1
-+      fi
-+    '';
++  src = fetchurl {
++    url = "mirror://gnome/sources/gnome-calculator/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    hash = "sha256-LTZ1CnOJAIYSLPPwyD5oUXiRWFYVFlMG+hWWqRhmgkc=";
 +  };
 +
-   inherit pubspecLock;
- }
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index 3eabf71a8912..2db287a45a90 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -1,6 +1,7 @@
- { version
- , engineVersion
- , patches
-+, channel
- , dart
- , src
- , pubspecLock
-@@ -74,7 +75,7 @@ let
-           "devToolsVersion": "$(cat "${dart}/bin/resources/devtools/version.json" | jq -r .version)",
-           "flutterVersion": "${version}",
-           "frameworkVersion": "${version}",
--          "channel": "stable",
-+          "channel": "${channel}",
-           "repositoryUrl": "https://github.com/flutter/flutter.git",
-           "frameworkRevision": "nixpkgs000000000000000000000000000000000",
-           "frameworkCommitDate": "1970-01-01 00:00:00",
-@@ -124,7 +125,7 @@ let
-       '';
- 
-       passthru = {
--        inherit dart engineVersion artifactHashes;
-+        inherit dart engineVersion artifactHashes channel;
-         tools = flutterTools;
-         # The derivation containing the original Flutter SDK files.
-         # When other derivations wrap this one, any unmodified files
-diff --git a/pkgs/development/compilers/flutter/update/get-dart-hashes.nix.in b/pkgs/development/compilers/flutter/update/get-dart-hashes.nix.in
-index f900c863195a..941a9769a9cb 100644
---- a/pkgs/development/compilers/flutter/update/get-dart-hashes.nix.in
-+++ b/pkgs/development/compilers/flutter/update/get-dart-hashes.nix.in
-@@ -1,26 +1,27 @@
- let
-   dartVersion = "@dart_version@";
-   platform = "@platform@";
-+  channel = "@channel@";
- in
- {
-   x86_64-linux = { fetchzip }:
-     fetchzip {
--      url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
-+      url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
-       sha256 = "0000000000000000000000000000000000000000000000000000";
-     };
-   aarch64-linux = { fetchzip }:
-     fetchzip {
--      url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-linux-arm64-release.zip";
-+      url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-linux-arm64-release.zip";
-       sha256 = "0000000000000000000000000000000000000000000000000000";
-     };
-   x86_64-darwin = { fetchzip }:
-     fetchzip {
--      url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-macos-x64-release.zip";
-+      url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-macos-x64-release.zip";
-       sha256 = "0000000000000000000000000000000000000000000000000000";
-     };
-   aarch64-darwin = { fetchzip }:
-     fetchzip {
--      url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${dartVersion}/sdk/dartsdk-macos-arm64-release.zip";
-+      url = "https://storage.googleapis.com/dart-archive/channels/${channel}/release/${dartVersion}/sdk/dartsdk-macos-arm64-release.zip";
-       sha256 = "0000000000000000000000000000000000000000000000000000";
-     };
- }.${platform}
-diff --git a/pkgs/development/compilers/flutter/update/update.py b/pkgs/development/compilers/flutter/update/update.py
-index 618fae5468e5..1e6fbe135456 100755
---- a/pkgs/development/compilers/flutter/update/update.py
-+++ b/pkgs/development/compilers/flutter/update/update.py
-@@ -111,7 +111,7 @@ def get_artifact_hashes(flutter_compact_version):
-     return result_dict
- 
- 
--def get_dart_hashes(dart_version):
-+def get_dart_hashes(dart_version, channel):
-     platforms = [
-         "x86_64-linux",
-         "aarch64-linux",
-@@ -122,6 +122,7 @@ def get_dart_hashes(dart_version):
-         code = load_code(
-             "get-dart-hashes.nix",
-             dart_version=dart_version,
-+            channel=channel,
-             platform=platform)
-         stderr = nix_build_to_fail(code)
- 
-@@ -177,6 +178,7 @@ def get_pubspec_lock(flutter_compact_version, flutter_src):
- def write_data(
-         nixpkgs_flutter_version_directory,
-         flutter_version,
-+        channel,
-         engine_hash,
-         dart_version,
-         dart_hash,
-@@ -187,6 +189,7 @@ def write_data(
-         f.write(json.dumps({
-             "version": flutter_version,
-             "engineVersion": engine_hash,
-+            "channel": channel,
-             "dartVersion": dart_version,
-             "dartHash": dart_hash,
-             "flutterHash": flutter_hash,
-@@ -229,18 +232,21 @@ def update_all_packages():
- # Finds Flutter version, Dart version, and Engine hash.
- # If the Flutter version is given, it uses that. Otherwise finds the
- # latest stable Flutter version.
--def find_versions(flutter_version=None):
-+def find_versions(flutter_version=None, channel=None):
-     engine_hash = None
-     dart_version = None
- 
-     releases = json.load(urllib.request.urlopen(
-         "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json"))
- 
-+    if not channel:
-+        channel = 'stable'
++  nativeBuildInputs = [
++    appstream
++    meson
++    ninja
++    pkg-config
++    vala
++    gettext
++    itstool
++    wrapGAppsHook4
++  ];
 +
-     if not flutter_version:
--        stable_hash = releases['current_release']['stable']
-+        hash = releases['current_release'][channel]
-         release = next(
-             filter(
--                lambda release: release['hash'] == stable_hash,
-+                lambda release: release['hash'] == hash,
-                 releases['releases']))
-         flutter_version = release['version']
- 
-@@ -265,21 +271,25 @@ def find_versions(flutter_version=None):
-             filter(
-                 lambda release: release['version'] == flutter_version,
-                 releases['releases']))['dart_sdk_version']
++  buildInputs = [
++    gtk4
++    glib
++    libxml2
++    gtksourceview5
++    mpfr
++    gmp
++    libgee
++    gsettings-desktop-schemas
++    libsoup_3
++    libmpc
++    libadwaita
++  ];
 +
-+        if " " in dart_version:
-+            dart_version = dart_version.split(' ')[2][:-1]
-     except StopIteration:
-         exit(
-             f"Couldn't find Dart version for Flutter version: {flutter_version}")
++  doCheck = true;
++
++  preCheck = ''
++    # Currency conversion test tries to store currency data in $HOME/.cache.
++    export HOME=$TMPDIR
++  '';
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = "gnome-calculator";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://apps.gnome.org/Calculator/";
++    description = "Application that solves mathematical equations and is suitable as a default application in a Desktop environment";
++    maintainers = teams.gnome.members;
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/desktops/gnome/core/gnome-calculator/default.nix b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
+deleted file mode 100644
+index 3b666976681e..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-calculator/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{ stdenv
+-, lib
+-, appstream
+-, meson
+-, ninja
+-, vala
+-, gettext
+-, itstool
+-, fetchurl
+-, pkg-config
+-, libxml2
+-, gtk4
+-, glib
+-, gtksourceview5
+-, wrapGAppsHook4
+-, gnome
+-, mpfr
+-, gmp
+-, libsoup_3
+-, libmpc
+-, libadwaita
+-, gsettings-desktop-schemas
+-, libgee
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gnome-calculator";
+-  version = "46.1";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/gnome-calculator/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-LTZ1CnOJAIYSLPPwyD5oUXiRWFYVFlMG+hWWqRhmgkc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    appstream
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-    gettext
+-    itstool
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtk4
+-    glib
+-    libxml2
+-    gtksourceview5
+-    mpfr
+-    gmp
+-    libgee
+-    gsettings-desktop-schemas
+-    libsoup_3
+-    libmpc
+-    libadwaita
+-  ];
+-
+-  doCheck = true;
+-
+-  preCheck = ''
+-    # Currency conversion test tries to store currency data in $HOME/.cache.
+-    export HOME=$TMPDIR
+-  '';
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "gnome-calculator";
+-      attrPath = "gnome.gnome-calculator";
+-    };
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://apps.gnome.org/Calculator/";
+-    description = "Application that solves mathematical equations and is suitable as a default application in a Desktop environment";
+-    maintainers = teams.gnome.members;
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
+index b20a9719c4e3..9fb3c1be51c1 100644
+--- a/pkgs/desktops/gnome/default.nix
++++ b/pkgs/desktops/gnome/default.nix
+@@ -44,8 +44,6 @@ in
  
--    return (flutter_version, engine_hash, dart_version)
-+    return (flutter_version, engine_hash, dart_version, channel)
+   gnome-control-center = callPackage ./core/gnome-control-center { };
  
+-  gnome-calculator = callPackage ./core/gnome-calculator { };
+-
+   gnome-common = callPackage ./core/gnome-common { };
  
- def main():
-     parser = argparse.ArgumentParser(description='Update Flutter in Nixpkgs')
-     parser.add_argument('--version', type=str, help='Specify Flutter version')
-+    parser.add_argument('--channel', type=str, help='Specify Flutter release channel')
-     parser.add_argument('--artifact-hashes', action='store_true',
-                         help='Whether to get artifact hashes')
-     args = parser.parse_args()
- 
--    (flutter_version, engine_hash, dart_version) = find_versions(args.version)
-+    (flutter_version, engine_hash, dart_version, channel) = find_versions(args.version, args.channel)
- 
-     flutter_compact_version = '_'.join(flutter_version.split('.')[:2])
- 
-@@ -291,11 +301,11 @@ def main():
-             "\n")
-         return
- 
--    print(f"Flutter version: {flutter_version} ({flutter_compact_version})")
-+    print(f"Flutter version: {flutter_version} ({flutter_compact_version}) on ({channel})")
-     print(f"Engine hash: {engine_hash}")
-     print(f"Dart version: {dart_version}")
- 
--    dart_hash = get_dart_hashes(dart_version)
-+    dart_hash = get_dart_hashes(dart_version, channel)
-     (flutter_hash, flutter_src) = get_flutter_hash_and_src(flutter_version)
- 
-     nixpkgs_flutter_version_directory = f"{NIXPKGS_ROOT}/pkgs/development/compilers/flutter/versions/{flutter_compact_version}"
-@@ -309,6 +319,7 @@ def main():
-     common_data_args = {
-         "nixpkgs_flutter_version_directory": nixpkgs_flutter_version_directory,
-         "flutter_version": flutter_version,
-+        "channel": channel,
-         "dart_version": dart_version,
-         "engine_hash": engine_hash,
-         "flutter_hash": flutter_hash,
-diff --git a/pkgs/development/compilers/flutter/versions/3_13/data.json b/pkgs/development/compilers/flutter/versions/3_13/data.json
-index 7d8f285f0b21..3f68f8613368 100644
---- a/pkgs/development/compilers/flutter/versions/3_13/data.json
-+++ b/pkgs/development/compilers/flutter/versions/3_13/data.json
-@@ -1,6 +1,7 @@
- {
-   "version": "3.13.8",
-   "engineVersion": "767d8c75e898091b925519803830fc2721658d07",
-+  "channel": "stable",
-   "dartVersion": "3.1.4",
-   "dartHash": {
-     "x86_64-linux": "sha256-42wrqzjRcFDWw2aEY6+/faX+QE9PA8FmRWP4M/NkgBE=",
-diff --git a/pkgs/development/compilers/flutter/versions/3_16/data.json b/pkgs/development/compilers/flutter/versions/3_16/data.json
-index afc0225d49a7..fcd5975778d0 100644
---- a/pkgs/development/compilers/flutter/versions/3_16/data.json
-+++ b/pkgs/development/compilers/flutter/versions/3_16/data.json
-@@ -1,6 +1,7 @@
- {
-   "version": "3.16.7",
-   "engineVersion": "4a585b79294e830fa89c24924d58a27cc8fbf406",
-+  "channel": "stable",
-   "dartVersion": "3.2.4",
-   "dartHash": {
-     "x86_64-linux": "sha256-qslf+wgmNz9r+e45o3Bg9/vDj75GkM9gQE2tb5rbIvw=",
-diff --git a/pkgs/development/compilers/flutter/versions/3_19/data.json b/pkgs/development/compilers/flutter/versions/3_19/data.json
-index 9eeddd3361dd..e4bcedc110d8 100644
---- a/pkgs/development/compilers/flutter/versions/3_19/data.json
-+++ b/pkgs/development/compilers/flutter/versions/3_19/data.json
-@@ -1,6 +1,7 @@
- {
-   "version": "3.19.4",
-   "engineVersion": "a5c24f538d05aaf66f7972fb23959d8cafb9f95a",
-+  "channel": "stable",
-   "dartVersion": "3.3.2",
-   "dartHash": {
-     "x86_64-linux": "sha256-eO8qcSQNWGEz/5oVaJ5tjRMnGy2aq3PbcF15z/Pi3xQ=",
-diff --git a/pkgs/development/compilers/flutter/versions/3_22/data.json b/pkgs/development/compilers/flutter/versions/3_22/data.json
-index 19c1ddd532b8..12da5e9b418a 100644
---- a/pkgs/development/compilers/flutter/versions/3_22/data.json
-+++ b/pkgs/development/compilers/flutter/versions/3_22/data.json
-@@ -1,6 +1,7 @@
- {
-   "version": "3.22.2",
-   "engineVersion": "edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4",
-+  "channel": "stable",
-   "dartVersion": "3.4.3",
-   "dartHash": {
-     "x86_64-linux": "sha256-wDIdoWoKlutP8kixd12Lppzv2aYeiTJ1A1Sy6lguXgg=",
+   gnome-dictionary = callPackage ./core/gnome-dictionary { };
+@@ -249,6 +247,7 @@ in
+   file-roller = lib.warn "The ‘gnome.file-roller’ was moved to top-level. Please use ‘pkgs.file-roller’ directly." pkgs.file-roller; # Added on 2024-06-13.
+   ghex = lib.warn "The ‘gnome.ghex’ was moved to top-level. Please use ‘pkgs.ghex’ directly." pkgs.ghex; # Added on 2024-06-22.
+   gnome-autoar = lib.warn "The ‘gnome.gnome-autoar’ was moved to top-level. Please use ‘pkgs.gnome-autoar’ directly." pkgs.gnome-autoar; # Added on 2024-06-13.
++  gnome-calculator = lib.warn "The ‘gnome.gnome-calculator’ was moved to top-level. Please use ‘pkgs.gnome-calculator’ directly." pkgs.gnome-calculator; # Added on 2024-06-22.
+   gnome-screenshot = lib.warn "The ‘gnome.gnome-screenshot’ was moved to top-level. Please use ‘pkgs.gnome-screenshot’ directly." pkgs.gnome-screenshot; # Added on 2024-06-22.
+   gnome-terminal = lib.warn "The ‘gnome.gnome-terminal’ was moved to top-level. Please use ‘pkgs.gnome-terminal’ directly." pkgs.gnome-terminal; # Added on 2024-06-13.
+   gnome-user-share = lib.warn "The ‘gnome.gnome-user-share’ was moved to top-level. Please use ‘pkgs.gnome-user-share’ directly." pkgs.gnome-user-share; # Added on 2024-06-13.

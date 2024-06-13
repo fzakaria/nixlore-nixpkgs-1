@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.anova-wifi: 0.12.0 -> 0.13.0
-Date: Thu, 13 Jun 2024 22:01:39 +0000
-Message-ID: <319663.patch.3cda87b5218c@nixpkgs.nixlore.dev>
-In-Reply-To: <319663@nixpkgs.nixlore.dev>
-References: <319663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
+Date: Thu, 13 Jun 2024 22:01:40 +0000
+Message-ID: <319628.rc1638994689@nixpkgs.nixlore.dev>
+In-Reply-To: <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
+References: <319628@nixpkgs.nixlore.dev> <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319663/commits/3cda87b5218cd824f04cca46c2984b21629b4b79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#discussion_r1638994689
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anova-wifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "create-dmg";
+> +  version = "v1.2.2";
 
-diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
-index a9c7e5bbf9c4..fa0b7074094a 100644
---- a/pkgs/development/python-modules/anova-wifi/default.nix
-+++ b/pkgs/development/python-modules/anova-wifi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "anova-wifi";
--  version = "0.12.0";
-+  version = "0.13.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Lash-L";
-     repo = "anova_wifi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0RRnQBLglPnPin9/gqWDKIsfi5V7ydrdDKwm93WEnvk=";
-+    hash = "sha256-5BSkUg36k2gNfOrVNkeRwU/4SlfEua3ZU4KTZmKSq4Q=";
-   };
- 
-   postPatch = ''
+Version should start with a digit.

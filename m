@@ -1,34 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Thu, 13 Jun 2024 08:42:00 +0000
-Message-ID: <319053.rc1637826481@nixpkgs.nixlore.dev>
-In-Reply-To: <319053.rc1637813208@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev> <319053.rc1637813208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onthespot: desktop file
+Date: Thu, 13 Jun 2024 08:44:05 +0000
+Message-ID: <318658.rc1637829292@nixpkgs.nixlore.dev>
+In-Reply-To: <318658.rc1636214784@nixpkgs.nixlore.dev>
+References: <318658@nixpkgs.nixlore.dev> <318658.rc1636214784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1637826481
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318658#discussion_r1637829292
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    onnxruntime
-> +  ];
-> +
-> +  # Don't use vendored OpenCV
-> +  pythonRemoveDeps = [ "opencv-python" ];
-> +
-> +  # FIXME: Why isn't this working???
-> +  #pythonImportsCheck = [ "rapidocr_onnxruntime" ];
+> diff --git a/pkgs/by-name/on/onthespot/package.nix b/pkgs/by-name/on/onthespot/package.nix
+> @@ -27,6 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+>    propagatedBuildInputs = with python3.pkgs; [
+>      charset-normalizer
+>      defusedxml
+> +    ffmpeg
 
-This is a blocker.
-```shell
-$ nix-shell -p 'python311.withPackages (ps: with ps; [rapidocr-onnxruntime])' -I nixpkgs=. --run 'python -c "import rapidocr_onnxruntime"'
-
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ModuleNotFoundError: No module named 'rapidocr_onnxruntime'
-```
+I would prefer ’--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}’ since this is what I know is typically used in this case. What do you think?

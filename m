@@ -1,48 +1,80 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gruvbox-gtk-theme: unstable-2023-05-28 -> 0-unstable-2024-06-12
-Date: Thu, 13 Jun 2024 08:23:46 +0000
-Message-ID: <319517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gruvbox-gtk-theme: unstable-2023-05-28 -> 0-unstable-2024-06-12
+Date: Thu, 13 Jun 2024 08:23:47 +0000
+Message-ID: <319517.patch.60f2ac2ac362@nixpkgs.nixlore.dev>
+In-Reply-To: <319517@nixpkgs.nixlore.dev>
+References: <319517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319517/commits/60f2ac2ac36203739256acc13090c6c95c027ffc
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #319381
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/gruvbox-gtk-theme/package.nix | 36 +++++++++----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319517
-base-commit: a44be3e9cf5239caac24a64f329d0599e76fe83e
+diff --git a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+index d2f9abb0605c..cba18f06de6d 100644
+--- a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
++++ b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+@@ -1,27 +1,24 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, gnome-themes-extra
+-, gtk-engine-murrine
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gnome-themes-extra,
++  gtk-engine-murrine,
+ }:
+ stdenvNoCC.mkDerivation {
+   pname = "gruvbox-gtk-theme";
+-  version = "unstable-2023-05-28";
++  version = "0-unstable-2024-06-12";
+ 
+   src = fetchFromGitHub {
+     owner = "Fausto-Korpsvart";
+     repo = "Gruvbox-GTK-Theme";
+-    rev = "c0b7fb501938241a3b6b5734f8cb1f0982edc6b4";
+-    hash = "sha256-Y+6HuWaVkNqlYc+w5wLkS2LpKcDtpeOpdHnqBmShm5Q=";
++    rev = "1a0f6672283e1846ec307addd4647f2daad29402";
++    hash = "sha256-bbL4bHAdkmReogUQML9sMpSallZ7wrgbK3R64xiAYRo=";
+   };
+ 
+-  propagatedUserEnvPkgs = [
+-    gtk-engine-murrine
+-  ];
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+ 
+-  buildInputs = [
+-    gnome-themes-extra
+-  ];
++  buildInputs = [ gnome-themes-extra ];
+ 
+   dontBuild = true;
+ 
+@@ -32,11 +29,14 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Gtk theme based on the Gruvbox colour pallete";
+     homepage = "https://www.pling.com/p/1681313/";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.math-42 ];
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      luftmensch-luftmensch
++      math-42
++    ];
+   };
+ }

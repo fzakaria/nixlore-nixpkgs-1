@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] azure-cli-extensions.managednetworkfabric: 6.0.0 -> 6.2.0
-Date: Thu, 13 Jun 2024 06:15:06 +0000
-Message-ID: <319492.patch.394013ef2f7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] azure-cli-extensions.monitor-control-service: 1.0.1 -> 1.0.2
+Date: Thu, 13 Jun 2024 06:15:07 +0000
+Message-ID: <319492.patch.ae46a2c4612c@nixpkgs.nixlore.dev>
 In-Reply-To: <319492@nixpkgs.nixlore.dev>
 References: <319492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319492/commits/394013ef2f7f9c917b8a753a02657d2b1cb612a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319492/commits/ae46a2c4612ce3d621b566c1151552b78fffd7bf
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 4d47194a9bec..6147d78a6fe1 100644
+index 6147d78a6fe1..07f9c2db7ee0 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -638,9 +638,9 @@
+@@ -673,9 +673,9 @@
    };
-   managednetworkfabric = mkAzExtension rec {
-     pname = "managednetworkfabric";
--    version = "6.0.0";
-+    version = "6.2.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/managednetworkfabric-${version}-py3-none-any.whl";
--    sha256 = "340483c69484865bb4e2cadc97aa5f6b258ee894920f4df0dd74ac412a8b2d59";
-+    sha256 = "3761e2319e0a6bccde79d59e2ab2d508f00e601562c0b7e4bf290ff9d9b14479";
-     description = "Support for managednetworkfabric commands based on 2023-06-15 API version";
+   monitor-control-service = mkAzExtension rec {
+     pname = "monitor-control-service";
+-    version = "1.0.1";
++    version = "1.0.2";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_control_service-${version}-py3-none-any.whl";
+-    sha256 = "66475eb79c577ea566c74f986b9ef6af936580beb02dde622701370323d430a3";
++    sha256 = "e0a271c65997120e0022baf51e63c2feec4df3235258a6243a60ff069315b84a";
+     description = "Microsoft Azure Command-Line Tools MonitorClient Extension";
    };
-   managementpartner = mkAzExtension rec {
+   network-analytics = mkAzExtension rec {

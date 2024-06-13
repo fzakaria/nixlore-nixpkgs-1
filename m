@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btrfs-assistant: fix package
-Date: Thu, 13 Jun 2024 23:39:14 +0000
-Message-ID: <319664.c2166960335@nixpkgs.nixlore.dev>
-In-Reply-To: <319664@nixpkgs.nixlore.dev>
-References: <319664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] forgejo: 7.0.3 -> 7.0.4
+Date: Thu, 13 Jun 2024 23:39:53 +0000
+Message-ID: <319673.merged.1718321993@nixpkgs.nixlore.dev>
+In-Reply-To: <319673@nixpkgs.nixlore.dev>
+References: <319673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319664#issuecomment-2166960335
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319673
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please have formatting in a separate commit, hard to tell what was changed in the first commit
+Merged into release-24.05 as 1db848eeaefe7afa0d2c7192e8aba962ec34d3f0.

@@ -1,297 +1,209 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] gucharmap: Move from gnome scope to top-level
-Date: Thu, 13 Jun 2024 21:48:36 +0000
-Message-ID: <319659.patch.e68358b38be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] yelp: Move from gnome scope to top-level
+Date: Thu, 13 Jun 2024 21:48:37 +0000
+Message-ID: <319659.patch.24f2cf4b4f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <319659@nixpkgs.nixlore.dev>
 References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/e68358b38be0f30137e0eaf4683d01fc98a7d1d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659/commits/24f2cf4b4f1d975c23b9f9cdc967216b90fedb33
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/gucharmap/package.nix         | 114 ++++++++++++++++++
- .../desktops/gnome/core/gucharmap/default.nix | 114 ------------------
- pkgs/desktops/gnome/default.nix               |   3 +-
- pkgs/top-level/all-packages.nix               |   2 -
- 4 files changed, 115 insertions(+), 118 deletions(-)
- create mode 100644 pkgs/by-name/gu/gucharmap/package.nix
- delete mode 100644 pkgs/desktops/gnome/core/gucharmap/default.nix
+ .../services/x11/desktop-managers/gnome.nix   |  2 +-
+ pkgs/by-name/ye/yelp/package.nix              | 63 +++++++++++++++++++
+ pkgs/desktops/gnome/core/yelp/default.nix     | 63 -------------------
+ pkgs/desktops/gnome/default.nix               |  3 +-
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 65 insertions(+), 68 deletions(-)
+ create mode 100644 pkgs/by-name/ye/yelp/package.nix
+ delete mode 100644 pkgs/desktops/gnome/core/yelp/default.nix
 
-diff --git a/pkgs/by-name/gu/gucharmap/package.nix b/pkgs/by-name/gu/gucharmap/package.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index 1ff6ebb1a755..5e9f1114137f 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -420,7 +420,7 @@ in
+             pkgs.simple-scan
+             pkgs.snapshot
+             totem
+-            yelp
++            pkgs.yelp
+           ] ++ lib.optionals config.services.flatpak.enable [
+             # Since PackageKit Nix support is not there yet,
+             # only install gnome-software if flatpak is enabled.
+diff --git a/pkgs/by-name/ye/yelp/package.nix b/pkgs/by-name/ye/yelp/package.nix
 new file mode 100644
-index 000000000000..17f8465f380b
+index 000000000000..2088e3214efa
 --- /dev/null
-+++ b/pkgs/by-name/gu/gucharmap/package.nix
-@@ -0,0 +1,114 @@
-+{ stdenv
-+, lib
-+, intltool
-+, fetchFromGitLab
-+, meson
-+, mesonEmulatorHook
-+, ninja
++++ b/pkgs/by-name/ye/yelp/package.nix
+@@ -0,0 +1,63 @@
++{ lib
++, stdenv
++, gettext
++, fetchurl
++, webkitgtk_4_1
 +, pkg-config
-+, python3
 +, gtk3
-+, pcre2
++, libhandy
 +, glib
-+, desktop-file-utils
-+, gtk-doc
-+, wrapGAppsHook3
++, gnome
++, adwaita-icon-theme
++, sqlite
 +, itstool
 +, libxml2
-+, yelp-tools
-+, docbook_xsl
-+, docbook_xml_dtd_412
-+, gsettings-desktop-schemas
-+, unzip
-+, unicode-character-database
-+, unihan-database
-+, runCommand
-+, symlinkJoin
-+, gobject-introspection
-+, gitUpdater
++, libxslt
++, gst_all_1
++, wrapGAppsHook3
 +}:
 +
-+let
-+  # TODO: make upstream patch allowing to use the uncompressed file,
-+  # preferably from XDG_DATA_DIRS.
-+  # https://gitlab.gnome.org/GNOME/gucharmap/issues/13
-+  unihanZip = runCommand "unihan" {} ''
-+    mkdir -p $out/share/unicode
-+    ln -s ${unihan-database.src} $out/share/unicode/Unihan.zip
-+  '';
-+  ucd = symlinkJoin {
-+    name = "ucd+unihan";
-+    paths = [
-+      unihanZip
-+      unicode-character-database
-+    ];
-+  };
-+in stdenv.mkDerivation (finalAttrs: {
-+  pname = "gucharmap";
-+  version = "15.1.5";
++stdenv.mkDerivation rec {
++  pname = "yelp";
++  version = "42.2";
 +
-+  outputs = [ "out" "lib" "dev" "devdoc" ];
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "gucharmap";
-+    rev = finalAttrs.version;
-+    sha256 = "sha256-PG86D8QvqHdmo3aJseCerngmuWUqtSMdWzbixWE2HOQ=";
++  src = fetchurl {
++    url = "mirror://gnome/sources/yelp/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "sha256-osX9B4epCJxyLMZr0Phc33CI2HDntsyFeZ+OW/+erEs=";
 +  };
 +
-+  strictDeps = true;
 +  nativeBuildInputs = [
-+    meson
-+    ninja
 +    pkg-config
-+    python3
-+    wrapGAppsHook3
-+    unzip
-+    intltool
++    gettext
 +    itstool
-+    gtk-doc
-+    docbook_xsl
-+    docbook_xml_dtd_412
-+    yelp-tools
-+    libxml2
-+    desktop-file-utils
-+    gobject-introspection
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
 +    gtk3
++    libhandy
 +    glib
-+    gsettings-desktop-schemas
-+    pcre2
++    webkitgtk_4_1
++    sqlite
++    libxml2
++    libxslt
++    gnome.yelp-xsl
++    adwaita-icon-theme
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
 +  ];
-+
-+  mesonFlags = [
-+    "-Ducd_path=${ucd}/share/unicode"
-+    "-Dvapi=false"
-+  ];
-+
-+  doCheck = true;
-+
-+  postPatch = ''
-+    patchShebangs \
-+      data/meson_desktopfile.py \
-+      gucharmap/gen-guch-unicode-tables.pl
-+  '';
 +
 +  passthru = {
-+    updateScript = gitUpdater {
++    updateScript = gnome.updateScript {
++      packageName = "yelp";
 +    };
 +  };
 +
 +  meta = with lib; {
-+    description = "GNOME Character Map, based on the Unicode Character Database";
-+    mainProgram = "gucharmap";
-+    homepage = "https://gitlab.gnome.org/GNOME/gucharmap";
-+    license = licenses.gpl3Plus;
++    homepage = "https://apps.gnome.org/Yelp/";
++    description = "Help viewer in Gnome";
 +    maintainers = teams.gnome.members;
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +  };
-+})
-diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
++}
+diff --git a/pkgs/desktops/gnome/core/yelp/default.nix b/pkgs/desktops/gnome/core/yelp/default.nix
 deleted file mode 100644
-index 17f8465f380b..000000000000
---- a/pkgs/desktops/gnome/core/gucharmap/default.nix
+index 2088e3214efa..000000000000
+--- a/pkgs/desktops/gnome/core/yelp/default.nix
 +++ /dev/null
-@@ -1,114 +0,0 @@
--{ stdenv
--, lib
--, intltool
--, fetchFromGitLab
--, meson
--, mesonEmulatorHook
--, ninja
+@@ -1,63 +0,0 @@
+-{ lib
+-, stdenv
+-, gettext
+-, fetchurl
+-, webkitgtk_4_1
 -, pkg-config
--, python3
 -, gtk3
--, pcre2
+-, libhandy
 -, glib
--, desktop-file-utils
--, gtk-doc
--, wrapGAppsHook3
+-, gnome
+-, adwaita-icon-theme
+-, sqlite
 -, itstool
 -, libxml2
--, yelp-tools
--, docbook_xsl
--, docbook_xml_dtd_412
--, gsettings-desktop-schemas
--, unzip
--, unicode-character-database
--, unihan-database
--, runCommand
--, symlinkJoin
--, gobject-introspection
--, gitUpdater
+-, libxslt
+-, gst_all_1
+-, wrapGAppsHook3
 -}:
 -
--let
--  # TODO: make upstream patch allowing to use the uncompressed file,
--  # preferably from XDG_DATA_DIRS.
--  # https://gitlab.gnome.org/GNOME/gucharmap/issues/13
--  unihanZip = runCommand "unihan" {} ''
--    mkdir -p $out/share/unicode
--    ln -s ${unihan-database.src} $out/share/unicode/Unihan.zip
--  '';
--  ucd = symlinkJoin {
--    name = "ucd+unihan";
--    paths = [
--      unihanZip
--      unicode-character-database
--    ];
--  };
--in stdenv.mkDerivation (finalAttrs: {
--  pname = "gucharmap";
--  version = "15.1.5";
+-stdenv.mkDerivation rec {
+-  pname = "yelp";
+-  version = "42.2";
 -
--  outputs = [ "out" "lib" "dev" "devdoc" ];
--
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "GNOME";
--    repo = "gucharmap";
--    rev = finalAttrs.version;
--    sha256 = "sha256-PG86D8QvqHdmo3aJseCerngmuWUqtSMdWzbixWE2HOQ=";
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/yelp/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-osX9B4epCJxyLMZr0Phc33CI2HDntsyFeZ+OW/+erEs=";
 -  };
 -
--  strictDeps = true;
 -  nativeBuildInputs = [
--    meson
--    ninja
 -    pkg-config
--    python3
--    wrapGAppsHook3
--    unzip
--    intltool
+-    gettext
 -    itstool
--    gtk-doc
--    docbook_xsl
--    docbook_xml_dtd_412
--    yelp-tools
--    libxml2
--    desktop-file-utils
--    gobject-introspection
--  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--    mesonEmulatorHook
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
 -    gtk3
+-    libhandy
 -    glib
--    gsettings-desktop-schemas
--    pcre2
+-    webkitgtk_4_1
+-    sqlite
+-    libxml2
+-    libxslt
+-    gnome.yelp-xsl
+-    adwaita-icon-theme
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
 -  ];
--
--  mesonFlags = [
--    "-Ducd_path=${ucd}/share/unicode"
--    "-Dvapi=false"
--  ];
--
--  doCheck = true;
--
--  postPatch = ''
--    patchShebangs \
--      data/meson_desktopfile.py \
--      gucharmap/gen-guch-unicode-tables.pl
--  '';
 -
 -  passthru = {
--    updateScript = gitUpdater {
+-    updateScript = gnome.updateScript {
+-      packageName = "yelp";
 -    };
 -  };
 -
 -  meta = with lib; {
--    description = "GNOME Character Map, based on the Unicode Character Database";
--    mainProgram = "gucharmap";
--    homepage = "https://gitlab.gnome.org/GNOME/gucharmap";
--    license = licenses.gpl3Plus;
+-    homepage = "https://apps.gnome.org/Yelp/";
+-    description = "Help viewer in Gnome";
 -    maintainers = teams.gnome.members;
+-    license = licenses.gpl2;
 -    platforms = platforms.linux;
 -  };
--})
+-}
 diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 5d4913feabdd..2ad252161f65 100644
+index 2ad252161f65..bdf4cae1d193 100644
 --- a/pkgs/desktops/gnome/default.nix
 +++ b/pkgs/desktops/gnome/default.nix
-@@ -71,8 +71,6 @@ in
+@@ -108,8 +108,6 @@ in
  
-   gnome-themes-extra = callPackage ./core/gnome-themes-extra { };
+   totem = callPackage ./core/totem { };
  
--  gucharmap = callPackage ./core/gucharmap { };
+-  yelp = callPackage ./core/yelp { };
 -
-   gvfs = pkgs.gvfs.override { gnomeSupport = true; };
+   yelp-xsl = callPackage ./core/yelp-xsl { };
  
-   mutter = callPackage ./core/mutter { };
-@@ -235,6 +233,7 @@ in
-   gnome-screenshot = lib.warn "The ‘gnome.gnome-screenshot’ was moved to top-level. Please use ‘pkgs.gnome-screenshot’ directly." pkgs.gnome-screenshot; # Added on 2024-06-22.
-   gnome-terminal = lib.warn "The ‘gnome.gnome-terminal’ was moved to top-level. Please use ‘pkgs.gnome-terminal’ directly." pkgs.gnome-terminal; # Added on 2024-06-13.
-   gnome-user-share = lib.warn "The ‘gnome.gnome-user-share’ was moved to top-level. Please use ‘pkgs.gnome-user-share’ directly." pkgs.gnome-user-share; # Added on 2024-06-13.
-+  gucharmap = lib.warn "The ‘gnome.gucharmap’ was moved to top-level. Please use ‘pkgs.gucharmap’ directly." pkgs.gucharmap; # Added on 2024-06-22.
-   nautilus = lib.warn "The ‘gnome.nautilus’ was moved to top-level. Please use ‘pkgs.nautilus’ directly." pkgs.nautilus; # Added on 2024-06-13.
-   nautilus-python = lib.warn "The ‘gnome.nautilus-python’ was moved to top-level. Please use ‘pkgs.nautilus-python’ directly." pkgs.nautilus-python; # Added on 2024-06-13.
+ #### Apps (http://ftp.acc.umu.se/pub/GNOME/apps/)
+@@ -239,6 +237,7 @@ in
    rygel = lib.warn "The ‘gnome.rygel’ was moved to top-level. Please use ‘pkgs.rygel’ directly." pkgs.rygel; # Added on 2024-06-22.
+   seahorse = lib.warn "The ‘gnome.seahorse’ was moved to top-level. Please use ‘pkgs.seahorse’ directly." pkgs.seahorse; # Added on 2024-06-22.
+   simple-scan = lib.warn "The ‘gnome.simple-scan’ was moved to top-level. Please use ‘pkgs.simple-scan’ directly." pkgs.simple-scan; # Added on 2024-06-22.
++  yelp = lib.warn "The ‘gnome.yelp’ was moved to top-level. Please use ‘pkgs.yelp’ directly." pkgs.yelp; # Added on 2024-06-22.
+   zenity = lib.warn "The ‘gnome.zenity’ was moved to top-level. Please use ‘pkgs.zenity’ directly." pkgs.zenity; # Added on 2024-06-22.
+ 
+ #### Removals
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e06812e9c1a..6b1f41c5e9c5 100644
+index 6b1f41c5e9c5..f6129c0e2df5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30720,8 +30720,6 @@ with pkgs;
+@@ -35557,8 +35557,6 @@ with pkgs;
  
-   gthumb = callPackage ../applications/graphics/gthumb { };
+   yeetgif = callPackage ../applications/graphics/yeetgif { };
  
--  inherit (gnome) gucharmap;
+-  inherit (gnome) yelp;
 -
-   guitarix = callPackage ../applications/audio/guitarix {
-     fftw = fftwSinglePrec;
-   };
+   yelp-tools = callPackage ../development/misc/yelp-tools { };
+ 
+   yewtube = callPackage ../applications/misc/yewtube { };

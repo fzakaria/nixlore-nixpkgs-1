@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosie: 1.3.0 -> 1.4.0
-Date: Tue, 11 Jun 2024 09:08:29 +0000
-Message-ID: <261541.c2160192644@nixpkgs.nixlore.dev>
-In-Reply-To: <261541@nixpkgs.nixlore.dev>
-References: <261541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cbmp: init at 1.1.1
+Date: Thu, 13 Jun 2024 13:17:46 +0000
+Message-ID: <261224.c2165648914@nixpkgs.nixlore.dev>
+In-Reply-To: <261224@nixpkgs.nixlore.dev>
+References: <261224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261541#issuecomment-2160192644
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261224#issuecomment-2165648914
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rosie rosie.passthru.tests
+Could this be done using [buildNpmPackage](https://nixos.org/manual/nixpkgs/stable/#javascript-buildNpmPackage)?

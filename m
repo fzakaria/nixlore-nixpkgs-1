@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xss-lock: warn and exit if DISPLAY unset
-Date: Thu, 13 Jun 2024 19:32:21 +0000
-Message-ID: <319435.c2166622746@nixpkgs.nixlore.dev>
-In-Reply-To: <319435@nixpkgs.nixlore.dev>
-References: <319435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.matplotlib: 3.8.4 -> 3.9.0; add a testing derivation to passthru.tests
+Date: Thu, 13 Jun 2024 19:33:08 +0000
+Message-ID: <319357.rc1638780550@nixpkgs.nixlore.dev>
+In-Reply-To: <319357.patch.468a859e832e@nixpkgs.nixlore.dev>
+References: <319357@nixpkgs.nixlore.dev> <319357.patch.468a859e832e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319435#issuecomment-2166622746
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319357#discussion_r1638780550
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we could add this check to every service in the `graphical-session.target` when using startx.
+> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+> @@ -172,28 +176,49 @@ buildPythonPackage rec {
+> [...]
+> -      system_qhull = true;
+> -      # LTO not working in darwin stdenv, see #19312
+> -      enable_lto = !stdenv.isDarwin;
+> -    };
+> +    # In previous version v3.8.4 we used this passthru.config to generate an
+> +    # INI build configuration file. Now upstream switched to meson, so we
+> +    # retain sort of compatibility with the attribute set we had in the past,
+> +    # and we generate the `mesonFlags` from this attribute set.
+
+We don't really need to preserve those, especially if the names are not the same and it takes a 4 line comment to explain it.

@@ -2,11 +2,11 @@ From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdePackages: Gear 24.05 -> 24.05.1
 Date: Thu, 13 Jun 2024 14:50:18 +0000
-Message-ID: <319566.c2165902585@nixpkgs.nixlore.dev>
+Message-ID: <319566.c2165902593@nixpkgs.nixlore.dev>
 In-Reply-To: <319566@nixpkgs.nixlore.dev>
 References: <319566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319566#issuecomment-2165902585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319566#issuecomment-2165902593
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trungtruong1" <trungtruong1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.nibe: 2.10.0 -> 2.10.1
-Date: Thu, 13 Jun 2024 16:23:49 +0000
-Message-ID: <319607.patch.7d31596266d6@nixpkgs.nixlore.dev>
-In-Reply-To: <319607@nixpkgs.nixlore.dev>
-References: <319607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Mobroute, Mobsql, Transito: init at 0.5.0
+Date: Thu, 13 Jun 2024 16:36:55 +0000
+Message-ID: <319598.c2166183344@nixpkgs.nixlore.dev>
+In-Reply-To: <319598@nixpkgs.nixlore.dev>
+References: <319598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319607/commits/7d31596266d642db778b0eeda36f6decb0d883f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319598#issuecomment-2166183344
+X-GitHub-Login: trungtruong1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nibe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi everyone,
 
-diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
-index 1df23ea573cb..79b7833c9efc 100644
---- a/pkgs/development/python-modules/nibe/default.nix
-+++ b/pkgs/development/python-modules/nibe/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "nibe";
--  version = "2.10.0";
-+  version = "2.10.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "yozik04";
-     repo = "nibe";
-     rev = "refs/tags/${version}";
--    hash = "sha256-g43lXQzsQ1Serq6oIMcnAYwUppdEVcBkYGEoy3NIwqo=";
-+    hash = "sha256-rm0SV48vo68aiiFcvuSSGwCvQEsagIMh2EQXXmUU5dc=";
-   };
- 
-   build-system = [ setuptools ];
+I'm really sorry for the unexpected tagging/requesting reviews from "code owners" of other parts of the codebase that occurred. I'm still learning how to use `git rebase` and made a mistake. As someone who wants to contribute to Nixpkgs, I didn't mean to cause any trouble. I sincerely apologize for any inconvenience this caused.
+
+I have successfully fixed the issue in the code base, and this pull request remains open for review.
+
+Thank you for your understanding.

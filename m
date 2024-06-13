@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MDM23" <MDM23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.6.0 -> 0.7.0
-Date: Wed, 12 Jun 2024 20:22:29 +0000
-Message-ID: <306801.c2163833747@nixpkgs.nixlore.dev>
-In-Reply-To: <306801@nixpkgs.nixlore.dev>
-References: <306801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealist: 1.11.7 -> 2.0.6
+Date: Thu, 13 Jun 2024 13:21:06 +0000
+Message-ID: <307031.c2165657226@nixpkgs.nixlore.dev>
+In-Reply-To: <307031@nixpkgs.nixlore.dev>
+References: <307031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306801#issuecomment-2163833747
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307031#issuecomment-2165657226
+X-GitHub-Login: MDM23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #319377
+Rebased and updated to v2.0.6 for now. Version 2.1 is built using tauri 2 beta and I could not yet find out how to override [this dependency](https://github.com/NixOS/nixpkgs/blob/57d6973abba7ea108bac64ae7629e7431e0199b6/pkgs/development/tools/rust/cargo-tauri/default.nix#L20).

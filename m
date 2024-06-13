@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ksoloti: init at 1.0.12-8
-Date: Thu, 13 Jun 2024 18:51:43 +0000
-Message-ID: <319591.r2116620345@nixpkgs.nixlore.dev>
-In-Reply-To: <319591@nixpkgs.nixlore.dev>
-References: <319591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 7.0.3 -> 7.0.4
+Date: Thu, 13 Jun 2024 19:05:31 +0000
+Message-ID: <319622.r2116702113@nixpkgs.nixlore.dev>
+In-Reply-To: <319622@nixpkgs.nixlore.dev>
+References: <319622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#pullrequestreview-2116620345
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319622#pullrequestreview-2116702113
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @repomaa, welcome to nixpkgs :grin:
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

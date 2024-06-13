@@ -1,23 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] 24.11 rename codeName to Vicuna
-Date: Thu, 13 Jun 2024 12:13:56 +0000
-Message-ID: <318511.c2165483129@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 12:21:23 +0000
+Message-ID: <318511.c2165500039@nixpkgs.nixlore.dev>
 In-Reply-To: <318511@nixpkgs.nixlore.dev>
 References: <318511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318511#issuecomment-2165483129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318511#issuecomment-2165500039
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The dotnet community seems to have done their part and fixed the issue: [Azure/azure-sdk-for-net#44386](https://github.com/Azure/azure-sdk-for-net/pull/44386) but this won't fix old nixpkgs versions or the situation in short term.
+Let's take a look 11 years back onto LWN https://lwn.net/Articles/544794/ where Fedora tried something similar:
 
-This is a bug in the linked library *and* the dotnet-cli which isn't fixed yet and when fixed, maybe needs to be backported to 3 major versions.
+> But, to others, simply changing the release name amounts to "papering over" the real issue, which is ensuring that the build and QA tools can handle arbitrary UTF-8 text. Surely it is better to spend a little time now to fix the issues than to avoid them, the thinking went. Williamson, however, disagreed, [calling it](https://lwn.net/Articles/545769/) "a question of priorities" in light of Fedora's human resources and release schedule. Later, he [elaborated](https://lwn.net/Articles/545770/) that fixing UTF-8 support in the problematic tools in separate branches would be acceptable, if it did not slow down the release:
 
-@pluiedev my last name contains an ä which is part of the standard german character set everyone knows and is on all standard keyboards and despite that my german employer is not able to use that everywhere and I am very well accustomed that it gets replaced by ae.
-
-Also I own a computer which I bought in Germany with by default german language and that isn't even able to display umlauts properly. 
-
-It's sad but we can't choose every fight and uphill battle and you need to choose which ones to take.
+> You want to set up a side project to spin some images with crazy release names and see what breaks and fix that, then you know, go for it. But I'm trying to ship an operating system that works here, and leaving something we know is causing all kinds of problems in the problematic state just so we can keep finding exciting new problems to fix does not suffuse me with joy.
+If we have to compromise on just papering it over for Alpha, I mean, _fine_. But seriously: sometimes papering it over is just the right thing to do.

@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Thu, 13 Jun 2024 09:00:01 +0000
-Message-ID: <319053.rc1637853845@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 09:01:17 +0000
+Message-ID: <319053.rc1637855709@nixpkgs.nixlore.dev>
 In-Reply-To: <319053.rc1637813208@nixpkgs.nixlore.dev>
 References: <319053@nixpkgs.nixlore.dev> <319053.rc1637813208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1637853845
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1637855709
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,29 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  # FIXME: Why isn't this working???
 > +  #pythonImportsCheck = [ "rapidocr_onnxruntime" ];
 
-That doesn't quite work with the current setup — tests fail:
-```
-       > ______________________ ERROR collecting tests/test_ort.py ______________________
-       > ImportError while importing test module '/build/source/python/tests/test_ort.py'.
-       > Hint: make sure your test modules/packages have valid Python names.
-       > Traceback:
-       > /nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/lib/python3.11/importlib/__init__.py:126: in import_module
-       >     return _bootstrap._gcd_import(name[level:], package, level)
-       > tests/test_ort.py:16: in <module>
-       >     from rapidocr_onnxruntime import LoadImageError, RapidOCR
-       > rapidocr_onnxruntime/__init__.py:1: in <module>
-       >     from .rapidocr_onnxruntime.main import RapidOCR, VisRes
-       > E   ModuleNotFoundError: No module named 'rapidocr_onnxruntime.rapidocr_onnxruntime'
-```
-Or with `from .rapidocr_onnxruntime.main import RapidOCR, VisRes`:
-```
-       > ______________________ ERROR collecting tests/test_ort.py ______________________
-       > ImportError while importing test module '/build/source/python/tests/test_ort.py'.
-       > Hint: make sure your test modules/packages have valid Python names.
-       > Traceback:
-       > /nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/lib/python3.11/importlib/__init__.py:126: in import_module
-       >     return _bootstrap._gcd_import(name[level:], package, level)
-       > tests/test_ort.py:16: in <module>
-       >     from rapidocr_onnxruntime import LoadImageError, RapidOCR
-       > E   ImportError: cannot import name 'LoadImageError' from 'rapidocr_onnxruntime' (/build/source/python/rapidocr_onnxruntime/__init__.py)
-```
+I suspect the `setuptools` namespace is causing the problem.
+https://github.com/RapidAI/RapidOCR/blob/02829ef986bc2a5c4f33e9c45c9267bcf2d07a1d/python/setup_onnxruntime.py#L59-L60
+
+https://setuptools.pypa.io/en/latest/userguide/package_discovery.html

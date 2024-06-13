@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskellPackages.jsaddle-hello: fix on darwin
-Date: Wed, 12 Jun 2024 22:53:59 +0000
-Message-ID: <316277.rc1637208938@nixpkgs.nixlore.dev>
-In-Reply-To: <316277.patch.217b9709e6c5@nixpkgs.nixlore.dev>
-References: <316277@nixpkgs.nixlore.dev> <316277.patch.217b9709e6c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
+Date: Thu, 13 Jun 2024 06:02:24 +0000
+Message-ID: <316248.c2164509502@nixpkgs.nixlore.dev>
+In-Reply-To: <316248@nixpkgs.nixlore.dev>
+References: <316248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316277#discussion_r1637208938
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#issuecomment-2164509502
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-> @@ -323,6 +323,20 @@ self: super: ({
->    # Tests fail on macOS https://github.com/mrkkrp/zip/issues/112
->    zip = dontCheck super.zip;
->  
-> +  warp = super.warp.overrideAttrs (drv: {
-> +    __darwinAllowLocalNetworking = true;
-
-How did you hit this? Seems like building `warp` hasn't been a problem so far.
+@natsukium Thanks for the review! I will address them in a different PR and cross-reference it here.

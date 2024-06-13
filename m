@@ -1,16 +1,27 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mealie: allow writing to the data directory
-Date: Thu, 13 Jun 2024 15:28:49 +0000
-Message-ID: <309969.c2166009830@nixpkgs.nixlore.dev>
-In-Reply-To: <309969@nixpkgs.nixlore.dev>
-References: <309969@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 15:49:52 +0000
+Message-ID: <309969.rc1638447355@nixpkgs.nixlore.dev>
+In-Reply-To: <309969.rc1638373910@nixpkgs.nixlore.dev>
+References: <309969@nixpkgs.nixlore.dev> <309969.rc1638373910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309969#issuecomment-2166009830
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309969#discussion_r1638447355
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Maybe I would also add an assertion that if `data_dir != /var/lib/mealie`, then the user must exist. Something like
-```environment.DATA_DIR != /var/lib/mealie -> config.users.users ? ${cfg.user}```
+> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+> @@ -59,21 +111,31 @@ in
+> [...]
+> +      }
+> +        # If a custom data directory has been set, then allow the user mealie is
+> +        # running as to write to it. This is only necessary when systemd has
+> +        # dynamically generated a user to run mealie as. Otherwise, it is a no-op.
+> +        #
+> +        # Also, unset the state directory, as mealie won't be writing to it when
+> +        # a custom data directory is in use.
+> +        // lib.mkIf (environment.DATA_DIR != "/var/lib/mealie") {
+
+Good point!

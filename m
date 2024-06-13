@@ -1,21 +1,27 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mealie: allow writing to the data directory
-Date: Thu, 13 Jun 2024 14:49:18 +0000
-Message-ID: <309969.c2165899829@nixpkgs.nixlore.dev>
-In-Reply-To: <309969@nixpkgs.nixlore.dev>
-References: <309969@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 15:00:17 +0000
+Message-ID: <309969.rc1638373910@nixpkgs.nixlore.dev>
+In-Reply-To: <309969.patch.c5a54c2d6b19@nixpkgs.nixlore.dev>
+References: <309969@nixpkgs.nixlore.dev> <309969.patch.c5a54c2d6b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309969#issuecomment-2165899829
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309969#discussion_r1638373910
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@james-atkins @ambroisie thank you both for your comments. I've changed the way things work here to try and account for the edge cases.
+> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+> @@ -59,21 +111,31 @@ in
+> [...]
+> +      }
+> +        # If a custom data directory has been set, then allow the user mealie is
+> +        # running as to write to it. This is only necessary when systemd has
+> +        # dynamically generated a user to run mealie as. Otherwise, it is a no-op.
+> +        #
+> +        # Also, unset the state directory, as mealie won't be writing to it when
+> +        # a custom data directory is in use.
+> +        // lib.mkIf (environment.DATA_DIR != "/var/lib/mealie") {
 
-I went with @ambroisie's suggestion of allowing passing a user with the correct permissions into the module, rather than attempting to change the permissions of an external directory on the fly (which users may not expect).
-
-It is now effectively expected for users to create a system user with the appropriate permissions when specifying a custom data directory. Doing so will disable the `DynamicUser` behaviour of the systemd service, which should make things more predictable.
-
-I tried to include a wealth of documentation. Please review and check that it's accurate/useful.
+Nitpick: I would maybe put the `/var/lib/mealie` inside a variable somewhere so that if its value gets changed, we don't forget this condition

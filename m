@@ -1,22 +1,21 @@
-From: "presto8" <presto8@users.noreply.github.com>
+From: "GsakuL" <GsakuL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xss-lock: warn and exit if DISPLAY unset
-Date: Thu, 13 Jun 2024 20:09:03 +0000
-Message-ID: <319435.rc1638816125@nixpkgs.nixlore.dev>
-In-Reply-To: <319435.rc1638746105@nixpkgs.nixlore.dev>
-References: <319435@nixpkgs.nixlore.dev> <319435.rc1638746105@nixpkgs.nixlore.dev>
+Subject: Re: disabling KDE Wallet (via KDE Settings) causes Chromium/Electron Apps to freeze/crash
+Date: Thu, 13 Jun 2024 20:11:25 +0000
+Message-ID: <319353.c2166681773@nixpkgs.nixlore.dev>
+In-Reply-To: <319353@nixpkgs.nixlore.dev>
+References: <319353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319435#discussion_r1638816125
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319353#issuecomment-2166681773
+X-GitHub-Login: GsakuL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/xss-lock.nix b/nixos/modules/programs/xss-lock.nix
-> @@ -31,6 +31,13 @@ in
->        description = "XSS Lock Daemon";
->        wantedBy = [ "graphical-session.target" ];
->        partOf = [ "graphical-session.target" ];
-> +      serviceConfig.ExecStartPre = lib.mkIf (config.services.xserver.displayManager.startx.enable) pkgs.writers.writeBash "xss-lock-prereqs" ''
+i removed my wrappers, and swapped from `services.xserver.desktopManager.plasma5.enable = true;` to `services.desktopManager.plasma6.enable = true;`. `rebuild boot`, and rebooted into the new Config "just to be sure".
 
-Thanks, I didn't know about preStart. It runs it as bash? I'll give it a try.
+Apparently vscode, discord and (ungoogled-)chromium do not freeze under Plasma 6. log still shows the errors, but it did not freeze like before (and if it did, it was "non-noticeable")
+[discord.log](https://github.com/user-attachments/files/15828108/discord.log)
+[code3.log](https://github.com/user-attachments/files/15828112/code3.log)
+
+At the end, I don't care if that gets logged but is this considered "ok"/"intended behavior" (still showing error)?

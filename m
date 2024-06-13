@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-dns: 3.3.5 -> 3.3.6
-Date: Thu, 13 Jun 2024 06:16:44 +0000
-Message-ID: <319334.c2164556294@nixpkgs.nixlore.dev>
-In-Reply-To: <319334@nixpkgs.nixlore.dev>
-References: <319334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] knot-dns: 3.3.5 -> 3.3.6
+Date: Thu, 13 Jun 2024 06:16:59 +0000
+Message-ID: <319493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319334#issuecomment-2164556294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319493
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-24.05`, triggered by a label in #319334.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-319334-to-release-23.11 origin/release-23.11
-cd .worktree/backport-319334-to-release-23.11
-git switch --create backport-319334-to-release-23.11
-git cherry-pick -x e67116cda691a38f5c4f8cc20069e2223288f460 5e57e65ce4295a22fa7c36cf99e5233586773383
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319493
+base-commit: 4a6939cee0fc4c6c7529f889d1cdd6f128d0a1e3

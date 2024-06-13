@@ -1,17 +1,15 @@
-From: "devplayer0" <devplayer0@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: add libcaca video driver
-Date: Thu, 13 Jun 2024 09:39:57 +0000
-Message-ID: <317580.c2165142130@nixpkgs.nixlore.dev>
-In-Reply-To: <317580@nixpkgs.nixlore.dev>
-References: <317580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kcl: refactor
+Date: Thu, 13 Jun 2024 10:35:54 +0000
+Message-ID: <317827.c2165270144@nixpkgs.nixlore.dev>
+In-Reply-To: <317827@nixpkgs.nixlore.dev>
+References: <317827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317580#issuecomment-2165142130
-X-GitHub-Login: devplayer0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317827#issuecomment-2165270144
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now it is OK to merge. You can undraft.
-
-Thanks :)
+I leave only `platforms.linux` because `kclvm` can't be compiled on `darwin` platforms, and I don't have `darwin` to check or debug why.

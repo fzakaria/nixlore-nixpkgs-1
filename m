@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] jellyfin/jellyfin-web: 10.9.3 -> 10.9.6
-Date: Thu, 13 Jun 2024 11:10:28 +0000
-Message-ID: <318923.c2165343141@nixpkgs.nixlore.dev>
-In-Reply-To: <318923@nixpkgs.nixlore.dev>
-References: <318923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Thu, 13 Jun 2024 11:15:48 +0000
+Message-ID: <319053.c2165354615@nixpkgs.nixlore.dev>
+In-Reply-To: <319053@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318923#issuecomment-2165343141
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2165354615
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1742
+Huh... I guess that just magically fixed it. Someone please tell upstream to use a saner build procedure than this...

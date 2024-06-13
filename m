@@ -1,22 +1,15 @@
 From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xss-lock: warn and exit if DISPLAY unset
-Date: Thu, 13 Jun 2024 20:17:20 +0000
-Message-ID: <319435.rc1638824750@nixpkgs.nixlore.dev>
-In-Reply-To: <319435.rc1638746105@nixpkgs.nixlore.dev>
-References: <319435@nixpkgs.nixlore.dev> <319435.rc1638746105@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 20:20:33 +0000
+Message-ID: <319435.c2166695590@nixpkgs.nixlore.dev>
+In-Reply-To: <319435@nixpkgs.nixlore.dev>
+References: <319435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319435#discussion_r1638824750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319435#issuecomment-2166695590
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/xss-lock.nix b/nixos/modules/programs/xss-lock.nix
-> @@ -31,6 +31,13 @@ in
->        description = "XSS Lock Daemon";
->        wantedBy = [ "graphical-session.target" ];
->        partOf = [ "graphical-session.target" ];
-> +      serviceConfig.ExecStartPre = lib.mkIf (config.services.xserver.displayManager.startx.enable) pkgs.writers.writeBash "xss-lock-prereqs" ''
-
-Ok, I see. preStart is more or less the same as what I had, except more concise :)
+It seems like a good idea to add it to other services! I myself use xss-lock, redshift and greenclip, but in theory any service that relies on DISPLAY would fail. I'd be comfortable doing PRs for the ones I use, and any others except that maybe I should figure out how to re-set-up my startx test environment so I can test it!

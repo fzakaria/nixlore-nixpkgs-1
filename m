@@ -1,15 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] autotools-language-server: init at 0.0.19
-Date: Thu, 13 Jun 2024 06:51:08 +0000
-Message-ID: <316901.c2164676592@nixpkgs.nixlore.dev>
-In-Reply-To: <316901@nixpkgs.nixlore.dev>
-References: <316901@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 07:00:07 +0000
+Message-ID: <316901.rc1637664259@nixpkgs.nixlore.dev>
+In-Reply-To: <316901.rc1637374081@nixpkgs.nixlore.dev>
+References: <316901@nixpkgs.nixlore.dev> <316901.rc1637374081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901#issuecomment-2164676592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901#discussion_r1637664259
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+> diff --git a/pkgs/by-name/au/autotools-language-server/package.nix b/pkgs/by-name/au/autotools-language-server/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    python3.pkgs.setuptools-generate
+> +    python3.pkgs.setuptools-scm
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
+
+> It's better to use `dependencies` to conform `pyproject.toml`.
+
+Did that for all other packages as well..

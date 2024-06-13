@@ -1,21 +1,15 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
-Date: Thu, 13 Jun 2024 19:53:09 +0000
-Message-ID: <319628.rc1638800609@nixpkgs.nixlore.dev>
-In-Reply-To: <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
-References: <319628@nixpkgs.nixlore.dev> <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.unstructured: 0.14.4 -> 0.14.5
+Date: Thu, 13 Jun 2024 19:54:11 +0000
+Message-ID: <319620.merged.1718308451@nixpkgs.nixlore.dev>
+In-Reply-To: <319620@nixpkgs.nixlore.dev>
+References: <319620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#discussion_r1638800609
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319620
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv, fetchgit }:
-
-```suggestion
-{ lib, stdenv, fetchFromGitHub }:
-```
+Merged into master as b3aa3989b4d23f53153603262b1756e06def9c64.

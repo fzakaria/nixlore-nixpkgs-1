@@ -1,26 +1,15 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] john: 1.9.0-Jumbo-1 -> rolling-2404
-Date: Thu, 13 Jun 2024 01:18:28 +0000
-Message-ID: <318620.c2164174551@nixpkgs.nixlore.dev>
-In-Reply-To: <318620@nixpkgs.nixlore.dev>
-References: <318620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: 5.0.1 -> 6.0.0
+Date: Thu, 13 Jun 2024 02:38:53 +0000
+Message-ID: <318940.c2164245633@nixpkgs.nixlore.dev>
+In-Reply-To: <318940@nixpkgs.nixlore.dev>
+References: <318940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318620#issuecomment-2164174551
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318940#issuecomment-2164245633
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5 packages built:
-adenum john johnny wifite2 wifite2.dist
-
-Result of `nixpkgs-review pr 318620` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- adenum
-- john
-- johnny
-- wifite2
-- wifite2.dist
+I've made a commit that add libplacebo and use upstream patches to handle darwin prebuilts https://github.com/azuwis/nixpkgs/commit/f4cf9710cbe1123ef9ae7534dd59f412bdca22b9, feel free to merge into this PR, or should I create another one?

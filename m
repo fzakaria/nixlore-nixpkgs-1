@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.natural: init at 0.2.0
-Date: Thu, 13 Jun 2024 11:58:51 +0000
-Message-ID: <318827.merged.1718279931@nixpkgs.nixlore.dev>
-In-Reply-To: <318827@nixpkgs.nixlore.dev>
-References: <318827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "neomutt: 20231221 -> 20240425"
+Date: Thu, 13 Jun 2024 12:40:00 +0000
+Message-ID: <318819.c2165542907@nixpkgs.nixlore.dev>
+In-Reply-To: <318819@nixpkgs.nixlore.dev>
+References: <318819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318819#issuecomment-2165542907
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc17f6422b64b961fcac2836d63d1537cd3ed1e.
+I can't report an issue I don't face (I don't use the software nor have access to a machine to do so atm)

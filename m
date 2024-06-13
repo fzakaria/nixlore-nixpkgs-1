@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ad-miner: 1.2.0 -> 1.4.0
-Date: Thu, 13 Jun 2024 12:05:10 +0000
-Message-ID: <319550.c2165464439@nixpkgs.nixlore.dev>
-In-Reply-To: <319550@nixpkgs.nixlore.dev>
-References: <319550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] nixos/amdvlk: init module
+Date: Thu, 13 Jun 2024 12:10:30 +0000
+Message-ID: <319510.r2115605121@nixpkgs.nixlore.dev>
+In-Reply-To: <319510@nixpkgs.nixlore.dev>
+References: <319510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319550#issuecomment-2165464439
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319510#pullrequestreview-2115605121
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- ad-miner
-- ad-miner.dist
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

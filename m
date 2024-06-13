@@ -1,38 +1,45 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knot-dns: 3.3.5 -> 3.3.6
-Date: Thu, 13 Jun 2024 08:11:05 +0000
-Message-ID: <319514.patch.5a84dd6cc9f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.libknot: 3.3.5 -> 3.3.6
+Date: Thu, 13 Jun 2024 08:11:06 +0000
+Message-ID: <319514.patch.03b24fb9ba23@nixpkgs.nixlore.dev>
 In-Reply-To: <319514@nixpkgs.nixlore.dev>
 References: <319514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319514/commits/5a84dd6cc9f266c58963a55f3262b2529c35e394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319514/commits/03b24fb9ba230921c87d02f668281bdb25b75166
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.6
-(cherry picked from commit e67116cda691a38f5c4f8cc20069e2223288f460)
+(cherry picked from commit 5e57e65ce4295a22fa7c36cf99e5233586773383)
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/libknot/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index d939f4e375ed..fa7b53382c89 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index 96f900f2dd35..cce0549b932e 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -11,12 +11,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
+ buildPythonPackage rec {
+   pname = "libknot";
 -  version = "3.3.5";
 +  version = "3.3.6";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "0e0bf04319581280660e8e62ab04be64a7d632331e40fc9c87e76861305db3ad";
-+    sha256 = "c81801e9d6c64c97777cacf47e260f46f37799180d906457a53a9f13dd0f9987";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nEeDawZ/kChHQA3qoEKy+R+Uy7ogNL3ows3Yzs5OhpY=";
++    hash = "sha256-N96gdO5sezMyKt0QdX7ORg5DnEVSqb1j+WohvOHdYYU=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   postPatch = ''
+@@ -38,6 +38,5 @@ buildPythonPackage rec {
+     homepage = "https://gitlab.nic.cz/knot/knot-dns/-/tree/master/python/libknot";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ hexa ];
+-    mainProgram = "libknot";
+   };
+ }

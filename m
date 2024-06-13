@@ -1,15 +1,20 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: use headless ghostscript
-Date: Thu, 13 Jun 2024 10:44:27 +0000
-Message-ID: <319530.merged.1718275467@nixpkgs.nixlore.dev>
-In-Reply-To: <319530@nixpkgs.nixlore.dev>
-References: <319530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] paperless-ngx: use headless ghostscript
+Date: Thu, 13 Jun 2024 10:44:53 +0000
+Message-ID: <319542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319530
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319542
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5db8c2c5e6ba70026378bcd08e3a0142e59bbf90.
+Bot-based backport to `release-24.05`, triggered by a label in #319530.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319542
+base-commit: d577f4302b918b5852614df5abd1f803ba806cae

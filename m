@@ -1,29 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] autotools-language-server: init at 0.0.19
-Date: Thu, 13 Jun 2024 07:00:07 +0000
-Message-ID: <316901.rc1637664259@nixpkgs.nixlore.dev>
-In-Reply-To: <316901.rc1637374081@nixpkgs.nixlore.dev>
-References: <316901@nixpkgs.nixlore.dev> <316901.rc1637374081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quickemu: decrease windows ram requirements and nixfmt
+Date: Thu, 13 Jun 2024 09:26:03 +0000
+Message-ID: <316758.r2115263378@nixpkgs.nixlore.dev>
+In-Reply-To: <316758@nixpkgs.nixlore.dev>
+References: <316758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316901#discussion_r1637664259
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316758#pullrequestreview-2115263378
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autotools-language-server/package.nix b/pkgs/by-name/au/autotools-language-server/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    python3.pkgs.setuptools-generate
-> +    python3.pkgs.setuptools-scm
-> +  ];
-> +
-> +  propagatedBuildInputs = with python3.pkgs; [
+Approved.
 
-> It's better to use `dependencies` to conform `pyproject.toml`.
-
-Did that for all other packages as well..
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

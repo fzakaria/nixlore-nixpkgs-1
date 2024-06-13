@@ -1,25 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/amdvlk: init module
-Date: Thu, 13 Jun 2024 12:06:22 +0000
-Message-ID: <318175.c2165467126@nixpkgs.nixlore.dev>
-In-Reply-To: <318175@nixpkgs.nixlore.dev>
-References: <318175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 24.11 rename codeName to Vicuna
+Date: Thu, 13 Jun 2024 12:13:56 +0000
+Message-ID: <318511.c2165483129@nixpkgs.nixlore.dev>
+In-Reply-To: <318511@nixpkgs.nixlore.dev>
+References: <318511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318175#issuecomment-2165467126
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318511#issuecomment-2165483129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the release notes.
+> The dotnet community seems to have done their part and fixed the issue: [Azure/azure-sdk-for-net#44386](https://github.com/Azure/azure-sdk-for-net/pull/44386) but this won't fix old nixpkgs versions or the situation in short term.
 
-> It's in the PR template, not sure if that's documented elsewhere
+This is a bug in the linked library *and* the dotnet-cli which isn't fixed yet and when fixed, maybe needs to be backported to 3 major versions.
 
-Thanks, i did not notice that change
+@pluiedev my last name contains an ä which is part of the standard german character set everyone knows and is on all standard keyboards and despite that my german employer is not able to use that everywhere and I am very well accustomed that it gets replaced by ae.
 
----
+Also I own a computer which I bought in Germany with by default german language and that isn't even able to display umlauts properly. 
 
-This is a breaking change for all amdgpu consumers of nixos-hardware, since they need to adapt their config to append `.enable`. After thinking about it for a while I'm skewing towards renaming the the `hardware.amdgpu.amdvlk` option in this PR to avoid the collision or even reverting it. I'll open a third PR to that end and let you decide which ones to merge and close. EDIT: https://github.com/NixOS/nixpkgs/pull/319555
-
-This would've been way simpler if nixos-hardware was versioned like home-manager is.
+It's sad but we can't choose every fight and uphill battle and you need to choose which ones to take.

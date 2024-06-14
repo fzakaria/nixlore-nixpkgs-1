@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Garulf" <Garulf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 2.10.4 -> 2.10.5
-Date: Fri, 14 Jun 2024 05:04:57 +0000
-Message-ID: <319682.merged.1718341497@nixpkgs.nixlore.dev>
-In-Reply-To: <319682@nixpkgs.nixlore.dev>
-References: <319682@nixpkgs.nixlore.dev>
+Subject: Re: Sunshine package typo
+Date: Fri, 14 Jun 2024 05:18:21 +0000
+Message-ID: <319686.c2167229691@nixpkgs.nixlore.dev>
+In-Reply-To: <319686@nixpkgs.nixlore.dev>
+References: <319686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319682
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319686#issuecomment-2167229691
+X-GitHub-Login: Garulf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 367e70d54644bb0f1cfd9b709ab4ad97c01a3670.
+Sorry I was corrected the `'` character on stdenv is intentional. Closing.

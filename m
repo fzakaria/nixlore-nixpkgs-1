@@ -1,52 +1,123 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "Vladimir Pouzanov" <farcaller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/services/backup/restic: add setting privateTmp
-Date: Fri, 14 Jun 2024 13:29:04 +0000
-Message-ID: <319824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services/backup/restic: add setting privateTmp
+Date: Fri, 14 Jun 2024 13:29:05 +0000
+Message-ID: <319824.patch.54d4c770a3ba@nixpkgs.nixlore.dev>
+In-Reply-To: <319824@nixpkgs.nixlore.dev>
+References: <319824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319824/commits/54d4c770a3ba4b212a98d8703feeb207bcb54e5a
 X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Add a privateTmp setting copied over from a similar one in the borgbackup module. This allows to disable PrivateTmp (which implies PrivateMounts), and allows e.g. mounting and unmounting snapshots in the preStart/postStop scripts. [PrivateMounts](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#PrivateMounts=) is annoying in that way:
-
-> File system namespaces are set up individually for each process forked off by the service manager. Mounts established in the namespace of the process created by ExecStartPre= will hence be cleaned up automatically as soon as that process exits and will not be available to subsequent processes forked off for ExecStart=
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a privateTmp setting copied over from a similar one in the borgbackup module. This allows to disable PrivateTmp (which implies PrivateMounts), and allows e.g. mounting and unmounting snapshots in the preStart/postStop scripts.
 ---
+ nixos/modules/services/backup/restic.nix | 61 +++++++++++++++---------
+ 1 file changed, 38 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319824
-base-commit: 3b3f81db169561308698b5dc0d92a03a802f4002
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+index 8be2649189b9..af30325fc738 100644
+--- a/nixos/modules/services/backup/restic.nix
++++ b/nixos/modules/services/backup/restic.nix
+@@ -263,6 +263,15 @@ in
+             having to manually specify most options.
+           '';
+         };
++
++        privateTmp = mkOption {
++          type = types.bool;
++          description = ''
++            Set the `PrivateTmp` option for the systemd-service. Set to false if
++            you need sockets or other files from global /tmp.
++          '';
++          default = true;
++        };
+       };
+     }));
+     default = { };
+@@ -290,24 +299,26 @@ in
+   };
+ 
+   config = {
+-    assertions = mapAttrsToList (n: v: {
+-      assertion = (v.repository == null) != (v.repositoryFile == null);
+-      message = "services.restic.backups.${n}: exactly one of repository or repositoryFile should be set";
+-    }) config.services.restic.backups;
++    assertions = mapAttrsToList
++      (n: v: {
++        assertion = (v.repository == null) != (v.repositoryFile == null);
++        message = "services.restic.backups.${n}: exactly one of repository or repositoryFile should be set";
++      })
++      config.services.restic.backups;
+     systemd.services =
+       mapAttrs'
+         (name: backup:
+           let
+             extraOptions = concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
+             resticCmd = "${backup.package}/bin/restic${extraOptions}";
+-            excludeFlags = optional (backup.exclude != []) "--exclude-file=${pkgs.writeText "exclude-patterns" (concatStringsSep "\n" backup.exclude)}";
++            excludeFlags = optional (backup.exclude != [ ]) "--exclude-file=${pkgs.writeText "exclude-patterns" (concatStringsSep "\n" backup.exclude)}";
+             filesFromTmpFile = "/run/restic-backups-${name}/includes";
+-            doBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != []);
++            doBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != [ ]);
+             pruneCmd = optionals (builtins.length backup.pruneOpts > 0) [
+               (resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
+             ];
+             checkCmd = optionals backup.runCheck [
+-                (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
++              (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
+             ];
+             # Helper functions for rclone remotes
+             rcloneRemoteName = builtins.elemAt (splitString ":" backup.repository) 1;
+@@ -345,7 +356,7 @@ in
+               RuntimeDirectory = "restic-backups-${name}";
+               CacheDirectory = "restic-backups-${name}";
+               CacheDirectoryMode = "0700";
+-              PrivateTmp = true;
++              PrivateTmp = backup.privateTmp;
+             } // optionalAttrs (backup.environmentFile != null) {
+               EnvironmentFile = backup.environmentFile;
+             };
+@@ -385,21 +396,25 @@ in
+         (filterAttrs (_: backup: backup.timerConfig != null) config.services.restic.backups);
+ 
+     # generate wrapper scripts, as described in the createWrapper option
+-    environment.systemPackages = lib.mapAttrsToList (name: backup: let
+-      extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
+-      resticCmd = "${backup.package}/bin/restic${extraOptions}";
+-    in pkgs.writeShellScriptBin "restic-${name}" ''
+-      set -a  # automatically export variables
+-      ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
+-      # set same environment variables as the systemd service
+-      ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
+-        (lib.filterAttrs (n: v: v != null && n != "PATH"))
+-        (lib.mapAttrsToList (n: v: "${n}=${v}"))
+-        (lib.concatStringsSep "\n")
+-      ]}
+-      PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
++    environment.systemPackages = lib.mapAttrsToList
++      (name: backup:
++        let
++          extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
++          resticCmd = "${backup.package}/bin/restic${extraOptions}";
++        in
++        pkgs.writeShellScriptBin "restic-${name}" ''
++          set -a  # automatically export variables
++          ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
++          # set same environment variables as the systemd service
++          ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
++            (lib.filterAttrs (n: v: v != null && n != "PATH"))
++            (lib.mapAttrsToList (n: v: "${n}=${v}"))
++            (lib.concatStringsSep "\n")
++          ]}
++          PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
+ 
+-      exec ${resticCmd} $@
+-    '') (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups);
++          exec ${resticCmd} $@
++        '')
++      (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups);
+   };
+ }

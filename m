@@ -1,17 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: `"${pkg}/bin/${pkg.meta.mainProgram}"` -> `"${lib.getExe pkg}"`
-Date: Fri, 14 Jun 2024 20:01:31 +0000
-Message-ID: <318290.r2119167117@nixpkgs.nixlore.dev>
-In-Reply-To: <318290@nixpkgs.nixlore.dev>
-References: <318290@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_=5F7zz:_24.05_=E2=86=92_24.06?=
+Date: Fri, 14 Jun 2024 20:36:31 +0000
+Message-ID: <318506.r2119252835@nixpkgs.nixlore.dev>
+In-Reply-To: <318506@nixpkgs.nixlore.dev>
+References: <318506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318290#pullrequestreview-2119167117
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318506#pullrequestreview-2119252835
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+kajongg and peazip are broken already, and the other two are unfree. lgtm
+
+will wait for CI since some darwin packages use the 7zz setup hook
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

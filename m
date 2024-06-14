@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JoeDupuis" <JoeDupuis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uiprotect: 1.1.0 -> 1.7.2
-Date: Fri, 14 Jun 2024 23:36:30 +0000
-Message-ID: <319921.merged.1718408190@nixpkgs.nixlore.dev>
-In-Reply-To: <319921@nixpkgs.nixlore.dev>
-References: <319921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: make 3.3 the default
+Date: Fri, 14 Jun 2024 23:38:20 +0000
+Message-ID: <319558.c2168897116@nixpkgs.nixlore.dev>
+In-Reply-To: <319558@nixpkgs.nixlore.dev>
+References: <319558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319921
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319558#issuecomment-2168897116
+X-GitHub-Login: JoeDupuis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc59c78579d645915ee789c4f2880f953224279a.
+Looks like 3.1 will be EOL soon :open_mouth:

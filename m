@@ -1,37 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bicep: update script is failing
-Date: Fri, 14 Jun 2024 15:28:01 +0000
-Message-ID: <319844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] python3Packages.torch: general cleanups and fixups
+Date: Fri, 14 Jun 2024 15:29:23 +0000
+Message-ID: <319711.rc1639996966@nixpkgs.nixlore.dev>
+In-Reply-To: <319711.rc1639838152@nixpkgs.nixlore.dev>
+References: <319711@nixpkgs.nixlore.dev> <319711.rc1639838152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319844
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319711#discussion_r1639996966
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -117,8 +189,9 @@ let
+>          "8.7"
+>          "8.9"
+>          "9.0"
+> +        "9.0a"
+>        ];
+> -      ptx = lists.map (x: "${x}+PTX") real;
+> +      ptx = map (x: "${x}+PTX") real;
 
-`bicep` update script errors when executed as:
-
-> cp: cannot stat '/run/nixpkgs-update-worker/deps-bicep-VCI2Ty/home/.nuget/packages/*': No such file or directory
-
-Logs: https://r.ryantm.com/log/bicep/2024-06-12.log
-
-### Steps To Reproduce
-
-1. nix-shell maintainers/scripts/update.nix --argstr package bicep
-2. Check logs at: https://r.ryantm.com/log/bicep/
-
-### Expected behavior
-Update script should not error. It should update package.
-
-### Additional context
-* An update for bicep 0.28.1 is available.
-
-### Notify maintainers
-
-CC @khaneliman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319844
+Resolved in https://github.com/NixOS/nixpkgs/pull/319711/commits/269ed33e57ec379e822890ad1f9e879337045443

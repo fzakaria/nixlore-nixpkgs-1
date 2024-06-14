@@ -1,15 +1,27 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinzel: init at 0-unstable-2020-07-22
-Date: Fri, 14 Jun 2024 08:45:14 +0000
-Message-ID: <318987.c2167552968@nixpkgs.nixlore.dev>
-In-Reply-To: <318987@nixpkgs.nixlore.dev>
-References: <318987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batmon: init at 0.0.1
+Date: Fri, 14 Jun 2024 08:59:42 +0000
+Message-ID: <318868.rc1639510444@nixpkgs.nixlore.dev>
+In-Reply-To: <318868.rc1638755036@nixpkgs.nixlore.dev>
+References: <318868@nixpkgs.nixlore.dev> <318868.rc1638755036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318987#issuecomment-2167552968
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868#discussion_r1639510444
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev where can I find documentation on nix-update-script what does the argument do? Also the proposed version string does not exist, so I assume that your proposed passthru won't work as expected
+> diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +      An interactive viewer, similar to top, htop and other *top utilities,
+> +      but about the batteries installed in your notebook.
+> +    '';
+> +    homepage = "https://github.com/6543/batmon/";
+> +    changelog = "https://github.com/6543/batmon/releases/tag/v${version}";
+> +    license = licenses.asl20;
+> +    mainProgram = "batmon";
+> +    platforms = platforms.linux;
+
+Yes but the darwin builder (x86) failed and some told me it does not work on the darwin-arm arch ...

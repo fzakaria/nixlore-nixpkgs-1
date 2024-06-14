@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pwvucontrol: 0.4.1 -> 0.4.2
-Date: Fri, 14 Jun 2024 21:46:14 +0000
-Message-ID: <319387.c2168803641@nixpkgs.nixlore.dev>
-In-Reply-To: <319387@nixpkgs.nixlore.dev>
-References: <319387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sfwbar 1.0_beta13 -> 1.0_beta14
+Date: Fri, 14 Jun 2024 21:46:44 +0000
+Message-ID: <319293.c2168804127@nixpkgs.nixlore.dev>
+In-Reply-To: <319293@nixpkgs.nixlore.dev>
+References: <319293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319387#issuecomment-2168803641
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319293#issuecomment-2168804127
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4090
+x86_64-linux.

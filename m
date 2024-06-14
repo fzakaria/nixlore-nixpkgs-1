@@ -1,15 +1,16 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lazydev-nvim: init at 2024-06-09
-Date: Fri, 14 Jun 2024 08:05:12 +0000
-Message-ID: <317949.r2117763484@nixpkgs.nixlore.dev>
-In-Reply-To: <317949@nixpkgs.nixlore.dev>
-References: <317949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.137.6 -> 0.141.2
+Date: Fri, 14 Jun 2024 08:08:47 +0000
+Message-ID: <317564.c2167487360@nixpkgs.nixlore.dev>
+In-Reply-To: <317564@nixpkgs.nixlore.dev>
+References: <317564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317949#pullrequestreview-2117763484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317564#issuecomment-2167487360
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Unfortunately, I currently don't have the bandwidth to work on the required changes to this update.
+@jansol, would you be able to make a patch on top of this branch ?

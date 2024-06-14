@@ -1,26 +1,61 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ananicy-cpp: support wrapped applications
-Date: Fri, 14 Jun 2024 11:59:47 +0000
-Message-ID: <319634.rc1639716758@nixpkgs.nixlore.dev>
-In-Reply-To: <319634.rc1639028642@nixpkgs.nixlore.dev>
-References: <319634@nixpkgs.nixlore.dev> <319634.rc1639028642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/restic: ensure newline in --files-from
+Date: Fri, 14 Jun 2024 12:01:11 +0000
+Message-ID: <319807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319634#discussion_r1639716758
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319807
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ananicy-cpp/package.nix b/pkgs/by-name/an/ananicy-cpp/package.nix
-> @@ -33,7 +34,8 @@ clangStdenv.mkDerivation rec {
->        url = "https://gitlab.com/ananicy-cpp/ananicy-cpp/-/commit/6ea2dccceec39b6c4913f617dad81d859aa20f24.patch";
->        hash = "sha256-C+7x/VpVwewXEPwibi7GxGfjuhDkhcjTyGbZHlYL2Bs=";
->      })
-> -  ];
-> +  ]
-> +  ++ lib.optional wrapperSupport ./match-wrappers.patch;
+## Description of changes
 
-> Agreed, is this an upstream patch, by the way? If not, I think it should go to upstream directly.
+Add a newline after the result of `concatStringsSep "\n" backup.paths` to prevent it from being incorrectly concatenated with the output of the subsequent command
+```nix
+:b pkgs.writeScript "hello" ''
+    filesFromTmpFile="$(mktemp)"
+    cat ${pkgs.writeText "staticPaths" (lib.concatStringsSep "\n" ["/path/to/file1" "/path/to/file2"])} >> "$filesFromTmpFile"
+    ${pkgs.writeScript "dynamicFilesFromScript" "echo /path/to/file3"} >> "$filesFromTmpFile"
+    cat "$filesFromTmpFile"
+''
+```
+The result is:
+```
+/path/to/file1
+/path/to/file2/path/to/file3
+```
+## Things done
 
-It's nix specific so idk if upstream would accept it, though we can try.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [x] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319807
+base-commit: c7fc9b3b8e53e33c10855bcd1bfe1603fe3a064a

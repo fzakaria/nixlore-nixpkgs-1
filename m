@@ -1,23 +1,19 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinzel: init at 0-unstable-2020-07-22
-Date: Fri, 14 Jun 2024 05:53:42 +0000
-Message-ID: <318987.rc1639299611@nixpkgs.nixlore.dev>
-In-Reply-To: <318987.rc1637097647@nixpkgs.nixlore.dev>
-References: <318987@nixpkgs.nixlore.dev> <318987.rc1637097647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kchat: 2.4.0 -> 3.3.1
+Date: Fri, 14 Jun 2024 06:04:10 +0000
+Message-ID: <319050.c2167272323@nixpkgs.nixlore.dev>
+In-Reply-To: <319050@nixpkgs.nixlore.dev>
+References: <319050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318987#discussion_r1639299611
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319050#issuecomment-2167272323
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cinzel/package.nix b/pkgs/by-name/ci/cinzel/package.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, stdenvNoCC, fetchFromGitHub, rename }:
-> +
-> +stdenvNoCC.mkDerivation {
-> +  pname = "cinzel";
-> +  version = "dd59849";
+Result of `nix run nixpkgs#nixpkgs-review -- pr 319050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Where did you get this version string from?
+  1 package built:
+
+- kchat

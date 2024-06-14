@@ -1,25 +1,19 @@
-From: "Luis-Licea" <Luis-Licea@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/localsend: init
-Date: Fri, 14 Jun 2024 03:50:13 +0000
-Message-ID: <311189.rc1639189140@nixpkgs.nixlore.dev>
-In-Reply-To: <311189.rc1635032204@nixpkgs.nixlore.dev>
-References: <311189@nixpkgs.nixlore.dev> <311189.rc1635032204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.r8168: 8.052.01 -> 8.053.00, remove broken
+Date: Fri, 14 Jun 2024 08:30:28 +0000
+Message-ID: <311238.r2117816483@nixpkgs.nixlore.dev>
+In-Reply-To: <311238@nixpkgs.nixlore.dev>
+References: <311238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#discussion_r1639189140
-X-GitHub-Login: Luis-Licea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311238#pullrequestreview-2117816483
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/localsend.nix b/nixos/modules/programs/localsend.nix
-> @@ -0,0 +1,27 @@
-> +{
-> +  config,
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +with lib; let
+Approved.
 
-Changed `with lib` to `lib.<fun>`.
+Thanks! Sorry for the delay.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>

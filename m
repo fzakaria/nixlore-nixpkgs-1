@@ -1,31 +1,45 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Minor Nixpkgs doc improvements
-Date: Fri, 14 Jun 2024 18:38:13 +0000
-Message-ID: <319875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] doc: Use build-time to insert dynamic python interpreter table
+Date: Fri, 14 Jun 2024 18:38:14 +0000
+Message-ID: <319875.patch.2d70df42eff3@nixpkgs.nixlore.dev>
+In-Reply-To: <319875@nixpkgs.nixlore.dev>
+References: <319875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319875/commits/2d70df42eff3803ebc9d322eaa620b91252471ae
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Insert the python interpreter table at build-time instead of eval-time (originally from https://github.com/NixOS/nixpkgs/pull/313408)
-- Remove an unnecessary dir that doesn't have any files in it anymore for years
-- Prevent unnecessary rebuilds (e.g. when only Nix files change), see https://github.com/NixOS/nixpkgs/issues/301014
-
-## Things done
-- [x] Built the manual successfully using `nix-build doc`
-- [x] Checked that changing the Nix files doesn't cause a rebuild
-
+Nix eval isn't made to patch stuff, it's more flexible to do it at build
+time
 ---
+ doc/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319875
-base-commit: c80d01b53e8a0704b6bf4c371f0bd60f287931b4
+diff --git a/doc/default.nix b/doc/default.nix
+index 14c828b02a06..369220dcc536 100644
+--- a/doc/default.nix
++++ b/doc/default.nix
+@@ -105,14 +105,12 @@ in pkgs.stdenv.mkDerivation {
+     ln -s ${optionsDoc.optionsJSON}/share/doc/nixos/options.json ./config-options.json
+   '';
+ 
+-  buildPhase = let
+-    pythonInterpreterTable = pkgs.callPackage ./doc-support/python-interpreter-table.nix {};
+-    pythonSection = with lib.strings; replaceStrings
+-      [ "@python-interpreter-table@" ]
+-      [ pythonInterpreterTable ]
+-      (readFile ./languages-frameworks/python.section.md);
+-  in ''
+-    cp ${builtins.toFile "python.section.md" pythonSection} ./languages-frameworks/python.section.md
++  pythonInterpreterTable = pkgs.callPackage ./doc-support/python-interpreter-table.nix {};
++
++  passAsFile = [ "pythonInterpreterTable" ];
++
++  buildPhase = ''
++    substituteInPlace ./languages-frameworks/python.section.md --subst-var-by python-interpreter-table "$(<"$pythonInterpreterTablePath")"
+ 
+     cat \
+       ./functions/library.md.in \

@@ -1,47 +1,22 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "mem101296" <mem101296@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (edit: sorry, wrong repo)
-Date: Fri, 14 Jun 2024 16:19:41 +0000
-Message-ID: <319851@nixpkgs.nixlore.dev>
+Subject: Re: Build failure:
+Date: Fri, 14 Jun 2024 16:19:46 +0000
+Message-ID: <319850.c2168354181@nixpkgs.nixlore.dev>
+In-Reply-To: <319850@nixpkgs.nixlore.dev>
+References: <319850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319851
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319850#issuecomment-2168354181
+X-GitHub-Login: mem101296
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Solved it, closing.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+I removed:
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+`systems.url = "github:nix-systems/default-linux";`
+`inputs.systems.follows =...`
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319851
+From nix.flake and I was able to build.

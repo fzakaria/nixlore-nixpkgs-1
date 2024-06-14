@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Fri, 14 Jun 2024 14:17:32 +0000
-Message-ID: <319053.rc1639898508@nixpkgs.nixlore.dev>
-In-Reply-To: <319053.rc1639803590@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev> <319053.rc1639803590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: add glibc.dev to default includes
+Date: Fri, 14 Jun 2024 14:41:11 +0000
+Message-ID: <319033.c2168191531@nixpkgs.nixlore.dev>
+In-Reply-To: <319033@nixpkgs.nixlore.dev>
+References: <319033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1639898508
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319033#issuecomment-2168191531
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rapidocr/default.nix b/pkgs/development/python-modules/rapidocr/default.nix
-> @@ -0,0 +1,158 @@
-> +backendId:
+I've done the work in https://github.com/NixOS/nixpkgs/pull/319836 so closing this (marked you as co-author of the glibc headers patch)
 
-@natsukium What do you recommend here?
+Please check!
+
+For kernel headers I've considered redoing the extraction ourselves (the problem is just that "it's hard to get right", not that it's insecure in itself), but I think that'll require more discussions so I just hid the warning for now; will open an issue to discuss this upstream tomorrow.

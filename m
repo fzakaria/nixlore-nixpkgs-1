@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onlyoffice: don't drop database on start
-Date: Fri, 14 Jun 2024 22:07:01 +0000
-Message-ID: <319858.c2168822912@nixpkgs.nixlore.dev>
-In-Reply-To: <319858@nixpkgs.nixlore.dev>
-References: <319858@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pynmeagps:_1.0.36_=E2=86=92_1.0?= =?utf-8?q?.38?=
+Date: Fri, 14 Jun 2024 22:12:24 +0000
+Message-ID: <319915.c2168827370@nixpkgs.nixlore.dev>
+In-Reply-To: <319915@nixpkgs.nixlore.dev>
+References: <319915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319858#issuecomment-2168822912
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319915#issuecomment-2168827370
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I copied that from the docker container script. I am not sure why and never questioned this.
+Result of `nixpkgs-review pr 319915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also would you be interested in helping to maintain this? I think you where also in the thread recently together with @MarcelCoding and I am really needing some help here.
+  4 packages built:
+
+- python311Packages.pynmeagps
+- python311Packages.pynmeagps.dist
+- python312Packages.pynmeagps
+- python312Packages.pynmeagps.dist

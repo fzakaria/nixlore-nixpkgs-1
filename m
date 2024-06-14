@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-i18n-helpers: 0.3.3 -> 0.3.4
-Date: Fri, 14 Jun 2024 14:00:36 +0000
-Message-ID: <319828.patch.d4b529b19b42@nixpkgs.nixlore.dev>
-In-Reply-To: <319828@nixpkgs.nixlore.dev>
-References: <319828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.AnyEventI3: 0.17 -> 0.19
+Date: Fri, 14 Jun 2024 14:03:27 +0000
+Message-ID: <319815.merged.1718373807@nixpkgs.nixlore.dev>
+In-Reply-To: <319815@nixpkgs.nixlore.dev>
+References: <319815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319828/commits/d4b529b19b42fb519230860ac74cad55a9737c5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319815
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook-i18n-helpers/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/mdbook-i18n-helpers/default.nix b/pkgs/tools/text/mdbook-i18n-helpers/default.nix
-index 96026213f4a8..f9343e163798 100644
---- a/pkgs/tools/text/mdbook-i18n-helpers/default.nix
-+++ b/pkgs/tools/text/mdbook-i18n-helpers/default.nix
-@@ -5,17 +5,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-i18n-helpers";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "mdbook-i18n-helpers";
-     # TODO fix once upstream uses semver for tags again
-     rev = "refs/tags/mdbook-i18n-helpers-${version}";
--    hash = "sha256-5DfQCkNilRB309BXQ/DWrSMX+A64uiZ2CZxPZ0krtys=";
-+    hash = "sha256-nIavOBWPyCmCLwPcDbjjG1sa71HObGnhms9sSCAR2iA=";
-   };
- 
--  cargoHash = "sha256-BrbEW5PD7n9KDaBUjdF60nto6mcfdQ0OUDKcnRH23DA=";
-+  cargoHash = "sha256-bBUgsZHvJPwsdM3DjhaoAvIkPXQ6gzPOdfcE5rAnMQk=";
- 
-   meta = with lib; {
-     description = "Helpers for a mdbook i18n workflow based on Gettext";
+Merged into master as fb62df0da2c08d1a5c6d130d3804e803d00700ff.

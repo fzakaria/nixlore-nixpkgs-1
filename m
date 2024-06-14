@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-knot-exporter: 3.3.5 -> 3.3.6
-Date: Fri, 14 Jun 2024 12:50:19 +0000
-Message-ID: <319819.patch.e98cfb23a5bc@nixpkgs.nixlore.dev>
-In-Reply-To: <319819@nixpkgs.nixlore.dev>
-References: <319819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] prometheus-knot-exporter: 3.3.5 -> 3.3.6
+Date: Fri, 14 Jun 2024 12:50:30 +0000
+Message-ID: <319820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319819/commits/e98cfb23a5bc44ab07148b6f0f6aa98416d2aef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319820
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9de38ffd8ec88eed4229bd2d2ff1765cde42661c)
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #319813.
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index f15dc626e59f..2255e660380f 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.3.5";
-+  version = "3.3.6";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-7r4zXqomiszDrplMedEyw2ZQ2NwDTf54EOwnsLc5RJ0=";
-+    hash = "sha256-4Fdbu08RbivZF+Hnk+tI1DW9PyzQTI0TngAbZ60CcO8=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319820
+base-commit: ecbc30d5ed9f75449233b17d4a4cdeab53af793f

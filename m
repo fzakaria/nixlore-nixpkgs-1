@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] jellyfin/jellyfin-web: 10.9.3 -> 10.9.6
-Date: Fri, 14 Jun 2024 20:39:51 +0000
-Message-ID: <318923.merged.1718397591@nixpkgs.nixlore.dev>
-In-Reply-To: <318923@nixpkgs.nixlore.dev>
-References: <318923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] rquickshare: init at 0.7.1
+Date: Fri, 14 Jun 2024 20:46:24 +0000
+Message-ID: <319045.merged.1718397984@nixpkgs.nixlore.dev>
+In-Reply-To: <319045@nixpkgs.nixlore.dev>
+References: <319045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319045
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 599171d7385e057dfbfe6d2e294fbf8c6bf7c644.
+Merged into release-24.05 as 88f6406190e711102a252b13b8b7408e88bb863f.

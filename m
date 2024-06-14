@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwasm: 2.17 -> 2.18
-Date: Fri, 14 Jun 2024 13:59:45 +0000
-Message-ID: <319827.patch.aed3fa213a19@nixpkgs.nixlore.dev>
-In-Reply-To: <319827@nixpkgs.nixlore.dev>
-References: <319827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno: patch out giflib dependency, format
+Date: Fri, 14 Jun 2024 14:00:06 +0000
+Message-ID: <319759.c2168116150@nixpkgs.nixlore.dev>
+In-Reply-To: <319759@nixpkgs.nixlore.dev>
+References: <319759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319827/commits/aed3fa213a190731eb324dd0f304ed03ea6ced41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319759#issuecomment-2168116150
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jwasm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The switch at the bottom of the `has_lib` file uses the same function for Cairo and giflib, the former of which we do want it to build against, so that's a consideration as well.
 
-diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
-index a8ffc3164a66..4aa2dab25108 100644
---- a/pkgs/development/compilers/jwasm/default.nix
-+++ b/pkgs/development/compilers/jwasm/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jwasm";
--  version = "2.17";
-+  version = "2.18";
- 
-   src = fetchFromGitHub {
-     owner = "Baron-von-Riedesel";
-     repo  = "JWasm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-22eNtHXF+RQT4UbXIVjn1JP/s6igp5O1oQT7sVl7c1U=";
-+    hash = "sha256-xbiyGBTzIkAfUy45JdAl77gbvArzVUQNPOxa+H2uGFo=";
-   };
- 
-   outputs = [ "out" "doc" ];
+I'd only patch out the part that searches in system paths, it should still be able to find jpeg and rsvg, looking at the above ldconfig check.
+
+But your solution is a nice one liner so I'll try using that, thanks :)

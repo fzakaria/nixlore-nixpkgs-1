@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
-Date: Fri, 14 Jun 2024 21:59:04 +0000
-Message-ID: <319628.rc1640387825@nixpkgs.nixlore.dev>
-In-Reply-To: <319628.rc1639175005@nixpkgs.nixlore.dev>
-References: <319628@nixpkgs.nixlore.dev> <319628.rc1639175005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-go: 0.16.0 -> 0.17.0
+Date: Fri, 14 Jun 2024 22:00:34 +0000
+Message-ID: <319603.c2168817227@nixpkgs.nixlore.dev>
+In-Reply-To: <319603@nixpkgs.nixlore.dev>
+References: <319603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#discussion_r1640387825
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319603#issuecomment-2168817227
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "create-dmg";
-> +  version = "1.2.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "create-dmg";
-> +    repo = "create-dmg";
-> +    rev = "refs/tags/${finalAttrs.version}";
-
-So it lacks the `v` before the number.
+Yes, and since you've built the package locally, and the package has no reverse dependencies, I guess you don't need to run nixpkgs-review yourself.

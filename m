@@ -1,74 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.strawberry-graphql: 0.230.0 -> 0.235.0
-Date: Fri, 14 Jun 2024 20:53:28 +0000
-Message-ID: <319903.patch.43c0fcf9af6c@nixpkgs.nixlore.dev>
-In-Reply-To: <319903@nixpkgs.nixlore.dev>
-References: <319903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.requests-kerberos: 0.14.0 -> 0.15.0
+Date: Fri, 14 Jun 2024 20:53:33 +0000
+Message-ID: <319904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319903/commits/43c0fcf9af6c665c24d8c14770d8c6909f86108e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319904
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/strawberry-graphql/strawberry/blob/0.235.0/CHANGELOG.md
----
- .../python-modules/strawberry-graphql/default.nix        | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Diff: https://github.com/requests/requests-kerberos/compare/v0.14.0...v0.15.0
 
-diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-index 4db4998c1bca..0ec6c7bfc616 100644
---- a/pkgs/development/python-modules/strawberry-graphql/default.nix
-+++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
-@@ -15,6 +15,7 @@
-   flask,
-   freezegun,
-   graphql-core,
-+  inline-snapshot,
-   libcst,
-   opentelemetry-api,
-   opentelemetry-sdk,
-@@ -43,7 +44,7 @@
- 
- buildPythonPackage rec {
-   pname = "strawberry-graphql";
--  version = "0.230.0";
-+  version = "0.235.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -52,7 +53,7 @@ buildPythonPackage rec {
-     owner = "strawberry-graphql";
-     repo = "strawberry";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jhInHoOvPGIEoSddv8+30gY38L6XR5OEATUTdrHbNpA=";
-+    hash = "sha256-M9GwddyLfwGhA1z+imEOiNrXYFM2gFT9IcFf/8cRHAE=";
-   };
- 
-   patches = [
-@@ -66,7 +67,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "--emoji --mypy-ini-file=mypy.ini" "" \
-+      --replace-fail "--emoji" "" \
-   '';
- 
-   build-system = [ poetry-core ];
-@@ -138,6 +139,7 @@ buildPythonPackage rec {
-     daphne
-     email-validator
-     freezegun
-+    inline-snapshot
-     pytest-asyncio
-     pytest-emoji
-     pytest-mock
-@@ -154,7 +156,6 @@ buildPythonPackage rec {
-     "tests/django/test_dataloaders.py"
-     "tests/exceptions/"
-     "tests/http/"
--    "tests/mypy/test_plugin.py" # avoid dependency on mypy
-     "tests/schema/extensions/"
-     "tests/schema/test_dataloaders.py"
-     "tests/schema/test_lazy/"
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319904
+base-commit: 03128c64ef6ad28e1f7d79dd97786ca21b7c1af3

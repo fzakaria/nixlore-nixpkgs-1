@@ -1,15 +1,24 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: make 3.3 the default
-Date: Fri, 14 Jun 2024 09:33:49 +0000
-Message-ID: <319558.c2167640043@nixpkgs.nixlore.dev>
-In-Reply-To: <319558@nixpkgs.nixlore.dev>
-References: <319558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-container: 2.46.0 -> 2.47.0
+Date: Fri, 14 Jun 2024 09:37:17 +0000
+Message-ID: <319775.c2167645891@nixpkgs.nixlore.dev>
+In-Reply-To: <319775@nixpkgs.nixlore.dev>
+References: <319775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319558#issuecomment-2167640043
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319775#issuecomment-2167645891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I don't have a darwin machine so I can't test the `ruby.passthru.tests on x86_64-darwin` failure)
+Result of `nixpkgs-review pr 319775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- gcp-scanner
+- gcp-scanner.dist
+- python311Packages.google-cloud-container
+- python311Packages.google-cloud-container.dist
+- python312Packages.google-cloud-container
+- python312Packages.google-cloud-container.dist

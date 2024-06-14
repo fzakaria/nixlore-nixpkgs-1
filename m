@@ -1,27 +1,23 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
-Date: Thu, 13 Jun 2024 14:22:59 +0000
-Message-ID: <310617.rc1638311301@nixpkgs.nixlore.dev>
-In-Reply-To: <310617.rc1637089697@nixpkgs.nixlore.dev>
-References: <310617@nixpkgs.nixlore.dev> <310617.rc1637089697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inav-configurator: 5.1.0 -> 7.1.1, 6.1.0, versioned packaging
+Date: Fri, 14 Jun 2024 21:46:50 +0000
+Message-ID: <310815.c2168804250@nixpkgs.nixlore.dev>
+In-Reply-To: <310815@nixpkgs.nixlore.dev>
+References: <310815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#discussion_r1638311301
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310815#issuecomment-2168804250
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/babeltrace2/default.nix b/pkgs/development/python-modules/babeltrace2/default.nix
-> @@ -0,0 +1,17 @@
-> +{ toPythonModule
-> +, python
-> +, babeltrace2
-> +, swig
-> +}:
-> +
-> +toPythonModule (babeltrace2.overrideAttrs ({ nativeBuildInputs ? [ ], configureFlags ? [ ], ... }: {
+The rationale behind versioned packaging is very simple. INAV configurator 5.x only supports INAV 5.x, 6.x only supports INAV 6.x and so on. If the firmware flies well, there's no need to upgrade.
 
-> I also find it very confusing the `nativeBuildInputs ? []` and `configureFlags ? []` function...
+Regarding splitting it into separate PRs, I propose splitting it like this:
+* inav-configurator: support versioned packaging
+* inav-configurator: rename to inav-configurator5
+* inav-configurator6: init at 6.1.0
+* inav-configurator7: init at 7.1.1
 
-Yeah, I thought that this is a bit awkward. I'll try to come up with a cleaner solution. Perhaps splitting v1 and v2 as you suggest.
+@MikaelFangel @marcusramberg @Rose-David what do you think?

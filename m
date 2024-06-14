@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] updatecli: improve package quality
-Date: Thu, 13 Jun 2024 23:16:49 +0000
-Message-ID: <315979.rc1639037790@nixpkgs.nixlore.dev>
-In-Reply-To: <315979.patch.cdf10e27a997@nixpkgs.nixlore.dev>
-References: <315979@nixpkgs.nixlore.dev> <315979.patch.cdf10e27a997@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2024 05:43:11 +0000
+Message-ID: <315979.rc1639291981@nixpkgs.nixlore.dev>
+In-Reply-To: <315979.rc1639037790@nixpkgs.nixlore.dev>
+References: <315979@nixpkgs.nixlore.dev> <315979.rc1639037790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315979#discussion_r1639037790
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315979#discussion_r1639291981
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      mainProgram = "updatecli";
 > +    platforms = platforms.linux;
 
-This seems to support macos as well
-
-```suggestion
-    platforms = platforms.unix;
-```
+If it supports macos, we don't need platforms than. Because buildGoPackage already sets a platforms field by default.

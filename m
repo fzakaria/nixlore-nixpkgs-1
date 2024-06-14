@@ -1,22 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Minor Nixpkgs doc improvements
-Date: Fri, 14 Jun 2024 19:33:45 +0000
-Message-ID: <319875.rc1640259032@nixpkgs.nixlore.dev>
-In-Reply-To: <319875.rc1640216038@nixpkgs.nixlore.dev>
-References: <319875@nixpkgs.nixlore.dev> <319875.rc1640216038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: 1.5.2 -> 1.5.3
+Date: Fri, 14 Jun 2024 19:36:23 +0000
+Message-ID: <319845.c2168644848@nixpkgs.nixlore.dev>
+In-Reply-To: <319845@nixpkgs.nixlore.dev>
+References: <319845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319875#discussion_r1640259032
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319845#issuecomment-2168644848
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/default.nix b/doc/default.nix
-> @@ -2,6 +2,7 @@
->  let
->    inherit (pkgs) lib;
->    inherit (lib) hasPrefix removePrefix;
-> +  fs = lib.fileset;
+Result of `nixpkgs-review pr 319845` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah that's fair, I think it's just smaller and I'm kind of used to it by now. It's like a qualified import (`use foo::bar as fb` in Rust, or `import qualified Foo.Bar as FB` in Haskell)
+  1 package built:
+
+- surrealdb

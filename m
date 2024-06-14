@@ -1,19 +1,19 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.90.0 -> 1.90.1
-Date: Fri, 14 Jun 2024 08:25:49 +0000
-Message-ID: <319626.r2117806590@nixpkgs.nixlore.dev>
-In-Reply-To: <319626@nixpkgs.nixlore.dev>
-References: <319626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.12.1 -> 10.12.2
+Date: Fri, 14 Jun 2024 08:25:54 +0000
+Message-ID: <319753.c2167518864@nixpkgs.nixlore.dev>
+In-Reply-To: <319753@nixpkgs.nixlore.dev>
+References: <319753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319626#pullrequestreview-2117806590
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319753#issuecomment-2167518864
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 319753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested binaries, LGTM
+  1 package built:
 
-Reviewed-by: ninelore <ninelore@users.noreply.github.com>
+- fastly

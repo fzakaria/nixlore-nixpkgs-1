@@ -1,25 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python3Packages.torch: general cleanups and fixups
-Date: Fri, 14 Jun 2024 13:32:53 +0000
-Message-ID: <319711.rc1639838152@nixpkgs.nixlore.dev>
-In-Reply-To: <319711.patch.c48a0d3f92d6@nixpkgs.nixlore.dev>
-References: <319711@nixpkgs.nixlore.dev> <319711.patch.c48a0d3f92d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.90.0 -> 1.90.1
+Date: Fri, 14 Jun 2024 13:34:10 +0000
+Message-ID: <319626.merged.1718372050@nixpkgs.nixlore.dev>
+In-Reply-To: <319626@nixpkgs.nixlore.dev>
+References: <319626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319711#discussion_r1639838152
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319626
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -117,8 +189,9 @@ let
->          "8.7"
->          "8.9"
->          "9.0"
-> +        "9.0a"
->        ];
-> -      ptx = lists.map (x: "${x}+PTX") real;
-> +      ptx = map (x: "${x}+PTX") real;
-
-Since we're reviewing the whole expression, this probably should be conditional on `cudaEnableForwardCompat`
+Merged into master as 517d8466ca9e858f12ba1a99c5e6ae355dbc45c1.

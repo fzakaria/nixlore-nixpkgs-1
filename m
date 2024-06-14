@@ -1,19 +1,20 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-xwin: 0.16.4 -> 0.17.0
-Date: Fri, 14 Jun 2024 11:51:22 +0000
-Message-ID: <319685.r2118200139@nixpkgs.nixlore.dev>
-In-Reply-To: <319685@nixpkgs.nixlore.dev>
-References: <319685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.06.04.08.02.stable_02 -> 0.2024.06.11.08.02.stable_01
+Date: Fri, 14 Jun 2024 11:51:28 +0000
+Message-ID: <319804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319685#pullrequestreview-2118200139
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319804
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #319750.
 
-Diff looks good
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: shivaraj-bh <shivaraj-bh@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319804
+base-commit: ecbc30d5ed9f75449233b17d4a4cdeab53af793f

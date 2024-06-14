@@ -1,29 +1,44 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reason.tests.hello: Prevent unnecessary rebuilds
-Date: Fri, 14 Jun 2024 19:18:12 +0000
-Message-ID: <319883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reason.tests.hello: Prevent unnecessary rebuilds
+Date: Fri, 14 Jun 2024 19:18:13 +0000
+Message-ID: <319883.patch.445cbb7645b5@nixpkgs.nixlore.dev>
+In-Reply-To: <319883@nixpkgs.nixlore.dev>
+References: <319883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319883/commits/445cbb7645b52d6af60f5e0afd778b9f16567d03
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-E.g. from Nix file changes, see https://github.com/NixOS/nixpkgs/issues/301014
-
-## Things done
-- [x] Built `nix-build -A reason.tests.hello` on x86_64-linux
-
+E.g. from Nix file changes
 ---
+ .../compilers/reason/tests/hello/default.nix         | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319883
-base-commit: c80d01b53e8a0704b6bf4c371f0bd60f287931b4
+diff --git a/pkgs/development/compilers/reason/tests/hello/default.nix b/pkgs/development/compilers/reason/tests/hello/default.nix
+index 3def42ec08f7..831b528c6ba9 100644
+--- a/pkgs/development/compilers/reason/tests/hello/default.nix
++++ b/pkgs/development/compilers/reason/tests/hello/default.nix
+@@ -1,10 +1,18 @@
+-{ buildDunePackage, ppxlib, reason }:
++{ lib, buildDunePackage, ppxlib, reason }:
+ 
+ buildDunePackage rec {
+   pname = "helloreason";
+   version = "0.0.1";
+ 
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [
++      ./helloreason.opam
++      ./helloreason.re
++      ./dune-project
++      ./dune
++    ];
++  };
+ 
+   nativeBuildInputs = [
+     reason

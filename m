@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmonad-log: 0.1.0 -> 0.1.0-unstable-2024-06-14
-Date: Fri, 14 Jun 2024 09:58:40 +0000
-Message-ID: <318266.c2167682877@nixpkgs.nixlore.dev>
-In-Reply-To: <318266@nixpkgs.nixlore.dev>
-References: <318266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.15.62 -> 2.16.4
+Date: Fri, 14 Jun 2024 10:10:14 +0000
+Message-ID: <318362.c2167702079@nixpkgs.nixlore.dev>
+In-Reply-To: <318362@nixpkgs.nixlore.dev>
+References: <318362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318266#issuecomment-2167682877
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318362#issuecomment-2167702079
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR was actually merged.
+https://github.com/aws/aws-cli/compare/2.15.62...2.16.4

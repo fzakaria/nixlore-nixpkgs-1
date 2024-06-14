@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-knot-exporter: 3.3.5 -> 3.3.6
-Date: Fri, 14 Jun 2024 12:49:51 +0000
-Message-ID: <319813.merged.1718369391@nixpkgs.nixlore.dev>
-In-Reply-To: <319813@nixpkgs.nixlore.dev>
-References: <319813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] prometheus-knot-exporter: 3.3.5 -> 3.3.6
+Date: Fri, 14 Jun 2024 12:50:18 +0000
+Message-ID: <319819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319813
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319819
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83d2719d5f4949542b16c08c459ee7a8def2781.
+Bot-based backport to `release-23.11`, triggered by a label in #319813.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319819
+base-commit: 0fc70ac44ab22b4a6bb434dadc5bb34e30bdb327

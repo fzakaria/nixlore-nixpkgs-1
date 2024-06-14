@@ -1,19 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] neovim: take into account plugin dependencies
-Date: Fri, 14 Jun 2024 12:50:41 +0000
-Message-ID: <319325.c2167965274@nixpkgs.nixlore.dev>
-In-Reply-To: <319325@nixpkgs.nixlore.dev>
-References: <319325@nixpkgs.nixlore.dev>
+Subject: Re: disabling KDE Wallet (via KDE Settings) causes Chromium/Electron Apps to freeze/crash
+Date: Fri, 14 Jun 2024 13:09:01 +0000
+Message-ID: <319353.c2168010256@nixpkgs.nixlore.dev>
+In-Reply-To: <319353@nixpkgs.nixlore.dev>
+References: <319353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325#issuecomment-2167965274
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319353#issuecomment-2168010256
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: actually, I do have 1 nitpick. In the wrapper.nix file we should maybe guard the search with an if check like the following in cae someone is using an old neovim version but the new wrapper or something due to using the module from unstable but the neovim from stable or something
+I could think that Electron just assumes that kwallet is enabled and waits for it. Not sure if electron has some arguments to disable it. I think Chromium has some, to enable support.
 
-Do you have an exemple in mind where there would be *breakage* ?  the API doesn't change soi I have trouble envisioning one,the hook should do nothing if file/folder doesn't work. Anyway nixos-unstable doesn't need to work with 24.05 code.
+The easiest fix would be to just keep it enabled.
 
-Wish the best recovery to mister rocks.nvim ;)
+Plasma 5 is kinda on our EOL list and doesn't get so much love anymore.

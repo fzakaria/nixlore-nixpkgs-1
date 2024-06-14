@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] Assorted haskellPackages fixes
-Date: Fri, 14 Jun 2024 16:08:57 +0000
-Message-ID: <319648.merged.1718381337@nixpkgs.nixlore.dev>
-In-Reply-To: <319648@nixpkgs.nixlore.dev>
-References: <319648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: remove ma27 from maintainer list
+Date: Fri, 14 Jun 2024 16:11:02 +0000
+Message-ID: <319833.r2118740526@nixpkgs.nixlore.dev>
+In-Reply-To: <319833@nixpkgs.nixlore.dev>
+References: <319833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319648
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319833#pullrequestreview-2118740526
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 2a3a9b7896e4fcea8f965d8de4d1a9a37006ffc6.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

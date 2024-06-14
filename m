@@ -1,27 +1,27 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: init at 0.1.1
-Date: Fri, 14 Jun 2024 07:55:14 +0000
-Message-ID: <319553.rc1639424537@nixpkgs.nixlore.dev>
-In-Reply-To: <319553.rc1639004674@nixpkgs.nixlore.dev>
-References: <319553@nixpkgs.nixlore.dev> <319553.rc1639004674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi-upnext: init at 1.1.9+matrix1
+Date: Fri, 14 Jun 2024 07:56:03 +0000
+Message-ID: <319239.rc1639425561@nixpkgs.nixlore.dev>
+In-Reply-To: <319239.patch.7e6aaafc5870@nixpkgs.nixlore.dev>
+References: <319239@nixpkgs.nixlore.dev> <319239.patch.7e6aaafc5870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319553#discussion_r1639424537
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239#discussion_r1639425561
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/impala/package.nix b/pkgs/by-name/im/impala/package.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/applications/video/kodi/addons/upnext/default.nix b/pkgs/applications/video/kodi/addons/upnext/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
 > +
-> +  cargoHash = "sha256-IV1ftsRyM0CUlQMVmLip1FiqnouT5TsKASpF/KLARqY=";
+> +buildKodiAddon rec {
+> +  pname = "upnext";
+> +  namespace = "service.upnext";
+> +  version = "1.1.9+matrix.1";
 > +
-> +  meta = with lib; {
-> +    description = "TUI for managing wifi";
-> +    homepage = "https://github.com/pythops/impala";
-> +    license = licenses.gpl3Only;
-> +    maintainers = [ maintainers.nydragon ];
+> +  src = fetchzip {
+> +    url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
 
-Addressed the suggestion!
+I think it makes sense to get the addon directly from its github repo with `fetchFromGitHub`, it will be easier to maintain the package. According to wiki, it's this one: https://github.com/im85288/service.upnext

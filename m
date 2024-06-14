@@ -1,52 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.dask: 2024.5.2 -> 2024.6.0, python311Packages.dask-awkward: 2024.3.0 -> 2024.6.0, python311Packages.distributed: 2024.5.0 -> 2024.6.0
-Date: Fri, 14 Jun 2024 21:45:57 +0000
-Message-ID: <319922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.dask: 2024.5.2 -> 2024.6.0
+Date: Fri, 14 Jun 2024 21:45:58 +0000
+Message-ID: <319922.patch.a42717b875f8@nixpkgs.nixlore.dev>
+In-Reply-To: <319922@nixpkgs.nixlore.dev>
+References: <319922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319922/commits/a42717b875f8d9da831ed7a8ceab1dc986ce518b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/dask/dask/compare/refs/tags/2024.5.2...2024.6.0
 
-Changelogs:
-- https://docs.dask.org/en/latest/changelog.html
-- https://github.com/dask-contrib/dask-awkward/releases/tag/2024.6.0 (cc @veprbl)
-- https://github.com/dask/distributed/blob/2024.6.0/docs/source/changelog.rst (cc @teh)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://docs.dask.org/en/latest/changelog.html
 ---
+ pkgs/development/python-modules/dask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319922
-base-commit: ec3afd4f1e5a6b4f5eaf0babf101bb2ac7756701
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 851bc43241dd..08ce62f9e701 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -41,7 +41,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "dask";
+-    version = "2024.5.2";
++    version = "2024.6.0";
+     pyproject = true;
+ 
+     disabled = pythonOlder "3.9";
+@@ -50,7 +50,7 @@ let
+       owner = "dask";
+       repo = "dask";
+       rev = "refs/tags/${version}";
+-      hash = "sha256-8U+njWp1g+rmOEuUgh+qz1QyVCZ/gdEPky206cVp7fw=";
++      hash = "sha256-HtWxVWMk0G2OeBnZKLF5tuOohPbg20Ufl+VH/MX8vK0=";
+     };
+ 
+     build-system = [

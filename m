@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.bash-language-server: remove attribute
-Date: Fri, 14 Jun 2024 19:55:17 +0000
-Message-ID: <319882.c2168669937@nixpkgs.nixlore.dev>
-In-Reply-To: <319882@nixpkgs.nixlore.dev>
-References: <319882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-synapse-artifacts: 0.18.0 -> 0.19.0
+Date: Fri, 14 Jun 2024 19:55:23 +0000
+Message-ID: <319770.merged.1718394923@nixpkgs.nixlore.dev>
+In-Reply-To: <319770@nixpkgs.nixlore.dev>
+References: <319770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319882#issuecomment-2168669937
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319770
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bash-language-server
+Merged into master as 5fdc5a99c00ea104d956beb92ce6a235d2e16db9.

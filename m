@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchYarnDeps: properly accept src argument
-Date: Fri, 14 Jun 2024 14:54:23 +0000
-Message-ID: <319623.c2168214967@nixpkgs.nixlore.dev>
-In-Reply-To: <319623@nixpkgs.nixlore.dev>
-References: <319623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mk-python-derivation: add pythonRelaxDepsHook
+Date: Fri, 14 Jun 2024 14:54:45 +0000
+Message-ID: <319573.merged.1718376885@nixpkgs.nixlore.dev>
+In-Reply-To: <319573@nixpkgs.nixlore.dev>
+References: <319573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319623#issuecomment-2168214967
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319573
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I think I know why. It rebuilds because of the difference between `src` not existing and `src` being null.
+Merged into staging as 2bc3fc47c43930bece6fead7c98fca2a7eaf170c.

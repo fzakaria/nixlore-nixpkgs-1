@@ -1,28 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/scripts/copy-tarballs.pl: switch nix version
-Date: Fri, 14 Jun 2024 07:26:58 +0000
-Message-ID: <319747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts/copy-tarballs.pl: switch nix version
+Date: Fri, 14 Jun 2024 07:26:59 +0000
+Message-ID: <319747.patch.bf8e7f9cb33c@nixpkgs.nixlore.dev>
+In-Reply-To: <319747@nixpkgs.nixlore.dev>
+References: <319747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319747/commits/bf8e7f9cb33c73b14a8f19614ab98c5f55944235
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixUnstable is a deprecated alias, so the script didn't work anymore. Also, I see no need to avoid the default nix here (maybe years ago).
+nixUnstable is a deprecated alias, so the script didn't work anymore.
+Also, I see no need to avoid the default nix here (maybe years ago).
 
 Tested on mirror-tarballs.service at pluto.nixos.org (atop 24.05).
-
-_The usual checklist doesn't really apply here._
-
 ---
+ maintainers/scripts/copy-tarballs.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319747
-base-commit: 3a43ca158984506bcb44b70141734ffd1511facf
+diff --git a/maintainers/scripts/copy-tarballs.pl b/maintainers/scripts/copy-tarballs.pl
+index b17cd82f4d1c..30fbac6f002d 100755
+--- a/maintainers/scripts/copy-tarballs.pl
++++ b/maintainers/scripts/copy-tarballs.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i perl -p perl perlPackages.NetAmazonS3 perlPackages.FileSlurp perlPackages.JSON perlPackages.LWPProtocolHttps nixUnstable nixUnstable.perl-bindings
++#! nix-shell -i perl -p perl perlPackages.NetAmazonS3 perlPackages.FileSlurp perlPackages.JSON perlPackages.LWPProtocolHttps nix nix.perl-bindings
+ 
+ # This command uploads tarballs to tarballs.nixos.org, the
+ # content-addressed cache used by fetchurl as a fallback for when

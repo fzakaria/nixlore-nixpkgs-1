@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: 11.1 -> 12.0
-Date: Fri, 14 Jun 2024 07:21:42 +0000
-Message-ID: <317330.merged.1718349702@nixpkgs.nixlore.dev>
-In-Reply-To: <317330@nixpkgs.nixlore.dev>
-References: <317330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nvidia-ctk with nvidia-container-toolkit
+Date: Fri, 14 Jun 2024 07:29:26 +0000
+Message-ID: <317199.c2167408802@nixpkgs.nixlore.dev>
+In-Reply-To: <317199@nixpkgs.nixlore.dev>
+References: <317199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317330
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317199#issuecomment-2167408802
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaf48429f139709404ecbf3ec2c6ead89f6ba1cb.
+Hello @rutrum,
+
+Thank you for your contribution. What is the main use case of having the nvidia-ctk mounted within the container? As far as I am aware, it's useful on the host side to configure CDI to properly set up the containerized environment. I weighted adding it inside the container, but I failed to see a reason to do so.
+
+The patch you provided effectively makes the `nvidia-ctk` available within the container with the change I proposed to your diff. What I wonder is what is the use case for doing so.
+
+Thanks!

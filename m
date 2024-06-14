@@ -1,17 +1,44 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitlint-rs: init at 0.1.11
-Date: Thu, 13 Jun 2024 23:27:00 +0000
-Message-ID: <314696.c2166948234@nixpkgs.nixlore.dev>
-In-Reply-To: <314696@nixpkgs.nixlore.dev>
-References: <314696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srec: init at 0-unstable-2015-03-06
+Date: Fri, 14 Jun 2024 12:10:21 +0000
+Message-ID: <314652.rc1639727517@nixpkgs.nixlore.dev>
+In-Reply-To: <314652.patch.5991489f9702@nixpkgs.nixlore.dev>
+References: <314652@nixpkgs.nixlore.dev> <314652.patch.5991489f9702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314696#issuecomment-2166948234
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314652#discussion_r1639727517
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You could always post the PR in the nixpkgs review requests channel on matrix, the "PRs ready for review/merge" threads on discourse, just add random committers and people you think might be interested as reviewers, or ask people. Many maintainers and committers especially, are completely okay with and used to being added as reviewer on random PRs. Sometimes, people will tell you they're not available at the moment by removing their review request.
+> diff --git a/pkgs/by-name/sr/srec/package.nix b/pkgs/by-name/sr/srec/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-HnQ64CPOA7m4FkMIRI3bx8kySY6uUihVKlfKYqxufSc=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out/bin"
+> +    cp bin2srec "$out/bin"
+> +    cp srec2bin "$out/bin"
+> +  '';
 
-+1, these were my thoughts exactly. don't ever be afraid to reach out and let people know it's been a while :)
+```suggestion
+  installPhase = ''
+    runHook preInstall
+  
+    mkdir -p "$out/bin"
+    cp bin2srec "$out/bin"
+    cp srec2bin "$out/bin"
+    
+    runHook postInstall
+  '';
+```
+```suggestion
+  installPhase = ''
+    mkdir -p "$out/bin"
+    cp bin2srec "$out/bin"
+    cp srec2bin "$out/bin"
+  '';
+```

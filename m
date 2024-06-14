@@ -1,15 +1,15 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildDotnetModule: allow fetching nuget dependencies at compile time
-Date: Wed, 12 Jun 2024 16:39:19 +0000
-Message-ID: <314990.c2163478353@nixpkgs.nixlore.dev>
-In-Reply-To: <314990@nixpkgs.nixlore.dev>
-References: <314990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] rPackages, R: R 4.3.3 -> 4.4.1 and bump rPackages
+Date: Fri, 14 Jun 2024 04:28:37 +0000
+Message-ID: <315015.c2167188701@nixpkgs.nixlore.dev>
+In-Reply-To: <315015@nixpkgs.nixlore.dev>
+References: <315015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314990#issuecomment-2163478353
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315015#issuecomment-2167188701
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we wait for https://github.com/NuGet/Home/pull/13288 to be considered before implementing something like this?
+That's great sluthing, and good to know it isn't resolved with 3.12. I'll spend some time trying to get the ABI mode to work.

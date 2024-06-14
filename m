@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.1.12 -> 1.1.13
-Date: Fri, 14 Jun 2024 21:19:01 +0000
-Message-ID: <319704.merged.1718399941@nixpkgs.nixlore.dev>
-In-Reply-To: <319704@nixpkgs.nixlore.dev>
-References: <319704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] build-support/ocaml: deprecate minimumOCamlVersion
+Date: Fri, 14 Jun 2024 21:19:17 +0000
+Message-ID: <319907.r2119309342@nixpkgs.nixlore.dev>
+In-Reply-To: <319907@nixpkgs.nixlore.dev>
+References: <319907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319704
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#pullrequestreview-2119309342
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f18ae227cf961dc25c9bff300fc7139e0c74102.
+Approved.
+
+I agree that 17 packages is a small enough set for it to just get it done.
+
+I also saw some `useDune2`, should we fix them here or just concentrate on the minimumOCamlVersion change?
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

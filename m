@@ -1,26 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.inline-snapshot: init at 0.10.2, python311Packages.strawberry-graphql: 0.230.0 -> 0.235.0
-Date: Fri, 14 Jun 2024 21:10:29 +0000
-Message-ID: <319903.c2168767256@nixpkgs.nixlore.dev>
-In-Reply-To: <319903@nixpkgs.nixlore.dev>
-References: <319903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.16.3 -> 1.18.1
+Date: Fri, 14 Jun 2024 21:11:43 +0000
+Message-ID: <319880.c2168768645@nixpkgs.nixlore.dev>
+In-Reply-To: <319880@nixpkgs.nixlore.dev>
+References: <319880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319903#issuecomment-2168767256
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319880#issuecomment-2168768645
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`aarch64-linux` failures:
+```
+2/7 Test #4: onnxruntime_shared_lib_test .............***Failed    0.05 sec
+Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
+Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
+Error in cpuinfo: failed to parse both lists of possible and present processors
+Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
+Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
+Error in cpuinfo: failed to parse both lists of possible and present processors
+/build/source/include/onnxruntime/core/common/logging/logging.h:320 static const onnxruntime::logging::Logger& onnxruntime::logging::LoggingManager::DefaultLogger() Attempt to use DefaultLogger but none has been registered.
+3/7 Test #6: onnxruntime_customopregistration_test ...***Failed    0.07 sec
+Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
+Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
+Error in cpuinfo: failed to parse both lists of possible and present processors
+Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
+Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
+Error in cpuinfo: failed to parse both lists of possible and present processors
+/build/source/include/onnxruntime/core/common/logging/logging.h:320 static const onnxruntime::logging::Logger& onnxruntime::logging::LoggingManager::DefaultLogger() Attempt to use DefaultLogger but none has been registered.
+```
 
-  8 packages built:
-
-- python311Packages.inline-snapshot
-- python311Packages.inline-snapshot.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- python312Packages.inline-snapshot
-- python312Packages.inline-snapshot.dist
-- python312Packages.strawberry-graphql
-- python312Packages.strawberry-graphql.dist
+what in the world..?

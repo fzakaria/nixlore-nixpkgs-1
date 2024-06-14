@@ -1,61 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.aws-adfs: relax requests-kerberos
-Date: Fri, 14 Jun 2024 20:53:35 +0000
-Message-ID: <319904.patch.e9d6e68be97c@nixpkgs.nixlore.dev>
-In-Reply-To: <319904@nixpkgs.nixlore.dev>
-References: <319904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pex: 2.3.2 -> 2.4.0
+Date: Fri, 14 Jun 2024 20:53:41 +0000
+Message-ID: <319905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319904/commits/e9d6e68be97c438485732564026d670f215d49dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319905
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/aws-adfs/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Changelog: https://github.com/pantsbuild/pex/releases/tag/v2.4.0
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index 30198118f22b..cd81d99efac8 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -27,19 +27,22 @@ buildPythonPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "venth";
--    repo = pname;
-+    repo = "aws-adfs";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-ZzQ92VBa8CApd0WkfPrUZsEZICK2fhwmt45P2sx2mK0=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-     pythonRelaxDepsHook
-   ];
- 
--  pythonRelaxDeps = [ "configparser" ];
-+  pythonRelaxDeps = [
-+    "configparser"
-+    "requests-kerberos"
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     boto3
-     botocore
-     click
-@@ -64,10 +67,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Command line tool to ease AWS CLI authentication against ADFS";
--    mainProgram = "aws-adfs";
-     homepage = "https://github.com/venth/aws-adfs";
-     changelog = "https://github.com/venth/aws-adfs/releases/tag/v${version}";
-     license = licenses.psfl;
-     maintainers = with maintainers; [ bhipple ];
-+    mainProgram = "aws-adfs";
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319905
+base-commit: 03128c64ef6ad28e1f7d79dd97786ca21b7c1af3

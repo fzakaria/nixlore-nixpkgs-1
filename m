@@ -1,39 +1,51 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "peterablehmann" <peterablehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.tests.nix-pythonprefix-mypy: Avoid unnecessary rebuilds
-Date: Fri, 14 Jun 2024 20:27:37 +0000
-Message-ID: <319888.c2168717784@nixpkgs.nixlore.dev>
-In-Reply-To: <319888@nixpkgs.nixlore.dev>
-References: <319888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: add shell completions
+Date: Fri, 14 Jun 2024 20:33:27 +0000
+Message-ID: <319894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319888#issuecomment-2168717784
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319894
+X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a hack to print excluded files by default :P:
+## Description of changes
+Tailscale added support for Shell completion in v1.66.0 . [Changelog](https://github.com/tailscale/tailscale/releases/tag/v1.66.0)
+This change installs them using `installShellFiles`.
 
-```diff
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index bb327226731e..32bfcf21ecf6 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -123,6 +123,7 @@ let
-     isPath
-     pathExists
-     seq
-+    trace
-     typeOf
-     nixVersion
-     ;
-@@ -473,6 +474,8 @@ in {
-             - Set `fileset` to a file set that cannot contain files outside the `root` (${toString root}). This could change the files included in the result.''
-     else
-       seq sourceFilter
-+      trace "lib.fileset.toSource: These files are excluded:"
-+      seq (_printFileset (_difference (_singleton root) fileset))
-       cleanSourceWith {
-         name = "source";
-         src = root;
-```
+I'm not sure how to test if they work, but I have verified that corresponding files are now present in the derivation.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319894
+base-commit: a9c7f94f4d1847e5874125318b769ff64ab79ce6

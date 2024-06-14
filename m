@@ -1,17 +1,29 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minecraft-server: 1.20.6 -> 1.21, add udev to LD_LIBRARY_PATH
-Date: Fri, 14 Jun 2024 19:17:53 +0000
-Message-ID: <319794.r2119085986@nixpkgs.nixlore.dev>
-In-Reply-To: <319794@nixpkgs.nixlore.dev>
-References: <319794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reason.tests.hello: Prevent unnecessary rebuilds
+Date: Fri, 14 Jun 2024 19:18:12 +0000
+Message-ID: <319883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319794#pullrequestreview-2119085986
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319883
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
+E.g. from Nix file changes, see https://github.com/NixOS/nixpkgs/issues/301014
+
+## Things done
+- [x] Built `nix-build -A reason.tests.hello` on x86_64-linux
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319883
+base-commit: c80d01b53e8a0704b6bf4c371f0bd60f287931b4

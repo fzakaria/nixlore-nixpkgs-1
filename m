@@ -1,27 +1,22 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformsh: add updateScript
-Date: Fri, 14 Jun 2024 18:15:01 +0000
-Message-ID: <317185.rc1640191674@nixpkgs.nixlore.dev>
-In-Reply-To: <317185.rc1638811041@nixpkgs.nixlore.dev>
-References: <317185@nixpkgs.nixlore.dev> <317185.rc1638811041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fipy: disable on Python 3.12+ and skip checkPhase
+Date: Fri, 14 Jun 2024 20:40:44 +0000
+Message-ID: <317324.c2168733821@nixpkgs.nixlore.dev>
+In-Reply-To: <317324@nixpkgs.nixlore.dev>
+References: <317324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317185#discussion_r1640191674
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317324#issuecomment-2168733821
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/platformsh/update.sh b/pkgs/by-name/pl/platformsh/update.sh
-> @@ -0,0 +1,16 @@
-> [...]
-> +version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
-> +    curl -s https://api.github.com/repos/platformsh/cli/releases/latest | jq -e -r ".tag_name")
-> +old_version=$(nix-instantiate --eval -A platformsh.version | jq -e -r)
-> +
-> +if [[ $version == "$old_version" ]]; then
-> +    echo "New version same as old version, nothing to do." >&2
-> +    exit 0
-> +fi
+Looks good to me.
 
-Yes removed
+Result of `nixpkgs-review pr 317324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.fipy
+- python311Packages.fipy.dist

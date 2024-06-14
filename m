@@ -1,19 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mk-python-derivation: add pythonRelaxDepsHook
-Date: Fri, 14 Jun 2024 11:57:49 +0000
-Message-ID: <319573.r2118210710@nixpkgs.nixlore.dev>
-In-Reply-To: <319573@nixpkgs.nixlore.dev>
-References: <319573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] moonlight-qt: 5.0.1 -> 6.0.1, and other enhancements
+Date: Fri, 14 Jun 2024 11:58:30 +0000
+Message-ID: <319743.rc1639715437@nixpkgs.nixlore.dev>
+In-Reply-To: <319743.rc1639478743@nixpkgs.nixlore.dev>
+References: <319743@nixpkgs.nixlore.dev> <319743.rc1639478743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319573#pullrequestreview-2118210710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319743#discussion_r1639715437
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/moonlight-qt/package.nix b/pkgs/by-name/mo/moonlight-qt/package.nix
+> @@ -0,0 +1,112 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  fetchpatch,
+> +  darwin,
+> +  overrideSDK,
+> +  libsForQt5,
 
-LGTM
+I've tried qt6, but encounter the same problem as https://github.com/NixOS/nixpkgs/pull/252446/checks?check_run_id=18159712763
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It seems qmake look for the wrong path for qmlcachegen.

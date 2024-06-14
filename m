@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: 1.9.2 -> 1.9.3
-Date: Fri, 14 Jun 2024 17:26:18 +0000
-Message-ID: <319678.merged.1718385978@nixpkgs.nixlore.dev>
-In-Reply-To: <319678@nixpkgs.nixlore.dev>
-References: <319678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 5.1.5 -> 5.1.7
+Date: Fri, 14 Jun 2024 17:27:17 +0000
+Message-ID: <319723.c2168466329@nixpkgs.nixlore.dev>
+In-Reply-To: <319723@nixpkgs.nixlore.dev>
+References: <319723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319723#issuecomment-2168466329
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d849e8965f2601ebf4a09f5d95c724b919b38127.
+> > 5.1.7 just released: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.1.7
+> 
+> @NickCao PTAL
+
+diff is still on 5.1.6?

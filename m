@@ -1,19 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] application-title-bar: 0.6.2 -> 0.6.3
-Date: Fri, 14 Jun 2024 15:52:05 +0000
-Message-ID: <319811.r2118707320@nixpkgs.nixlore.dev>
-In-Reply-To: <319811@nixpkgs.nixlore.dev>
-References: <319811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.genie-partner-sdk: init at 1.0.3
+Date: Fri, 14 Jun 2024 15:54:07 +0000
+Message-ID: <319681.rc1640024896@nixpkgs.nixlore.dev>
+In-Reply-To: <319681.rc1639069980@nixpkgs.nixlore.dev>
+References: <319681@nixpkgs.nixlore.dev> <319681.rc1639069980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319811#pullrequestreview-2118707320
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319681#discussion_r1640024896
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/genie-partner-sdk/default.nix b/pkgs/development/python-modules/genie-partner-sdk/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "genie_partner_sdk" ];
+> +
+> +  meta = with lib; {
+> +    description = "An SDK to interact with the AladdinConnect (or OHD) partner API";
+> +    homepage = "https://github.com/Genie-Garage/aladdin-python-sdk";
+> +    license = licenses.unfreeRedistributable;
 
-Everything is looking good.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Opened: https://github.com/home-assistant/core/issues/119697

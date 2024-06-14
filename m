@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: 1.3.0 -> 1.4.0
-Date: Fri, 14 Jun 2024 21:21:45 +0000
-Message-ID: <319578.merged.1718400105@nixpkgs.nixlore.dev>
-In-Reply-To: <319578@nixpkgs.nixlore.dev>
-References: <319578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2: 1.5.0 -> 1.6.0
+Date: Fri, 14 Jun 2024 21:22:59 +0000
+Message-ID: <319571.merged.1718400179@nixpkgs.nixlore.dev>
+In-Reply-To: <319571@nixpkgs.nixlore.dev>
+References: <319571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319571
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90911cf6723a3fbfbf0191b121cb2c39b21f09e9.
+Merged into master as e7c21e17c3d453337611826abce9836a2ded8a4d.

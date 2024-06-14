@@ -1,17 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.AnyEventI3: 0.17 -> 0.19
-Date: Fri, 14 Jun 2024 13:50:43 +0000
-Message-ID: <319815.r2118449772@nixpkgs.nixlore.dev>
-In-Reply-To: <319815@nixpkgs.nixlore.dev>
-References: <319815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno: patch out giflib dependency, format
+Date: Fri, 14 Jun 2024 13:51:43 +0000
+Message-ID: <319759.c2168100396@nixpkgs.nixlore.dev>
+In-Reply-To: <319759@nixpkgs.nixlore.dev>
+References: <319759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319815#pullrequestreview-2118449772
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319759#issuecomment-2168100396
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Another place to potentially patch would be https://github.com/Automattic/node-canvas/blob/f934f226fc01b2ccb4554d0056718a24279ac087/binding.gyp#L24 (change to 'false'). The switch at the bottom of the `has_lib` file uses the same function for Cairo and giflib, the former of which we do want it to build against, so that's a consideration as well.

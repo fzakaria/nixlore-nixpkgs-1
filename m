@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.101.0 -> 0.102.0
-Date: Fri, 14 Jun 2024 07:21:32 +0000
-Message-ID: <317250.merged.1718349692@nixpkgs.nixlore.dev>
-In-Reply-To: <317250@nixpkgs.nixlore.dev>
-References: <317250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apitrace: 11.1 -> 12.0
+Date: Fri, 14 Jun 2024 07:21:42 +0000
+Message-ID: <317330.merged.1718349702@nixpkgs.nixlore.dev>
+In-Reply-To: <317330@nixpkgs.nixlore.dev>
+References: <317330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317330
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cb102cd304b02fcd7ee83c1fbd98d41e3c071db.
+Merged into master as eaf48429f139709404ecbf3ec2c6ead89f6ba1cb.

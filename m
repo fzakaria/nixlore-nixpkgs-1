@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.superqt: 0.6.6 -> 0.6.7
-Date: Fri, 14 Jun 2024 17:57:51 +0000
-Message-ID: <319864.patch.acf9c71d2ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <319864@nixpkgs.nixlore.dev>
-References: <319864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/amdgpu: init module
+Date: Fri, 14 Jun 2024 17:58:14 +0000
+Message-ID: <319865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319864/commits/acf9c71d2ea24d5270dd5284a29be93044827928
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/superqt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index a54f3df4a7f5..c2fbba840684 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.6.6";
-+  version = "0.6.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "pyapp-kit";
-     repo = "superqt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AJXX460sm0rrimizkiBIjYFRtWbscEjlwo5ZLcgjzcA=";
-+    hash = "sha256-/VR9Lc1x+7J/3zyo/eBFBvGkPXzpTfPpNAvNhSzWio8=";
-   };
- 
-   build-system = [
+As a follow up to #318175, add `hardware.amdgpu.*` options.
+
+This PR adds:
+
+1. `hardware.amdgpu.legacySupport.enable` option, which enables amdgpu driver for SI and CIK cards
+2. `hardware.amdgpu.initrd.enable` option, which loads `amdgpu` kernel module in initrd stage 1
+3. `hardware.amdgpu.rocm.enable` option, to enable rocm runtime driver support
+
+## Things done
+
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+CC: @pbsds @Mic92 @SuperSandro2000 @K900
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319865
+base-commit: 64eff64cea77d8718bcf5d95663d6a76c794dc27

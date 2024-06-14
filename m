@@ -1,27 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] av1an: init at 0.4.2
-Date: Wed, 12 Jun 2024 21:50:54 +0000
-Message-ID: <292948.rc1637146836@nixpkgs.nixlore.dev>
-In-Reply-To: <292948.rc1621296167@nixpkgs.nixlore.dev>
-References: <292948@nixpkgs.nixlore.dev> <292948.rc1621296167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypifw: stable_20231123 -> stable_20240124
+Date: Fri, 14 Jun 2024 00:25:47 +0000
+Message-ID: <292739.c2166997480@nixpkgs.nixlore.dev>
+In-Reply-To: <292739@nixpkgs.nixlore.dev>
+References: <292739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292948#discussion_r1637146836
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292739#issuecomment-2166997480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    #  package = av1an;
-> +    #  inherit (av1an-unwrapped) version;
-> +    #};
-> +
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  inherit (av1an-unwrapped) meta;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-this will break things like `meta.position`. please correct this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4087

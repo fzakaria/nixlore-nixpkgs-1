@@ -1,15 +1,30 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_tokyonight-gtk-theme_unstable-2023-05-31_?= =?utf-8?q?=E2=86=92_unstable-2024-06-12?=
-Date: Fri, 14 Jun 2024 14:10:13 +0000
-Message-ID: <319382.c2168134755@nixpkgs.nixlore.dev>
-In-Reply-To: <319382@nixpkgs.nixlore.dev>
-References: <319382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xss-lock: warn and exit if DISPLAY unset
+Date: Fri, 14 Jun 2024 14:16:58 +0000
+Message-ID: <319435.c2168147068@nixpkgs.nixlore.dev>
+In-Reply-To: <319435@nixpkgs.nixlore.dev>
+References: <319435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319382#issuecomment-2168134755
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319435#issuecomment-2168147068
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luftmensch-luftmensch can you give a look also to this? It is pretty similar to gruvbox theme.
+That is a good idea. It generally works but it may pull in services that don't rely on DISPLAY, like the one I wrote below (disable-middle-paste). Also basic.target which is easily filtered out.
+
+But how do we detect that DISPLAY was not exported to systemd from startx?
+
+Another option is to have a "startx-display-check" service that would be created and added whenever startx is enabled. It would fail and display the message. Then xss-lock and all the other services would be left as-is. The message in the startx-display-check can list all of the dependencies of graphical-session that may fail.
+
+```
+❯ systemctl --user list-dependencies graphical-session.target
+graphical-session.target
+○ ├─disable-middle-paste.service
+● ├─greenclip.service
+● ├─redshift.service
+● ├─xss-lock.service
+● └─basic.target
+●   ├─[...lots of services...]
+```

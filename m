@@ -1,32 +1,18 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wstunnel: 9.6.2 -> 9.7.0
-Date: Fri, 14 Jun 2024 22:42:45 +0000
-Message-ID: <319516.rc1640416033@nixpkgs.nixlore.dev>
-In-Reply-To: <319516.patch.4c7c3ceb124b@nixpkgs.nixlore.dev>
-References: <319516@nixpkgs.nixlore.dev> <319516.patch.4c7c3ceb124b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi-upnext: init at 1.1.9+matrix1
+Date: Fri, 14 Jun 2024 22:44:14 +0000
+Message-ID: <319239.c2168850266@nixpkgs.nixlore.dev>
+In-Reply-To: <319239@nixpkgs.nixlore.dev>
+References: <319239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319516#discussion_r1640416033
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239#issuecomment-2168850266
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ws/wstunnel/package.nix b/pkgs/by-name/ws/wstunnel/package.nix
-> @@ -3,30 +3,46 @@
-> [...]
-> +      exit 1
-> +    fi
-> +    runHook postInstallCheck
-> +  '';
-> +
->    meta = {
-> -    description = "Tunneling program over websocket protocol";
-> +    description = "Tunnel all your traffic over Websocket or HTTP2 - Bypass firewalls/DPI";
+> i think there is value in using the upstream curated addon as the PR currently stands i don't want to become an opinionated `kodi` source more than we need to be
 
-Since we're moving `meta` around anyway
-
-```suggestion
-    changelog = "https://github.com/erebe/wstunnel/releases/tag/v${version}";
-    description = "Tunnel all your traffic over Websocket or HTTP2 - Bypass firewalls/DPI";
-```
+Absolutely agree. I just think we had to consider other options (as long as it goes together with the intention of the PR author to add not a package, but some particular functionality it provides for him, and is, ideally, maintained by someone) because I guess we don't want to become a source of upstream, but nevertheless broken/unmaintained/outdated packages either 😀.
+Which we did indeed consider, thanks @sanzoghenzo @aanderse

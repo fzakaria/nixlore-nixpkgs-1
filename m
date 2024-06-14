@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okolors: init at 0.5.1
-Date: Sat, 08 Jun 2024 14:56:24 +0000
-Message-ID: <275222.merged.1717858584@nixpkgs.nixlore.dev>
-In-Reply-To: <275222@nixpkgs.nixlore.dev>
-References: <275222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] addOpenGLRunpath: deprecate
+Date: Fri, 14 Jun 2024 18:40:14 +0000
+Message-ID: <275241.c2168568477@nixpkgs.nixlore.dev>
+In-Reply-To: <275241@nixpkgs.nixlore.dev>
+References: <275241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275222
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241#issuecomment-2168568477
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2eb4be48705289791428c07aca8ff654c1422ba.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4089

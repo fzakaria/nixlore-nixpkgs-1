@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.azure-synapse-artifacts: 0.18.0 -> 0.19.0
-Date: Fri, 14 Jun 2024 09:39:10 +0000
-Message-ID: <319770.c2167649191@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2024 09:39:14 +0000
+Message-ID: <319770.c2167649292@nixpkgs.nixlore.dev>
 In-Reply-To: <319770@nixpkgs.nixlore.dev>
 References: <319770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319770#issuecomment-2167649191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319770#issuecomment-2167649292
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

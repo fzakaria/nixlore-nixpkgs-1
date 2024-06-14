@@ -1,17 +1,23 @@
-From: "sanzoghenzo" <sanzoghenzo@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi-upnext: init at 1.1.9+matrix1
-Date: Fri, 14 Jun 2024 20:27:20 +0000
-Message-ID: <319239.c2168717494@nixpkgs.nixlore.dev>
-In-Reply-To: <319239@nixpkgs.nixlore.dev>
-References: <319239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovim: take into account plugin dependencies
+Date: Fri, 14 Jun 2024 20:28:45 +0000
+Message-ID: <319325.rc1640325045@nixpkgs.nixlore.dev>
+In-Reply-To: <319325.rc1639201994@nixpkgs.nixlore.dev>
+References: <319325@nixpkgs.nixlore.dev> <319325.rc1639201994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239#issuecomment-2168717494
-X-GitHub-Login: sanzoghenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325#discussion_r1640325045
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i think there is value in using the upstream curated addon as the PR currently stands i don't want to become an opinionated `kodi` source more than we need to be
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -13,6 +13,9 @@
+>  neovim-unwrapped:
+>  
+>  let
+> +  # inherit interpreter from neovim
+> +  lua = neovim-unwrapped.lua;
 
-It's nice to hear, especially because I have other 6 plugins made in the same way ready for PRs :sweat_smile:
+Ah. Ok. Dont do this then XD

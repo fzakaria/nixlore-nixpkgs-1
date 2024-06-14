@@ -1,57 +1,54 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] moonlight-qt: 5.0.1 -> 6.0.1, and other enhancements
-Date: Fri, 14 Jun 2024 07:21:21 +0000
-Message-ID: <319743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] moonlight-qt: New upstream deps libplacebo and vulkan-headers
+Date: Fri, 14 Jun 2024 07:21:22 +0000
+Message-ID: <319743.patch.bc8e771f1d8b@nixpkgs.nixlore.dev>
+In-Reply-To: <319743@nixpkgs.nixlore.dev>
+References: <319743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319743/commits/bc8e771f1d8bde197449194f04218618d76f760b
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- 5.0.1 -> 6.0.0 https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.0.0
-- Use upstream patches to handle darwin prebuilts
-- New upstream deps libplacebo and vulkan-headers
-- Move to pkgs/by-name
-- Format using nixfmt-rfc-style and sort args
-- Add passthru.updateScript
-- 6.0.0 -> 6.0.1 https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.0.1
-
-Replace  https://github.com/NixOS/nixpkgs/pull/318940
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/moonlight-qt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319743
-base-commit: e2d8ee16d69bd7c223be8cb4a4beb7e7105d709e
+diff --git a/pkgs/applications/misc/moonlight-qt/default.nix b/pkgs/applications/misc/moonlight-qt/default.nix
+index 47a594995609..43e0af9b4f07 100644
+--- a/pkgs/applications/misc/moonlight-qt/default.nix
++++ b/pkgs/applications/misc/moonlight-qt/default.nix
+@@ -5,6 +5,7 @@
+ , wrapQtAppsHook
+ , pkg-config
+ , qmake
++, vulkan-headers
+ , qtquickcontrols2
+ , SDL2
+ , SDL2_ttf
+@@ -16,6 +17,7 @@
+ , openssl
+ , libopus
+ , ffmpeg
++, libplacebo
+ , wayland
+ , darwin
+ }:
+@@ -54,6 +56,7 @@ stdenv.mkDerivation rec {
+     wrapQtAppsHook
+     pkg-config
+     qmake
++    vulkan-headers
+   ];
+ 
+   buildInputs = [
+@@ -63,6 +66,7 @@ stdenv.mkDerivation rec {
+     openssl
+     libopus
+     ffmpeg
++    libplacebo
+   ] ++ lib.optionals stdenv.isLinux [
+     libva
+     libvdpau

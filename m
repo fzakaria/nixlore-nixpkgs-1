@@ -1,29 +1,29 @@
 From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] python3Packages.connexion: remove elohmeier as maintainer
-Date: Fri, 14 Jun 2024 07:23:58 +0000
-Message-ID: <319746.patch.5c30a93216d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] python3Packages.django-sesame: remove elohmeier as maintainer
+Date: Fri, 14 Jun 2024 07:23:59 +0000
+Message-ID: <319746.patch.27ea101c3723@nixpkgs.nixlore.dev>
 In-Reply-To: <319746@nixpkgs.nixlore.dev>
 References: <319746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319746/commits/5c30a93216d8ba5875bbdf90b19fa3ec66f99105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319746/commits/27ea101c372308193eacd9f8b0cbc79db3fbb802
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/connexion/default.nix | 1 -
+ pkgs/development/python-modules/django-sesame/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-index f48debb7582e..6c8373b3fad2 100644
---- a/pkgs/development/python-modules/connexion/default.nix
-+++ b/pkgs/development/python-modules/connexion/default.nix
-@@ -95,6 +95,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/spec-first/connexion";
-     changelog = "https://github.com/spec-first/connexion/releases/tag/${version}";
-     license = licenses.asl20;
+diff --git a/pkgs/development/python-modules/django-sesame/default.nix b/pkgs/development/python-modules/django-sesame/default.nix
+index 71ee75a9f6b9..5aad0ccdc321 100644
+--- a/pkgs/development/python-modules/django-sesame/default.nix
++++ b/pkgs/development/python-modules/django-sesame/default.nix
+@@ -45,6 +45,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/aaugustin/django-sesame";
+     changelog = "https://github.com/aaugustin/django-sesame/blob/${version}/docs/changelog.rst";
+     license = licenses.bsd3;
 -    maintainers = with maintainers; [ elohmeier ];
    };
  }

@@ -1,41 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.requests-kerberos: 0.14.0 -> 0.15.0
-Date: Fri, 14 Jun 2024 20:53:34 +0000
-Message-ID: <319904.patch.17f4944c5933@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aws-adfs: relax requests-kerberos
+Date: Fri, 14 Jun 2024 20:53:35 +0000
+Message-ID: <319904.patch.e9d6e68be97c@nixpkgs.nixlore.dev>
 In-Reply-To: <319904@nixpkgs.nixlore.dev>
 References: <319904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319904/commits/17f4944c59331227b2d1cd7386bf24fb121010f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319904/commits/e9d6e68be97c438485732564026d670f215d49dc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/requests/requests-kerberos/compare/v0.14.0...v0.15.0
 ---
- pkgs/development/python-modules/requests-kerberos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/aws-adfs/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
-index a6207d93ad32..c231233a4f29 100644
---- a/pkgs/development/python-modules/requests-kerberos/default.nix
-+++ b/pkgs/development/python-modules/requests-kerberos/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+index 30198118f22b..cd81d99efac8 100644
+--- a/pkgs/development/python-modules/aws-adfs/default.nix
++++ b/pkgs/development/python-modules/aws-adfs/default.nix
+@@ -27,19 +27,22 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "requests-kerberos";
--  version = "0.14.0";
-+  version = "0.15.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "requests";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Y9dTzFCgVmSnbnTE0kEfjpEkXDEA+uOqFHLkSC27YGg=";
-+    hash = "sha256-s1Q3zqKPSuTkiFExr+axai9Eta1xjw/cip8xzfDGR88=";
+   src = fetchFromGitHub {
+     owner = "venth";
+-    repo = pname;
++    repo = "aws-adfs";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-ZzQ92VBa8CApd0WkfPrUZsEZICK2fhwmt45P2sx2mK0=";
    };
  
-   propagatedBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+     pythonRelaxDepsHook
+   ];
+ 
+-  pythonRelaxDeps = [ "configparser" ];
++  pythonRelaxDeps = [
++    "configparser"
++    "requests-kerberos"
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     boto3
+     botocore
+     click
+@@ -64,10 +67,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Command line tool to ease AWS CLI authentication against ADFS";
+-    mainProgram = "aws-adfs";
+     homepage = "https://github.com/venth/aws-adfs";
+     changelog = "https://github.com/venth/aws-adfs/releases/tag/v${version}";
+     license = licenses.psfl;
+     maintainers = with maintainers; [ bhipple ];
++    mainProgram = "aws-adfs";
+   };
+ }

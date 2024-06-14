@@ -1,17 +1,26 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-06-03 -> 2024-06-11
-Date: Fri, 14 Jun 2024 19:18:26 +0000
-Message-ID: <319386.r2119086664@nixpkgs.nixlore.dev>
-In-Reply-To: <319386@nixpkgs.nixlore.dev>
-References: <319386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspellDicts.*: add licensing information ; aspellDicts.en-science: point sources and homepage to archive.org
+Date: Fri, 14 Jun 2024 19:28:16 +0000
+Message-ID: <319302.rc1640254050@nixpkgs.nixlore.dev>
+In-Reply-To: <319302.rc1636793862@nixpkgs.nixlore.dev>
+References: <319302@nixpkgs.nixlore.dev> <319302.rc1636793862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319386#pullrequestreview-2119086664
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319302#discussion_r1640254050
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
+> @@ -713,6 +788,12 @@ in rec {
+>      fullName = "Polish";
+>      filename = "aspell6";
+>      sha256 = "0kap4kh6bqbb22ypja1m5z3krc06vv4n0hakiiqmv20anzy42xq1";
+> +    meta.license = with lib.licenses; [
+> +      gpl2Only
+> +      lgpl21Only
+> +      mpl11
+> +      cc-by-10 # not exactly but close enough
 
-Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
+Sorry, miss read the license, did not even realize CC-SA-1.0 should be added to lib/license.nix file.

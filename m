@@ -1,21 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: patch out giflib dependency, format
-Date: Fri, 14 Jun 2024 13:00:59 +0000
-Message-ID: <319759.r2118334260@nixpkgs.nixlore.dev>
-In-Reply-To: <319759@nixpkgs.nixlore.dev>
-References: <319759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mk-python-derivation: add pythonRelaxDepsHook
+Date: Fri, 14 Jun 2024 13:03:17 +0000
+Message-ID: <319573.r2118338985@nixpkgs.nixlore.dev>
+In-Reply-To: <319573@nixpkgs.nixlore.dev>
+References: <319573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319759#pullrequestreview-2118334260
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319573#pullrequestreview-2118338985
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-giflib is actually an optional dependency of canvas and it’s one that Bruno does not use. This fails only on Darwin machines that happen to have giflib installed via Homebrew (at least that’s the situation I’ve seen before). 
-
-In my opinion, this is an upstream issue with how canvas determines whether or not to compile with giflib; it hard codes a home brew lookup into its setup script but then expects that lib to be in the path when building. 
-
-Here’s the full context the last time we looked at the issue: https://github.com/NixOS/nixpkgs/issues/296681
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

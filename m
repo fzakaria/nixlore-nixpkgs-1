@@ -1,21 +1,38 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hashcat with CUDA is broken
-Date: Fri, 14 Jun 2024 07:30:10 +0000
-Message-ID: <310234.c2167409894@nixpkgs.nixlore.dev>
-In-Reply-To: <310234@nixpkgs.nixlore.dev>
-References: <310234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: add udev to LD_LIBRARY_PATH
+Date: Fri, 14 Jun 2024 08:40:21 +0000
+Message-ID: <310244.r2117836692@nixpkgs.nixlore.dev>
+In-Reply-To: <310244@nixpkgs.nixlore.dev>
+References: <310244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310234#issuecomment-2167409894
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310244#pullrequestreview-2117836692
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for a good report!
+Approved.
 
-From the definition of `addOpenGLRunpath`, I think the current hashcat package _should_ have worked as is, but I am not really sure if it's a bug or if I got something wrong.
-It looks like at least some other applications run`addOpenGLRunpath` on the shared libraries: https://github.com/NixOS/nixpkgs/blob/47b604b07d1e8146d5398b42d3306fdebd343986/pkgs/development/python-modules/tensorflow/default.nix#L565-L569 We only run it on the one executable, but our hashcat libraries in `$out/share` don't seem to reference libcuda directly(?).
+Server starts correctly 👍
 
-Alternatively, some programs, like https://github.com/NixOS/nixpkgs/blob/e5a9c059efe2fae982ffdd555d9b7ae677fde76f/nixos/modules/services/misc/plex.nix#L179 just put opengl-drivers in the LD_LIBRARY_PATH like we did in the comments above. Maybe it would be okay to simply make change you tested permanent?
-I don't think I see a problem with "hard coding" `/run/opengl-driver/lib` like this.
+Result of `nixpkgs-review pr 310244` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- papermc (papermcServers.papermc ,papermcServers.papermc-1_20_6)
+- papermcServers.papermc-1_18
+- papermcServers.papermc-1_18_1
+- papermcServers.papermc-1_18_2
+- papermcServers.papermc-1_19
+- papermcServers.papermc-1_19_1
+- papermcServers.papermc-1_19_2
+- papermcServers.papermc-1_19_3
+- papermcServers.papermc-1_19_4
+- papermcServers.papermc-1_20
+- papermcServers.papermc-1_20_1
+- papermcServers.papermc-1_20_2
+- papermcServers.papermc-1_20_4
+- papermcServers.papermc-1_20_5
+
+Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>

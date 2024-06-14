@@ -1,35 +1,54 @@
 From: "Fede Barcelona" <fede_rico_94@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tembleking
-Date: Fri, 14 Jun 2024 20:23:50 +0000
-Message-ID: <319892.patch.1105318a36e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gorm-gentool: init at 0.0.1
+Date: Fri, 14 Jun 2024 20:23:51 +0000
+Message-ID: <319892.patch.3f85fcc22031@nixpkgs.nixlore.dev>
 In-Reply-To: <319892@nixpkgs.nixlore.dev>
 References: <319892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319892/commits/1105318a36e0b9bba825346baef45c27be23669f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319892/commits/3f85fcc220311c045c6c04754155e2a97248a36a
 X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/go/gorm-gentool/package.nix | 29 ++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/go/gorm-gentool/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 897b3b6d93a0..08d215ed88b8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20462,6 +20462,12 @@
-     githubId = 1755789;
-     name = "Robert Irelan";
-   };
-+  tembleking = {
-+    name = "Fede Barcelona";
-+    email = "fede_rico_94@hotmail.com";
-+    github = "tembleking";
-+    githubId = 2988780;
+diff --git a/pkgs/by-name/go/gorm-gentool/package.nix b/pkgs/by-name/go/gorm-gentool/package.nix
+new file mode 100644
+index 000000000000..b4982427c900
+--- /dev/null
++++ b/pkgs/by-name/go/gorm-gentool/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "gorm-gentool";
++  version = "0.0.1";
++
++  src = fetchFromGitHub {
++    owner = "go-gorm";
++    repo = "gen";
++    rev = "tools/gentool/v${version}";
++    hash = "sha256-JOecNYEIL8vbc7znkKbaSrTkGyAva3ZzKzxducDtTx0=";
 +  };
-   tengkuizdihar = {
-     name = "Tengku Izdihar";
-     email = "tengkuizdihar@gmail.com";
++
++  modRoot = "tools/gentool";
++
++  proxyVendor = true;
++  vendorHash = "sha256-8xUJcsZuZ1KpFDM1AMTRggl7A7C/YaXYDzRKNFKE+ww=";
++
++  meta = with lib; {
++    homepage = "https://github.com/go-gorm/gen";
++    description = "Gen: Friendly & Safer GORM powered by Code Generation";
++    license = licenses.mit;
++    mainProgram = "gentool";
++    maintainers = with maintainers; [tembleking];
++  };
++}

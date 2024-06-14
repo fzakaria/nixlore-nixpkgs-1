@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sfwbar 1.0_beta13 -> 1.0_beta14
-Date: Fri, 14 Jun 2024 21:58:52 +0000
-Message-ID: <319293.rc1640387737@nixpkgs.nixlore.dev>
-In-Reply-To: <319293.rc1640381942@nixpkgs.nixlore.dev>
-References: <319293@nixpkgs.nixlore.dev> <319293.rc1640381942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime-music: 0.12.0 -> 0.12.0-unstable-2024-01-06
+Date: Fri, 14 Jun 2024 21:59:41 +0000
+Message-ID: <319297.r2119408558@nixpkgs.nixlore.dev>
+In-Reply-To: <319297@nixpkgs.nixlore.dev>
+References: <319297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319293#discussion_r1640387737
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319297#pullrequestreview-2119408558
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sf/sfwbar/package.nix b/pkgs/by-name/sf/sfwbar/package.nix
-> @@ -1,28 +1,31 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "LBCrion";
-> -    repo = pname;
-> +    repo = "sfwbar";
->      rev = "v${version}";
-> -    hash = "sha256-7oiuTEqdXDReKdakJX6+HRaSi1XovM+MkHFkaFZtq64=";
-> +    hash = "sha256-4brP1SXaWq/L0D87rvlrWhLU1oFPSwNNxBSzRr4jsTM=";
+Approved.
 
-I assume that's because you have `version = "1.0_beta13";` instead of `version = "1.0_beta14";`...
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

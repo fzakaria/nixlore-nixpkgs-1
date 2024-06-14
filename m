@@ -1,15 +1,19 @@
-From: "teidesu" <teidesu@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nekoray: macos support
-Date: Fri, 14 Jun 2024 22:54:15 +0000
-Message-ID: <319825.c2168856106@nixpkgs.nixlore.dev>
-In-Reply-To: <319825@nixpkgs.nixlore.dev>
-References: <319825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] fastly: 10.12.1 -> 10.12.2
+Date: Fri, 14 Jun 2024 22:55:54 +0000
+Message-ID: <319897.c2168857013@nixpkgs.nixlore.dev>
+In-Reply-To: <319897@nixpkgs.nixlore.dev>
+References: <319897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319825#issuecomment-2168856106
-X-GitHub-Login: teidesu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319897#issuecomment-2168857013
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64-darwin build seems to be borked? would be cool if someone tested, i'd then mark it as broken (i don't have an intel mac to test locally nor fix)
+Result of `nixpkgs-review pr 319897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fastly

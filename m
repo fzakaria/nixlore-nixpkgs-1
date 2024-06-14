@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AlexandreDecan" <AlexandreDecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-monitor-ingestion: 1.0.3 -> 1.0.4
-Date: Fri, 14 Jun 2024 09:37:19 +0000
-Message-ID: <319768.c2167645933@nixpkgs.nixlore.dev>
-In-Reply-To: <319768@nixpkgs.nixlore.dev>
-References: <319768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adgap: init at unstable-2024-06-01
+Date: Fri, 14 Jun 2024 09:37:52 +0000
+Message-ID: <319739.c2167646997@nixpkgs.nixlore.dev>
+In-Reply-To: <319739@nixpkgs.nixlore.dev>
+References: <319739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319768#issuecomment-2167645933
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319739#issuecomment-2167646997
+X-GitHub-Login: AlexandreDecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-
-  6 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.azure-monitor-ingestion
-- python311Packages.azure-monitor-ingestion.dist
-- python312Packages.azure-monitor-ingestion
-- python312Packages.azure-monitor-ingestion.dist
+Hello Pol. Do we really need to have gap (that is no longer maintained and has a very specific and limited target audience) on Nix?

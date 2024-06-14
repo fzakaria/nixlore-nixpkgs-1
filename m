@@ -1,15 +1,18 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thehabbos007" <thehabbos007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdePackages.qt6gtk2: 0.2 -> 0.2-unstable-2024-05-06
-Date: Fri, 14 Jun 2024 09:28:56 +0000
-Message-ID: <319296.merged.1718357336@nixpkgs.nixlore.dev>
-In-Reply-To: <319296@nixpkgs.nixlore.dev>
-References: <319296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustCrate: add support for compiling to wasm32-unknown-unknown
+Date: Fri, 14 Jun 2024 09:53:37 +0000
+Message-ID: <319153.c2167674458@nixpkgs.nixlore.dev>
+In-Reply-To: <319153@nixpkgs.nixlore.dev>
+References: <319153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319296
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319153#issuecomment-2167674458
+X-GitHub-Login: thehabbos007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbd99ab09a39773646ecd5cd313e7d7f19bf268e.
+Just chiming in to say I've also been looking at cross compilation improvements. It's nice to see there is more people working on this/needing this. We have applied the following changes locally for cross compilation with crate2nix
+
+https://github.com/NixOS/nixpkgs/pull/317755
+https://github.com/NixOS/nixpkgs/pull/319782

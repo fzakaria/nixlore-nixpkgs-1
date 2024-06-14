@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytelegrambotapi: 4.18.0 -> 4.19.0
-Date: Fri, 14 Jun 2024 21:00:23 +0000
-Message-ID: <319902.c2168756404@nixpkgs.nixlore.dev>
-In-Reply-To: <319902@nixpkgs.nixlore.dev>
-References: <319902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.bash-language-server: remove attribute
+Date: Fri, 14 Jun 2024 21:01:26 +0000
+Message-ID: <319882.r2119286291@nixpkgs.nixlore.dev>
+In-Reply-To: <319882@nixpkgs.nixlore.dev>
+References: <319882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319902#issuecomment-2168756404
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319882#pullrequestreview-2119286291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM, thank you !
 
-- python311Packages.pytelegrambotapi
-- python311Packages.pytelegrambotapi.dist
-- python312Packages.pytelegrambotapi
-- python312Packages.pytelegrambotapi.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] sway-contrib.grimshot: 0-unstable-2024-01-20 -> 0-unstable-2024-03-19
-Date: Thu, 13 Jun 2024 18:18:09 +0000
-Message-ID: <317541.merged.1718302689@nixpkgs.nixlore.dev>
-In-Reply-To: <317541@nixpkgs.nixlore.dev>
-References: <317541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt-rfc-style: 2024-03-01 -> 2024-05-28
+Date: Fri, 14 Jun 2024 19:55:56 +0000
+Message-ID: <317552.c2168670673@nixpkgs.nixlore.dev>
+In-Reply-To: <317552@nixpkgs.nixlore.dev>
+References: <317552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317541
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317552#issuecomment-2168670673
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b1496a2c6b264b6334207ac60f45fd8dbb36ddcf.
+Never mind, the Nixpkgs version is pinned: https://github.com/NixOS/nixpkgs/blob/1826895dfc9976b61b20631b7f61cfc6430def40/.github/workflows/check-nix-format.yml#L26-L28 :)

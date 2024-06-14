@@ -1,105 +1,37 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] megatools: refactor
-Date: Fri, 14 Jun 2024 18:01:15 +0000
-Message-ID: <319867.patch.b64394b4fd2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] megatools: 1.11.0 -> 1.11.1
+Date: Fri, 14 Jun 2024 18:01:16 +0000
+Message-ID: <319867.patch.1201062e52f2@nixpkgs.nixlore.dev>
 In-Reply-To: <319867@nixpkgs.nixlore.dev>
 References: <319867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319867/commits/b64394b4fd2bc9877ca27617ac312998635ec6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319867/commits/1201062e52f2839a2a1846525db79edbc37a6919
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- get rid of nested with
-- split outputs
-- remove viric from maintainers
 ---
- pkgs/by-name/me/megatools/package.nix | 52 +++++++++++++++------------
- 1 file changed, 30 insertions(+), 22 deletions(-)
+ pkgs/by-name/me/megatools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/me/megatools/package.nix b/pkgs/by-name/me/megatools/package.nix
-index 2fbd7e88466b..1661b84a15e2 100644
+index 1661b84a15e2..271f71f34837 100644
 --- a/pkgs/by-name/me/megatools/package.nix
 +++ b/pkgs/by-name/me/megatools/package.nix
-@@ -1,32 +1,35 @@
--{ lib
--, stdenv
--, fetchgit
--, asciidoc
--, docbook_xml_dtd_45
--, docbook2x
--, libxml2
--, meson
--, ninja
--, pkg-config
--, curl
--, glib
--, fuse
-+{
-+  lib,
-+  asciidoc,
-+  curl,
-+  docbook2x,
-+  docbook_xml_dtd_45,
-+  fetchgit,
-+  fuse,
-+  glib,
-+  libxml2,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  stdenv,
- }:
+@@ -16,12 +16,12 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "megatools";
-   version = "1.11.0";
+-  version = "1.11.0";
++  version = "1.11.1";
  
    src = fetchgit {
      url = "https://megous.com/git/megatools";
--    rev = version;
--    sha256 = "sha256-Q9hMJBQBenufubbmeAw8Q8w+Oo+UcZLWathKNDwTv3s=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-Q9hMJBQBenufubbmeAw8Q8w+Oo+UcZLWathKNDwTv3s=";
+     rev = finalAttrs.version;
+-    hash = "sha256-Q9hMJBQBenufubbmeAw8Q8w+Oo+UcZLWathKNDwTv3s=";
++    hash = "sha256-AdvQqaRTsKTqdfNfFiWtA9mIPVGuui+Ru9TUARVG0+Q=";
    };
  
-+  outputs = [ "out" "doc" "man" ];
-+
-   nativeBuildInputs = [
-     asciidoc
--    docbook_xml_dtd_45
-     docbook2x
-+    docbook_xml_dtd_45
-     libxml2
-     meson
-     ninja
-@@ -36,16 +39,21 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     curl
-     glib
--  ] ++ lib.optionals stdenv.isLinux [ fuse ];
-+  ] ++ lib.optionals stdenv.isLinux [
-+    fuse
-+  ];
- 
-   enableParallelBuilding = true;
-+
-   strictDeps = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Command line client for Mega.co.nz";
-     homepage = "https://megatools.megous.com/";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ viric AndersonTorres ];
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "megatools";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.unix;
-   };
- }
-+)
+   outputs = [ "out" "doc" "man" ];

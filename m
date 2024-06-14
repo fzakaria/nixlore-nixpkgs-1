@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] BuildRustCrate: proc macros must be built for build's platform
-Date: Fri, 14 Jun 2024 12:19:15 +0000
-Message-ID: <317755.c2167904233@nixpkgs.nixlore.dev>
-In-Reply-To: <317755@nixpkgs.nixlore.dev>
-References: <317755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfind: init at 0.4.0
+Date: Fri, 14 Jun 2024 13:24:33 +0000
+Message-ID: <317742.r2118391543@nixpkgs.nixlore.dev>
+In-Reply-To: <317742@nixpkgs.nixlore.dev>
+References: <317742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317755#issuecomment-2167904233
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317742#pullrequestreview-2118391543
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still actionable? IIRC that's been recently changed.
+Changes requested.
+
+Please pass your file through `nixfmt-rfc-style`.

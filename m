@@ -1,15 +1,18 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-kalender: change package homepage and source
-Date: Fri, 14 Jun 2024 07:05:05 +0000
-Message-ID: <319646.merged.1718348705@nixpkgs.nixlore.dev>
-In-Reply-To: <319646@nixpkgs.nixlore.dev>
-References: <319646@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: build from source
+Date: Fri, 14 Jun 2024 07:08:27 +0000
+Message-ID: <319579.c2167375560@nixpkgs.nixlore.dev>
+In-Reply-To: <319579@nixpkgs.nixlore.dev>
+References: <319579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319646
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319579#issuecomment-2167375560
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24929b49292c64b4470f5c3b7a2f6ab47bb3401f.
+Around a month ago I helped someone on Discourse that was trying to package the app from source:
+https://discourse.nixos.org/t/issue-with-yarn-fetchyarndeps/44889
+
+Though, I think they got stuck, since one of the node modules was having issues with prebuilt binaries. I'll try to take a look myself, but I can't promise anything.

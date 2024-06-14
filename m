@@ -1,24 +1,22 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 0.18.0 -> 0.22.0
-Date: Fri, 14 Jun 2024 18:56:58 +0000
-Message-ID: <319876.c2168589542@nixpkgs.nixlore.dev>
-In-Reply-To: <319876@nixpkgs.nixlore.dev>
-References: <319876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/teams: update python team members
+Date: Fri, 14 Jun 2024 18:57:09 +0000
+Message-ID: <319872.rc1640229044@nixpkgs.nixlore.dev>
+In-Reply-To: <319872.rc1640226562@nixpkgs.nixlore.dev>
+References: <319872@nixpkgs.nixlore.dev> <319872.rc1640226562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319876#issuecomment-2168589542
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319872#discussion_r1640229044
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319876` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -857,8 +857,7 @@ with lib.maintainers; {
+>    python = {
+>      members = [
+>        hexa
+> -      jonringer
 
-  6 packages built:
-
-- gotools
-- jobber
-- mgmt
-- vimPlugins.YouCompleteMe
-- vimPlugins.vim-go
-- ycmd
+Was hard to judge, given that you were also away for 2 years before that.

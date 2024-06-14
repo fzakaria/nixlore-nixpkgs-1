@@ -1,53 +1,65 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gamescope: don't patch out `force_fallback_for`
-Date: Fri, 14 Jun 2024 08:05:56 +0000
-Message-ID: <319766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gamescope: don't patch out `force_fallback_for`
+Date: Fri, 14 Jun 2024 08:05:57 +0000
+Message-ID: <319766.patch.6c3fcb92e5fc@nixpkgs.nixlore.dev>
+In-Reply-To: <319766@nixpkgs.nixlore.dev>
+References: <319766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319766/commits/6c3fcb92e5fccc1e3bf2e1a04b5161a0454e11b8
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Context: https://idtech.space/notice/AitoTGN3crS8Y9ZHlY
-
-We seem to have already been using upstream's submodule for `wlroots` and `vkroots`, so this only replaces our own `libliftoff` with theirs. If any dependencies are added or removed from this default definition in the future, we should remove or add back our versions of dependencies accordingly
-
-This will also not work in future versions as of https://github.com/ValveSoftware/gamescope/commit/7741cd587fa2274989f3307a3c6f23ab08e98460
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ga/gamescope/package.nix         | 5 -----
+ pkgs/by-name/ga/gamescope/use-pkgconfig.patch | 9 ---------
+ 2 files changed, 14 deletions(-)
+ delete mode 100644 pkgs/by-name/ga/gamescope/use-pkgconfig.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319766
-base-commit: 53282729bcb6b36a58e51320a5e5114a797b658e
+diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
+index d1c62b560961..4a07becaedc0 100644
+--- a/pkgs/by-name/ga/gamescope/package.nix
++++ b/pkgs/by-name/ga/gamescope/package.nix
+@@ -24,7 +24,6 @@
+ , openvr
+ , stb
+ , wlroots
+-, libliftoff
+ , libdecor
+ , libdisplay-info
+ , lib
+@@ -55,9 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
+-    # Unvendor dependencies
+-    ./use-pkgconfig.patch
+-
+     # Make it look for shaders in the right place
+     ./shaders-path.patch
+   ];
+@@ -116,7 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libavif
+     libdrm
+     libei
+-    libliftoff
+     SDL2
+     libdecor
+     libinput
+diff --git a/pkgs/by-name/ga/gamescope/use-pkgconfig.patch b/pkgs/by-name/ga/gamescope/use-pkgconfig.patch
+deleted file mode 100644
+index 2b4de54ae54d..000000000000
+--- a/pkgs/by-name/ga/gamescope/use-pkgconfig.patch
++++ /dev/null
+@@ -1,9 +0,0 @@
+---- a/meson.build
+-+++ b/meson.build
+-@@ -6,7 +6,6 @@ project(
+-   default_options: [
+-     'cpp_std=c++20',
+-     'warning_level=2',
+--    'force_fallback_for=wlroots,libliftoff,vkroots',
+-   ],
+- )

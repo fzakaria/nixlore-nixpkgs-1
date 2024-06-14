@@ -1,21 +1,23 @@
-From: "Garulf" <Garulf@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Sunshine won't work with Cuda
-Date: Fri, 14 Jun 2024 01:00:10 +0000
-Message-ID: <305891.c2167026529@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2024 04:15:30 +0000
+Message-ID: <305891.c2167178471@nixpkgs.nixlore.dev>
 In-Reply-To: <305891@nixpkgs.nixlore.dev>
 References: <305891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305891#issuecomment-2167026529
-X-GitHub-Login: Garulf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305891#issuecomment-2167178471
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suddenly started working after forcing the capture method?
+> Is this `'` following "stdenv" a typo on unstable?
 
-![image](https://github.com/NixOS/nixpkgs/assets/535299/0a51a062-a3a8-4759-aebb-b22a252c39c1)
+No, that's normal. It's a convention called prime notation.
 
-![image](https://github.com/NixOS/nixpkgs/assets/535299/24d55b03-57b5-4606-9d51-b43b62f0cfef)
 
-Haven't fully tested yet.
+
+> Suddenly started working after forcing the capture method?
+
+That does not work for me sadly.

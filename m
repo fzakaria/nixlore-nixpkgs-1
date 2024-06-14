@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "spearman" <spearman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Fri, 14 Jun 2024 18:23:39 +0000
-Message-ID: <312900.rc1640199529@nixpkgs.nixlore.dev>
-In-Reply-To: <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev> <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 125.0.3 does not change cursor when hovering hyperlinks
+Date: Fri, 14 Jun 2024 18:23:43 +0000
+Message-ID: <312986.c2168546168@nixpkgs.nixlore.dev>
+In-Reply-To: <312986@nixpkgs.nixlore.dev>
+References: <312986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1640199529
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312986#issuecomment-2168546168
+X-GitHub-Login: spearman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        --replace-quiet '/usr/lib/' "$out/lib/" \
-> +        --replace-quiet '/usr/share/' "$out/share/"
-> +    done < <(grep --files-with-matches --null --recursive '/usr/' .)
-> +  '';
-> +
-> +  preFixup = ''
-> +    wrapProgram $out/bin/IMSProg_database_update \
-> +      --suffix PATH : "${lib.makeBinPath [ gnome.zenity wget ]}"
-
-```suggestion
-      --prefix PATH : "${lib.makeBinPath [ gnome.zenity wget ]}"
-```
+From the Firefox bug tracker: setting `widget.gtk.legacy-cursors.enabled` to `true` in `about:config` in Firefox fixed it for me

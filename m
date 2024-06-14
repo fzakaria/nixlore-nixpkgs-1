@@ -1,17 +1,19 @@
-From: "AlexandreDecan" <AlexandreDecan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adgap: init at unstable-2024-06-01
-Date: Fri, 14 Jun 2024 11:56:55 +0000
-Message-ID: <319739.c2167866059@nixpkgs.nixlore.dev>
-In-Reply-To: <319739@nixpkgs.nixlore.dev>
-References: <319739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mk-python-derivation: add pythonRelaxDepsHook
+Date: Fri, 14 Jun 2024 11:57:49 +0000
+Message-ID: <319573.r2118210710@nixpkgs.nixlore.dev>
+In-Reply-To: <319573@nixpkgs.nixlore.dev>
+References: <319573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319739#issuecomment-2167866059
-X-GitHub-Login: AlexandreDecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319573#pullrequestreview-2118210710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't change my mind about maintaining GAP :-) The tool has little practical utility apart from being use by researchers to detect potential contributor abandons. 
+Approved.
 
-Considering your "request", GAP does not aim to quantify the activities, etc. Its main purpose is to provide some probabilities, based on recent *commit* activity, that a contributor will be active again. If you really want to quantify the activities, find most active users, etc. then simply counting activities will be enough.
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

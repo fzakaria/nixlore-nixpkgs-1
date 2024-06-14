@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.boto3-stubs: 1.34.124 -> 1.34.125, python312Packages.botocore-stubs: 1.34.124 -> 1.34.125
-Date: Fri, 14 Jun 2024 20:30:15 +0000
-Message-ID: <319484.c2168721943@nixpkgs.nixlore.dev>
-In-Reply-To: <319484@nixpkgs.nixlore.dev>
-References: <319484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorgrind: init at 0-unstable-2016-07-05
+Date: Fri, 14 Jun 2024 20:32:10 +0000
+Message-ID: <319261.merged.1718397130@nixpkgs.nixlore.dev>
+In-Reply-To: <319261@nixpkgs.nixlore.dev>
+References: <319261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319484#issuecomment-2168721943
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319261
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+Merged into master as 9fbd4c8b7ff7d4d31d90889fbac07c45860f24a6.

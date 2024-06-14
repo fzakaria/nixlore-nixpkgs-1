@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mstore: 0.2.0 -> 0.3.0
-Date: Fri, 14 Jun 2024 09:21:21 +0000
-Message-ID: <319695.r2117919173@nixpkgs.nixlore.dev>
-In-Reply-To: <319695@nixpkgs.nixlore.dev>
-References: <319695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: don't patch out `force_fallback_for`
+Date: Fri, 14 Jun 2024 09:21:32 +0000
+Message-ID: <319766.c2167616995@nixpkgs.nixlore.dev>
+In-Reply-To: <319766@nixpkgs.nixlore.dev>
+References: <319766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319695#pullrequestreview-2117919173
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319766#issuecomment-2167616995
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+@ofborg build gamescope

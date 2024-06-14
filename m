@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.12 -> 6.4.13
-Date: Fri, 14 Jun 2024 22:02:05 +0000
-Message-ID: <319923.c2168818613@nixpkgs.nixlore.dev>
-In-Reply-To: <319923@nixpkgs.nixlore.dev>
-References: <319923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotools: 0.18.0 -> 0.22.0
+Date: Fri, 14 Jun 2024 22:03:49 +0000
+Message-ID: <319876.r2119416938@nixpkgs.nixlore.dev>
+In-Reply-To: <319876@nixpkgs.nixlore.dev>
+References: <319876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319923#issuecomment-2168818613
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319876#pullrequestreview-2119416938
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

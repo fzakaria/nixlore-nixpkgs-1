@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 24.11 rename codeName to Vicuna
-Date: Fri, 14 Jun 2024 05:47:10 +0000
-Message-ID: <318511.c2167256105@nixpkgs.nixlore.dev>
-In-Reply-To: <318511@nixpkgs.nixlore.dev>
-References: <318511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound: 0.30.0 -> 0.31.0
+Date: Fri, 14 Jun 2024 07:06:13 +0000
+Message-ID: <318165.r2117645936@nixpkgs.nixlore.dev>
+In-Reply-To: <318165@nixpkgs.nixlore.dev>
+References: <318165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318511#issuecomment-2167256105
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318165#pullrequestreview-2117645936
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Now we are going off-topic here. For people interested in fixing the issue itself, you can discuss it here: https://github.com/NixOS/nixpkgs/issues/315574
+Approved.
+
+Reviewed-by: lucperkins <lucperkins@users.noreply.github.com>

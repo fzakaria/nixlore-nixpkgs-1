@@ -1,48 +1,51 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.set-extra: Unmark broken
-Date: Fri, 14 Jun 2024 19:12:03 +0000
-Message-ID: <319881.patch.504729eeb4d2@nixpkgs.nixlore.dev>
-In-Reply-To: <319881@nixpkgs.nixlore.dev>
-References: <319881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages.bash-language-server: remove attribute
+Date: Fri, 14 Jun 2024 19:12:22 +0000
+Message-ID: <319882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319881/commits/504729eeb4d21f792534c616521c182139a5e877
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319882
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.4.2 fixed [1] the previous build failure [2]
+## Description of changes
 
-[1]: https://github.com/ddssff/set-extra/commit/f41b2a5e80238bf181375c0cbbed61a89ad48970
-[2]: https://hydra.nixos.org/build/252738545/nixlog/2
+bash-language-server has been packaged outside of nodePackages in #317954, but not correctly removed from nodePackages.
+
+Closes #319871
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 02729804ac97..96cfd34f70ad 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5340,7 +5340,6 @@ broken-packages:
-   - sessions # failure in job https://hydra.nixos.org/build/233214614 at 2023-09-02
-   - sessiontypes # failure in job https://hydra.nixos.org/build/233224975 at 2023-09-02
-   - setdown # failure in job https://hydra.nixos.org/build/241521053 at 2023-12-03
--  - set-extra # failure in job https://hydra.nixos.org/build/252738545 at 2024-03-16
-   - setgame # failure in job https://hydra.nixos.org/build/233218664 at 2023-09-02
-   - set-of # failure in job https://hydra.nixos.org/build/233202960 at 2023-09-02
-   - setoid # failure in job https://hydra.nixos.org/build/233213744 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 1b67efe86b38..dc9df4d3aba8 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -274935,8 +274935,6 @@ self: {
-        libraryHaskellDepends = [ base containers mtl syb ];
-        description = "Functions that could be added to Data.Set.";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "set-monad" = callPackage
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319882
+base-commit: da83b0738dff0c540697adfc3ac0924b644abb63

@@ -1,47 +1,19 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (edit: sorry, wrong repo)
-Date: Fri, 14 Jun 2024 15:52:04 +0000
-Message-ID: <319849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] application-title-bar: 0.6.2 -> 0.6.3
+Date: Fri, 14 Jun 2024 15:52:05 +0000
+Message-ID: <319811.r2118707320@nixpkgs.nixlore.dev>
+In-Reply-To: <319811@nixpkgs.nixlore.dev>
+References: <319811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319849
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319811#pullrequestreview-2118707320
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+Everything is looking good.
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/319849
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

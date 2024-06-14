@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] updatecli: improve package quality
-Date: Fri, 14 Jun 2024 05:43:11 +0000
-Message-ID: <315979.rc1639291981@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2024 06:09:04 +0000
+Message-ID: <315979.rc1639311691@nixpkgs.nixlore.dev>
 In-Reply-To: <315979.rc1639037790@nixpkgs.nixlore.dev>
 References: <315979@nixpkgs.nixlore.dev> <315979.rc1639037790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315979#discussion_r1639291981
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315979#discussion_r1639311691
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      mainProgram = "updatecli";
 > +    platforms = platforms.linux;
 
-If it supports macos, we don't need platforms than. Because buildGoPackage already sets a platforms field by default.
+default platforms include wasi, not sure if that's applicable here.

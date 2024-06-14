@@ -1,54 +1,35 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "Florian Sanders" <florian.sanders@clever-cloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] clever-tools: init at 3.7.0
-Date: Fri, 14 Jun 2024 12:45:45 +0000
-Message-ID: <319818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add floriansanderscc
+Date: Fri, 14 Jun 2024 12:45:46 +0000
+Message-ID: <319818.patch.091d3ceb7d0b@nixpkgs.nixlore.dev>
+In-Reply-To: <319818@nixpkgs.nixlore.dev>
+References: <319818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818/commits/091d3ceb7d0b3d4106f3df393ffcab7b1257f1fa
 X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the [clever-tools](https://github.com/CleverCloud/clever-tools) package.
-This CLI allows users to deploy on Clever Cloud and control their applications, add-ons, services from command line.
-
-Several of Clever Cloud employees actually use NixOS daily and we have a growing number of customers using Nix as well so upstreaming this package would be great.
-
-More employees will be added as maintainers later on so I created a team.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319818
-base-commit: 3c2eabf5a1682f1ea721bc43e58faf652ec3112d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0c5b98db448d..5795a4192f12 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6612,6 +6612,12 @@
+     githubId = 1109959;
+     name = "Florian Jacob";
+   };
++  floriansanderscc = {
++    email = "florian.sanders+nixos@clever-cloud.com";
++    github = "florian-sanders-cc";
++    githubId = 100240294;
++    name = "Florian Sanders";
++  };
+   flosse = {
+     email = "mail@markus-kohlhase.de";
+     github = "flosse";

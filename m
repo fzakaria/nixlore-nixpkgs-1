@@ -1,53 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.requests-ntlm: 1.2.0 -> 1.3.0
-Date: Fri, 14 Jun 2024 20:02:46 +0000
-Message-ID: <319869.c2168680990@nixpkgs.nixlore.dev>
-In-Reply-To: <319869@nixpkgs.nixlore.dev>
-References: <319869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.tests.nix-pythonprefix-mypy: Avoid unnecessary rebuilds
+Date: Fri, 14 Jun 2024 20:07:20 +0000
+Message-ID: <319888.r2119184837@nixpkgs.nixlore.dev>
+In-Reply-To: <319888@nixpkgs.nixlore.dev>
+References: <319888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319869#issuecomment-2168680990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319888#pullrequestreview-2119184837
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
+```
+$ diff -r -u4 /nix/store/gq6b77q97cpsbxs8rx070wfl533s4lpw-typeddep /nix/store/rsbc8gc512fmsamc8n383x97ixf0sics-source
+Only in /nix/store/gq6b77q97cpsbxs8rx070wfl533s4lpw-typeddep: default.nix
+```
 
-- python312Packages.pyinfra
-- python312Packages.pyinfra.dist
+I had to build this specific derivation with this command, btw:
+```
+nix-build --expr 'let p = import ./. { }; in p.python3.pkgs.callPackage pkgs/development/interpreters/python/tests/test_nix_pythonprefix/typeddep/default.nix { }'
+```
 
-  30 packages built:
-
-- certipy (python311Packages.certipy-ad)
-- certipy.dist (python311Packages.certipy-ad.dist)
-- certsync
-- certsync.dist
-- crackmapexec
-- crackmapexec.dist
-- pyinfra (python311Packages.pyinfra)
-- pyinfra.dist (python311Packages.pyinfra.dist)
-- python311Packages.exchangelib
-- python311Packages.exchangelib.dist
-- python311Packages.httpie-ntlm
-- python311Packages.httpie-ntlm.dist
-- python311Packages.pytest-testinfra
-- python311Packages.pytest-testinfra.dist
-- python311Packages.pywinrm
-- python311Packages.pywinrm.dist
-- python311Packages.requests-ntlm
-- python311Packages.requests-ntlm.dist
-- python312Packages.certipy-ad
-- python312Packages.certipy-ad.dist
-- python312Packages.exchangelib
-- python312Packages.exchangelib.dist
-- python312Packages.httpie-ntlm
-- python312Packages.httpie-ntlm.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.pywinrm
-- python312Packages.pywinrm.dist
-- python312Packages.requests-ntlm
-- python312Packages.requests-ntlm.dist
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

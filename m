@@ -1,30 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml-sort: init at 0.23.1
-Date: Fri, 14 Jun 2024 11:35:57 +0000
-Message-ID: <319793.rc1639693135@nixpkgs.nixlore.dev>
-In-Reply-To: <319793.patch.6a8f3db202b8@nixpkgs.nixlore.dev>
-References: <319793@nixpkgs.nixlore.dev> <319793.patch.6a8f3db202b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticity: fix update.sh
+Date: Fri, 14 Jun 2024 11:39:26 +0000
+Message-ID: <319781.merged.1718365166@nixpkgs.nixlore.dev>
+In-Reply-To: <319781@nixpkgs.nixlore.dev>
+References: <319781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319793#discussion_r1639693135
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319781
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toml-sort/package.nix b/pkgs/by-name/to/toml-sort/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = "toml-sort";
-> +    rev = "v${version}";
-> +    hash = "sha256-7V2WBZYAdsA4Tiy9/2UPOcThSNE3ZXM713j57KDCegk=";
-> +  };
-> +
-> +  nativeBuildInputs = [ python3Packages.poetry-core ];
-> +
-> +  propagatedBuildInputs = [ python3Packages.tomlkit ];
-
-```suggestion
-  dependencies = [ python3Packages.tomlkit ];
-```
-To conform `pyproject.toml`
+Merged into master as 13b62fbe974c4481accaaa374392b2cc4be702dc.

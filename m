@@ -1,31 +1,42 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] python3Packages.torch: guard enabling CUDA PTX code generation
-Date: Fri, 14 Jun 2024 03:48:21 +0000
-Message-ID: <319711.patch.a25709670c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] magma: fix build with sm_90a
+Date: Fri, 14 Jun 2024 03:48:22 +0000
+Message-ID: <319711.patch.827e23ca24ab@nixpkgs.nixlore.dev>
 In-Reply-To: <319711@nixpkgs.nixlore.dev>
 References: <319711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319711/commits/a25709670c5d4c515ee0bf0cb156af9ac3d8fd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319711/commits/827e23ca24ab77c00e37e546261adbcc34b91586
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/libraries/science/math/magma/generic.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 833384371c69..509da1b3ba9d 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -193,7 +193,7 @@ let
-       ];
-       ptx = map (x: "${x}+PTX") real;
-     in
--    real ++ ptx;
-+    real ++ optionals cudaFlags.enableForwardCompat ptx;
+diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+index 757a1b77dafc..6ac99dfa8a6c 100644
+--- a/pkgs/development/libraries/science/math/magma/generic.nix
++++ b/pkgs/development/libraries/science/math/magma/generic.nix
+@@ -87,12 +87,17 @@ let
+   cudaArchitectures = (builtins.map cudaFlags.dropDot cudaCapabilities);
  
-   # NOTE: The lists.subtractLists function is perhaps a bit unintuitive. It subtracts the elements
-   #   of the first list *from* the second list. That means:
+   cudaArchitecturesString = strings.concatStringsSep ";" cudaArchitectures;
++
++  # NOTE: MIN_ARCH *must* be parseable as an integer; various code paths in Magma do division and integer comparison.
+   minArch =
+     let
+-      minArch' = builtins.head (builtins.sort strings.versionOlder cudaArchitectures);
++      oldestToNewest = builtins.sort strings.versionOlder cudaArchitectures;
++      oldestArch = builtins.head oldestToNewest;
++      # Some architectures have a suffix, like Hopper/Thor (9.0a)
++      oldestArchJustDigits = builtins.head (lib.strings.match "^([[:digit:]]+){1}[[:alpha:]]*$" oldestArch);
+     in
+     # "75" -> "750"  Cf. https://bitbucket.org/icl/magma/src/f4ec79e2c13a2347eff8a77a3be6f83bc2daec20/CMakeLists.txt#lines-273
+-    "${minArch'}0";
++    "${oldestArchJustDigits}0";
+ 
+ in
+ 

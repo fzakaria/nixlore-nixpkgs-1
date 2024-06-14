@@ -1,35 +1,48 @@
 From: "tri-ler" <tylerh689@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] add missing semicolons
-Date: Fri, 14 Jun 2024 22:18:49 +0000
-Message-ID: <319926.patch.4978a7057740@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] octoprint.python.pkgs.fullscreen: init at 0.0.6
+Date: Fri, 14 Jun 2024 22:18:50 +0000
+Message-ID: <319926.patch.d1fe0f8d3f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <319926@nixpkgs.nixlore.dev>
 References: <319926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319926/commits/4978a70577401f58fcd97256eeb9df5d1e0bd25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319926/commits/d1fe0f8d3f3a90e6829229bbec20d392c4bb71fb
 X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0438e7d47cfc..379430df60c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21212,9 +21212,9 @@
-   tri-ler = {
-     github = "tri-ler";
-     githubId = 47867303;
--    email = "tylerh689@gmail.com"
--    name = "Tyler Hong"
--  }
-+    email = "tylerh689@gmail.com";
-+    name = "Tyler Hong";
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index 6bfbe11728e6..96de58bb41ce 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -193,6 +193,25 @@ in
+     };
+   };
+ 
++  fullscreen = buildPlugin rec {
++    pname = "fullscreen";
++    version = "0.0.6";
++
++    src = fetchFromGitHub {
++      owner = "BillyBlaze";
++      repo = "OctoPrint-FullScreen";
++      rev = version;
++      sha256 = "sha256-Z8twpj+gqgbiWWxNd9I9qflEAln5Obpb3cn34KwSc5A=";
++    };
++
++    meta = with lib; {
++      description = "Open webcam in fullscreen mode";
++      homepage = "https://github.com/BillyBlaze/OctoPrint-FullScreen";
++      license = licenses.agpl3Only;
++      maintainers = with maintainers; [ tri-ler ];
++    };
 +  };
-   trino = {
-     email = "muehlhans.hubert@ekodia.de";
-     github = "hmuehlhans";
++
+   gcodeeditor = buildPlugin rec {
+     pname = "gcodeeditor";
+     version = "0.2.12";

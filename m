@@ -1,40 +1,39 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] discord-canary: 0.0.510 -> 0.0.531
-Date: Fri, 14 Jun 2024 20:26:56 +0000
-Message-ID: <319893.patch.87eaf2dbd5ab@nixpkgs.nixlore.dev>
-In-Reply-To: <319893@nixpkgs.nixlore.dev>
-References: <319893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.tests.nix-pythonprefix-mypy: Avoid unnecessary rebuilds
+Date: Fri, 14 Jun 2024 20:27:37 +0000
+Message-ID: <319888.c2168717784@nixpkgs.nixlore.dev>
+In-Reply-To: <319888@nixpkgs.nixlore.dev>
+References: <319888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319893/commits/87eaf2dbd5ab9967147a016532488db0a9b5f4e8
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319888#issuecomment-2168717784
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here's a hack to print excluded files by default :P:
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 291aa1911abb..ec8bcb5a8d8e 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,7 +9,7 @@ let
-     } else {
-       stable = "0.0.307";
-       ptb = "0.0.119";
--      canary = "0.0.510";
-+      canary = "0.0.531";
-       development = "0.0.41";
-     };
-   version = versions.${branch};
-@@ -43,7 +43,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-viWOmu1+6tpzNDN/q0kXRMo+rohOP6/L7ke2EeBEADg=";
-+        hash = "sha256-eMJ/OKi+k92QEk140UW3RIi5G/UFlR6mW9f8kPZbFaw=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+```diff
+diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+index bb327226731e..32bfcf21ecf6 100644
+--- a/lib/fileset/default.nix
++++ b/lib/fileset/default.nix
+@@ -123,6 +123,7 @@ let
+     isPath
+     pathExists
+     seq
++    trace
+     typeOf
+     nixVersion
+     ;
+@@ -473,6 +474,8 @@ in {
+             - Set `fileset` to a file set that cannot contain files outside the `root` (${toString root}). This could change the files included in the result.''
+     else
+       seq sourceFilter
++      trace "lib.fileset.toSource: These files are excluded:"
++      seq (_printFileset (_difference (_singleton root) fileset))
+       cleanSourceWith {
+         name = "source";
+         src = root;
+```

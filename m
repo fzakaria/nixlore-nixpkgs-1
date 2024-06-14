@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JoeDupuis" <JoeDupuis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 4.1.3 -> 4.2.0
-Date: Fri, 14 Jun 2024 04:22:05 +0000
-Message-ID: <319717.patch.45005d6a387d@nixpkgs.nixlore.dev>
-In-Reply-To: <319717@nixpkgs.nixlore.dev>
-References: <319717@nixpkgs.nixlore.dev>
+Subject: Re: rexml missing strscan
+Date: Fri, 14 Jun 2024 04:27:06 +0000
+Message-ID: <319714.c2167187065@nixpkgs.nixlore.dev>
+In-Reply-To: <319714@nixpkgs.nixlore.dev>
+References: <319714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319717/commits/45005d6a387d764ebb0743db007fedaae1c0def3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319714#issuecomment-2167187065
+X-GitHub-Login: JoeDupuis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Shoot! 
+Looks like it's already fixed upstream: 
+https://github.com/ruby/rexml/issues/132
+https://github.com/ruby/rexml/issues/131
+https://github.com/ruby/rexml/commit/f1df7d13b3e57a5e059273d2f0870163c08d7420#diff-75d0a867bbfd5e375164c17cf7a9df96761fb050e7308f3918ad6fe1fe12d27dL58
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 232b78f0ff8b..df2e495c329b 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "myks";
--  version = "4.1.3";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-keXtMO5EhCaG5lNoCf5vmnhidH4+sDQ2na4f76jELnw=";
-+    hash = "sha256-98JkyRszWls2fWS3JxlYa8MRHKpC2ViiDoH8VEk6r3Q=";
-   };
- 
--  vendorHash = "sha256-0Xk7B0rfngld9tfgMmq2EiuUym7LE89TvJVSdDo4HD4=";
-+  vendorHash = "sha256-blx/Q787h1eBUmg45VFydqH8hmrCpcobJwIWvTUNDEo=";
- 
-   subPackages = ".";
- 
+Looking to submit another upgrade PR. 
+I just want to check if there would have been a way to catch this, so that it doesn't happen again.

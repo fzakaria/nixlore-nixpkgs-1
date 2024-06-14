@@ -1,22 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uv: 0.2.10 -> 0.2.11
-Date: Fri, 14 Jun 2024 20:16:43 +0000
-Message-ID: <319856.c2168704800@nixpkgs.nixlore.dev>
-In-Reply-To: <319856@nixpkgs.nixlore.dev>
-References: <319856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.langfuse: 2.35.0 -> 2.36.1
+Date: Fri, 14 Jun 2024 20:21:57 +0000
+Message-ID: <319873.r2119232506@nixpkgs.nixlore.dev>
+In-Reply-To: <319873@nixpkgs.nixlore.dev>
+References: <319873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319856#issuecomment-2168704800
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319873#pullrequestreview-2119232506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

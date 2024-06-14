@@ -1,24 +1,53 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.saxpy: Avoid unnecessary rebuilds
-Date: Fri, 14 Jun 2024 20:01:38 +0000
-Message-ID: <319886.r2119177718@nixpkgs.nixlore.dev>
-In-Reply-To: <319886@nixpkgs.nixlore.dev>
-References: <319886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.requests-ntlm: 1.2.0 -> 1.3.0
+Date: Fri, 14 Jun 2024 20:02:46 +0000
+Message-ID: <319869.c2168680990@nixpkgs.nixlore.dev>
+In-Reply-To: <319869@nixpkgs.nixlore.dev>
+References: <319869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319886#pullrequestreview-2119177718
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319869#issuecomment-2168680990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 319869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ diff -r -u4 /nix/store/3ddb1p4zrimhf3r62dbpgqp64s9l9l7y-saxpy /nix/store/c8wbfac4a7b50pvkiszlq924a9vr1cp3-source
-Only in /nix/store/3ddb1p4zrimhf3r62dbpgqp64s9l9l7y-saxpy: default.nix
-```
+  2 packages failed to build:
 
-I did built `cudaPackages.saxpy` before and after also.
+- python312Packages.pyinfra
+- python312Packages.pyinfra.dist
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+  30 packages built:
+
+- certipy (python311Packages.certipy-ad)
+- certipy.dist (python311Packages.certipy-ad.dist)
+- certsync
+- certsync.dist
+- crackmapexec
+- crackmapexec.dist
+- pyinfra (python311Packages.pyinfra)
+- pyinfra.dist (python311Packages.pyinfra.dist)
+- python311Packages.exchangelib
+- python311Packages.exchangelib.dist
+- python311Packages.httpie-ntlm
+- python311Packages.httpie-ntlm.dist
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- python311Packages.pywinrm
+- python311Packages.pywinrm.dist
+- python311Packages.requests-ntlm
+- python311Packages.requests-ntlm.dist
+- python312Packages.certipy-ad
+- python312Packages.certipy-ad.dist
+- python312Packages.exchangelib
+- python312Packages.exchangelib.dist
+- python312Packages.httpie-ntlm
+- python312Packages.httpie-ntlm.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- python312Packages.pywinrm
+- python312Packages.pywinrm.dist
+- python312Packages.requests-ntlm
+- python312Packages.requests-ntlm.dist

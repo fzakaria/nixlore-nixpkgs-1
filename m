@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-eventgrid: 4.19.0 -> 4.20.0
+Subject: Re: [PATCH 0/2] nodePackages.bash-language-server: remove attribute
 Date: Fri, 14 Jun 2024 19:55:50 +0000
-Message-ID: <319769.merged.1718394950@nixpkgs.nixlore.dev>
-In-Reply-To: <319769@nixpkgs.nixlore.dev>
-References: <319769@nixpkgs.nixlore.dev>
+Message-ID: <319882.c2168670558@nixpkgs.nixlore.dev>
+In-Reply-To: <319882@nixpkgs.nixlore.dev>
+References: <319882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319769
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319882#issuecomment-2168670558
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5feb0dab48a21cd647650c9936aacbf3e1d6039c.
+Result of `nixpkgs-review pr 319882` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bash-language-server

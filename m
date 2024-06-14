@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/teams: update python team members
-Date: Fri, 14 Jun 2024 19:14:45 +0000
-Message-ID: <319872.rc1640243375@nixpkgs.nixlore.dev>
-In-Reply-To: <319872.rc1640226562@nixpkgs.nixlore.dev>
-References: <319872@nixpkgs.nixlore.dev> <319872.rc1640226562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.16.3 -> 1.18.1
+Date: Fri, 14 Jun 2024 19:16:23 +0000
+Message-ID: <319880.c2168615864@nixpkgs.nixlore.dev>
+In-Reply-To: <319880@nixpkgs.nixlore.dev>
+References: <319880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319872#discussion_r1640243375
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319880#issuecomment-2168615864
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -857,8 +857,7 @@ with lib.maintainers; {
->    python = {
->      members = [
->        hexa
-> -      jonringer
-
-mid 2022 to late 2023. Which is fair.
-
-Either way, I'm happy to help maintain it.
+@jonringer since you reviewed the last PR

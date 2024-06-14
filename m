@@ -1,77 +1,51 @@
-From: "Matthieu C." <886074+teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] local-ai: 2.15.0 -> 2.16.0
-Date: Fri, 14 Jun 2024 21:44:01 +0000
-Message-ID: <319919.patch.b9d0db598780@nixpkgs.nixlore.dev>
-In-Reply-To: <319919@nixpkgs.nixlore.dev>
-References: <319919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.4.8 -> 0.4.9
+Date: Fri, 14 Jun 2024 21:44:31 +0000
+Message-ID: <319920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319919/commits/b9d0db598780c81e07e2f1d4956d358bf9d59595
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319920
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/local-ai/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-index 5d582f3604a6..3dd78ceea71e 100644
---- a/pkgs/by-name/lo/local-ai/package.nix
-+++ b/pkgs/by-name/lo/local-ai/package.nix
-@@ -99,8 +99,8 @@ let
-     src = fetchFromGitHub {
-       owner = "ggerganov";
-       repo = "llama.cpp";
--      rev = "c12452c7aec8a02264afc00196a13caa591a13ac";
--      hash = "sha256-Kji8dlz7OfhPeNXnYgBHzpGGMhCsRLJ9d+EFf77Q6Co=";
-+      rev = "74f33adf5f8b20b08fc5a6aa17ce081abe86ef2f";
-+      hash = "sha256-hSdHhsC5Q8pLEC2bj8Gke4/ffCts5l7LtYa9RDrpGBI=";
-       fetchSubmodules = true;
-     };
-     postPatch = prev.postPatch + ''
-@@ -253,8 +253,8 @@ let
-     src = fetchFromGitHub {
-       owner = "ggerganov";
-       repo = "whisper.cpp";
--      rev = "73d13ad19a8c9c4da4f405088a85169b1a171e66";
--      hash = "sha256-7g/J3a3behGgcJXy9ryAYXxgOYnsRMlGmux13re28AY=";
-+      rev = "22d46b7ba4620e2db1281e210d0186863cffcec0";
-+      hash = "sha256-JC3GHRBjFvfQSUWRdAcMc0pol54RsqUF1+zIZYAsbC4=";
-     };
- 
-     nativeBuildInputs = [ cmake pkg-config ]
-@@ -285,8 +285,8 @@ let
-     src = fetchFromGitHub {
-       owner = "go-skynet";
-       repo = "go-bert.cpp";
--      rev = "6abe312cded14042f6b7c3cd8edf082713334a4d";
--      hash = "sha256-lh9cvXc032Eq31kysxFOkRd0zPjsCznRl0tzg9P2ygo=";
-+      rev = "710044b124545415f555e4260d16b146c725a6e4";
-+      hash = "sha256-UNrs3unYjvSzCVaVISFFBDD+s37lmN6/7ajmGNcYgrU=";
-       fetchSubmodules = true;
-     };
-     buildFlags = [ "libgobert.a" ];
-@@ -372,18 +372,18 @@ let
-       stdenv;
- 
-   pname = "local-ai";
--  version = "2.15.0";
-+  version = "2.16.0";
-   src = fetchFromGitHub {
-     owner = "go-skynet";
-     repo = "LocalAI";
-     rev = "v${version}";
--    hash = "sha256-AjNgfZjVxlw0LtPbUTbJuLcUfqJdPzn6vOmUDz/v7Jc=";
-+    hash = "sha256-3SfU68wGyYIX0haKfuHGKHhthuDSeSdr18ReDkFzhH0=";
-   };
- 
-   self = buildGoModule.override { stdenv = effectiveStdenv; } {
-     inherit pname version src;
- 
--    vendorHash = "sha256-+ZPZkOpaTsKrL2HDOEtAr8sT6uqTiQXo/XS+MBNZq5E=";
-+    vendorHash = "sha256-UjqEsgRZ+xv4Thwh4u3juvg3JI3+RdGyCZlsk7ddgTU=";
- 
-     env.NIX_CFLAGS_COMPILE = lib.optionalString with_stablediffusion " -isystem ${opencv}/include/opencv4";
- 
+Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.4.9
+
+cc @figsoda
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319920
+base-commit: 11815309303c642c851787886f168e41d790e8c5

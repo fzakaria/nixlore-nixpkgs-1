@@ -1,61 +1,42 @@
-From: "nova madeline" <126072875+nova-r@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epkowa: add plugin for Perfection V100 Photo
-Date: Fri, 14 Jun 2024 14:48:28 +0000
-Message-ID: <319840.patch.82aeb7fba13e@nixpkgs.nixlore.dev>
-In-Reply-To: <319840@nixpkgs.nixlore.dev>
-References: <319840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-photos: 2.8.0 -> 8.0.0
+Date: Fri, 14 Jun 2024 14:49:46 +0000
+Message-ID: <319841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319840/commits/82aeb7fba13e2591d2338b9988c8ccf150201df4
-X-GitHub-Login: nova-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319841
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/epkowa/default.nix | 32 ++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+https://github.com/elementary/photos/compare/2.8.0...8.0.0
 
-diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
-index a2e3bd28f490..b29572b436bd 100644
---- a/pkgs/misc/drivers/epkowa/default.nix
-+++ b/pkgs/misc/drivers/epkowa/default.nix
-@@ -251,6 +251,38 @@ let plugins = {
- 
-     meta = common_meta // { description = "iscan esci s80 plugin for " + passthru.hw; };
-   };
-+  s600 = stdenv.mkDerivation rec {
-+    name = "iscan-gt-s600-bundle";
-+    version = "2.30.4";
-+
-+    src = fetchurl {
-+      urls = [
-+        "https://download2.ebz.epson.net/iscan/plugin/gt-s600/rpm/x64/iscan-gt-s600-bundle-${version}.x64.rpm.tar.gz"
-+        "https://web.archive.org/web/20240614120113/https://download2.ebz.epson.net/iscan/plugin/gt-s600/rpm/x64/iscan-gt-s600-bundle-${version}.x64.rpm.tar.gz"
-+      ];
-+      sha256 = "fe1356b1d5c40bc5ac985a5693166efb9e5049a78b412f49c385eb503eadf2c6";
-+    };
-+
-+    nativeBuildInputs = [ autoPatchelfHook rpm ];
-+
-+    installPhase = ''
-+      cd plugins
-+      ${rpm}/bin/rpm2cpio iscan-plugin-gt-s600-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
-+      mkdir $out
-+      cp -r usr/share $out
-+      cp -r usr/lib64 $out/lib
-+      mv $out/share/iscan $out/share/esci
-+      mv $out/lib/iscan $out/lib/esci
-+    '';
-+
-+    passthru = {
-+      registrationCommand = ''
-+        $registry --add interpreter usb 0x04b8 0x012d "$plugin/lib/esci/libesint66 $plugin/share/esci/esfw66.bin"
-+      '';
-+      hw = "GT-F650, GT-S600, Perfection V10, Perfection V100 Photo";
-+    };
-+    meta = common_meta // { description = "iscan gt-s600 plugin for " + passthru.hw; };
-+  };
-   s650 = stdenv.mkDerivation rec {
-     name = "iscan-gt-s650-bundle";
-     version = "2.30.4";
+https://github.com/NixOS/nixpkgs/pull/312449
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319841
+base-commit: c92ba66dba45a8161b2c858307d4548b65fbcf67

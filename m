@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mediamtx: 1.8.2 -> 1.8.3
-Date: Fri, 14 Jun 2024 15:35:49 +0000
-Message-ID: <319447.r2118676111@nixpkgs.nixlore.dev>
-In-Reply-To: <319447@nixpkgs.nixlore.dev>
-References: <319447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] generic-extlinux-compatible: Add option to set extlinux.conf prompt value
+Date: Fri, 14 Jun 2024 15:36:09 +0000
+Message-ID: <319400.rc1640004693@nixpkgs.nixlore.dev>
+In-Reply-To: <319400.rc1637320193@nixpkgs.nixlore.dev>
+References: <319400@nixpkgs.nixlore.dev> <319400.rc1637320193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319447#pullrequestreview-2118676111
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319400#discussion_r1640004693
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+> @@ -45,6 +45,20 @@ in
+> [...]
+> +          When enabled, the bootloader will show a menu allowing to select
+> +          a generation to boot.
+> +
+> +          Disabling the prompt will not show the menu and always boot into
+> +          the default boot entry regardless of timeout or configuration limit.
+> +        '';
+> +      };
+> +
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+I'm okay with implementing this as a three-state thing and leave the default `null`. If @dasJ has no objections, I will update this PR.

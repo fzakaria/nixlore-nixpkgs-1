@@ -1,12 +1,12 @@
 From: "tri-ler" <tylerh689@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] octoprint.python.pkgs.mqttchambertemperature: init at 0.0.3
-Date: Fri, 14 Jun 2024 22:18:51 +0000
-Message-ID: <319926.patch.c0c2c1265525@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] octoprint.python.pkgs.navbartemp: init at 0.15
+Date: Fri, 14 Jun 2024 22:18:52 +0000
+Message-ID: <319926.patch.adda7fa4bdff@nixpkgs.nixlore.dev>
 In-Reply-To: <319926@nixpkgs.nixlore.dev>
 References: <319926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319926/commits/c0c2c126552596e794251f6163890cd0707fa0ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319926/commits/adda7fa4bdffafccd0e45a654ea4d01ff1ba562d
 X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index 96de58bb41ce..a670e6515bc8 100644
+index a670e6515bc8..ba9f3657f79f 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -271,6 +271,25 @@ in
+@@ -290,6 +290,25 @@ in
      };
    };
  
-+    mqttchambertemperature = buildPlugin rec {
-+    pname = "mqttchambertemperature";
-+    version = "0.0.3";
++  navbartemp = buildPlugin rec {
++    pname = "navbartemp";
++    version = "0.15";
 +
 +    src = fetchFromGitHub {
-+      owner = "synman";
-+      repo = "OctoPrint-MqttChamberTemperature";
++      owner = "imrahil";
++      repo = "OctoPrint-NavbarTemp";
 +      rev = version;
-+      sha256 = "sha256-CvNpi8HcBBUfCs3X8yflbhe0YCU0kW3u2ADSro/qnuI=";
++      sha256 = "sha256-ZPpTx+AadRffUb53sZbMUbCZa7xYGQW/5si7UB8mnVI=";
 +    };
 +
 +    meta = with lib; {
-+      description = "Enables Chamber temperature reporting via subscribing to an MQTT topic";
-+      homepage = "https://github.com/synman/OctoPrint-MqttChamberTemperature";
-+      license = licenses.wtfpl;
++      description = "Displays temperatures on navbar";
++      homepage = "https://github.com/imrahil/OctoPrint-NavbarTemp";
++      license = licenses.agpl3Only;
 +      maintainers = with maintainers; [ tri-ler ];
 +    };
 +  };

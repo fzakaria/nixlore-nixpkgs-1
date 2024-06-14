@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-discord-rpc: 1.7.2 -> 1.7.3
-Date: Fri, 14 Jun 2024 01:52:53 +0000
-Message-ID: <319692.patch.45ce97ef3578@nixpkgs.nixlore.dev>
-In-Reply-To: <319692@nixpkgs.nixlore.dev>
-References: <319692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
+Date: Fri, 14 Jun 2024 01:58:28 +0000
+Message-ID: <319628.rc1639118353@nixpkgs.nixlore.dev>
+In-Reply-To: <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
+References: <319628@nixpkgs.nixlore.dev> <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319692/commits/45ce97ef3578b699da52df972de78b9d82d1ca28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#discussion_r1639118353
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/mpd-discord-rpc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/pkgs/tools/audio/mpd-discord-rpc/default.nix b/pkgs/tools/audio/mpd-discord-rpc/default.nix
-index 64535fd3e5a1..1da562085158 100644
---- a/pkgs/tools/audio/mpd-discord-rpc/default.nix
-+++ b/pkgs/tools/audio/mpd-discord-rpc/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mpd-discord-rpc";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = "mpd-discord-rpc";
-     rev = "v${version}";
--    hash = "sha256-Sdvrq9ChaSwjQDVjHVzcVLYbzyCHXsta1/Jo9hVkcDw=";
-+    hash = "sha256-WiHMXazNKyt5N7WmkftZYEHeQi+l9qoU2yr6jRHfjdE=";
-   };
- 
--  cargoHash = "sha256-w3ulSCbQBkDATe4yfgGSl7WMrUk3sYlS08UbgvGY/5s=";
-+  cargoHash = "sha256-DnOv9YJpr777p1GVhe8LS5uAUs6Dr/gRLoJarFx5avw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+From what I have seen from the Makefile, it does not call GCC or any other compilation command.
+
+Then, change `stdenv` to `stdenvNoCC`.

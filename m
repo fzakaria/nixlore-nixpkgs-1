@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reason.tests.hello: Prevent unnecessary rebuilds
-Date: Fri, 14 Jun 2024 20:39:48 +0000
-Message-ID: <319883.merged.1718397588@nixpkgs.nixlore.dev>
-In-Reply-To: <319883@nixpkgs.nixlore.dev>
-References: <319883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] fastly: 10.12.1 -> 10.12.2
+Date: Fri, 14 Jun 2024 20:40:33 +0000
+Message-ID: <319897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319883
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319897
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c572d05e101e3f59b5e10da0947abb31340aae5b.
+Bot-based backport to `release-24.05`, triggered by a label in #319753.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319897
+base-commit: 599171d7385e057dfbfe6d2e294fbf8c6bf7c644

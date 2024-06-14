@@ -1,23 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] build-support/ocaml: deprecate minimumOCamlVersion
-Date: Fri, 14 Jun 2024 21:16:48 +0000
-Message-ID: <319907.rc1640363133@nixpkgs.nixlore.dev>
-In-Reply-To: <319907.patch.d10c9883a11b@nixpkgs.nixlore.dev>
-References: <319907@nixpkgs.nixlore.dev> <319907.patch.d10c9883a11b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pdfplumber: 0.11.0 -> 0.11.1
+Date: Fri, 14 Jun 2024 21:16:56 +0000
+Message-ID: <319862.merged.1718399816@nixpkgs.nixlore.dev>
+In-Reply-To: <319862@nixpkgs.nixlore.dev>
+References: <319862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#discussion_r1640363133
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319862
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/wtf8/default.nix b/pkgs/development/ocaml-modules/wtf8/default.nix
-> @@ -6,7 +6,7 @@ buildDunePackage rec {
->  
->    useDune2 = true;
-
-```suggestion
-  duneVersion = "2";
-```
-This can also likely be 3
+Merged into master as 6ff705109a9c98156eb7f5b6cd9639868c6b6284.

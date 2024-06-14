@@ -1,38 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kranners" <kranners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.4.1 -> 2.5.0
-Date: Fri, 14 Jun 2024 04:39:09 +0000
-Message-ID: <319719.patch.767cd1dcd9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <319719@nixpkgs.nixlore.dev>
-References: <319719@nixpkgs.nixlore.dev>
+Subject: Build failure: bruno on 24.05-darwin
+Date: Fri, 14 Jun 2024 05:01:54 +0000
+Message-ID: <319720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319719/commits/767cd1dcd9c0905b0dc0c6c27689100bf9a84a18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319720
+X-GitHub-Login: kranners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index 58753489ad49..b7442da2aedc 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "2.4.1";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-kHNjdwAIGJi1/ryEioRwZIYm4UziT2Ig1y2PgnbA0ZE=";
-+    hash = "sha256-dZwZzBisQUmOz1lij6L0NHigXW2DtUd6s86sHYq8UPA=";
-   };
- 
-   vendorHash = "sha256-cWOnIEvVer+USqNQJmhZ7pYSJfzY2xjq2oTxRd/y94w=";
+- Attempt to build `bruno` on `nixpkgs-24.05-darwin`
+
+Sample shell.nix:
+```nix
+let
+  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixpkgs-24.05-darwin";
+  pkgs = import nixpkgs {
+    config = {
+      allowUnfree = true;
+    };
+    overlays = [ ];
+  };
+in
+
+pkgs.mkShellNoCC { packages = [ pkgs.bruno ]; }
+```
+
+### Build log
+
+https://gist.github.com/kranners/1aef721fc58bd4e683572e9d475f0e21
+
+### Additional context
+
+This is on an M2 chip, and it seems the issue is with node-canvas not being able to install due to missing giflib.
+
+Building with:
+```nix
+packages = [
+    (pkgs.bruno.overrideAttrs (old: {
+      buildInputs = old.buildInputs ++ [
+        pkgs.giflib
+      ];
+    }))
+];
+```
+
+Fixes this.
+
+### Notify maintainers
+
+@gepbird @kashw2 @lucasew @mattpolzin @water-sucks 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.4.0, macOS 14.4.1`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `not found`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319720

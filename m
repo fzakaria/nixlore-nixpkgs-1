@@ -1,42 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "t-gebauer" <t-gebauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php82Packages.grumphp: 2.5.0 -> 2.6.0
-Date: Fri, 14 Jun 2024 14:41:10 +0000
-Message-ID: <319837.patch.34578c5cabdc@nixpkgs.nixlore.dev>
-In-Reply-To: <319837@nixpkgs.nixlore.dev>
-References: <319837@nixpkgs.nixlore.dev>
+Subject: bumblebee: should not depend on broken nvidia_11_legacy390
+Date: Fri, 14 Jun 2024 14:45:01 +0000
+Message-ID: <319838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319837/commits/34578c5cabdceb5a4e4274aba63a8a783fb04cd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319838
+X-GitHub-Login: t-gebauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/grumphp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index 6390abb5c938..e8506e9e008c 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "grumphp";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "phpro";
-     repo = "grumphp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-STTMqOzWE6c+EXA7PGoJTGVCyB3PtNVj5wSZ6igudro=";
-+    hash = "sha256-W4LNzdgWxXDPL46/C8SX99lpRMp/xL5q5v6vX3H80XU=";
-   };
- 
--  vendorHash = "sha256-CrcDJb5SfTBxVkFPTLq0PSzqNtkZWDPkH0IW7Crr4Pw=";
-+  vendorHash = "sha256-bpIG3P1BdsYNI59xANaihmjsT7WDKiss3mhi/brA0Mc=";
- 
-   meta = {
-     changelog = "https://github.com/phpro/grumphp/releases/tag/v${finalAttrs.version}";
+NixOS at 24.05 and above refuses to build `bumbleee`.
+> error: Package ‘nvidia-x11-390.157’ in /nix/store/4jz704ypzh80nk0p00613dd7d0n1n9n3-nixos-24.05/nixos/pkgs/os-specific/linux/nvidia-x11/generic.nix:237 is marked as broken, refusing to evaluate.
+
+### Steps To Reproduce
+1. build `bumblebee`
+
+### Expected behavior
+No build failures.
+
+### Additional context
+
+The same issue exists for `primus`: https://github.com/NixOS/nixpkgs/issues/306786
+
+The packages is marked as broken only for kernel versions 6.2 and above: https://github.com/NixOS/nixpkgs/commit/0b14e79f1ca4b1722d222d8a089f5ee961be1a91
+
+Interesting is also, that for `bumblebee` (and `primus`) the `nvidia-x11` package is only required with `libsOnly = true`:
+https://github.com/NixOS/nixpkgs/blob/cc54fb41d13736e92229c21627ea4f22199fee6b/pkgs/top-level/all-packages.nix#L35276
+Could it be that in this context the package is not actually broken even at kernels above 6.1?
+
+### Workaround
+
+Pin the kernel to version 6.1.
+However, the usual `boot.kernelPackages` way does not work (why?).
+But overriding the default `linuxPackages` attribute with an overlay works:
+```
+  nixpkgs.overlays = [
+    (self: super: { linuxPackages = super.linuxPackages_6_1; })
+  ];
+```
+### Notify maintainers
+
+@abbradar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.93, NixOS, 24.05 (Uakari), 24.05.1409.cc54fb41d137`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/319838

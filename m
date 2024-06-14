@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.3.1 -> 1.3.2
-Date: Thu, 13 Jun 2024 19:38:11 +0000
-Message-ID: <315423.c2166631986@nixpkgs.nixlore.dev>
-In-Reply-To: <315423@nixpkgs.nixlore.dev>
-References: <315423@nixpkgs.nixlore.dev>
+Subject: Re: GLFW 3.4 does not work correctly with wayland
+Date: Fri, 14 Jun 2024 06:17:53 +0000
+Message-ID: <315397.c2167287999@nixpkgs.nixlore.dev>
+In-Reply-To: <315397@nixpkgs.nixlore.dev>
+References: <315397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315423#issuecomment-2166631986
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315397#issuecomment-2167287999
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it nontrivial to bump the dependency in Apptainer 1.2.5?
-
-Oops! I misunderstood what you were saying and thought you would like to bump Apptainer.
-
-I haven't tried manually " bumping" the dependency version before, but it sounds hacky. Maybe it would be easier to bump the Apptainer version.
+please provide an MWE

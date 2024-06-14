@@ -1,12 +1,12 @@
 From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] batmon: init at 0.0.1
-Date: Fri, 14 Jun 2024 08:59:42 +0000
-Message-ID: <318868.rc1639510444@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jun 2024 09:00:27 +0000
+Message-ID: <318868.rc1639511366@nixpkgs.nixlore.dev>
 In-Reply-To: <318868.rc1638755036@nixpkgs.nixlore.dev>
 References: <318868@nixpkgs.nixlore.dev> <318868.rc1638755036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868#discussion_r1639510444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868#discussion_r1639511366
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "batmon";
 > +    platforms = platforms.linux;
 
-Yes but the darwin builder (x86) failed and some told me it does not work on the darwin-arm arch ...
+I can apply but we will see the builder fail again ... :/

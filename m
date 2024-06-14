@@ -1,15 +1,24 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Wed, 12 Jun 2024 05:31:15 +0000
-Message-ID: <299309.c2162138849@nixpkgs.nixlore.dev>
-In-Reply-To: <299309@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ludusavi: install shell completions
+Date: Fri, 14 Jun 2024 21:33:57 +0000
+Message-ID: <299312.rc1640374234@nixpkgs.nixlore.dev>
+In-Reply-To: <299312.patch.364a2779e9ff@nixpkgs.nixlore.dev>
+References: <299312@nixpkgs.nixlore.dev> <299312.patch.364a2779e9ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2162138849
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299312#discussion_r1640374234
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might also be a good idea to set an list option in the `secrets` attribute set, `jwksFile`, so Nix can handle the templating for you?
+> diff --git a/pkgs/applications/backup/ludusavi/default.nix b/pkgs/applications/backup/ludusavi/default.nix
+> @@ -55,6 +57,11 @@ rustPlatform.buildRustPackage rec {
+>      install -Dm644 "assets/${pname}.desktop" -t "$out/share/applications/"
+>      install -Dm644 assets/MaterialIcons-Regular.ttf -t "$out/share/fonts/TTF/"
+>      install -Dm644 LICENSE -t "$out/share/licenses/${pname}/"
+> +
+
+```suggestion
+    '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```

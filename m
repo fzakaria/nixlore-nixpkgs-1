@@ -1,39 +1,31 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-devedition-unwrapped: 127.0b2 -> 128.0b3
-Date: Fri, 14 Jun 2024 21:30:32 +0000
-Message-ID: <319916.patch.11044b8a6a62@nixpkgs.nixlore.dev>
-In-Reply-To: <319916@nixpkgs.nixlore.dev>
-References: <319916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] python3Packages.torch: general cleanups and fixups
+Date: Fri, 14 Jun 2024 21:31:33 +0000
+Message-ID: <319711.rc1640372839@nixpkgs.nixlore.dev>
+In-Reply-To: <319711.rc1639834568@nixpkgs.nixlore.dev>
+References: <319711@nixpkgs.nixlore.dev> <319711.rc1639834568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319916/commits/11044b8a6a62a879e93ad878ae939c30d5bd078e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319711#discussion_r1640372839
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a460ee2e68e3bd01afdc73a446d5c4b697abee7)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -7,17 +7,9 @@
+> [...]
+>    autoAddDriverRunpath,
+> -  effectiveMagma ?
+> -    if cudaSupport then
+> -      magma-cuda-static
+> -    else if rocmSupport then
+> -      magma-hip
+> -    else
+> -      magma,
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index be4fe38bcf74..494874dbe215 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -62,13 +62,13 @@
- 
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "127.0b2";
-+    version = "128.0b3";
-     applicationName = "Mozilla Firefox Developer Edition";
-     requireSigning = false;
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "109e834e533db1a815151777170cdc0617a1f725ce8e5af04e63ac9e874edb22a33d51f2d85fcbb0c4132c3884785a54f6ea0ffaf7a0cc764e033fda311c48d6";
-+      sha512 = "b1313d35218adac5b81059f605b788188454f064c3192a6bb91a7c7b361fb2e087ac49177c48f23de517551b563489adfc7486bc4e6b95e5ae4aeac49aa5ac97";
-     };
- 
-     meta = {
+- Eval errors are prevented by supplying default values
+- The point of using `effective*` names is that we know for sure these don't exist in the package sets, so they're either explicitly supplied by the user or computed by us in the default value expression. (This is in response e.g. to "callPackages not to provide a value for some value")
+- IIRC the call-site override approach can break with overlays (maybe this is what you refer to with the torch's magma selection logic)
+
+But yes, it's annoying that `callPackage` actually serves multiple different purposes here, and also that it doesn't allow distinguishing between parent scopes at different depths... (to concur with "I'm also hesitant to use versioned package names; torch can build with CUDA 11.8 or 12.1")

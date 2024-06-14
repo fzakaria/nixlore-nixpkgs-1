@@ -1,19 +1,18 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Fri, 14 Jun 2024 17:09:19 +0000
-Message-ID: <319131.c2168442516@nixpkgs.nixlore.dev>
-In-Reply-To: <319131@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voicevox: init at 0.20.0
+Date: Fri, 14 Jun 2024 17:34:38 +0000
+Message-ID: <319403.c2168475845@nixpkgs.nixlore.dev>
+In-Reply-To: <319403@nixpkgs.nixlore.dev>
+References: <319403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#issuecomment-2168442516
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319403#issuecomment-2168475845
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please also squash the commits per-package.
+For the record, before I add `free = false`: the CI seems to run fine
+![image](https://github.com/NixOS/nixpkgs/assets/62384384/b10c1c1c-25cc-4abb-912c-4c07b3b01a4b)
 
-@fufexan Squashed a few, significant commits like adding a whole update script can stay in a separate commit. Please check.
-
-Builds fine with added `hyprutils`.
+I didn't wait out `aarch64-darwin`, but I assume it's gonna build fine.

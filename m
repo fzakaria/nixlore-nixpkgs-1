@@ -1,45 +1,43 @@
 From: "tri-ler" <tylerh689@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] octoprint.python.pkgs.firmwareupdater: init at 1.14.0
-Date: Fri, 14 Jun 2024 23:17:58 +0000
-Message-ID: <319931.patch.a422af9fc314@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] octoprint.python.pkgs.fullscreen: init at 0.0.6
+Date: Fri, 14 Jun 2024 23:17:59 +0000
+Message-ID: <319931.patch.d4f7f2ec8af4@nixpkgs.nixlore.dev>
 In-Reply-To: <319931@nixpkgs.nixlore.dev>
 References: <319931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319931/commits/a422af9fc314330b13555f584e66151f9feba96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319931/commits/d4f7f2ec8af42361cbbe10d3154c2c5ce21bec12
 X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 21 ++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index 56d5ebf5efef..6bfbe11728e6 100644
+index 6bfbe11728e6..96de58bb41ce 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -172,6 +172,27 @@ in
+@@ -193,6 +193,25 @@ in
      };
    };
  
-+  firmwareupdater = buildPlugin rec {
-+    pname = "firmwareupdater";
-+    version = "1.14.0";
++  fullscreen = buildPlugin rec {
++    pname = "fullscreen";
++    version = "0.0.6";
 +
 +    src = fetchFromGitHub {
-+      owner = "OctoPrint";
-+      repo = "OctoPrint-FirmwareUpdater";
++      owner = "BillyBlaze";
++      repo = "OctoPrint-FullScreen";
 +      rev = version;
-+      sha256 = "sha256-CUNjM/IJJS/lqccZ2B0mDOzv3k8AgmDreA/X9wNJ7iY=";
++      sha256 = "sha256-Z8twpj+gqgbiWWxNd9I9qflEAln5Obpb3cn34KwSc5A=";
 +    };
 +
-+    propagatedBuildInputs = with super; [ pyserial  ];
-+
 +    meta = with lib; {
-+      description = "Printer Firmware Updater";
-+      homepage = "https://github.com/OctoPrint/OctoPrint-FirmwareUpdater";
++      description = "Open webcam in fullscreen mode";
++      homepage = "https://github.com/BillyBlaze/OctoPrint-FullScreen";
 +      license = licenses.agpl3Only;
 +      maintainers = with maintainers; [ tri-ler ];
 +    };

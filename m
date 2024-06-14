@@ -1,15 +1,15 @@
-From: "akaihola" <akaihola@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Displaylink + suspend hangs if not connected to displays
-Date: Sun, 09 Jun 2024 09:59:20 +0000
-Message-ID: <281104.c2156422419@nixpkgs.nixlore.dev>
-In-Reply-To: <281104@nixpkgs.nixlore.dev>
-References: <281104@nixpkgs.nixlore.dev>
+Subject: Re: Allow in logind to specify a delay for hibernating when using "sleep-then-hibernating"
+Date: Fri, 14 Jun 2024 16:37:21 +0000
+Message-ID: <281081.c2168386144@nixpkgs.nixlore.dev>
+In-Reply-To: <281081@nixpkgs.nixlore.dev>
+References: <281081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281104#issuecomment-2156422419
-X-GitHub-Login: akaihola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281081#issuecomment-2168386144
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had the same on my Lenovo Carbon X1 Gen9 for some time now. I recently upgraded to NixOS 23.11, probably the symptom appeared at that time. Thanks for you workaround @tscolari, I'll try it out.
+I believe that this should be in the `[Sleep]` section of **`sleep.conf`**, not of `logind.conf`. Such an option should thus be added to `services.sleep`, which would need to be created. Other options that should be added to such are also in the documentation linked above.

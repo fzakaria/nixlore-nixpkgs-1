@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simp_le: 0.17.0 -> 0.20.0
-Date: Mon, 10 Jun 2024 18:01:35 +0000
-Message-ID: <266533.c2158977369@nixpkgs.nixlore.dev>
-In-Reply-To: <266533@nixpkgs.nixlore.dev>
-References: <266533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: move to buildNpmPackage & update to 3.15.0
+Date: Sat, 15 Jun 2024 18:13:59 +0000
+Message-ID: <266517.closed.1718475239@nixpkgs.nixlore.dev>
+In-Reply-To: <266517@nixpkgs.nixlore.dev>
+References: <266517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266533#issuecomment-2158977369
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266517
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #318865
+Closed without merging.

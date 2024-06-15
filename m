@@ -1,62 +1,51 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "foundationkitty" <foundationkitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hn-text: init at 0.1.4
-Date: Sat, 15 Jun 2024 17:55:32 +0000
-Message-ID: <320108.patch.0bf95267b359@nixpkgs.nixlore.dev>
-In-Reply-To: <320108@nixpkgs.nixlore.dev>
-References: <320108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ticktick: 2.0.10 -> 2.0.20
+Date: Sat, 15 Jun 2024 17:55:33 +0000
+Message-ID: <320109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320108/commits/0bf95267b3592ffc44060c501015f4665d349c99
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320109
+X-GitHub-Login: foundationkitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Zebreus <zebreus@zebre.us>
-(cherry picked from commit 069a42726adccb2a72ba7900aa9a4525bfd85e21)
----
- pkgs/by-name/hn/hn-text/package.nix | 35 +++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/hn/hn-text/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/hn/hn-text/package.nix b/pkgs/by-name/hn/hn-text/package.nix
-new file mode 100644
-index 000000000000..e07f31a34230
---- /dev/null
-+++ b/pkgs/by-name/hn/hn-text/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "hn-text";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "piqoni";
-+    repo = "hn-text";
-+    rev = "v${version}";
-+    hash = "sha256-YoPdYuNlWrLITyd2XeCOeGy70Ews1rvtOQzYZAQTI+Y=";
-+  };
-+
-+  vendorHash = "sha256-lhghteKspXK1WSZ3dVHaTgx2BRx9S7yGNbvRYZKeA+s=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast, easy-to-use and distraction-free Hacker News terminal client";
-+    homepage = "https://github.com/piqoni/hn-text";
-+    license = lib.licenses.mit;
-+    mainProgram = "hn-text";
-+    maintainers = with lib.maintainers; [ Guanran928 ];
-+  };
-+}
+(accidentally closed #310448, didn't know how to fix)
+
+bump to latest client version (2.0.20)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320109
+base-commit: ed7c5230a7654fba5cfe5dec9e75ae29a3087980

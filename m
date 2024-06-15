@@ -1,15 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cavalier Don't work as expected
-Date: Sat, 15 Jun 2024 15:38:43 +0000
-Message-ID: <319369.closed.1718465923@nixpkgs.nixlore.dev>
-In-Reply-To: <319369@nixpkgs.nixlore.dev>
-References: <319369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavalier: fix missing libGL runtime dep
+Date: Sat, 15 Jun 2024 15:39:09 +0000
+Message-ID: <319378.c2169947393@nixpkgs.nixlore.dev>
+In-Reply-To: <319378@nixpkgs.nixlore.dev>
+References: <319378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319369
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319378#issuecomment-2169947393
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.05`:
+- #320082

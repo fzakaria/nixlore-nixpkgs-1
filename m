@@ -1,19 +1,21 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inav-configurator: 5.1.0 -> 7.1.1, 6.1.0, versioned packaging
-Date: Sat, 15 Jun 2024 13:25:47 +0000
-Message-ID: <310815.c2169602877@nixpkgs.nixlore.dev>
-In-Reply-To: <310815@nixpkgs.nixlore.dev>
-References: <310815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
+Date: Sat, 15 Jun 2024 14:56:37 +0000
+Message-ID: <310617.c2169843347@nixpkgs.nixlore.dev>
+In-Reply-To: <310617@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310815#issuecomment-2169602877
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2169843347
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see
-* https://github.com/NixOS/nixpkgs/pull/320052
-* https://github.com/NixOS/nixpkgs/pull/320054
-* https://github.com/NixOS/nixpkgs/pull/320055
-* https://github.com/NixOS/nixpkgs/pull/320056
+I rebased to nixos-unstable and separated v1 and v2 to their own independent packages. The result is really simpler.
+
+@bjornfor I added myself as co-maintainer to v1. Do you agree?
+
+Other changes:
+- added an update script to make updates easier/automated
+- v2 uses `enablePython` parameter (I'll probably do the same with v1 - sorry for not doing it in one shot)

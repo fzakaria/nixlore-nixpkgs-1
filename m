@@ -1,27 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: merge into single file
-Date: Fri, 14 Jun 2024 23:30:32 +0000
-Message-ID: <317845.rc1640452993@nixpkgs.nixlore.dev>
-In-Reply-To: <317845.rc1639521310@nixpkgs.nixlore.dev>
-References: <317845@nixpkgs.nixlore.dev> <317845.rc1639521310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wishbone-tool: 0.6.9 -> 0.7.9
+Date: Sat, 15 Jun 2024 00:09:31 +0000
+Message-ID: <317625.c2168956827@nixpkgs.nixlore.dev>
+In-Reply-To: <317625@nixpkgs.nixlore.dev>
+References: <317625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317845#discussion_r1640452993
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317625#issuecomment-2168956827
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dmd/package.nix b/pkgs/by-name/dm/dmd/package.nix
-> @@ -1,5 +1,216 @@
-> [...]
-> +  '';
-> +
-> +  preFixup = ''
-> +    find $out/bin -type f -exec ${removeReferencesTo}/bin/remove-references-to -t ${dmdBin}/dmd '{}' +
-> +  '';
-> +
-> +  disallowedReferences = [ dmdBootstrap ];
-> +
-
-Done, thanks!
+The tool seems to have changed license from BSD 2 to Apache 2 somewhere in between these releases

@@ -1,50 +1,74 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Improve the `makeSetupHook` example
-Date: Sat, 15 Jun 2024 17:55:00 +0000
-Message-ID: <320107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Improve the `makeSetupHook` example
+Date: Sat, 15 Jun 2024 17:55:01 +0000
+Message-ID: <320107.patch.2be37441da9a@nixpkgs.nixlore.dev>
+In-Reply-To: <320107@nixpkgs.nixlore.dev>
+References: <320107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320107/commits/2be37441da9a0667194c631d3ad696c812c93d6a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 also format it with nixfmt
-Closes https://github.com/NixOS/nixpkgs/issues/320047
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../special/makesetuphook.section.md          | 38 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320107
-base-commit: 7938d40a6028b27e6fda662e0b0a5f7dcc2d777c
+diff --git a/doc/build-helpers/special/makesetuphook.section.md b/doc/build-helpers/special/makesetuphook.section.md
+index e83164b7eb70..179d8d456372 100644
+--- a/doc/build-helpers/special/makesetuphook.section.md
++++ b/doc/build-helpers/special/makesetuphook.section.md
+@@ -9,22 +9,40 @@ pkgs.makeSetupHook {
+   name = "something-hook";
+   propagatedBuildInputs = [ pkgs.commandsomething ];
+   depsTargetTargetPropagated = [ pkgs.libsomething ];
+-} ./script.sh
++} ./script.sh;
+ ```
+ 
+ ### setup hook that depends on the hello package and runs hello and @shell@ is substituted with path to bash {#sec-pkgs.makeSetupHook-usage-example}
+ 
+ ```nix
+-pkgs.makeSetupHook {
++pkgs.makeSetupHook
++  {
+     name = "run-hello-hook";
+-    propagatedBuildInputs = [ pkgs.hello ];
+-    substitutions = { shell = "${pkgs.bash}/bin/bash"; };
+-    passthru.tests.greeting = callPackage ./test { };
+-    meta.platforms = lib.platforms.linux;
+-} (writeScript "run-hello-hook.sh" ''
+-    #!@shell@
+-    hello
+-'')
++    # Put dependencies here if they have hooks or necessary dependencies propagated
++    # otherwise prefer direct paths to executables.
++    propagatedBuildInputs = [
++      pkgs.hello
++      pkgs.cowsay
++    ];
++    substitutions = {
++      shell = "${pkgs.bash}/bin/bash";
++      cowsay = "${pkgs.cowsay}/bin/cowsay";
++    };
++  }
++  (
++    writeScript "run-hello-hook.sh" ''
++      #!@shell@
++      # the direct path to the executable has to be here because
++      # this will be run when the file is sourced
++      # at which point '$PATH' has not yet been populated with inputs
++      @cowsay@ cow
++
++      _printHelloHook() {
++        hello
++      }
++      preConfigureHooks+=(_printHelloHook)
++    ''
++  );
+ ```
+ 
+ ## Attributes {#sec-pkgs.makeSetupHook-attributes}

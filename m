@@ -1,15 +1,23 @@
-From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
+From: "fdnt7" <fdnt7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_(BROKEN_DOWNGRADE)_Update_request:_nomad_1.7.7_=E2=86=92_1.?= =?utf-8?q?8_(was_1.8)?=
-Date: Sat, 15 Jun 2024 08:52:38 +0000
-Message-ID: <318450.c2169220149@nixpkgs.nixlore.dev>
-In-Reply-To: <318450@nixpkgs.nixlore.dev>
-References: <318450@nixpkgs.nixlore.dev>
+Subject: Re: MuseScore does not detect Muse Sounds Manager
+Date: Sat, 15 Jun 2024 12:22:53 +0000
+Message-ID: <318210.c2169450059@nixpkgs.nixlore.dev>
+In-Reply-To: <318210@nixpkgs.nixlore.dev>
+References: <318210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318450#issuecomment-2169220149
-X-GitHub-Login: koalalorenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318210#issuecomment-2169450059
+X-GitHub-Login: fdnt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cottand Thank you so much! :) I appreciate so much this message and the good work you'all are doing! 🚀 I do appreciate also to know that `nomad` will be upgraded to 1.8 after it leaves the `1.8.0` mark, it feels nice to know that! <3
+> It's weird because `nix-locate libMuseSamplerCoreLib.so` returns nothing... There is:
+> 
+> [musescore/MuseScore#15562](https://github.com/musescore/MuseScore/issues/15562)
+> 
+> Which may be related.
+
+~~I've looked into this. The workaround of running `mscore` as `LD_LIBRARY_PATH=/usr/lib mscore` worked. My `LD_LIBRARY_PATH` environment variable is empty. I've also updated to MuseScore `4.3.2`; the issue persists, so it's probably not a version-specific issue. Is yours set to something so it works on your machine? I'd love to know.~~
+
+Edit: I was mistaken, setting the `LD_LIBRARY_PATH=/usr/lib mscore` still doesn't detect Muse Sounds.

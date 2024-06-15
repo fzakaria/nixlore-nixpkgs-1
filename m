@@ -1,61 +1,18 @@
-From: "catleeball" <catleeball@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python-ffmpeg
-Date: Sat, 15 Jun 2024 21:56:45 +0000
-Message-ID: <320143@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-pgrx
+Date: Sat, 15 Jun 2024 22:11:19 +0000
+Message-ID: <320131.c2170942248@nixpkgs.nixlore.dev>
+In-Reply-To: <320131@nixpkgs.nixlore.dev>
+References: <320131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320143
-X-GitHub-Login: catleeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320131#issuecomment-2170942248
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-From its github:
-
-> A python binding for FFmpeg which provides sync and async APIs
-
-**Metadata**
-
-* homepage URL: https://python-ffmpeg.readthedocs.io/en/latest/
-* source URL: https://github.com/jonghwanhyeon/python-ffmpeg
-* license: MIT
-* platforms: Linux
-
-**Notes**
-
-Note that ffmpeg is a runtime dependency, but isn't needed to build the package.
-
-With ffmpeg installed globally in my `/etc/nixos/configuration.nix`, I checked and was able to run it using a pretty simple nix shell that installs it from pip if that's helpful:
-```
-let
-  pkgs = import <nixpkgs> {};
-  pythonPackages = pkgs.python3Packages;
-in
-pkgs.mkShell rec {
-  venvDir = "./.venv";
-  buildInputs = with pythonPackages; [
-    python
-    venvShellHook
-  ];
-
-  postVenvCreation = ''
-    unset SOURCE_DATE_EPOCH
-    pip install python-ffmpeg
-  '';
-
-  postShellHook = ''
-    unset SOURCE_DATE_EPOCH
-  '';
-}
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320143
+Its most likely a version issue.
+Cargo pgrx is very version sensitive. Every minor upgrade is breaking. Ive been waiting for 1.0 to try to make the upgrade in nixpkgs otherwise we have to add and maitain every minor version.
+You cam try with a different version is you want and that might solve your problem.
+Sorry for not having a better solution than this unfortunately.

@@ -1,52 +1,108 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] homebox: init at 0.13.0; nixos/homebox: init
-Date: Sat, 15 Jun 2024 13:40:43 +0000
-Message-ID: <320060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] homebox: init at 0.13.0
+Date: Sat, 15 Jun 2024 13:40:44 +0000
+Message-ID: <320060.patch.4be8e799dba7@nixpkgs.nixlore.dev>
+In-Reply-To: <320060@nixpkgs.nixlore.dev>
+References: <320060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320060/commits/4be8e799dba7abfbfa902bf90ad5dab4c9f203f5
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added a new module for homebox.
-This closes #309299 and would replace #273639 as that seems abandoned.
-
-The project itself was archived a few days ago, but since it is currently still working perfectly fine I would not see this as blocking. I will keep looking if any promising forks turn up and might switch to that or if the project actually dies I will try to keep it working as long as I can, removing it if it turns out to be broken for good.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ho/homebox/package.nix | 83 +++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/ho/homebox/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320060
-base-commit: fa4b81d8e9ad1f7b35c9f2cdb41318e3487eaf9a
+diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+new file mode 100644
+index 000000000000..74a7309df9d1
+--- /dev/null
++++ b/pkgs/by-name/ho/homebox/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  pnpm,
++  nodejs,
++  go,
++  git,
++  cacert,
++}:
++let
++  pname = "homebox";
++  version = "0.13.0";
++  src = fetchFromGitHub {
++    owner = "sysadminsmedia";
++    repo = "homebox";
++    rev = "v${version}";
++    hash = "sha256-mhb4q0ja94TjvOzl28WVb3uzkR9MKlqifFJgUo6hfrA=";
++  };
++in
++buildGoModule {
++  inherit pname version src;
++
++  vendorHash = "sha256-QRmP6ichKjwDWEx13sEs1oetc4nojGyJnKafAATTNTA=";
++  modRoot = "backend";
++  # the goModules derivation inherits our buildInputs and buildPhases
++  # Since we do pnpm thing in those it fails if we don't explicitely remove them
++  overrideModAttrs = _: {
++    nativeBuildInputs = [
++      go
++      git
++      cacert
++    ];
++    preBuild = "";
++  };
++
++  pnpmDeps = pnpm.fetchDeps {
++    inherit pname version;
++    src = "${src}/frontend";
++    hash = "sha256-MdTZJ/Ichpwc54r7jZjiFD12YOdRzHSuzRZ/PnDk2mY=";
++  };
++  pnpmRoot = "../frontend";
++
++  env.NUXT_TELEMETRY_DISABLED = 1;
++
++  preBuild = ''
++    pushd ../frontend
++
++    pnpm build
++
++    popd
++
++    mkdir -p ./app/api/static/public
++    cp -r ../frontend/.output/public/* ./app/api/static/public
++  '';
++
++  nativeBuildInputs = [
++    pnpm
++    pnpm.configHook
++    nodejs
++  ];
++
++  CGO_ENABLED = 0;
++  GOOS = "linux";
++  doCheck = false;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-extldflags=-static"
++    "-X main.version=${version}"
++    "-X main.commit=${version}"
++  ];
++
++  meta = {
++    mainProgram = "api";
++    homepage = "https://hay-kot.github.io/homebox/";
++    description = "Inventory and organization system built for the Home User";
++    maintainers = with lib.maintainers; [ patrickdag ];
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.linux;
++  };
++}

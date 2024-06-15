@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gpsoauth: 1.1.0 -> 1.1.1
-Date: Sat, 15 Jun 2024 13:38:38 +0000
-Message-ID: <319947.merged.1718458718@nixpkgs.nixlore.dev>
-In-Reply-To: <319947@nixpkgs.nixlore.dev>
-References: <319947@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pynmeagps:_1.0.36_=E2=86=92_1.0?= =?utf-8?q?.38?=
+Date: Sat, 15 Jun 2024 13:40:06 +0000
+Message-ID: <319915.r2120444154@nixpkgs.nixlore.dev>
+In-Reply-To: <319915@nixpkgs.nixlore.dev>
+References: <319915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319915#pullrequestreview-2120444154
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8db64451223700520437b71ab5931d7b45ad1b1d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

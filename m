@@ -1,80 +1,82 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission: vendor openssl 3 patch
-Date: Sat, 15 Jun 2024 20:46:36 +0000
-Message-ID: <320135.patch.7c128392f969@nixpkgs.nixlore.dev>
-In-Reply-To: <320135@nixpkgs.nixlore.dev>
-References: <320135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: actually run go tests
+Date: Sat, 15 Jun 2024 20:57:30 +0000
+Message-ID: <320085.c2170757712@nixpkgs.nixlore.dev>
+In-Reply-To: <320085@nixpkgs.nixlore.dev>
+References: <320085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320135/commits/7c128392f96982d324b61fc1d673b8224e5c5828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085#issuecomment-2170757712
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentoo deleted version 3 and files
----
- .../networking/p2p/transmission/default.nix   |  5 +--
- .../transmission-3.00-openssl-3.patch         | 37 +++++++++++++++++++
- 2 files changed, 38 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/networking/p2p/transmission/transmission-3.00-openssl-3.patch
+Hmm, this consistently fails to build for me:
 
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index 9d6b95754c61..39c160c771d8 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -46,10 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     # fix build with openssl 3.0
--    (fetchurl {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-p2p/transmission/files/transmission-3.00-openssl-3.patch";
--      hash = "sha256-peVrkGck8AfbC9uYNfv1CIu1alIewpca7A6kRXjVlVs=";
--    })
-+    ./transmission-3.00-openssl-3.patch
-   ];
- 
-   outputs = [ "out" "apparmor" ];
-diff --git a/pkgs/applications/networking/p2p/transmission/transmission-3.00-openssl-3.patch b/pkgs/applications/networking/p2p/transmission/transmission-3.00-openssl-3.patch
-new file mode 100644
-index 000000000000..f288298cbf3d
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/transmission/transmission-3.00-openssl-3.patch
-@@ -0,0 +1,37 @@
-+From 6ee128b95bacaff20746538dc97c2b8e2b9fcc29 Mon Sep 17 00:00:00 2001
-+From: Mike Gilbert <floppym@gentoo.org>
-+Date: Sun, 15 May 2022 10:54:38 -0400
-+Subject: [PATCH] openssl: load "legacy" provider for RC4
-+
-+---
-+ libtransmission/crypto-utils-openssl.c | 7 +++++++
-+ 1 file changed, 7 insertions(+)
-+
-+diff --git a/libtransmission/crypto-utils-openssl.c b/libtransmission/crypto-utils-openssl.c
-+index 45fd71913..14d680654 100644
-+--- a/libtransmission/crypto-utils-openssl.c
-++++ b/libtransmission/crypto-utils-openssl.c
-+@@ -20,6 +20,9 @@
-+ #include <openssl/rand.h>
-+ #include <openssl/ssl.h>
-+ #include <openssl/x509.h>
-++#if OPENSSL_VERSION_MAJOR >= 3
-++#include <openssl/provider.h>
-++#endif
-+ 
-+ #include "transmission.h"
-+ #include "crypto-utils.h"
-+@@ -184,6 +187,10 @@ static void openssl_evp_cipher_context_free(EVP_CIPHER_CTX* handle)
-+ 
-+ tr_rc4_ctx_t tr_rc4_new(void)
-+ {
-++#if OPENSSL_VERSION_MAJOR >= 3
-++    OSSL_PROVIDER_load(NULL, "default");
-++    OSSL_PROVIDER_load(NULL, "legacy");
-++#endif
-+     EVP_CIPHER_CTX* handle = EVP_CIPHER_CTX_new();
-+ 
-+     if (check_result(EVP_CipherInit_ex(handle, EVP_rc4(), NULL, NULL, NULL, -1)))
-+-- 
-+2.35.1
-+
+```
+2024/06/15 20:56:10 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/go-build3765734460/b001/data/actions_artifacts
+
+[1] Test Check
+OK
+
+All done (checks: 1).
+--- FAIL: TestAddRecursiveExclude (0.00s)
+    --- FAIL: TestAddRecursiveExclude/File_inside_directory (0.00s)
+        --- FAIL: TestAddRecursiveExclude/File_inside_directory/No_exclude (0.00s)
+            dump_test.go:83:
+                        Error Trace:    /build/source/cmd/dump_test.go:83
+                        Error:          Not equal:
+                                        expected: "deep/nested/folder/example"
+                                        actual  : "deep/nested/folder/another-file"
+
+                                        Diff:
+                                        --- Expected
+                                        +++ Actual
+                                        @@ -1 +1 @@
+                                        -deep/nested/folder/example
+                                        +deep/nested/folder/another-file
+                        Test:           TestAddRecursiveExclude/File_inside_directory/No_exclude
+            dump_test.go:84:
+                        Error Trace:    /build/source/cmd/dump_test.go:84
+                        Error:          Not equal:
+                                        expected: "deep/nested/folder/another-file"
+                                        actual  : "deep/nested/folder/example"
+
+                                        Diff:
+                                        --- Expected
+                                        +++ Actual
+                                        @@ -1 +1 @@
+                                        -deep/nested/folder/another-file
+                                        +deep/nested/folder/example
+                        Test:           TestAddRecursiveExclude/File_inside_directory/No_exclude
+
+Forgejo: Protocol: format length error
+
+Forgejo: Protocol: format length error
+
+Forgejo: Protocol: write error
+
+Forgejo: Protocol: write error
+
+2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigratePackages255460776/001
+2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/001
+2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/002
+2024/06/15 20:56:11 ...d/migrate_storage.go:174:func3() [W] ignored: actions artifact /notfound exists in the database but not in storage
+FAIL
+FAIL    code.gitea.io/gitea/cmd 1.012s
+FAIL
+error: builder for '/nix/store/l1cgsk6jmnjk7i8jr2d5ha1hpggdics4-forgejo-7.0.4.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > Forgejo: Protocol: write error
+       >
+       > 2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigratePackages255460776/001
+       > 2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/001
+       > 2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/002
+       > 2024/06/15 20:56:11 ...d/migrate_storage.go:174:func3() [W] ignored: actions artifact /notfound exists in the database but not in storage
+       > FAIL
+       > FAIL    code.gitea.io/gitea/cmd 1.012s
+       > FAIL
+       For full logs, run 'nix log /nix/store/l1cgsk6jmnjk7i8jr2d5ha1hpggdics4-forgejo-7.0.4.drv'.
+```

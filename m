@@ -1,194 +1,59 @@
-From: "David Wirtz" <david@familiewirtz.de>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q
-Date: Sat, 15 Jun 2024 04:03:48 +0000
-Message-ID: <319968.patch.ad128ea51f2f@nixpkgs.nixlore.dev>
-In-Reply-To: <319968@nixpkgs.nixlore.dev>
-References: <319968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {influxdb, influxdb2}: update to fix build on Rust 1.78
+Date: Sat, 15 Jun 2024 04:05:19 +0000
+Message-ID: <319969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319968/commits/ad128ea51f2fe8fe148f33960859699c14ecce0a
-X-GitHub-Login: Codeleiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319969
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/finance/odoo/default.nix |  20 ++--
- pkgs/applications/finance/odoo/odoo16.nix  | 114 +++++++++++++++++++++
- 2 files changed, 128 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/applications/finance/odoo/odoo16.nix
+**This also fixes a new build failure after Rust was updated.**
 
-diff --git a/pkgs/applications/finance/odoo/default.nix b/pkgs/applications/finance/odoo/default.nix
-index b9829326768a..11fc82ceb0f2 100644
---- a/pkgs/applications/finance/odoo/default.nix
-+++ b/pkgs/applications/finance/odoo/default.nix
-@@ -18,28 +18,35 @@ let
-         };
-       });
-       werkzeug = super.werkzeug.overridePythonAttrs (old: rec {
--        version = "2.3.7";
-+        version = "3.0.3";#"3.0.0";#2.3.7
-         src = old.src.override {
-           inherit version;
--          hash = "sha256-K4wORHtLnbzIXdl7butNy69si2w74L1lTiVVPgohV9g=";
-+          hash = "sha256-CX5b/anwq6jaa4VFFG3vSB0Gqn0yZudEjizM9n3YvRg=";#"sha256-P//03MMttS7zzJTf8wAKPChGiQ86WlGACie5CcXncPA=";# from 3.0.0 hash = "sha256-K4wORHtLnbzIXdl7butNy69si2w74L1lTiVVPgohV9g="; #from 2.3.7
-+        };
-+      });
-+      rjsmin = super.rjsmin.overridePythonAttrs (old: rec {
-+        version = "1.1.0";
-+        src = old.src.override {
-+          inherit version;
-+          hash = "sha256-sV3HXHH2XZSTqMf6Iz/c7II+PxuIrYSoQ//vSbM4rDI=";
-         };
-       });
-     };
-   };
- 
--  odoo_version = "16.0";
--  odoo_release = "20231024";
-+  odoo_version = "17.0";
-+  odoo_release = "20240603";
- in python.pkgs.buildPythonApplication rec {
-   pname = "odoo";
-   version = "${odoo_version}.${odoo_release}";
- 
-   format = "setuptools";
- 
--  # latest release is at https://github.com/odoo/docker/blob/master/16.0/Dockerfile
-+  # latest release is at https://github.com/odoo/docker/blob/master/17.0/Dockerfile
-   src = fetchzip {
-     url = "https://nightly.odoo.com/${odoo_version}/nightly/src/odoo_${version}.zip";
-     name = "${pname}-${version}";
--    hash = "sha256-Ux8RfA7kWLKissBBY5wrfL+aKKw++5BxjP3Vw0JAOsk="; # odoo
-+    hash = "sha256-EhPCTDQKcUePA0eCoZlvEiCt+kxE+i/xRh9fGY+pvfM=";#"sha256-jMAzIKDG6mRfdgrFa6yyq6OVj4og6O8HC5PrMfYRQbg="; # odoo
-   };
- 
-   # needs some investigation
-@@ -90,6 +97,7 @@ in python.pkgs.buildPythonApplication rec {
-     xlsxwriter
-     xlwt
-     zeep
-+    rjsmin
- 
-     setuptools
-     mock
-diff --git a/pkgs/applications/finance/odoo/odoo16.nix b/pkgs/applications/finance/odoo/odoo16.nix
-new file mode 100644
-index 000000000000..b9829326768a
---- /dev/null
-+++ b/pkgs/applications/finance/odoo/odoo16.nix
-@@ -0,0 +1,114 @@
-+{ stdenv
-+, lib
-+, fetchzip
-+, python310
-+, rtlcss
-+, wkhtmltopdf
-+, nixosTests
-+}:
-+
-+let
-+  python = python310.override {
-+    packageOverrides = self: super: {
-+      flask = super.flask.overridePythonAttrs (old: rec {
-+        version = "2.3.3";
-+        src = old.src.override {
-+          inherit version;
-+          hash = "sha256-CcNHqSqn/0qOfzIGeV8w2CZlS684uHPQdEzVccpgnvw=";
-+        };
-+      });
-+      werkzeug = super.werkzeug.overridePythonAttrs (old: rec {
-+        version = "2.3.7";
-+        src = old.src.override {
-+          inherit version;
-+          hash = "sha256-K4wORHtLnbzIXdl7butNy69si2w74L1lTiVVPgohV9g=";
-+        };
-+      });
-+    };
-+  };
-+
-+  odoo_version = "16.0";
-+  odoo_release = "20231024";
-+in python.pkgs.buildPythonApplication rec {
-+  pname = "odoo";
-+  version = "${odoo_version}.${odoo_release}";
-+
-+  format = "setuptools";
-+
-+  # latest release is at https://github.com/odoo/docker/blob/master/16.0/Dockerfile
-+  src = fetchzip {
-+    url = "https://nightly.odoo.com/${odoo_version}/nightly/src/odoo_${version}.zip";
-+    name = "${pname}-${version}";
-+    hash = "sha256-Ux8RfA7kWLKissBBY5wrfL+aKKw++5BxjP3Vw0JAOsk="; # odoo
-+  };
-+
-+  # needs some investigation
-+  doCheck = false;
-+
-+  makeWrapperArgs = [
-+    "--prefix" "PATH" ":" "${lib.makeBinPath [ wkhtmltopdf rtlcss ]}"
-+  ];
-+
-+  propagatedBuildInputs = with python.pkgs; [
-+    babel
-+    chardet
-+    cryptography
-+    decorator
-+    docutils
-+    ebaysdk
-+    freezegun
-+    gevent
-+    greenlet
-+    idna
-+    jinja2
-+    libsass
-+    lxml
-+    markupsafe
-+    num2words
-+    ofxparse
-+    passlib
-+    pillow
-+    polib
-+    psutil
-+    psycopg2
-+    pydot
-+    pyopenssl
-+    pypdf2
-+    pyserial
-+    python-dateutil
-+    python-ldap
-+    python-stdnum
-+    pytz
-+    pyusb
-+    qrcode
-+    reportlab
-+    requests
-+    urllib3
-+    vobject
-+    werkzeug
-+    xlrd
-+    xlsxwriter
-+    xlwt
-+    zeep
-+
-+    setuptools
-+    mock
-+  ];
-+
-+  # takes 5+ minutes and there are not files to strip
-+  dontStrip = true;
-+
-+  passthru = {
-+    updateScript = ./update.sh;
-+    tests = {
-+      inherit (nixosTests) odoo;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Open Source ERP and CRM";
-+    homepage = "https://www.odoo.com/";
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ mkg20001 ];
-+  };
-+}
+New patch addresses issues with Rust 1.78 until `influxdb2` updates `flux >= v0.195.0`. Removes `no-deny-warnings.patch` and previous Rust version patch as they are not needed anymore.
+
+Fixes #319973
+
+## Description of changes
+
+- v2.7.2 does not exist. We do not speak of v2.7.2.
+- v2.7.3 updates Flux to 0.194.3
+- https://github.com/influxdata/influxdb/releases/tag/v2.7.4
+- https://github.com/influxdata/influxdb/releases/tag/v2.7.5
+- https://github.com/influxdata/influxdb/releases/tag/v2.7.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/319969
+base-commit: e2bc29663faba1601c15560d52ae341eb21c1543

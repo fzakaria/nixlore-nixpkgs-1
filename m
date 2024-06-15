@@ -1,64 +1,17 @@
-From: "Honnip" <me@honnip.page>
+From: "brahyerr" <brahyerr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.43.6 -> 1.44.2
-Date: Sat, 15 Jun 2024 04:18:03 +0000
-Message-ID: <319970.patch.f2e2f92866aa@nixpkgs.nixlore.dev>
-In-Reply-To: <319970@nixpkgs.nixlore.dev>
-References: <319970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 20240606.457 -> 20240612.1012
+Date: Sat, 15 Jun 2024 04:21:37 +0000
+Message-ID: <319935.r2120032327@nixpkgs.nixlore.dev>
+In-Reply-To: <319935@nixpkgs.nixlore.dev>
+References: <319935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319970/commits/f2e2f92866aa68488495fd17268e60685eabfedc
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319935#pullrequestreview-2120032327
+X-GitHub-Login: brahyerr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 3f59d8eff6d0..f1a970485107 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -13,16 +13,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.43.6";
-+  version = "1.44.2";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8yBcSiaav28AevAH5wh0VwpMR5U5Vong8D+UFCx/wjo=";
-+    hash = "sha256-Q76j1cbRL52jmmkpTZMkpP3/FCeGZqKYAN819mQY9BE=";
-   };
- 
--  cargoHash = "sha256-o8DsFtn3+gtIMO5LS3mHbQS1iWT46iC9ZHr8hEOXZrs=";
-+  cargoHash = "sha256-UtnHOzlko5RUAbohwU755BDLSF/Rx20vabaKokEsRLU=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index 9e98aba8af8a..27834540978a 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -10,11 +10,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.91.1";
-+  version = "0.93.1";
-   shas = {
--    x86_64-linux = "sha256-2J/YDTtSCXo2nsO0Lx6mJqKSFu2hUc8HmNAL2SD9ImI=";
--    aarch64-linux = "sha256-NwuDVaEbYWZfF2epVPPhIKM1aw35e8Bp5siBoREpym8=";
--    x86_64-darwin = "sha256-JNf4Me4VMdvjgYM4OyCUlQW6Q/OdQ2BuDNWFKI4sbtg=";
--    aarch64-darwin = "sha256-WVBDiGWVBvMiKNgPaPw8KQChARkFDfx8Nt9QEobGNG4=";
-+    x86_64-linux = "sha256-ttbwIxzMgihfwwjh3usu7FxVTwLt7ceXU+MyaxXfkxk=";
-+    aarch64-linux = "sha256-rlyY4C4FMHTyPUzqHKYzToIs9tJunTXEor9wc/7zH/0=";
-+    x86_64-darwin = "sha256-IUDe0ogBSCaz1q+uXepOi883hamtJYqBPtNfrm/y6Qo=";
-+    aarch64-darwin = "sha256-53PuHq7AUi21cjopoFakzLuJyqSJ9VeF7g53IWxFXAI=";
-   };
- }
+Reviewed-by: brahyerr <brahyerr@users.noreply.github.com>

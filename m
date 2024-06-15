@@ -1,55 +1,45 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firefly-iii: 6.1.16 -> 6.1.17
-Date: Sat, 15 Jun 2024 13:34:52 +0000
-Message-ID: <320058.patch.3863fd9a6a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/firefly-iii: Use postgres 16
+Date: Sat, 15 Jun 2024 13:34:53 +0000
+Message-ID: <320058.patch.b9e13e352899@nixpkgs.nixlore.dev>
 In-Reply-To: <320058@nixpkgs.nixlore.dev>
 References: <320058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320058/commits/3863fd9a6a72d202d0956cd0edb74d6aab1e37e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320058/commits/b9e13e352899150889d45fdb7a50ad89969d50ee
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/firefly-iii.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index f1c88db5c3bb..6d94cf3ad4eb 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -8,20 +8,20 @@
+diff --git a/nixos/tests/firefly-iii.nix b/nixos/tests/firefly-iii.nix
+index 2373ba836026..f8e4ca4bfe2b 100644
+--- a/nixos/tests/firefly-iii.nix
++++ b/nixos/tests/firefly-iii.nix
+@@ -39,12 +39,13 @@ in
+         DB_DATABASE = "firefly";
+         DB_USERNAME = "firefly";
+         DB_PASSWORD_FILE = "/etc/postgres-pass";
++        PGSQL_SCHEMA = "firefly";
+       };
+     };
  
- let
-   pname = "firefly-iii";
--  version = "6.1.16";
-+  version = "6.1.17";
-   phpPackage = php83;
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     rev = "v${version}";
--    hash = "sha256-1I4Wm10mmloqeWcpc4XloNATpvroiw6m8MiSVsoB6xo=";
-+    hash = "sha256-KbTHbhv+8Lv5fk1Z8nxICySk6MK6Xc3TNATSIUnENa4=";
-   };
- 
-   assets = buildNpmPackage {
-     pname = "${pname}-assets";
-     inherit version src;
--    npmDepsHash = "sha256-Ff7pDKoXvyj/gR+ljQsCjtyzxzJ7/zN6hRMEAderqOg=";
-+    npmDepsHash = "sha256-Nlz+zsvUx9X70uofh8dWEvru8SAQzIh+XxGGOH5npyY=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -36,7 +36,7 @@ in
- phpPackage.buildComposerProject (finalAttrs: {
-   inherit pname src version;
- 
--  vendorHash = "sha256-BanSEqE3KN46VtEZH0TVWUBrgPCwmd2TjheYq+e+lzo=";
-+  vendorHash = "sha256-mDVmZUCER1eaTXhh8VIbGbPkkpOeE6fTBhq8UnTlWPc=";
- 
-   passthru = {
-     inherit phpPackage;
+     services.postgresql = {
+       enable = true;
+-      package = pkgs.postgresql_15;
++      package = pkgs.postgresql_16;
+       authentication = ''
+         local all postgres peer
+         local firefly firefly password
+@@ -52,6 +53,7 @@ in
+       initialScript = pkgs.writeText "firefly-init.sql" ''
+         CREATE USER "firefly" WITH LOGIN PASSWORD '${db-pass}';
+         CREATE DATABASE "firefly" WITH OWNER "firefly";
++        \c firefly
+         CREATE SCHEMA AUTHORIZATION firefly;
+       '';
+     };

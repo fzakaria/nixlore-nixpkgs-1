@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "res0Nanz" <res0Nanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312: 3.12.3 -> 3.12.4
-Date: Sat, 15 Jun 2024 12:59:42 +0000
-Message-ID: <317935.c2169541126@nixpkgs.nixlore.dev>
-In-Reply-To: <317935@nixpkgs.nixlore.dev>
-References: <317935@nixpkgs.nixlore.dev>
+Subject: Re: sourcehut.git: permission issues for `fcgiwrap` after upgrading to 24.05
+Date: Sat, 15 Jun 2024 18:23:33 +0000
+Message-ID: <317865.c2170470561@nixpkgs.nixlore.dev>
+In-Reply-To: <317865@nixpkgs.nixlore.dev>
+References: <317865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317935#issuecomment-2169541126
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317865#issuecomment-2170470561
+X-GitHub-Login: res0Nanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose, if we seem to have enough manpower to fix these, we can try keeping it in this `staging-next-24.05` iteration.  The advantage of stable staging is that there's typically much less noise than in `staging-next`.
+The breaking change seems to be git/git@f4aa8c8bb11dae6e769cd930565173808cbb69c8. I just ran into the same issue trying to configure `git-http-backend` on an nginx server. I ended up starting `git-fcgiwrap.service` with permission `git:git`, which is the same as the second option you provide.

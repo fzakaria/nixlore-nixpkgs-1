@@ -1,15 +1,17 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Sat, 15 Jun 2024 09:00:28 +0000
-Message-ID: <316731.c2169226448@nixpkgs.nixlore.dev>
-In-Reply-To: <316731@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove cko from maintainers
+Date: Sat, 15 Jun 2024 12:39:10 +0000
+Message-ID: <316769.c2169495284@nixpkgs.nixlore.dev>
+In-Reply-To: <316769@nixpkgs.nixlore.dev>
+References: <316769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#issuecomment-2169226448
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316769#issuecomment-2169495284
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @h7x4, @sciabarracom confirmed. Let me know if something more is needed. Regards
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4095

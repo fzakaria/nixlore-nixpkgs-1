@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/teams: update python team members
-Date: Sat, 15 Jun 2024 00:56:46 +0000
-Message-ID: <319872.r2119633391@nixpkgs.nixlore.dev>
-In-Reply-To: <319872@nixpkgs.nixlore.dev>
-References: <319872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xarcan: 0-unstable-2024-05-11 -> 0-unstable-2024-05-23
+Date: Sat, 15 Jun 2024 00:59:47 +0000
+Message-ID: <319936.closed.1718413187@nixpkgs.nixlore.dev>
+In-Reply-To: <319936@nixpkgs.nixlore.dev>
+References: <319936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319872#pullrequestreview-2119633391
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319936
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Closed without merging.

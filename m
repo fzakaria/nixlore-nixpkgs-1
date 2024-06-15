@@ -1,49 +1,48 @@
-From: "9R" <9R@users.noreply.github.com>
+From: "9R" <git@9-r.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-component-epex_spot: 2.3.5 -> 2.3.7
-Date: Sat, 15 Jun 2024 16:14:15 +0000
-Message-ID: <320089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-component-epex_spot: 2.3.5 -> 2.3.7
+Date: Sat, 15 Jun 2024 16:14:16 +0000
+Message-ID: <320089.patch.7bd91fb6e848@nixpkgs.nixlore.dev>
+In-Reply-To: <320089@nixpkgs.nixlore.dev>
+References: <320089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320089/commits/7bd91fb6e8484d82f3151b00ef49da3190161c40
 X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-build and test. works as expected
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../custom-components/epex_spot/default.nix               | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320089
-base-commit: d3117698716d6accc1a267af3943ffdb8dd75ff4
+diff --git a/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix b/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix
+index e655a0d788d9..85bef161595e 100644
+--- a/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix
+@@ -7,23 +7,19 @@
+ buildHomeAssistantComponent rec {
+   owner = "mampfes";
+   domain = "epex_spot";
+-  version = "2.3.5";
++  version = "2.3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mampfes";
+     repo = "ha_epex_spot";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-WmPsFfQm8ChEr41XVgKi2BGwta5aKH9GDz4iIfTAPK4=";
++    hash = "sha256-8cxEOCzlQbS3HbQMBo7/rZb/GfpJvOWayLttEaEENYs=";
+   };
+ 
+   propagatedBuildInputs = [
+     beautifulsoup4
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace custom_components/epex_spot/manifest.json --replace-fail 'bs4' 'beautifulsoup4'
+-  '';
+-
+   #skip phases without activity
+   dontConfigure = true;
+   doCheck = false;

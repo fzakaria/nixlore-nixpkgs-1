@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: update component packages
-Date: Sat, 15 Jun 2024 12:12:43 +0000
-Message-ID: <320040.merged.1718453563@nixpkgs.nixlore.dev>
-In-Reply-To: <320040@nixpkgs.nixlore.dev>
-References: <320040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] perlPackages.AnyEventI3: 0.17 -> 0.19
+Date: Sat, 15 Jun 2024 12:18:55 +0000
+Message-ID: <319829.r2120402544@nixpkgs.nixlore.dev>
+In-Reply-To: <319829@nixpkgs.nixlore.dev>
+References: <319829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320040
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319829#pullrequestreview-2120402544
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e89b1a666a6e0c1cedf4bff363da5d3a3fd6eb25.
+Approved.
+
+👍🏻
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

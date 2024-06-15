@@ -1,49 +1,87 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <heiyiutam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cormorant, cormorant-garamond: init at 3.609
-Date: Sat, 15 Jun 2024 13:59:49 +0000
-Message-ID: <320065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cormorant, cormorant-garamond: init at 3.609
+Date: Sat, 15 Jun 2024 13:59:50 +0000
+Message-ID: <320065.patch.618a10f33bbf@nixpkgs.nixlore.dev>
+In-Reply-To: <320065@nixpkgs.nixlore.dev>
+References: <320065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320065/commits/618a10f33bbfbcaaff439fb7a425ec90391e8e5a
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Based on https://github.com/CatharsisFonts/Cormorant. Cormorant Garamond and Cormorant belong to the same project.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix       |  6 ++++++
+ pkgs/by-name/co/cormorant/package.nix | 30 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 3 files changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/co/cormorant/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320065
-base-commit: 33f93a899903b55ce45ad2728a8c215b4467bcb4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5fe363089217..d254f0e98b1c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21407,6 +21407,12 @@
+     githubId = 17836748;
+     name = "Mason Mackaman";
+   };
++  usertam = {
++    name = "Samuel Tam";
++    email = "heiyiutam@gmail.com";
++    github = "usertam";
++    githubId = 22500027;
++  };
+   uskudnik = {
+     email = "urban.skudnik@gmail.com";
+     github = "uskudnik";
+diff --git a/pkgs/by-name/co/cormorant/package.nix b/pkgs/by-name/co/cormorant/package.nix
+new file mode 100644
+index 000000000000..d65cf7cb1ad3
+--- /dev/null
++++ b/pkgs/by-name/co/cormorant/package.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenvNoCC, fetchgit }:
++
++stdenvNoCC.mkDerivation (final: {
++  pname = "cormorant";
++  version = "3.609";
++
++  src = fetchgit {
++    url = "https://github.com/CatharsisFonts/Cormorant.git";
++    rev = "v${final.version}";
++    hash = "sha256-W63N1d4NWh7JMHbdQKAjYpzcnMDSz6qkiajLRWYXVzo=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fonts/opentype $out/share/fonts/truetype
++    install -Dt $out/share/fonts/truetype $src/"1. TrueType Font Files"/*.ttf
++    install -Dt $out/share/fonts/opentype $src/"2. OpenType Files"/*.otf
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A free display type family developed by Christian Thalmann";
++    homepage = "https://github.com/CatharsisFonts/Cormorant";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ usertam ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c242eadb4a9..09c9f081a5f6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28398,6 +28398,8 @@ with pkgs;
+ 
+   cooper-hewitt = callPackage ../data/fonts/cooper-hewitt { };
+ 
++  cormorant-garamond = cormorant;
++
+   d2coding = callPackage ../data/fonts/d2coding { };
+ 
+   dosis = callPackage ../data/fonts/dosis { };

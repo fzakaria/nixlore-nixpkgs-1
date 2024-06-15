@@ -1,17 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] vlc: 3.0.20 -> 3.0.21, add maintainer
-Date: Sat, 15 Jun 2024 19:15:48 +0000
-Message-ID: <320003.r2120801483@nixpkgs.nixlore.dev>
-In-Reply-To: <320003@nixpkgs.nixlore.dev>
-References: <320003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
+Date: Sat, 15 Jun 2024 19:15:50 +0000
+Message-ID: <319865.rc1641412666@nixpkgs.nixlore.dev>
+In-Reply-To: <319865.rc1641409815@nixpkgs.nixlore.dev>
+References: <319865@nixpkgs.nixlore.dev> <319865.rc1641409815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320003#pullrequestreview-2120801483
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#discussion_r1641412666
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +let
+> +  cfg = config.hardware.amdgpu;
+> +in {
+> +  options.hardware.amdgpu = {
+> +    legacySupport.enable = lib.mkEnableOption ''support for old AMD graphics cards,
+> +      this uses `amdgpu` instead of `radeonsi` driver for Southern Islands (Radeon HD 7000)
+> +      series and Sea Islands (Radeon HD 7000) series cards.
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+Thanks!

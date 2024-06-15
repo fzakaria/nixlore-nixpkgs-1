@@ -1,15 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabiew: init at 0.3.4
-Date: Sat, 15 Jun 2024 12:23:33 +0000
-Message-ID: <315711.merged.1718454213@nixpkgs.nixlore.dev>
-In-Reply-To: <315711@nixpkgs.nixlore.dev>
-References: <315711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanopb: Fix self-inclusive src
+Date: Sat, 15 Jun 2024 16:42:09 +0000
+Message-ID: <315684.rc1641290192@nixpkgs.nixlore.dev>
+In-Reply-To: <315684.rc1640331118@nixpkgs.nixlore.dev>
+References: <315684@nixpkgs.nixlore.dev> <315684.rc1640331118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315711
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315684#discussion_r1641290192
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19eb240c0a4cb5c4b8ca6f70b556ef55f9a6cd25.
+> diff --git a/pkgs/development/libraries/nanopb/test-message-with-options/default.nix b/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
+> @@ -1,9 +1,15 @@
+> -{ stdenv, protobuf, nanopb }:
+> +{ stdenv, protobuf, nanopb, lib }:
+
+Fixed!

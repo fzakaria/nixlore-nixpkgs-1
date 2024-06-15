@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.bash-language-server: remove attribute
-Date: Sat, 15 Jun 2024 18:19:03 +0000
-Message-ID: <319882.c2170468402@nixpkgs.nixlore.dev>
-In-Reply-To: <319882@nixpkgs.nixlore.dev>
-References: <319882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-icon-theme: use upstream version number
+Date: Sat, 15 Jun 2024 18:29:57 +0000
+Message-ID: <320043.merged.1718476197@nixpkgs.nixlore.dev>
+In-Reply-To: <320043@nixpkgs.nixlore.dev>
+References: <320043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319882#issuecomment-2170468402
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320043
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the breakage and thanks for the quick fix :pray: . I thought that only `node-packages.json` needs to be edited and the automatic updater will take care of the rest.
+Merged into master as d3d9fbe098a921790d111a3cbafe8a889f10f75f.

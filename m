@@ -1,46 +1,23 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.28.0 -> 1.29.1
-Date: Sat, 15 Jun 2024 15:48:13 +0000
-Message-ID: <320083.patch.c3eb8d6ecb8e@nixpkgs.nixlore.dev>
-In-Reply-To: <320083@nixpkgs.nixlore.dev>
-References: <320083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pest-ide-tools: remove openssl dependency & MIT license
+Date: Sat, 15 Jun 2024 15:48:16 +0000
+Message-ID: <320064.rc1641260527@nixpkgs.nixlore.dev>
+In-Reply-To: <320064.patch.0745ccb66b71@nixpkgs.nixlore.dev>
+References: <320064@nixpkgs.nixlore.dev> <320064.patch.0745ccb66b71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320083/commits/c3eb8d6ecb8e588fa878c55d272104394c7f289f
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320064#discussion_r1641260527
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/refs/tags/1.28.0...1.29.1
-Changelog: https://github.com/casey/just/blob/1.29.1/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/by-name/ju/just/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/misc/pest-ide-tools/default.nix b/pkgs/development/tools/misc/pest-ide-tools/default.nix
+> @@ -33,7 +28,7 @@ rustPlatform.buildRustPackage rec {
+>    meta = with lib; {
+>      description = "IDE support for Pest, via the LSP";
+>      homepage = "https://pest.rs";
+> -    license = with licenses; [ mit asl20 ];
+> +    license = with licenses; [ asl20 ];
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index df425fb5e417..bfd8127b3406 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.28.0";
-+  version = "1.29.1";
-   outputs = [ "out" "man" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-GdDpFY9xdjA60zr+i5O9wBWF682tvi4N/pxEob5tYoA=";
-+    hash = "sha256-R797aRLsaDjNSaYVFUSmKCUr+HQ5xarrssHJe3fwhTw=";
-   };
- 
--  cargoHash = "sha256-Cvl4EY57TanJK1XGVahPHGtuEAIR44qwGEPDkXfgw5I=";
-+  cargoHash = "sha256-DVjhmJPyIRHwKTBWoIBYMJbigLpakDrXeCHQ9Y8/T48=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+It's probably not a big deal, but I think I would consider the license change and the dependency change to be two different changes, warranting two different commits.

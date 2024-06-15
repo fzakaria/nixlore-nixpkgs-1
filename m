@@ -1,16 +1,16 @@
-From: "Michal-Atlas" <Michal-Atlas@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lisp-modules: Add coalton
-Date: Sat, 15 Jun 2024 19:56:16 +0000
-Message-ID: <319688.c2170613449@nixpkgs.nixlore.dev>
-In-Reply-To: <319688@nixpkgs.nixlore.dev>
-References: <319688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.15.0 -> 2.16.0
+Date: Sat, 15 Jun 2024 20:15:52 +0000
+Message-ID: <319885.c2170631443@nixpkgs.nixlore.dev>
+In-Reply-To: <319885@nixpkgs.nixlore.dev>
+References: <319885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319688#issuecomment-2170613449
-X-GitHub-Login: Michal-Atlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319885#issuecomment-2170631443
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome, cheers, thanks for the aproove.
-Btw, I noticed #197694 just now which can probably be closed, strange I didn't notice it earlier.
+I've tested it and it works, it even fixes some build option I had to disable.
+I still have the `ggml_cuda_init: failed to initialize CUDA: CUDA driver is a stub library` issue but this might rbe related more to llama.cpp version or sthg else. Anyway thanks and merging.

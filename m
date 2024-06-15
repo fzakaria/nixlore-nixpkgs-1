@@ -1,29 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcaselector: move makeWrapper to preFixup
-Date: Sat, 15 Jun 2024 21:26:07 +0000
-Message-ID: <320069.r2120982051@nixpkgs.nixlore.dev>
-In-Reply-To: <320069@nixpkgs.nixlore.dev>
-References: <320069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncstorage-rs: 0.15.2 -> 0.17.0
+Date: Sat, 15 Jun 2024 21:26:08 +0000
+Message-ID: <320140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320069#pullrequestreview-2120982051
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320140
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-wrapping seems fine now
-```
-# The C-code for this binary wrapper has been generated using the following command:
-makeCWrapper '/nix/store/ns7vswbn2xd04n2fp2c3d1vli895gbnh-openjdk-21+35/bin/java' \
-    --add-flags '-jar /nix/store/zzrvyysdnf8srkh2qjc2f77bl8nqhqj7-mcaselector-2.4/lib/mcaselector/mcaselector.jar' \
-    --prefix 'GIO_EXTRA_MODULES' ':' '/nix/store/r2b8ri3mv9py2k1pidnjf40y65zlfdwn-dconf-0.40.0-lib/lib/gio/modules' \
-    --prefix 'GIO_EXTRA_MODULES' ':' '/nix/store/r2b8ri3mv9py2k1pidnjf40y65zlfdwn-dconf-0.40.0-lib/lib/gio/modules' \
-    --set 'GDK_PIXBUF_MODULE_FILE' '/nix/store/kiw21a3r5dbr60x7f3hw4xxs4926380a-librsvg-2.58.0/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache' \
-    --prefix 'XDG_DATA_DIRS' ':' '/nix/store/a2xf8sr12rcps2175198hhy5n2z3ifl1-gsettings-desktop-schemas-46.0/share/gsettings-schemas/gsettings-desktop-schemas-46.0:/nix/store/5vsqfbim3kvkhinmw0shv9a4ag2dwkd4-gtk+3-3.24.41/share/gsettings-schemas/gtk+3-3.24.41'
-# (Use `nix-shell -p makeBinaryWrapper` to get access to makeCWrapper in your shell)
-```
+we've skipped a bunch of upstream releases because they were mostly targeting the google spanner database backend, debian docker images that needed updates, or fixes for bugs introduced in any of the two other things. 0.17.0 ships an update to the cryptograpy module deps we have anyway due to how our packages are built, but we also don't want to get picked up by vuln scanners that do not know about this.
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320140
+base-commit: ce18a544fe31be0b0106a61700373e40335d595f

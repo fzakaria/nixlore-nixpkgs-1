@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python311Packages.llama-index-core: 0.10.43 -> 0.10.45
-Date: Sat, 15 Jun 2024 07:17:19 +0000
-Message-ID: <319999.patch.d130e581ac71@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python311Packages.llama-index-embeddings-gemini: 0.1.7 -> 0.1.8
+Date: Sat, 15 Jun 2024 07:17:20 +0000
+Message-ID: <319999.patch.12eac6ed5892@nixpkgs.nixlore.dev>
 In-Reply-To: <319999@nixpkgs.nixlore.dev>
 References: <319999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319999/commits/d130e581ac71f1843eb86963dd8a6ded97cec6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319999/commits/12eac6ed58928388c1c9b117eabd2cb8591f3a05
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.43...v0.10.45
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.45/CHANGELOG.md
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
+ .../python-modules/llama-index-embeddings-gemini/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 8a669dac6bb8..3d0d9921c688 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -46,7 +46,7 @@ in
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix b/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
+index bea5dec85e19..3bd7ddbef460 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.43";
-+  version = "0.10.45";
+   pname = "llama-index-embeddings-gemini";
+-  version = "0.1.7";
++  version = "0.1.8";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eqT3PR1yOrMU/lWGOr70OcekTeHveDfM9C8VOJEx1ps=";
-+    hash = "sha256-mI2Cx3ZMW8cLiA7wIo/QwxZrlBVR9W/TMAD5l0TjBQo=";
+   disabled = pythonOlder "3.9";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_embeddings_gemini";
+     inherit version;
+-    hash = "sha256-0ob6t9pFaIsbDyt9+QOKFQctS6s99tEvdstn39iyVpA=";
++    hash = "sha256-rQKyPqZnyVYH2h5TTVV53kYYldGURWARWjYBrBb4d5M=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+   pythonRelaxDeps = [ "google-generativeai" ];

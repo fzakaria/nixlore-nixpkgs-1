@@ -1,15 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutterPackages: support beta releases
-Date: Sat, 15 Jun 2024 02:10:54 +0000
-Message-ID: <319660.merged.1718417454@nixpkgs.nixlore.dev>
-In-Reply-To: <319660@nixpkgs.nixlore.dev>
-References: <319660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-06-12
+Date: Sat, 15 Jun 2024 02:16:13 +0000
+Message-ID: <319637.r2119736483@nixpkgs.nixlore.dev>
+In-Reply-To: <319637@nixpkgs.nixlore.dev>
+References: <319637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319660
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319637#pullrequestreview-2119736483
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58631b06ab5c528d5c2ab9ad6504823845fa5907.
+Approved.
+
+main variant works for me
+
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

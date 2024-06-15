@@ -1,82 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: actually run go tests
-Date: Sat, 15 Jun 2024 20:57:30 +0000
-Message-ID: <320085.c2170757712@nixpkgs.nixlore.dev>
-In-Reply-To: <320085@nixpkgs.nixlore.dev>
-References: <320085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsncd: unstable-2024-01-16 -> unstable-2024-03-18
+Date: Sat, 15 Jun 2024 20:59:54 +0000
+Message-ID: <320136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085#issuecomment-2170757712
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320136
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this consistently fails to build for me:
+## Description of changes
 
-```
-2024/06/15 20:56:10 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/go-build3765734460/b001/data/actions_artifacts
+## Things done
 
-[1] Test Check
-OK
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-All done (checks: 1).
---- FAIL: TestAddRecursiveExclude (0.00s)
-    --- FAIL: TestAddRecursiveExclude/File_inside_directory (0.00s)
-        --- FAIL: TestAddRecursiveExclude/File_inside_directory/No_exclude (0.00s)
-            dump_test.go:83:
-                        Error Trace:    /build/source/cmd/dump_test.go:83
-                        Error:          Not equal:
-                                        expected: "deep/nested/folder/example"
-                                        actual  : "deep/nested/folder/another-file"
+---
 
-                                        Diff:
-                                        --- Expected
-                                        +++ Actual
-                                        @@ -1 +1 @@
-                                        -deep/nested/folder/example
-                                        +deep/nested/folder/another-file
-                        Test:           TestAddRecursiveExclude/File_inside_directory/No_exclude
-            dump_test.go:84:
-                        Error Trace:    /build/source/cmd/dump_test.go:84
-                        Error:          Not equal:
-                                        expected: "deep/nested/folder/another-file"
-                                        actual  : "deep/nested/folder/example"
+Add a :+1: [reaction] to [pull requests you find important].
 
-                                        Diff:
-                                        --- Expected
-                                        +++ Actual
-                                        @@ -1 +1 @@
-                                        -deep/nested/folder/another-file
-                                        +deep/nested/folder/example
-                        Test:           TestAddRecursiveExclude/File_inside_directory/No_exclude
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Forgejo: Protocol: format length error
-
-Forgejo: Protocol: format length error
-
-Forgejo: Protocol: write error
-
-Forgejo: Protocol: write error
-
-2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigratePackages255460776/001
-2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/001
-2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/002
-2024/06/15 20:56:11 ...d/migrate_storage.go:174:func3() [W] ignored: actions artifact /notfound exists in the database but not in storage
-FAIL
-FAIL    code.gitea.io/gitea/cmd 1.012s
-FAIL
-error: builder for '/nix/store/l1cgsk6jmnjk7i8jr2d5ha1hpggdics4-forgejo-7.0.4.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       > Forgejo: Protocol: write error
-       >
-       > 2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigratePackages255460776/001
-       > 2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/001
-       > 2024/06/15 20:56:11 ...les/storage/local.go:33:NewLocalStorage() [I] Creating new Local Storage at /build/TestMigrateActionsArtifacts2597845411/002
-       > 2024/06/15 20:56:11 ...d/migrate_storage.go:174:func3() [W] ignored: actions artifact /notfound exists in the database but not in storage
-       > FAIL
-       > FAIL    code.gitea.io/gitea/cmd 1.012s
-       > FAIL
-       For full logs, run 'nix log /nix/store/l1cgsk6jmnjk7i8jr2d5ha1hpggdics4-forgejo-7.0.4.drv'.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320136
+base-commit: ce18a544fe31be0b0106a61700373e40335d595f

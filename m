@@ -1,33 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/passthru: improve sanctioned use of installCheckPhase
-Date: Sat, 15 Jun 2024 21:00:02 +0000
-Message-ID: <319087.rc1641505310@nixpkgs.nixlore.dev>
-In-Reply-To: <319087.rc1641404228@nixpkgs.nixlore.dev>
-References: <319087@nixpkgs.nixlore.dev> <319087.rc1641404228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipath-tools: 0.9.8 -> 0.9.9
+Date: Sat, 15 Jun 2024 21:58:54 +0000
+Message-ID: <319554.rc1641568151@nixpkgs.nixlore.dev>
+In-Reply-To: <319554.patch.62d499af8f05@nixpkgs.nixlore.dev>
+References: <319554@nixpkgs.nixlore.dev> <319554.patch.62d499af8f05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319087#discussion_r1641505310
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319554#discussion_r1641568151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
-> @@ -94,19 +94,21 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+> @@ -22,23 +22,15 @@
 > [...]
-> +
-> +Testing with a clean environment is encouraged to ensure the `bin/` entrypoints are properly wrapped and self-contained, and do not depend on variables like PYTHONPATH and PERL5LIB being configured.
->  :::
+>      rev = "refs/tags/${version}";
+> -    sha256 = "sha256-4cby19BjgnmWf7klK1sBgtZnyvo7q3L1uyVPlVoS+uk=";
+> +    sha256 = "sha256-D2t1XsDa82m9JliL/i+68TZ/PKanXrtkN3w4gYrb/dM=";
+>    };
 >  
->  However, tests that are non-trivial will better fit into `passthru.tests` because they:
->  
-> -- Access the package as consumers would, independently from the environment in which it was built
-> +- Access the package outputs as any consumer would, with an environment as setup up with either `stdenv` or `environment.systemPackages`, and without temporary build artifacts and state produced in `configurePhase` and `buildPhase`.
+> -  patches = [
+> -    # Backport build fix for musl libc 1.2.5
+> -    (fetchpatch {
 
-The reason I mention those two means of consuming a package is because of the various hooks that run through the packages and ensure their propagated inputs are also added  and set up in various ways. It should read as non-exhausive. `environment.systemPackages` is a means of adding a package to your environment.
-
-how about
-
-```suggestion
-- Access the package outputs as any consumer would, for example like the environments set up when using `nix-shell`, `stdenv`, or `environment.systemPackages`, and without the temporary build artifacts and state produced in `configurePhase` and `buildPhase`.
-```
+Please remove the unused fetchpatch from inputs.

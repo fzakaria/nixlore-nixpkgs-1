@@ -1,15 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] ungoogled-chromium: 125.0.6422.141-1 -> 126.0.6478.55-1
-Date: Sat, 15 Jun 2024 13:53:04 +0000
-Message-ID: <319949.merged.1718459584@nixpkgs.nixlore.dev>
-In-Reply-To: <319949@nixpkgs.nixlore.dev>
-References: <319949@nixpkgs.nixlore.dev>
+Subject: Re: chromium: vulkan is not an allowed implementation
+Date: Sat, 15 Jun 2024 13:56:10 +0000
+Message-ID: <320030.c2169696140@nixpkgs.nixlore.dev>
+In-Reply-To: <320030@nixpkgs.nixlore.dev>
+References: <320030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319949
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320030#issuecomment-2169696140
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 96f1cba7c31e7555c6b848a1972f110ce8af07fe.
+> there are no bug reports from Arch Linux users
+
+To be fair, it was only added 2 weeks ago, so that might not really be a huge data point either way.
+https://gitlab.archlinux.org/archlinux/packaging/packages/chromium/-/commit/07e8575a6f2151055d480a7578687704c72019f2

@@ -1,98 +1,36 @@
-From: "aleksana" <me@aleksana.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dissent: 0.0.24 -> 0.0.25
-Date: Sat, 15 Jun 2024 06:24:30 +0000
-Message-ID: <319994.patch.781d87960213@nixpkgs.nixlore.dev>
-In-Reply-To: <319994@nixpkgs.nixlore.dev>
-References: <319994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-awscrt: 0.20.11 -> 0.20.12
+Date: Sat, 15 Jun 2024 06:24:42 +0000
+Message-ID: <319761.c2169157255@nixpkgs.nixlore.dev>
+In-Reply-To: <319761@nixpkgs.nixlore.dev>
+References: <319761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319994/commits/781d87960213cf59f5e45952968f5a849e1ae100
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319761#issuecomment-2169157255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dissent/package.nix | 29 ++++++++++-------------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+Result of `nixpkgs-review pr 319761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
-index fdcc4ad37ce4..f3c0f8113388 100644
---- a/pkgs/by-name/di/dissent/package.nix
-+++ b/pkgs/by-name/di/dissent/package.nix
-@@ -1,16 +1,10 @@
- { buildGoModule
--, cairo
- , fetchFromGitHub
--, gdk-pixbuf
--, glib
- , gobject-introspection
--, graphene
- , gst_all_1
--, gtk4
- , lib
- , libadwaita
- , libcanberra-gtk3
--, pango
- , pkg-config
- , sound-theme-freedesktop
- , wrapGAppsHook4
-@@ -18,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "dissent";
--  version = "0.0.24";
-+  version = "0.0.25";
- 
-   src = fetchFromGitHub {
-     owner = "diamondburned";
-     repo = "dissent";
-     rev = "v${version}";
--    hash = "sha256-XoppHkKQhWZbqVIViGIV0e0W/NhZW0v6ufmXlVtmzvI=";
-+    hash = "sha256-ysI7zgducK52XbSzsaCnffSC9BRd/aaybMif/GkkhcI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,34 +28,31 @@ buildGoModule rec {
-   ];
- 
-   buildInputs = [
--    cairo
--    gdk-pixbuf
--    glib
--    graphene
--    gtk4
--    pango
-     # Optional according to upstream but required for sound and video
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
-     gst_all_1.gst-plugins-ugly
-     gst_all_1.gstreamer
-+    libadwaita
-     libcanberra-gtk3
-     sound-theme-freedesktop
--    libadwaita
-   ];
- 
-   postInstall = ''
-     install -D -m 444 -t $out/share/applications nix/so.libdb.dissent.desktop
--    install -D -m 444 internal/icons/hicolor/scalable/apps/so.libdb.dissent.svg $out/share/icons/hicolor/scalable/apps/so.libdb.dissent.svg
-+    install -D -m 444 -t $out/share/icons/hicolor/scalable/apps internal/icons/hicolor/scalable/apps/so.libdb.dissent.svg
-+    install -D -m 444 -t $out/share/icons/hicolor/symbolic/apps internal/icons/symbolic/apps/so.libdb.dissent-symbolic.svg
-+    install -D -m 444 -t $out/share/metainfo so.libdb.dissent.metainfo.xml
-+    install -D -m 444 -t $out/share/dbus-1/services nix/so.libdb.dissent.service
-   '';
- 
--  vendorHash = "sha256-8/k9auM7+rceV26f3pNjEK1trzzAM530CX008pLZ1OA=";
-+  vendorHash = "sha256-qBgj3h+WKWxVahRXyO/w2zGY4UCVkjP7XKFk/9GOFqs=";
- 
-   meta = with lib; {
--    description = "GTK4 Discord client in Go, attempt #4 (formerly gtkcord4)";
-+    description = "A third-party Discord client designed for a smooth, native experience (formerly gtkcord4)";
-     homepage = "https://github.com/diamondburned/dissent";
--    license = licenses.gpl3Only;
-+    license = with licenses; [ gpl3Plus cc0 ];
-     mainProgram = "dissent";
-     maintainers = with maintainers; [ hmenke urandom aleksana ];
-   };
+  18 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python311Packages.types-awscrt
+- python311Packages.types-awscrt.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python312Packages.types-awscrt
+- python312Packages.types-awscrt.dist

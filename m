@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
-Date: Sat, 15 Jun 2024 08:05:06 +0000
-Message-ID: <319865.rc1640879657@nixpkgs.nixlore.dev>
-In-Reply-To: <319865.patch.6a0b6a6b74a7@nixpkgs.nixlore.dev>
-References: <319865@nixpkgs.nixlore.dev> <319865.patch.6a0b6a6b74a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{nano,vim,emacs}: move editor specific `pathsToLink` to their specific module
+Date: Sat, 15 Jun 2024 08:06:26 +0000
+Message-ID: <319910.r2120256853@nixpkgs.nixlore.dev>
+In-Reply-To: <319910@nixpkgs.nixlore.dev>
+References: <319910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#discussion_r1640879657
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319910#pullrequestreview-2120256853
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +let
-> +  cfg = config.hardware.amdgpu;
-> +in {
-> +  options.hardware.amdgpu = {
-> +    legacySupport.enable = lib.mkEnableOption ''support for old AMD graphics cards, this uses
-> +      `amdgpu` instead of `radeonsi` driver Southern Islands (SI) and Sea Islands (CIK) cards
-> +    '';
-> +    initrd.enable = lib.mkEnableOption ''loading `amdgpu` kernelModule at stage 1.
+Changes requested.
 
-Wording nit: kernel module, no need to use NixOS option names here. Also, we usually say "in stage 1", I think?
+It is a good idea to put related things together.  However, I do not think the current Nixpkgs is ready for this PR:
+- This PR breaks users of `foo` with `programs.foo.enable = false`.
+- We do not even have `programs.vim.enable` and `programs.emacs` now.

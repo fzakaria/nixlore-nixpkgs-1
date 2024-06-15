@@ -1,22 +1,25 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{nano,vim,emacs}: move editor specific `pathsToLink` to their specific module
-Date: Sat, 15 Jun 2024 07:47:27 +0000
-Message-ID: <319910.rc1640865938@nixpkgs.nixlore.dev>
-In-Reply-To: <319910.patch.aa6cdeebb68d@nixpkgs.nixlore.dev>
-References: <319910@nixpkgs.nixlore.dev> <319910.patch.aa6cdeebb68d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] docker_26: 26.1.3 -> 26.1.4
+Date: Sat, 15 Jun 2024 07:50:38 +0000
+Message-ID: <319918.r2120257468@nixpkgs.nixlore.dev>
+In-Reply-To: <319918@nixpkgs.nixlore.dev>
+References: <319918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319910#discussion_r1640865938
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319918#pullrequestreview-2120257468
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-> @@ -21,5 +21,6 @@ in {
->    config = lib.mkIf cfg.defaultEditor {
->      environment.systemPackages = [ cfg.package ];
->      environment.variables = { EDITOR = lib.mkOverride 900 "vim"; };
-> +    environment.pathsToLink = [ "/share/vim-plugins" ];
+Approved.
 
-This breaks users who use vim (`environment.systemPackages = [ vim ]`) as a non-default editor (`programs.vim.defaultEditor = false`).  A release note is needed at least.
+Changes looks good, deployed on my systems without issue.
+
+Result of `nixpkgs-review pr 319918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- docker_26
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

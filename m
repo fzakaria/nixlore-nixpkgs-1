@@ -1,52 +1,95 @@
-From: "psanford" <psanford@users.noreply.github.com>
+From: "Peter Sanford" <psanford@sanford.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rivercarro: 0.3.0 -> 0.4.0
-Date: Sat, 15 Jun 2024 19:19:36 +0000
-Message-ID: <320123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rivercarro: 0.3.0 -> 0.4.0
+Date: Sat, 15 Jun 2024 19:19:37 +0000
+Message-ID: <320123.patch.8d704b095ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <320123@nixpkgs.nixlore.dev>
+References: <320123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320123/commits/8d704b095ec311d1b01d0f02cfd7753ea6368a10
 X-GitHub-Login: psanford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade rivercarro from 0.3.0 -> 0.4.0.
-
-- switch zig 0.11.0 -> 0.12.0. The new version is required for 0.4.0
-- 0.4.0 adds a build.zig.zon. Add a deps.nix file from zon2nix
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rivercarro/default.nix | 15 ++++++++++-----
+ pkgs/applications/misc/rivercarro/deps.nix    | 13 +++++++++++++
+ 2 files changed, 23 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/misc/rivercarro/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320123
-base-commit: 2bea8917b2f0b9451b752bcf3599158a72f312df
+diff --git a/pkgs/applications/misc/rivercarro/default.nix b/pkgs/applications/misc/rivercarro/default.nix
+index fa99e88f87a6..9c951a6433ce 100644
+--- a/pkgs/applications/misc/rivercarro/default.nix
++++ b/pkgs/applications/misc/rivercarro/default.nix
+@@ -1,23 +1,24 @@
+ { lib
+ , stdenv
++, callPackage
+ , fetchFromSourcehut
+ , pkg-config
+ , river
+ , wayland
+ , wayland-protocols
+-, zig_0_11
++, zig_0_12
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rivercarro";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~novakane";
+     repo = "rivercarro";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-lucwn9MmyVd4pynuG/ZAXnZ384wdS0gi7JN44vNQA1I=";
++    hash = "sha256-nDKPv/roweW7ynEROsipUJPvs6VMmz3E4JzEFRBzE6s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -25,9 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
+     river
+     wayland
+     wayland-protocols
+-    zig_0_11.hook
++    zig_0_12.hook
+   ];
+ 
++  postPatch = ''
++    ln -s ${callPackage ./deps.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
++  '';
++
+   meta = with lib; {
+     homepage = "https://git.sr.ht/~novakane/rivercarro";
+     description = "Layout generator for river Wayland compositor, fork of rivertile";
+@@ -44,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://git.sr.ht/~novakane/rivercarro/refs/v${finalAttrs.version}";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ kraem ];
+-    inherit (zig_0_11.meta) platforms;
++    inherit (zig_0_12.meta) platforms;
+     mainProgram = "rivercarro";
+   };
+ })
+diff --git a/pkgs/applications/misc/rivercarro/deps.nix b/pkgs/applications/misc/rivercarro/deps.nix
+new file mode 100644
+index 000000000000..682e0e75542a
+--- /dev/null
++++ b/pkgs/applications/misc/rivercarro/deps.nix
+@@ -0,0 +1,13 @@
++# generated by zon2nix (https://github.com/nix-community/zon2nix)
++
++{ linkFarm, fetchzip }:
++
++linkFarm "zig-packages" [
++  {
++    name = "1220b0f8f822c1625af7aae4cb3ab2c4ec1a4c0e99ef32867b2a8d88bb070b3e7f6d";
++    path = fetchzip {
++      url = "https://codeberg.org/ifreund/zig-wayland/archive/v0.1.0.tar.gz";
++      hash = "sha256-VLEx8nRgmJZWgLNBRqrR7bZEkW0m5HTRv984HKwoIfA=";
++    };
++  }
++]

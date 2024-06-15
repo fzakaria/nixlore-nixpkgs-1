@@ -1,51 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.txtai: mark as broken on python 3.12
-Date: Sat, 15 Jun 2024 09:40:58 +0000
-Message-ID: <320022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.txtai: mark as broken on python 3.12
+Date: Sat, 15 Jun 2024 09:40:59 +0000
+Message-ID: <320022.patch.c27ac48c7394@nixpkgs.nixlore.dev>
+In-Reply-To: <320022@nixpkgs.nixlore.dev>
+References: <320022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320022/commits/c27ac48c739489b51d3fd89e7470632503235d91
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While waiting for https://github.com/NixOS/nixpkgs/pull/313192, we need to mark `txtai` as broken on python 3.12.
-
-cc @happysalada
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/txtai/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320022
-base-commit: 007179238755938dcb56bd05a1972bb5a44e946a
+diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
+index 143650d2ee50..a689f4381d6c 100644
+--- a/pkgs/development/python-modules/txtai/default.nix
++++ b/pkgs/development/python-modules/txtai/default.nix
+@@ -50,6 +50,8 @@
+   xmltodict,
+   # native check inputs
+   unittestCheckHook,
++
++  pythonAtLeast,
+ }:
+ let
+   version = "7.2.0";
+@@ -195,11 +197,13 @@ buildPythonPackage {
+     "-v"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Semantic search and workflows powered by language models";
+     changelog = "https://github.com/neuml/txtai/releases/tag/v${version}";
+     homepage = "https://github.com/neuml/txtai";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ happysalada ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ happysalada ];
++    # This should be addressed in a newer version, but we first need to wait for python311Packages.faiss to be updated
++    broken = pythonAtLeast "3.12";
+   };
+ }

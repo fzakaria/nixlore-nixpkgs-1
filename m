@@ -1,45 +1,35 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.0 -> 2.3.1
-Date: Sat, 15 Jun 2024 22:54:19 +0000
-Message-ID: <317576.c2170960294@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jun 2024 22:54:58 +0000
+Message-ID: <317576.c2170960442@nixpkgs.nixlore.dev>
 In-Reply-To: <317576@nixpkgs.nixlore.dev>
 References: <317576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317576#issuecomment-2170960294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317576#issuecomment-2170960442
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317576` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  196 packages marked as broken and skipped:
+  188 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 - libretranslate
 - libretranslate.dist
-- open-webui
-- open-webui.dist
 - private-gpt
 - private-gpt.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
 - python311Packages.atomman
 - python311Packages.atomman.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
 - python311Packages.flyingsquid
 - python311Packages.flyingsquid.dist
 - python311Packages.imgcat
@@ -122,6 +112,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.pgmpy.dist
 - python311Packages.private-gpt
 - python311Packages.private-gpt.dist
+- python311Packages.pydmd
+- python311Packages.pydmd.dist
 - python311Packages.pymanopt
 - python311Packages.pymanopt.dist
 - python311Packages.pymatgen
@@ -154,8 +146,6 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.torchrl.dist
 - python311Packages.torchsnapshot
 - python311Packages.torchsnapshot.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
 - python312Packages.argos-translate-files
@@ -182,6 +172,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.pettingzoo.dist
 - python312Packages.pgmpy
 - python312Packages.pgmpy.dist
+- python312Packages.pydmd
+- python312Packages.pydmd.dist
 - python312Packages.pymanopt
 - python312Packages.pymanopt.dist
 - python312Packages.pymatgen
@@ -208,12 +200,12 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.torchsnapshot.dist
 - python312Packages.translatehtml
 - python312Packages.translatehtml.dist
+- tts
+- tts.dist
 - witnessme
 - witnessme.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
 
-  50 packages failed to build:
+  46 packages failed to build:
 
 - python311Packages.detectron2
 - python311Packages.detectron2.dist
@@ -221,8 +213,6 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.ffcv.dist
 - python311Packages.funsor
 - python311Packages.funsor.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
 - python311Packages.layoutparser
 - python311Packages.layoutparser.dist
 - python311Packages.open-clip-torch
@@ -243,8 +233,6 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.ffcv.dist
 - python312Packages.funsor
 - python312Packages.funsor.dist
-- python312Packages.guidance
-- python312Packages.guidance.dist
 - python312Packages.layoutparser
 - python312Packages.layoutparser.dist
 - python312Packages.open-clip-torch
@@ -266,7 +254,7 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - rclip
 - rclip.dist
 
-  349 packages built:
+  397 packages built:
 
 - backgroundremover
 - backgroundremover.dist
@@ -274,6 +262,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - easyocr.dist (python311Packages.easyocr.dist)
 - mokuro
 - mokuro.dist
+- open-webui
+- open-webui.dist
 - openai-whisper (python311Packages.openai-whisper)
 - openai-whisper.dist (python311Packages.openai-whisper.dist)
 - opensplat
@@ -287,6 +277,10 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.apptools.dist
 - python311Packages.apricot-select
 - python311Packages.apricot-select.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
 - python311Packages.asteroid-filterbanks
 - python311Packages.asteroid-filterbanks.dist
 - python311Packages.attacut
@@ -305,6 +299,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.clip.dist
 - python311Packages.compressai
 - python311Packages.compressai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
 - python311Packages.dctorch
 - python311Packages.dctorch.dist
 - python311Packages.deepdish
@@ -313,6 +309,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.diffusers.dist
 - python311Packages.effdet
 - python311Packages.effdet.dist
+- python311Packages.encodec
+- python311Packages.encodec.dist
 - python311Packages.envisage
 - python311Packages.envisage.dist
 - python311Packages.experiment-utilities
@@ -323,6 +321,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.facenet-pytorch.dist
 - python311Packages.fairscale
 - python311Packages.fairscale.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
 - python311Packages.flammkuchen
 - python311Packages.flammkuchen.dist
 - python311Packages.fvcore
@@ -337,6 +337,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.gradio-pdf
 - python311Packages.gradio-pdf.dist
 - python311Packages.gradio.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
 - python311Packages.ignite
 - python311Packages.ignite.dist
 - python311Packages.imagededup
@@ -381,10 +383,10 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.pettingzoo.dist
 - python311Packages.piano-transcription-inference
 - python311Packages.piano-transcription-inference.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
 - python311Packages.pyannote-pipeline
 - python311Packages.pyannote-pipeline.dist
-- python311Packages.pydmd
-- python311Packages.pydmd.dist
 - python311Packages.pyro-ppl
 - python311Packages.pyro-ppl.dist
 - python311Packages.pytorch-lightning
@@ -415,6 +417,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.slicer.dist
 - python311Packages.snorkel
 - python311Packages.snorkel.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
 - python311Packages.speechrecognition
 - python311Packages.speechrecognition.dist
 - python311Packages.stanza
@@ -430,12 +434,22 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.timm
 - python311Packages.timm.dist
 - python311Packages.torch (python311Packages.torchWithoutCuda ,python311Packages.torchWithoutRocm)
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torch-bin
+- python311Packages.torch-bin.dist
+- python311Packages.torch-pitch-shift
+- python311Packages.torch-pitch-shift.dist
 - python311Packages.torch-tb-profiler
 - python311Packages.torch-tb-profiler.dist
 - python311Packages.torch.cxxdev (python311Packages.torchWithoutCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
 - python311Packages.torch.dev (python311Packages.torchWithoutCuda.dev ,python311Packages.torchWithoutRocm.dev)
 - python311Packages.torch.dist (python311Packages.torchWithoutCuda.dist ,python311Packages.torchWithoutRocm.dist)
 - python311Packages.torch.lib (python311Packages.torchWithoutCuda.lib ,python311Packages.torchWithoutRocm.lib)
+- python311Packages.torchaudio
+- python311Packages.torchaudio-bin
+- python311Packages.torchaudio-bin.dist
+- python311Packages.torchaudio.dist
 - python311Packages.torchdiffeq
 - python311Packages.torchdiffeq.dist
 - python311Packages.torchinfo
@@ -449,11 +463,15 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python311Packages.torchsummary
 - python311Packages.torchsummary.dist
 - python311Packages.torchvision
+- python311Packages.torchvision-bin
+- python311Packages.torchvision-bin.dist
 - python311Packages.torchvision.dist
 - python311Packages.trainer
 - python311Packages.trainer.dist
 - python311Packages.transformers
 - python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python311Packages.ttach
 - python311Packages.ttach.dist
 - python311Packages.txtai
@@ -518,6 +536,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.gradio-pdf
 - python312Packages.gradio-pdf.dist
 - python312Packages.gradio.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
 - python312Packages.ignite
 - python312Packages.ignite.dist
 - python312Packages.imagededup
@@ -558,8 +578,6 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.piano-transcription-inference.dist
 - python312Packages.pyannote-pipeline
 - python312Packages.pyannote-pipeline.dist
-- python312Packages.pydmd
-- python312Packages.pydmd.dist
 - python312Packages.pyro-ppl
 - python312Packages.pyro-ppl.dist
 - python312Packages.pytorch-msssim
@@ -580,6 +598,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.slicer.dist
 - python312Packages.snorkel
 - python312Packages.snorkel.dist
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
 - python312Packages.speechrecognition
 - python312Packages.speechrecognition.dist
 - python312Packages.stanza
@@ -593,12 +613,22 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.timm
 - python312Packages.timm.dist
 - python312Packages.torch (python312Packages.torchWithoutCuda ,python312Packages.torchWithoutRocm)
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torch-bin
+- python312Packages.torch-bin.dist
+- python312Packages.torch-pitch-shift
+- python312Packages.torch-pitch-shift.dist
 - python312Packages.torch-tb-profiler
 - python312Packages.torch-tb-profiler.dist
 - python312Packages.torch.cxxdev (python312Packages.torchWithoutCuda.cxxdev ,python312Packages.torchWithoutRocm.cxxdev)
 - python312Packages.torch.dev (python312Packages.torchWithoutCuda.dev ,python312Packages.torchWithoutRocm.dev)
 - python312Packages.torch.dist (python312Packages.torchWithoutCuda.dist ,python312Packages.torchWithoutRocm.dist)
 - python312Packages.torch.lib (python312Packages.torchWithoutCuda.lib ,python312Packages.torchWithoutRocm.lib)
+- python312Packages.torchaudio
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchaudio.dist
 - python312Packages.torchdiffeq
 - python312Packages.torchdiffeq.dist
 - python312Packages.torchinfo
@@ -610,6 +640,8 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.torchsummary
 - python312Packages.torchsummary.dist
 - python312Packages.torchvision
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
 - python312Packages.torchvision.dist
 - python312Packages.trainer
 - python312Packages.trainer.dist
@@ -617,3 +649,7 @@ Result of `nixpkgs-review pr 317576` run on x86_64-darwin [1](https://github.com
 - python312Packages.transformers.dist
 - python312Packages.ttach
 - python312Packages.ttach.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

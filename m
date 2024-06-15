@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
-Date: Wed, 12 Jun 2024 13:29:47 +0000
-Message-ID: <301260.c2163015913@nixpkgs.nixlore.dev>
-In-Reply-To: <301260@nixpkgs.nixlore.dev>
-References: <301260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.netbox-qrcode: init at 0.0.11
+Date: Sat, 15 Jun 2024 17:52:28 +0000
+Message-ID: <301273.c2170423448@nixpkgs.nixlore.dev>
+In-Reply-To: <301273@nixpkgs.nixlore.dev>
+References: <301273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#issuecomment-2163015913
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301273#issuecomment-2170423448
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #319324
+If the pythonImportsCheck is working now, the comment should be removed.

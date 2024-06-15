@@ -1,20 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopb: Fix self-inclusive src
-Date: Sat, 15 Jun 2024 16:42:09 +0000
-Message-ID: <315684.rc1641290192@nixpkgs.nixlore.dev>
-In-Reply-To: <315684.rc1640331118@nixpkgs.nixlore.dev>
-References: <315684@nixpkgs.nixlore.dev> <315684.rc1640331118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.402 -> 0.0.420
+Date: Sat, 15 Jun 2024 16:47:34 +0000
+Message-ID: <315963.closed.1718470054@nixpkgs.nixlore.dev>
+In-Reply-To: <315963@nixpkgs.nixlore.dev>
+References: <315963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315684#discussion_r1641290192
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315963
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nanopb/test-message-with-options/default.nix b/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
-> @@ -1,9 +1,15 @@
-> -{ stdenv, protobuf, nanopb }:
-> +{ stdenv, protobuf, nanopb, lib }:
-
-Fixed!
+Closed without merging.

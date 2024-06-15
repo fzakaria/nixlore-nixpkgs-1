@@ -1,26 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer: update astindev
-Date: Sat, 15 Jun 2024 08:32:17 +0000
-Message-ID: <319788.c2169208841@nixpkgs.nixlore.dev>
-In-Reply-To: <319788@nixpkgs.nixlore.dev>
-References: <319788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] vlc: 3.0.20 -> 3.0.21, add maintainer
+Date: Sat, 15 Jun 2024 08:33:26 +0000
+Message-ID: <320003.r2120270598@nixpkgs.nixlore.dev>
+In-Reply-To: <320003@nixpkgs.nixlore.dev>
+References: <320003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319788#issuecomment-2169208841
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320003#pullrequestreview-2120270598
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you will also need to update all packages that you maintain
+Approved.
 
-eg 
-```
-  at /home/kirillvr/.cache/nixpkgs-review/pr-319788/nixpkgs/pkgs/applications/editors/vscode/extensions/default.nix:1294:27:
-
-         1293|           license = lib.licenses.asl20;
-         1294|           maintainers = [ lib.maintainers.astindev ];
-             |                           ^
-         1295|         };
-
-```
+Reviewed-by: alois31 <alois31@users.noreply.github.com>

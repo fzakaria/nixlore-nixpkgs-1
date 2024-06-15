@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Python 3.12.4 regression fixes
-Date: Sat, 15 Jun 2024 23:30:11 +0000
-Message-ID: <320020.merged.1718494211@nixpkgs.nixlore.dev>
-In-Reply-To: <320020@nixpkgs.nixlore.dev>
-References: <320020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Peigongdsd update kvmtool
+Date: Sat, 15 Jun 2024 23:32:37 +0000
+Message-ID: <319654.c2170970130@nixpkgs.nixlore.dev>
+In-Reply-To: <319654@nixpkgs.nixlore.dev>
+References: <319654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320020
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319654#issuecomment-2170970130
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 36bc98a539f7470bc33381969f7eaa3ad143cccf.
+@peigongdsd by the [commit guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions), you'll need to squash your commits into logical chunks. For this PR, it makes most sense to squash the changes into two commits or three commits:
+
+```
+maintainers: add peigongdsd
+kvmtool: unstable-2023-07-12 -> unstable-2024-06-14
+kvmtool: add peigongdsd as maintainer
+```
+
+Feel free to ask if you're unsure about the git operations needed to structure your changes like this

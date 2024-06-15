@@ -1,76 +1,70 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.flexparser: init at 0.3.1
-Date: Sat, 15 Jun 2024 18:11:52 +0000
-Message-ID: <320113.patch.0b8fdadfa273@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.uncertainties: 3.1.7 -> 3.2.1
+Date: Sat, 15 Jun 2024 18:11:53 +0000
+Message-ID: <320113.patch.12844b0068dd@nixpkgs.nixlore.dev>
 In-Reply-To: <320113@nixpkgs.nixlore.dev>
 References: <320113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320113/commits/0b8fdadfa273eb849172895d6c20f2b3caadf795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320113/commits/12844b0068dd2bd76f887214af0c546dc581c47e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flexparser/default.nix     | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/flexparser/default.nix
+ .../python-modules/uncertainties/default.nix  | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flexparser/default.nix b/pkgs/development/python-modules/flexparser/default.nix
-new file mode 100644
-index 000000000000..b0ec855ed229
---- /dev/null
-+++ b/pkgs/development/python-modules/flexparser/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/uncertainties/default.nix b/pkgs/development/python-modules/uncertainties/default.nix
+index a098bb8c4534..db120296a24f 100644
+--- a/pkgs/development/python-modules/uncertainties/default.nix
++++ b/pkgs/development/python-modules/uncertainties/default.nix
+@@ -1,32 +1,33 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  future,
 +  setuptools-scm,
-+  typing-extensions,
++  fetchFromGitHub,
 +  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flexparser";
-+  version = "0.3.1";
+   numpy,
+-  pynose,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "uncertainties";
+-  version = "3.1.7";
+-  format = "setuptools";
++  version = "3.2.1";
 +  pyproject = true;
-+
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-gBEeCDnyOcWyM8tHcgF7SDoLehVzpYG5Krd0ajXm+qs=";
 +  src = fetchFromGitHub {
-+    owner = "hgrecco";
-+    repo = "flexparser";
++    owner = "lmfit";
++    repo = "uncertainties";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-9ImG8uh1SZ+pAbqzWBkTVn+3EBAGzzdP8vqqP59IgIw=";
-+  };
-+
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [ typing-extensions ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "flexparser" ];
-+
-+  meta = {
-+    description = "Parsing made fun ... using typing";
-+    homepage = "https://github.com/hgrecco/flexparser";
-+    changelog = "https://github.com/hgrecco/flexparser/blob/${src.rev}/CHANGES";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e08554c0779..31ca4b89a5f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4434,6 +4434,8 @@ self: super: with self; {
++    hash = "sha256-AaFazHeq7t4DnG2s9GvmAJ3ni62PWHR//mNPL+WyGSI=";
+   };
  
-   flexcache = callPackage ../development/python-modules/flexcache { };
- 
-+  flexparser = callPackage ../development/python-modules/flexparser { };
+-  propagatedBuildInputs = [ future ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
 +
-   flexmock = callPackage ../development/python-modules/flexmock { };
+   nativeCheckInputs = [
+-    pynose
++    pytestCheckHook
+     numpy
+   ];
  
-   flickrapi = callPackage ../development/python-modules/flickrapi { };
+-  checkPhase = ''
+-    nosetests -sve test_1to2
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://pythonhosted.org/uncertainties/";
+     description = "Transparent calculations with uncertainties on the quantities involved (aka error propagation)";

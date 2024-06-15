@@ -1,19 +1,19 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pahole: 1.26 -> 1.27
-Date: Sat, 15 Jun 2024 00:14:03 +0000
-Message-ID: <319160.c2168959241@nixpkgs.nixlore.dev>
-In-Reply-To: <319160@nixpkgs.nixlore.dev>
-References: <319160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pwvucontrol: 0.4.1 -> 0.4.2
+Date: Sat, 15 Jun 2024 00:16:17 +0000
+Message-ID: <319387.r2119611432@nixpkgs.nixlore.dev>
+In-Reply-To: <319387@nixpkgs.nixlore.dev>
+References: <319387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319160#issuecomment-2168959241
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319387#pullrequestreview-2119611432
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note this apparently introduces a regression in linux builds with clang with LTO enabled:
-- https://lkml.kernel.org/r/20240613214019.GA1423015@thelio-3990X
-- https://github.com/acmel/dwarves/issues/53
+Approved.
 
-I don't think we actively do that, but on the other hand there's no strict hurry to merge this either, so let's put this on hold until that is fixed
+I skimmed over the upstream diff, looks good
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

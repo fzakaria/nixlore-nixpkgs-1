@@ -1,27 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
-Date: Sat, 15 Jun 2024 19:10:33 +0000
-Message-ID: <319865.rc1641409815@nixpkgs.nixlore.dev>
-In-Reply-To: <319865.patch.6a0b6a6b74a7@nixpkgs.nixlore.dev>
-References: <319865@nixpkgs.nixlore.dev> <319865.patch.6a0b6a6b74a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] vlc: 3.0.20 -> 3.0.21
+Date: Sat, 15 Jun 2024 19:14:03 +0000
+Message-ID: <320006.r2120799237@nixpkgs.nixlore.dev>
+In-Reply-To: <320006@nixpkgs.nixlore.dev>
+References: <320006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#discussion_r1641409815
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320006#pullrequestreview-2120799237
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +let
-> +  cfg = config.hardware.amdgpu;
-> +in {
-> +  options.hardware.amdgpu = {
-> +    legacySupport.enable = lib.mkEnableOption ''support for old AMD graphics cards,
-> +      this uses `amdgpu` instead of `radeonsi` driver for Southern Islands (Radeon HD 7000)
-> +      series and Sea Islands (Radeon HD 7000) series cards.
+Approved.
 
-This says "HD 7000" twice.
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

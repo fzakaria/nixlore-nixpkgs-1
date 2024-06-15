@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: 6.1.16 -> 6.1.17
-Date: Sat, 15 Jun 2024 17:08:40 +0000
-Message-ID: <320058.merged.1718471320@nixpkgs.nixlore.dev>
-In-Reply-To: <320058@nixpkgs.nixlore.dev>
-References: <320058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] firefly-iii: 6.1.16 -> 6.1.17
+Date: Sat, 15 Jun 2024 17:09:08 +0000
+Message-ID: <320096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320058
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320096
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e78f5050197966975a8eaa20b35d4bdfe3625b29.
+Bot-based backport to `release-24.05`, triggered by a label in #320058.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320096
+base-commit: 96f1cba7c31e7555c6b848a1972f110ce8af07fe

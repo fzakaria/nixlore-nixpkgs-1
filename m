@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Sat, 15 Jun 2024 13:30:43 +0000
-Message-ID: <319131.rc1641165722@nixpkgs.nixlore.dev>
-In-Reply-To: <319131.rc1641046189@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev> <319131.rc1641046189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wstunnel: 9.6.2 -> 9.7.0
+Date: Sat, 15 Jun 2024 14:23:21 +0000
+Message-ID: <319516.rc1641195808@nixpkgs.nixlore.dev>
+In-Reply-To: <319516.patch.4c7c3ceb124b@nixpkgs.nixlore.dev>
+References: <319516@nixpkgs.nixlore.dev> <319516.patch.4c7c3ceb124b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1641165722
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319516#discussion_r1641195808
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
+> @@ -126,95 +148,113 @@ let
+> [...]
+> -        type = types.nullOr types.str;
+> +        type = lib.types.nullOr lib.types.str;
+>          default = null;
+>        };
+> 
+> -      tlsVerifyCertificate = mkOption {
+> +      tlsVerifyCertificate = lib.mkOption {
+>          description = "Whether to verify the TLS certificate of the server. It might be useful to set this to `false` when working with the `tlsSNI` option.";
 
-True, but isn't the purpose of `pkgs/by-name` is that we don't have to put an entry in `all-packages`? @Mic92 would love some input here.
+It would be very nice if we could add a note here about how this might be useful to disable when using tls with self signed certificates. Considering a lot of people might use self signed certs for this, I'd even consider disabling it by default.

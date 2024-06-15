@@ -1,23 +1,77 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tqwewe" <tqwewe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pest-ide-tools: remove openssl dependency & MIT license
-Date: Sat, 15 Jun 2024 15:48:16 +0000
-Message-ID: <320064.rc1641260527@nixpkgs.nixlore.dev>
-In-Reply-To: <320064.patch.0745ccb66b71@nixpkgs.nixlore.dev>
-References: <320064@nixpkgs.nixlore.dev> <320064.patch.0745ccb66b71@nixpkgs.nixlore.dev>
+Subject: Build failure: zed-editor
+Date: Sat, 15 Jun 2024 15:51:24 +0000
+Message-ID: <320084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320064#discussion_r1641260527
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320084
+X-GitHub-Login: tqwewe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/pest-ide-tools/default.nix b/pkgs/development/tools/misc/pest-ide-tools/default.nix
-> @@ -33,7 +28,7 @@ rustPlatform.buildRustPackage rec {
->    meta = with lib; {
->      description = "IDE support for Pest, via the LSP";
->      homepage = "https://pest.rs";
-> -    license = with licenses; [ mit asl20 ];
-> +    license = with licenses; [ asl20 ];
+### Steps To Reproduce
 
-It's probably not a big deal, but I think I would consider the license change and the dependency change to be two different changes, warranting two different commits.
+Zed-editor fails to build for MaxOS Intel using `NIXPKGS_ALLOW_BROKEN=1 nix-shell -p zed-editor -I nixpkgs=channel:nixos-unstable`
+
+### Build log
+
+```
+  ...
+  cargo:rerun-if-changed=/nix/store/xz8j1amvgwas4nbfqgpmcz147pkd391s-apple-framework-VideoToolbox/Library/Frameworks/VideoToolbox.framework/Headers/VTBase.h
+  cargo:rerun-if-changed=/nix/store/wahwaqbn6f57ybai7akc5920vrln9s2j-apple-framework-CoreFoundation/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h
+  cargo:rerun-if-changed=/nix/store/xz8j1amvgwas4nbfqgpmcz147pkd391s-apple-framework-VideoToolbox/Library/Frameworks/VideoToolbox.framework/Headers/VTErrors.h
+
+  --- stderr
+  thread 'main' panicked at /private/tmp/nix-build-zed-0.137.6.drv-0/cargo-vendor-dir/bindgen-0.65.1/ir/ty.rs:1074:22:
+  Not able to resolve array element?: Continue
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+error: builder for '/nix/store/dv6kd8ljw54aw4j728cy97mqg0jxlv6y-zed-0.137.6.drv' failed with exit code 101;
+       last 10 log lines:
+       >   cargo:rerun-if-changed=/nix/store/a5swqw43q2yahpawgwbrsgildzqni5n1-apple-framework-CoreMedia/Library/Frameworks/CoreMedia.framework/Headers/CMBase.h
+       >   cargo:rerun-if-changed=/nix/store/xz8j1amvgwas4nbfqgpmcz147pkd391s-apple-framework-VideoToolbox/Library/Frameworks/VideoToolbox.framework/Headers/VTBase.h
+       >   cargo:rerun-if-changed=/nix/store/wahwaqbn6f57ybai7akc5920vrln9s2j-apple-framework-CoreFoundation/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h
+       >   cargo:rerun-if-changed=/nix/store/xz8j1amvgwas4nbfqgpmcz147pkd391s-apple-framework-VideoToolbox/Library/Frameworks/VideoToolbox.framework/Headers/VTErrors.h
+       >
+       >   --- stderr
+       >   thread 'main' panicked at /private/tmp/nix-build-zed-0.137.6.drv-0/cargo-vendor-dir/bindgen-0.65.1/ir/ty.rs:1074:22:
+       >   Not able to resolve array element?: Continue
+       >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       > warning: build failed, waiting for other jobs to finish...
+       For full logs, run 'nix log /nix/store/dv6kd8ljw54aw4j728cy97mqg0jxlv6y-zed-0.137.6.drv'.
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@GaetanLepage 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(ari): `"darwin"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320084

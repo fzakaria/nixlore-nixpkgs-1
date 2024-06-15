@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] docker_26: 26.1.3 -> 26.1.4
-Date: Sat, 15 Jun 2024 07:50:45 +0000
-Message-ID: <319918.merged.1718437845@nixpkgs.nixlore.dev>
-In-Reply-To: <319918@nixpkgs.nixlore.dev>
-References: <319918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
+Date: Sat, 15 Jun 2024 07:51:06 +0000
+Message-ID: <319865.c2169189868@nixpkgs.nixlore.dev>
+In-Reply-To: <319865@nixpkgs.nixlore.dev>
+References: <319865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319918
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#issuecomment-2169189868
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 752c634c09ceb50c45e751f8791cb45cb3d46c9e.
+Can you squash the commits? It doesn't really make sense to introduce an option and immediately remove it.

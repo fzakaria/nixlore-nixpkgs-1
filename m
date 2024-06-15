@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stash: 0.25.1 -> 0.26.1; add updateScript
-Date: Sat, 15 Jun 2024 15:12:35 +0000
-Message-ID: <318908.c2169863523@nixpkgs.nixlore.dev>
-In-Reply-To: <318908@nixpkgs.nixlore.dev>
-References: <318908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordpress: 6.5.2 -> 6.5.4
+Date: Sat, 15 Jun 2024 15:22:45 +0000
+Message-ID: <318898.merged.1718464965@nixpkgs.nixlore.dev>
+In-Reply-To: <318898@nixpkgs.nixlore.dev>
+References: <318898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318908#issuecomment-2169863523
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318898
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PeterSchlangsen The PR that introduced the package is #316452. From the thread, it doesn't seem like anyone realized it was a competing PR, and that happens from time to time. There's no reason not to bring the other changes as well though, rebasing on top of the existing package. But this PR is orthogonal to this issue, I think the best place to bring up that discussion would be the PR with the module.
+Merged into master as 876cf3c9cfccfc8b5ab2e18d66cfebded4ac6afb.

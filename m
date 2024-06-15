@@ -1,18 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: actually run go tests
-Date: Sat, 15 Jun 2024 15:52:05 +0000
-Message-ID: <320085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo: actually run go tests
+Date: Sat, 15 Jun 2024 15:52:06 +0000
+Message-ID: <320085.patch.010157293b34@nixpkgs.nixlore.dev>
+In-Reply-To: <320085@nixpkgs.nixlore.dev>
+References: <320085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085/commits/010157293b34dd13a9d82e7515389aef93be29cf
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We cannot rely on `buildGoModule`'s default test selection if `subPackages` is set:
+We cannot rely on `buildGoModule`'s default test selection if
+`subPackages` is set:
 
 ~~~
 Running phase: checkPhase
@@ -21,35 +22,83 @@ Running phase: checkPhase
 checkPhase completed in 53 seconds
 ~~~
 
-So we override it in `preCheck` and skip some tests that fail in our sandbox (e.g. because they require networking).
+So we override it in `preCheck` and skip some tests that fail in our
+sandbox (e.g. because they require networking).
 
-Note that this does slow down building the package quite a bit because there are a lot of tests to run.
+Note that this does slow down building the package quite a bit because
+there are a lot of tests to run.
 
 Still worth it IMHO.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/320085
-base-commit: 989d83cbeb89e8bae3f359b122eb31abdcd30857
+ pkgs/by-name/fo/forgejo/package.nix | 40 ++++++++++++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index 94e3dc878199..d084deca1f44 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -2,6 +2,7 @@
+ , brotli
+ , buildGoModule
+ , forgejo
++, fetchpatch
+ , git
+ , gzip
+ , lib
+@@ -55,11 +56,21 @@ buildGoModule rec {
+ 
+   outputs = [ "out" "data" ];
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    git # checkPhase
++    openssh # checkPhase
++  ];
+   buildInputs = lib.optional pamSupport pam;
+ 
+   patches = [
+     ./static-root-path.patch
++    # Fix TestAddRecursiveExclude go test.
++    # This will be part of the upcoming v7.0.5 release at which point this needs to be removed again.
++    (fetchpatch {
++      url = "https://codeberg.org/forgejo/forgejo/commit/f01dc4b271f54201e60a7c795d784813eac3f7ce.patch";
++      sha256  = "sha256-1lPLVHBad+Fmk+6EFXKuMnmDUl5BkEYJuMkTPfdrCgU=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -80,6 +91,33 @@ buildGoModule rec {
+     export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)"
+   '';
+ 
++  preCheck = ''
++    # $HOME is required for ~/.ssh/authorized_keys and such
++    export HOME="$TMPDIR/home"
++
++    # expose and use the GO_TEST_PACKAGES var from the Makefile
++    # instead of manually copying over the entire list:
++    # https://codeberg.org/forgejo/forgejo/src/tag/v7.0.4/Makefile#L124
++    echo -e 'show-backend-tests:\n\t@echo ''${GO_TEST_PACKAGES}' >> Makefile
++    getGoDirs() {
++      make show-backend-tests
++    }
++  '';
++
++  checkFlags =
++    let
++      skippedTests = [
++        "Test_SSHParsePublicKey/dsa-1024/SSHKeygen" # dsa-1024 is deprecated in openssh and requires opting-in at compile time
++        "Test_calcFingerprint/dsa-1024/SSHKeygen" # dsa-1024 is deprecated in openssh and requires opting-in at compile time
++        "TestPamAuth" # we don't have PAM set up in the build sandbox
++        "TestPassword" # requires network: api.pwnedpasswords.com
++        "TestCaptcha" # requires network: hcaptcha.com
++        "TestDNSUpdate" # requires network: release.forgejo.org
++        "TestMigrateWhiteBlocklist" # requires network: gitlab.com (DNS)
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
+   postInstall = ''
+     mkdir $data
+     cp -R ./{templates,options} ${frontend}/public $data

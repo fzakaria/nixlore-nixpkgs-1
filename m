@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: Prevent unnecessary rebuilds
-Date: Sat, 15 Jun 2024 07:37:58 +0000
-Message-ID: <319878.merged.1718437078@nixpkgs.nixlore.dev>
-In-Reply-To: <319878@nixpkgs.nixlore.dev>
-References: <319878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
+Date: Sat, 15 Jun 2024 07:41:28 +0000
+Message-ID: <319865.c2169184884@nixpkgs.nixlore.dev>
+In-Reply-To: <319865@nixpkgs.nixlore.dev>
+References: <319865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319878
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#issuecomment-2169184884
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef9fdab4ad8f073efea7ebc403eb3c99a64f4d92.
+Sure, but is there a reason `amdgpu` x driver is still available on nixpkgs? Shouldn't we deprecate and eventually remove it?

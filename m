@@ -1,19 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: fix cross compiling
-Date: Sat, 15 Jun 2024 00:09:55 +0000
-Message-ID: <314455.c2168957068@nixpkgs.nixlore.dev>
-In-Reply-To: <314455@nixpkgs.nixlore.dev>
-References: <314455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: add mkForAllItems
+Date: Sat, 15 Jun 2024 18:13:58 +0000
+Message-ID: <314058.c2170465456@nixpkgs.nixlore.dev>
+In-Reply-To: <314058@nixpkgs.nixlore.dev>
+References: <314058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314455#issuecomment-2168957068
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314058#issuecomment-2170465456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For something like this, it is really helpful to include how a reviewer should test the fixes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-eg: from an aarch64-linux: `NIXPKGS_ALLOW_UNFREE=1 nix-build -A pkgsCross.gnu64.steam`
-
-Running into QT build failure.
+https://discourse.nixos.org/t/how-to-change-the-default-nixos-option-in-a-list-of-attrsets-described-as/45561/13

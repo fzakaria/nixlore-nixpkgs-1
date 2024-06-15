@@ -1,15 +1,17 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inav-configurator: 5.1.0 -> 7.1.1, 6.1.0, versioned packaging
-Date: Fri, 14 Jun 2024 21:47:34 +0000
-Message-ID: <310815.c2168805016@nixpkgs.nixlore.dev>
-In-Reply-To: <310815@nixpkgs.nixlore.dev>
-References: <310815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
+Date: Sat, 15 Jun 2024 12:51:59 +0000
+Message-ID: <310759.c2169522791@nixpkgs.nixlore.dev>
+In-Reply-To: <310759@nixpkgs.nixlore.dev>
+References: <310759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310815#issuecomment-2168805016
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#issuecomment-2169522791
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do the same for https://github.com/NixOS/nixpkgs/pull/310811
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4096

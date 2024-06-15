@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.aiolifx: 1.0.2 -> 1.0.3
-Date: Sat, 15 Jun 2024 17:47:49 +0000
-Message-ID: <320103.patch.a7299edb1cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aiolifx-themes: 0.4.17 -> 0.4.18
+Date: Sat, 15 Jun 2024 17:47:50 +0000
+Message-ID: <320103.patch.4ecb8ce1c81f@nixpkgs.nixlore.dev>
 In-Reply-To: <320103@nixpkgs.nixlore.dev>
 References: <320103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320103/commits/a7299edb1cdf125a78914721b64a697a36645033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320103/commits/4ecb8ce1c81fd9e2a826890ae60e9ce850b73d21
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/frawau/aiolifx/releases/tag/1.0.3
+Diff: https://github.com/Djelibeybi/aiolifx-themes/compare/refs/tags/v0.4.17...v0.4.18
+
+Changelog: https://github.com/Djelibeybi/aiolifx-themes/releases/tag/v0.4.18
 ---
- pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
+ pkgs/development/python-modules/aiolifx-themes/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
-index 8f3a773b713e..62853267d54b 100644
---- a/pkgs/development/python-modules/aiolifx/default.nix
-+++ b/pkgs/development/python-modules/aiolifx/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/aiolifx-themes/default.nix b/pkgs/development/python-modules/aiolifx-themes/default.nix
+index 284866dc921a..8f30f735364b 100644
+--- a/pkgs/development/python-modules/aiolifx-themes/default.nix
++++ b/pkgs/development/python-modules/aiolifx-themes/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "aiolifx";
--  version = "1.0.2";
-+  version = "1.0.3";
+   pname = "aiolifx-themes";
+-  version = "0.4.17";
++  version = "0.4.18";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-E3UxNTqss3urpMTwhLhIoAnBekGOIyFy0+sOj3mGlss=";
-+    hash = "sha256-Lzdd4UPyu3/avxKO0XPCFI8zhTjDF7zwSKf6RL1/k9M=";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "Djelibeybi";
+     repo = "aiolifx-themes";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-nKzvdDzwizF1Db8qFQuOH7gLnYHmdCYdQZPN+gNg8mU=";
++    hash = "sha256-6oV6pyVwSS6sYrTokcJ/1KBkuv7EHNr+2bJ5ujengTY=";
    };
  
-   build-system = [ setuptools ];
+   prePatch = ''

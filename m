@@ -1,217 +1,74 @@
-From: "Alice Carroll" <git@alice-carroll.pet>
+From: "0x50F1A" <0x50F1A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] revolt-desktop: migrate to pkgs/by-name
-Date: Sat, 15 Jun 2024 20:06:02 +0000
-Message-ID: <320128.patch.da2e0f92dc9a@nixpkgs.nixlore.dev>
-In-Reply-To: <320128@nixpkgs.nixlore.dev>
-References: <320128@nixpkgs.nixlore.dev>
+Subject: `cava`: Cava is built without SDL and OpenGL Support
+Date: Sat, 15 Jun 2024 20:07:50 +0000
+Message-ID: <320129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320128/commits/da2e0f92dc9a0d25394540d184630bce21fcf6a8
-X-GitHub-Login: magistau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320129
+X-GitHub-Login: 0x50F1A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../revolt-desktop/default.nix                | 85 -------------------
- pkgs/by-name/re/revolt-desktop/package.nix    | 85 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 85 insertions(+), 87 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/revolt-desktop/default.nix
- create mode 100644 pkgs/by-name/re/revolt-desktop/package.nix
+### Describe the bug
+Per the [Cava Config File](https://github.com/karlstav/cava/blob/master/example_files/config), `cava` should be able to output to a graphical context, for desktop instead of terminal usage:
 
-diff --git a/pkgs/applications/networking/instant-messengers/revolt-desktop/default.nix b/pkgs/applications/networking/instant-messengers/revolt-desktop/default.nix
-deleted file mode 100644
-index 6a7461f3b13e..000000000000
---- a/pkgs/applications/networking/instant-messengers/revolt-desktop/default.nix
-+++ /dev/null
-@@ -1,85 +0,0 @@
--{ stdenvNoCC
--, lib
--, fetchurl
--, fetchzip
--, appimageTools
--, makeWrapper
--, electron
--}:
--(stdenvNoCC.mkDerivation {
--  pname = "revolt-desktop";
--  version = "1.0.6";
--  dontConfigure = true;
--  dontBuild = true;
--  meta = with lib; {
--    description = "Open source user-first chat platform";
--    homepage = "https://revolt.chat/";
--    changelog = "https://github.com/revoltchat/desktop/releases/tag/v${version}";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [
--      heyimnova
--      caralice
--    ];
--    platforms = platforms.linux ++ platforms.darwin;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    mainProgram = "revolt-desktop";
--  };
--  nativeBuildInputs = [ makeWrapper ];
--}).overrideAttrs
--  (
--    final: prev:
--    let
--      inherit (prev) pname version;
--    in
--    if stdenvNoCC.isLinux then
--      {
--        src = fetchurl {
--          url = "https://github.com/revoltchat/desktop/releases/download/v${version}/Revolt-linux.AppImage";
--          sha256 = "sha256-Wsm6ef2Reenq3/aKGaP2yzlOuLKaxKtRHCLLMxvWUUY=";
--        };
--
--        appimageContents = appimageTools.extractType2 { inherit (final) src pname version; };
--
--        dontUnpack = true;
--
--        installPhase = ''
--          runHook preInstall
--
--          mkdir -p $out/bin $out/share/{applications,revolt-desktop}
--
--          cp -a ${final.appimageContents}/{locales,resources} $out/share/${pname}
--          cp -a ${final.appimageContents}/revolt-desktop.desktop $out/share/applications/${pname}.desktop
--          cp -a ${final.appimageContents}/usr/share/icons $out/share/icons
--
--          substituteInPlace $out/share/applications/${pname}.desktop \
--            --replace 'Exec=AppRun' 'Exec=${pname}'
--
--          runHook postInstall
--        '';
--
--        postFixup = ''
--          makeWrapper ${electron}/bin/electron $out/bin/${pname} \
--            --add-flags $out/share/${pname}/resources/app.asar \
--            --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
--        '';
--      }
--    else
--      assert stdenvNoCC.isDarwin;
--      {
--        src = fetchzip {
--          url = "https://github.com/revoltchat/desktop/releases/download/v${version}/Revolt-${version}-mac.zip";
--          hash = "sha256-XxmKcIfJtHfi6SahrRHMeTAuyVqiN9Yhayjis10vD2w=";
--          stripRoot = false;
--        };
--
--        installPhase = ''
--          runHook preInstall
--
--          mkdir -p "$out/Applications/" "$out/bin/"
--          mv Revolt.app "$out/Applications/"
--          makeWrapper "$out/Applications/Revolt.app/Contents/MacOS/Revolt" "$out/bin/${pname}"
--
--          runHook postInstall
--        '';
--      }
--  )
-diff --git a/pkgs/by-name/re/revolt-desktop/package.nix b/pkgs/by-name/re/revolt-desktop/package.nix
-new file mode 100644
-index 000000000000..6a7461f3b13e
---- /dev/null
-+++ b/pkgs/by-name/re/revolt-desktop/package.nix
-@@ -0,0 +1,85 @@
-+{ stdenvNoCC
-+, lib
-+, fetchurl
-+, fetchzip
-+, appimageTools
-+, makeWrapper
-+, electron
-+}:
-+(stdenvNoCC.mkDerivation {
-+  pname = "revolt-desktop";
-+  version = "1.0.6";
-+  dontConfigure = true;
-+  dontBuild = true;
-+  meta = with lib; {
-+    description = "Open source user-first chat platform";
-+    homepage = "https://revolt.chat/";
-+    changelog = "https://github.com/revoltchat/desktop/releases/tag/v${version}";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [
-+      heyimnova
-+      caralice
-+    ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "revolt-desktop";
-+  };
-+  nativeBuildInputs = [ makeWrapper ];
-+}).overrideAttrs
-+  (
-+    final: prev:
-+    let
-+      inherit (prev) pname version;
-+    in
-+    if stdenvNoCC.isLinux then
-+      {
-+        src = fetchurl {
-+          url = "https://github.com/revoltchat/desktop/releases/download/v${version}/Revolt-linux.AppImage";
-+          sha256 = "sha256-Wsm6ef2Reenq3/aKGaP2yzlOuLKaxKtRHCLLMxvWUUY=";
-+        };
-+
-+        appimageContents = appimageTools.extractType2 { inherit (final) src pname version; };
-+
-+        dontUnpack = true;
-+
-+        installPhase = ''
-+          runHook preInstall
-+
-+          mkdir -p $out/bin $out/share/{applications,revolt-desktop}
-+
-+          cp -a ${final.appimageContents}/{locales,resources} $out/share/${pname}
-+          cp -a ${final.appimageContents}/revolt-desktop.desktop $out/share/applications/${pname}.desktop
-+          cp -a ${final.appimageContents}/usr/share/icons $out/share/icons
-+
-+          substituteInPlace $out/share/applications/${pname}.desktop \
-+            --replace 'Exec=AppRun' 'Exec=${pname}'
-+
-+          runHook postInstall
-+        '';
-+
-+        postFixup = ''
-+          makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+            --add-flags $out/share/${pname}/resources/app.asar \
-+            --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
-+        '';
-+      }
-+    else
-+      assert stdenvNoCC.isDarwin;
-+      {
-+        src = fetchzip {
-+          url = "https://github.com/revoltchat/desktop/releases/download/v${version}/Revolt-${version}-mac.zip";
-+          hash = "sha256-XxmKcIfJtHfi6SahrRHMeTAuyVqiN9Yhayjis10vD2w=";
-+          stripRoot = false;
-+        };
-+
-+        installPhase = ''
-+          runHook preInstall
-+
-+          mkdir -p "$out/Applications/" "$out/bin/"
-+          mv Revolt.app "$out/Applications/"
-+          makeWrapper "$out/Applications/Revolt.app/Contents/MacOS/Revolt" "$out/bin/${pname}"
-+
-+          runHook postInstall
-+        '';
-+      }
-+  )
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 894cc0d9c239..825c286657fb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12095,8 +12095,6 @@ with pkgs;
- 
-   raysession = python3Packages.callPackage ../applications/audio/raysession {};
- 
--  revolt-desktop = callPackage ../applications/networking/instant-messengers/revolt-desktop { };
--
-   rbw = callPackage ../tools/security/rbw { };
- 
-   remarshal = with python3Packages; toPythonApplication remarshal;
+> Output method. Can be 'ncurses', 'noncurses', 'raw', 'noritake', 'sdl' or 'sdl_glsl'. 
+'noncurses' (default) uses a buffer and cursor movements to only print changes from frame to frame in the terminal. Uses less resources and is less prone to tearing (vsync issues) than 'ncurses'.
+'raw' is an 8 or 16 bit (configurable via the 'bit_format' option) data stream of the bar heights that can be used to send to other applications. 'raw' defaults to 200 bars, which can be adjusted in the 'bars' option above.
+'noritake' outputs a bitmap in the format expected by a Noritake VFD display in graphic mode. It only support the 3000 series graphical VFDs for now.
+'sdl' uses the Simple DirectMedia Layer to render in a graphical context. 'sdl_glsl' uses SDL to create an OpenGL context. Write your own shaders or use one of the predefined ones.
+
+However, the `nixpkgs` distribution of cava seems to not build opengl support:
+
+```console
+-> cava
+Error loading config. cava was built without opengl support, install opengl dev files and run make clean && ./configure && make again
+```
+
+It is also built without SDL support:
+
+```console
+-> cava
+Error loading config. cava was built without sdl support, install sdl dev files and run make clean && ./configure && make again
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. environment.systemPackages = [pkgs.cava];
+2. Add:
+```
+[output]
+method = sdl_glsl 
+```
+or `method = sdl` to the config file
+3. Run `cava` 
+
+### Expected behavior
+Cava should launch into a graphical context
+
+### Notify maintainers
+
+@offline @mirrexagon
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.3-zen1, NixOS, 24.11 (Vicuña), 24.11.20240612.57d6973`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0-beta.1`
+ - nixpkgs: `/nix/store/8x9z340mjwkv8l4fszz8ng1fl681pi7r-dydg48djlykksz8cxq0xjplyxpa9pvf4-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320129

@@ -1,27 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMavenPackage: Add `overrideMavenAttrs` function and `buildOffline` documentation
-Date: Wed, 12 Jun 2024 11:20:12 +0000
-Message-ID: <313152.rc1636287317@nixpkgs.nixlore.dev>
-In-Reply-To: <313152.rc1636271697@nixpkgs.nixlore.dev>
-References: <313152@nixpkgs.nixlore.dev> <313152.rc1636271697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: add `extraExtensions` argument
+Date: Sat, 15 Jun 2024 15:11:44 +0000
+Message-ID: <313420.c2169861812@nixpkgs.nixlore.dev>
+In-Reply-To: <313420@nixpkgs.nixlore.dev>
+References: <313420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#discussion_r1636287317
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313420#issuecomment-2169861812
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
-> @@ -35,9 +35,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +          (drv // {
-> +            overrideMavenAttrs = newArgs: makeOverridableMavenPackage mavenRecipe (overrideWith newArgs);
-> +          })
-> +        else if builtins.isFunction drv then {
-> +          overrideMavenAttrs = newArgs: makeOverridableMavenPackage mavenRecipe (overrideWith newArgs);
-> +          __functor = self: drv;
-> +        }
-> +        else drv;
-
-Yes, we actually already discussed this during review when we met.
+@SuperSandro2000, is there any other change needed beside squashing the commits? If there aren't, please tell me, so that I squash them.

@@ -1,19 +1,27 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtools: 2.108.0 -> 2.109.0
-Date: Sat, 15 Jun 2024 21:29:19 +0000
-Message-ID: <320014.r2120984178@nixpkgs.nixlore.dev>
-In-Reply-To: <320014@nixpkgs.nixlore.dev>
-References: <320014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Peigongdsd update kvmtool
+Date: Sat, 15 Jun 2024 21:40:53 +0000
+Message-ID: <319654.rc1641543342@nixpkgs.nixlore.dev>
+In-Reply-To: <319654.rc1639710455@nixpkgs.nixlore.dev>
+References: <319654@nixpkgs.nixlore.dev> <319654.rc1639710455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320014#pullrequestreview-2120984178
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319654#discussion_r1641543342
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+>  stdenv.mkDerivation {
+>    pname = "kvmtool";
+>    version = "unstable-2024-06-14";
+>  
+> -  src = fetchGit {
+> -    url = "https://github.com/kvmtool/kvmtool.git";
+> -    ref = "master";
+> +  src = fetchgit {
 
-Works as expected on x86_64-linux
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Thanks for instructions!

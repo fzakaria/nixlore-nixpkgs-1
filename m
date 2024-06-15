@@ -1,176 +1,49 @@
-From: "Ludovico Piero" <lewdovico@gnuweeb.org>
+From: "einetuer" <einetuer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nwg-panel: move to pkgs/by-name
-Date: Sat, 15 Jun 2024 15:26:57 +0000
-Message-ID: <320078.patch.d6b58fc849a1@nixpkgs.nixlore.dev>
-In-Reply-To: <320078@nixpkgs.nixlore.dev>
-References: <320078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zls: 0.12 -> 0.13
+Date: Sat, 15 Jun 2024 15:28:53 +0000
+Message-ID: <320079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320078/commits/d6b58fc849a19d706d6dc955531a92f4a903cca9
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320079
+X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
----
- pkgs/applications/misc/nwg-panel/default.nix | 64 --------------------
- pkgs/by-name/nw/nwg-panel/package.nix        | 64 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 64 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/applications/misc/nwg-panel/default.nix
- create mode 100644 pkgs/by-name/nw/nwg-panel/package.nix
+Changelog: https://github.com/zigtools/zls/compare/0.12.0...0.13.0
 
-diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
-deleted file mode 100644
-index e37539b12cea..000000000000
---- a/pkgs/applications/misc/nwg-panel/default.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{ lib, fetchFromGitHub
--, python3Packages, wrapGAppsHook3, gobject-introspection
--, gtk-layer-shell, pango, gdk-pixbuf, atk
--# Extra packages called by various internal nwg-panel modules
--, hyprland         # hyprctl
--, sway             # swaylock, swaymsg
--, systemd          # systemctl
--, wlr-randr        # wlr-randr
--, nwg-menu         # nwg-menu
--, brightnessctl    # brightnessctl
--, pamixer          # pamixer
--, pulseaudio       # pactl
--, libdbusmenu-gtk3 # tray
--, playerctl
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "nwg-panel";
--  version = "0.9.34";
--
--  src = fetchFromGitHub {
--    owner = "nwg-piotr";
--    repo = "nwg-panel";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-Mn3HXm6hPKxvf98do177dCN+RJgRc02AQ1ILjkZwBVc=";
--  };
--
--  # No tests
--  doCheck = false;
--
--  # Because of wrapGAppsHook3
--  strictDeps = false;
--  dontWrapGApps = true;
--
--  buildInputs = [ atk gdk-pixbuf gtk-layer-shell pango playerctl ];
--  nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
--  propagatedBuildInputs = (with python3Packages;
--    [ i3ipc netifaces psutil pybluez pygobject3 requests dasbus setuptools ])
--    # Run-time GTK dependency required by the Tray module
--    ++ [ libdbusmenu-gtk3 ];
--
--  postInstall = ''
--    mkdir -p $out/share/{applications,pixmaps}
--    cp $src/nwg-panel-config.desktop nwg-processes.desktop $out/share/applications/
--    cp $src/nwg-shell.svg $src/nwg-panel.svg nwg-processes.svg $out/share/pixmaps/
--  '';
--
--  preFixup = ''
--    makeWrapperArgs+=(
--      "''${gappsWrapperArgs[@]}"
--      --prefix XDG_DATA_DIRS : "$out/share"
--      --prefix PATH : "${lib.makeBinPath [ brightnessctl hyprland nwg-menu pamixer pulseaudio sway systemd wlr-randr ]}"
--    )
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/nwg-piotr/nwg-panel";
--    description = "GTK3-based panel for Sway window manager";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ ludovicopiero ];
--    mainProgram = "nwg-panel";
--  };
--}
-diff --git a/pkgs/by-name/nw/nwg-panel/package.nix b/pkgs/by-name/nw/nwg-panel/package.nix
-new file mode 100644
-index 000000000000..e37539b12cea
---- /dev/null
-+++ b/pkgs/by-name/nw/nwg-panel/package.nix
-@@ -0,0 +1,64 @@
-+{ lib, fetchFromGitHub
-+, python3Packages, wrapGAppsHook3, gobject-introspection
-+, gtk-layer-shell, pango, gdk-pixbuf, atk
-+# Extra packages called by various internal nwg-panel modules
-+, hyprland         # hyprctl
-+, sway             # swaylock, swaymsg
-+, systemd          # systemctl
-+, wlr-randr        # wlr-randr
-+, nwg-menu         # nwg-menu
-+, brightnessctl    # brightnessctl
-+, pamixer          # pamixer
-+, pulseaudio       # pactl
-+, libdbusmenu-gtk3 # tray
-+, playerctl
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "nwg-panel";
-+  version = "0.9.34";
-+
-+  src = fetchFromGitHub {
-+    owner = "nwg-piotr";
-+    repo = "nwg-panel";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Mn3HXm6hPKxvf98do177dCN+RJgRc02AQ1ILjkZwBVc=";
-+  };
-+
-+  # No tests
-+  doCheck = false;
-+
-+  # Because of wrapGAppsHook3
-+  strictDeps = false;
-+  dontWrapGApps = true;
-+
-+  buildInputs = [ atk gdk-pixbuf gtk-layer-shell pango playerctl ];
-+  nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
-+  propagatedBuildInputs = (with python3Packages;
-+    [ i3ipc netifaces psutil pybluez pygobject3 requests dasbus setuptools ])
-+    # Run-time GTK dependency required by the Tray module
-+    ++ [ libdbusmenu-gtk3 ];
-+
-+  postInstall = ''
-+    mkdir -p $out/share/{applications,pixmaps}
-+    cp $src/nwg-panel-config.desktop nwg-processes.desktop $out/share/applications/
-+    cp $src/nwg-shell.svg $src/nwg-panel.svg nwg-processes.svg $out/share/pixmaps/
-+  '';
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-+      --prefix XDG_DATA_DIRS : "$out/share"
-+      --prefix PATH : "${lib.makeBinPath [ brightnessctl hyprland nwg-menu pamixer pulseaudio sway systemd wlr-randr ]}"
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/nwg-piotr/nwg-panel";
-+    description = "GTK3-based panel for Sway window manager";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ludovicopiero ];
-+    mainProgram = "nwg-panel";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f73c7a022905..7077c8000e8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33041,8 +33041,6 @@ with pkgs;
- 
-   nwg-menu = callPackage ../applications/misc/nwg-menu { };
- 
--  nwg-panel = callPackage ../applications/misc/nwg-panel { };
--
-   nwg-wrapper = callPackage ../applications/misc/nwg-wrapper { };
- 
-   ocm = callPackage ../applications/networking/cluster/ocm { };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320079
+base-commit: 30c7d92af3237be0459b04266f3ea0961464068b

@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Sat, 15 Jun 2024 11:59:12 +0000
-Message-ID: <319131.rc1641096904@nixpkgs.nixlore.dev>
-In-Reply-To: <319131.rc1641046189@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev> <319131.rc1641046189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustCrate: add support for compiling to wasm32-unknown-unknown
+Date: Sat, 15 Jun 2024 12:05:46 +0000
+Message-ID: <319153.c2169398859@nixpkgs.nixlore.dev>
+In-Reply-To: <319153@nixpkgs.nixlore.dev>
+References: <319153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1641096904
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319153#issuecomment-2169398859
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-
-It can be migrated and the entry in `all-packages` can be left as-is, while pointing to the new location.
+I am not too familiar with embedded architectures and their linking so I think I will drop that commit and let someone else handle it, it isn't related to the wasm32 thing anyway. With this PR the support for wasm32 doesn't make it possible to statically link to C libraries so for now it is dynamic (as It uses stdenvNoCC and the build's rustc). In the future I will look into supporting normal stdenv too (if wasm32-unknown-unknown even supports that?)

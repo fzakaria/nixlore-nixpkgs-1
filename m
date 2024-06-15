@@ -1,65 +1,319 @@
-From: "Andrea Ghensi" <andrea.ghensi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi-plugin-cache: init at 3.0.0
-Date: Sat, 15 Jun 2024 08:15:28 +0000
-Message-ID: <320011.patch.23b37540ccd4@nixpkgs.nixlore.dev>
-In-Reply-To: <320011@nixpkgs.nixlore.dev>
-References: <320011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.msal: 1.28.0 -> 1.28.1
+Date: Sat, 15 Jun 2024 08:16:10 +0000
+Message-ID: <320002.c2169201361@nixpkgs.nixlore.dev>
+In-Reply-To: <320002@nixpkgs.nixlore.dev>
+References: <320002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320011/commits/23b37540ccd42913b58a05745382cd902203ca22
-X-GitHub-Login: sanzoghenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320002#issuecomment-2169201361
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../kodi/addons/plugin-cache/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/plugin-cache/default.nix
+Result of `nixpkgs-review pr 320002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/kodi/addons/plugin-cache/default.nix b/pkgs/applications/video/kodi/addons/plugin-cache/default.nix
-new file mode 100644
-index 000000000000..c21f5e136e41
---- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/plugin-cache/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript }:
-+
-+buildKodiAddon rec {
-+  pname = "plugin-cache";
-+  namespace = "script.common.plugin.cache";
-+  version = "3.0.0";
-+
-+  src = fetchzip {
-+    url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
-+    sha256 = "sha256-5QcMNmWOEw2C26OXlvAvxqDxTpjIMBhwmaIFwVgHuIU=";
-+  };
-+
-+  passthru = {
-+    pythonPath = "resources/lib";
-+    updateScript = addonUpdateScript {
-+      attrPath = "kodi.packages.plugin-cache";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/anxdpanic/script.common.plugin.cache";
-+    description = "Common plugin cache";
-+    license = licenses.gpl3Only;
-+    maintainers = teams.kodi.members;
-+  };
-+}
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index c9c8fe3b6a67..d6698ef4fb50 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -175,6 +175,8 @@ let
- 
-     myconnpy = callPackage ../applications/video/kodi/addons/myconnpy { };
- 
-+    plugin-cache = callPackage ../applications/video/kodi/addons/plugin-cache { };
-+
-     requests = callPackage ../applications/video/kodi/addons/requests { };
- 
-     requests-cache = callPackage ../applications/video/kodi/addons/requests-cache { };
+  4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- tts
+- tts.dist
+
+  98 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+
+  193 packages built:
+
+- authentik
+- azure-cli
+- azure-cli.dist
+- barman
+- barman.dist
+- browsr
+- browsr.dist
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- home-assistant-component-tests.github
+- oauth2ms
+- paperless-ngx
+- parsedmarc
+- parsedmarc.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- prowler
+- prowler.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.azure-datalake-store
+- python311Packages.azure-datalake-store.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.bash-kernel
+- python311Packages.bash-kernel.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- python311Packages.msal
+- python311Packages.msal-extensions
+- python311Packages.msal-extensions.dist
+- python311Packages.msal.dist
+- python311Packages.msgraph-core
+- python311Packages.msgraph-core.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python311Packages.nameko
+- python311Packages.nameko.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.papermill
+- python311Packages.papermill.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.adlfs
+- python312Packages.adlfs.dist
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+- python312Packages.azure-datalake-store
+- python312Packages.azure-datalake-store.dist
+- python312Packages.azure-identity
+- python312Packages.azure-identity.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.celery
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc
+- python312Packages.dvc-azure
+- python312Packages.dvc-azure.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvc.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.kombu
+- python312Packages.kombu.dist
+- python312Packages.msal
+- python312Packages.msal-extensions
+- python312Packages.msal-extensions.dist
+- python312Packages.msal.dist
+- python312Packages.msgraph-core
+- python312Packages.msgraph-core.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python312Packages.nameko
+- python312Packages.nameko.dist
+- python312Packages.opencensus-ext-azure
+- python312Packages.opencensus-ext-azure.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.securesystemslib
+- python312Packages.securesystemslib.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+- python312Packages.tuf
+- python312Packages.tuf.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

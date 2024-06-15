@@ -1,51 +1,65 @@
-From: "sanzoghenzo" <sanzoghenzo@users.noreply.github.com>
+From: "Andrea Ghensi" <andrea.ghensi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi-simplecache: init at 2.0.2
-Date: Sat, 15 Jun 2024 08:17:24 +0000
-Message-ID: <320013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi-simplecache: init at 2.0.2
+Date: Sat, 15 Jun 2024 08:17:25 +0000
+Message-ID: <320013.patch.8a143faed6be@nixpkgs.nixlore.dev>
+In-Reply-To: <320013@nixpkgs.nixlore.dev>
+References: <320013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320013/commits/8a143faed6be1377ca1bb318a58e6d83a6d0832e
 X-GitHub-Login: sanzoghenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the Kodi addon script.module.simplecache, used by other addons (such as sky video italia that will be submitted after this PR is merged)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested on my HTPC
-
 ---
+ .../video/kodi/addons/simplecache/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/simplecache/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320013
-base-commit: d406c06d9d6402a9c45d6f232907bed5e95849ff
+diff --git a/pkgs/applications/video/kodi/addons/simplecache/default.nix b/pkgs/applications/video/kodi/addons/simplecache/default.nix
+new file mode 100644
+index 000000000000..35c2cc5a1a33
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/simplecache/default.nix
+@@ -0,0 +1,26 @@
++{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript }:
++
++buildKodiAddon rec {
++  pname = "simplecache";
++  namespace = "script.module.simplecache";
++  version = "2.0.2";
++
++  src = fetchzip {
++    url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
++    sha256 = "sha256-xdOBIi99nspcDIKkjxcW1r/BqL8O9NxdDViTuvMtUmo=";
++  };
++
++  passthru = {
++    pythonPath = "lib";
++    updateScript = addonUpdateScript {
++      attrPath = "kodi.packages.simplecache";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/kodi-community-addons/script.module.simplecache";
++    description = "A simple object cache for Kodi addons";
++    license = licenses.asl20;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index c9c8fe3b6a67..6ddb253119bf 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -185,6 +185,8 @@ let
+ 
+     signals = callPackage ../applications/video/kodi/addons/signals { };
+ 
++    simplecache = callPackage ../applications/video/kodi/addons/simplecache { };
++
+     simplejson = callPackage ../applications/video/kodi/addons/simplejson { };
+ 
+     six = callPackage ../applications/video/kodi/addons/six { };

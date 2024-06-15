@@ -1,32 +1,27 @@
 From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracetest: init at 0.15.3
-Date: Sat, 15 Jun 2024 23:42:14 +0000
-Message-ID: <275406.r2121044849@nixpkgs.nixlore.dev>
-In-Reply-To: <275406@nixpkgs.nixlore.dev>
-References: <275406@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jun 2024 23:50:37 +0000
+Message-ID: <275406.rc1641580621@nixpkgs.nixlore.dev>
+In-Reply-To: <275406.rc1641578779@nixpkgs.nixlore.dev>
+References: <275406@nixpkgs.nixlore.dev> <275406.rc1641578779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275406#pullrequestreview-2121044849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275406#discussion_r1641580621
 X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tr/tracetest/package.nix b/pkgs/by-name/tr/tracetest/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  meta = with lib; {
+> +    changelog = "https://github.com/kubeshop/tracetest/releases/tag/v${version}";
+> +    description = "Build integration and end-to-end tests in minutes using OpenTelemetry and trace-based testing";
+> +    homepage = "https://github.com/kubeshop/tracetest";
+> +    license = licenses.mit;
 
-##### Reviewed points
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [ ] `meta.license` fits upstream license
-- [ ] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] `meta.mainProgram` is set, if applicable.
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+Version 0.15.4 did actually have only MIT license. So I guess the comment above is valid if the package is updated to latest version, which I guess probably is a good idea.

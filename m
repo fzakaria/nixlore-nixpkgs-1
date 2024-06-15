@@ -1,51 +1,52 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] makeBinaryWrapper: build static wrappers on static platforms
-Date: Sat, 15 Jun 2024 21:10:05 +0000
-Message-ID: <320138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.makeBinaryWrapper: fix for static platforms
+Date: Sat, 15 Jun 2024 21:10:06 +0000
+Message-ID: <320138.patch.5e125e042518@nixpkgs.nixlore.dev>
+In-Reply-To: <320138@nixpkgs.nixlore.dev>
+References: <320138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320138/commits/5e125e04251876ade61bbca99176add45dde06a2
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm not very big on static stdenv's so this may be naive, but it feels like we should be building static binary wrappers on static platforms.
-
-Also fixed `tests.makeBinaryWrapper` to work on static platforms (though with sanitizers disabled)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/test/default.nix                     | 7 +++++--
+ pkgs/test/make-binary-wrapper/default.nix | 3 ++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320138
-base-commit: 22eb340fafec89b7879297de967e9b620b767d28
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 2b978ff3e1bc..49741740722a 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -164,8 +164,11 @@ with pkgs;
+   makeBinaryWrapper = callPackage ./make-binary-wrapper {
+     makeBinaryWrapper = pkgs.makeBinaryWrapper.override {
+       # Enable sanitizers in the tests only, to avoid the performance cost in regular usage.
+-      # The sanitizers cause errors on aarch64-darwin, see https://github.com/NixOS/nixpkgs/pull/150079#issuecomment-994132734
+-      sanitizers = pkgs.lib.optionals (! (pkgs.stdenv.isDarwin && pkgs.stdenv.isAarch64))
++      sanitizers = pkgs.lib.optionals (!(
++        pkgs.stdenv.hostPlatform.isStatic
++        # The sanitizers cause errors on aarch64-darwin, see https://github.com/NixOS/nixpkgs/pull/150079#issuecomment-994132734
++        || (pkgs.stdenv.isDarwin && pkgs.stdenv.isAarch64)
++      ))
+         [ "undefined" "address" ];
+     };
+   };
+diff --git a/pkgs/test/make-binary-wrapper/default.nix b/pkgs/test/make-binary-wrapper/default.nix
+index 4c6fffd100a7..275e27f6fcf0 100644
+--- a/pkgs/test/make-binary-wrapper/default.nix
++++ b/pkgs/test/make-binary-wrapper/default.nix
+@@ -9,8 +9,9 @@
+ 
+ let
+   env = { nativeBuildInputs = [ makeBinaryWrapper ]; };
++  maybeStaticFlag = lib.optionalString stdenv.hostPlatform.isStatic "-static";
+   envCheck = runCommandCC "envcheck" env ''
+-    cc -Wall -Werror -Wpedantic -o $out ${./envcheck.c}
++    $CC ${maybeStaticFlag} -Wall -Werror -Wpedantic -o $out ${./envcheck.c}
+   '';
+   makeGoldenTest = testname: runCommand "make-binary-wrapper-test-${testname}" env ''
+     mkdir -p tmp/foo # for the chdir test

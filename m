@@ -1,15 +1,21 @@
-From: "marmolak" <marmolak@users.noreply.github.com>
+From: "PeterSchlangsen" <PeterSchlangsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php-pdlib-1.1.0/lib/php/extensions/pdlib.so: undefined symbol: cblas_strsm when nextcloud-occ is used
-Date: Sat, 15 Jun 2024 10:36:46 +0000
-Message-ID: <318913.c2169284411@nixpkgs.nixlore.dev>
-In-Reply-To: <318913@nixpkgs.nixlore.dev>
-References: <318913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stash: 0.25.1 -> 0.26.1; add updateScript
+Date: Sat, 15 Jun 2024 11:42:21 +0000
+Message-ID: <318908.c2169381491@nixpkgs.nixlore.dev>
+In-Reply-To: <318908@nixpkgs.nixlore.dev>
+References: <318908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2169284411
-X-GitHub-Login: marmolak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318908#issuecomment-2169381491
+X-GitHub-Login: PeterSchlangsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much. I'm going to use l/strace to figure out from where nextcloud-occ has been calling the library with the missing symbol.
+Maybe this is the wrong place to discuss this, I didn't catch the original pull request for the package, but why was it included in nixpkgs? There is an open pull request at https://github.com/NixOS/nixpkgs/pull/288428/ that covered this as well, but also
+
+- actually built the package from source instead of using the prebuilt ones
+- provided a module to use the service
+- did provide an update script
+
+The only issue blocking the original request was wording (the word "porn"), and this package didn't actually improve on that. I'd rather have the linked version in nixpkgs for the module and actually building from source.

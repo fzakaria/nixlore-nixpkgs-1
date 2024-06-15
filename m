@@ -1,55 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python312Packages.langchain-community: 0.2.4 -> 0.2.5
-Date: Sat, 15 Jun 2024 07:17:18 +0000
-Message-ID: <319999.patch.5258c17a489a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python311Packages.llama-index-core: 0.10.43 -> 0.10.45
+Date: Sat, 15 Jun 2024 07:17:19 +0000
+Message-ID: <319999.patch.d130e581ac71@nixpkgs.nixlore.dev>
 In-Reply-To: <319999@nixpkgs.nixlore.dev>
 References: <319999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319999/commits/5258c17a489a2867debc3429831137149fad156a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319999/commits/d130e581ac71f1843eb86963dd8a6ded97cec6a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CHangelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-community%3D%3D0.2.5
----
- .../python-modules/langchain-community/default.nix    | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.43...v0.10.45
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 7346d6fbbf32..063ee482ddb5 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -29,7 +29,7 @@
+Changelog: https://github.com/run-llama/llama_index/blob/0.10.45/CHANGELOG.md
+---
+ pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
+index 8a669dac6bb8..3d0d9921c688 100644
+--- a/pkgs/development/python-modules/llama-index-core/default.nix
++++ b/pkgs/development/python-modules/llama-index-core/default.nix
+@@ -46,7 +46,7 @@ in
  
  buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.2.4";
-+  version = "0.2.5";
+   pname = "llama-index-core";
+-  version = "0.10.43";
++  version = "0.10.45";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -37,8 +37,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
--    rev = "langchain-community==${version}";
--    hash = "sha256-rqlYaSfDZIQHCndsnydeR1oeVZNIOH6NAgXeOSdBF5A=";
-+    rev = "refs/tags/${pname}==${version}";
-+    hash = "sha256-SVqhNfRAQoVyUsPw55ByPtVzU/h1II/ox8I79QJsci8=";
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     owner = "run-llama";
+     repo = "llama_index";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-eqT3PR1yOrMU/lWGOr70OcekTeHveDfM9C8VOJEx1ps=";
++    hash = "sha256-mI2Cx3ZMW8cLiA7wIo/QwxZrlBVR9W/TMAD5l0TjBQo=";
    };
  
-   sourceRoot = "${src.name}/libs/community";
-@@ -85,6 +85,11 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  disabledTests = [
-+    # Test require network access
-+    "test_ovhcloud_embed_documents"
-+  ];
-+
-   meta = {
-     description = "Community contributed LangChain integrations";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/community";
+   sourceRoot = "${src.name}/${pname}";

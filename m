@@ -1,104 +1,29 @@
-From: "emilylange" <git@emilylange.de>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo: actually run go tests
-Date: Sat, 15 Jun 2024 15:52:06 +0000
-Message-ID: <320085.patch.010157293b34@nixpkgs.nixlore.dev>
-In-Reply-To: <320085@nixpkgs.nixlore.dev>
-References: <320085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Improve comments on `haskellPackages` for static builds
+Date: Sat, 15 Jun 2024 15:55:20 +0000
+Message-ID: <320086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085/commits/010157293b34dd13a9d82e7515389aef93be29cf
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320086
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We cannot rely on `buildGoModule`'s default test selection if
-`subPackages` is set:
+Should bring contributors and users some clarity.
 
-~~~
-Running phase: checkPhase
-?       code.gitea.io/gitea     [no test files]
-?       code.gitea.io/gitea/contrib/environment-to-ini  [no test files]
-checkPhase completed in 53 seconds
-~~~
+## Things done
 
-So we override it in `preCheck` and skip some tests that fail in our
-sandbox (e.g. because they require networking).
+- Comment-only change.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Note that this does slow down building the package quite a bit because
-there are a lot of tests to run.
-
-Still worth it IMHO.
 ---
- pkgs/by-name/fo/forgejo/package.nix | 40 ++++++++++++++++++++++++++++-
- 1 file changed, 39 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 94e3dc878199..d084deca1f44 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -2,6 +2,7 @@
- , brotli
- , buildGoModule
- , forgejo
-+, fetchpatch
- , git
- , gzip
- , lib
-@@ -55,11 +56,21 @@ buildGoModule rec {
- 
-   outputs = [ "out" "data" ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    git # checkPhase
-+    openssh # checkPhase
-+  ];
-   buildInputs = lib.optional pamSupport pam;
- 
-   patches = [
-     ./static-root-path.patch
-+    # Fix TestAddRecursiveExclude go test.
-+    # This will be part of the upcoming v7.0.5 release at which point this needs to be removed again.
-+    (fetchpatch {
-+      url = "https://codeberg.org/forgejo/forgejo/commit/f01dc4b271f54201e60a7c795d784813eac3f7ce.patch";
-+      sha256  = "sha256-1lPLVHBad+Fmk+6EFXKuMnmDUl5BkEYJuMkTPfdrCgU=";
-+    })
-   ];
- 
-   postPatch = ''
-@@ -80,6 +91,33 @@ buildGoModule rec {
-     export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)"
-   '';
- 
-+  preCheck = ''
-+    # $HOME is required for ~/.ssh/authorized_keys and such
-+    export HOME="$TMPDIR/home"
-+
-+    # expose and use the GO_TEST_PACKAGES var from the Makefile
-+    # instead of manually copying over the entire list:
-+    # https://codeberg.org/forgejo/forgejo/src/tag/v7.0.4/Makefile#L124
-+    echo -e 'show-backend-tests:\n\t@echo ''${GO_TEST_PACKAGES}' >> Makefile
-+    getGoDirs() {
-+      make show-backend-tests
-+    }
-+  '';
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        "Test_SSHParsePublicKey/dsa-1024/SSHKeygen" # dsa-1024 is deprecated in openssh and requires opting-in at compile time
-+        "Test_calcFingerprint/dsa-1024/SSHKeygen" # dsa-1024 is deprecated in openssh and requires opting-in at compile time
-+        "TestPamAuth" # we don't have PAM set up in the build sandbox
-+        "TestPassword" # requires network: api.pwnedpasswords.com
-+        "TestCaptcha" # requires network: hcaptcha.com
-+        "TestDNSUpdate" # requires network: release.forgejo.org
-+        "TestMigrateWhiteBlocklist" # requires network: gitlab.com (DNS)
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-   postInstall = ''
-     mkdir $data
-     cp -R ./{templates,options} ${frontend}/public $data
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320086
+base-commit: c8bc846341f769ac788654f60df3add4e608cacb

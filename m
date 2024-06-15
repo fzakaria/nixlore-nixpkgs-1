@@ -1,19 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcaselector: move makeWrapper to preFixup
-Date: Sat, 15 Jun 2024 14:26:16 +0000
-Message-ID: <320069.r2120465145@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jun 2024 14:31:25 +0000
+Message-ID: <320069.r2120468544@nixpkgs.nixlore.dev>
 In-Reply-To: <320069@nixpkgs.nixlore.dev>
 References: <320069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320069#pullrequestreview-2120465145
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320069#pullrequestreview-2120468544
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This seems clunky, can we not use `fixupPhase` to do the wrapping instead? The hook is already implicitly run prior to fixup:
 
-Forgot it, thanks
+https://github.com/NixOS/nixpkgs/blob/0538b69494d17c75765b5096c4f9d94825fa4ace/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh#L37
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Besides, the fixup phase is meant for such wrapping.

@@ -1,58 +1,20 @@
-From: "networkException" <git@nwex.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 125.0.6422.141-1 -> 126.0.6478.55-1
-Date: Sat, 15 Jun 2024 01:11:08 +0000
-Message-ID: <319948.patch.2b67f59b36ce@nixpkgs.nixlore.dev>
-In-Reply-To: <319948@nixpkgs.nixlore.dev>
-References: <319948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] ungoogled-chromium: 125.0.6422.141-1 -> 126.0.6478.55-1
+Date: Sat, 15 Jun 2024 01:11:21 +0000
+Message-ID: <319949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319948/commits/2b67f59b36ce55718187b2cea99955a66d7dbc2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319949
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop.html
+Bot-based backport to `release-24.05`, triggered by a label in #319927.
 
-This update includes 21 security fixes.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-CVEs:
-CVE-2024-5830 CVE-2024-5831 CVE-2024-5832 CVE-2024-5833 CVE-2024-5834
-CVE-2024-5835 CVE-2024-5836 CVE-2024-5837 CVE-2024-5838 CVE-2024-5839
-CVE-2024-5840 CVE-2024-5841 CVE-2024-5842 CVE-2024-5843 CVE-2024-5844
-CVE-2024-5845 CVE-2024-5846 CVE-2024-5847
-
-(cherry picked from commit c1c5e1ca4570a9504c5f77f1f4a059bfe8da82f8)
 ---
- .../networking/browsers/chromium/upstream-info.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 93d02bb556f4..69b13ae8e4f4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -21,17 +21,17 @@
-   ungoogled-chromium = {
-     deps = {
-       gn = {
--        hash = "sha256-lrVAb6La+cvuUCNI90O6M/sheOEVFTjgpfA3O/6Odp0=";
--        rev = "d823fd85da3fb83146f734377da454473b93a2b2";
-+        hash = "sha256-mNoQeHSSM+rhR0UHrpbyzLJC9vFqfxK1SD0X8GiRsqw=";
-+        rev = "df98b86690c83b81aedc909ded18857296406159";
-         url = "https://gn.googlesource.com/gn";
--        version = "2024-04-10";
-+        version = "2024-05-13";
-       };
-       ungoogled-patches = {
--        hash = "sha256-ZYYizL3hFSEQUdDDZIvsEzidq5td+UoaWdertY/pqOc=";
--        rev = "125.0.6422.141-1";
-+        hash = "sha256-2Yt91vWR5SYLBTO+PIEgFswkvwxJsNpKidOwxUBgLeg=";
-+        rev = "126.0.6478.55-1";
-       };
-     };
--    hash = "sha256-8Qe1hgDEjvdAf2ao4CIieC7l2pTSIPLTZb+vdctUEo0=";
--    version = "125.0.6422.141";
-+    hash = "sha256-nXRzISkU37TIgV8rjO0qgnhq8uM37M6IpMoGHdsOGIM=";
-+    version = "126.0.6478.55";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/319949
+base-commit: ed7180a44d4e73bb7a65eaf56c83ba9fe376338d

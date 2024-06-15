@@ -1,36 +1,20 @@
-From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
-Date: Sat, 15 Jun 2024 19:17:18 +0000
-Message-ID: <314450.c2170543384@nixpkgs.nixlore.dev>
-In-Reply-To: <314450@nixpkgs.nixlore.dev>
-References: <314450@nixpkgs.nixlore.dev>
+Subject: Re: Floorp PWA desktop files assume floorp is installed to /usr/bin
+Date: Sat, 15 Jun 2024 21:57:02 +0000
+Message-ID: <314115.c2170937090@nixpkgs.nixlore.dev>
+In-Reply-To: <314115@nixpkgs.nixlore.dev>
+References: <314115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2170543384
-X-GitHub-Login: KiruyaMomochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314115#issuecomment-2170937090
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CUDA support is not working as expected, as we need to add `autoAddDriverRunpath` hook to `nativeBuildInputs`.
+@christoph-heiss
+Hello! I don't have experience maintaining and modifying large packages like Firefox (floorp), and I currently don't have much free time. However, I've discovered how floorp generates the .desktop file for PWA applications:
 
-However, only adding the hook is not enough, because by default it uses `-arch=native`.
-We may need to set `LLAMA_PORTABLE`, or set `CUDA_DOCKER_ARCH` according to `config.cudaCapabilities`. I'm not sure if the latter one is possible or not without patching there Makefile. 
+https://github.com/Floorp-Projects/Floorp-core/blob/2a5754a557f69bb4a68cec00f650ec47004c7057/browser/base/content/modules/ssb/LinuxSupport.mjs#L47
 
-https://github.com/LostRuins/koboldcpp/blob/1487a4bc812d66654a6c0049bd72e227ba6e4627/Makefile#L166-L178
-
-```makefile
-ifdef CUDA_DOCKER_ARCH
-	NVCCFLAGS += -Wno-deprecated-gpu-targets -arch=$(CUDA_DOCKER_ARCH)
-else
-ifdef LLAMA_PORTABLE
-ifdef LLAMA_COLAB #colab does not need all targets, all-major doesnt work correctly with pascal
-	NVCCFLAGS += -Wno-deprecated-gpu-targets -arch=all-major
-else
-	NVCCFLAGS += -Wno-deprecated-gpu-targets -arch=all
-endif #LLAMA_COLAB
-else
-	NVCCFLAGS += -arch=native
-endif #LLAMA_PORTABLE
-endif # CUDA_DOCKER_ARCH
-```
+Maybe it will be helpful to you.

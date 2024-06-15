@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.79 -> 4.83
-Date: Sat, 15 Jun 2024 05:38:26 +0000
-Message-ID: <319984.patch.c77334a3ffa6@nixpkgs.nixlore.dev>
-In-Reply-To: <319984@nixpkgs.nixlore.dev>
-References: <319984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 5.3.1 -> 5.4.0
+Date: Sat, 15 Jun 2024 05:40:09 +0000
+Message-ID: <319565.r2120135109@nixpkgs.nixlore.dev>
+In-Reply-To: <319565@nixpkgs.nixlore.dev>
+References: <319565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319984/commits/c77334a3ffa6396b5119f574966cb9ed35845813
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319565#pullrequestreview-2120135109
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index 6b540fac7ffd..e03b79245681 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -15,7 +15,7 @@ let
-     python pytest nose3 cryptography pyyaml requests mock requests-mock
-     python-dateutil setuptools;
- 
--  version = "4.79";
-+  version = "4.83";
- 
- in
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-m5lIiWOROzNUONAVRoD6vdE7+1TeI6L0tNw+afYtNZA=";
-+    hash = "sha256-CaidnRd21qtPKlFMHfQMmYVz/CfN88uBC1XK3JikHf0=";
-   };
- 
-   pythonPaths = [ cryptography pyyaml requests ];
+Odd that the automatically generated version was wrong. Anyhow, thanks for updating it @r-ryantm 🙂
+
+Reviewed-by: eureka-cpu <eureka-cpu@users.noreply.github.com>

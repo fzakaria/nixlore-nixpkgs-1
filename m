@@ -1,19 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nrf-udev: init at 1.0.1
-Date: Sat, 15 Jun 2024 18:30:12 +0000
-Message-ID: <319026.r2120709262@nixpkgs.nixlore.dev>
-In-Reply-To: <319026@nixpkgs.nixlore.dev>
-References: <319026@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jun 2024 18:40:40 +0000
+Message-ID: <319026.rc1641363166@nixpkgs.nixlore.dev>
+In-Reply-To: <319026.rc1641350174@nixpkgs.nixlore.dev>
+References: <319026@nixpkgs.nixlore.dev> <319026.rc1641350174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319026#pullrequestreview-2120709262
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319026#discussion_r1641363166
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/nr/nrf-udev/package.nix b/pkgs/by-name/nr/nrf-udev/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out
+> +    cp -r nrf-udev_1.0.1-all/lib $out
 
-  1 package built:
-
-- nrf-udev
+Last one looks like the most stable, thanks!

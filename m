@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Matteo Pacini" <matteo@codecraft.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] cavalier: fix missing libGL runtime dep
-Date: Sat, 15 Jun 2024 15:39:08 +0000
-Message-ID: <320082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cavalier: fix missing libGL runtime dep
+Date: Sat, 15 Jun 2024 15:39:09 +0000
+Message-ID: <320082.patch.cbcb99685e56@nixpkgs.nixlore.dev>
+In-Reply-To: <320082@nixpkgs.nixlore.dev>
+References: <320082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320082/commits/cbcb99685e56e85802b2d2e11ab671140cce1562
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #319378.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2e1d6ed673bea768fcf6af96d910dbe275f5d806)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/320082
-base-commit: 96f1cba7c31e7555c6b848a1972f110ce8af07fe
+ pkgs/by-name/ca/cavalier/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ca/cavalier/package.nix b/pkgs/by-name/ca/cavalier/package.nix
+index e563b14379dd..0ea3693b72fb 100644
+--- a/pkgs/by-name/ca/cavalier/package.nix
++++ b/pkgs/by-name/ca/cavalier/package.nix
+@@ -11,6 +11,7 @@
+ , appstream-glib
+ , desktop-file-utils
+ , cava
++, libGL
+ }:
+ 
+ buildDotnetModule rec {
+@@ -49,6 +50,7 @@ buildDotnetModule rec {
+     glib
+     gtk4
+     libadwaita
++    libGL
+   ];
+ 
+   postInstall = ''

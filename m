@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyinstaller: init at 6.8.0, with dependencies
-Date: Sat, 15 Jun 2024 14:54:26 +0000
-Message-ID: <319604.c2169842306@nixpkgs.nixlore.dev>
-In-Reply-To: <319604@nixpkgs.nixlore.dev>
-References: <319604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ton: 2024.04 -> 2024.06
+Date: Sat, 15 Jun 2024 15:31:29 +0000
+Message-ID: <319928.r2120525942@nixpkgs.nixlore.dev>
+In-Reply-To: <319928@nixpkgs.nixlore.dev>
+References: <319928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319604#issuecomment-2169842306
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319928#pullrequestreview-2120525942
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GetPsyched No worries if you don't have any such project or time to test it, I just pinged you in particular because you opened the issue
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

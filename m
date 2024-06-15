@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.elaborate: fix passing `rust` (more)
-Date: Thu, 13 Jun 2024 18:20:05 +0000
-Message-ID: <271707.c2166497102@nixpkgs.nixlore.dev>
-In-Reply-To: <271707@nixpkgs.nixlore.dev>
-References: <271707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/sshx, nixosTests.sshx}: init
+Date: Sat, 15 Jun 2024 18:14:57 +0000
+Message-ID: <271948.closed.1718475297@nixpkgs.nixlore.dev>
+In-Reply-To: <271948@nixpkgs.nixlore.dev>
+References: <271948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271707#issuecomment-2166497102
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the docs and remaining references to `rustc` in https://github.com/NixOS/nixpkgs/pull/319624.
+Closed without merging.

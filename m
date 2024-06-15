@@ -1,17 +1,15 @@
-From: "brahyerr" <brahyerr@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 20240606.457 -> 20240612.1012
-Date: Sat, 15 Jun 2024 04:21:37 +0000
-Message-ID: <319935.r2120032327@nixpkgs.nixlore.dev>
-In-Reply-To: <319935@nixpkgs.nixlore.dev>
-References: <319935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] flyctl: 0.2.66 -> 0.2.69
+Date: Sat, 15 Jun 2024 04:28:22 +0000
+Message-ID: <319879.c2169120383@nixpkgs.nixlore.dev>
+In-Reply-To: <319879@nixpkgs.nixlore.dev>
+References: <319879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319935#pullrequestreview-2120032327
-X-GitHub-Login: brahyerr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319879#issuecomment-2169120383
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: brahyerr <brahyerr@users.noreply.github.com>
+Looks like this is failing on x86 darwin, so I'm going to hold off on the backport until that's fixed

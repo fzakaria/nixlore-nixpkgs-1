@@ -1,15 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python10Packages.hatch-vcs: fix broken hatch-vcs on pythons 39 and 310
-Date: Sat, 15 Jun 2024 12:59:35 +0000
-Message-ID: <320039.c2169540869@nixpkgs.nixlore.dev>
-In-Reply-To: <320039@nixpkgs.nixlore.dev>
-References: <320039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dash: 2.17.0 -> 2.17.1
+Date: Sat, 15 Jun 2024 13:00:18 +0000
+Message-ID: <319644.r2120431875@nixpkgs.nixlore.dev>
+In-Reply-To: <319644@nixpkgs.nixlore.dev>
+References: <319644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320039#issuecomment-2169540869
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319644#pullrequestreview-2120431875
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Looks like CI is finished!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

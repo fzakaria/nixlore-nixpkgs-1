@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.05] discord: various updates
-Date: Sat, 15 Jun 2024 18:03:32 +0000
-Message-ID: <320112.merged.1718474612@nixpkgs.nixlore.dev>
-In-Reply-To: <320112@nixpkgs.nixlore.dev>
-References: <320112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papers: 45.0-unstable-2024-03-27 -> 46.2
+Date: Sat, 15 Jun 2024 18:07:09 +0000
+Message-ID: <320100.c2170459969@nixpkgs.nixlore.dev>
+In-Reply-To: <320100@nixpkgs.nixlore.dev>
+References: <320100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320112
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320100#issuecomment-2170459969
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e3f39d34b96b6b22bf931ac0b1734e54f95d79db.
+Built on `aarch64-linux` just fine :)

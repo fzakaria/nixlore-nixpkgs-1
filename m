@@ -1,25 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg, ffmpeg_5: add patches for several CVEs
-Date: Sat, 15 Jun 2024 07:19:40 +0000
-Message-ID: <318912.c2169176169@nixpkgs.nixlore.dev>
-In-Reply-To: <318912@nixpkgs.nixlore.dev>
-References: <318912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
+Date: Sat, 15 Jun 2024 08:14:13 +0000
+Message-ID: <319053.rc1640886828@nixpkgs.nixlore.dev>
+In-Reply-To: <319053.rc1639803590@nixpkgs.nixlore.dev>
+References: <319053@nixpkgs.nixlore.dev> <319053.rc1639803590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318912#issuecomment-2169176169
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#discussion_r1640886828
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/rapidocr/default.nix b/pkgs/development/python-modules/rapidocr/default.nix
+> @@ -0,0 +1,158 @@
+> +backendId:
 
-  7 packages failed to build:
-
-- ffmpeg
-- ffmpeg.bin (ffmpeg.bin.bin ,ffmpeg.bin.data ,ffmpeg.bin.dev ,ffmpeg.bin.doc ,ffmpeg.bin.lib ,ffmpeg.bin.man)
-- ffmpeg.data (ffmpeg.data.bin ,ffmpeg.data.data ,ffmpeg.data.dev ,ffmpeg.data.doc ,ffmpeg.data.lib ,ffmpeg.data.man)
-- ffmpeg.dev (ffmpeg.dev.bin ,ffmpeg.dev.data ,ffmpeg.dev.dev ,ffmpeg.dev.doc ,ffmpeg.dev.lib ,ffmpeg.dev.man)
-- ffmpeg.doc (ffmpeg.doc.bin ,ffmpeg.doc.data ,ffmpeg.doc.dev ,ffmpeg.doc.doc ,ffmpeg.doc.lib ,ffmpeg.doc.man)
-- ffmpeg.lib (ffmpeg.lib.bin ,ffmpeg.lib.data ,ffmpeg.lib.dev ,ffmpeg.lib.doc ,ffmpeg.lib.lib ,ffmpeg.lib.man)
-- ffmpeg.man (ffmpeg.man.bin ,ffmpeg.man.data ,ffmpeg.man.dev ,ffmpeg.man.doc ,ffmpeg.man.lib ,ffmpeg.man.man)
+Sure!

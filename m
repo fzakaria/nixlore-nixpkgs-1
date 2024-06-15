@@ -1,17 +1,19 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vue-language-server: init at 2.0.21
-Date: Fri, 14 Jun 2024 23:50:59 +0000
-Message-ID: <319134.rc1640517045@nixpkgs.nixlore.dev>
-In-Reply-To: <319134.patch.f77f9f5645fb@nixpkgs.nixlore.dev>
-References: <319134@nixpkgs.nixlore.dev> <319134.patch.f77f9f5645fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pahole: 1.26 -> 1.27
+Date: Sat, 15 Jun 2024 00:14:03 +0000
+Message-ID: <319160.c2168959241@nixpkgs.nixlore.dev>
+In-Reply-To: <319160@nixpkgs.nixlore.dev>
+References: <319160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319134#discussion_r1640517045
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319160#issuecomment-2168959241
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
+Note this apparently introduces a regression in linux builds with clang with LTO enabled:
+- https://lkml.kernel.org/r/20240613214019.GA1423015@thelio-3990X
+- https://github.com/acmel/dwarves/issues/53
 
-Consider formatting using `nixfmt-rfc-style`
+I don't think we actively do that, but on the other hand there's no strict hurry to merge this either, so let's put this on hold until that is fixed

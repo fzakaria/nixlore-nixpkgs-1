@@ -1,17 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.15 -> 13.0.16
-Date: Sat, 15 Jun 2024 17:14:22 +0000
-Message-ID: <320050.r2120638827@nixpkgs.nixlore.dev>
-In-Reply-To: <320050@nixpkgs.nixlore.dev>
-References: <320050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plumber: 2.6.1 -> 2.7.0
+Date: Sat, 15 Jun 2024 17:35:01 +0000
+Message-ID: <319694.r2120655761@nixpkgs.nixlore.dev>
+In-Reply-To: <319694@nixpkgs.nixlore.dev>
+References: <319694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320050#pullrequestreview-2120638827
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319694#pullrequestreview-2120655761
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+Reviewed-by: svrana <svrana@users.noreply.github.com>

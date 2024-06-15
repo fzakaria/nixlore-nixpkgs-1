@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jcelerier" <jcelerier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
-Date: Fri, 14 Jun 2024 23:57:12 +0000
-Message-ID: <315409.rc1640538726@nixpkgs.nixlore.dev>
-In-Reply-To: <315409.patch.65bab2dcdb75@nixpkgs.nixlore.dev>
-References: <315409@nixpkgs.nixlore.dev> <315409.patch.65bab2dcdb75@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jun 2024 01:33:22 +0000
+Message-ID: <315409.rc1640580328@nixpkgs.nixlore.dev>
+In-Reply-To: <315409.rc1640538726@nixpkgs.nixlore.dev>
+References: <315409@nixpkgs.nixlore.dev> <315409.rc1640538726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#discussion_r1640538726
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#discussion_r1640580328
+X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, boost185
 > +# , faust
 
-Is this supposed to be commented out? If so, could you leave a small comment about why it is here?
+hmm this was in the previous PR i sourced the package.nix from. This is an optional feature which apparently doesn't work yet in nix.

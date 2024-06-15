@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-24.05] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Sat, 15 Jun 2024 16:13:45 +0000
-Message-ID: <318311.c2170107659@nixpkgs.nixlore.dev>
-In-Reply-To: <318311@nixpkgs.nixlore.dev>
-References: <318311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.54 -> 0.0.55
+Date: Sat, 15 Jun 2024 16:47:35 +0000
+Message-ID: <318389.closed.1718470055@nixpkgs.nixlore.dev>
+In-Reply-To: <318389@nixpkgs.nixlore.dev>
+References: <318389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311#issuecomment-2170107659
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318389
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4097
+Closed without merging.

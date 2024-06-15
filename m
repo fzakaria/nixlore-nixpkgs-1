@@ -1,20 +1,17 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: floorp
-Date: Sat, 15 Jun 2024 18:26:35 +0000
-Message-ID: <320073.c2170472010@nixpkgs.nixlore.dev>
-In-Reply-To: <320073@nixpkgs.nixlore.dev>
-References: <320073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiolifx: 1.0.2 -> 1.0.3, python312Packages.aiolifx-themes: 0.4.17 -> 0.4.18
+Date: Sat, 15 Jun 2024 18:34:26 +0000
+Message-ID: <320103.r2120710876@nixpkgs.nixlore.dev>
+In-Reply-To: <320103@nixpkgs.nixlore.dev>
+References: <320103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320073#issuecomment-2170472010
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320103#pullrequestreview-2120710876
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see, Github just truncated the file in the UI.
-That's what you get from hosting projects on crappy, proprietary software .. 
+Approved.
 
-Pointing out the exact error too from the get-go would have been helpful in any case.
-Anyway - seems it broke with a recent rustc upgrade in nixpkgs.
-This is already fixed with 11.14.1, as it updates the firefox base source. See #320114.
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>

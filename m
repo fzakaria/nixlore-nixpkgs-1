@@ -1,15 +1,27 @@
-From: "diogomdp" <diogomdp@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer: update astindev
-Date: Sat, 15 Jun 2024 08:36:47 +0000
-Message-ID: <319788.c2169212124@nixpkgs.nixlore.dev>
-In-Reply-To: <319788@nixpkgs.nixlore.dev>
-References: <319788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ananicy-cpp: support wrapped applications
+Date: Sat, 15 Jun 2024 08:39:31 +0000
+Message-ID: <319634.rc1640911120@nixpkgs.nixlore.dev>
+In-Reply-To: <319634.rc1639027420@nixpkgs.nixlore.dev>
+References: <319634@nixpkgs.nixlore.dev> <319634.rc1639027420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319788#issuecomment-2169212124
-X-GitHub-Login: diogomdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319634#discussion_r1640911120
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What commit message can I use to update only the maintainer of a package?
+> diff --git a/pkgs/by-name/an/ananicy-cpp/match-wrappers.patch b/pkgs/by-name/an/ananicy-cpp/match-wrappers.patch
+> @@ -0,0 +1,24 @@
+> [...]
+> +@@ -29,7 +30,10 @@ void Worker::work(const std::stop_token &stop_token) {
+> +   while (!stop_token.stop_requested()) {
+> +     while ((proc = process_queue->poll(500ms)).has_value()) {
+> +       const auto &p = proc.value();
+> +-      const auto &rule = rules->get_rule(p.name);
+> ++      auto name = p.name;
+> ++      if (utils::regex::is_str_matching_regex(name, "^\\..+-wrap(p(ed?)?)?$"))
+> ++        name = name.substr(1, name.find_last_of('-') - 1);
+
+@JohnRTitor are you sure that screenshots includes the full process names?

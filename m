@@ -1,59 +1,101 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "Mitchell Skaggs" <skaggsm333@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {influxdb, influxdb2}: update to fix build on Rust 1.78
-Date: Sat, 15 Jun 2024 04:05:19 +0000
-Message-ID: <319969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] influxdb2: 2.7.1 -> 2.7.6
+Date: Sat, 15 Jun 2024 04:05:20 +0000
+Message-ID: <319969.patch.541458b4644b@nixpkgs.nixlore.dev>
+In-Reply-To: <319969@nixpkgs.nixlore.dev>
+References: <319969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319969/commits/541458b4644b92a981727b7e40419024907cbdbc
 X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**This also fixes a new build failure after Rust was updated.**
-
 New patch addresses issues with Rust 1.78 until `influxdb2` updates `flux >= v0.195.0`. Removes `no-deny-warnings.patch` and previous Rust version patch as they are not needed anymore.
 
-Fixes #319973
-
-## Description of changes
-
-- v2.7.2 does not exist. We do not speak of v2.7.2.
-- v2.7.3 updates Flux to 0.194.3
-- https://github.com/influxdata/influxdb/releases/tag/v2.7.4
-- https://github.com/influxdata/influxdb/releases/tag/v2.7.5
-- https://github.com/influxdata/influxdb/releases/tag/v2.7.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
+ pkgs/servers/nosql/influxdb2/default.nix      | 24 +++++++++----------
+ .../nosql/influxdb2/no-deny-warnings.patch    | 10 --------
+ 2 files changed, 12 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/servers/nosql/influxdb2/no-deny-warnings.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/319969
-base-commit: e2bc29663faba1601c15560d52ae341eb21c1543
+diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
+index 46dddd6eca3a..2fcb078a9a83 100644
+--- a/pkgs/servers/nosql/influxdb2/default.nix
++++ b/pkgs/servers/nosql/influxdb2/default.nix
+@@ -13,15 +13,15 @@
+ }:
+ 
+ let
+-  version = "2.7.1";
+-  ui_version = "OSS-v${version}";
+-  libflux_version = "0.193.0";
++  version = "2.7.6";
++  ui_version = "OSS-v2.7.1";
++  libflux_version = "0.194.5";
+ 
+   src = fetchFromGitHub {
+     owner = "influxdata";
+     repo = "influxdb";
+     rev = "v${version}";
+-    hash = "sha256-JWu4V2k8ItbzBa421EtzgMVlDznoDdGjIhfDSaZ0j6c=";
++    hash = "sha256-0gqFUIV0ETdVuVmC+SwoKsO6OkoT/s+qKO1f8fkaZj4=";
+   };
+ 
+   ui = fetchurl {
+@@ -36,21 +36,21 @@ let
+       owner = "influxdata";
+       repo = "flux";
+       rev = "v${libflux_version}";
+-      hash = "sha256-gx6vnGOFu35wasLl7X/73eDsE0/50cAzjmBjZ+H2Ne4=";
++      hash = "sha256-XHT/+JMu5q1cPjZT2x/OKEPgxFJcnjrQKqn8w9/Mb3s=";
+     };
+     patches = [
+-      # Fix build with recent rust versions
++      # Fix build on Rust 1.78 (included after v0.195.0)
+       (fetchpatch {
+-        url = "https://github.com/influxdata/flux/commit/6dc8054cfeec4b65b5c7ae786d633240868b8589.patch";
++        name = "fix-build-on-rust-1.78.patch";
++        url = "https://github.com/influxdata/flux/commit/68c831c40b396f0274f6a9f97d77707c39970b02.patch";
+         stripLen = 2;
+         extraPrefix = "";
+-        excludes = [ "rust-toolchain.toml" ];
+-        hash = "sha256-w3z+Z26Xhy9TNICyNhc8XiWNSpdLA23ADI4K/AOMYhg=";
++        excludes = [ ];
++        hash = "sha256-6LOTgbOCfETNTmshyXgtDZf9y4t/2iqRuVPkz9dYPHc=";
+       })
+-      ./no-deny-warnings.patch
+     ];
+     sourceRoot = "${src.name}/libflux";
+-    cargoSha256 = "sha256-MoI5nxLGA/3pduZ+vgmSG3lm3Nx58SP+6WXQl2pX9Lc=";
++    cargoHash = "sha256-O+t4f4P5291BuyARH6Xf3LejMFEQEBv+qKtyjHRhclA=";
+     nativeBuildInputs = [ rustPlatform.bindgenHook ];
+     buildInputs = lib.optional stdenv.isDarwin libiconv;
+     pkgcfg = ''
+@@ -78,7 +78,7 @@ in buildGoModule {
+ 
+   nativeBuildInputs = [ go-bindata pkg-config perl ];
+ 
+-  vendorHash = "sha256-5b1WRq3JndkOkKBhMzGZnSyBDY5Lk0UGe/WGHQJp0CQ=";
++  vendorHash = "sha256-3Vf8BCrOwliXrH+gmZ4RJ1YBEbqL0Szx2prW3ie9CNg=";
+   subPackages = [ "cmd/influxd" "cmd/telemetryd" ];
+ 
+   PKG_CONFIG_PATH = "${flux}/pkgconfig";
+diff --git a/pkgs/servers/nosql/influxdb2/no-deny-warnings.patch b/pkgs/servers/nosql/influxdb2/no-deny-warnings.patch
+deleted file mode 100644
+index 3000ccad8256..000000000000
+--- a/pkgs/servers/nosql/influxdb2/no-deny-warnings.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/flux/src/lib.rs b/flux/src/lib.rs
+-index 3fdf4071..a4c02277 100644
+---- a/flux/src/lib.rs
+-+++ b/flux/src/lib.rs
+-@@ -1,5 +1,3 @@
+--#![cfg_attr(feature = "strict", deny(warnings, missing_docs))]
+--
+- //! This module provides the public facing API for Flux's Go runtime, including formatting,
+- //! parsing, and standard library analysis.
+- use std::sync::Arc;

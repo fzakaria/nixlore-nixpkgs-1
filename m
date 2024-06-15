@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Skaware 2024 06
-Date: Sat, 15 Jun 2024 06:02:18 +0000
-Message-ID: <318550.merged.1718431338@nixpkgs.nixlore.dev>
-In-Reply-To: <318550@nixpkgs.nixlore.dev>
-References: <318550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki-bin: 24.04.1 -> 24.06.1
+Date: Sat, 15 Jun 2024 07:38:28 +0000
+Message-ID: <318237.r2120250851@nixpkgs.nixlore.dev>
+In-Reply-To: <318237@nixpkgs.nixlore.dev>
+References: <318237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318550
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318237#pullrequestreview-2120250851
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 228653194554cd413703449e149ace4b285e9f31.
+Approved.
+
+LGTM now
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.html-parse: unbreak
-Date: Sat, 15 Jun 2024 12:48:49 +0000
-Message-ID: <320038.c2169516596@nixpkgs.nixlore.dev>
-In-Reply-To: <320038@nixpkgs.nixlore.dev>
-References: <320038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: cite adoption as an alternative
+Date: Sat, 15 Jun 2024 12:51:59 +0000
+Message-ID: <320044.c2169522765@nixpkgs.nixlore.dev>
+In-Reply-To: <320044@nixpkgs.nixlore.dev>
+References: <320044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320038#issuecomment-2169516596
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320044#issuecomment-2169522765
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4096

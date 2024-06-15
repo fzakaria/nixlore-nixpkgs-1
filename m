@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marmolak" <marmolak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg, ffmpeg_5: add patches for several CVEs
-Date: Sat, 15 Jun 2024 09:43:14 +0000
-Message-ID: <318912.c2169248948@nixpkgs.nixlore.dev>
-In-Reply-To: <318912@nixpkgs.nixlore.dev>
-References: <318912@nixpkgs.nixlore.dev>
+Subject: Re: php-pdlib-1.1.0/lib/php/extensions/pdlib.so: undefined symbol: cblas_strsm when nextcloud-occ is used
+Date: Sat, 15 Jun 2024 10:36:46 +0000
+Message-ID: <318913.c2169284411@nixpkgs.nixlore.dev>
+In-Reply-To: <318913@nixpkgs.nixlore.dev>
+References: <318913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318912#issuecomment-2169248948
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2169284411
+X-GitHub-Login: marmolak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben do you have logs?
-
-My test builds for this were cherry-picked to staging-next (so they would take less than a day)
+Thank you very much. I'm going to use l/strace to figure out from where nextcloud-occ has been calling the library with the missing symbol.

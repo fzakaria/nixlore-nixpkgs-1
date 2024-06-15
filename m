@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: 9.0.0-preview.4 -> 9.0.0-preview.5
-Date: Sat, 15 Jun 2024 12:59:34 +0000
-Message-ID: <319645.merged.1718456374@nixpkgs.nixlore.dev>
-In-Reply-To: <319645@nixpkgs.nixlore.dev>
-References: <319645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python10Packages.hatch-vcs: fix broken hatch-vcs on pythons 39 and 310
+Date: Sat, 15 Jun 2024 12:59:35 +0000
+Message-ID: <320039.c2169540869@nixpkgs.nixlore.dev>
+In-Reply-To: <320039@nixpkgs.nixlore.dev>
+References: <320039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319645
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320039#issuecomment-2169540869
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad0bfd2a7915347a332a2669b3feeb8cf89ed072.
+@mweinelt Looks like CI is finished!

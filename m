@@ -1,25 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: koofr
-Date: Sun, 16 Jun 2024 14:32:36 +0000
-Message-ID: <320272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2024.06.03.00 -> 2024.06.10.00
+Date: Sun, 16 Jun 2024 14:33:08 +0000
+Message-ID: <320225.r2121471839@nixpkgs.nixlore.dev>
+In-Reply-To: <320225@nixpkgs.nixlore.dev>
+References: <320225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320272
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320225#pullrequestreview-2121471839
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Koofr desktop application to manage files hosted in koofr servers. Koofr is a storage solution platform for accessing, storing, organizing and managing files, similar to like dropbox, mega, google drive and such.
-
-**Metadata**
-
-* homepage URL: https://koofr.eu
-* source URL: https://koofr.eu/desktop-apps/
-* license: proprietary 
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320272
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

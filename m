@@ -1,100 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyreqwest-impersonate: init at 0.4.7
-Date: Sun, 16 Jun 2024 10:16:42 +0000
-Message-ID: <320219.patch.7af35f2cc492@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.duckduckgo-search: fix dependencies
+Date: Sun, 16 Jun 2024 10:16:43 +0000
+Message-ID: <320219.patch.61f63be6d860@nixpkgs.nixlore.dev>
 In-Reply-To: <320219@nixpkgs.nixlore.dev>
 References: <320219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320219/commits/7af35f2cc49283748684d89c7e95fb03270dbede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320219/commits/61f63be6d860ee3bba291830270118522a240661
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyreqwest-impersonate/default.nix         | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyreqwest-impersonate/default.nix
+ pkgs/development/python-modules/duckduckgo-search/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-new file mode 100644
-index 000000000000..39e57b633170
---- /dev/null
-+++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pytest,
-+  runCommand,
-+  boringssl,
-+}:
-+
-+let
-+  # boring-sys expects the static libraries in build/ instead of lib/
-+  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
-+    mkdir $out
-+    cd $out
-+    ln -s ${boringssl.out}/lib build
-+    ln -s ${boringssl.dev}/include include
-+  '';
-+in
-+buildPythonPackage rec {
-+  pname = "pyreqwest-impersonate";
-+  version = "0.4.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "deedy5";
-+    repo = "pyreqwest_impersonate";
-+    rev = "v${version}";
-+    hash = "sha256-ck5RqSUgnLAjZ+1A1wQRyRMahJRq3nzYvE+WBpu6wk0=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-eGmx4ftS1D7qb2pPZxp4XE44teXcRwKs3tcKm8otsaM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  env.BORING_BSSL_PATH = boringssl-wrapper;
-+
-+  optional-dependencies = {
-+    dev = [ pytest ];
-+  };
-+
-+  # Test use network
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pyreqwest_impersonate" ];
-+
-+  meta = {
-+    description = "HTTP client that can impersonate web browsers (Chrome/Edge/OkHttp/Safari), mimicking their headers and TLS/JA3/JA4/HTTP2 fingerprints";
-+    homepage = "https://github.com/deedy5/pyreqwest_impersonate";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 483cb05e6996..001e1d52423d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10087,6 +10087,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+index c97b3fc9c551..f39a99ed5f30 100644
+--- a/pkgs/development/python-modules/duckduckgo-search/default.nix
++++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
+@@ -6,6 +6,7 @@
+   pythonOlder,
+   setuptools,
+   orjson,
++  pyreqwest-impersonate,
+   curl-cffi,
  
-   pyrender = callPackage ../development/python-modules/pyrender { };
+   # Optional dependencies
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+     click
+     curl-cffi
+     orjson
++    pyreqwest-impersonate
+   ];
  
-+  pyreqwest-impersonate = callPackage ../development/python-modules/pyreqwest-impersonate { };
-+
-   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
- 
-   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };
+   passthru.optional-dependencies = {

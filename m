@@ -1,15 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.7.16 -> 1.7.18
-Date: Sun, 16 Jun 2024 14:11:38 +0000
-Message-ID: <312356.merged.1718547098@nixpkgs.nixlore.dev>
-In-Reply-To: <312356@nixpkgs.nixlore.dev>
-References: <312356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.9.0-beta.1 -> 7.10.0-beta.1
+Date: Sun, 16 Jun 2024 15:56:02 +0000
+Message-ID: <312416.c2171751586@nixpkgs.nixlore.dev>
+In-Reply-To: <312416@nixpkgs.nixlore.dev>
+References: <312416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312356
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312416#issuecomment-2171751586
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 288dd944e4921eae10465d53cfe2c042f3a75a94.
+Successfully created backport PR for `release-23.11`:
+- #320301

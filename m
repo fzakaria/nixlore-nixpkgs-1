@@ -1,57 +1,123 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <matteo@codecraft.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysmenu: init at unstable-2024-06-13
-Date: Sun, 16 Jun 2024 23:34:33 +0000
-Message-ID: <320387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysmenu: init at unstable-2024-06-13
+Date: Sun, 16 Jun 2024 23:34:34 +0000
+Message-ID: <320387.patch.5a2f8d17cf51@nixpkgs.nixlore.dev>
+In-Reply-To: <320387@nixpkgs.nixlore.dev>
+References: <320387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320387/commits/5a2f8d17cf517722b9bc9a691cf069a24838fdc5
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Sysmenu is a simple and efficient application launcher written in gtkmm4.
-
-Fixes  #320369.
-
-Feels like an `unstable` package, hence the choice of version and updater.
-
-Changes from upstream:
-- Removed runtime config - config can be done via program arguments
-- Removed non-deterministic compile flags
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sy/sysmenu/001-no-runtime-config.patch    | 13 +++++
+ pkgs/by-name/sy/sysmenu/002-cflags-fix.patch  | 13 +++++
+ pkgs/by-name/sy/sysmenu/package.nix           | 56 +++++++++++++++++++
+ 3 files changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysmenu/001-no-runtime-config.patch
+ create mode 100644 pkgs/by-name/sy/sysmenu/002-cflags-fix.patch
+ create mode 100644 pkgs/by-name/sy/sysmenu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320387
-base-commit: 5ebe08339915f21fa964ff7d56e6fc2736e75a4e
+diff --git a/pkgs/by-name/sy/sysmenu/001-no-runtime-config.patch b/pkgs/by-name/sy/sysmenu/001-no-runtime-config.patch
+new file mode 100644
+index 000000000000..e310f21b3dc1
+--- /dev/null
++++ b/pkgs/by-name/sy/sysmenu/001-no-runtime-config.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/config.hpp b/src/config.hpp
++index 6e7439b..ae01462 100644
++--- a/src/config.hpp
+++++ b/src/config.hpp
++@@ -4,8 +4,6 @@
++ 	Runtime configuration can be disabled by deleting #define RUNTIME_CONFIG
++ */
++ 
++-#define RUNTIME_CONFIG
++-
++ // Current								Default
++ inline bool starthidden = false;		// false
++ inline bool searchbar = true;			// true
+diff --git a/pkgs/by-name/sy/sysmenu/002-cflags-fix.patch b/pkgs/by-name/sy/sysmenu/002-cflags-fix.patch
+new file mode 100644
+index 000000000000..d089857ff669
+--- /dev/null
++++ b/pkgs/by-name/sy/sysmenu/002-cflags-fix.patch
+@@ -0,0 +1,13 @@
++diff --git a/Makefile b/Makefile
++index f0b6baf..71033a5 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -4,7 +4,7 @@ SRCS +=	$(wildcard src/*.cpp)
++ OBJS = $(SRCS:.cpp=.o)
++ DESTDIR = $(HOME)/.local
++ 
++-CXXFLAGS = -march=native -mtune=native -Os -s -Wall -flto=auto -fno-exceptions
+++CXXFLAGS = -Os -s -Wall -flto=auto -fno-exceptions
++ CXXFLAGS += $(shell pkg-config --cflags $(PKGS))
++ LDFLAGS += $(shell pkg-config --libs $(PKGS)) -Wl,--gc-sections
++ 
+diff --git a/pkgs/by-name/sy/sysmenu/package.nix b/pkgs/by-name/sy/sysmenu/package.nix
+new file mode 100644
+index 000000000000..1c7f86aea499
+--- /dev/null
++++ b/pkgs/by-name/sy/sysmenu/package.nix
+@@ -0,0 +1,56 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  pkg-config,
++  git,
++  gtkmm4,
++  gtk4-layer-shell,
++  wrapGAppsHook4,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation {
++  pname = "sysmenu";
++  version = "unstable-2024-06-13";
++
++  src = fetchFromGitHub {
++    owner = "System64fumo";
++    repo = "sysmenu";
++    rev = "0b891e5d27f286b867d4a0984ee284a3456de851";
++    hash = "sha256-zI6dmS+ZqcGrG/joWouqrMNQfTRflP677kYJLJEWTBc=";
++  };
++
++  patches = [
++    ./001-no-runtime-config.patch
++    ./002-cflags-fix.patch
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    git
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtkmm4
++    gtk4-layer-shell
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 sysmenu $out/bin/sysmenu
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Simple program launcher using GTK4";
++    homepage = "https://github.com/System64fumo/sysmenu";
++    license = lib.licenses.wtfpl;
++    mainProgram = "sysmenu";
++    maintainers = with lib.maintainers; [ matteopacini ];
++    platforms = lib.platforms.linux;
++  };
++}

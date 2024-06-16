@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: fix plugins dir not apply correctly.
-Date: Sun, 16 Jun 2024 09:50:32 +0000
-Message-ID: <316337.c2171363388@nixpkgs.nixlore.dev>
-In-Reply-To: <316337@nixpkgs.nixlore.dev>
-References: <316337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang18Stdenv: init
+Date: Sun, 16 Jun 2024 11:35:24 +0000
+Message-ID: <316349.merged.1718537724@nixpkgs.nixlore.dev>
+In-Reply-To: <316349@nixpkgs.nixlore.dev>
+References: <316349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316337#issuecomment-2171363388
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316349
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1750
+Merged into master as 11a4ca1b3dd672d68021165579941e950da2650a.

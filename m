@@ -1,39 +1,96 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] hyprlandPlugins.hy3: 0.41.0 -> 0.41.1
-Date: Sun, 16 Jun 2024 19:49:42 +0000
-Message-ID: <320347.patch.1874445e9c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] hyprlandPlugins: init upstream hyprland-plugins at 0.41.1
+Date: Sun, 16 Jun 2024 19:49:43 +0000
+Message-ID: <320347.patch.7d10d88146d7@nixpkgs.nixlore.dev>
 In-Reply-To: <320347@nixpkgs.nixlore.dev>
 References: <320347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347/commits/1874445e9c4441ab67b64e9da81d7eeae1fa9220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347/commits/7d10d88146d7bfa0ec254ce794f966cbc1e53ad8
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef64bb49153eb638d2bc16b9c5ec4fff7940a0e4)
+(cherry picked from commit cf7b89e9a6705d6c7c920d7a16cf758092d85202)
 ---
- .../window-managers/hyprwm/hyprland-plugins/hy3.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../hyprwm/hyprland-plugins/default.nix       |  7 +--
+ .../hyprland-plugins/hyprland-plugins.nix     | 51 +++++++++++++++++++
+ 2 files changed, 55 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-index 88bf78b6f667..acb4aa2d322c 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-@@ -7,13 +7,13 @@
- }:
- mkHyprlandPlugin hyprland rec {
-   pluginName = "hy3";
--  version = "0.41.0";
-+  version = "0.41.1";
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+index b5cf42a8148a..f994b1917520 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+@@ -24,9 +24,10 @@ let
+       }
+     );
  
-   src = fetchFromGitHub {
-     owner = "outfoxxed";
-     repo = "hy3";
-     rev = "hl${version}";
--    hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
-+    hash = "sha256-bRLI+zgfT31LCMW4Pf701ZZx2oFeXoBu1BfYQjX6MPc=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+-  plugins = {
+-    hy3 = import ./hy3.nix;
+-  };
++  plugins = lib.mergeAttrsList [
++    { hy3 = import ./hy3.nix; }
++    (import ./hyprland-plugins.nix)
++  ];
+ in
+ (lib.mapAttrs (name: plugin: callPackage plugin { inherit mkHyprlandPlugin; }) plugins)
+ // {
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
+new file mode 100644
+index 000000000000..8ae5348e997c
+--- /dev/null
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
+@@ -0,0 +1,51 @@
++let
++  # shared src for upstream hyprland-plugins repo
++  # function generating derivations for all plugins in hyprland-plugins
++  hyprland-plugins =
++    builtins.mapAttrs
++      (
++        name: description:
++        (
++          {
++            lib,
++            cmake,
++            fetchFromGitHub,
++            hyprland,
++            mkHyprlandPlugin,
++          }:
++          let
++            version = "0.41.1";
++
++            hyprland-plugins-src = fetchFromGitHub {
++              owner = "hyprwm";
++              repo = "hyprland-plugins";
++              rev = "v${version}";
++              hash = "sha256-Bw3JRBUZg2kmDwxa/UHvD//gGcNjbftTj2MSeLvx1q8=";
++            };
++          in
++          mkHyprlandPlugin hyprland {
++            pluginName = name;
++            inherit version;
++
++            src = "${hyprland-plugins-src}/${name}";
++            nativeBuildInputs = [ cmake ];
++            meta = {
++              homepage = "https://github.com/hyprwm/hyprland-plugins";
++              description = "Hyprland ${description} plugin";
++              license = lib.licenses.bsd3;
++              maintainers = with lib.maintainers; [ fufexan ];
++              platforms = lib.platforms.linux;
++            };
++          }
++        )
++      )
++      {
++        borders-plus-plus = "multiple borders";
++        csgo-vulkan-fix = "CS:GO/CS2 Vulkan fix";
++        hyprbars = "window title";
++        hyprexpo = "workspaces overview";
++        hyprtrails = "smooth trails behind moving windows";
++        hyprwinwrap = "xwinwrap-like";
++      };
++in
++hyprland-plugins

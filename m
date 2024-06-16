@@ -1,45 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fira, fira-sans and fira-mono: the upstream source is outdated
-Date: Sun, 16 Jun 2024 16:12:53 +0000
-Message-ID: <320308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bicep: 0.27.1 -> 0.28.1
+Date: Sun, 16 Jun 2024 16:14:15 +0000
+Message-ID: <320303.r2121505658@nixpkgs.nixlore.dev>
+In-Reply-To: <320303@nixpkgs.nixlore.dev>
+References: <320303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320308
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320303#pullrequestreview-2121505658
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Currently the fira, fira-sans e fira-mono packages use the source available in the [Mozilla github repository](https://github.com/mozilla/Fira).
+Approved.
 
-According to [The Fira Story](https://bboxtype.com/fira/), this repository is not up to date:
+Thanks!
 
-> In 2016, with version 4.2, Mozilla decided to not put effort into the project anymore and in fact quit (please note that their Git is not up to date). Since 2016, we advance the project with the help of different partners.
+Because you are fixing an update script. You don't have to do manual upgrades yourself. The bot would do the upgrade for you. (As a test also.) Sometimes we uncover problems this way. So I suggest, for next time, to let the bot do the upgrade, as a test.
 
-The latest versions of the fonts are available at https://bboxtype.com/fira/.
+[I'm waiting CI to merge.]
 
-### Notify maintainers
-
-@rycee
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.4, NixOS, 24.11 (Vicuna), 24.11.git.3b18d2a9eac7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320308
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvecto-rs: fix build failure on rust 1.78
+Subject: Re: [PATCH 0/1] maintainers: update github username from `coffee-is-power` to `coffeeispower`
 Date: Sun, 16 Jun 2024 18:45:17 +0000
-Message-ID: <320302.c2171806115@nixpkgs.nixlore.dev>
-In-Reply-To: <320302@nixpkgs.nixlore.dev>
-References: <320302@nixpkgs.nixlore.dev>
+Message-ID: <320331.r2121543363@nixpkgs.nixlore.dev>
+In-Reply-To: <320331@nixpkgs.nixlore.dev>
+References: <320331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320302#issuecomment-2171806115
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320331#pullrequestreview-2121543363
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this fixes https://github.com/NixOS/nixpkgs/issues/320131 in my NixOS Immich setup. Thank you!
+Approved.
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

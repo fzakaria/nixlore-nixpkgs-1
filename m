@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.loguru: speed-up tests phase
-Date: Sun, 16 Jun 2024 05:27:26 +0000
-Message-ID: <317334.c2171054576@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 07:42:43 +0000
+Message-ID: <317334.c2171147950@nixpkgs.nixlore.dev>
 In-Reply-To: <317334@nixpkgs.nixlore.dev>
 References: <317334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317334#issuecomment-2171054576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317334#issuecomment-2171147950
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,55 +19,12 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - chatgpt-retrieval-plugin
 - chatgpt-retrieval-plugin.dist
 
-  41 packages failed to build:
-
-- cura
-- portmod
-- portmod.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.baselines
-- python311Packages.baselines.dist
-- python311Packages.gradient
-- python311Packages.gradient.dist
-- python311Packages.numpy-stl
-- python311Packages.numpy-stl.dist
-- python311Packages.progressbar2
-- python311Packages.progressbar2.dist
-- python311Packages.python-utils
-- python311Packages.python-utils.dist
-- python311Packages.xnatpy
-- python311Packages.xnatpy.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.gradient
-- python312Packages.gradient.dist
-- python312Packages.numpy-stl
-- python312Packages.numpy-stl.dist
-- python312Packages.progressbar2
-- python312Packages.progressbar2.dist
-- python312Packages.python-fx
-- python312Packages.python-fx.dist
-- python312Packages.python-utils
-- python312Packages.python-utils.dist
-- python312Packages.xnatpy
-- python312Packages.xnatpy.dist
-- trueseeing
-- trueseeing.dist
-- twitch-chat-downloader
-- twitch-chat-downloader.dist
-
-  106 packages built:
+  147 packages built:
 
 - changedetection-io
 - changedetection-io.dist
 - conjure
+- cura
 - datatrove
 - datatrove.dist
 - deltachat-cursed
@@ -87,14 +44,28 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - patray.dist
 - pentestgpt
 - pentestgpt.dist
+- portmod
+- portmod.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
 - python311Packages.aria2p
 - python311Packages.aria2p.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.baselines
+- python311Packages.baselines.dist
 - python311Packages.bubop
 - python311Packages.bubop.dist
 - python311Packages.ciscoconfparse
 - python311Packages.ciscoconfparse.dist
 - python311Packages.fastembed
 - python311Packages.fastembed.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
 - python311Packages.item-synchronizer
 - python311Packages.item-synchronizer.dist
 - python311Packages.loguru
@@ -107,8 +78,12 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - python311Packages.mobi.dist
 - python311Packages.notify-py
 - python311Packages.notify-py.dist
+- python311Packages.numpy-stl
+- python311Packages.numpy-stl.dist
 - python311Packages.pinecone-client
 - python311Packages.pinecone-client.dist
+- python311Packages.progressbar2
+- python311Packages.progressbar2.dist
 - python311Packages.pyaussiebb
 - python311Packages.pyaussiebb.dist
 - python311Packages.pyhiveapi
@@ -121,6 +96,8 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - python311Packages.pytest-md-report.dist
 - python311Packages.python-fx
 - python311Packages.python-fx.dist
+- python311Packages.python-utils
+- python311Packages.python-utils.dist
 - python311Packages.qiling
 - python311Packages.qiling.dist
 - python311Packages.riscof
@@ -129,14 +106,20 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - python311Packages.riscv-isac.dist
 - python311Packages.toggl-cli
 - python311Packages.toggl-cli.dist
+- python311Packages.xnatpy
+- python311Packages.xnatpy.dist
 - python312Packages.aria2p
 - python312Packages.aria2p.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
 - python312Packages.bubop
 - python312Packages.bubop.dist
 - python312Packages.ciscoconfparse
 - python312Packages.ciscoconfparse.dist
 - python312Packages.fastembed
 - python312Packages.fastembed.dist
+- python312Packages.gradient
+- python312Packages.gradient.dist
 - python312Packages.item-synchronizer
 - python312Packages.item-synchronizer.dist
 - python312Packages.loguru
@@ -147,8 +130,12 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - python312Packages.mobi.dist
 - python312Packages.notify-py
 - python312Packages.notify-py.dist
+- python312Packages.numpy-stl
+- python312Packages.numpy-stl.dist
 - python312Packages.pinecone-client
 - python312Packages.pinecone-client.dist
+- python312Packages.progressbar2
+- python312Packages.progressbar2.dist
 - python312Packages.pyaussiebb
 - python312Packages.pyaussiebb.dist
 - python312Packages.pyhiveapi
@@ -159,15 +146,25 @@ Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/
 - python312Packages.pytablewriter.dist
 - python312Packages.pytest-md-report
 - python312Packages.pytest-md-report.dist
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python312Packages.python-utils
+- python312Packages.python-utils.dist
 - python312Packages.riscof
 - python312Packages.riscof.dist
 - python312Packages.riscv-isac
 - python312Packages.riscv-isac.dist
 - python312Packages.toggl-cli
 - python312Packages.toggl-cli.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
 - resonance
 - syncall
 - syncall.dist
+- trueseeing
+- trueseeing.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
 - varia
 - wapiti
 - wapiti.dist

@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
-Date: Sun, 16 Jun 2024 02:18:32 +0000
-Message-ID: <320146.rc1641595698@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 02:18:52 +0000
+Message-ID: <320146.rc1641595725@nixpkgs.nixlore.dev>
 In-Reply-To: <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
 References: <320146@nixpkgs.nixlore.dev> <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1641595698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1641595725
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,64 @@
 > [...]
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "simplemoji";
-> +  version = "0.2.0";
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    pkg-config
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "SergioRibera";
-> +    repo = pname;
+> +  buildInputs = [
+> +    stdenv.cc.cc.libgcc or null # libgcc_s.so
 
-```suggestion
-    repo = "simplemoji";
-```
+Why the `or null`?

@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Treewide cleanup meta description
-Date: Sun, 16 Jun 2024 15:48:35 +0000
-Message-ID: <317959.c2171749612@nixpkgs.nixlore.dev>
-In-Reply-To: <317959@nixpkgs.nixlore.dev>
-References: <317959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elia: init at 1.9.0
+Date: Sun, 16 Jun 2024 16:01:21 +0000
+Message-ID: <317782.rc1641910840@nixpkgs.nixlore.dev>
+In-Reply-To: <317782.rc1641648388@nixpkgs.nixlore.dev>
+References: <317782@nixpkgs.nixlore.dev> <317782.rc1641648388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317959#issuecomment-2171749612
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317782#discussion_r1641910840
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let me give you an example: "An implementation of" and "implementation of" can be interpreted to different meanings. The latter seems even less clear: is this an official/standard/only implementation, or just an implementation?
+> diff --git a/pkgs/by-name/el/elia/package.nix b/pkgs/by-name/el/elia/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  pname = "elia";
+> +  version = "1.7.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "darrenburns";
+> +    repo = "elia";
+> +    rev = version;
 
-"The implementation" does not imply standard impl either. If it's really to imply that it's the standard impl, then put the word "standard" or "reference" in the desc and be completely unambiguous. And to call something "the implementation" is misleading; it might be the only impl at the time... until it's not. I find it very difficult to believe that removing leading articles would impede understanding.
+Thanks, I've made all of the relevant changes but it seems the package will not be able to build until this is merged [darrenburns/elia#47](https://github.com/darrenburns/elia/pull/47), due to the version of the textual dependency

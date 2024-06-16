@@ -1,15 +1,20 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-i18next-gen: init at 1.1.0
-Date: Sun, 16 Jun 2024 07:32:22 +0000
-Message-ID: <320127.c2171138079@nixpkgs.nixlore.dev>
-In-Reply-To: <320127@nixpkgs.nixlore.dev>
-References: <320127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-06-12
+Date: Sun, 16 Jun 2024 07:37:18 +0000
+Message-ID: <320200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320127#issuecomment-2171138079
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320200
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk How would I go about fixing the regression?
+Bot-based backport to `release-23.11`, triggered by a label in #319637.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320200
+base-commit: c884223af91820615a6146af1ae1fea25c107005

@@ -1,17 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: Allow overriding dependencies
-Date: Sun, 16 Jun 2024 14:19:50 +0000
-Message-ID: <320261.c2171685884@nixpkgs.nixlore.dev>
-In-Reply-To: <320261@nixpkgs.nixlore.dev>
-References: <320261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernel updates for 2024-06-16
+Date: Sun, 16 Jun 2024 14:20:00 +0000
+Message-ID: <320245.merged.1718547600@nixpkgs.nixlore.dev>
+In-Reply-To: <320245@nixpkgs.nixlore.dev>
+References: <320245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320261#issuecomment-2171685884
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320245
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin can this get the same backport treatment as #307211 please? :)
-
-Thanks for the speedy review @RossComputerGuy!
+Merged into master as 5e50f86a88a79f0201d2a5db9fbed91cef2ae2f4.

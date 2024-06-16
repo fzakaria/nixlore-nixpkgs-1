@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi-upnext: init at 1.1.9+matrix1
-Date: Sun, 16 Jun 2024 10:46:02 +0000
-Message-ID: <319239.merged.1718534762@nixpkgs.nixlore.dev>
-In-Reply-To: <319239@nixpkgs.nixlore.dev>
-References: <319239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2023-05-28 -> 0-unstable-2024-06-12
+Date: Sun, 16 Jun 2024 11:55:25 +0000
+Message-ID: <319517.c2171469737@nixpkgs.nixlore.dev>
+In-Reply-To: <319517@nixpkgs.nixlore.dev>
+References: <319517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319239
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319517#issuecomment-2171469737
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 019bc3bcd7318d73ce1b254f0dba4796d6c4fcd9.
+@kirillrdy can you backport to 24.05?

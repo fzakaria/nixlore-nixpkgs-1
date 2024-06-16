@@ -1,51 +1,179 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.ibis-framework: 9.0.0-unstable-2024-06-03 -> 9.1.0
-Date: Sun, 16 Jun 2024 08:40:23 +0000
-Message-ID: <320203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.ibis-framework: 9.0.0-unstable-2024-06-03 -> 9.1.0
+Date: Sun, 16 Jun 2024 08:40:24 +0000
+Message-ID: <320203.patch.fa96e2cc637f@nixpkgs.nixlore.dev>
+In-Reply-To: <320203@nixpkgs.nixlore.dev>
+References: <320203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320203/commits/fa96e2cc637fb0424c511e3f5916ccf53a499337
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/ibis-project/ibis/releases/tag/9.1.0
-
-enable some previously disabled tests
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ibis-framework/default.nix | 86 ++++++-------------
+ 1 file changed, 24 insertions(+), 62 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320203
-base-commit: 067a64af767445e90ae63462dd4fef142e16f57b
+diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+index 53e96f9dfbd4..390901fc6603 100644
+--- a/pkgs/development/python-modules/ibis-framework/default.nix
++++ b/pkgs/development/python-modules/ibis-framework/default.nix
+@@ -12,9 +12,7 @@
+   datafusion,
+   db-dtypes,
+   duckdb,
+-  duckdb-engine,
+   filelock,
+-  geoalchemy2,
+   geopandas,
+   google-cloud-bigquery,
+   google-cloud-bigquery-storage,
+@@ -51,9 +49,6 @@
+   rich,
+   shapely,
+   snowflake-connector-python,
+-  snowflake-sqlalchemy,
+-  sqlalchemy,
+-  sqlalchemy-views,
+   sqlglot,
+   sqlite,
+   toolz,
+@@ -72,25 +67,25 @@ let
+     name = "ibis-testing-data";
+     owner = "ibis-project";
+     repo = "testing-data";
+-    # https://github.com/ibis-project/ibis/blob/9.0.0/nix/overlay.nix#L20-L26
+-    rev = "1922bd4617546b877e66e78bb2b87abeb510cf8e";
+-    hash = "sha256-l5d7r/6Voy6N2pXq3IivLX3N0tNfKKwsbZXRexzc8Z8=";
++    # https://github.com/ibis-project/ibis/blob/9.1.0/nix/overlay.nix#L20-L26
++    rev = "6737d1cb5951cabaccd095a3ae62a93dbd11ecb9";
++    hash = "sha256-MoVTZPWh4KVlrICYACrgfeLdl/fqoa1iweNg3zUtdrs=";
+   };
+ in
+ 
+ buildPythonPackage rec {
+   pname = "ibis-framework";
+-  version = "9.0.0-unstable-2024-06-03";
++  version = "9.1.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     name = "ibis-source";
+     repo = "ibis";
+     owner = "ibis-project";
+-    rev = "395c8b539bcd541d36892d95f413dcc3f93ca0bc";
+-    hash = "sha256-PPjp8HOwM4IaBz7TBGDgkVytHmX9fKO+ZBR33BoB55s=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-GmzmXzYMs7K7B//is3ZoD4muPAkb0tM56zFBbsA+NEo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -161,6 +156,9 @@ buildPythonPackage rec {
+     # pluggy.PluggyTeardownRaisedWarning
+     "test_repr_png_is_not_none_in_not_interactive"
+     "test_interval_arithmetic"
++
++    # requires pytest 8.2+
++    "test_roundtrip_delta"
+   ];
+ 
+   # patch out tests that check formatting with black
+@@ -192,78 +190,42 @@ buildPythonPackage rec {
+         google-cloud-bigquery-storage
+         pydata-google-auth
+       ];
+-      clickhouse = [
+-        clickhouse-connect
+-        sqlalchemy
+-      ];
++      clickhouse = [ clickhouse-connect ];
+       dask = [
+         dask
+         regex
++        packaging
+       ];
+       datafusion = [ datafusion ];
+-      druid = [
+-        pydruid
+-        sqlalchemy
+-      ];
+-      duckdb = [
+-        duckdb
+-        duckdb-engine
+-        sqlalchemy
+-        sqlalchemy-views
+-      ];
++      druid = [ pydruid ];
++      duckdb = [ duckdb ];
+       flink = [ ];
+       geospatial = [
+-        geoalchemy2
+         geopandas
+         shapely
+       ];
+-      mssql = [
+-        sqlalchemy
+-        pyodbc
+-        sqlalchemy-views
+-      ];
+-      mysql = [
+-        sqlalchemy
+-        pymysql
+-        sqlalchemy-views
+-      ];
++      mssql = [ pyodbc ];
++      mysql = [ pymysql ];
+       oracle = [
+-        sqlalchemy
+         oracledb
+         packaging
+-        sqlalchemy-views
+       ];
+-      pandas = [ regex ];
++      pandas = [
++        regex
++        packaging
++      ];
+       polars = [
+         polars
+         packaging
+       ];
+-      postgres = [
+-        psycopg2
+-        sqlalchemy
+-        sqlalchemy-views
+-      ];
++      postgres = [ psycopg2 ];
+       pyspark = [
+         pyspark
+-        sqlalchemy
+-        packaging
+-      ];
+-      snowflake = [
+-        snowflake-connector-python
+-        snowflake-sqlalchemy
+-        sqlalchemy-views
+         packaging
+       ];
+-      sqlite = [
+-        regex
+-        sqlalchemy
+-        sqlalchemy-views
+-      ];
+-      trino = [
+-        trino-python-client
+-        sqlalchemy
+-        sqlalchemy-views
+-      ];
++      snowflake = [ snowflake-connector-python ];
++      sqlite = [ regex ];
++      trino = [ trino-python-client ];
+       visualization = [ graphviz ];
+       decompiler = [ black ];
+       examples = [ pins ] ++ pins.optional-dependencies.gcs;

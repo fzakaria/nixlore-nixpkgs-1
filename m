@@ -1,32 +1,15 @@
 From: "pladypus" <pladypus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vscode-extensions.sdras.night-owl
-Date: Sun, 16 Jun 2024 12:08:19 +0000
-Message-ID: <320240@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.sdras.night-owl
+Date: Sun, 16 Jun 2024 12:12:32 +0000
+Message-ID: <320240.c2171493721@nixpkgs.nixlore.dev>
+In-Reply-To: <320240@nixpkgs.nixlore.dev>
+References: <320240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320240#issuecomment-2171493721
 X-GitHub-Login: pladypus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A VS Code theme for the night owls out there. Now introducing Light Owl theme for daytime usage. Decisions were based on meaningful contrast for reading comprehension and for optimal razzle dazzle. ✨
-
-**Metadata**
-
-* homepage URL: https://open-vsx.org/extension/sdras/night-owl
-* source URL: https://github.com/sdras/night-owl-vscode-theme
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320240
+I'm creating this issue hoping to get some recommendations on where to look for information on how to package a vscode extension. I'm under the impression (correct me if I'm wrong) that a vscode extension should be a simpler project to package for my first shot at it. I've followed the contribution instructions for nixpkgs so I have the repo forked and ready to go. I'm just unfamiliar with what changes I actually need to make. Any assistance with this would be greatly appreciated.

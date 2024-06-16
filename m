@@ -1,47 +1,76 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dae: add missing subcommand `trace`
-Date: Sun, 16 Jun 2024 17:15:44 +0000
-Message-ID: <320321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dae: add missing subcommand `trace`
+Date: Sun, 16 Jun 2024 17:15:45 +0000
+Message-ID: <320321.patch.a2f07442f70e@nixpkgs.nixlore.dev>
+In-Reply-To: <320321@nixpkgs.nixlore.dev>
+References: <320321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320321/commits/a2f07442f70e2748b641c015e202ec51d4d42c61
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This will build the `trace` command which dae added
+few months ago. See <https://github.com/daeuniverse/dae/pull/435>
+for detail.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <me@aleksana.moe>
 ---
+ pkgs/tools/networking/dae/default.nix | 28 ++++++++++++++-------------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320321
-base-commit: 9dda9273fd5d44e38bbc598c5bc4099c08bb6678
+diff --git a/pkgs/tools/networking/dae/default.nix b/pkgs/tools/networking/dae/default.nix
+index 89f961c47392..2f8f4236837a 100644
+--- a/pkgs/tools/networking/dae/default.nix
++++ b/pkgs/tools/networking/dae/default.nix
+@@ -1,7 +1,8 @@
+-{ lib
+-, clang
+-, fetchFromGitHub
+-, buildGoModule
++{
++  lib,
++  clang,
++  fetchFromGitHub,
++  buildGoModule,
+ }:
+ buildGoModule rec {
+   pname = "dae";
+@@ -21,17 +22,15 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ clang ];
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/daeuniverse/dae/cmd.Version=${version}"
+-    "-X github.com/daeuniverse/dae/common/consts.MaxMatchSetLen_=64"
+-  ];
++  buildPhase = ''
++    runHook preBuild
+ 
+-  preBuild = ''
+     make CFLAGS="-D__REMOVE_BPF_PRINTK -fno-stack-protector -Wno-unused-command-line-argument" \
+     NOSTRIP=y \
+-    ebpf
++    VERSION=${version} \
++    OUTPUT=$out/bin/dae
++
++    runHook postBuild
+   '';
+ 
+   # network required
+@@ -47,7 +46,10 @@ buildGoModule rec {
+     description = "Linux high-performance transparent proxy solution based on eBPF";
+     homepage = "https://github.com/daeuniverse/dae";
+     license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ oluceps pokon548 ];
++    maintainers = with maintainers; [
++      oluceps
++      pokon548
++    ];
+     platforms = platforms.linux;
+     mainProgram = "dae";
+   };

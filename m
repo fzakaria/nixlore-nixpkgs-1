@@ -1,39 +1,65 @@
 From: =?utf-8?q?=E8=97=8D+85CD?= <50108258+kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kwaa
-Date: Sun, 16 Jun 2024 02:51:34 +0000
-Message-ID: <320173.patch.43ed545f2ce4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hatsu: init at 0.2.0
+Date: Sun, 16 Jun 2024 02:51:35 +0000
+Message-ID: <320173.patch.0e2fd045d1e5@nixpkgs.nixlore.dev>
 In-Reply-To: <320173@nixpkgs.nixlore.dev>
 References: <320173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320173/commits/43ed545f2ce42331d0ef78e49cd0ef44682e186c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320173/commits/0e2fd045d1e5dd6f0ae95f482b8c4ef8b2df6a14
 X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ha/hatsu/package.nix | 40 +++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ha/hatsu/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 37e4efc678c1..519546897e60 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11364,6 +11364,16 @@
-     githubId = 11614750;
-     name = "Alexander Sharov";
-   };
-+  kwaa = {
-+    name = "藍+85CD";
-+    email = "kwa@kwaa.dev";
-+    matrix = "@kwaa:matrix.org";
-+    github = "kwaa";
-+    githubId = 50108258;
-+    keys = [{
-+      fingerprint = "ABCB A12F 1A8E 3CCC F10B  5109 4444 7777 3333 4444";
-+    }];
+diff --git a/pkgs/by-name/ha/hatsu/package.nix b/pkgs/by-name/ha/hatsu/package.nix
+new file mode 100644
+index 000000000000..ec88f6aea5bb
+--- /dev/null
++++ b/pkgs/by-name/ha/hatsu/package.nix
+@@ -0,0 +1,40 @@
++{ cmake
++, fetchFromGitHub
++, gitUpdater
++, lib
++, openssl
++, pkg-config
++, rustPlatform
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "hatsu";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "importantimport";
++    repo = "hatsu";
++    rev = "v${version}";
++    hash = "sha256-gBzhuV0SDmNwl5PkpdGxkMBn5m4vEXfv23WK7+ZzQs8=";
 +  };
-   kwohlfahrt = {
-     email = "kai.wohlfahrt@gmail.com";
-     github = "kwohlfahrt";
++
++  cargoHash = "sha256-A2tl0jjKODA/qodxkIe/3V4ZDGV4X0myiduJsLtd7r0=";
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ openssl ];
++
++  env = { OPENSSL_NO_VENDOR = true; };
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++    ignoredVersions = "beta";
++  };
++
++  meta = {
++    description = "Self-hosted and fully-automated ActivityPub bridge for static sites";
++    homepage = "https://github.com/importantimport/hatsu";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "hatsu";
++    maintainers = with lib.maintainers; [ kwaa ];
++    platforms = lib.platforms.linux;
++  };
++}

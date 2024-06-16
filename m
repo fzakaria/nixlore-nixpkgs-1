@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbsd: fix version script with lld 17+
-Date: Sun, 16 Jun 2024 07:34:05 +0000
-Message-ID: <319976.c2171144315@nixpkgs.nixlore.dev>
-In-Reply-To: <319976@nixpkgs.nixlore.dev>
-References: <319976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-06-12
+Date: Sun, 16 Jun 2024 07:36:44 +0000
+Message-ID: <319637.r2121151173@nixpkgs.nixlore.dev>
+In-Reply-To: <319637@nixpkgs.nixlore.dev>
+References: <319637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319976#issuecomment-2171144315
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319637#pullrequestreview-2121151173
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet, this is ready to merge then from the looks of it.
+Approved.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

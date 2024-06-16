@@ -1,59 +1,49 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlc: add update script
-Date: Sun, 16 Jun 2024 09:01:58 +0000
-Message-ID: <320208.patch.38ab61e74b50@nixpkgs.nixlore.dev>
-In-Reply-To: <320208@nixpkgs.nixlore.dev>
-References: <320208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mission-center: 0.5.1 -> 0.5.2
+Date: Sun, 16 Jun 2024 09:12:53 +0000
+Message-ID: <320209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320208/commits/38ab61e74b50cd677bca070f3e97e1a01997c353
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320209
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vl/vlc/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index eb6608d0664f..7c8b1e646985 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -5,6 +5,7 @@
- , alsa-lib
- , autoreconfHook
- , avahi
-+, curl
- , dbus
- , faad2
- , fetchpatch
-@@ -15,6 +16,7 @@
- , freefont_ttf
- , freetype
- , fribidi
-+, genericUpdater
- , gnutls
- , libSM
- , libXext
-@@ -78,6 +80,7 @@
- , wayland
- , wayland-protocols
- , wrapGAppsHook3
-+, writeShellScript
- , xcbutilkeysyms
- , zlib
- 
-@@ -289,6 +292,12 @@ stdenv.mkDerivation (finalAttrs: {
-     remove-references-to -t "${libsForQt5.qtbase.dev}" $out/lib/vlc/plugins/gui/libqt_plugin.so
-   '';
- 
-+  passthru.updateScript = genericUpdater {
-+    versionLister = writeShellScript "vlc-versionLister" ''
-+      ${curl}/bin/curl -s https://get.videolan.org/vlc/ | sed -En 's/^.*href="([0-9]+(\.[0-9]+)+)\/".*$/\1/p'
-+    '';
-+  };
-+
-   meta = {
-     description = "Cross-platform media player and streaming server";
-     homepage = "https://www.videolan.org/vlc/";
+Changelog: https://gitlab.com/mission-center-devs/mission-center/-/releases/v0.5.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320209
+base-commit: 067a64af767445e90ae63462dd4fef142e16f57b

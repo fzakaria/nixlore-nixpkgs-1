@@ -1,15 +1,27 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Sun, 16 Jun 2024 12:55:28 +0000
-Message-ID: <316975.c2171577381@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-whiskers: init at 2.4.0
+Date: Sun, 16 Jun 2024 18:22:03 +0000
+Message-ID: <317021.rc1641941158@nixpkgs.nixlore.dev>
+In-Reply-To: <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
+References: <317021@nixpkgs.nixlore.dev> <317021.patch.a7fdc4dceb75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2171577381
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317021#discussion_r1641941158
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I must have missed that, I will make changes when I have time
+> diff --git a/pkgs/by-name/ca/catppuccin-whiskers/package.nix b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "catppuccin";
+> +    repo = "whiskers";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-gxM2SZEc6RfV5XzSqCMxKqt7dPnsIIybl4B5bD66j6E=";
+> +  };
+> +
+> +  buildAndTestSubdir = "whiskers";
+
+This line shouldn't be needed anymore.

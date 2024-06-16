@@ -1,55 +1,145 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] flutter.engine: improvements
-Date: Sun, 16 Jun 2024 02:16:45 +0000
-Message-ID: <320170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] flutter.engine: use builtins for store & add out name attrib
+Date: Sun, 16 Jun 2024 02:16:46 +0000
+Message-ID: <320170.patch.a65d13a67e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <320170@nixpkgs.nixlore.dev>
+References: <320170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320170/commits/a65d13a67e4f564b816c0bf766974e925c91517b
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As suggested by @tomberek in #212328, let's use the `builtins.storePath` for the toolchain. Also incorporates another change, adds an `outName` attribute to the engine to easily know where in `$out/out/` the engine is at instead of duplicating the logic. Other changes will be added as well, such as:
-
-- [x] Optimize space used in `$out` of engine builds (takes ~30GB currently, goal is 10GB)
-- [x] All binaries should have no missing solibs
-- [x] Unit test execution
-- [x] Disable artifact fetching for engine enabled Flutter
-- [x] Use Engine's Dart & wrap it to be compatible with Nixpkg's
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/flutter/engine/default.nix      | 14 +++++-----
+ .../compilers/flutter/engine/package.nix      | 26 +++++++++----------
+ .../development/compilers/flutter/wrapper.nix |  2 +-
+ 3 files changed, 21 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320170
-base-commit: d3f0e475c78058ca3a5b000e637882463682b545
+diff --git a/pkgs/development/compilers/flutter/engine/default.nix b/pkgs/development/compilers/flutter/engine/default.nix
+index cea41933e434..e4a0ca45844e 100644
+--- a/pkgs/development/compilers/flutter/engine/default.nix
++++ b/pkgs/development/compilers/flutter/engine/default.nix
+@@ -10,10 +10,12 @@
+   isOptimized ? true,
+   lib,
+   stdenv,
+-}:
++  mainRuntimeMode ? null,
++  altRuntimeMode ? null,
++}@args:
+ let
+-  mainRuntimeMode = builtins.elemAt runtimeModes 0;
+-  altRuntimeMode = builtins.elemAt runtimeModes 1;
++  mainRuntimeMode = args.mainRuntimeMode or builtins.elemAt runtimeModes 0;
++  altRuntimeMode = args.altRuntimeMode or builtins.elemAt runtimeModes 1;
+ 
+   runtimeModesBuilds = lib.genAttrs runtimeModes (
+     runtimeMode:
+@@ -42,7 +44,7 @@ stdenv.mkDerivation (
+       dartSdkVersion
+       isOptimized
+       runtimeMode
+-      ;
++      outName;
+     inherit altRuntimeMode;
+ 
+     dontUnpack = true;
+@@ -61,9 +63,7 @@ stdenv.mkDerivation (
+         runtimeMode:
+         let
+           runtimeModeBuild = runtimeModesBuilds.${runtimeMode};
+-          runtimeModeOut = "host_${runtimeMode}${
+-            lib.optionalString (!runtimeModeBuild.isOptimized) "_unopt"
+-          }";
++          runtimeModeOut = runtimeModeBuild.outName;
+         in
+         ''
+           ln -sf ${runtimeModeBuild}/out/${runtimeModeOut} $out/out/${runtimeModeOut}
+diff --git a/pkgs/development/compilers/flutter/engine/package.nix b/pkgs/development/compilers/flutter/engine/package.nix
+index 6f87b28f1909..059333905331 100644
+--- a/pkgs/development/compilers/flutter/engine/package.nix
++++ b/pkgs/development/compilers/flutter/engine/package.nix
+@@ -56,6 +56,8 @@ let
+       url
+       ;
+   };
++
++  outName = "host_$runtimeMode${lib.optionalString (!isOptimized) "_unopt --unoptimized"}";
+ in
+ stdenv.mkDerivation {
+   pname = "flutter-engine-${runtimeMode}${lib.optionalString (!isOptimized) "-unopt"}";
+@@ -65,7 +67,8 @@ stdenv.mkDerivation {
+     patches
+     isOptimized
+     dartSdkVersion
+-    src;
++    src
++    outName;
+ 
+   toolchain = symlinkJoin {
+     name = "flutter-engine-toolchain-${version}";
+@@ -107,8 +110,11 @@ stdenv.mkDerivation {
+         stdenv.cc.libc_lib
+       ];
+ 
++    # Needed due to Flutter expecting everything to be relative to $out
++    # and not true absolute path (ie relative to "/").
+     postBuild = ''
+-      ln -s /nix $out/nix
++      mkdir -p $(dirname $(dirname "$out/$out"))
++      ln -s $(dirname "$out") $out/$(dirname "$out")
+     '';
+   };
+ 
+@@ -250,7 +256,7 @@ stdenv.mkDerivation {
+         --runtime-mode $runtimeMode \
+         --out-dir $out \
+         --target-sysroot $toolchain \
+-        --target-dir host_$runtimeMode${lib.optionalString (!isOptimized) "_unopt --unoptimized"} \
++        --target-dir $outName \
+         --verbose
+ 
+       runHook postConfigure
+@@ -261,22 +267,16 @@ stdenv.mkDerivation {
+ 
+     export TERM=dumb
+     for tool in flatc scenec gen_snapshot dart impellerc shader_archiver gen_snapshot_product; do
+-      ninja -C $out/out/host_$runtimeMode${
+-        lib.optionalString (!isOptimized) "_unopt"
+-      } -j$NIX_BUILD_CORES $tool
++      ninja -C $out/out/$outName -j$NIX_BUILD_CORES $tool
+       ${lib.optionalString (stdenv.isLinux) ''
+-        patchelf $out/out/host_$runtimeMode${
+-          lib.optionalString (!isOptimized) "_unopt"
+-        }/$tool --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker)
++        patchelf $out/out/$outName/$tool --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker)
+       ''}
+     done
+ 
+-    ninja -C $out/out/host_$runtimeMode${lib.optionalString (!isOptimized) "_unopt"} -j$NIX_BUILD_CORES
++    ninja -C $out/out/$outName -j$NIX_BUILD_CORES
+ 
+     ${lib.optionalString (stdenv.isLinux) ''
+-      patchelf $out/out/host_$runtimeMode${
+-        lib.optionalString (!isOptimized) "_unopt"
+-      }/dart-sdk/bin/dartaotruntime \
++      patchelf $out/out/$outName/dart-sdk/bin/dartaotruntime \
+         --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker)
+     ''}
+ 
+diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+index 4b20cf7f43f0..0e0e9a4bf221 100644
+--- a/pkgs/development/compilers/flutter/wrapper.nix
++++ b/pkgs/development/compilers/flutter/wrapper.nix
+@@ -147,7 +147,7 @@ in
+       --set-default ANDROID_EMULATOR_USE_SYSTEM_LIBS 1 \
+       '' + lib.optionalString (flutter ? engine && flutter.engine.meta.available) ''
+         --set-default FLUTTER_ENGINE "${flutter.engine}" \
+-        --add-flags "--local-engine-host host_${flutter.engine.runtimeMode}${lib.optionalString (!flutter.engine.isOptimized) "_unopt"}" \
++        --add-flags "--local-engine-host ${flutter.engine.outName}" \
+       '' + '' --suffix PATH : '${lib.makeBinPath (tools ++ buildTools)}' \
+       --suffix PKG_CONFIG_PATH : "$FLUTTER_PKG_CONFIG_PATH" \
+       --suffix LIBRARY_PATH : '${lib.makeLibraryPath appStaticBuildDeps}' \

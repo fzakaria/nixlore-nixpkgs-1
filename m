@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.sqlite-anyio: 0.2.0 -> 0.2.2
-Date: Sun, 16 Jun 2024 19:30:59 +0000
-Message-ID: <320345.patch.5bf4f16cbce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.sqlite-anyio: add changelog to meta
+Date: Sun, 16 Jun 2024 19:31:00 +0000
+Message-ID: <320345.patch.024b429c7a24@nixpkgs.nixlore.dev>
 In-Reply-To: <320345@nixpkgs.nixlore.dev>
 References: <320345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320345/commits/5bf4f16cbce24c0c288a3fc58a972896a691ffa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320345/commits/024b429c7a243e9d20cac066006e66ff513af930
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlite-anyio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlite-anyio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/sqlite-anyio/default.nix b/pkgs/development/python-modules/sqlite-anyio/default.nix
-index 80926de7f47a..6b09c3557697 100644
+index 6b09c3557697..bc9fd2ffcb23 100644
 --- a/pkgs/development/python-modules/sqlite-anyio/default.nix
 +++ b/pkgs/development/python-modules/sqlite-anyio/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "sqlite-anyio";
--  version = "0.2.0";
-+  version = "0.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "davidbrochart";
-     repo = "sqlite-anyio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6khHta7Rzp3g8G/xZnsNZuURFB35JyHz04NTzNJIiBw=";
-+    hash = "sha256-lOUGT9SUxvzTvTDpiwx7Oa+0o3/lnrJ9xxMYFQAmFZk=";
+@@ -37,6 +37,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Asynchronous client for SQLite using AnyIO";
+     homepage = "https://github.com/davidbrochart/sqlite-anyio";
++    changelog = "https://github.com/davidbrochart/sqlite-anyio/releases/tag/v${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
    };
- 
-   build-system = [ hatchling ];
+ }

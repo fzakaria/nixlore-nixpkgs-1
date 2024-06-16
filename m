@@ -1,42 +1,34 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.ftfy: use versionCheckHook
-Date: Sun, 16 Jun 2024 14:22:12 +0000
-Message-ID: <320266.patch.b353c6d82ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <320266@nixpkgs.nixlore.dev>
-References: <320266@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] linux_6_1: 6.1.93 -> 6.1.94
+Date: Sun, 16 Jun 2024 14:22:13 +0000
+Message-ID: <320265.patch.cc371d218a75@nixpkgs.nixlore.dev>
+In-Reply-To: <320265@nixpkgs.nixlore.dev>
+References: <320265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266/commits/b353c6d82ab939b6fd12fa8cb5854cab7b3e1537
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320265/commits/cc371d218a750e67bbf58364d0e1cb003490c8d6
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 2ca76e985b81f41f928d590800e2183f5b05f53c)
 ---
- pkgs/development/python-modules/ftfy/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
-index a52c32614657..2ca4ab01e716 100644
---- a/pkgs/development/python-modules/ftfy/default.nix
-+++ b/pkgs/development/python-modules/ftfy/default.nix
-@@ -12,6 +12,7 @@
- 
-   # tests
-   pytestCheckHook,
-+  versionCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -30,7 +31,10 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ wcwidth ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    versionCheckHook
-+    pytestCheckHook
-+  ];
- 
-   preCheck = ''
-     export PATH=$out/bin:$PATH
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5e508650918b..217ac6189384 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -8,8 +8,8 @@
+         "hash": "sha256:1dfbbydmayfj9npx3z0g38p574pmcx3qgs49dv0npigl48wd9yvq"
+     },
+     "6.1": {
+-        "version": "6.1.93",
+-        "hash": "sha256:1kqbfbw7ivhl6aqb8pl92fll4bhgyn8xkgv8vpx62gcjylpaycfz"
++        "version": "6.1.94",
++        "hash": "sha256:0sakp5k4q2xfd3la7j8s2rcbvndh6fdqgzz5ivyqf0df4anp3siq"
+     },
+     "5.15": {
+         "version": "5.15.160",

@@ -1,15 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_river_0.3.2_=E2=86=92_0.3.3?=
-Date: Sun, 16 Jun 2024 12:02:36 +0000
-Message-ID: <318743.closed.1718539356@nixpkgs.nixlore.dev>
-In-Reply-To: <318743@nixpkgs.nixlore.dev>
-References: <318743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xunit-viewer: init at 10.6.1
+Date: Sun, 16 Jun 2024 12:33:53 +0000
+Message-ID: <319020.r2121399972@nixpkgs.nixlore.dev>
+In-Reply-To: <319020@nixpkgs.nixlore.dev>
+References: <319020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318743
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319020#pullrequestreview-2121399972
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM.
+
+I've added tests to help automate part of the maintenance.
+
+Just waiting for ofborg to eval now.
+
+Thank you @pluiedev!
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

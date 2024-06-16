@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.loguru: speed-up tests phase
-Date: Sun, 16 Jun 2024 16:02:05 +0000
-Message-ID: <317334.c2171753125@nixpkgs.nixlore.dev>
-In-Reply-To: <317334@nixpkgs.nixlore.dev>
-References: <317334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aseprite: 1.3.6 -> 1.3.7
+Date: Sun, 16 Jun 2024 17:55:10 +0000
+Message-ID: <317258.rc1641931715@nixpkgs.nixlore.dev>
+In-Reply-To: <317258.patch.e329e660bb11@nixpkgs.nixlore.dev>
+References: <317258@nixpkgs.nixlore.dev> <317258.patch.e329e660bb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317334#issuecomment-2171753125
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317258#discussion_r1641931715
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for confirming, i opened https://github.com/NixOS/nixpkgs/pull/320304
+> diff --git a/pkgs/by-name/sk/skia-aseprite/package.nix b/pkgs/by-name/sk/skia-aseprite/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    libwebp
+> +    libX11
+> +    mesa
+> +    zlib
+> +  ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+
+FYI using `postBuild` allows to avoid having to add the hooks.

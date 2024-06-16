@@ -1,47 +1,210 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] MIDIVisualizer: rename to midivisualizer
-Date: Sun, 16 Jun 2024 15:43:08 +0000
-Message-ID: <320297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] MIDIVisualizer: rename to midivisualizer
+Date: Sun, 16 Jun 2024 15:43:09 +0000
+Message-ID: <320297.patch.e63cb4ed39f0@nixpkgs.nixlore.dev>
+In-Reply-To: <320297@nixpkgs.nixlore.dev>
+References: <320297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320297/commits/e63cb4ed39f0ba732663f51ae4a4837e0bfdb8d7
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/midi-visualizer/default.nix         | 75 -------------------
+ .../audio/midivisualizer/default.nix          | 75 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 77 insertions(+), 76 deletions(-)
+ delete mode 100644 pkgs/applications/audio/midi-visualizer/default.nix
+ create mode 100644 pkgs/applications/audio/midivisualizer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320297
-base-commit: 46bdde8c71ca148e83a6fd446b6f7ff8db3e54a6
+diff --git a/pkgs/applications/audio/midi-visualizer/default.nix b/pkgs/applications/audio/midi-visualizer/default.nix
+deleted file mode 100644
+index a7a8843f46e6..000000000000
+--- a/pkgs/applications/audio/midi-visualizer/default.nix
++++ /dev/null
+@@ -1,75 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, libX11
+-, glfw
+-, makeWrapper
+-, libXrandr
+-, libXinerama
+-, libXcursor
+-, gtk3
+-, ffmpeg-full
+-, AppKit
+-, Carbon
+-, Cocoa
+-, CoreAudio
+-, CoreMIDI
+-, CoreServices
+-, Kernel
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "MIDIVisualizer";
+-  version = "7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "kosua20";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-wfPSPH+E9cErVvfJZqHttFtjiUYJopM/u6w6NpRHifE=";
+-  };
+-
+-  nativeBuildInputs = [ cmake pkg-config makeWrapper];
+-
+-  buildInputs = [
+-    glfw
+-    ffmpeg-full
+-  ] ++ lib.optionals stdenv.isLinux [
+-    libX11
+-    libXrandr
+-    libXinerama
+-    libXcursor
+-    gtk3
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    AppKit
+-    Carbon
+-    Cocoa
+-    CoreAudio
+-    CoreMIDI
+-    CoreServices
+-    Kernel
+-  ];
+-
+-  installPhase = if stdenv.isDarwin then ''
+-    mkdir -p $out/Applications $out/bin
+-    cp -r MIDIVisualizer.app $out/Applications/
+-    ln -s ../Applications/MIDIVisualizer.app/Contents/MacOS/MIDIVisualizer $out/bin/
+-  '' else ''
+-    mkdir -p $out/bin
+-    cp MIDIVisualizer $out/bin
+-
+-    wrapProgram $out/bin/MIDIVisualizer \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Small MIDI visualizer tool, using OpenGL";
+-    mainProgram = "MIDIVisualizer";
+-    homepage = "https://github.com/kosua20/MIDIVisualizer";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.ericdallo ];
+-  };
+-}
+diff --git a/pkgs/applications/audio/midivisualizer/default.nix b/pkgs/applications/audio/midivisualizer/default.nix
+new file mode 100644
+index 000000000000..10a2a5de6a09
+--- /dev/null
++++ b/pkgs/applications/audio/midivisualizer/default.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, libX11
++, glfw
++, makeWrapper
++, libXrandr
++, libXinerama
++, libXcursor
++, gtk3
++, ffmpeg-full
++, AppKit
++, Carbon
++, Cocoa
++, CoreAudio
++, CoreMIDI
++, CoreServices
++, Kernel
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "midivisualizer";
++  version = "7.0";
++
++  src = fetchFromGitHub {
++    owner = "kosua20";
++    repo = "MIDIVisualizer";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-wfPSPH+E9cErVvfJZqHttFtjiUYJopM/u6w6NpRHifE=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config makeWrapper];
++
++  buildInputs = [
++    glfw
++    ffmpeg-full
++  ] ++ lib.optionals stdenv.isLinux [
++    libX11
++    libXrandr
++    libXinerama
++    libXcursor
++    gtk3
++  ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    Carbon
++    Cocoa
++    CoreAudio
++    CoreMIDI
++    CoreServices
++    Kernel
++  ];
++
++  installPhase = if stdenv.isDarwin then ''
++    mkdir -p $out/Applications $out/bin
++    cp -r MIDIVisualizer.app $out/Applications/
++    ln -s ../Applications/MIDIVisualizer.app/Contents/MacOS/MIDIVisualizer $out/bin/
++  '' else ''
++    mkdir -p $out/bin
++    cp MIDIVisualizer $out/bin
++
++    wrapProgram $out/bin/MIDIVisualizer \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS"
++  '';
++
++  meta = with lib; {
++    description = "Small MIDI visualizer tool, using OpenGL";
++    mainProgram = "MIDIVisualizer";
++    homepage = "https://github.com/kosua20/MIDIVisualizer";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.ericdallo ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d7cf6ef30692..89847ae14fe9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -821,6 +821,7 @@ mapAliases ({
+   meme = meme-image-generator; # Added 2021-04-21
+   mess = throw "'mess' has been renamed to/replaced by 'mame'"; # Converted to throw 2023-09-10
+   microsoft_gsl = microsoft-gsl; # Added 2023-05-26
++  MIDIVisualizer = midivisualizer; # Added 2024-06-12
+   migraphx = throw "'migraphx' has been replaced with 'rocmPackages.migraphx'"; # Added 2023-10-08
+   minishift = throw "'minishift' has been removed as it was discontinued upstream. Use 'crc' to setup a microshift cluster instead"; # Added 2023-12-30
+   miopen = throw "'miopen' has been replaced with 'rocmPackages.miopen'"; # Added 2023-10-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d12ff3f330ba..3eb1cf82f925 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23296,7 +23296,7 @@ with pkgs;
+ 
+   micropython = callPackage ../development/interpreters/micropython { };
+ 
+-  MIDIVisualizer = darwin.apple_sdk_11_0.callPackage ../applications/audio/midi-visualizer {
++  midivisualizer = darwin.apple_sdk_11_0.callPackage ../applications/audio/midivisualizer {
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit Cocoa Carbon CoreAudio CoreMIDI CoreServices Kernel;
+   };
+ 

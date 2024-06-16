@@ -1,49 +1,100 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.curl-cffi: fix version string
-Date: Sun, 16 Jun 2024 10:16:41 +0000
-Message-ID: <320219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyreqwest-impersonate: init at 0.4.7
+Date: Sun, 16 Jun 2024 10:16:42 +0000
+Message-ID: <320219.patch.7af35f2cc492@nixpkgs.nixlore.dev>
+In-Reply-To: <320219@nixpkgs.nixlore.dev>
+References: <320219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320219/commits/7af35f2cc49283748684d89c7e95fb03270dbede
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tag 0.7.0 has never existed upstream, see https://github.com/NixOS/nixpkgs/issues/320196#issuecomment-2171347808
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pyreqwest-impersonate/default.nix         | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyreqwest-impersonate/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320219
-base-commit: 3619ebfe78b0e888cd3de6f0757c9509877b4e62
+diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
+new file mode 100644
+index 000000000000..39e57b633170
+--- /dev/null
++++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  pytest,
++  runCommand,
++  boringssl,
++}:
++
++let
++  # boring-sys expects the static libraries in build/ instead of lib/
++  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
++    mkdir $out
++    cd $out
++    ln -s ${boringssl.out}/lib build
++    ln -s ${boringssl.dev}/include include
++  '';
++in
++buildPythonPackage rec {
++  pname = "pyreqwest-impersonate";
++  version = "0.4.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "deedy5";
++    repo = "pyreqwest_impersonate";
++    rev = "v${version}";
++    hash = "sha256-ck5RqSUgnLAjZ+1A1wQRyRMahJRq3nzYvE+WBpu6wk0=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-eGmx4ftS1D7qb2pPZxp4XE44teXcRwKs3tcKm8otsaM=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  env.BORING_BSSL_PATH = boringssl-wrapper;
++
++  optional-dependencies = {
++    dev = [ pytest ];
++  };
++
++  # Test use network
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyreqwest_impersonate" ];
++
++  meta = {
++    description = "HTTP client that can impersonate web browsers (Chrome/Edge/OkHttp/Safari), mimicking their headers and TLS/JA3/JA4/HTTP2 fingerprints";
++    homepage = "https://github.com/deedy5/pyreqwest_impersonate";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 483cb05e6996..001e1d52423d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10087,6 +10087,8 @@ self: super: with self; {
+ 
+   pyrender = callPackage ../development/python-modules/pyrender { };
+ 
++  pyreqwest-impersonate = callPackage ../development/python-modules/pyreqwest-impersonate { };
++
+   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
+ 
+   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };

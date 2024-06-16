@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.9.7 -> 3.0.2
-Date: Sun, 16 Jun 2024 11:16:27 +0000
-Message-ID: <318848.c2171443956@nixpkgs.nixlore.dev>
-In-Reply-To: <318848@nixpkgs.nixlore.dev>
-References: <318848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vaultwarden: update state directory name, harden systemd unit
+Date: Sun, 16 Jun 2024 11:31:10 +0000
+Message-ID: <318933.merged.1718537470@nixpkgs.nixlore.dev>
+In-Reply-To: <318933@nixpkgs.nixlore.dev>
+References: <318933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318848#issuecomment-2171443956
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love if the darwin builders could ignore nixos vm tests
-
-@ofborg build haproxy
+Merged into master as f88f5fec3e4b663f158b4178f0e4c35f78c302d7.

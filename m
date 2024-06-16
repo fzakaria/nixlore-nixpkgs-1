@@ -1,59 +1,68 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 3.10.5 -> 3.11.0
-Date: Sun, 16 Jun 2024 11:21:02 +0000
-Message-ID: <320232.patch.dd5ba25ecbf4@nixpkgs.nixlore.dev>
-In-Reply-To: <320232@nixpkgs.nixlore.dev>
-References: <320232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iniparser: 4.2.3 -> 4.2.4
+Date: Sun, 16 Jun 2024 11:28:28 +0000
+Message-ID: <320233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320232/commits/dd5ba25ecbf452a030f82c67e78f6ffc8130bcd6
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320233
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana-image-renderer/releases/tag/v3.11.0
----
- pkgs/servers/monitoring/grafana-image-renderer/default.nix  | 6 +++---
- pkgs/servers/monitoring/grafana-image-renderer/package.json | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-index dec05b859bb0..4d598a1395cf 100644
---- a/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-+++ b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-@@ -7,18 +7,18 @@
- 
- mkYarnPackage rec {
-   pname = "grafana-image-renderer";
--  version = "3.10.5";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     rev = "v${version}";
--    hash = "sha256-Ah78mapwGTD5mTPN7oKk8iwXpp2RMQ8nm0QX3/jTjKU=";
-+    hash = "sha256-FoRXXeKiruXM8/Yh63zn2NuAj/JBXRNgNLLAuJ+sVIw=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-o8Bxc5KyoYMYJ6FwQ6PSi7A0LhU4VNuXh5xXbEXLb4Y=";
-+    hash = "sha256-utJS1UsJ2SJ72w2zFpbP33Jz+eTG5aoKfvRP9muB9gg=";
-   };
- 
-   packageJSON = ./package.json;
-diff --git a/pkgs/servers/monitoring/grafana-image-renderer/package.json b/pkgs/servers/monitoring/grafana-image-renderer/package.json
-index e7435c2ebdab..6ef90d97713c 100644
---- a/pkgs/servers/monitoring/grafana-image-renderer/package.json
-+++ b/pkgs/servers/monitoring/grafana-image-renderer/package.json
-@@ -25,7 +25,7 @@
-     "test-diff": "cross-env SAVE_DIFF=true jest"
-   },
-   "dependencies": {
--    "@grpc/grpc-js": "^1.7.0",
-+    "@grpc/grpc-js": "^1.8.22",
-     "@grpc/proto-loader": "^0.7.2",
-     "@hapi/boom": "^10.0.0",
-     "@puppeteer/browsers": "^1.6.0",
+Changes:
+https://gitlab.com/iniparser/iniparser/-/releases/v4.2.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- apacheHttpdPackages.mod_tile
+- cava
+- cavalier
+- deepin.dde-control-center
+- deepin.dde-control-center.dev
+- deepin.dde-gsettings-schemas
+- deepin.dde-network-core
+- deepin.dde-session-shell
+- deepin.dde-session-shell.dev
+- deepin.deepin-pw-check
+- iniparser
+- mpd-notification
+- waybar
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320233
+base-commit: d20426f87b192111c252c130c39d157879a9c0aa

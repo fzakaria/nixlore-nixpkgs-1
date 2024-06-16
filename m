@@ -1,51 +1,61 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] db4: fix configure with llvm
-Date: Sun, 16 Jun 2024 04:36:30 +0000
-Message-ID: <320187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] db4: fix configure with llvm
+Date: Sun, 16 Jun 2024 04:36:31 +0000
+Message-ID: <320187.patch.227afde6d8ee@nixpkgs.nixlore.dev>
+In-Reply-To: <320187@nixpkgs.nixlore.dev>
+References: <320187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320187/commits/227afde6d8eeb9c08b4f9bb3c42521925e2977a5
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Can be tested by building `pkgsLLVM.db4` (`nix-build -A pkgsLLVM.db4` / `nix build .#pkgsLLVM.db4`)
-
-Fixes #315245
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/db/db-4.8.nix  | 6 ++++--
+ pkgs/development/libraries/db/generic.nix | 5 +++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320187
-base-commit: f0f420e62205fc86521dcc22918a28e3f8eae7ee
+diff --git a/pkgs/development/libraries/db/db-4.8.nix b/pkgs/development/libraries/db/db-4.8.nix
+index 81705374381e..4d6029d6d821 100644
+--- a/pkgs/development/libraries/db/db-4.8.nix
++++ b/pkgs/development/libraries/db/db-4.8.nix
+@@ -1,6 +1,6 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, ... } @ args:
++{ lib, stdenv, fetchurl, autoreconfHook, targetPlatform, ... } @ args:
+ 
+-import ./generic.nix (args // {
++import ./generic.nix (builtins.removeAttrs args ["targetPlatform"] // {
+   version = "4.8.30";
+   sha256 = "0ampbl2f0hb1nix195kz1syrqqxpmvnvnfvphambj7xjrl3iljg0";
+   extraPatches = [
+@@ -9,6 +9,8 @@ import ./generic.nix (args // {
+     ./darwin-mutexes-4.8.patch
+   ];
+ 
++  drvArgs.configureFlags = lib.optional (targetPlatform.useLLVM or false) "--with-mutex=POSIX/pthreads";
++
+   drvArgs.hardeningDisable = [ "format" ];
+   drvArgs.doCheck = false;
+ })
+diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
+index d715c1ffc8b1..ddb4139e116d 100644
+--- a/pkgs/development/libraries/db/generic.nix
++++ b/pkgs/development/libraries/db/generic.nix
+@@ -67,7 +67,8 @@ stdenv.mkDerivation (rec {
+       (if compat185 then "--enable-compat185" else "--disable-compat185")
+     ]
+     ++ lib.optional dbmSupport "--enable-dbm"
+-    ++ lib.optional stdenv.isFreeBSD "--with-pic";
++    ++ lib.optional stdenv.isFreeBSD "--with-pic"
++    ++ (drvArgs.configureFlags or []);
+ 
+   preConfigure = ''
+     cd build_unix
+@@ -92,4 +93,4 @@ stdenv.mkDerivation (rec {
+     license = license;
+     platforms = platforms.unix;
+   };
+-} // drvArgs)
++} // builtins.removeAttrs drvArgs [ "configureFlags" ])

@@ -1,25 +1,27 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kvmtool: unstable-2023-07-12 -> 0-unstable-2024-04-09
-Date: Sun, 16 Jun 2024 11:01:02 +0000
-Message-ID: <320221.rc1641784456@nixpkgs.nixlore.dev>
-In-Reply-To: <320221.rc1641782610@nixpkgs.nixlore.dev>
-References: <320221@nixpkgs.nixlore.dev> <320221.rc1641782610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.3.2 -> 0.3.3
+Date: Sun, 16 Jun 2024 11:02:03 +0000
+Message-ID: <320206.rc1641784920@nixpkgs.nixlore.dev>
+In-Reply-To: <320206.patch.4e23d8eed0cd@nixpkgs.nixlore.dev>
+References: <320206@nixpkgs.nixlore.dev> <320206.patch.4e23d8eed0cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320221#discussion_r1641784456
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320206#discussion_r1641784920
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
-> @@ -1,12 +1,13 @@
-> -{ stdenv, fetchzip, lib, dtc }:
-> +{ stdenv, fetchgit, lib, dtc }:
->  
->  stdenv.mkDerivation {
->    pname = "kvmtool";
-> -  version = "unstable-2023-07-12";
-> +  version = "unstable-2024-06-16";
+> diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+> @@ -15,14 +15,14 @@
+>  , wayland-protocols
+>  , wlroots_0_17
+>  , xwayland
+> -, zig_0_12
+> +, zig_0_13
 
-Okay, I fixed that.
+those overrides should be done in all-packages,nix
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults
+
+since this PR didn't introduce this, this is optional

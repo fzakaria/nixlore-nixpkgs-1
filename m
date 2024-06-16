@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.infotagger: 0.0.7 -> 0.0.8
-Date: Sun, 16 Jun 2024 00:01:04 +0000
-Message-ID: <320158.patch.388534282385@nixpkgs.nixlore.dev>
-In-Reply-To: <320158@nixpkgs.nixlore.dev>
-References: <320158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromedriver,chromium: 126.0.6478.55 -> 126.0.6478.61
+Date: Sun, 16 Jun 2024 00:06:02 +0000
+Message-ID: <320097.c2170981107@nixpkgs.nixlore.dev>
+In-Reply-To: <320097@nixpkgs.nixlore.dev>
+References: <320097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320158/commits/3885342823854ac42d1b2f613933023d83906dd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320097#issuecomment-2170981107
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/infotagger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 320097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/kodi/addons/infotagger/default.nix b/pkgs/applications/video/kodi/addons/infotagger/default.nix
-index da4528ed0afc..7ac5e4807107 100644
---- a/pkgs/applications/video/kodi/addons/infotagger/default.nix
-+++ b/pkgs/applications/video/kodi/addons/infotagger/default.nix
-@@ -2,13 +2,13 @@
- buildKodiAddon rec {
-   pname = "infotagger";
-   namespace = "script.module.infotagger";
--  version = "0.0.7";
-+  version = "0.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "jurialmunkey";
-     repo = namespace;
-     rev = "v${version}";
--    hash = "sha256-Us7ud0QORGn+ALB4uyISekp0kUYY8nN8uFNg8MlxEB0=";
-+    hash = "sha256-Ns1OjrYLKz4znXRxqUErDLcmC0HBjBFVYI9GFqDVurY=";
-   };
- 
-   passthru = {
+  22 packages built:
+
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- vhs
+- wayback
+
+~~~
+# git describe --abbrev=40
+24.05-pre-88367-g2c30d2435faa4d27febb1de1b263fd0058a3a728
+# nix-build nixos/tests/chromium.nix -A stable
+/nix/store/y3anigjfmm3qfip73h15xlx0dgxpmcyv-vm-test-run-chromium-stable
+~~~
+
+Seems to work fine.

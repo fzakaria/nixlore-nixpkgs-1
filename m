@@ -1,27 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Sun, 16 Jun 2024 08:23:18 +0000
-Message-ID: <310701.rc1641695666@nixpkgs.nixlore.dev>
-In-Reply-To: <310701.rc1605124568@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev> <310701.rc1605124568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] walksnail-osd-tool: init at 0.3.0
+Date: Sun, 16 Jun 2024 08:34:53 +0000
+Message-ID: <310812.c2171245942@nixpkgs.nixlore.dev>
+In-Reply-To: <310812@nixpkgs.nixlore.dev>
+References: <310812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1641695666
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310812#issuecomment-2171245942
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    owner = "zotify-dev";
-> +    repo = "zotify";
-> +    # repository has no version tags
-> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
-> +    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
-> +  };
-> +
-> +  build-system = [ python3Packages.setuptools ];
-
-python3Packages, for splicing reasons, as mentioned by SomeoneSerge.
+@MikaelFangel @eclairevoyant sorry for pulling you in on completely unrelated PRs, but could you please review this one?
+@xzfc could you please also take a look at it?

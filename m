@@ -1,55 +1,46 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclip: 1.9.0 -> 1.10.0
-Date: Sun, 16 Jun 2024 11:32:55 +0000
-Message-ID: <320235.patch.4cbba72894bc@nixpkgs.nixlore.dev>
-In-Reply-To: <320235@nixpkgs.nixlore.dev>
-References: <320235@nixpkgs.nixlore.dev>
+Subject: enlightenment: default applications dialog is empty
+Date: Sun, 16 Jun 2024 11:33:56 +0000
+Message-ID: <320236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320235/commits/4cbba72894bc67a16387995c7e4210943d338ab4
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320236
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yurijmikhalevich/rclip/releases/tag/v1.10.0
-Diff: https://github.com/yurijmikhalevich/rclip/compare/refs/tags/v1.9.0...v1.10.0
----
- pkgs/by-name/rc/rclip/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+### Describe the bug
+The Enlightenment dialog to set general default applications is empty. No file type is listed.
 
-diff --git a/pkgs/by-name/rc/rclip/package.nix b/pkgs/by-name/rc/rclip/package.nix
-index 2d4cf0c975aa..09790b93cbcc 100644
---- a/pkgs/by-name/rc/rclip/package.nix
-+++ b/pkgs/by-name/rc/rclip/package.nix
-@@ -4,14 +4,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "rclip";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yurijmikhalevich";
-     repo = "rclip";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-q6z/JEIPnVnaHx9x53f9KyCKt7nZRxQGPeVTT1SqxkU=";
-+    hash = "sha256-l3KsOX5IkU4/wQyXXHR+09KPSD6nsnBaiGjSi7fMyqA=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
-@@ -38,6 +38,13 @@ python3Packages.buildPythonApplication rec {
-     "tests/e2e/test_rclip.py"
-   ];
- 
-+  disabledTests = [
-+    # requires network
-+    "test_text_model_produces_the_same_vector_as_the_main_model"
-+    "test_loads_text_model_when_text_processing_only_requested_and_checkpoint_exists"
-+    "test_loads_full_model_when_text_processing_only_requested_and_checkpoint_doesnt_exist"
-+  ];
-+
-   meta = with lib; {
-     description = "AI-Powered Command-Line Photo Search Tool";
-     homepage = "https://github.com/yurijmikhalevich/rclip";
+### Steps To Reproduce
+1. Go to the Main menu in the Enlightenment DE
+2. Select Settings -> All -> Apps -> Default Applications
+3. The dialog is launched with no file type available
+
+### Expected behavior
+A set of file types should be presented, and the available applications to choose from to associate with each file type.
+
+### Screenshots
+![shot-2024-06-16_08-31-10](https://github.com/NixOS/nixpkgs/assets/1217934/d19005e6-ee7c-4442-82c4-9bf66f876b87)
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.4, NixOS, 24.11 (Vicuna), 24.11.git.3b18d2a9eac7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320236

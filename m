@@ -1,17 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap: 4919 -> 4921
-Date: Sun, 16 Jun 2024 21:51:20 +0000
-Message-ID: <320359.r2121606866@nixpkgs.nixlore.dev>
-In-Reply-To: <320359@nixpkgs.nixlore.dev>
-References: <320359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] CHOWTapeModel,Chow{Centaur,Phaser,Kick}: rename to chow-{tape-model,centaur,phaser,kick}
+Date: Sun, 16 Jun 2024 21:51:35 +0000
+Message-ID: <320263.c2171900344@nixpkgs.nixlore.dev>
+In-Reply-To: <320263@nixpkgs.nixlore.dev>
+References: <320263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320359#pullrequestreview-2121606866
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320263#issuecomment-2171900344
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 320263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+  4 packages built:
+
+- chow-centaur
+- chow-kick
+- chow-phaser
+- chow-tape-model

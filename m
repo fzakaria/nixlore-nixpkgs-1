@@ -1,17 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] media-downloader: move to pkgs/by-name
-Date: Sun, 16 Jun 2024 20:35:44 +0000
-Message-ID: <320357.r2121578034@nixpkgs.nixlore.dev>
-In-Reply-To: <320357@nixpkgs.nixlore.dev>
-References: <320357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LASzip{,2}: rename to laszip{,_2}
+Date: Sun, 16 Jun 2024 20:35:56 +0000
+Message-ID: <320290.c2171870461@nixpkgs.nixlore.dev>
+In-Reply-To: <320290@nixpkgs.nixlore.dev>
+References: <320290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320357#pullrequestreview-2121578034
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320290#issuecomment-2171870461
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+it runs into infinite recursion error because the python module is also called laszip
+what does one do in this case?

@@ -1,27 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.lapo.asn1js: init at 0.1.4
-Date: Sun, 16 Jun 2024 14:05:07 +0000
-Message-ID: <319795.rc1641873285@nixpkgs.nixlore.dev>
-In-Reply-To: <319795.patch.caba5b034032@nixpkgs.nixlore.dev>
-References: <319795@nixpkgs.nixlore.dev> <319795.patch.caba5b034032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: 2.9.71 -> 2.9.73
+Date: Sun, 16 Jun 2024 14:05:12 +0000
+Message-ID: <320016.r2121454157@nixpkgs.nixlore.dev>
+In-Reply-To: <320016@nixpkgs.nixlore.dev>
+References: <320016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319795#discussion_r1641873285
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320016#pullrequestreview-2121454157
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2576,6 +2576,21 @@ let
-> [...]
-> +          hash = "sha256-utbIKlwNHnJZj/51f8hEDmUA/A26De/gY73iT4tXKRU=";
-> +        };
-> +        meta = {
-> +          description = "Decode ASN.1 content inside VSCode";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=lapo.asn1js";
-> +          homepage = "https://github.com/lapo-luchini/vscode-asn1js";
-> +          license = lib.licenses.isc;
-> +        };
+Approved.
 
-Missing `maintainers` field.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,24 +1,29 @@
-From: "milas" <milas@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: step-ca
-Date: Sun, 16 Jun 2024 14:54:59 +0000
-Message-ID: <320024.c2171698715@nixpkgs.nixlore.dev>
-In-Reply-To: <320024@nixpkgs.nixlore.dev>
-References: <320024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
+Date: Sun, 16 Jun 2024 15:02:41 +0000
+Message-ID: <319628.rc1641898176@nixpkgs.nixlore.dev>
+In-Reply-To: <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
+References: <319628@nixpkgs.nixlore.dev> <319628.patch.9345170f02a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320024#issuecomment-2171698715
-X-GitHub-Login: milas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#discussion_r1641898176
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue:
- * smallstep/certificates#1881
+> diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "create-dmg";
+> +  version = "1.2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "create-dmg";
+> +    repo = "create-dmg";
+> +    rev = "refs/tags/${finalAttrs.version}";
 
-Fix was included in step-ca v0.26.2:
- * smallstep/certificates#1873
-
-step-ca has already been updated in nixpkgs `master`:
- * #319710
-
-PR progress: https://nixpk.gs/pr-tracker.html?pr=319710
+```suggestion
+    rev = "refs/tags/v${finalAttrs.version}";
+```

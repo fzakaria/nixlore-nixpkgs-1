@@ -1,38 +1,62 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] flutter.engine.src: actually fix making logs silent
-Date: Sun, 16 Jun 2024 02:16:50 +0000
-Message-ID: <320170.patch.f14d70d5dc47@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] flutter.engine: enable tests
+Date: Sun, 16 Jun 2024 02:16:51 +0000
+Message-ID: <320170.patch.f20386e27d98@nixpkgs.nixlore.dev>
 In-Reply-To: <320170@nixpkgs.nixlore.dev>
 References: <320170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320170/commits/f14d70d5dc476c867c0319eca7c09bb1ac44a87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320170/commits/f20386e27d98901dbc40c2a8582c802d48593d81
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/flutter/engine/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/flutter/engine/package.nix           | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/compilers/flutter/engine/source.nix b/pkgs/development/compilers/flutter/engine/source.nix
-index 4b9b5aaa5adb..c4d58c009428 100644
---- a/pkgs/development/compilers/flutter/engine/source.nix
-+++ b/pkgs/development/compilers/flutter/engine/source.nix
-@@ -66,13 +66,13 @@ runCommand "flutter-engine-source-${version}-${targetPlatform.system}"
-     cd $out
+diff --git a/pkgs/development/compilers/flutter/engine/package.nix b/pkgs/development/compilers/flutter/engine/package.nix
+index ca2ab4a8d516..a295210eee62 100644
+--- a/pkgs/development/compilers/flutter/engine/package.nix
++++ b/pkgs/development/compilers/flutter/engine/package.nix
+@@ -13,6 +13,7 @@
+   stdenvNoCC,
+   runCommand,
+   patchelf,
++  openbox,
+   xorg,
+   libglvnd,
+   libepoxy,
+@@ -118,6 +119,8 @@ stdenv.mkDerivation {
+     '';
+   };
  
-     export PATH=$PATH:$depot_tools
--    python3 $depot_tools/gclient.py sync --no-history --shallow --nohooks >/dev/null
-+    python3 $depot_tools/gclient.py sync --no-history --shallow --nohooks 2>&1 >/dev/null
-     find $out -name '.git' -exec dirname {} \; | xargs bash -c 'make_deterministic_repo $@' _
-     find $out -path '*/.git/*' ! -name 'HEAD' -prune -exec rm -rf {} \;
-     find $out -name '.git' -exec mkdir {}/logs \;
-     find $out -name '.git' -exec cp {}/HEAD {}/logs/HEAD \;
++  nativeCheckInputs = lib.optionals stdenv.isLinux [ xorg.xorgserver openbox ];
++
+   nativeBuildInputs =
+     [
+       python3
+@@ -277,11 +280,22 @@ stdenv.mkDerivation {
+     ${lib.optionalString (stdenv.isLinux) ''
+       patchelf $out/out/$outName/dart-sdk/bin/dartaotruntime \
+         --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker)
++
++      find $out/out/$outName/exe.unstripped -executable -type f -exec patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) {} \;
+     ''}
  
--    python3 src/build/linux/sysroot_scripts/install-sysroot.py --arch=${constants.arch} >/dev/null
-+    python3 src/build/linux/sysroot_scripts/install-sysroot.py --arch=${constants.arch} 2>&1 >/dev/null
+     runHook postBuild
+   '';
  
-     rm -rf $out/.cipd $out/.gclient $out/.gclient_entries $out/.gclient_previous_custom_vars $out/.gclient_previous_sync_commits
-   ''
++  # Tests are broken
++  doCheck = false;
++  checkPhase = ''
++    ln -s $out/out src/out
++    touch src/out/run_tests.log
++    sh src/flutter/testing/run_tests.sh $outName
++    rm src/out/run_tests.log
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 

@@ -1,23 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improve Flutter cross compiling
-Date: Sun, 16 Jun 2024 02:23:18 +0000
-Message-ID: <320171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
+Date: Sun, 16 Jun 2024 02:42:58 +0000
+Message-ID: <320146.rc1641598097@nixpkgs.nixlore.dev>
+In-Reply-To: <320146.rc1641595831@nixpkgs.nixlore.dev>
+References: <320146@nixpkgs.nixlore.dev> <320146.rc1641595831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320171
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1641598097
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, Flutter doesn't do great with cross compiling. Now that we have the engine merged, we should be able to rework the Flutter package itself (& most likely will include some work on the engine) to get cross compiling to be possible. The main goal is to be able to work on RISC-V (despite Flutter not supporting it upstream, we can use the local engine + some patches to enable this).
+> diff --git a/pkgs/by-name/si/simplemoji/package.nix b/pkgs/by-name/si/simplemoji/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  runtimeDependencies = [
+> +    noto-fonts-color-emoji
+> +  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +    wayland # libwayland-client.so
+> +    libxkbcommon # libxkbcommon.so
+> +    xorg.libX11 # libX11.so
+> +    xorg.libXcursor # libXcursor.so
+> +    xorg.libXi # libXi.so
 
-These need to be done:
-- [ ] Move Flutter to use `callPackages` and ensure the update script can accept it
-- [ ] Use `host`/`build`/`target` packages to make Flutter build for `buildPlatform` but target `targetPlatform` when cross compiling
-- [ ] Use `host`/`build`/`target` packages to make the Flutter Engine build for `targetPlatform` when cross compiling
-
-CC @NixOS/flutter
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320171
+Looks similar to what is done [here](https://github.com/NixOS/nixpkgs/blob/58b62bb268702b15dbc2f6cff9086e393cb2b931/pkgs/by-name/gu/gupax/package.nix#L71-L79). I don't know if all of those runtime dependencies are necessary, so you might want to check with a tool like `strace`.

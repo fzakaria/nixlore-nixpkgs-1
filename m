@@ -1,51 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages_latest.rust-out-of-tree-module: 0-unstable-2023-08-29 -> 0-unstable-2024-05-06
-Date: Sun, 16 Jun 2024 13:20:19 +0000
-Message-ID: <320249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages_latest.rust-out-of-tree-module.updateScript: init
+Date: Sun, 16 Jun 2024 13:20:20 +0000
+Message-ID: <320249.patch.e02cd5ef6869@nixpkgs.nixlore.dev>
+In-Reply-To: <320249@nixpkgs.nixlore.dev>
+References: <320249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320249/commits/e02cd5ef68698f8ae2c29af7484e8ac814d8390b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated for breaking changes in Linux 6.10.
-
-Not sure when the best time to merge this is — we can pick between compatibility with 6.9 (latest release) and 6.10 (mainline).  What would be more useful to kernel Rust developers?  (I don't think it's worth including two versions of the module.)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Added a version to the package to make the update script happy.
 ---
+ pkgs/os-specific/linux/rust-out-of-tree-module/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320249
-base-commit: 683aa7c4e385509ca651d49eeb35e58c7a1baad6
+diff --git a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
+index 46ae88abb37d..bfe59c0e6fe8 100644
+--- a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
++++ b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
+@@ -1,6 +1,7 @@
+-{ lib, fetchFromGitHub, kernel }:
++{ lib, fetchFromGitHub, kernel, unstableGitUpdater }:
+ kernel.stdenv.mkDerivation {
+-  name = "rust-out-of-tree-module";
++  pname = "rust-out-of-tree-module";
++  version = "0-unstable-2023-08-29";
+ 
+   src = fetchFromGitHub {
+     owner = "Rust-for-linux";
+@@ -16,6 +17,8 @@ kernel.stdenv.mkDerivation {
+   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
+   installTargets = [ "modules_install" ];
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = {
+     broken = !kernel.withRust;
+     description = "Basic template for an out-of-tree Linux kernel module written in Rust";

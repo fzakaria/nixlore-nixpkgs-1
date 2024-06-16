@@ -1,49 +1,56 @@
 From: "Jason Odoom" <jasonodoom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.dmt-core: init at 2.1.0 python3Packages.reprint: init at 0.6.0 python3Packages.verilogae: init at 1.0.0
-Date: Sun, 16 Jun 2024 04:49:44 +0000
-Message-ID: <320189.patch.ec372d1626f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.verilogae: init at 1.0.0
+Date: Sun, 16 Jun 2024 04:49:45 +0000
+Message-ID: <320189.patch.132205e87903@nixpkgs.nixlore.dev>
 In-Reply-To: <320189@nixpkgs.nixlore.dev>
 References: <320189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189/commits/ec372d1626f53d9f1cd46e4c67ce779c55e25dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189/commits/132205e87903983178ac8f40af03387974a02a2c
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/verilogae/default.nix      | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/verilogae/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 483cb05e6996..255d6f6ae44d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3444,6 +3444,8 @@ self: super: with self; {
- 
-   dmenu-python = callPackage ../development/python-modules/dmenu { };
- 
-+  dmt-core = callPackage ../development/python-modules/dmt-core { };
+diff --git a/pkgs/development/python-modules/verilogae/default.nix b/pkgs/development/python-modules/verilogae/default.nix
+new file mode 100644
+index 000000000000..421dca01a1ab
+--- /dev/null
++++ b/pkgs/development/python-modules/verilogae/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchurl,
++  stdenv,
++  buildPythonPackage,
++}:
 +
-   dm-control = callPackage ../development/python-modules/dm-control { };
- 
-   dm-env = callPackage ../development/python-modules/dm-env { };
-@@ -13242,6 +13244,8 @@ self: super: with self; {
- 
-   repoze-who = callPackage ../development/python-modules/repoze-who { };
- 
-+  reprint = callPackage ../development/python-modules/reprint { };
++buildPythonPackage rec {
++  pname = "verilogae";
++  version = "1.0.0";
 +
-   reproject = callPackage ../development/python-modules/reproject { };
- 
-   reprshed = callPackage ../development/python-modules/reprshed { };
-@@ -16724,6 +16728,8 @@ self: super: with self; {
- 
-   verboselogs = callPackage ../development/python-modules/verboselogs { };
- 
-+  verilogae = callPackage ../development/python-modules/verilogae { };
++  src = fetchurl {
++    url = "https://files.pythonhosted.org/packages/aa/a6/9daea00745844faba44c2917c66838adfc315269f38518ecca49e6eb5fb5/verilogae-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
++    hash = "sha256-QsEVq/4c44xCkovOhXOj8Zh6rp4Ipq+NGjbTW25Fd6E=";
++  };
++  format = "wheel";
 +
-   verlib2 = callPackage ../development/python-modules/verlib2 { };
- 
-   versioneer = callPackage ../development/python-modules/versioneer { };
++  buildInputs = [ stdenv.cc.cc ];
++
++  pythonImportsCheck = [ "verilogae" ];
++
++  LD_LIBRARY_PATH = "${stdenv.cc.cc.lib}/lib/";
++
++  meta = {
++    description = "Verilog-A tool useful for compact model parameter extraction";
++    homepage = "https://man.sr.ht/~dspom/openvaf_doc/verilogae/";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ jasonodoom ];
++    platforms = lib.platforms.linux;
++  };
++}

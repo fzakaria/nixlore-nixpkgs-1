@@ -1,49 +1,71 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age: 1.1.1 -> 1.2.0
-Date: Sun, 16 Jun 2024 22:54:52 +0000
-Message-ID: <320375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age: 1.1.1 -> 1.2.0
+Date: Sun, 16 Jun 2024 22:54:53 +0000
+Message-ID: <320375.patch.41c0c02418dd@nixpkgs.nixlore.dev>
+In-Reply-To: <320375@nixpkgs.nixlore.dev>
+References: <320375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320375/commits/41c0c02418dde5bb9fee8d9d4749b9a1583f1734
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/FiloSottile/age/releases/tag/v1.2.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/age/default.nix | 27 ++++-----------------------
+ 1 file changed, 4 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320375
-base-commit: 80f3f19e1edb6c373c51764779544f89cd24ca73
+diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
+index ea8108fde301..89acb4d14c33 100644
+--- a/pkgs/tools/security/age/default.nix
++++ b/pkgs/tools/security/age/default.nix
+@@ -2,36 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "age";
+-  version = "1.1.1";
+-  vendorHash = "sha256-MumPdRTz840+hoisJ7ADgBhyK3n8P6URobbRJYDFkDY=";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FiloSottile";
+     repo = "age";
+     rev = "v${version}";
+-    sha256 = "sha256-LRxxJQLQkzoCNYGS/XBixVmYXoZ1mPHKvFicPGXYLcw=";
++    hash = "sha256-O0NKDPvr+6ZupakPIpnGgDcdfG3nWR1pvVE+3KkYurY=";
+   };
+ 
+-  # Worked with the upstream to change the way test vectors were sourced from
+-  # another repo at test run time, so we can run test without network access.
+-  # https://github.com/FiloSottile/age/pull/476
+-  #
+-  # Changes landed after v1.1.1, so we'll patch this one until next release.
+-  patches = [
+-    # Revert "all: temporarily disable testscript tests"
+-    (fetchpatch {
+-      name = "0001-revert-temporarily-disabled-testscript-tests.patch";
+-      url = "https://github.com/FiloSottile/age/commit/5471e05672de168766f5f11453fd324c53c264e5.patch";
+-      sha256 = "sha256-F3oDhRWJqqcF9MDDWPeO9V/wUGXkmUXY87wgokUIoOk=";
+-    })
+-
+-    # age: depend on c2sp.org/CCTV/age for TestVectors
+-    (fetchpatch {
+-      name = "0002-depend-on-c2sp_cctv_age__TestVectors.patch";
+-      url = "https://github.com/FiloSottile/age/commit/edf7388f7731b274b055dcab3ec4006cc4961b68.patch";
+-      sha256 = "sha256-CloCj/uF3cqTeCfRkV6TeYiovuDQXm1ZIklREWAot1E=";
+-    })
+-  ];
++  vendorHash = "sha256-5We4OYoexzzSF1AkxuGCUwuYJ3Wra+T6mCcT4XYgzhU=";
+ 
+   ldflags = [
+     "-s" "-w" "-X main.Version=${version}"
+@@ -59,6 +39,7 @@ buildGoModule rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/FiloSottile/age/releases/tag/v${version}";
+     homepage = "https://age-encryption.org/";
+     description = "Modern encryption tool with small explicit keys";
+     license = licenses.bsd3;

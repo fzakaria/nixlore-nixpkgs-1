@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libbsd: fix version script with lld 17+
-Date: Sun, 16 Jun 2024 04:14:21 +0000
-Message-ID: <319976.rc1641606339@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 04:16:30 +0000
+Message-ID: <319976.rc1641606504@nixpkgs.nixlore.dev>
 In-Reply-To: <319976.rc1641598643@nixpkgs.nixlore.dev>
 References: <319976@nixpkgs.nixlore.dev> <319976.rc1641598643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319976#discussion_r1641606339
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319976#discussion_r1641606504
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +   # Fix undefined reference errors with version script under LLVM.
 > +  NIX_LDFLAGS = lib.optionalString (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "--undefined-version";
 
-Yeah though wouldn't `env` still be present if we were to use `optionalAttrs`? That would likely still cause a rebuild.
+> Yeah though wouldn't `env` still be present if we were to use `optionalAttrs`? That would likely still cause a rebuild.
+
+it will prevent rebuilds. it either already exists or it doesn't get added when empty.

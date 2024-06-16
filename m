@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LASzip{,2}: rename to laszip{,_2}
-Date: Sun, 16 Jun 2024 21:05:10 +0000
-Message-ID: <320290.c2171883051@nixpkgs.nixlore.dev>
-In-Reply-To: <320290@nixpkgs.nixlore.dev>
-References: <320290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-import-export: 4.0.7 -> 4.0.8
+Date: Sun, 16 Jun 2024 21:05:30 +0000
+Message-ID: <320348.r2121585263@nixpkgs.nixlore.dev>
+In-Reply-To: <320348@nixpkgs.nixlore.dev>
+References: <320348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320290#issuecomment-2171883051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320348#pullrequestreview-2121585263
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do `inherit (pkgs) cmake ninja laszip;` here.
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/66540e5f9e118cd0ceb0498cc12e15c3fb0c1ab0/pkgs/top-level/python-packages.nix#L6534-L6536
+Reviewed-by: sephii <sephii@users.noreply.github.com>

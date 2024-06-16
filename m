@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo-rollouts: 1.6.0 -> 1.7.0
-Date: Sun, 16 Jun 2024 22:43:57 +0000
-Message-ID: <320373.patch.7de15277bb0d@nixpkgs.nixlore.dev>
-In-Reply-To: <320373@nixpkgs.nixlore.dev>
-References: <320373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig: fix build on Darwin with sandbox enabled
+Date: Sun, 16 Jun 2024 22:53:37 +0000
+Message-ID: <320374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320373/commits/7de15277bb0d24ad8496aab392561c40a12b2c27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320374
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/argo-rollouts/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/argo-rollouts/default.nix b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-index ade1527b6e42..60d3be84451d 100644
---- a/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-+++ b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "argo-rollouts";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-rollouts";
-     rev = "v${version}";
--    sha256 = "sha256-WJ5vIfQQguwjInS5p+bUYorM90MUAbH8endV/nkgQ00=";
-+    sha256 = "sha256-b1oaLVwom06XUCjMF3/O/SdLt2s0MFuF+et6+MO2jBQ=";
-   };
- 
--  vendorHash = "sha256-vBSS1KMfloK5pvVc8nHE5B8PsVZTS/iA9GyrLaeR6ps=";
-+  vendorHash = "sha256-38BLPNc6en70+UxlldmrwtRTMRLh/fCPL6FtuA2ODGM=";
- 
-   # Disable tests since some test fail because of missing test data
-   doCheck = false;
+During stage 3 of compilation, Zig calls `std.zig.system.darwin.macos.detect`, [which parses /System/Library/CoreServices/.SystemVersionPlatform.plist and /System/Library/CoreServices/SystemVersion.plist][1] to determine the OS version. These paths are inaccessible when the sandbox is enabled, [which causes the build to fail with `OSVersionDetectionFail`][2]. Fix the build with the relaxed sandbox option by adding these paths to `__impureHostDeps`.
+
+[1]: https://github.com/ziglang/zig/blob/cd62005f19ff966d2c42de4daeb9a1e4b644bf76/lib/std/zig/system/darwin/macos.zig
+[2]: https://github.com/NixOS/nixpkgs/issues/287861#issuecomment-2148703491
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320374
+base-commit: 80f3f19e1edb6c373c51764779544f89cd24ca73

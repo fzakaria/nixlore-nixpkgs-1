@@ -1,24 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] versionCheckHook: init
-Date: Sun, 16 Jun 2024 16:07:38 +0000
-Message-ID: <320266.rc1641911880@nixpkgs.nixlore.dev>
-In-Reply-To: <320266.patch.b353c6d82ab9@nixpkgs.nixlore.dev>
-References: <320266@nixpkgs.nixlore.dev> <320266.patch.b353c6d82ab9@nixpkgs.nixlore.dev>
+Subject: Package request: lua-dbus-proxy
+Date: Sun, 16 Jun 2024 16:09:07 +0000
+Message-ID: <320307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266#discussion_r1641911880
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320307
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
-> @@ -30,7 +31,10 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ wcwidth ];
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  nativeCheckInputs = [
-> +    versionInstallHook
+**Project description**
 
-This should go in `nativeInstallCheckInputs`, which requires `doInstallCheck = true`
+Simple API around GLib's GIO:GDBusProxy built on top of lgi
+
+**Metadata**
+
+* homepage URL: https://github.com/stefano-m/lua-dbus_proxy
+* source URL: https://luarocks.org/modules/stefano-m/dbus_proxy
+* license: apache
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320307

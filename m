@@ -1,33 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SPAdes: refactor
-Date: Sun, 16 Jun 2024 17:19:39 +0000
-Message-ID: <320317.rc1641924732@nixpkgs.nixlore.dev>
-In-Reply-To: <320317.patch.355b07c2a18c@nixpkgs.nixlore.dev>
-References: <320317@nixpkgs.nixlore.dev> <320317.patch.355b07c2a18c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] mdbook-i18n-helpers: 0.3.3 -> 0.3.4
+Date: Sun, 16 Jun 2024 17:22:25 +0000
+Message-ID: <320326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320317#discussion_r1641924732
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320326
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spades/package.nix b/pkgs/by-name/sp/spades/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  stdenv,
-> +  fetchurl,
-> +  zlib,
-> +  bzip2,
-> +  cmake,
-> +  python3,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
+Bot-based backport to `release-24.05`, triggered by a label in #319828.
 
-```suggestion
-}:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-stdenv.mkDerivation (finalAttrs: {
-```
-
-(Just a line break)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320326
+base-commit: a039c9721c0d08e8fc7d1b4210a56d68cd6dee64

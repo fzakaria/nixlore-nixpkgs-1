@@ -1,27 +1,51 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
-Date: Sun, 16 Jun 2024 02:42:58 +0000
-Message-ID: <320146.rc1641598097@nixpkgs.nixlore.dev>
-In-Reply-To: <320146.rc1641595831@nixpkgs.nixlore.dev>
-References: <320146@nixpkgs.nixlore.dev> <320146.rc1641595831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pylibjpeg-openjpeg: init at 2.3.0
+Date: Sun, 16 Jun 2024 02:51:03 +0000
+Message-ID: <320172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1641598097
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320172
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simplemoji/package.nix b/pkgs/by-name/si/simplemoji/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  runtimeDependencies = [
-> +    noto-fonts-color-emoji
-> +  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +    wayland # libwayland-client.so
-> +    libxkbcommon # libxkbcommon.so
-> +    xorg.libX11 # libX11.so
-> +    xorg.libXcursor # libXcursor.so
-> +    xorg.libXi # libXi.so
+python311Packages.pylibjpeg-data: init at unstable-2024-03-24
 
-Looks similar to what is done [here](https://github.com/NixOS/nixpkgs/blob/58b62bb268702b15dbc2f6cff9086e393cb2b931/pkgs/by-name/gu/gupax/package.nix#L71-L79). I don't know if all of those runtime dependencies are necessary, so you might want to check with a tool like `strace`.
+## Description of changes
+
+Add `pylibjpeg-openjpeg`, a J2K and JP2 plugin for pylibjpeg.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320172
+base-commit: f5fd8730397b9951d24de58f51a5e9cb327e2a85

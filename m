@@ -1,245 +1,50 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_{12,13,14,15,16,17,18,git}: Allow overriding dependencies
-Date: Sun, 16 Jun 2024 13:54:41 +0000
-Message-ID: <320261.patch.40a7f218c554@nixpkgs.nixlore.dev>
-In-Reply-To: <320261@nixpkgs.nixlore.dev>
-References: <320261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stats: 2.10.16 -> 2.10.18
+Date: Sun, 16 Jun 2024 13:56:31 +0000
+Message-ID: <320262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320261/commits/40a7f218c554ef239062629b7db97bf1beedca58
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320262
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... consistently.
+## Description of changes
 
-Further to #307211, allow overriding arguments through llvmPackages.override.
+Diff: https://github.com/exelban/stats/compare/v2.10.16...v2.10.18
+Changelog: https://github.com/exelban/stats/releases/tag/v2.10.18
 
-This makes it possible to override any dependency of LLVM or
-clang by overriding it on `llvmPackages.override { <dependency> = ...; }`.
+## Things done
 
-This is useful in development or customization where sometimes it is
-desirable to turn features on or off.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Without this patch the only way to for example override ncurses was to
-do `overriddenLLVM = llvmPackages.llvm.override { ncurses }`, but then
-you would have to thread `overriddenLLVM` as dependencies into clang and
-other packages, which results in quite a difficult expression to write
-correctly in cross compilation scenarios.
-
-Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- pkgs/development/compilers/llvm/12/default.nix  | 10 +++++++---
- pkgs/development/compilers/llvm/13/default.nix  | 11 +++++++----
- pkgs/development/compilers/llvm/14/default.nix  |  9 +++++++--
- pkgs/development/compilers/llvm/15/default.nix  |  9 +++++++--
- pkgs/development/compilers/llvm/16/default.nix  |  9 +++++++--
- pkgs/development/compilers/llvm/17/default.nix  |  9 +++++++--
- pkgs/development/compilers/llvm/18/default.nix  |  9 +++++++--
- pkgs/development/compilers/llvm/git/default.nix |  9 +++++++--
- 8 files changed, 56 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
-index d3b823215c52..0e498aa30356 100644
---- a/pkgs/development/compilers/llvm/12/default.nix
-+++ b/pkgs/development/compilers/llvm/12/default.nix
-@@ -1,7 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, substitute, substituteAll, fetchFromGitHub, fetchpatch
--, libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch, fetchurl
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -17,6 +17,10 @@
-     then null
-     else pkgs.bintools
- , darwin
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- let
-diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index 0b231a91512b..22bdc6140ab3 100644
---- a/pkgs/development/compilers/llvm/13/default.nix
-+++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -1,7 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, fetchpatch
--, libxml2, python3, isl, fetchFromGitHub, substitute, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -40,7 +40,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
--
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
-diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index a80b3aa4ffff..22fd8223c8f2 100644
---- a/pkgs/development/compilers/llvm/14/default.nix
-+++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -1,6 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, libxml2, python3, fetchFromGitHub, substitute, substituteAll, fetchpatch, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -39,6 +40,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index e30e9f9a59db..b3d2d9c3de48 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -1,6 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake, ninja
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, libxml2, python3, fetchFromGitHub, fetchpatch, substitute, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -39,6 +40,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
-diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index 426bcb4c46d8..521e1ed92e3e 100644
---- a/pkgs/development/compilers/llvm/16/default.nix
-+++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -1,6 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake, ninja
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, libxml2, python3, fetchFromGitHub, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -39,6 +40,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
-diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-index a6d7f48eb800..af0d648c4fd0 100644
---- a/pkgs/development/compilers/llvm/17/default.nix
-+++ b/pkgs/development/compilers/llvm/17/default.nix
-@@ -1,6 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake, ninja
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, libxml2, python3, fetchFromGitHub, fetchpatch, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -39,6 +40,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
-diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
-index d62ae9c820b2..4ef972870838 100644
---- a/pkgs/development/compilers/llvm/18/default.nix
-+++ b/pkgs/development/compilers/llvm/18/default.nix
-@@ -1,6 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake, ninja
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, libxml2, python3, fetchFromGitHub, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -39,6 +40,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
-diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
-index 464c405dc060..0e3a0eb7c696 100644
---- a/pkgs/development/compilers/llvm/git/default.nix
-+++ b/pkgs/development/compilers/llvm/git/default.nix
-@@ -1,6 +1,7 @@
--{ lowPrio, newScope, pkgs, lib, stdenv, cmake, ninja
-+{ lowPrio, newScope, pkgs, lib, stdenv
- , preLibcCrossHeaders
--, libxml2, python3, fetchFromGitHub, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
-+, substitute, substituteAll, fetchFromGitHub, fetchpatch
-+, overrideCC, wrapCCWith, wrapBintoolsWith
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
-@@ -44,6 +45,10 @@
- # to you to make sure that the LLVM repo given matches the release configuration
- # specified.
- , monorepoSrc ? null
-+# Allows passthrough to packages via newScope. This makes it possible to
-+# do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
-+# an llvmPackages whose packages are overridden in an internally consistent way.
-+, ...
- }@args:
- 
- assert
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320262
+base-commit: 55f157bb3e50513ab0e513e848731d3e1071f3b5

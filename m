@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayatana-indicator-session: 24.2.0 -> 24.5.0
-Date: Sun, 16 Jun 2024 10:11:33 +0000
-Message-ID: <316891.merged.1718532693@nixpkgs.nixlore.dev>
-In-Reply-To: <316891@nixpkgs.nixlore.dev>
-References: <316891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Sun, 16 Jun 2024 11:59:40 +0000
+Message-ID: <316975.c2171470784@nixpkgs.nixlore.dev>
+In-Reply-To: <316975@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316891
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2171470784
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3563ebc663d7b75c7781085229ee13c17ea93d12.
+I'm only setting it to the defaults that are upstream. I accidentally left `tcp_only` true so I'll fix that when I can.

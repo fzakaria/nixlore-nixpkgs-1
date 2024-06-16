@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
-Date: Sun, 16 Jun 2024 06:00:32 +0000
-Message-ID: <304204.rc1641621466@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 06:02:14 +0000
+Message-ID: <304204.rc1641621672@nixpkgs.nixlore.dev>
 In-Reply-To: <304204.rc1641620950@nixpkgs.nixlore.dev>
 References: <304204@nixpkgs.nixlore.dev> <304204.rc1641620950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1641621466
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1641621672
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # The chosen version of klee-uclibc.
 > +  chosenKleeuClibc =
 
-This actually is something else: it's defaulting it to the builtin klee-uclibc if the callPackage input is null.
+Oh, didn't quite see that.

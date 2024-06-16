@@ -1,17 +1,17 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: remove rocblas override
-Date: Sun, 16 Jun 2024 15:39:32 +0000
-Message-ID: <320202.r2121500006@nixpkgs.nixlore.dev>
-In-Reply-To: <320202@nixpkgs.nixlore.dev>
-References: <320202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert (parts of) "Treewide cleanup meta description"
+Date: Sun, 16 Jun 2024 15:39:34 +0000
+Message-ID: <320283.c2171747071@nixpkgs.nixlore.dev>
+In-Reply-To: <320283@nixpkgs.nixlore.dev>
+References: <320283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320202#pullrequestreview-2121500006
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320283#issuecomment-2171747071
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It's a low-stakes change, not like (say) enforcing a new rule about maintainership or such. Talking about "giving voice to those who want to speak" sounds quite dramatic for this specific scenario.
 
-Reviewed-by: abysssol <abysssol@users.noreply.github.com>
+Also it's up to reviewers to catch these changes as well, if it's that important.

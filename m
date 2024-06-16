@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.liburing
-Date: Sun, 16 Jun 2024 14:48:17 +0000
-Message-ID: <320177.c2171696234@nixpkgs.nixlore.dev>
-In-Reply-To: <320177@nixpkgs.nixlore.dev>
-References: <320177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cimg: fix hash
+Date: Sun, 16 Jun 2024 14:48:50 +0000
+Message-ID: <320204.merged.1718549330@nixpkgs.nixlore.dev>
+In-Reply-To: <320204@nixpkgs.nixlore.dev>
+References: <320204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320177#issuecomment-2171696234
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320204
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by https://github.com/NixOS/nixpkgs/pull/308139 thanks to https://github.com/axboe/liburing/pull/1016
+Merged into master as d90a180d6a3e2a19bd2cfd0a322aabd01c184c28.

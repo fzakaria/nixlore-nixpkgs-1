@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernel updates for 2024-06-16
-Date: Sun, 16 Jun 2024 14:20:48 +0000
-Message-ID: <320245.c2171686381@nixpkgs.nixlore.dev>
-In-Reply-To: <320245@nixpkgs.nixlore.dev>
-References: <320245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.68.0 -> 1.68.1
+Date: Sun, 16 Jun 2024 14:21:33 +0000
+Message-ID: <320094.r2121469612@nixpkgs.nixlore.dev>
+In-Reply-To: <320094@nixpkgs.nixlore.dev>
+References: <320094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320245#issuecomment-2171686381
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320094#pullrequestreview-2121469612
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged everything but https://github.com/NixOS/nixpkgs/pull/315100 which actually only rebuilds linux-testing so it's whatever.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

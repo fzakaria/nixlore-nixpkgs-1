@@ -1,499 +1,119 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] hyprland: move to pkgs/by-name, hyprlandPlugins: restructure
-Date: Sun, 16 Jun 2024 19:49:36 +0000
-Message-ID: <320347.patch.7a3bf8f18179@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] hyprland: add update script
+Date: Sun, 16 Jun 2024 19:49:37 +0000
+Message-ID: <320347.patch.cdaf39cdb991@nixpkgs.nixlore.dev>
 In-Reply-To: <320347@nixpkgs.nixlore.dev>
 References: <320347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347/commits/7a3bf8f181795141c6e0e6b23ee400d02f0a1761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347/commits/cdaf39cdb9919935a66ff941308f381edcc4e777
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d88a5f17a118bbb3e4663196931b98df3321c81)
+Co-authored-by: fufexan <mihai@fufexan.net>
+(cherry picked from commit 7b136032a56ca0bf1eac8d32bbf298a8dafdf976)
 ---
- .../hyprwm/hyprland-plugins/default.nix       |  50 ++++++
- .../hyprwm/hyprland/default.nix               | 163 ------------------
- .../hyprwm/hyprland/plugins.nix               |  50 ------
- pkgs/by-name/hy/hyprland/package.nix          | 163 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +-
- 5 files changed, 214 insertions(+), 216 deletions(-)
- create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
- delete mode 100644 pkgs/applications/window-managers/hyprwm/hyprland/default.nix
- delete mode 100644 pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
- create mode 100644 pkgs/by-name/hy/hyprland/package.nix
+ pkgs/by-name/hy/hyprland/info.json   |  7 ++++++
+ pkgs/by-name/hy/hyprland/package.nix | 16 ++++++++++---
+ pkgs/by-name/hy/hyprland/update.sh   | 35 ++++++++++++++++++++++++++++
+ 3 files changed, 55 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/hy/hyprland/info.json
+ create mode 100644 pkgs/by-name/hy/hyprland/update.sh
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
 new file mode 100644
-index 000000000000..859ddf6dcecc
+index 000000000000..4f9a2cf5b829
 --- /dev/null
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, callPackage
-+, pkg-config
-+, stdenv
-+, hyprland
-+}:
++++ b/pkgs/by-name/hy/hyprland/info.json
+@@ -0,0 +1,7 @@
++{
++  "branch": "",
++  "commit_hash": "",
++  "commit_message": "",
++  "date": "",
++  "tag": ""
++}
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index decfd5d3cd03..bfd8b6b5b07a 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -47,6 +47,9 @@
+ , hidpiXWayland ? false
+ , enableNvidiaPatches ? false
+ }:
 +let
-+  mkHyprlandPlugin = hyprland:
-+    args@{ pluginName, ... }:
-+    stdenv.mkDerivation (args // {
-+      pname = "${pluginName}";
-+      nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
-+      buildInputs = [ hyprland ]
-+        ++ hyprland.buildInputs
-+        ++ (args.buildInputs or [ ]);
-+      meta = args.meta // {
-+        description = args.meta.description or "";
-+        longDescription = (args.meta.longDescription or "") +
-+          "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
-+      };
-+    });
-+
-+  plugins = {
-+    hy3 = { fetchFromGitHub, cmake, hyprland }:
-+      mkHyprlandPlugin hyprland rec {
-+        pluginName = "hy3";
-+        version = "0.41.0";
-+
-+        src = fetchFromGitHub {
-+          owner = "outfoxxed";
-+          repo = "hy3";
-+          rev = "hl${version}";
-+          hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
-+        };
-+
-+        nativeBuildInputs = [ cmake ];
-+
-+        dontStrip = true;
-+
-+        meta = {
-+          homepage = "https://github.com/outfoxxed/hy3";
-+          description = "Hyprland plugin for an i3 / sway like manual tiling layout";
-+          license = lib.licenses.gpl3;
-+          platforms = lib.platforms.linux;
-+          maintainers = with lib.maintainers; [ aacebedo ];
-+        };
-+      };
-+  };
++  info = builtins.fromJSON (builtins.readFile ./info.json);
 +in
-+(lib.mapAttrs (name: plugin: callPackage plugin { }) plugins) // { inherit mkHyprlandPlugin; }
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-deleted file mode 100644
-index decfd5d3cd03..000000000000
---- a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-+++ /dev/null
-@@ -1,163 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, makeWrapper
--, meson
--, cmake
--, ninja
--, binutils
--, cairo
--, epoll-shim
--, git
--, hyprcursor
--, hyprland-protocols
--, hyprlang
--, hyprwayland-scanner
--, jq
--, libGL
--, libdrm
--, libexecinfo
--, libinput
--, libuuid
--, libxkbcommon
--, mesa
--, pango
--, pciutils
--, pkgconf
--, python3
--, systemd
--, tomlplusplus
--, wayland
--, wayland-protocols
--, wayland-scanner
--, xwayland
--, hwdata
--, seatd
--, libdisplay-info
--, libliftoff
--, xorg
--, debug ? false
--, enableXWayland ? true
--, legacyRenderer ? false
--, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
--, wrapRuntimeDeps ? true
--  # deprecated flags
--, nvidiaPatches ? false
--, hidpiXWayland ? false
--, enableNvidiaPatches ? false
--}:
--assert lib.assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed.";
--assert lib.assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
--assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "hyprland" + lib.optionalString debug "-debug";
--  version = "0.40.0-unstable-2024-05-05";
--
--  src = fetchFromGitHub {
--    owner = "hyprwm";
--    repo = finalAttrs.pname;
--    fetchSubmodules = true;
--    rev = "f15513309b24790099d42974274eb23f66f7c985";
--    hash = "sha256-zKOfgXPTlRqCR+EME4qjN9rgAnC3viI5KWx10dhKszw=";
--  };
--
--  postPatch = ''
--    # Fix hardcoded paths to /usr installation
--    sed -i "s#/usr#$out#" src/render/OpenGL.cpp
--  '';
--
+ assert lib.assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed.";
+ assert lib.assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
+ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
+@@ -68,9 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i "s#/usr#$out#" src/render/OpenGL.cpp
+   '';
+ 
 -  # used by version.sh
 -  DATE = "2024-05-05";
 -  HASH = finalAttrs.src.rev;
--
--  depsBuildBuild = [
--    # to find wayland-scanner when cross-compiling
--    pkg-config
--  ];
--
--  nativeBuildInputs = [
--    hwdata
--    hyprwayland-scanner
--    jq
--    makeWrapper
--    cmake
--    meson # for wlroots
--    ninja
--    pkg-config
--    wayland-scanner
--    python3 # for udis86
--  ];
--
--  outputs = [
--    "out"
--    "man"
--    "dev"
--  ];
--
--  buildInputs = [
--    cairo
--    git
--    hyprcursor
--    hyprland-protocols
--    hyprlang
--    libGL
--    libdrm
--    libinput
--    libuuid
--    libxkbcommon
--    mesa
--    wayland
--    wayland-protocols
--    pango
--    pciutils
--    tomlplusplus
--    # for subproject wlroots-hyprland
--    seatd
--    libliftoff
--    libdisplay-info
--    xorg.xcbutilerrors
--    xorg.xcbutilrenderutil
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isBSD [ epoll-shim ]
--  ++ lib.optionals stdenv.hostPlatform.isMusl [ libexecinfo ]
--  ++ lib.optionals enableXWayland [
--    xorg.libxcb
--    xorg.libXdmcp
--    xorg.xcbutil
--    xorg.xcbutilwm
--    xwayland
--  ]
--  ++ lib.optionals withSystemd [ systemd ];
--
--  cmakeBuildType =
--    if debug
--    then "Debug"
--    else "RelWithDebInfo";
--
--
--  cmakeFlags = [
--    (lib.cmakeBool "NO_XWAYLAND" (!enableXWayland))
--    (lib.cmakeBool "LEGACY_RENDERER" legacyRenderer)
--    (lib.cmakeBool "NO_SYSTEMD" (!withSystemd))
--  ];
--
--  postInstall = ''
--    ${lib.optionalString wrapRuntimeDeps ''
--      wrapProgram $out/bin/Hyprland \
--        --suffix PATH : ${lib.makeBinPath [binutils pciutils pkgconf]}
--    ''}
--  '';
--
--  passthru.providedSessions = [ "hyprland" ];
--
--  meta = with lib; {
--    homepage = "https://github.com/hyprwm/Hyprland";
--    description = "A dynamic tiling Wayland compositor that doesn't sacrifice on its looks";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ wozeparrot fufexan ];
--    mainProgram = "Hyprland";
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
-deleted file mode 100644
-index 859ddf6dcecc..000000000000
---- a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{ lib
--, callPackage
--, pkg-config
--, stdenv
--, hyprland
--}:
--let
--  mkHyprlandPlugin = hyprland:
--    args@{ pluginName, ... }:
--    stdenv.mkDerivation (args // {
--      pname = "${pluginName}";
--      nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
--      buildInputs = [ hyprland ]
--        ++ hyprland.buildInputs
--        ++ (args.buildInputs or [ ]);
--      meta = args.meta // {
--        description = args.meta.description or "";
--        longDescription = (args.meta.longDescription or "") +
--          "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
--      };
--    });
--
--  plugins = {
--    hy3 = { fetchFromGitHub, cmake, hyprland }:
--      mkHyprlandPlugin hyprland rec {
--        pluginName = "hy3";
--        version = "0.41.0";
--
--        src = fetchFromGitHub {
--          owner = "outfoxxed";
--          repo = "hy3";
--          rev = "hl${version}";
--          hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
--        };
--
--        nativeBuildInputs = [ cmake ];
--
--        dontStrip = true;
--
--        meta = {
--          homepage = "https://github.com/outfoxxed/hy3";
--          description = "Hyprland plugin for an i3 / sway like manual tiling layout";
--          license = lib.licenses.gpl3;
--          platforms = lib.platforms.linux;
--          maintainers = with lib.maintainers; [ aacebedo ];
--        };
--      };
--  };
--in
--(lib.mapAttrs (name: plugin: callPackage plugin { }) plugins) // { inherit mkHyprlandPlugin; }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
++  # variables used by generateVersion.sh script, and shown in `hyprctl version`
++  BRANCH = info.branch;
++  COMMITS = info.commit_hash;
++  DATE = info.date;
++  DIRTY = "";
++  HASH = info.commit_hash;
++  MESSAGE = info.commit_message;
++  TAG = info.tag;
+ 
+   depsBuildBuild = [
+     # to find wayland-scanner when cross-compiling
+@@ -152,6 +160,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.providedSessions = [ "hyprland" ];
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     homepage = "https://github.com/hyprwm/Hyprland";
+     description = "A dynamic tiling Wayland compositor that doesn't sacrifice on its looks";
+diff --git a/pkgs/by-name/hy/hyprland/update.sh b/pkgs/by-name/hy/hyprland/update.sh
 new file mode 100644
-index 000000000000..decfd5d3cd03
+index 000000000000..c729705f6b1d
 --- /dev/null
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -0,0 +1,163 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, makeWrapper
-+, meson
-+, cmake
-+, ninja
-+, binutils
-+, cairo
-+, epoll-shim
-+, git
-+, hyprcursor
-+, hyprland-protocols
-+, hyprlang
-+, hyprwayland-scanner
-+, jq
-+, libGL
-+, libdrm
-+, libexecinfo
-+, libinput
-+, libuuid
-+, libxkbcommon
-+, mesa
-+, pango
-+, pciutils
-+, pkgconf
-+, python3
-+, systemd
-+, tomlplusplus
-+, wayland
-+, wayland-protocols
-+, wayland-scanner
-+, xwayland
-+, hwdata
-+, seatd
-+, libdisplay-info
-+, libliftoff
-+, xorg
-+, debug ? false
-+, enableXWayland ? true
-+, legacyRenderer ? false
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-+, wrapRuntimeDeps ? true
-+  # deprecated flags
-+, nvidiaPatches ? false
-+, hidpiXWayland ? false
-+, enableNvidiaPatches ? false
-+}:
-+assert lib.assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed.";
-+assert lib.assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
-+assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
++++ b/pkgs/by-name/hy/hyprland/update.sh
+@@ -0,0 +1,35 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p common-updater-scripts fd jq
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hyprland" + lib.optionalString debug "-debug";
-+  version = "0.40.0-unstable-2024-05-05";
++set -eou pipefail
 +
-+  src = fetchFromGitHub {
-+    owner = "hyprwm";
-+    repo = finalAttrs.pname;
-+    fetchSubmodules = true;
-+    rev = "f15513309b24790099d42974274eb23f66f7c985";
-+    hash = "sha256-zKOfgXPTlRqCR+EME4qjN9rgAnC3viI5KWx10dhKszw=";
-+  };
++latest_release="$(curl --silent 'https://api.github.com/repos/hyprwm/Hyprland/releases/latest')"
++latest_tag="$(curl --silent 'https://api.github.com/repos/hyprwm/Hyprland/tags?per_page=1')"
++commit_hash="$(jq -r '.[0].commit.sha' <<<"$latest_tag")"
++latest_commit="$(curl --silent 'https://api.github.com/repos/hyprwm/Hyprland/commits/'"$commit_hash"'')"
++commit_message="$(jq -r '.commit.message' <<<"$latest_commit")"
 +
-+  postPatch = ''
-+    # Fix hardcoded paths to /usr installation
-+    sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-+  '';
++tag=$(jq -r '.tag_name' <<<"$latest_release")
++# drop 'v' prefix
++version="${tag#v}"
 +
-+  # used by version.sh
-+  DATE = "2024-05-05";
-+  HASH = finalAttrs.src.rev;
++branch=$(jq -r '.target_commitish' <<<"$latest_release")
 +
-+  depsBuildBuild = [
-+    # to find wayland-scanner when cross-compiling
-+    pkg-config
-+  ];
++date=$(jq -r '.created_at' <<<"$latest_release")
++# truncate time
++date=${date%T*}
 +
-+  nativeBuildInputs = [
-+    hwdata
-+    hyprwayland-scanner
-+    jq
-+    makeWrapper
-+    cmake
-+    meson # for wlroots
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+    python3 # for udis86
-+  ];
++# update version; otherwise fail
++update-source-version hyprland "$version" --ignore-same-hash
 +
-+  outputs = [
-+    "out"
-+    "man"
-+    "dev"
-+  ];
++# find hyprland dir
++files="$(fd --full-path /hyprland/ | head -1)"
++dir="${files%/*}"
 +
-+  buildInputs = [
-+    cairo
-+    git
-+    hyprcursor
-+    hyprland-protocols
-+    hyprlang
-+    libGL
-+    libdrm
-+    libinput
-+    libuuid
-+    libxkbcommon
-+    mesa
-+    wayland
-+    wayland-protocols
-+    pango
-+    pciutils
-+    tomlplusplus
-+    # for subproject wlroots-hyprland
-+    seatd
-+    libliftoff
-+    libdisplay-info
-+    xorg.xcbutilerrors
-+    xorg.xcbutilrenderutil
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isBSD [ epoll-shim ]
-+  ++ lib.optionals stdenv.hostPlatform.isMusl [ libexecinfo ]
-+  ++ lib.optionals enableXWayland [
-+    xorg.libxcb
-+    xorg.libXdmcp
-+    xorg.xcbutil
-+    xorg.xcbutilwm
-+    xwayland
-+  ]
-+  ++ lib.optionals withSystemd [ systemd ];
-+
-+  cmakeBuildType =
-+    if debug
-+    then "Debug"
-+    else "RelWithDebInfo";
-+
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "NO_XWAYLAND" (!enableXWayland))
-+    (lib.cmakeBool "LEGACY_RENDERER" legacyRenderer)
-+    (lib.cmakeBool "NO_SYSTEMD" (!withSystemd))
-+  ];
-+
-+  postInstall = ''
-+    ${lib.optionalString wrapRuntimeDeps ''
-+      wrapProgram $out/bin/Hyprland \
-+        --suffix PATH : ${lib.makeBinPath [binutils pciutils pkgconf]}
-+    ''}
-+  '';
-+
-+  passthru.providedSessions = [ "hyprland" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/hyprwm/Hyprland";
-+    description = "A dynamic tiling Wayland compositor that doesn't sacrifice on its looks";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ wozeparrot fufexan ];
-+    mainProgram = "Hyprland";
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3db907dec9b..3b79e2714718 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5509,8 +5509,6 @@ with pkgs;
-   hypr = callPackage ../applications/window-managers/hyprwm/hypr {
-     cairo = cairo.override { xcbSupport = true; };  };
- 
--  hyprland = callPackage ../applications/window-managers/hyprwm/hyprland { };
--
-   hyprland-autoname-workspaces = callPackage ../applications/misc/hyprland-autoname-workspaces { };
- 
-   hyprland-per-window-layout = callPackage ../tools/wayland/hyprland-per-window-layout { };
-@@ -5525,7 +5523,7 @@ with pkgs;
- 
-   hyprshade = python311Packages.callPackage ../applications/window-managers/hyprwm/hyprshade { };
- 
--  hyprlandPlugins = recurseIntoAttrs (callPackage ../applications/window-managers/hyprwm/hyprland/plugins.nix { });
-+  hyprlandPlugins = recurseIntoAttrs (callPackage ../applications/window-managers/hyprwm/hyprland-plugins { });
- 
-   hysteria = callPackage ../tools/networking/hysteria { };
- 
++echo -e '{
++  "branch": "'"$branch"'",
++  "commit_hash": "'"$commit_hash"'",
++  "commit_message": "'"$commit_message"'",
++  "date": "'"$date"'",
++  "tag": "'"$tag"'"
++}' >"$dir/info.json"

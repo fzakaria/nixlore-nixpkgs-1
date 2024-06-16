@@ -1,49 +1,146 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] media-downloader: move to pkgs/by-name
-Date: Sun, 16 Jun 2024 20:23:18 +0000
-Message-ID: <320357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] media-downloader: move to pkgs/by-name
+Date: Sun, 16 Jun 2024 20:23:19 +0000
+Message-ID: <320357.patch.6f565453f4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <320357@nixpkgs.nixlore.dev>
+References: <320357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320357/commits/6f565453f4cf3c3eb217f82d33fc685d716adaf3
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/media-downloader/default.nix        | 50 -------------------
+ pkgs/by-name/me/media-downloader/package.nix  | 49 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 49 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/applications/video/media-downloader/default.nix
+ create mode 100644 pkgs/by-name/me/media-downloader/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320357
-base-commit: 02a964bd909369f7159461c93565d7a87a4ba022
+diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
+deleted file mode 100644
+index 9340d174162d..000000000000
+--- a/pkgs/applications/video/media-downloader/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ aria2
+-, cmake
+-, fetchFromGitHub
+-, ffmpeg
+-, lib
+-, python3
+-, qtbase
+-, stdenv
+-, wrapQtAppsHook
+-, yt-dlp
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "media-downloader";
+-  version = "4.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "mhogomchungu";
+-    repo = "media-downloader";
+-    rev = finalAttrs.version;
+-    hash = "sha256-ykPYxRgzKZrA0KwS1FoxZOkSL+7TbLgy0yLfs7Iqpf4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-  ];
+-
+-  qtWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [
+-        aria2
+-        ffmpeg
+-        python3
+-        yt-dlp
+-      ]}"
+-  ];
+-
+-  meta = {
+-    description = "Qt/C++ GUI front end for yt-dlp and others";
+-    homepage = "https://github.com/mhogomchungu/media-downloader";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ zendo ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "media-downloader";
+-  };
+-})
+diff --git a/pkgs/by-name/me/media-downloader/package.nix b/pkgs/by-name/me/media-downloader/package.nix
+new file mode 100644
+index 000000000000..a816496a258c
+--- /dev/null
++++ b/pkgs/by-name/me/media-downloader/package.nix
+@@ -0,0 +1,49 @@
++{ aria2
++, cmake
++, fetchFromGitHub
++, ffmpeg
++, lib
++, libsForQt5
++, python3
++, stdenv
++, yt-dlp
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "media-downloader";
++  version = "4.7.0";
++
++  src = fetchFromGitHub {
++    owner = "mhogomchungu";
++    repo = "media-downloader";
++    rev = finalAttrs.version;
++    hash = "sha256-ykPYxRgzKZrA0KwS1FoxZOkSL+7TbLgy0yLfs7Iqpf4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    libsForQt5.qtbase
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [
++        aria2
++        ffmpeg
++        python3
++        yt-dlp
++      ]}"
++  ];
++
++  meta = {
++    description = "Qt/C++ GUI front end for yt-dlp and others";
++    homepage = "https://github.com/mhogomchungu/media-downloader";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ zendo ];
++    platforms = lib.platforms.linux;
++    mainProgram = "media-downloader";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e6d8abd8253..b8ce4042f111 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32600,8 +32600,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
+-  media-downloader = libsForQt5.callPackage ../applications/video/media-downloader { };
+-
+   mediaelch = mediaelch-qt5;
+   mediaelch-qt5 = libsForQt5.callPackage ../applications/misc/mediaelch { };
+   mediaelch-qt6 = qt6Packages.callPackage ../applications/misc/mediaelch { };

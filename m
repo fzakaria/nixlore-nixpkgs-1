@@ -1,17 +1,29 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.8 -> 0.21.9
-Date: Sun, 16 Jun 2024 23:29:37 +0000
-Message-ID: <320315.r2121630805@nixpkgs.nixlore.dev>
-In-Reply-To: <320315@nixpkgs.nixlore.dev>
-References: <320315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sylk: rename to sylk
+Date: Sun, 16 Jun 2024 23:31:39 +0000
+Message-ID: <320306.rc1642009461@nixpkgs.nixlore.dev>
+In-Reply-To: <320306.patch.ff50bb47f5e3@nixpkgs.nixlore.dev>
+References: <320306@nixpkgs.nixlore.dev> <320306.patch.ff50bb47f5e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320315#pullrequestreview-2121630805
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320306#discussion_r1642009461
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sy/sylk/package.nix b/pkgs/by-name/sy/sylk/package.nix
+> @@ -17,12 +13,13 @@ appimageTools.wrapType2 rec {
+> [...]
+> -    license = licenses.agpl3Plus;
+> -    maintainers = with maintainers; [ zimbatm ];
+> -    platforms = [ "i386-linux" "x86_64-linux" ];
+> +    license = lib.licenses.agpl3Plus;
+>      mainProgram = "Sylk";
+> +    maintainers = with lib.maintainers; [ zimbatm ];
+> +    platforms = [ "i386-linux" "x86_64-linux" ];
+> +    sourceProvenance = lib.sourceTypes.binaryNativeCode;
 
-Reviewed-by: sayanarijit <sayanarijit@users.noreply.github.com>
+```suggestion
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+```

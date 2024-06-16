@@ -1,34 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] linux_6_6: 6.6.33 -> 6.6.34
+Subject: [PATCH 2/5] python312Packages.ftfy: use versionCheckHook
 Date: Sun, 16 Jun 2024 14:22:12 +0000
-Message-ID: <320265.patch.c2b4f162fd9d@nixpkgs.nixlore.dev>
-In-Reply-To: <320265@nixpkgs.nixlore.dev>
-References: <320265@nixpkgs.nixlore.dev>
+Message-ID: <320266.patch.b353c6d82ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <320266@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320265/commits/c2b4f162fd9d715e0a015dd1adecce5bd1667067
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266/commits/b353c6d82ab939b6fd12fa8cb5854cab7b3e1537
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 791a1c55e06cc910baeec6f11ead8d297883d3c9)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ftfy/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 4dd40c639306..5e508650918b 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -28,8 +28,8 @@
-         "hash": "sha256:1j1j8awy0237jp2r211qpa305c10y7rlcbkxkzdvzbgyhwy4spkc"
-     },
-     "6.6": {
--        "version": "6.6.33",
--        "hash": "sha256:15yy80dwis74gmmamnnn8kayak3am15gg6llk4k74x9avhhbqgm1"
-+        "version": "6.6.34",
-+        "hash": "sha256:180v8q5376gl6zmjd54qcb1wpmz7cq299bdbhmz738rsb67yrq64"
-     },
-     "6.8": {
-         "version": "6.8.12",
+diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
+index a52c32614657..2ca4ab01e716 100644
+--- a/pkgs/development/python-modules/ftfy/default.nix
++++ b/pkgs/development/python-modules/ftfy/default.nix
+@@ -12,6 +12,7 @@
+ 
+   # tests
+   pytestCheckHook,
++  versionCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -30,7 +31,10 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ wcwidth ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    versionCheckHook
++    pytestCheckHook
++  ];
+ 
+   preCheck = ''
+     export PATH=$out/bin:$PATH

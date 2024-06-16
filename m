@@ -1,23 +1,34 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: Allow overriding dependencies
-Date: Sun, 16 Jun 2024 15:13:10 +0000
-Message-ID: <320261.c2171738016@nixpkgs.nixlore.dev>
-In-Reply-To: <320261@nixpkgs.nixlore.dev>
-References: <320261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sse-starlette: 2.1.0 -> 2.1.2
+Date: Sun, 16 Jun 2024 15:16:20 +0000
+Message-ID: <320281.c2171739034@nixpkgs.nixlore.dev>
+In-Reply-To: <320281@nixpkgs.nixlore.dev>
+References: <320281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320261#issuecomment-2171738016
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320281#issuecomment-2171739034
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can this be accomplished with a named attribute set argument?
+Result of `nixpkgs-review pr 320281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Are you suggesting adding an `overrides` arg, and then doing `llvmPackages.override { overrides.ncurses = ...; }`? I suppose this would work, and allow overriding all the packages at once without needing to name all the args to all of the packages in the top level. If this was not what you were suggesting please write something more complete out so I can understand better.
+  16 packages built:
 
-I'm not sure how I feel about this. I would rather use the existing override mechanism than introduce yet-another-override pattern.
-
-Another side effect of the PR as it stands is that it results in all of the dependencies being listed in the top level.
-
-I note that the only harm of missing one out from the top level is that it cannot be overridden via `llvmPackags.override`, if someone discovers a need for it they can add it when the time comes.
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.httpx-sse
+- python311Packages.httpx-sse.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.sse-starlette
+- python311Packages.sse-starlette.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist

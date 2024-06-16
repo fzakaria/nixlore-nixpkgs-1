@@ -1,56 +1,91 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/doc: move implementation notes for formats.hocon to docs
-Date: Sun, 16 Jun 2024 19:00:29 +0000
-Message-ID: <320339.patch.141a8a6c86a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/doc: add documentation for formats.libconfig
+Date: Sun, 16 Jun 2024 19:00:30 +0000
+Message-ID: <320339.patch.a891526b22a9@nixpkgs.nixlore.dev>
 In-Reply-To: <320339@nixpkgs.nixlore.dev>
 References: <320339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320339/commits/141a8a6c86a4b14554add0457c864182c6fb6332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320339/commits/a891526b22a9cc741dcf5a070925c8a5ab7b452a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/development/settings-options.section.md | 8 ++++++++
- pkgs/pkgs-lib/formats/hocon/default.nix                  | 4 ----
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ .../development/settings-options.section.md   | 62 +++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
 diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index ae15113567f6..030d5ae3dce0 100644
+index 030d5ae3dce0..19984a7e345c 100644
 --- a/nixos/doc/manual/development/settings-options.section.md
 +++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -199,6 +199,14 @@ have a predefined type and string generator already declared under
-           }
-         ```
+@@ -207,6 +207,68 @@ have a predefined type and string generator already declared under
+       you will want to either use an alternative validator
+       or set `doCheck = false` in the format options.
  
-+    `Implementation notes:`
++`pkgs.formats.libconfig` { *`generator`* ? `<derivation>`, *`validator`* ? `<derivation>` }
 +
-+    - classpath includes are not implemented in pyhocon,
-+      which is used for validating the HOCON output. This
-+      means that if you are using classpath includes,
-+      you will want to either use an alternative validator
-+      or set `doCheck = false` in the format options.
++:  A function taking an attribute set with values
++
++    `generator`
++
++    :   A derivation used for converting the JSON output
++        from the nix settings into libconfig. This might be
++        useful if your libconfig variant is slightly different
++        from the original one, or for testing purposes.
++
++    `validator`
++
++    :   A derivation used for verifying that the libconfig
++        output is correct and parsable. This might be
++        useful if your libconfig variant is slightly different
++        from the original one, or for testing purposes.
++
++    It returns an attrset with a `type`, `generate` function,
++    and a `lib` attset, as specified [below](#pkgs-formats-result).
++    Some of the lib functions will be best understood if you have
++    read the reference specification. You can find this
++    specification here:
++
++    <https://hyperrealm.github.io/libconfig/libconfig_manual.html#Configuration-Files>
++
++    Inside of `lib`, you will find these functions
++
++    `mkHex`, `mkOctal`, `mkFloat`
++
++    :   Use these to specify numbers in other formats.
++
++        `Example usage:`
++
++        ```nix
++          let
++            format = pkgs.formats.libconfig { };
++          in {
++            myHexValue = format.lib.mkHex "0x1FC3";
++            myOctalValue = format.lib.mkOctal "0027";
++            myFloatValue = format.lib.mkFloat "1.2E-3";
++          }
++        ```
++
++    `mkArray`, `mkList`
++
++    :   Use these to differentiate between whether
++        a nix list should be considered as a libconfig
++        array or a libconfig list. See the upstream
++        documentation for the semantics behind these types.
++
++        `Example usage:`
++
++        ```nix
++          let
++            format = pkgs.formats.libconfig { };
++          in {
++            myList = format.lib.mkList [ "foo" 1 true ];
++            myArray = format.lib.mkArray [ 1 2 3 ];
++          }
++        ```
 +
  `pkgs.formats.json` { }
  
  :   A function taking an empty attribute set (for future extensibility)
-diff --git a/pkgs/pkgs-lib/formats/hocon/default.nix b/pkgs/pkgs-lib/formats/hocon/default.nix
-index d7ff1e85bda6..a5e081875b89 100644
---- a/pkgs/pkgs-lib/formats/hocon/default.nix
-+++ b/pkgs/pkgs-lib/formats/hocon/default.nix
-@@ -27,13 +27,9 @@ let
-   '';
- in
- {
--  # https://github.com/lightbend/config/blob/main/HOCON.md
-   format = {
-     generator ? hocon-generator
-     , validator ? hocon-validator
--    # `include classpath("")` is not implemented in pyhocon.
--    # In the case that you need this functionality,
--    # you will have to disable pyhocon validation.
-     , doCheck ? true
-   }: let
-     hoconLib = {

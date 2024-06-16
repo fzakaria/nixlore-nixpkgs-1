@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplctag: 2.5.6 -> 2.6.0
-Date: Sun, 16 Jun 2024 14:08:19 +0000
-Message-ID: <320081.merged.1718546899@nixpkgs.nixlore.dev>
-In-Reply-To: <320081@nixpkgs.nixlore.dev>
-References: <320081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwg-panel: 0.9.32 -> 0.9.34; move to pkgs/by-name
+Date: Sun, 16 Jun 2024 14:09:16 +0000
+Message-ID: <320078.r2121455956@nixpkgs.nixlore.dev>
+In-Reply-To: <320078@nixpkgs.nixlore.dev>
+References: <320078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320078#pullrequestreview-2121455956
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c493b7dd0ea0751455ff564e5c5240c7338cba06.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sylk: rename to sylk
-Date: Sun, 16 Jun 2024 23:43:55 +0000
-Message-ID: <320306.r2121635928@nixpkgs.nixlore.dev>
-In-Reply-To: <320306@nixpkgs.nixlore.dev>
-References: <320306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptscript: 0.5.0 -> 0.8.2
+Date: Sun, 16 Jun 2024 23:54:25 +0000
+Message-ID: <320386.c2171942621@nixpkgs.nixlore.dev>
+In-Reply-To: <320386@nixpkgs.nixlore.dev>
+References: <320386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320306#pullrequestreview-2121635928
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320386#issuecomment-2171942621
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Build fine on `aarch64-darwin`, but fails at runtime - you should try adding `Security` framework to `propagatedBuildInputs`
 
-LGTM. I have tested `eval` on my host and it's good now.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+![image](https://github.com/NixOS/nixpkgs/assets/3139724/12106432-bb59-4987-9121-2da14ec498be)

@@ -1,19 +1,15 @@
-From: "ic4-y" <ic4-y@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Ollama in 24.05 Stable
-Date: Sun, 16 Jun 2024 08:48:46 +0000
-Message-ID: <316919.c2171268036@nixpkgs.nixlore.dev>
-In-Reply-To: <316919@nixpkgs.nixlore.dev>
-References: <316919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-session: Unset QT_QPA_PLATFORMTHEME
+Date: Sun, 16 Jun 2024 09:18:40 +0000
+Message-ID: <317000.merged.1718529520@nixpkgs.nixlore.dev>
+In-Reply-To: <317000@nixpkgs.nixlore.dev>
+References: <317000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316919#issuecomment-2171268036
-X-GitHub-Login: ic4-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317000
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe it would be necessary to cache both rocblas and ollama to see anything close to a full resolution of this problem.
-
-That does make a lot of sense, yes. Building rocBLAS locally on something like a laptop appears not feasible.
-
-And OP specifically appears to have had the issue that his architecture is not supported. As `Tensile::WARNING: Did not detect SupportedISA` would indicate, I believe. Which doesn't mean it wouldn't work though. Just that his GPU falls out of AMD's support matrix for building tensile.
+Merged into master as dbde1d9063ec174b499ad522ca42d200bdc3dbfb.

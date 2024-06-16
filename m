@@ -1,49 +1,92 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multiplex: init at 0.1.4
-Date: Sun, 16 Jun 2024 19:04:35 +0000
-Message-ID: <320340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multiplex: init at 0.1.4
+Date: Sun, 16 Jun 2024 19:04:36 +0000
+Message-ID: <320340.patch.1ee81ae941af@nixpkgs.nixlore.dev>
+In-Reply-To: <320340@nixpkgs.nixlore.dev>
+References: <320340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320340/commits/1ee81ae941aff0102881d44e873b0cfa806f41de
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested streaming torrents, not tested sharing
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/multiplex/package.nix | 67 +++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/mu/multiplex/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320340
-base-commit: 21451b022c5b12468b54a33fd505b543e7f6cc3c
+diff --git a/pkgs/by-name/mu/multiplex/package.nix b/pkgs/by-name/mu/multiplex/package.nix
+new file mode 100644
+index 000000000000..8486bf944124
+--- /dev/null
++++ b/pkgs/by-name/mu/multiplex/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  pkg-config,
++  gobject-introspection,
++  wrapGAppsHook4,
++  libadwaita,
++}:
++
++buildGoModule rec {
++  pname = "multiplex";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "pojntfx";
++    repo = "multiplex";
++    rev = "v${version}";
++    hash = "sha256-6xZ46LeFuJXwd7s63YKekUIdb8ytdLk+rp+tFox27zY=";
++  };
++
++  vendorHash = "sha256-S14dMAejoVTVn3rRdZyG+npM5kNehHwntJkeW3M7Stk=";
++
++  nativeBuildInputs = [
++    pkg-config
++    gobject-introspection
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [ libadwaita ];
++
++  # recursively generate all files requested by go:generate
++  preBuild = ''
++    go generate ./...
++  '';
++
++  postInstall = ''
++    install -Dm644 -t $out/share/applications com.pojtinger.felicitas.Multiplex.desktop
++    install -Dm644 -t $out/share/metainfo com.pojtinger.felicitas.Multiplex.metainfo.xml
++    # The provided pixmap icons appears to be a bit blurry so not installing them
++    install -Dm644 docs/icon.svg $out/share/icons/hicolor/scalable/apps/com.pojtinger.felicitas.Multiplex.svg
++    install -Dm644 docs/icon-symbolic.svg $out/share/icons/hicolor/symbolic/apps/com.pojtinger.felicitas.Multiplex-symbolic.svg
++  '';
++
++  meta = {
++    description = "Watch torrents with your friends";
++    longDescription = ''
++      Multiplex is an app to watch torrents together, providing an experience similar
++      to Apple's SharePlay and Amazon's Prime Video Watch Party.
++
++      It enables you to:
++      - Stream any file directly using a wide range of video and audio formats with
++        the mpv video player.
++      - Host online watch parties while preserving your privacy by synchronizing
++        video playback with friends without a central server using weron.
++      - Bypass internet restrictions by optionally separating the hTorrent HTTP to
++        BitTorrent gateway and user interface into two separate components.
++    '';
++    homepage = "https://github.com/pojntfx/multiplex";
++    license = with lib.licenses; [
++      agpl3Plus
++      cc0
++    ];
++    mainProgram = "multiplex";
++    maintainers = with lib.maintainers; [ aleksana ];
++  };
++}

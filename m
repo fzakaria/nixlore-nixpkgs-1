@@ -1,17 +1,17 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Sun, 16 Jun 2024 12:49:21 +0000
-Message-ID: <316731.c2171575491@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 12:53:34 +0000
+Message-ID: <316731.c2171576824@nixpkgs.nixlore.dev>
 In-Reply-To: <316731@nixpkgs.nixlore.dev>
 References: <316731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#issuecomment-2171575491
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#issuecomment-2171576824
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @d4rkstar are you familiar with the git operations you need to squash the commits? Feel free to ask if you're unsure
+Can you do `git rebase -i 5d09f92c53c8bbc5fc14c8d673b233c217ea05a9` (the hash of the commit above the first `nuv: init at 3.0.1-beta.2405292059`) and then mark all commits except the top one as `f` or `fixup`? That should do it.
 
-Yes, and it's usually a trivial task but for some reason  the squash ends up with a merge from master. :( I'm doing something the wrong way
+In the meanwhile, I'll temporarily mark the PR as draft in case something goes wrong, so we avoid mass pinging people.

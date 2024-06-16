@@ -1,109 +1,141 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] hyprpaper: 0.6.0 -> 0.7.0
-Date: Sun, 16 Jun 2024 19:49:40 +0000
-Message-ID: <320347.patch.0b5734f0e269@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] hyprlandPlugins.hy3: move to separate file
+Date: Sun, 16 Jun 2024 19:49:41 +0000
+Message-ID: <320347.patch.eb5f40db880a@nixpkgs.nixlore.dev>
 In-Reply-To: <320347@nixpkgs.nixlore.dev>
 References: <320347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347/commits/0b5734f0e269667f42f6db3dd7ef1333d9773897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347/commits/eb5f40db880a73c6832e98c19219e1fb67674cbc
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 470a55471207f9de70893f2ef788f11fee607053)
----
- .../hyprwm/hyprpaper/default.nix              | 40 +++++++++++--------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+Format with nixfmt-rfc-style.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-index 85ef07039a43..fca98486e4de 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-@@ -2,14 +2,24 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, cairo
-+, expat
- , file
-+, fribidi
- , hyprlang
-+, libdatrie
- , libGL
- , libjpeg
-+, libselinux
-+, libsepol
-+, libthai
- , libwebp
--, mesa
-+, libXdmcp
- , pango
-+, pcre
-+, pcre2
- , pkg-config
-+, util-linux
- , wayland
- , wayland-protocols
- , wayland-scanner
-@@ -17,13 +27,13 @@
+(cherry picked from commit 8e6784a241cb784bab30abbc387232b082db926b)
+---
+ .../hyprwm/hyprland-plugins/default.nix       | 70 +++++++------------
+ .../hyprwm/hyprland-plugins/hy3.nix           | 30 ++++++++
+ 2 files changed, 57 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
+
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+index 859ddf6dcecc..b5cf42a8148a 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+@@ -1,50 +1,34 @@
+-{ lib
+-, callPackage
+-, pkg-config
+-, stdenv
+-, hyprland
++{
++  lib,
++  callPackage,
++  pkg-config,
++  stdenv,
++  hyprland,
+ }:
+ let
+-  mkHyprlandPlugin = hyprland:
++  mkHyprlandPlugin =
++    hyprland:
+     args@{ pluginName, ... }:
+-    stdenv.mkDerivation (args // {
+-      pname = "${pluginName}";
+-      nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
+-      buildInputs = [ hyprland ]
+-        ++ hyprland.buildInputs
+-        ++ (args.buildInputs or [ ]);
+-      meta = args.meta // {
+-        description = args.meta.description or "";
+-        longDescription = (args.meta.longDescription or "") +
+-          "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
+-      };
+-    });
+-
+-  plugins = {
+-    hy3 = { fetchFromGitHub, cmake, hyprland }:
+-      mkHyprlandPlugin hyprland rec {
+-        pluginName = "hy3";
+-        version = "0.41.0";
+-
+-        src = fetchFromGitHub {
+-          owner = "outfoxxed";
+-          repo = "hy3";
+-          rev = "hl${version}";
+-          hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
++    stdenv.mkDerivation (
++      args
++      // {
++        pname = "${pluginName}";
++        nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
++        buildInputs = [ hyprland ] ++ hyprland.buildInputs ++ (args.buildInputs or [ ]);
++        meta = args.meta // {
++          description = args.meta.description or "";
++          longDescription =
++            (args.meta.longDescription or "")
++            + "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
+         };
++      }
++    );
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpaper";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mqxnaNiCVJS88Dk4V1v2wdS0RaCbOk8HFOUUbp0Uiy0=";
-+    hash = "sha256-l13c8ALA7ZKDgluYA1C1OfkDGYD6e1/GR6LJnxCLRhA=";
+-        nativeBuildInputs = [ cmake ];
+-
+-        dontStrip = true;
+-
+-        meta = {
+-          homepage = "https://github.com/outfoxxed/hy3";
+-          description = "Hyprland plugin for an i3 / sway like manual tiling layout";
+-          license = lib.licenses.gpl3;
+-          platforms = lib.platforms.linux;
+-          maintainers = with lib.maintainers; [ aacebedo ];
+-        };
+-      };
++  plugins = {
++    hy3 = import ./hy3.nix;
    };
- 
-   nativeBuildInputs = [
-@@ -33,13 +43,23 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    cairo
-+    expat
-     file
-+    fribidi
-     hyprlang
-+    libdatrie
-     libGL
-     libjpeg
-+    libselinux
-+    libsepol
-+    libthai
-     libwebp
--    mesa
-+    libXdmcp
-     pango
-+    pcre
-+    pcre2
-+    util-linux
-     wayland
-     wayland-protocols
-   ];
-@@ -49,18 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace GIT_COMMIT_HASH '"${finalAttrs.src.rev}"'
-   '';
- 
--  preConfigure = ''
--    make protocols
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm755 ./hyprpaper -t $out/bin
--
--    runHook postInstall
--  '';
--
-   meta = with lib; {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "A blazing fast wayland wallpaper utility";
+ in
+-(lib.mapAttrs (name: plugin: callPackage plugin { }) plugins) // { inherit mkHyprlandPlugin; }
++(lib.mapAttrs (name: plugin: callPackage plugin { inherit mkHyprlandPlugin; }) plugins)
++// {
++  inherit mkHyprlandPlugin;
++}
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
+new file mode 100644
+index 000000000000..88bf78b6f667
+--- /dev/null
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  hyprland,
++  mkHyprlandPlugin,
++}:
++mkHyprlandPlugin hyprland rec {
++  pluginName = "hy3";
++  version = "0.41.0";
++
++  src = fetchFromGitHub {
++    owner = "outfoxxed";
++    repo = "hy3";
++    rev = "hl${version}";
++    hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  dontStrip = true;
++
++  meta = {
++    homepage = "https://github.com/outfoxxed/hy3";
++    description = "Hyprland plugin for an i3 / sway like manual tiling layout";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ aacebedo ];
++  };
++}

@@ -1,53 +1,71 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faiss: Fix missing phase hooks, set `make -j` correctly
-Date: Sun, 16 Jun 2024 23:15:01 +0000
-Message-ID: <320382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faiss: Fix missing phase hooks, set `make -j` correctly
+Date: Sun, 16 Jun 2024 23:15:02 +0000
+Message-ID: <320382.patch.57e1b9cbfdc4@nixpkgs.nixlore.dev>
+In-Reply-To: <320382@nixpkgs.nixlore.dev>
+References: <320382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320382/commits/57e1b9cbfdc4b3a50c749d342b1e66573aa0787f
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This package lacks `runHook`s in its phases (), and also has `make` invocation without correct `-j`, making the build take much longer than necessary.
-
-See https://nixos.org/manual/nixpkgs/stable/#sec-stdenv-phases
-
-> When overriding a phase, for example `installPhase`, it is important to start with `runHook preInstall` and end it with `runHook postInstall`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/faiss/default.nix  | 32 +++++++++++++------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320382
-base-commit: 80f3f19e1edb6c373c51764779544f89cd24ca73
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index aedb240caadd..7aab0ba0f05a 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -101,26 +101,38 @@ stdenv.mkDerivation {
+   # pip wheel->pip install commands copied over from opencv4
+ 
+   buildPhase = ''
+-    make -j faiss
+-    make demo_ivfpq_indexing
+-  '' + lib.optionalString pythonSupport ''
+-    make -j swigfaiss
+-    (cd faiss/python &&
+-     python -m pip wheel --verbose --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .)
++    runHook preBuild
++
++    make -j $NIX_BUILD_CORES faiss
++    make -j $NIX_BUILD_CORES demo_ivfpq_indexing
++    ${lib.optionalString pythonSupport ''
++      make -j swigfaiss
++      (cd faiss/python &&
++      python -m pip wheel --verbose --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .)
++    ''}
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
+-    make install
++    runHook preInstall
++
++    make -j $NIX_BUILD_CORES install
+     mkdir -p $demos/bin
+     cp ./demos/demo_ivfpq_indexing $demos/bin/
+-  '' + lib.optionalString pythonSupport ''
+-    mkdir -p $out/${pythonPackages.python.sitePackages}
+-    (cd faiss/python && python -m pip install dist/*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache)
++    ${lib.optionalString pythonSupport ''
++      mkdir -p $out/${pythonPackages.python.sitePackages}
++      (cd faiss/python && python -m pip install dist/*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache)
++    ''}
++
++    runHook postInstall
+   '';
+ 
+   fixupPhase = lib.optionalString (pythonSupport && cudaSupport) ''
++    runHook preFixup
+     addOpenGLRunpath $out/${pythonPackages.python.sitePackages}/faiss/*.so
+     addOpenGLRunpath $demos/bin/*
++    runHook postFixup
+   '';
+ 
+   # Need buildPythonPackage for this one

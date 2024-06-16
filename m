@@ -1,53 +1,47 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.ibis-framework: un-disable working tests
-Date: Sun, 16 Jun 2024 08:40:25 +0000
-Message-ID: <320203.patch.013613c3d340@nixpkgs.nixlore.dev>
-In-Reply-To: <320203@nixpkgs.nixlore.dev>
-References: <320203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cimg: fix hash
+Date: Sun, 16 Jun 2024 08:48:06 +0000
+Message-ID: <320204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320203/commits/013613c3d3407fd72ce49e66a5aabff945586a05
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320204
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ibis-framework/default.nix   | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-index 390901fc6603..abaabb11f1bb 100644
---- a/pkgs/development/python-modules/ibis-framework/default.nix
-+++ b/pkgs/development/python-modules/ibis-framework/default.nix
-@@ -134,29 +134,14 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # breakage from sqlalchemy2 truediv changes
--    "test_tpc_h17"
-     # tries to download duckdb extensions
-     "test_attach_sqlite"
-     "test_connect_extensions"
-     "test_load_extension"
-     "test_read_sqlite"
-     "test_register_sqlite"
--    # duckdb does not respect sample_size=2 (reads 3 lines of csv).
--    "test_csv_reregister_schema"
--    # duckdb fails with:
--    # "This function can not be called with an active transaction!, commit or abort the existing one first"
--    "test_vectorized_udf"
-+    # requires network connection
-     "test_s3_403_fallback"
--    "test_map_merge_udf"
--    "test_udf"
--    "test_map_udf"
--    # DataFusion error
--    "datafusion"
--    # pluggy.PluggyTeardownRaisedWarning
--    "test_repr_png_is_not_none_in_not_interactive"
--    "test_interval_arithmetic"
--
-     # requires pytest 8.2+
-     "test_roundtrip_delta"
-   ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320204
+base-commit: ee82ceaba6b1229e9d99970a40f34338bf8967de

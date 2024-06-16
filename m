@@ -1,24 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 125.0.2535.85 -> 125.0.2535.92
-Date: Sun, 16 Jun 2024 21:05:31 +0000
-Message-ID: <319588.c2171883141@nixpkgs.nixlore.dev>
-In-Reply-To: <319588@nixpkgs.nixlore.dev>
-References: <319588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
+Date: Sun, 16 Jun 2024 21:08:41 +0000
+Message-ID: <319818.rc1641980432@nixpkgs.nixlore.dev>
+In-Reply-To: <319818.patch.f7d0c482a2e2@nixpkgs.nixlore.dev>
+References: <319818@nixpkgs.nixlore.dev> <319818.patch.f7d0c482a2e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319588#issuecomment-2171883141
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#discussion_r1641980432
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  version = "3.7.0";
+> +
+> +  nodejs = nodejs_18;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "CleverCloud";
+> +    repo = "clever-tools";
+> +    rev = "${version}";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-319588-to-release-24.05 origin/release-24.05
-cd .worktree/backport-319588-to-release-24.05
-git switch --create backport-319588-to-release-24.05
-git cherry-pick -x 842120afdd2240ca7f012dddb75d38f629782136
+Contributing guide advises against this
+```suggestion
+    rev = version;
 ```

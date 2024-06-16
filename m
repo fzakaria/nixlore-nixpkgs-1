@@ -1,15 +1,17 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve: propagate desktop file & set `mainProgram` for studio version
-Date: Sat, 15 Jun 2024 20:27:02 +0000
-Message-ID: <309514.closed.1718483222@nixpkgs.nixlore.dev>
-In-Reply-To: <309514@nixpkgs.nixlore.dev>
-References: <309514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dtv-scan-tables: update and migrate to by-name and finalAttrs
+Date: Sun, 16 Jun 2024 14:53:59 +0000
+Message-ID: <309331.c2171697885@nixpkgs.nixlore.dev>
+In-Reply-To: <309331@nixpkgs.nixlore.dev>
+References: <309331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309514
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309331#issuecomment-2171697885
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4101

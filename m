@@ -1,45 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python313Packages.sphinx: fix tests
-Date: Sun, 16 Jun 2024 00:45:30 +0000
-Message-ID: <320163.patch.1f944ceaf583@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.freezegun: 1.4.0 -> 1.5.1
+Date: Sun, 16 Jun 2024 00:45:31 +0000
+Message-ID: <320163.patch.4aab2f4d6c30@nixpkgs.nixlore.dev>
 In-Reply-To: <320163@nixpkgs.nixlore.dev>
 References: <320163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320163/commits/1f944ceaf583e95d1e53a6004adb312d7e037f63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320163/commits/4aab2f4d6c30291ee13f2b27b5fcdc5f1d5c777d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/spulec/freezegun/blob/1.5.1/CHANGELOG
 ---
- pkgs/development/python-modules/sphinx/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../development/python-modules/freezegun/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index d00f5b191f09..16e2a81e5043 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -4,6 +4,7 @@
-   pythonAtLeast,
+diff --git a/pkgs/development/python-modules/freezegun/default.nix b/pkgs/development/python-modules/freezegun/default.nix
+index ab170e3ee916..cc15733d053b 100644
+--- a/pkgs/development/python-modules/freezegun/default.nix
++++ b/pkgs/development/python-modules/freezegun/default.nix
+@@ -4,20 +4,21 @@
+   fetchPypi,
+   pytestCheckHook,
+   python-dateutil,
++  pythonAtLeast,
    pythonOlder,
-   fetchFromGitHub,
-+  fetchpatch2,
-   isPyPy,
+   setuptools,
+ }:
  
-   # build-system
-@@ -57,6 +58,14 @@ buildPythonPackage rec {
-     hash = "sha256-XGGRWEvd1SbQsK8W5yxDzBd5hlvXcDzr8t5Qa6skH/M=";
+ buildPythonPackage rec {
+   pname = "freezegun";
+-  version = "1.4.0";
++  version = "1.5.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-EJObC6D/Wtrs87BqXC9zBx2WeOUHxertsjx2HVasd0s=";
++    hash = "sha256-sp3t/NptXo4IPOcbK1QnU61Iz+xEA3s/x5cC4pgKiek=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "python-3.13-compat.patch";
-+      url = "https://github.com/sphinx-doc/sphinx/commit/3496de62b743942115acb486cf35dfcc102586c3.patch";
-+      hash = "sha256-5VBPOQeGyj3a8VBq4hc9S/eKaeVZeGCTNislwgsauZo=";
-+    })
+   nativeBuildInputs = [ setuptools ];
+@@ -26,6 +27,13 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.13") [
++    # https://github.com/spulec/freezegun/issues/547
++    "test_method_decorator_works_on_unittest_kwarg_frozen_time"
++    "test_method_decorator_works_on_unittest_kwarg_frozen_time_with_func"
++    "test_method_decorator_works_on_unittest_kwarg_hello"
 +  ];
 +
-   build-system = [ flit-core ];
+   pythonImportsCheck = [ "freezegun" ];
  
-   dependencies =
+   meta = with lib; {

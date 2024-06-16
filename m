@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] android-studio-full: init
-Date: Sun, 16 Jun 2024 06:59:20 +0000
-Message-ID: <320193.closed.1718521160@nixpkgs.nixlore.dev>
-In-Reply-To: <320193@nixpkgs.nixlore.dev>
-References: <320193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio-full: fix changelog ordering
+Date: Sun, 16 Jun 2024 07:00:54 +0000
+Message-ID: <320194.r2121132696@nixpkgs.nixlore.dev>
+In-Reply-To: <320194@nixpkgs.nixlore.dev>
+References: <320194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320193
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320194#pullrequestreview-2121132696
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

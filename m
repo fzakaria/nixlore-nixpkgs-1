@@ -1,16 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
-Date: Sun, 16 Jun 2024 18:27:02 +0000
-Message-ID: <319131.c2171800089@nixpkgs.nixlore.dev>
-In-Reply-To: <319131@nixpkgs.nixlore.dev>
-References: <319131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2023-05-28 -> 0-unstable-2024-06-12
+Date: Sun, 16 Jun 2024 20:18:17 +0000
+Message-ID: <319517.c2171864967@nixpkgs.nixlore.dev>
+In-Reply-To: <319517@nixpkgs.nixlore.dev>
+References: <319517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#issuecomment-2171800089
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319517#issuecomment-2171864967
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the automatic backport failed, I am currently out of the city so I can not attend it.
-Would be nice if anyone is kind enough to cherry-pick and backport these changes!
+https://github.com/NixOS/nixpkgs/pull/320352

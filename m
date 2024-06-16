@@ -1,19 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lix: various improvements to the packaging for release automation
-Date: Sat, 15 Jun 2024 23:41:07 +0000
-Message-ID: <318577.r2121046472@nixpkgs.nixlore.dev>
-In-Reply-To: <318577@nixpkgs.nixlore.dev>
-References: <318577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batmon: init at 0.0.1
+Date: Sun, 16 Jun 2024 02:09:42 +0000
+Message-ID: <318868.merged.1718503782@nixpkgs.nixlore.dev>
+In-Reply-To: <318868@nixpkgs.nixlore.dev>
+References: <318868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318577#pullrequestreview-2121046472
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318868
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+Merged into master as 583cff70e6e597b0cc023f2b2c973534a2b6e36e.

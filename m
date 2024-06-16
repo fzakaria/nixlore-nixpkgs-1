@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys: 0.38 -> 0.40
-Date: Sun, 16 Jun 2024 11:05:04 +0000
-Message-ID: <297531.c2171436368@nixpkgs.nixlore.dev>
-In-Reply-To: <297531@nixpkgs.nixlore.dev>
-References: <297531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: Fix compiler-rt missing sanitizers when using useLLVM
+Date: Sun, 16 Jun 2024 13:06:30 +0000
+Message-ID: <297144.c2171581433@nixpkgs.nixlore.dev>
+In-Reply-To: <297144@nixpkgs.nixlore.dev>
+References: <297144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297531#issuecomment-2171436368
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297144#issuecomment-2171581433
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can merge when this is ready. The new amaranth bump i have in the works requires at least yosys version 0.40
+I like the fix and general approach. I note that nixpkgs LLVM has changed a fair amount, so this will need reimplementing. Thankfully, you should only need to implement it once for all LLVM versions, since they were made to share 'common' nixpkgs sources.

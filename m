@@ -1,50 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python313Packages.cffi: fix build
-Date: Sun, 16 Jun 2024 00:45:28 +0000
-Message-ID: <320163.patch.dc9640a12e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.zope-interface: 5.5.2 -> 6.4.post2
+Date: Sun, 16 Jun 2024 00:45:29 +0000
+Message-ID: <320163.patch.795106302637@nixpkgs.nixlore.dev>
 In-Reply-To: <320163@nixpkgs.nixlore.dev>
 References: <320163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320163/commits/dc9640a12e0c9de3cc4130cd197af38b12cfc4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320163/commits/79510630263700ce787e50e1484176e781918c7c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/zopefoundation/zope.interface/blob/6.4.post2/CHANGES.rst
 ---
- pkgs/development/python-modules/cffi/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../python-modules/zope-interface/default.nix       | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-index 7d03ab82c7bc..ba0e67c9bc7c 100644
---- a/pkgs/development/python-modules/cffi/default.nix
-+++ b/pkgs/development/python-modules/cffi/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/development/python-modules/zope-interface/default.nix b/pkgs/development/python-modules/zope-interface/default.nix
+index 3cc208094d26..c94e4a0366c5 100644
+--- a/pkgs/development/python-modules/zope-interface/default.nix
++++ b/pkgs/development/python-modules/zope-interface/default.nix
+@@ -2,25 +2,30 @@
+   lib,
    buildPythonPackage,
-   isPyPy,
    fetchPypi,
-+  fetchpatch2,
-   setuptools,
-   pytestCheckHook,
-   libffi,
-@@ -38,6 +39,19 @@ else
-         # deemed safe to trust in cffi.
-         #
-         ./darwin-use-libffi-closures.diff
++  setuptools,
+   zope-event,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "zope.interface";
+-  version = "5.5.2";
++  version = "6.4.post2";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-v+4fP/YhQ4GUmeNI9bin86oCWfmspeDdrnOR0Fnc5nE=";
++    hash = "sha256-HCB+b239V0mib1pf2WZgLWuCTsANLfhKfpqSTokzZU4=";
+   };
+ 
+-  propagatedBuildInputs = [ zope-event ];
++  build-system = [ setuptools ];
 +
-+        (fetchpatch2 {
-+          # https://github.com/python-cffi/cffi/pull/34
-+          name = "python-3.13-compat-1.patch";
-+          url = "https://github.com/python-cffi/cffi/commit/49127c6929bfc7186fbfd3819dd5e058ad888de4.patch";
-+          hash = "sha256-RbspsjwDf4uwJxMqG0JZGvipd7/JqXJ2uVB7PO4Qcms=";
-+        })
-+        (fetchpatch2 {
-+          # https://github.com/python-cffi/cffi/pull/24
-+          name = "python-3.13-compat-2.patch";
-+          url = "https://github.com/python-cffi/cffi/commit/14723b0bbd127790c450945099db31018d80fa83.patch";
-+          hash = "sha256-H5rFgRRTr27l5S6REo8+7dmPDQW7WXhP4f4DGZjdi+s=";
-+        })
-       ]
-       ++ lib.optionals (stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc) "13") [
-         # -Wnull-pointer-subtraction is enabled with -Wextra. Suppress it to allow the following tests
++  dependencies = [ zope-event ];
+ 
+   doCheck = false; # Circular deps.
+ 
+   meta = with lib; {
++    changelog = "https://github.com/zopefoundation/zope.interface/blob/${version}/CHANGES.rst";
+     description = "Zope.Interface";
+-    homepage = "https://zope.org/Products/ZopeInterface";
++    homepage = "https://github.com/zopefoundation/zope.interface";
+     license = licenses.zpl20;
+     maintainers = [ maintainers.goibhniu ];
+   };

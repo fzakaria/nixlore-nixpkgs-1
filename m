@@ -1,50 +1,62 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] webtorrent_desktop: update and use latest electron
-Date: Sun, 16 Jun 2024 15:31:33 +0000
-Message-ID: <320293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] webtorrent_desktop: update and use latest electron
+Date: Sun, 16 Jun 2024 15:31:34 +0000
+Message-ID: <320293.patch.307e7bac45f8@nixpkgs.nixlore.dev>
+In-Reply-To: <320293@nixpkgs.nixlore.dev>
+References: <320293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320293/commits/307e7bac45f8b907b9884676c20cd5157ded6518
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After https://github.com/NixOS/nixpkgs/pull/319252, we need to use a more recent electron
-After https://github.com/webtorrent/webtorrent-desktop/pull/2388, we can drop the patch for electron >=27
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/webtorrent_desktop/default.nix             | 12 +++---------
+ pkgs/top-level/all-packages.nix                      |  4 +---
+ 2 files changed, 4 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320293
-base-commit: 6fb82de34caa8f1352f684e0ab025c898082d6b5
+diff --git a/pkgs/applications/video/webtorrent_desktop/default.nix b/pkgs/applications/video/webtorrent_desktop/default.nix
+index 60ef7c57cdc8..a21ddce13873 100644
+--- a/pkgs/applications/video/webtorrent_desktop/default.nix
++++ b/pkgs/applications/video/webtorrent_desktop/default.nix
+@@ -2,20 +2,14 @@
+ 
+ buildNpmPackage {
+   pname = "webtorrent-desktop";
+-  version = "0.25-pre-1eb612";
++  version = "0.25-pre-ac7f16";
+   src = fetchFromGitHub {
+     owner = "webtorrent";
+     repo = "webtorrent-desktop";
+-    rev = "1eb61201d6360698a2cc4ea72bf0fa7ee78b457c";
+-    sha256 = "sha256-DBEFOamncyidMXypvKNnUmDIPUq1LzYjDgox7fa4+Gg=";
++    rev = "ac7f16e71c96c5ad670bfcb8728df5af78ae21a1";
++    sha256 = "";
+   };
+   patches = [
+-    # electron 27 fix
+-    (fetchpatch {
+-      name = "2388.patch"; # https://github.com/webtorrent/webtorrent-desktop/pull/2388
+-      url = "https://github.com/webtorrent/webtorrent-desktop/compare/ebaf9cf8487dbd9e14a9a0c5adc3eab23b199e58...0c3e55d1f091bf66a342e2732550ebeccc2e4169.patch";
+-      hash = "sha256-gam5oAZtsaiCNFwecA5ff0nhraySLx3SOHlb/js+cPM=";
+-    })
+     # startup fix
+     (fetchpatch {
+       name = "2389.patch"; # https://github.com/webtorrent/webtorrent-desktop/pull/2389
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e10722915f3a..7d913476af0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35223,9 +35223,7 @@ with pkgs;
+ 
+   webssh = with python3Packages; toPythonApplication webssh;
+ 
+-  webtorrent_desktop = callPackage ../applications/video/webtorrent_desktop {
+-    electron = electron_27;
+-  };
++  webtorrent_desktop = callPackage ../applications/video/webtorrent_desktop { };
+ 
+   wrapWeechat = callPackage ../applications/networking/irc/weechat/wrapper.nix { };
+ 

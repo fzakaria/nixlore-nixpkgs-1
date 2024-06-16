@@ -1,35 +1,34 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver-bin: add darwin support
-Date: Sun, 16 Jun 2024 10:55:31 +0000
-Message-ID: <320205.r2121325004@nixpkgs.nixlore.dev>
-In-Reply-To: <320205@nixpkgs.nixlore.dev>
-References: <320205@nixpkgs.nixlore.dev>
+Subject: Package request: vikunja-desktop
+Date: Sun, 16 Jun 2024 10:55:38 +0000
+Message-ID: <320227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320205#pullrequestreview-2121325004
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320227
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
 
-Thanks for your first contribution, it is much appreciated! Linux build is still good, but unfortunately I can't test it on darwin. Feel free to [add yourself as a maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer) if you want to.
+[`vikunja`] is a self-hostable todo-app. [Currently its server package is only packaged for nix](https://search.nixos.org/packages?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=vikunja) but it also provides a [desktop app](https://vikunja.io/download/#desktop-apps). Would be cool if it would be in `nixpkgs` as well.
 
-The code looks correct to me, but I think it would be cleaner if we had only 1 big `mkDerivation` call and used `lib.optional` to conditionally include darwin/linux specific things. Some examples of this refactor:
+**Metadata**
 
-```nix
-  sourceRoot = lib.optional stdenv.isDarwin "dbeaver.app";
+* homepage URL: `https://vikunja.io/`
+* source URL: `https://dl.vikunja.io/desktop`
+* license: `AGPLv3`
+* platforms: `unix`
 
-  nativeBuildInputs = [
-    makeWrapper
-  ] ++ lib.optionals (!stdenvNoCC.isDarwin) [
-    gnused
-    wrapGAppsHook3
-    autoPatchelfHook
-  ] ++ lib.optionals stdenvNoCC.isDarwin [
-    undmg
-  ];
-```
+---
 
-Also while you're at it, could you format the code with `nixfmt-rfc-style`?
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[`vikunja`]: https://vikunja.io/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320227

@@ -1,39 +1,49 @@
-From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcloud: 1.14.5 -> 1.14.6
-Date: Sun, 16 Jun 2024 12:29:03 +0000
-Message-ID: <320242.patch.27e96ecbef45@nixpkgs.nixlore.dev>
-In-Reply-To: <320242@nixpkgs.nixlore.dev>
-References: <320242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poutine: init at 0.11.0
+Date: Sun, 16 Jun 2024 12:30:24 +0000
+Message-ID: <320243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320242/commits/27e96ecbef451500f3b5710c817c2906ddd126d2
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320243
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pcloud/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
-index d5db07a819ac..08cdc3498811 100644
---- a/pkgs/applications/networking/pcloud/default.nix
-+++ b/pkgs/applications/networking/pcloud/default.nix
-@@ -38,13 +38,13 @@
- 
- let
-   pname = "pcloud";
--  version = "1.14.5";
--  code = "XZ0AMJ0ZdrENNeVMNI4Tz3lO1nxr577ryOMV";
-+  version = "1.14.6";
-+  code = "XZQDbs0Z4ET1VL0SIUuzr5ewR9LYuf6ssLRk";
- 
-   # Archive link's codes: https://www.pcloud.com/release-notes/linux.html
-   src = fetchzip {
-     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=pcloud-${version}.zip";
--    hash = "sha256-a577iWPrke3EizG03m0+hjSoPzA4wDai/QMX2Zl7MF0=";
-+    hash = "sha256-3HUVIDxeq7svzeWyZrxlE4TjZ8lOwT8bYgyRFRzGnmU=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Packages [poutine](https://github.com/boostsecurityio/poutine).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320243
+base-commit: 3b97a2e9ba4dd6abb8dc624941220a40d12ebe64

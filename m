@@ -1,34 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] linux_5_10: 5.10.218 -> 5.10.219
+Subject: [PATCH 5/5] hello: use also versionCheckHook
 Date: Sun, 16 Jun 2024 14:22:15 +0000
-Message-ID: <320265.patch.a9014df04b81@nixpkgs.nixlore.dev>
-In-Reply-To: <320265@nixpkgs.nixlore.dev>
-References: <320265@nixpkgs.nixlore.dev>
+Message-ID: <320266.patch.42a85f473529@nixpkgs.nixlore.dev>
+In-Reply-To: <320266@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320265/commits/a9014df04b819d4a183438f0f49368ddf963320f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266/commits/42a85f473529f2fd7bd6af41b1272c7b0feacbd9
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ced403edce236ba6678de8ec6d48c7da351995c8)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/he/hello/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 85dc28981f77..1c9c80a8a0b2 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -16,8 +16,8 @@
-         "hash": "sha256:0k277hz6nq62v0xfc1n2hc69cyvmnxpl0qcbszinajywh23gfafn"
-     },
-     "5.10": {
--        "version": "5.10.218",
--        "hash": "sha256:1mmj5hwm5i16gc1y4nzr1cs882vi6vrihrincdcivv63x11v4dlw"
-+        "version": "5.10.219",
-+        "hash": "sha256:0c6dhi6w8likvyyzw7wj2fqhz8nhv760kkic8bk66r1prhakzdwk"
-     },
-     "5.4": {
-         "version": "5.4.277",
+diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
+index ca585ce03bed..7b8db4c7c3c2 100644
+--- a/pkgs/by-name/he/hello/package.nix
++++ b/pkgs/by-name/he/hello/package.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
+ , nixos
+ , testers
++, versionCheckHook
+ , hello
+ }:
+ 
+@@ -19,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
+ 
+   # Give hello some install checks for testing purpose.
+   postInstallCheck = ''

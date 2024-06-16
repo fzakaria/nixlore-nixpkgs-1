@@ -1,15 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: 3.4.4 -> 3.4.5
-Date: Sun, 16 Jun 2024 20:32:33 +0000
-Message-ID: <319797.merged.1718569953@nixpkgs.nixlore.dev>
-In-Reply-To: <319797@nixpkgs.nixlore.dev>
-References: <319797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.dgl: init at 1.1.3
+Date: Sun, 16 Jun 2024 20:33:01 +0000
+Message-ID: <319786.rc1641974764@nixpkgs.nixlore.dev>
+In-Reply-To: <319786.patch.dc015d675fec@nixpkgs.nixlore.dev>
+References: <319786@nixpkgs.nixlore.dev> <319786.patch.dc015d675fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319786#discussion_r1641974764
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5561080ce08058d3a06e7420cc6d8b1e52858b9c.
+> diff --git a/pkgs/development/python-modules/dgl/default.nix b/pkgs/development/python-modules/dgl/default.nix
+> @@ -0,0 +1,261 @@
+> +{ buildPythonPackage
+
+Please reformat this new file with `nixfmt-rfc-style`.

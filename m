@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "caffineehacker" <caffineehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lrcget: init at 0.4.0
-Date: Sat, 15 Jun 2024 23:39:07 +0000
-Message-ID: <318068.r2121046199@nixpkgs.nixlore.dev>
-In-Reply-To: <318068@nixpkgs.nixlore.dev>
-References: <318068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: backup all rsa_keys
+Date: Sun, 16 Jun 2024 03:52:33 +0000
+Message-ID: <318347.c2171034281@nixpkgs.nixlore.dev>
+In-Reply-To: <318347@nixpkgs.nixlore.dev>
+References: <318347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#pullrequestreview-2121046199
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318347#issuecomment-2171034281
+X-GitHub-Login: caffineehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can you rebase to draw in the above PR and adjust the test accordingly? That would be awesome
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Done. I've done some further refinements which should reduce unnecessary errors. I'm on the fence as to whether not having the script return code 0 if the data directory doesn't exist is the right thing or not. It doesn't fail the tests to not have it, but it does show up in red during testing and in the journald logs.

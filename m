@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] janet: 1.34.0 -> 1.35.2
-Date: Sun, 16 Jun 2024 12:19:10 +0000
-Message-ID: <320241.patch.bd24d332d11e@nixpkgs.nixlore.dev>
-In-Reply-To: <320241@nixpkgs.nixlore.dev>
-References: <320241@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-pgrx
+Date: Sun, 16 Jun 2024 12:22:52 +0000
+Message-ID: <320131.c2171498972@nixpkgs.nixlore.dev>
+In-Reply-To: <320131@nixpkgs.nixlore.dev>
+References: <320131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320241/commits/bd24d332d11e1a6374d3d332a70a72a5ae78479b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320131#issuecomment-2171498972
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/janet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This seems to have been caused by an upgrade of rustc to 1.78 (from 1.77.2). I'll see if it can be patched in pgvecto.rs (or pgrx if that's the case).
 
-diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-index 1c6cbb96a490..34388c8c033b 100644
---- a/pkgs/development/interpreters/janet/default.nix
-+++ b/pkgs/development/interpreters/janet/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "janet";
--  version = "1.34.0";
-+  version = "1.35.2";
- 
-   src = fetchFromGitHub {
-     owner = "janet-lang";
-     repo = "janet";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-DxUEFW9NzAyaE/6vNEFfddIaxsi7qovousxZ28Hveb4=";
-+    hash = "sha256-iqexxlBFM4ffxDsOdKMRJs/ufhKV0jvzqgZ3tH9S/k0=";
-   };
- 
-   postPatch = ''
+```
+nixpkgs on nixos-24.05
+❯ nix repl
+Welcome to Nix 2.18.2. Type :? for help.
+
+nix-repl> :l .
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+Added 21484 variables.
+
+nix-repl> pkgs.rustPlatform.rust.rustc.version
+"1.77.2"
+
+nix-repl> pkgs.rustc.version
+"1.77.2"
+```
+
+```
+nixpkgs on nixos-unstable
+❯ nix repl
+Welcome to Nix 2.18.2. Type :? for help.
+
+nix-repl> :l .
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+Added 21680 variables.
+
+nix-repl> pkgs.rustPlatform.rust.rustc.version
+"1.78.0"
+
+nix-repl> pkgs.rustc.version
+"1.78.0"
+```

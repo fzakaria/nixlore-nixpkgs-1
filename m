@@ -1,45 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python313Packages.jinja2: disable failing tests
-Date: Sun, 16 Jun 2024 00:45:32 +0000
-Message-ID: <320163.patch.7b11c3513fa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] defusedxml: 0.7.1 -> 0.8.0rc2
+Date: Sun, 16 Jun 2024 00:45:33 +0000
+Message-ID: <320163.patch.259f830fc410@nixpkgs.nixlore.dev>
 In-Reply-To: <320163@nixpkgs.nixlore.dev>
 References: <320163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320163/commits/7b11c3513fa71aae8d8b35fe3b91e54c7ba366c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320163/commits/259f830fc41007e3722adc795116ffc90e3ada3e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tiran/defusedxml/blob/v0.8.0rc2/CHANGES.txt
 ---
- pkgs/development/python-modules/jinja2/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../python-modules/defusedxml/default.nix     | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
-index ba8f7048c5b6..da220641dbe2 100644
---- a/pkgs/development/python-modules/jinja2/default.nix
-+++ b/pkgs/development/python-modules/jinja2/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/defusedxml/default.nix b/pkgs/development/python-modules/defusedxml/default.nix
+index ee23d66e59d7..ce997d1fcb82 100644
+--- a/pkgs/development/python-modules/defusedxml/default.nix
++++ b/pkgs/development/python-modules/defusedxml/default.nix
+@@ -1,27 +1,38 @@
+ {
    lib,
-   stdenv,
-   python,
-+  pythonAtLeast,
    buildPythonPackage,
-   pythonOlder,
-   fetchPypi,
-@@ -44,6 +45,14 @@ buildPythonPackage rec {
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
++  lxml,
+   python,
+ }:
  
-   nativeCheckInputs = [ pytestCheckHook ] ++ passthru.optional-dependencies.i18n;
+ buildPythonPackage rec {
+   pname = "defusedxml";
+-  version = "0.7.1";
+-  format = "setuptools";
++  version = "0.8.0rc2";
++  pyproject = true;
  
-+  disabledTests = lib.optionals (pythonAtLeast "3.13") [
-+    # https://github.com/pallets/jinja/issues/1900
-+    "test_custom_async_iteratable_filter"
-+    "test_first"
-+    "test_loop_errors"
-+    "test_package_zip_list"
-+  ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69";
++  src = fetchFromGitHub {
++    owner = "tiran";
++    repo = "defusedxml";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-X88A5V9uXP3wJQ+olK6pZJT66LP2uCXLK8goa5bPARA=";
+   };
+ 
++  build-system = [ setuptools ] ;
 +
-   passthru.doc = stdenv.mkDerivation {
-     # Forge look and feel of multi-output derivation as best as we can.
-     #
++  nativeCheckInputs = [ lxml ];
++
+   checkPhase = ''
++    runHook preCheck
+     ${python.interpreter} tests.py
++    runHook postCheck
+   '';
+ 
+   pythonImportsCheck = [ "defusedxml" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/tiran/defusedxml/blob/v${version}/CHANGES.txt";
+     description = "Python module to defuse XML issues";
+     homepage = "https://github.com/tiran/defusedxml";
+     license = licenses.psfl;

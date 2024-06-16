@@ -1,41 +1,63 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages_latest.rust-out-of-tree-module: 0-unstable-2023-08-29 -> 0-unstable-2024-05-06
-Date: Sun, 16 Jun 2024 13:20:21 +0000
-Message-ID: <320249.patch.3c82ea5c397b@nixpkgs.nixlore.dev>
-In-Reply-To: <320249@nixpkgs.nixlore.dev>
-References: <320249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.78.0 -> 1.79.0
+Date: Sun, 16 Jun 2024 13:25:25 +0000
+Message-ID: <320250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320249/commits/3c82ea5c397bcc4c1c1cd49d89c4214825b532a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320250
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated for breaking changes in Linux 6.10.
----
- pkgs/os-specific/linux/rust-out-of-tree-module/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-index bfe59c0e6fe8..ba0bd561d597 100644
---- a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-+++ b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-@@ -1,14 +1,14 @@
- { lib, fetchFromGitHub, kernel, unstableGitUpdater }:
- kernel.stdenv.mkDerivation {
-   pname = "rust-out-of-tree-module";
--  version = "0-unstable-2023-08-29";
-+  version = "0-unstable-2024-05-06";
- 
-   src = fetchFromGitHub {
-     owner = "Rust-for-linux";
-     repo = "rust-out-of-tree-module";
- 
--    rev = "7addf9dafba795524f6179a557f7272ecbe1b165";
--    hash = "sha256-Bj7WonZ499W/FajbxjM7yBkU9iTxTW7CrRbCSzWbsSc=";
-+    rev = "9872947486bb8f60b0d11db15d546a3d06156ec5";
-+    hash = "sha256-TzCySY7uQac98dU+Nu5dC4Usm7oG0iIdZZmZgAOpni4=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+For the first time, it seems that no new kernel patch is required!
+
+Built:
+- [x] firefox on aarch64-linux
+- [x] firefox on x86_64-linux
+- [x] thunderbird on aarch64-linux
+- [x] thunderbird on x86_64-linux
+- [x] watchman on aarch64-linux
+- [x] watchman on x86_64-linux
+- [x] fd on aarch64-darwin
+- [x] fd on aarch64-linux
+- [x] fd on x86_64-darwin
+- [x] fd on x86_64-linux
+
+**Help needed testing fd on Darwin!**
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320250
+base-commit: cde3f1cadacfe853b1afe6429300d16b15aa367b

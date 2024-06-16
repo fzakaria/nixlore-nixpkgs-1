@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.7.7 -> 0.7.8
+Subject: Re: [PATCH 0/2] git: 2.45.1 -> 2.45.2
 Date: Sun, 16 Jun 2024 20:23:32 +0000
-Message-ID: <319635.c2171866345@nixpkgs.nixlore.dev>
-In-Reply-To: <319635@nixpkgs.nixlore.dev>
-References: <319635@nixpkgs.nixlore.dev>
+Message-ID: <319806.r2121575509@nixpkgs.nixlore.dev>
+In-Reply-To: <319806@nixpkgs.nixlore.dev>
+References: <319806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319635#issuecomment-2171866345
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319806#pullrequestreview-2121575509
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-319635-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-319635-to-staging-24.05
-git switch --create backport-319635-to-staging-24.05
-git cherry-pick -x 28a49fea7eb0643139d964f7b57153297a3da44b
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,17 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert (parts of) "Treewide cleanup meta description"
-Date: Sun, 16 Jun 2024 15:35:21 +0000
-Message-ID: <320283.c2171745680@nixpkgs.nixlore.dev>
-In-Reply-To: <320283@nixpkgs.nixlore.dev>
-References: <320283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/hardware/undervolt: Fix several issues
+Date: Sun, 16 Jun 2024 15:36:12 +0000
+Message-ID: <320288.rc1641906880@nixpkgs.nixlore.dev>
+In-Reply-To: <320288.rc1641904191@nixpkgs.nixlore.dev>
+References: <320288@nixpkgs.nixlore.dev> <320288.rc1641904191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320283#issuecomment-2171745680
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320288#discussion_r1641906880
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In any case, the only thing sillier than adding this rule is reverting it IMO
+> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+> @@ -165,7 +177,7 @@ in
+>  
+>      environment.systemPackages = [ cfg.package ];
+>  
+> -    systemd.services.undervolt = {
+> +    systemd.services.undervolt = mkIf hasCliArgs {
 
-It doesn't seem to matter whether it's grammatically correct or not, but I'm curious, does this mean we're on a good start for more of these modifications that don't need to be discussed? Have we given voice to those who want to speak?
+eh fair enough, I still feel it's redundant to list out every single flag though. Maybe exclude the flags that don't allow the service to start?

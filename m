@@ -1,52 +1,31 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylibjpeg-libjpeg: 2.02 -> 2.1.0
-Date: Sun, 16 Jun 2024 03:38:02 +0000
-Message-ID: <320181.patch.d1378ed481f6@nixpkgs.nixlore.dev>
-In-Reply-To: <320181@nixpkgs.nixlore.dev>
-References: <320181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] homebox: init at 0.13.0; nixos/homebox: init
+Date: Sun, 16 Jun 2024 03:38:14 +0000
+Message-ID: <320060.rc1641603061@nixpkgs.nixlore.dev>
+In-Reply-To: <320060.patch.4be8e799dba7@nixpkgs.nixlore.dev>
+References: <320060@nixpkgs.nixlore.dev> <320060.patch.4be8e799dba7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320181/commits/d1378ed481f6a075c0493ad9fd68ea3f16b8d57a
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320060#discussion_r1641603061
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pylibjpeg-libjpeg/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +    preBuild = ''
+> +      ldflags+=" -X main.commit=$(cat COMMIT)"
+> +      ldflags+=" -X main.date=$(cat SOURCE_DATE)"
+> +      mkdir -p ./app/api/static/public
+> +      cp -r ${frontend}/* ./app/api/static/public
+> +    '';
+> +
+> +    meta = with lib; {
 
-diff --git a/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
-index c9e1647f823c..892e24c62122 100644
---- a/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
-+++ b/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pylibjpeg-libjpeg";
--  version = "2.02";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,17 +21,17 @@ buildPythonPackage rec {
-     owner = "pydicom";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mGwku19Xe605fF3UU59712rYp+s/pP79lBRl79fhhTI=";
-+    hash = "sha256-iU40QdAY5931YM3h3P+WCbiBfX88iVi2QdUvZLptsFs=";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cython
-     poetry-core
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [ numpy ];
-+  dependencies = [ numpy ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+```suggestion
+    meta = {
+```
+
+tracking issue: #292468

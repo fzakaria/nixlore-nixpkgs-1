@@ -1,23 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FIL-plugins: rename to fil-plugins
-Date: Sun, 16 Jun 2024 17:32:51 +0000
-Message-ID: <320275.r2121521158@nixpkgs.nixlore.dev>
-In-Reply-To: <320275@nixpkgs.nixlore.dev>
-References: <320275@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.curl-cffi on `aarch64-darwin`
+Date: Sun, 16 Jun 2024 17:33:33 +0000
+Message-ID: <320196.c2171781040@nixpkgs.nixlore.dev>
+In-Reply-To: <320196@nixpkgs.nixlore.dev>
+References: <320196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320275#pullrequestreview-2121521158
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320196#issuecomment-2171781040
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 320275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fil-plugins
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+The PR is ready for review. It fixes `curl-cffi` and `duckduckgo-search` (by introducing a missing dependency `reqwest-impersonate`).

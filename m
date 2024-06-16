@@ -1,65 +1,54 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.lz-n: init at 1.2.2-1
-Date: Sun, 16 Jun 2024 17:15:51 +0000
-Message-ID: <320322.patch.8655bf763636@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.lz-n: init at 2024-06-16
+Date: Sun, 16 Jun 2024 17:15:52 +0000
+Message-ID: <320322.patch.2f26fb27805b@nixpkgs.nixlore.dev>
 In-Reply-To: <320322@nixpkgs.nixlore.dev>
 References: <320322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320322/commits/8655bf76363689a03655b7f9198f78016571b95f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320322/commits/2f26fb27805b21afd52d1e13fea0c6298c3e26c9
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index b6cc254bd501..d4b6190f1925 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -100,6 +100,7 @@ luuid,,,,20120509-2,,
- luv,,,,1.44.2-1,,
- lush.nvim,,,https://luarocks.org/dev,,,teto
- lyaml,,,,,,lblasc
-+lz.n,,,,,,mrcjkb
- magick,,,,,5.1,donovanglover
- markdown,,,,,,
- mediator_lua,,,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 8aea13bf0cbd..72eae199dd01 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2388,6 +2388,29 @@ buildLuarocksPackage {
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c35a968394a5..7507faa4e81e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5915,6 +5915,18 @@ final: prev:
+     meta.homepage = "https://github.com/mkasa/lushtags/";
    };
- }) {};
  
-+lz-n = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder }:
-+buildLuarocksPackage {
-+  pname = "lz.n";
-+  version = "1.2.2-1";
-+  knownRockspec = (fetchurl {
-+    url    = "mirror://luarocks/lz.n-1.2.2-1.rockspec";
-+    sha256 = "1vbb5q3rfk0wfx4pdv3xcxnmflrrny5gm21d8h1wj32m6kbc6ddi";
-+  }).outPath;
-+  src = fetchzip {
-+    url    = "https://github.com/nvim-neorocks/lz.n/archive/v1.2.2.zip";
-+    sha256 = "0im71h313vxijdkx9q5506lrhk1rqxvraqh89l7h4nr8xziscpv9";
++  lz-n = buildNeovimPlugin {
++    pname = "lz.n";
++    version = "2024-06-16";
++    src = fetchFromGitHub {
++      owner = "nvim-neorocks";
++      repo = "lz.n";
++      rev = "ffd6633cbe2145177bd522fa340104fa44afbc1c";
++      sha256 = "sha256-aV+m4+8oWwIPTQhilXfHOUyYqQGl4NRnk7HvEQYMp0Y=";
++    };
++    meta.homepage = "https://github.com/nvim-neorocks/lz.n/";
 +  };
 +
-+  disabled = luaOlder "5.1";
-+
-+  meta = {
-+    homepage = "https://github.com/nvim-neorocks/lz.n";
-+    description = "🦥 A dead simple lazy-loading Lua library for Neovim plugins.";
-+    maintainers = with lib.maintainers; [ mrcjkb ];
-+    license.fullName = "GPL-2+";
-+  };
-+}) {};
-+
- magick = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl, lua }:
- buildLuarocksPackage {
-   pname = "magick";
+   magma-nvim-goose = buildVimPlugin {
+     pname = "magma-nvim-goose";
+     version = "2023-07-04";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 65f9937deec0..fa6a8ac6848f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -500,6 +500,7 @@ https://github.com/l3mon4d3/luasnip/,,
+ https://github.com/alvarosevilla95/luatab.nvim/,,
+ https://github.com/rktjmp/lush.nvim/,,
+ https://github.com/mkasa/lushtags/,,
++https://github.com/nvim-neorocks/lz.n/,,
+ https://github.com/WhiteBlackGoose/magma-nvim-goose/,HEAD,
+ https://github.com/winston0410/mark-radar.nvim/,HEAD,
+ https://github.com/iamcco/markdown-preview.nvim/,,

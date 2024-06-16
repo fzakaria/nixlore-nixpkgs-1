@@ -1,20 +1,17 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: add commandLineArgs
-Date: Sun, 16 Jun 2024 14:10:57 +0000
-Message-ID: <319539.r2121456574@nixpkgs.nixlore.dev>
-In-Reply-To: <319539@nixpkgs.nixlore.dev>
-References: <319539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2
+Date: Sun, 16 Jun 2024 14:28:05 +0000
+Message-ID: <319131.rc1641883157@nixpkgs.nixlore.dev>
+In-Reply-To: <319131.rc1641046189@nixpkgs.nixlore.dev>
+References: <319131@nixpkgs.nixlore.dev> <319131.rc1641046189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319539#pullrequestreview-2121456574
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319131#discussion_r1641883157
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
 
-other applications [seem to be doing this as well](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20commandLineArgs&type=code), therefore i don't see any issues with adding this.
-i'm unsure how useful this will be but i might be missing something here; i'd love to hear somebody else's opinion on it
-
-Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
+I'm fine with leaving it as is then.

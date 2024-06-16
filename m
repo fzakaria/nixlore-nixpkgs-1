@@ -1,26 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: document meta.maintainers usage
-Date: Sun, 16 Jun 2024 18:17:11 +0000
-Message-ID: <320332.rc1641940495@nixpkgs.nixlore.dev>
-In-Reply-To: <320332.patch.04215568e227@nixpkgs.nixlore.dev>
-References: <320332@nixpkgs.nixlore.dev> <320332.patch.04215568e227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.5.1 -> 0.5.2
+Date: Sun, 16 Jun 2024 18:17:43 +0000
+Message-ID: <320209.merged.1718561863@nixpkgs.nixlore.dev>
+In-Reply-To: <320209@nixpkgs.nixlore.dev>
+References: <320209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320332#discussion_r1641940495
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320209
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
-> @@ -20,6 +20,11 @@
->    - `description` should mention it is a Visual Studio Code extension.
->    - `downloadPage` is the VSCode marketplace URL.
->    - `homepage` is the source-code URL.
-> +  - `maintainers`:
-> +    - optionally consider adding yourself as maintainer to be notified of updates, breakages and help with upkeep.
-> +    - recommended format is a `non-nested with`, such as: `with lib.maintainers; [ your-username ];`.
-> +    - use a discrete git commit for adding yourself as a maintainer, such that, you can directly `git revert` the commit without altering the package.
-> +    - use as commit message title: `vscode-extensions.publisher.extension_name: add myusername as maintainer`)
-
-Should those two points also apply when init a new extension?
+Merged into master as 35a0b164ff74de86f323a98d88e3379c486b59d0.

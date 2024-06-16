@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kanielrkirby" <kanielrkirby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lazysql: init at 0.1.8
-Date: Sat, 15 Jun 2024 23:51:53 +0000
-Message-ID: <303238.rc1641580674@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 12:17:21 +0000
+Message-ID: <303238.rc1641825860@nixpkgs.nixlore.dev>
 In-Reply-To: <303238.rc1641511890@nixpkgs.nixlore.dev>
 References: <303238@nixpkgs.nixlore.dev> <303238.rc1641511890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303238#discussion_r1641580674
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303238#discussion_r1641825860
+X-GitHub-Login: kanielrkirby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    xorg.libX11
 
-That sounds good to me. I think we could just rely on ofborg building it for those architectures, assuming that they work, and rather fix it later if anyone complains.
+Mac architecture should be added now @h7x4

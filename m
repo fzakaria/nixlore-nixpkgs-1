@@ -1,33 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux_latest-libre: 19575 -> 19584
-Date: Sun, 16 Jun 2024 12:32:48 +0000
-Message-ID: <320245.patch.1be5b4e02ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <320245@nixpkgs.nixlore.dev>
-References: <320245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kvmtool: unstable-2023-07-12 -> 0-unstable-2024-04-09
+Date: Sun, 16 Jun 2024 12:34:38 +0000
+Message-ID: <320221.r2121400077@nixpkgs.nixlore.dev>
+In-Reply-To: <320221@nixpkgs.nixlore.dev>
+References: <320221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320245/commits/1be5b4e02ccc657ea02258d8b04ad876acbac4ff
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320221#pullrequestreview-2121400077
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 9a03c39ec569..b5be3ba7230a 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19575";
--    sha256 = "1f826x8a6nmqcjcplg5x4rcqkr3p886abxhyqir8a102ymnh7wkw";
-+    rev = "19584";
-+    sha256 = "1vhk4jnx8f98lkj2isrms2jm9c5qrpgayxbhawslqrprq1pmzlif";
-   }
- , ...
- }:
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

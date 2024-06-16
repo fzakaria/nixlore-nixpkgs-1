@@ -1,47 +1,113 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x265: 3.5 -> 3.6
-Date: Sun, 16 Jun 2024 09:48:53 +0000
-Message-ID: <320216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x265: 3.5 -> 3.6
+Date: Sun, 16 Jun 2024 09:48:54 +0000
+Message-ID: <320216.patch.381c7ccf76ad@nixpkgs.nixlore.dev>
+In-Reply-To: <320216@nixpkgs.nixlore.dev>
+References: <320216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320216/commits/381c7ccf76adda7e88f56570c4189b2bdb1a34bd
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/x265/default.nix   | 30 ++-----------------
+ .../libraries/x265/fix-neon-detection.patch   | 28 -----------------
+ 2 files changed, 2 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/development/libraries/x265/fix-neon-detection.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320216
-base-commit: 924b59b5841834990c5c98a46108c78120395ea9
+diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+index 7f44834d4867..323b0ede0f5c 100644
+--- a/pkgs/development/libraries/x265/default.nix
++++ b/pkgs/development/libraries/x265/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , cmake
+ , nasm
+ 
+@@ -30,7 +29,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "x265";
+-  version = "3.5";
++  version = "3.6";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -38,36 +37,11 @@ stdenv.mkDerivation rec {
+   # whether we fetch a source tarball or a tag from the git repo
+   src = fetchurl {
+     url = "https://bitbucket.org/multicoreware/x265_git/downloads/x265_${version}.tar.gz";
+-    hash = "sha256-5wozNcrKy7oLOiDsb+zWeDkyKI68gWOtdLzJYGR3yug=";
++    hash = "sha256-ZjUx80HFOJ9GDXMOYuEKT8yjQoyiyhCWk4Z7xf4uKAc=";
+   };
+ 
+   sourceRoot = "x265_${version}/source";
+ 
+-  patches = [
+-    # More aliases for ARM platforms + do not force CLFAGS for ARM :
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/arm-r1.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
+-      sha256 = "1hgzq5vxkwh0nyikxjfz8gz3jvx2nq3yy12mz3fn13qvzdlb5ilp";
+-    })
+-    # use proper check to avoid undefined symbols when enabling assembly on ARM :
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/neon.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
+-      sha256 = "1mmshpbyldrfqxfmdajqal4l647zvlrwdai8pxw99qg4v8gajfii";
+-    })
+-    # More complete PPC64 matches :
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/x265-3.3-ppc64.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
+-      sha256 = "1mvw678xfm0vr59n5jilq56qzcgk1gmcip2afyafkqiv21nbms8c";
+-    })
+-    # Namespace functions for multi-bitdepth builds so that libraries are self-contained (and tests succeeds) :
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/test-ns.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
+-      sha256 = "0zg3g53l07yh7ar5c241x50y5zp7g8nh8rh63ad4bdpchpc2f52d";
+-    })
+-    # Fix detection of NEON (and armv6 build) :
+-    ./fix-neon-detection.patch
+-  ];
+-
+   postPatch = ''
+     substituteInPlace cmake/Version.cmake \
+       --replace "unknown" "${version}" \
+diff --git a/pkgs/development/libraries/x265/fix-neon-detection.patch b/pkgs/development/libraries/x265/fix-neon-detection.patch
+deleted file mode 100644
+index dbb826e54668..000000000000
+--- a/pkgs/development/libraries/x265/fix-neon-detection.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-commit 72489cd0a1c229258abe4f20e4fdfd414dfa88da
+-Author: rnhmjoj <rnhmjoj@inventati.org>
+-Date:   Sun Oct 2 00:15:24 2022 +0200
+-
+-    Fix NEON detection
+-
+-diff --git a/cmake/FindNeon.cmake b/cmake/FindNeon.cmake
+-index 0062449..9c436d9 100644
+---- a/cmake/FindNeon.cmake
+-+++ b/cmake/FindNeon.cmake
+-@@ -1,10 +1,11 @@
+- include(FindPackageHandleStandardArgs)
+- 
+- # Check the version of neon supported by the ARM CPU
+--execute_process(COMMAND cat /proc/cpuinfo | grep Features | grep neon
+--                OUTPUT_VARIABLE neon_version
+--                ERROR_QUIET
+--                OUTPUT_STRIP_TRAILING_WHITESPACE)
+--if(neon_version)
+--    set(CPU_HAS_NEON 1)
+-+message(STATUS "Detecting NEON support")
+-+execute_process(COMMAND sed -n "/Features.* neon/q 1" /proc/cpuinfo
+-+                RESULT_VARIABLE CPU_HAS_NEON)
+-+if(CPU_HAS_NEON)
+-+    message(STATUS "Detecting NEON support - supported")
+-+else()
+-+    message(STATUS "Detecting NEON support - not supported" )
+- endif()

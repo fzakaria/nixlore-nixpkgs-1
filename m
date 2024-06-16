@@ -1,50 +1,145 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] FIL-plugins: rename to fil-plugins
-Date: Sun, 16 Jun 2024 14:40:03 +0000
-Message-ID: <320275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] FIL-plugins: rename to fil-plugins
+Date: Sun, 16 Jun 2024 14:40:04 +0000
+Message-ID: <320275.patch.83b5c031a639@nixpkgs.nixlore.dev>
+In-Reply-To: <320275@nixpkgs.nixlore.dev>
+References: <320275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320275/commits/83b5c031a639c6d594eaf3419973d215722f9ce3
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-renamed to fit package naming conventions
-split of https://github.com/NixOS/nixpkgs/pull/319219
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/FIL-plugins/default.nix             | 43 -------------------
+ pkgs/by-name/fi/fil-plugins/package.nix       | 42 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 43 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/audio/FIL-plugins/default.nix
+ create mode 100644 pkgs/by-name/fi/fil-plugins/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320275
-base-commit: d90a180d6a3e2a19bd2cfd0a322aabd01c184c28
+diff --git a/pkgs/applications/audio/FIL-plugins/default.nix b/pkgs/applications/audio/FIL-plugins/default.nix
+deleted file mode 100644
+index 7aec4cff3558..000000000000
+--- a/pkgs/applications/audio/FIL-plugins/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, ladspaH
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "FIL-plugins";
+-  version = "0.3.0";
+-
+-  src = fetchurl {
+-    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
+-    hash = "sha256-HAvycSEZZfZwoVp3g7QWcwfbdyZKwWJKBuVmeWTajuk=";
+-  };
+-
+-  buildInputs = [ ladspaH ];
+-
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace /usr/lib/ladspa "$out/lib/ladspa" \
+-      --replace g++             "$CXX"
+-  '';
+-
+-  preInstall = ''
+-    mkdir -p "$out/lib/ladspa"
+-  '';
+-
+-  meta = {
+-    description = "Four-band parametric equaliser, which has the nice property of being stable even while parameters are being changed";
+-    longDescription = ''
+-      Each section has an active/bypass switch, frequency, bandwidth and gain controls.
+-      There is also a global bypass switch and gain control.
+-      The 2nd order resonant filters are implemented using a Mitra-Regalia style lattice filter.
+-      All switches and controls are internally smoothed, so they can be used 'live' whithout any clicks or zipper noises.
+-      This should make this plugin a good candidate for use in systems that allow automation of plugin control ports, such as Ardour, or for stage use.
+-    '';
+-    version = version;
+-    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/fi/fil-plugins/package.nix b/pkgs/by-name/fi/fil-plugins/package.nix
+new file mode 100644
+index 000000000000..1d819fd8b763
+--- /dev/null
++++ b/pkgs/by-name/fi/fil-plugins/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchurl
++, ladspaH
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fil-plugins";
++  version = "0.3.0";
++
++  src = fetchurl {
++    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/FIL-plugins-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-HAvycSEZZfZwoVp3g7QWcwfbdyZKwWJKBuVmeWTajuk=";
++  };
++
++  buildInputs = [ ladspaH ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace /usr/lib/ladspa "$out/lib/ladspa" \
++      --replace g++             "$CXX"
++  '';
++
++  preInstall = ''
++    mkdir -p "$out/lib/ladspa"
++  '';
++
++  meta = {
++    description = "Four-band parametric equaliser, which has the nice property of being stable even while parameters are being changed";
++    longDescription = ''
++      Each section has an active/bypass switch, frequency, bandwidth and gain controls.
++      There is also a global bypass switch and gain control.
++      The 2nd order resonant filters are implemented using a Mitra-Regalia style lattice filter.
++      All switches and controls are internally smoothed, so they can be used 'live' whithout any clicks or zipper noises.
++      This should make this plugin a good candidate for use in systems that allow automation of plugin control ports, such as Ardour, or for stage use.
++    '';
++    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d7cf6ef30692..e683bb12f7c3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -370,6 +370,7 @@ mapAliases ({
+   fastnlo_toolkit = fastnlo-toolkit; # Added 2024-01-03
+   inherit (luaPackages) fennel; # Added 2022-09-24
+   fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve
++  FIL-plugins = fil-plugins; # Added 2024-06-12
+   findimagedupes = throw "findimagedupes has been removed because the perl bindings are no longer compatible"; # Added 2023-07-10
+   finger_bsd = bsd-finger;
+   fingerd_bsd = bsd-fingerd;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d12ff3f330ba..dfe292871fc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30597,8 +30597,6 @@ with pkgs;
+ 
+   fig2dev = callPackage ../applications/graphics/fig2dev { };
+ 
+-  FIL-plugins = callPackage ../applications/audio/FIL-plugins { };
+-
+   finalfrontier = callPackage ../applications/science/machine-learning/finalfrontier {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

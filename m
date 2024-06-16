@@ -1,49 +1,53 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/firefox: add missing language packs
-Date: Sun, 16 Jun 2024 14:39:05 +0000
-Message-ID: <320274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/firefox: add missing language packs
+Date: Sun, 16 Jun 2024 14:39:06 +0000
+Message-ID: <320274.patch.ec2ae3e0df54@nixpkgs.nixlore.dev>
+In-Reply-To: <320274@nixpkgs.nixlore.dev>
+References: <320274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320274/commits/ec2ae3e0df54e20303276bd1a5bbccc9a55dd3f9
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aligned to Firefox 128.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add `fur`, `sat`, `sc`, `skr`, `tg`.
+Aligned to Firefox 128
 ---
+ nixos/modules/programs/firefox.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320274
-base-commit: 0d6cf4f6cc2653ed71876a3f4f5004f09b079ca6
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index 7e0dec57d2da..7521708fa94f 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -162,6 +162,7 @@ in
+         "ff"
+         "fi"
+         "fr"
++        "fur"
+         "fy-NL"
+         "ga-IE"
+         "gd"
+@@ -204,9 +205,12 @@ in
+         "rm"
+         "ro"
+         "ru"
++        "sat"
++        "sc"
+         "sco"
+         "si"
+         "sk"
++        "skr"
+         "sl"
+         "son"
+         "sq"
+@@ -215,6 +219,7 @@ in
+         "szl"
+         "ta"
+         "te"
++        "tg"
+         "th"
+         "tl"
+         "tr"

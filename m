@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.branca: 0.7.2 -> 0.8.0
-Date: Sun, 16 Jun 2024 18:51:10 +0000
-Message-ID: <320337.patch.86290a18a095@nixpkgs.nixlore.dev>
-In-Reply-To: <320337@nixpkgs.nixlore.dev>
-References: <320337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-i18next-gen: init at 1.1.0
+Date: Sun, 16 Jun 2024 18:52:29 +0000
+Message-ID: <320127.c2171810629@nixpkgs.nixlore.dev>
+In-Reply-To: <320127@nixpkgs.nixlore.dev>
+References: <320127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320337/commits/86290a18a095829ef7434a91e26c19f084bdd174
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320127#issuecomment-2171810629
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/branca/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It's not technically your fault, node2nix is not only adding your package to node-packages.nix, but also bumping all of them.
 
-diff --git a/pkgs/development/python-modules/branca/default.nix b/pkgs/development/python-modules/branca/default.nix
-index 627939521ab3..4c16cd2a8893 100644
---- a/pkgs/development/python-modules/branca/default.nix
-+++ b/pkgs/development/python-modules/branca/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "branca";
--  version = "0.7.2";
-+  version = "0.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "python-visualization";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ipu0JZIx/YgR7F5Z7sl/9YEEHkyiDllR5dHko7AlSe8=";
-+    hash = "sha256-9imrW4u2Ea1q7VKgk6Vs8y2OiSzAPr3W6471pi/gVm4=";
-   };
- 
-   postPatch = ''
+yes. And the update here is a problem. I think we should look into why newer version of these fails and how can we patch it. I knew this is a problem before your PR. I just didn't have time to look into it yet. It might be simple or it might be complex. That's hard to say without proper investigation into what the problem is.

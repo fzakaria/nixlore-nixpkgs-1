@@ -1,20 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simp: init at 3.5.3
-Date: Sun, 16 Jun 2024 17:35:36 +0000
-Message-ID: <315825.r2121520733@nixpkgs.nixlore.dev>
-In-Reply-To: <315825@nixpkgs.nixlore.dev>
-References: <315825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: export GST_PLUGIN_SYSTEM_PATH_1_0
+Date: Sun, 16 Jun 2024 22:19:51 +0000
+Message-ID: <316016.c2171910451@nixpkgs.nixlore.dev>
+In-Reply-To: <316016@nixpkgs.nixlore.dev>
+References: <316016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315825#pullrequestreview-2121520733
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316016#issuecomment-2171910451
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still panic on my side
-
-```
-=> ./result/bin/simp
-PanicInfo { payload: Any { .. }, message: Some(called `Result::unwrap()` on an `Err` value: Timeout), location: Location { file: "src/main.rs", line: 280, col: 69 }, can_unwind: true, force_no_backtrace: false }
-```
+Pinging the maintainers of `steam` (@jagajaga, @jonringer), `lutris` (@Madouura), and `bottles` (@psydvl, @SCOTT-HAMILTON) for review. This fix is important, as these packages (along with `heroic`, who's maintainer already approved this change) are actively affected by https://github.com/NixOS/nixpkgs/issues/311004 in 24.05 and unstable right now.

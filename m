@@ -1,27 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerjoular: init at 0.7.3
-Date: Sun, 16 Jun 2024 21:57:37 +0000
-Message-ID: <320289.rc1641990746@nixpkgs.nixlore.dev>
-In-Reply-To: <320289.rc1641951733@nixpkgs.nixlore.dev>
-References: <320289@nixpkgs.nixlore.dev> <320289.rc1641951733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] HentaiAtHome: rename to hentai-at-home
+Date: Sun, 16 Jun 2024 21:58:59 +0000
+Message-ID: <320278.c2171902179@nixpkgs.nixlore.dev>
+In-Reply-To: <320278@nixpkgs.nixlore.dev>
+References: <320278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320289#discussion_r1641990746
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320278#issuecomment-2171902179
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/powerjoular/package.nix b/pkgs/by-name/po/powerjoular/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "CLI software to monitor the power consumption of software and hardware components";
-> +    homepage = "https://github.com/joular/powerjoular";
-> +    maintainers = [ maintainers.julienmalka ];
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.all;
+Result of `nixpkgs-review pr 320278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  1 package built:
+
+- hentai-at-home

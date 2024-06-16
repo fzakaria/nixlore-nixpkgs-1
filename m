@@ -1,51 +1,38 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "yzx9" <yuan.zx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbeaver-bin: add darwin support
-Date: Sun, 16 Jun 2024 08:49:27 +0000
-Message-ID: <320205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yzx9
+Date: Sun, 16 Jun 2024 08:49:28 +0000
+Message-ID: <320205.patch.efb82816a2e1@nixpkgs.nixlore.dev>
+In-Reply-To: <320205@nixpkgs.nixlore.dev>
+References: <320205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320205/commits/efb82816a2e188996741c7c67932f088a50bc701
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR restores support for DBeaver on Darwin (See #311888). I have tested it on aarch64, and the software successfully opens and connects to a MySQL server using the local driver.
-
-I am new to contributing to nixpkgs, and this is my first PR. I hope I haven't caused any issues. If there are any mistakes, please let me know!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320205
-base-commit: 683aa7c4e385509ca651d49eeb35e58c7a1baad6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 37e4efc678c1..894f9958cae1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23018,6 +23018,15 @@
+     githubId = 5253988;
+     name = "yvt";
+   };
++  yzx9 = {
++    email = "yuan.zx@outlook.com";
++    github = "yzx9";
++    githubId = 41458459;
++    name = "Zexin Yuan";
++    keys = [{
++      fingerprint = "FE16 B281 90EF 6C3F F661  6441 C2DD 1916 FE47 1BE2";
++    }];
++  };
+   zachcoyle = {
+     email = "zach.coyle@gmail.com";
+     github = "zachcoyle";

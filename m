@@ -1,23 +1,34 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbsd: fix version script with lld 17+
-Date: Sun, 16 Jun 2024 04:20:07 +0000
-Message-ID: <319976.rc1641606883@nixpkgs.nixlore.dev>
-In-Reply-To: <319976.rc1641598643@nixpkgs.nixlore.dev>
-References: <319976@nixpkgs.nixlore.dev> <319976.rc1641598643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iniparser: 4.1 -> 4.2.3
+Date: Sun, 16 Jun 2024 04:44:15 +0000
+Message-ID: <320037.c2171043922@nixpkgs.nixlore.dev>
+In-Reply-To: <320037@nixpkgs.nixlore.dev>
+References: <320037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319976#discussion_r1641606883
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320037#issuecomment-2171043922
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-> @@ -35,6 +35,9 @@ stdenv.mkDerivation rec {
->      url = "https://gitlab.freedesktop.org/libbsd/libbsd.git";
->    };
->  
-> +   # Fix undefined reference errors with version script under LLVM.
-> +  NIX_LDFLAGS = lib.optionalString (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "--undefined-version";
+Result of `nixpkgs-review pr 320037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-can test using hello `nix-build -E 'with import ./.{}; hello.overrideAttrs { env = {}; }'` and see no rebuild happens
+  1 package failed to build:
+
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+
+  12 packages built:
+
+- cava
+- cavalier
+- deepin.dde-control-center
+- deepin.dde-control-center.dev
+- deepin.dde-gsettings-schemas
+- deepin.dde-network-core
+- deepin.dde-session-shell
+- deepin.dde-session-shell.dev
+- deepin.deepin-pw-check
+- iniparser
+- mpd-notification
+- waybar

@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kvmtool: unstable-2023-07-12 -> 0-unstable-2024-04-09
-Date: Sun, 16 Jun 2024 10:51:03 +0000
-Message-ID: <320221.rc1641782610@nixpkgs.nixlore.dev>
-In-Reply-To: <320221.patch.b1ece0f65eaf@nixpkgs.nixlore.dev>
-References: <320221@nixpkgs.nixlore.dev> <320221.patch.b1ece0f65eaf@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jun 2024 10:51:41 +0000
+Message-ID: <320221.rc1641782705@nixpkgs.nixlore.dev>
+In-Reply-To: <320221.rc1641782610@nixpkgs.nixlore.dev>
+References: <320221@nixpkgs.nixlore.dev> <320221.rc1641782610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320221#discussion_r1641782610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320221#discussion_r1641782705
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "unstable-2023-07-12";
 > +  version = "unstable-2024-06-16";
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+specifically version must start with a number

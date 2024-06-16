@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang18Stdenv: init
-Date: Sun, 16 Jun 2024 11:35:24 +0000
-Message-ID: <316349.merged.1718537724@nixpkgs.nixlore.dev>
-In-Reply-To: <316349@nixpkgs.nixlore.dev>
-References: <316349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hickory-dns: rename from trust-dns
+Date: Sun, 16 Jun 2024 20:24:43 +0000
+Message-ID: <316466.rc1641973019@nixpkgs.nixlore.dev>
+In-Reply-To: <316466@nixpkgs.nixlore.dev>
+References: <316466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316349
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316466#discussion_r1641973019
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11a4ca1b3dd672d68021165579941e950da2650a.
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+
+This change shouldn’t be in here.

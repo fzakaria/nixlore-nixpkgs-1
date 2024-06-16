@@ -1,26 +1,36 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: document meta.maintainers usage
-Date: Sun, 16 Jun 2024 18:31:44 +0000
-Message-ID: <320332.rc1641942780@nixpkgs.nixlore.dev>
-In-Reply-To: <320332.rc1641940495@nixpkgs.nixlore.dev>
-References: <320332@nixpkgs.nixlore.dev> <320332.rc1641940495@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_xen_4.15.1_=E2=86=92_4.18.1?=
+Date: Sun, 16 Jun 2024 18:38:41 +0000
+Message-ID: <320335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320332#discussion_r1641942780
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320335
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
-> @@ -20,6 +20,11 @@
->    - `description` should mention it is a Visual Studio Code extension.
->    - `downloadPage` is the VSCode marketplace URL.
->    - `homepage` is the source-code URL.
-> +  - `maintainers`:
-> +    - optionally consider adding yourself as maintainer to be notified of updates, breakages and help with upkeep.
-> +    - recommended format is a `non-nested with`, such as: `with lib.maintainers; [ your-username ];`.
-> +    - use a discrete git commit for adding yourself as a maintainer, such that, you can directly `git revert` the commit without altering the package.
-> +    - use as commit message title: `vscode-extensions.publisher.extension_name: add myusername as maintainer`)
+- Package name: xen
+- Latest released version: 4.18.1
 
-Just seems to be uncommon, as it isn't a requirement for other packages in nixpkgs to do that in a separate commit.
+- Current version on the unstable channel: 4.15.1
+- Current version on the stable/release channel: 4.15.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@radhus
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320335

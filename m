@@ -1,24 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disnix-web-service: rename from DisnixWebService
-Date: Sun, 16 Jun 2024 21:54:18 +0000
-Message-ID: <320264.c2171901181@nixpkgs.nixlore.dev>
-In-Reply-To: <320264@nixpkgs.nixlore.dev>
-References: <320264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hatsu: init at 0.2.0
+Date: Sun, 16 Jun 2024 21:54:58 +0000
+Message-ID: <320173.c2171901346@nixpkgs.nixlore.dev>
+In-Reply-To: <320173@nixpkgs.nixlore.dev>
+References: <320173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320264#issuecomment-2171901181
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320173#issuecomment-2171901346
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Result of `nixpkgs-review pr 320173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- disnix-web-service
+- hatsu

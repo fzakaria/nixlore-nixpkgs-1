@@ -1,19 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ungoogled-chromium
-Date: Sun, 16 Jun 2024 13:43:33 +0000
-Message-ID: <320247.c2171657305@nixpkgs.nixlore.dev>
-In-Reply-To: <320247@nixpkgs.nixlore.dev>
-References: <320247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: remove rocblas override
+Date: Sun, 16 Jun 2024 13:44:50 +0000
+Message-ID: <320202.c2171657711@nixpkgs.nixlore.dev>
+In-Reply-To: <320202@nixpkgs.nixlore.dev>
+References: <320202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320247#issuecomment-2171657305
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320202#issuecomment-2171657711
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please wait for the next channel evaluation to finish.
+> Anyway, are you aware that the ollama-rocm build is currently failing because of the rocblas override
 
-That will have `ungoogled-chromium` `126.0.6478.55-1` instead (#319927).
+No, I was not aware of this, thank you for telling me. I had just now tested ollama-rocm and was confused as to why rocblas wasn't cached and was being built locally. Now I understand why.
 
-You can either browse hydra manually, or track just the PR using something like https://nixpk.gs/pr-tracker.html?pr=319927
+Do you know of any way to increase hydra's build limits?

@@ -1,16 +1,29 @@
-From: "kwaa" <kwaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Hatsu
-Date: Sun, 16 Jun 2024 02:17:44 +0000
-Message-ID: <320169.c2171014458@nixpkgs.nixlore.dev>
-In-Reply-To: <320169@nixpkgs.nixlore.dev>
-References: <320169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
+Date: Sun, 16 Jun 2024 02:18:32 +0000
+Message-ID: <320146.rc1641595698@nixpkgs.nixlore.dev>
+In-Reply-To: <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
+References: <320146@nixpkgs.nixlore.dev> <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320169#issuecomment-2171014458
-X-GitHub-Login: kwaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1641595698
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/importantimport/hatsu/issues/18
-I'll try to make a PR.
+> diff --git a/pkgs/by-name/si/simplemoji/package.nix b/pkgs/by-name/si/simplemoji/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "simplemoji";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SergioRibera";
+> +    repo = pname;
+
+```suggestion
+    repo = "simplemoji";
+```

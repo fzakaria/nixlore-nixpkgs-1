@@ -1,55 +1,139 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SPAdes: refactor
-Date: Sun, 16 Jun 2024 16:58:56 +0000
-Message-ID: <320317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SPAdes: rename to spades
+Date: Sun, 16 Jun 2024 16:58:57 +0000
+Message-ID: <320317.patch.355b07c2a18c@nixpkgs.nixlore.dev>
+In-Reply-To: <320317@nixpkgs.nixlore.dev>
+References: <320317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320317/commits/355b07c2a18c5cbb3f749af89f54f35ca09f05d5
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-renamed to fit package naming conventions
-split of https://github.com/NixOS/nixpkgs/pull/319219
-
-I also pointed `src` and `meta.homepage` to the new website and github repo, since the old one is dead
-
-there is a new version as well, but I didn't want to touch this as much
-@bzizou you might want to do that
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also point src and meta.homepage to the new website and github repo
 ---
+ .../science/biology/spades/default.nix        | 32 -------------
+ pkgs/by-name/sp/spades/package.nix            | 46 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 47 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/spades/default.nix
+ create mode 100644 pkgs/by-name/sp/spades/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320317
-base-commit: 5ab8311a8bba35e148a8be96345f4691b1facbb2
+diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
+deleted file mode 100644
+index 0b0491a71aae..000000000000
+--- a/pkgs/applications/science/biology/spades/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, zlib, bzip2, cmake, python3 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "SPAdes";
+-  version = "3.15.5";
+-
+-  src = fetchurl {
+-    url = "http://cab.spbu.ru/files/release${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-FVw2QNVx8uexmgUDHR/Q0ZvYLfeF04hw+5O9JBsSu/o=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [ zlib bzip2 python3 ];
+-
+-  doCheck = true;
+-
+-  sourceRoot = "${pname}-${version}/src";
+-
+-  env.CXXFLAGS = toString [
+-    # GCC 13: error: 'uint32_t' does not name a type
+-    "-include cstdint"
+-  ];
+-
+-  meta = with lib; {
+-    description = "St. Petersburg genome assembler: assembly toolkit containing various assembly pipelines";
+-    license = licenses.gpl2Only;
+-    homepage = "http://cab.spbu.ru/software/spades/";
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+-    maintainers = [ maintainers.bzizou ];
+-  };
+-}
+diff --git a/pkgs/by-name/sp/spades/package.nix b/pkgs/by-name/sp/spades/package.nix
+new file mode 100644
+index 000000000000..9a60ee499a64
+--- /dev/null
++++ b/pkgs/by-name/sp/spades/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  zlib,
++  bzip2,
++  cmake,
++  python3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "spades";
++  version = "3.15.5";
++
++  src = fetchurl {
++    url = "https://github.com/ablab/spades/releases/download/v${finalAttrs.version}/SPAdes-${finalAttrs.version}.tar.gz";
++    hash = "sha256-FVw2QNVx8uexmgUDHR/Q0ZvYLfeF04hw+5O9JBsSu/o=";
++  };
++  sourceRoot = "SPAdes-${finalAttrs.version}/src";
++
++  env.CXXFLAGS = toString [
++    # GCC 13: error: 'uint32_t' does not name a type
++    "-include cstdint"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    zlib
++    bzip2
++    python3
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "St. Petersburg genome assembler, a toolkit for assembling and analyzing sequencing data";
++    license = lib.licenses.gpl2Only;
++    homepage = "http://ablab.github.io/spades";
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++    ];
++    maintainers = with lib.maintainers; [ bzizou ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d7cf6ef30692..36d8d969d6a1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1222,6 +1222,7 @@ mapAliases ({
+   solr = throw "'solr' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-03-16
+   soundOfSorting = sound-of-sorting; # Added 2023-07-07
+   soundux = throw "'soundux' has been removed, as it is unmaintained."; # Added on 2024-02-14
++  SPAdes = spades; # Added 2024-06-12
+   spark2 = throw "'spark2' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_2_4 = throw "'spark_2_4' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_3_1 = throw "'spark_3_1' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d12ff3f330ba..91a242fb16ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37958,8 +37958,6 @@ with pkgs;
+ 
+   seaview = callPackage ../applications/science/biology/seaview { };
+ 
+-  SPAdes = callPackage ../applications/science/biology/spades { };
+-
+   svaba = callPackage ../applications/science/biology/svaba { };
+ 
+   tandem-aligner = callPackage ../applications/science/biology/tandem-aligner { };

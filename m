@@ -1,49 +1,169 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mission-center: 0.5.1 -> 0.5.2
-Date: Sun, 16 Jun 2024 09:12:53 +0000
-Message-ID: <320209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mission-center: 0.5.1 -> 0.5.2
+Date: Sun, 16 Jun 2024 09:12:54 +0000
+Message-ID: <320209.patch.a22275964a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <320209@nixpkgs.nixlore.dev>
+References: <320209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320209/commits/a22275964a4a40d24b0b8aff9f62cc68ce37c498
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://gitlab.com/mission-center-devs/mission-center/-/compare/v0.5.1...v0.5.2
 
 Changelog: https://gitlab.com/mission-center-devs/mission-center/-/releases/v0.5.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/mission-center/Cargo.lock            |  2 +-
+ .../misc/mission-center/default.nix           | 85 +++++++++----------
+ .../misc/mission-center/gatherer-Cargo.lock   |  2 +-
+ 3 files changed, 43 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320209
-base-commit: 067a64af767445e90ae63462dd4fef142e16f57b
+diff --git a/pkgs/applications/misc/mission-center/Cargo.lock b/pkgs/applications/misc/mission-center/Cargo.lock
+index 33ea0c352d29..554a81890151 100644
+--- a/pkgs/applications/misc/mission-center/Cargo.lock
++++ b/pkgs/applications/misc/mission-center/Cargo.lock
+@@ -675,7 +675,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "missioncenter"
+-version = "0.5.1"
++version = "0.5.2"
+ dependencies = [
+  "dbus",
+  "errno-sys",
+diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
+index e13774cf3c88..9188df9e5b3b 100644
+--- a/pkgs/applications/misc/mission-center/default.nix
++++ b/pkgs/applications/misc/mission-center/default.nix
+@@ -1,38 +1,39 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, fetchFromGitHub
+-, cargo
+-, libxml2
+-, meson
+-, ninja
+-, pkg-config
+-, python311
+-, rustPlatform
+-, symlinkJoin
+-, rustc
+-, wrapGAppsHook4
+-, appstream-glib
+-, blueprint-compiler
+-, cairo
+-, cmake
+-, dbus
+-, desktop-file-utils
+-, gdk-pixbuf
+-, gettext
+-, glib
+-, graphene
+-, gtk4
+-, libGL
+-, libadwaita
+-, libdrm
+-, mesa
+-, pango
+-, sqlite
+-, udev
+-, wayland
+-, dmidecode
+-, vulkan-loader
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  fetchFromGitHub,
++  cargo,
++  libxml2,
++  meson,
++  ninja,
++  pkg-config,
++  python311,
++  rustPlatform,
++  symlinkJoin,
++  rustc,
++  wrapGAppsHook4,
++  appstream-glib,
++  blueprint-compiler,
++  cairo,
++  cmake,
++  dbus,
++  desktop-file-utils,
++  gdk-pixbuf,
++  gettext,
++  glib,
++  graphene,
++  gtk4,
++  libGL,
++  libadwaita,
++  libdrm,
++  mesa,
++  pango,
++  sqlite,
++  udev,
++  wayland,
++  dmidecode,
++  vulkan-loader,
+ }:
+ 
+ let
+@@ -45,28 +46,23 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mission-center";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitLab {
+     owner = "mission-center-devs";
+     repo = "mission-center";
+     rev = "v${version}";
+-    hash = "sha256-I/UkHXDGbKiOcn7R0nQVKcgdvyV4ycgQGNoHA6QMAnw=";
++    hash = "sha256-84D+CttolY5hleCJbDiN3mlk0+nlwwJUJhGoKGVT/lw=";
+   };
+ 
+   cargoDeps = symlinkJoin {
+     name = "cargo-vendor-dir";
+     paths = [
+-      (rustPlatform.importCargoLock {
+-        lockFile = ./Cargo.lock;
+-      })
+-      (rustPlatform.importCargoLock {
+-        lockFile = ./gatherer-Cargo.lock;
+-      })
++      (rustPlatform.importCargoLock { lockFile = ./Cargo.lock; })
++      (rustPlatform.importCargoLock { lockFile = ./gatherer-Cargo.lock; })
+     ];
+   };
+ 
+-
+   nativeBuildInputs = [
+     blueprint-compiler
+     cargo
+@@ -139,6 +135,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Monitor your CPU, Memory, Disk, Network and GPU usage";
+     homepage = "https://gitlab.com/mission-center-devs/mission-center";
++    changelog = "https://gitlab.com/mission-center-devs/mission-center/-/releases/v${version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/applications/misc/mission-center/gatherer-Cargo.lock b/pkgs/applications/misc/mission-center/gatherer-Cargo.lock
+index 927b9f29c816..d6ad543585a4 100644
+--- a/pkgs/applications/misc/mission-center/gatherer-Cargo.lock
++++ b/pkgs/applications/misc/mission-center/gatherer-Cargo.lock
+@@ -383,7 +383,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "gatherer"
+-version = "0.5.1"
++version = "0.5.2"
+ dependencies = [
+  "anyhow",
+  "arrayvec",

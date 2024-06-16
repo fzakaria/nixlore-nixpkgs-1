@@ -1,91 +1,57 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/doc: add documentation for formats.libconfig
-Date: Sun, 16 Jun 2024 19:00:30 +0000
-Message-ID: <320339.patch.a891526b22a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/doc: move implementation notes for formats.libconfig to docs
+Date: Sun, 16 Jun 2024 19:00:31 +0000
+Message-ID: <320339.patch.bf2adb82b7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <320339@nixpkgs.nixlore.dev>
 References: <320339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320339/commits/a891526b22a9cc741dcf5a070925c8a5ab7b452a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320339/commits/bf2adb82b7f1fd702ffd8a16b1c3f14b068874c6
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/settings-options.section.md   | 62 +++++++++++++++++++
- 1 file changed, 62 insertions(+)
+ nixos/doc/manual/development/settings-options.section.md | 8 ++++++++
+ pkgs/pkgs-lib/formats/libconfig/default.nix              | 8 --------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 030d5ae3dce0..19984a7e345c 100644
+index 19984a7e345c..48cc62bb424c 100644
 --- a/nixos/doc/manual/development/settings-options.section.md
 +++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -207,6 +207,68 @@ have a predefined type and string generator already declared under
-       you will want to either use an alternative validator
-       or set `doCheck = false` in the format options.
+@@ -269,6 +269,14 @@ have a predefined type and string generator already declared under
+           }
+         ```
  
-+`pkgs.formats.libconfig` { *`generator`* ? `<derivation>`, *`validator`* ? `<derivation>` }
++    `Implementation notes:`
 +
-+:  A function taking an attribute set with values
++    - Since libconfig does not allow setting names to start with an underscore,
++      this is used as a prefix for both special types and include directives.
 +
-+    `generator`
-+
-+    :   A derivation used for converting the JSON output
-+        from the nix settings into libconfig. This might be
-+        useful if your libconfig variant is slightly different
-+        from the original one, or for testing purposes.
-+
-+    `validator`
-+
-+    :   A derivation used for verifying that the libconfig
-+        output is correct and parsable. This might be
-+        useful if your libconfig variant is slightly different
-+        from the original one, or for testing purposes.
-+
-+    It returns an attrset with a `type`, `generate` function,
-+    and a `lib` attset, as specified [below](#pkgs-formats-result).
-+    Some of the lib functions will be best understood if you have
-+    read the reference specification. You can find this
-+    specification here:
-+
-+    <https://hyperrealm.github.io/libconfig/libconfig_manual.html#Configuration-Files>
-+
-+    Inside of `lib`, you will find these functions
-+
-+    `mkHex`, `mkOctal`, `mkFloat`
-+
-+    :   Use these to specify numbers in other formats.
-+
-+        `Example usage:`
-+
-+        ```nix
-+          let
-+            format = pkgs.formats.libconfig { };
-+          in {
-+            myHexValue = format.lib.mkHex "0x1FC3";
-+            myOctalValue = format.lib.mkOctal "0027";
-+            myFloatValue = format.lib.mkFloat "1.2E-3";
-+          }
-+        ```
-+
-+    `mkArray`, `mkList`
-+
-+    :   Use these to differentiate between whether
-+        a nix list should be considered as a libconfig
-+        array or a libconfig list. See the upstream
-+        documentation for the semantics behind these types.
-+
-+        `Example usage:`
-+
-+        ```nix
-+          let
-+            format = pkgs.formats.libconfig { };
-+          in {
-+            myList = format.lib.mkList [ "foo" 1 true ];
-+            myArray = format.lib.mkArray [ 1 2 3 ];
-+          }
-+        ```
++    - The difference between 32bit and 64bit values became optional in libconfig
++      1.5, so we assume 64bit values for all numbers.
 +
  `pkgs.formats.json` { }
  
  :   A function taking an empty attribute set (for future extensibility)
+diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+index 5687ab8c0057..e30c6c3c9300 100644
+--- a/pkgs/pkgs-lib/formats/libconfig/default.nix
++++ b/pkgs/pkgs-lib/formats/libconfig/default.nix
+@@ -3,14 +3,6 @@
+ }:
+ let
+   inherit (pkgs) buildPackages callPackage;
+-  # Implementation notes:
+-  #   Libconfig spec: https://hyperrealm.github.io/libconfig/libconfig_manual.html
+-  #
+-  #   Since libconfig does not allow setting names to start with an underscore,
+-  #   this is used as a prefix for both special types and include directives.
+-  #
+-  #   The difference between 32bit and 64bit values became optional in libconfig
+-  #   1.5, so we assume 64bit values for all numbers.
+ 
+   libconfig-generator = buildPackages.rustPlatform.buildRustPackage {
+     name = "libconfig-generator";

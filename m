@@ -1,49 +1,162 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Literate: rename to literate
-Date: Sun, 16 Jun 2024 15:39:45 +0000
-Message-ID: <320296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Literate: rename to literate
+Date: Sun, 16 Jun 2024 15:39:46 +0000
+Message-ID: <320296.patch.543cb9a6bdd7@nixpkgs.nixlore.dev>
+In-Reply-To: <320296@nixpkgs.nixlore.dev>
+References: <320296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320296/commits/543cb9a6bdd75a81c226ebd9730e5e213ef5a180
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-renamed to fit package naming conventions
-split of https://github.com/NixOS/nixpkgs/pull/319219
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/literate/dub-lock.json        |  3 ++
+ pkgs/by-name/li/literate/package.nix          | 40 +++++++++++++++++++
+ .../literate-programming/Literate/default.nix | 40 -------------------
+ .../Literate/dub-lock.json                    |  3 --
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 6 files changed, 44 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/li/literate/dub-lock.json
+ create mode 100644 pkgs/by-name/li/literate/package.nix
+ delete mode 100644 pkgs/development/tools/literate-programming/Literate/default.nix
+ delete mode 100644 pkgs/development/tools/literate-programming/Literate/dub-lock.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320296
-base-commit: b4afa02028810f6f69fe60af7208350b71635dd5
+diff --git a/pkgs/by-name/li/literate/dub-lock.json b/pkgs/by-name/li/literate/dub-lock.json
+new file mode 100644
+index 000000000000..18a1e415e562
+--- /dev/null
++++ b/pkgs/by-name/li/literate/dub-lock.json
+@@ -0,0 +1,3 @@
++{
++  "dependencies": {}
++}
+diff --git a/pkgs/by-name/li/literate/package.nix b/pkgs/by-name/li/literate/package.nix
+new file mode 100644
+index 000000000000..29b177ec53a8
+--- /dev/null
++++ b/pkgs/by-name/li/literate/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildDubPackage,
++  fetchFromGitHub,
++}:
++
++buildDubPackage {
++  pname = "literate";
++  version = "unstable-2021-01-22";
++
++  src = fetchFromGitHub {
++    owner = "zyedidia";
++    repo = "Literate";
++    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
++    hash = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
++    fetchSubmodules = true;
++  };
++
++  # as there aren't any non-local dub dependencies, this file just has any empty list
++  dubLock = ./dub-lock.json;
++
++  # generate the actual .d source files defined in .lit files
++  preBuild = ''
++    make d-files
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bin/lit -t $out/bin
++    runHook preInstall
++  '';
++
++  meta = {
++    description = "Literate programming tool for any language";
++    homepage = "https://zyedidia.github.io/literate/";
++    license = lib.licenses.mit;
++    mainProgram = "lit";
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+deleted file mode 100644
+index 0892d9f64485..000000000000
+--- a/pkgs/development/tools/literate-programming/Literate/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  buildDubPackage,
+-  fetchFromGitHub,
+-}:
+-
+-buildDubPackage {
+-  pname = "Literate";
+-  version = "unstable-2021-01-22";
+-
+-  src = fetchFromGitHub {
+-    owner = "zyedidia";
+-    repo = "Literate";
+-    rev = "7004dffec0cff3068828514eca72172274fd3f7d";
+-    hash = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
+-    fetchSubmodules = true;
+-  };
+-
+-  # as there aren't any non-local dub dependencies, this file just has any empty list
+-  dubLock = ./dub-lock.json;
+-
+-  # generate the actual .d source files defined in .lit files
+-  preBuild = ''
+-    make d-files
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 bin/lit -t $out/bin
+-    runHook preInstall
+-  '';
+-
+-  meta = {
+-    description = "Literate programming tool for any language";
+-    homepage = "https://zyedidia.github.io/literate/";
+-    license = lib.licenses.mit;
+-    mainProgram = "lit";
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/tools/literate-programming/Literate/dub-lock.json b/pkgs/development/tools/literate-programming/Literate/dub-lock.json
+deleted file mode 100644
+index 18a1e415e562..000000000000
+--- a/pkgs/development/tools/literate-programming/Literate/dub-lock.json
++++ /dev/null
+@@ -1,3 +0,0 @@
+-{
+-  "dependencies": {}
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d7cf6ef30692..f4e4b98ae843 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -689,6 +689,7 @@ mapAliases ({
+   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   lispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  Literate = literate; # Added 2024-06-12
+   llama = walk; # Added 2023-01-23
+ 
+   # Linux kernels
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d12ff3f330ba..07d78859a44b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18611,8 +18611,6 @@ with pkgs;
+ 
+   license-scanner = callPackage ../development/tools/license-scanner { };
+ 
+-  Literate = callPackage ../development/tools/literate-programming/Literate { };
+-
+   md-tangle = callPackage ../development/tools/literate-programming/md-tangle { };
+ 
+   # NOTE: Override and set useIcon = false to use Awk instead of Icon.

@@ -1,23 +1,23 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbsd: fix version script with lld 17+
-Date: Sun, 16 Jun 2024 05:57:30 +0000
-Message-ID: <319976.rc1641621109@nixpkgs.nixlore.dev>
-In-Reply-To: <319976.rc1641598643@nixpkgs.nixlore.dev>
-References: <319976@nixpkgs.nixlore.dev> <319976.rc1641598643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.45.1 -> 2.45.2
+Date: Sun, 16 Jun 2024 05:57:43 +0000
+Message-ID: <319806.c2171065091@nixpkgs.nixlore.dev>
+In-Reply-To: <319806@nixpkgs.nixlore.dev>
+References: <319806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319976#discussion_r1641621109
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319806#issuecomment-2171065091
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-> @@ -35,6 +35,9 @@ stdenv.mkDerivation rec {
->      url = "https://gitlab.freedesktop.org/libbsd/libbsd.git";
->    };
->  
-> +   # Fix undefined reference errors with version script under LLVM.
-> +  NIX_LDFLAGS = lib.optionalString (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "--undefined-version";
+Result of `nixpkgs-review pr 319806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`NIX_LDFLAGS` should be `env.NIX_LDFLAGS`. i guess there was a push to make sure all env vars are under the `env` attribute. not sure if it is documented tho.
+  5 packages built:
+
+- git
+- git.debug (git.debug.debug ,git.debug.doc)
+- git.doc (git.doc.debug ,git.doc.doc)
+- gitMinimal
+- gitMinimal.debug (gitMinimal.debug.debug)

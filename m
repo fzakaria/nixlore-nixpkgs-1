@@ -1,15 +1,20 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azure-cli-extensions.rdbms-connect: init at 1.0.6
-Date: Sun, 16 Jun 2024 13:45:24 +0000
-Message-ID: <317841.r2121433690@nixpkgs.nixlore.dev>
-In-Reply-To: <317841@nixpkgs.nixlore.dev>
-References: <317841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains-jdk: 17.0.11 -> 21.0.3
+Date: Sun, 16 Jun 2024 14:01:57 +0000
+Message-ID: <318036.c2171676713@nixpkgs.nixlore.dev>
+In-Reply-To: <318036@nixpkgs.nixlore.dev>
+References: <318036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317841#pullrequestreview-2121433690
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318036#issuecomment-2171676713
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've build the cli with the extension, built successfully and show the expected command in the help.
+Unfortunealy bumping JetBrains JDK to 21 breaks source-building IDEA Community: https://github.com/NixOS/nixpkgs/pull/316185#issuecomment-2169346817
+
+IDEA sources seems requires building with JDK 17 as:
+
+1. IDEA source has modules with language level of Java 1.7 which seems to be not supported by JDK 21;
+2. Bumping such modules to Java 1.8 did't work properly and may requires non trivial changes IMO.

@@ -1,35 +1,173 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dfhack: 50.13-r1.1 -> 50.13-r3 (+ Darwin eval fix)
-Date: Sun, 16 Jun 2024 05:19:02 +0000
-Message-ID: <317116.c2171052780@nixpkgs.nixlore.dev>
-In-Reply-To: <317116@nixpkgs.nixlore.dev>
-References: <317116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.loguru: speed-up tests phase
+Date: Sun, 16 Jun 2024 05:27:26 +0000
+Message-ID: <317334.c2171054576@nixpkgs.nixlore.dev>
+In-Reply-To: <317334@nixpkgs.nixlore.dev>
+References: <317334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317116#issuecomment-2171052780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317334#issuecomment-2171054576
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 317116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 317334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  17 packages built:
+  2 packages marked as broken and skipped:
 
-- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress ,dwarf-fortress-packages.dwarf-fortress_50_13)
-- dwarf-fortress-packages.dwarf-fortress-full
-- dwarf-fortress-packages.dwarf-fortress-original
-- dwarf-fortress-packages.dwarf-fortress_0_43_05
-- dwarf-fortress-packages.dwarf-fortress_0_44_05
-- dwarf-fortress-packages.dwarf-fortress_0_44_09
-- dwarf-fortress-packages.dwarf-fortress_0_44_10
-- dwarf-fortress-packages.dwarf-fortress_0_44_11
-- dwarf-fortress-packages.dwarf-fortress_0_44_12
-- dwarf-fortress-packages.dwarf-fortress_0_47_01
-- dwarf-fortress-packages.dwarf-fortress_0_47_02
-- dwarf-fortress-packages.dwarf-fortress_0_47_04
-- dwarf-fortress-packages.dwarf-fortress_0_47_05
-- dwarf-fortress-packages.dwarf-fortress_50_10
-- dwarf-fortress-packages.dwarf-fortress_50_11
-- dwarf-fortress-packages.dwarf-fortress_50_12
-- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  41 packages failed to build:
+
+- cura
+- portmod
+- portmod.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.numpy-stl
+- python311Packages.numpy-stl.dist
+- python311Packages.progressbar2
+- python311Packages.progressbar2.dist
+- python311Packages.python-utils
+- python311Packages.python-utils.dist
+- python311Packages.xnatpy
+- python311Packages.xnatpy.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.gradient
+- python312Packages.gradient.dist
+- python312Packages.numpy-stl
+- python312Packages.numpy-stl.dist
+- python312Packages.progressbar2
+- python312Packages.progressbar2.dist
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python312Packages.python-utils
+- python312Packages.python-utils.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
+- trueseeing
+- trueseeing.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
+
+  106 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- conjure
+- datatrove
+- datatrove.dist
+- deltachat-cursed
+- deltachat-cursed.dist
+- flexget
+- flexget.dist
+- gnome-frog
+- home-assistant-component-tests.aussie_broadband
+- home-assistant-component-tests.hive
+- instawow
+- instawow.dist
+- ki
+- ki.dist
+- mokuro
+- mokuro.dist
+- patray
+- patray.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.aria2p
+- python311Packages.aria2p.dist
+- python311Packages.bubop
+- python311Packages.bubop.dist
+- python311Packages.ciscoconfparse
+- python311Packages.ciscoconfparse.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.item-synchronizer
+- python311Packages.item-synchronizer.dist
+- python311Packages.loguru
+- python311Packages.loguru-logging-intercept
+- python311Packages.loguru-logging-intercept.dist
+- python311Packages.loguru.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.mobi
+- python311Packages.mobi.dist
+- python311Packages.notify-py
+- python311Packages.notify-py.dist
+- python311Packages.pinecone-client
+- python311Packages.pinecone-client.dist
+- python311Packages.pyaussiebb
+- python311Packages.pyaussiebb.dist
+- python311Packages.pyhiveapi
+- python311Packages.pyhiveapi.dist
+- python311Packages.pyosohotwaterapi
+- python311Packages.pyosohotwaterapi.dist
+- python311Packages.pytablewriter
+- python311Packages.pytablewriter.dist
+- python311Packages.pytest-md-report
+- python311Packages.pytest-md-report.dist
+- python311Packages.python-fx
+- python311Packages.python-fx.dist
+- python311Packages.qiling
+- python311Packages.qiling.dist
+- python311Packages.riscof
+- python311Packages.riscof.dist
+- python311Packages.riscv-isac
+- python311Packages.riscv-isac.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python312Packages.aria2p
+- python312Packages.aria2p.dist
+- python312Packages.bubop
+- python312Packages.bubop.dist
+- python312Packages.ciscoconfparse
+- python312Packages.ciscoconfparse.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.item-synchronizer
+- python312Packages.item-synchronizer.dist
+- python312Packages.loguru
+- python312Packages.loguru-logging-intercept
+- python312Packages.loguru-logging-intercept.dist
+- python312Packages.loguru.dist
+- python312Packages.mobi
+- python312Packages.mobi.dist
+- python312Packages.notify-py
+- python312Packages.notify-py.dist
+- python312Packages.pinecone-client
+- python312Packages.pinecone-client.dist
+- python312Packages.pyaussiebb
+- python312Packages.pyaussiebb.dist
+- python312Packages.pyhiveapi
+- python312Packages.pyhiveapi.dist
+- python312Packages.pyosohotwaterapi
+- python312Packages.pyosohotwaterapi.dist
+- python312Packages.pytablewriter
+- python312Packages.pytablewriter.dist
+- python312Packages.pytest-md-report
+- python312Packages.pytest-md-report.dist
+- python312Packages.riscof
+- python312Packages.riscof.dist
+- python312Packages.riscv-isac
+- python312Packages.riscv-isac.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- resonance
+- syncall
+- syncall.dist
+- varia
+- wapiti
+- wapiti.dist

@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Sun, 16 Jun 2024 08:19:13 +0000
-Message-ID: <310701.rc1641685024@nixpkgs.nixlore.dev>
-In-Reply-To: <310701.rc1605124568@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev> <310701.rc1605124568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
+Date: Sun, 16 Jun 2024 08:22:33 +0000
+Message-ID: <310617.c2171221697@nixpkgs.nixlore.dev>
+In-Reply-To: <310617@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1641685024
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2171221697
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    owner = "zotify-dev";
-> +    repo = "zotify";
-> +    # repository has no version tags
-> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
-> +    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
-> +  };
-> +
-> +  build-system = [ python3Packages.setuptools ];
-
-@fabaff ? @mweinelt ? @natsukium ? What's your POV on this?
+@doronbehar Ok, rerunning.

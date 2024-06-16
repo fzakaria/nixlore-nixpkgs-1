@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kvmtool: unstable-2023-07-12 -> 0-unstable-2024-04-09
-Date: Sun, 16 Jun 2024 11:05:24 +0000
-Message-ID: <320221.c2171436544@nixpkgs.nixlore.dev>
-In-Reply-To: <320221@nixpkgs.nixlore.dev>
-References: <320221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: big opengl cleanups
+Date: Sun, 16 Jun 2024 11:05:52 +0000
+Message-ID: <320228.c2171436683@nixpkgs.nixlore.dev>
+In-Reply-To: <320228@nixpkgs.nixlore.dev>
+References: <320228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320221#issuecomment-2171436544
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320228#issuecomment-2171436683
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@plabadens can you sqash last commit with first, and update commit message and PR title, thank you
+Manual build probably requires updating `nixos/doc/manual/configuration/gpu-accel.chapter.md`.

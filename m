@@ -1,50 +1,299 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] LASzip{,2}: rename to laszip{,_2}
-Date: Sun, 16 Jun 2024 15:22:56 +0000
-Message-ID: <320290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] LASzip{,2}: rename to laszip{,_2}
+Date: Sun, 16 Jun 2024 15:22:57 +0000
+Message-ID: <320290.patch.ad99f94c466c@nixpkgs.nixlore.dev>
+In-Reply-To: <320290@nixpkgs.nixlore.dev>
+References: <320290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320290/commits/ad99f94c466c9ac2e15c35c753a7ce2e070c8723
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-renamed to fit package naming conventions
-split of https://github.com/NixOS/nixpkgs/pull/319219
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/cloudcompare/default.nix         |  4 +--
+ pkgs/by-name/la/laszip/package.nix            | 33 +++++++++++++++++++
+ pkgs/by-name/la/laszip_2/package.nix          | 23 +++++++++++++
+ pkgs/development/libraries/LASzip/LASzip2.nix | 23 -------------
+ pkgs/development/libraries/LASzip/default.nix | 33 -------------------
+ pkgs/development/libraries/libLAS/default.nix |  6 ++--
+ pkgs/development/libraries/pdal/default.nix   |  4 +--
+ .../python-modules/laszip/default.nix         |  4 +--
+ pkgs/top-level/aliases.nix                    |  2 ++
+ pkgs/top-level/all-packages.nix               |  3 --
+ pkgs/top-level/python-packages.nix            |  1 +
+ 11 files changed, 68 insertions(+), 68 deletions(-)
+ create mode 100644 pkgs/by-name/la/laszip/package.nix
+ create mode 100644 pkgs/by-name/la/laszip_2/package.nix
+ delete mode 100644 pkgs/development/libraries/LASzip/LASzip2.nix
+ delete mode 100644 pkgs/development/libraries/LASzip/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320290
-base-commit: c4cb6eb3c9186ab852f11dc1bee3f5bacef1902b
+diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
+index f66189e0c75c..eac82182f61d 100644
+--- a/pkgs/applications/graphics/cloudcompare/default.nix
++++ b/pkgs/applications/graphics/cloudcompare/default.nix
+@@ -11,7 +11,7 @@
+ , flann
+ , gdal
+ , gmp
+-, LASzip
++, laszip
+ , mpfr
+ , pdal
+ , pcl
+@@ -48,7 +48,7 @@ mkDerivation rec {
+     flann
+     gdal
+     gmp
+-    LASzip
++    laszip
+     mpfr
+     pdal
+     pcl
+diff --git a/pkgs/by-name/la/laszip/package.nix b/pkgs/by-name/la/laszip/package.nix
+new file mode 100644
+index 000000000000..65c2e6934a24
+--- /dev/null
++++ b/pkgs/by-name/la/laszip/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, fixDarwinDylibNames
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  version = "3.4.3";
++  pname = "laszip";
++
++  src = fetchFromGitHub {
++    owner = "LASzip";
++    repo = "LASzip";
++    rev = finalAttrs.version;
++    hash = "sha256-9fzal54YaocONtguOCxnP7h1LejQPQ0dKFiCzfvTjCY=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ] ++ lib.optionals stdenv.isDarwin [
++    fixDarwinDylibNames
++  ];
++
++  meta = {
++    description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
++    homepage = "https://laszip.org";
++    changelog = "https://github.com/LASzip/LASzip/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.lgpl2;
++    maintainers = [ lib.maintainers.michelk ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/by-name/la/laszip_2/package.nix b/pkgs/by-name/la/laszip_2/package.nix
+new file mode 100644
+index 000000000000..8af9cae261fe
+--- /dev/null
++++ b/pkgs/by-name/la/laszip_2/package.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation (finalAttrs: {
++  version = "2.2.0";
++  pname = "laszip";
++
++  src = fetchFromGitHub {
++    owner = "LASzip";
++    repo = "LASzip";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-TXzse4oLjNX5R2xDR721iV+gW/rP5z3Zciv4OgxfeqA=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
++    homepage = "https://laszip.org";
++    license = licenses.lgpl2;
++    maintainers = [ maintainers.michelk ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/development/libraries/LASzip/LASzip2.nix b/pkgs/development/libraries/LASzip/LASzip2.nix
+deleted file mode 100644
+index 4f63dfe8059c..000000000000
+--- a/pkgs/development/libraries/LASzip/LASzip2.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
+-
+-stdenv.mkDerivation rec {
+-  version = "2.2.0";
+-  pname = "LASzip";
+-
+-  src = fetchFromGitHub {
+-    owner = "LASzip";
+-    repo = "LASzip";
+-    rev = "v${version}";
+-    sha256 = "sha256-TXzse4oLjNX5R2xDR721iV+gW/rP5z3Zciv4OgxfeqA=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  meta = with lib; {
+-    description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
+-    homepage = "https://laszip.org";
+-    license = licenses.lgpl2;
+-    maintainers = [ maintainers.michelk ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/libraries/LASzip/default.nix b/pkgs/development/libraries/LASzip/default.nix
+deleted file mode 100644
+index ee6e74aa7bc2..000000000000
+--- a/pkgs/development/libraries/LASzip/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, fixDarwinDylibNames
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  version = "3.4.3";
+-  pname = "LASzip";
+-
+-  src = fetchFromGitHub {
+-    owner = "LASzip";
+-    repo = "LASzip";
+-    rev = finalAttrs.version;
+-    hash = "sha256-9fzal54YaocONtguOCxnP7h1LejQPQ0dKFiCzfvTjCY=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    fixDarwinDylibNames
+-  ];
+-
+-  meta = {
+-    description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
+-    homepage = "https://laszip.org";
+-    changelog = "https://github.com/LASzip/LASzip/releases/tag/${finalAttrs.src.rev}";
+-    license = lib.licenses.lgpl2;
+-    maintainers = [ lib.maintainers.michelk ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/development/libraries/libLAS/default.nix b/pkgs/development/libraries/libLAS/default.nix
+index 195f77d19231..4b00de811573 100644
+--- a/pkgs/development/libraries/libLAS/default.nix
++++ b/pkgs/development/libraries/libLAS/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, boost, cmake, libgeotiff, libtiff, LASzip2, fixDarwinDylibNames }:
++{ lib, stdenv, fetchurl, fetchpatch, boost, cmake, libgeotiff, libtiff, laszip_2, fixDarwinDylibNames }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libLAS";
+@@ -35,13 +35,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+-  buildInputs = [ boost libgeotiff libtiff LASzip2 ];
++  buildInputs = [ boost libgeotiff libtiff laszip_2 ];
+ 
+   cmakeFlags = [
+     "-DWITH_LASZIP=ON"
+     # libLAS is currently not compatible with LASzip 3,
+     # see https://github.com/libLAS/libLAS/issues/144.
+-    "-DLASZIP_INCLUDE_DIR=${LASzip2}/include"
++    "-DLASZIP_INCLUDE_DIR=${laszip_2}/include"
+     "-DCMAKE_EXE_LINKER_FLAGS=-pthread"
+   ];
+ 
+diff --git a/pkgs/development/libraries/pdal/default.nix b/pkgs/development/libraries/pdal/default.nix
+index 86d976531cb3..6e7d1ccabef5 100644
+--- a/pkgs/development/libraries/pdal/default.nix
++++ b/pkgs/development/libraries/pdal/default.nix
+@@ -10,7 +10,7 @@
+ , curl
+ , gdal
+ , hdf5-cpp
+-, LASzip
++, laszip
+ , libe57format
+ , libgeotiff
+ , libtiff
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     curl
+     gdal
+     hdf5-cpp
+-    LASzip
++    laszip
+     libgeotiff
+     libtiff
+     libxml2
+diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
+index bd9a89ce2414..97c268d956ba 100644
+--- a/pkgs/development/python-modules/laszip/default.nix
++++ b/pkgs/development/python-modules/laszip/default.nix
+@@ -7,7 +7,7 @@
+   scikit-build-core,
+   pybind11,
+   cmake,
+-  LASzip,
++  laszip,
+   ninja,
+   pythonOlder,
+ }:
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+ 
+   dontUseCmakeConfigure = true;
+ 
+-  buildInputs = [ LASzip ];
++  buildInputs = [ laszip ];
+ 
+   # There are no tests
+   doCheck = false;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d7cf6ef30692..c4e8770cf3c8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -640,6 +640,8 @@ mapAliases ({
+   ### L ###
+ 
+   larynx = piper-tts; # Added 2023-05-09
++  LASzip = laszip; # Added 2024-06-12
++  LASzip2 = laszip_2; # Added 2024-06-12
+   latinmodern-math = lmmath;
+   ldgallery = throw "'ldgallery' has been removed from nixpkgs. Use the Flake provided by ldgallery instead"; # Added 2023-07-26
+   ledger_agent = ledger-agent; # Added 2024-01-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d12ff3f330ba..b3d87f4b4b34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21648,9 +21648,6 @@ with pkgs;
+ 
+   LAStools = callPackage ../development/libraries/LAStools { };
+ 
+-  LASzip = callPackage ../development/libraries/LASzip { };
+-  LASzip2 = callPackage ../development/libraries/LASzip/LASzip2.nix { };
+-
+   laurel = callPackage ../servers/monitoring/laurel/default.nix { };
+ 
+   lcm = callPackage ../development/libraries/lcm { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 483cb05e6996..308a5259c2cd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6533,6 +6533,7 @@ self: super: with self; {
+ 
+   laszip = callPackage ../development/python-modules/laszip {
+     inherit (pkgs) cmake ninja;
++    inherit (pkgs.__splicedPackages) laszip;
+   };
+ 
+   latex2mathml = callPackage ../development/python-modules/latex2mathml { };

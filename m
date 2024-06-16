@@ -1,32 +1,22 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lua-dbus-proxy
-Date: Sun, 16 Jun 2024 16:09:07 +0000
-Message-ID: <320307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: init
+Date: Sun, 16 Jun 2024 16:10:03 +0000
+Message-ID: <320266.rc1641912280@nixpkgs.nixlore.dev>
+In-Reply-To: <320266@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320307
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266#discussion_r1641912280
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ve/versionInstallHook/hook.sh b/pkgs/by-name/ve/versionInstallHook/hook.sh
+> @@ -0,0 +1,56 @@
+> +_handleCmdOutput(){
+> +    local versionOutput cmdProgram chdir
+> +    cmdProgram=./"$(basename "$1")"
+> +    chdir="$(dirname "$1")"
 
-Simple API around GLib's GIO:GDBusProxy built on top of lgi
-
-**Metadata**
-
-* homepage URL: https://github.com/stefano-m/lua-dbus_proxy
-* source URL: https://luarocks.org/modules/stefano-m/dbus_proxy
-* license: apache
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320307
+I'd prefer if a different workdir is used, since this will pass on programs which only works when in CWD, a pretty serious failure mode. Root might be a decent alternative

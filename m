@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt KVM guest stopped working after upgrade to `nixos-24.05`
-Date: Sun, 16 Jun 2024 12:24:30 +0000
-Message-ID: <320215.c2171499427@nixpkgs.nixlore.dev>
-In-Reply-To: <320215@nixpkgs.nixlore.dev>
-References: <320215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: big opengl cleanups
+Date: Sun, 16 Jun 2024 12:28:42 +0000
+Message-ID: <320228.c2171511374@nixpkgs.nixlore.dev>
+In-Reply-To: <320228@nixpkgs.nixlore.dev>
+References: <320228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320215#issuecomment-2171499427
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320228#issuecomment-2171511374
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://www.libvirt.org/news.html this may have been fixed in 10.2 and 10.3.
+`hardware.drivers` is even worse, because it gives you absolutely no idea what "drivers" there are or why you should care. `graphics` is suboptimal, but `accelerators` is way too non-obvious.

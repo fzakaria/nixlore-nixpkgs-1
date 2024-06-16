@@ -1,50 +1,39 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gmic: 3.3.6 -> 3.4.0
-Date: Sun, 16 Jun 2024 17:41:35 +0000
-Message-ID: <320329.patch.a83610d61775@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gmic-qt: 3.3.6 -> 3.4.0
+Date: Sun, 16 Jun 2024 17:41:36 +0000
+Message-ID: <320329.patch.a58896d4536b@nixpkgs.nixlore.dev>
 In-Reply-To: <320329@nixpkgs.nixlore.dev>
 References: <320329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320329/commits/a83610d6177537a4574e46a0453632eae0008877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320329/commits/a58896d4536b28f11cf1581c613554377f13c6f9
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GreycLab/gmic/compare/v.3.3.6...v.3.4.0
+https://github.com/c-koi/gmic-qt/compare/v.3.3.6...v.3.4.0
 ---
- pkgs/by-name/gm/gmic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gm/gmic-qt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
-index 2afb1f4d40e9..143954e9cf49 100644
---- a/pkgs/by-name/gm/gmic/package.nix
-+++ b/pkgs/by-name/gm/gmic/package.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/by-name/gm/gmic-qt/package.nix b/pkgs/by-name/gm/gmic-qt/package.nix
+index 389f366680c1..9c3d74cbe566 100644
+--- a/pkgs/by-name/gm/gmic-qt/package.nix
++++ b/pkgs/by-name/gm/gmic-qt/package.nix
+@@ -49,13 +49,13 @@ assert lib.assertMsg
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gmic";
+   pname = "gmic-qt${lib.optionalString (variant != "standalone") "-${variant}"}";
 -  version = "3.3.6";
 +  version = "3.4.0";
  
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GreycLab";
-     repo = "gmic";
+   src = fetchFromGitHub {
+     owner = "c-koi";
+     repo = "gmic-qt";
      rev = "v.${finalAttrs.version}";
--    hash = "sha256-gyQP+ulXLMVkNn1Bss7zlQINcTunwbP+MAsftADqtOk=";
-+    hash = "sha256-uK/kgzlUvEAxRB8Wc3Inspv4/8vnjXrCilP1g/QMuCs=";
-   };
- 
-   # TODO: build this from source
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   gmic_stdlib = fetchurl {
-     name = "gmic_stdlib_community.h";
-     url = "http://gmic.eu/gmic_stdlib_community${lib.replaceStrings ["."] [""] finalAttrs.version}.h";
--    hash = "sha256-mj6yOGc+CGY6oFDv9PJ7y9KABdn9DG32m2IVlLAhrsc=";
-+    hash = "sha256-wq8yQ0pxEGH3sOmwmgQfRVluHAC4JBYgs2mto1PNLP4=";
+-    hash = "sha256-0MtQTc2nUF8N1IDIcRxGqfXKULl9ZjnqDt4q84jA5ow=";
++    hash = "sha256-IZMvvhWQwbnyxF3CkvEjySl3o3DB6UucpjqOFR9NjQ0=";
    };
  
    nativeBuildInputs = [

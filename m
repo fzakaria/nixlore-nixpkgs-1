@@ -1,41 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.homeassistant-stubs: 2024.6.2 -> 2024.6.3
-Date: Sun, 16 Jun 2024 22:59:37 +0000
-Message-ID: <320378.patch.15f842377174@nixpkgs.nixlore.dev>
-In-Reply-To: <320378@nixpkgs.nixlore.dev>
-References: <320378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: Allow overriding dependencies
+Date: Sun, 16 Jun 2024 22:59:52 +0000
+Message-ID: <320261.r2121624907@nixpkgs.nixlore.dev>
+In-Reply-To: <320261@nixpkgs.nixlore.dev>
+References: <320261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320378/commits/15f84237717486c8583a828305e2d4c07083ff9b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320261#pullrequestreview-2121624907
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.6.3
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 5a421a1f897b..4d14ee508bcb 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.6.2";
-+  version = "2024.6.3";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-y1TiexWK5aJRa6Kfcdc8rPr+uueKJ2+4n2q6dCPCWjk=";
-+    hash = "sha256-YMoNoR9LT38nkqoo0seaP88XUOcVmSQN1dBKiW+13SM=";
-   };
- 
-   build-system = [
+looks good. 0 builds for nixpkgs-review
+
+Result of `nixpkgs-review pr 320261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+tried a few overrides and the correct things looked like they were being rebuilt.
+
+```
+$  nix-build -E 'with import ./. {}; llvmPackages_18.override { lua5_3 = lua5_3.overrideAttrs { foo =1; };}'
+these 4 derivations will be built:
+  /nix/store/z7vxw6cgh4gzhk5w44x90jnmml3ih0n4-utils.sh.drv
+  /nix/store/784hhifl221ny531a8kzpbj3hmw7msdy-lua-5.3.6.drv
+  /nix/store/n8sr8zdj4g3gxlmjqg85zhknb1s203fp-lldb-18.1.7.drv
+  /nix/store/r7926xvs7abds7m2mjwrbyvy26g9nk6z-lldb-manpages-18.1.7.drv
+```
+
+```
+$ nix-build -E 'with import ./. {}; llvmPackages_18.override { lit = lit.overrideAttrs { foo =1; };}'
+these 4 derivations will be built:
+  /nix/store/9zg056a72jkwrhvg2zz8yjpfp5751i0c-python3.11-lit-17.0.6.drv
+  /nix/store/58qg67s9a06ci66r77sjsn8174i4s9zb-lldb-18.1.7.drv
+  /nix/store/aizdk1y7ksv4pd93dwhd0kp43h4fk4d0-lldb-manpages-18.1.7.drv
+  /nix/store/gp963g3pbn4a1z9fgxhaam2fiafnl6sm-openmp-18.1.7.drv
+```
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

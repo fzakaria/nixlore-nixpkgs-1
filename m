@@ -1,126 +1,137 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pylibjpeg-data: init at unstable-2024-03-24
-Date: Sun, 16 Jun 2024 02:51:04 +0000
-Message-ID: <320172.patch.95af2702bb99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pylibjpeg-openjpeg: init at 2.3.0
+Date: Sun, 16 Jun 2024 02:51:05 +0000
+Message-ID: <320172.patch.3de95c23b118@nixpkgs.nixlore.dev>
 In-Reply-To: <320172@nixpkgs.nixlore.dev>
 References: <320172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320172/commits/95af2702bb99257ebd26b84de8c9587cc47269ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320172/commits/3de95c23b1184f1453b72cf727e71515bae62af8
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously this package was let-bound within python311Packages.pylibjpeg under incorrect version 1.0.0dev0.
 ---
- .../python-modules/pylibjpeg-data/default.nix | 39 +++++++++++++++++++
- .../python-modules/pylibjpeg/default.nix      | 24 ++----------
+ .../python-modules/highdicom/default.nix      |  3 +-
+ .../pylibjpeg-openjpeg/default.nix            | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 44 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pylibjpeg-data/default.nix
+ 3 files changed, 80 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix
 
-diff --git a/pkgs/development/python-modules/pylibjpeg-data/default.nix b/pkgs/development/python-modules/pylibjpeg-data/default.nix
+diff --git a/pkgs/development/python-modules/highdicom/default.nix b/pkgs/development/python-modules/highdicom/default.nix
+index a8828ff93274..65ba5d8bd79a 100644
+--- a/pkgs/development/python-modules/highdicom/default.nix
++++ b/pkgs/development/python-modules/highdicom/default.nix
+@@ -10,6 +10,7 @@
+   pydicom,
+   pylibjpeg,
+   pylibjpeg-libjpeg,
++  pylibjpeg-openjpeg,
+ }:
+ 
+ let
+@@ -45,7 +46,7 @@ buildPythonPackage rec {
+     libjpeg = [
+       pylibjpeg
+       pylibjpeg-libjpeg
+-      #pylibjpeg-openjpeg  # not in nixpkgs yet
++      #pylibjpeg-openjpeg  # broken on aarch64-linux
+     ];
+   };
+ 
+diff --git a/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix
 new file mode 100644
-index 000000000000..dcc14a7fd912
+index 000000000000..33f1b807ac50
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylibjpeg-data/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix
+@@ -0,0 +1,76 @@
 +{
++  stdenv,
 +  lib,
 +  buildPythonPackage,
 +  pythonOlder,
 +  fetchFromGitHub,
-+  flit-core,
++  cmake,
++  cython,
++  poetry-core,
++  setuptools,
++  numpy,
++  openjpeg,
++  pytestCheckHook,
++  pydicom,
++  pylibjpeg,
++  pylibjpeg-data,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pylibjpeg-data";
-+  version = "unstable-2024-03-28";
++  pname = "pylibjpeg-openjpeg";
++  version = "2.3.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "pydicom";
-+    repo = "pylibjpeg-data";
-+    rev = "8253566715800a7fc3d4d949abab102c8172bca0";
-+    hash = "sha256-TzhiZ4LCFZX75h3YRrEFO5kRVc5VwTOJd+1VFW3LsaQ=";
++    repo = "pylibjpeg-openjpeg";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cCDnARElNn+uY+HQ39OnGJRz2vTz0I8s0Oe+qGvqM1o=";
 +  };
 +
-+  build-system = [ flit-core ];
++  # don't use vendored openjpeg submodule:
++  # (note build writes into openjpeg source dir, so we have to make it writable)
++  postPatch = ''
++    rmdir lib/openjpeg
++    cp -r ${openjpeg.src} lib/openjpeg
++    chmod +rwX -R lib/openjpeg
++  '';
 +
-+  doCheck = false; # no tests
++  dontUseCmakeConfigure = true;
 +
-+  pythonImportsCheck = [
-+    "ljdata"
-+    "ljdata.ds"
-+    "ljdata.jpg"
++  build-system = [
++    cmake
++    cython
++    poetry-core
++    setuptools
 +  ];
 +
++  dependencies = [ numpy ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pydicom
++    pylibjpeg-data
++    pylibjpeg
++  ];
++  disabledTestPaths = [
++    # ignore a few Python test files (e.g. performance tests) in openjpeg itself:
++    "lib/openjpeg"
++  ];
++
++  pytestFlagsArray = [ "openjpeg/tests" ];
++
++  pythonImportsCheck = [ "openjpeg" ];
++
 +  meta = {
-+    description = "JPEG and DICOM data used for testing pylibjpeg";
-+    homepage = "https://github.com/pydicom/pylibjpeg-data";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.bcdarwin ];
++    description = "A J2K and JP2 plugin for pylibjpeg";
++    homepage = "https://github.com/pydicom/pylibjpeg-openjpeg";
++    license = [ lib.licenses.mit ];
++    maintainers = with lib.maintainers; [ bcdarwin ];
++    # x86-linux: test_encode.py::TestEncodeBuffer failures
++    # darwin: numerous test failures, seemingly due to issues setting up test data
++    broken = (stdenv.isAarch64 && stdenv.isLinux) || stdenv.isDarwin;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/pylibjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg/default.nix
-index 468a00d8ef72..4f5a3cbeb846 100644
---- a/pkgs/development/python-modules/pylibjpeg/default.nix
-+++ b/pkgs/development/python-modules/pylibjpeg/default.nix
-@@ -8,28 +8,10 @@
-   setuptools,
-   numpy,
-   pydicom,
-+  pylibjpeg-data,
-   pylibjpeg-libjpeg,
- }:
- 
--let
--  pylibjpeg-data = buildPythonPackage {
--    pname = "pylibjpeg-data";
--    version = "1.0.0dev0";
--    pyproject = true;
--
--    nativeBuildInputs = [ setuptools ];
--
--    src = fetchFromGitHub {
--      owner = "pydicom";
--      repo = "pylibjpeg-data";
--      rev = "2ab4b8a65b070656eca2582bd23197a3d01cdccd";
--      hash = "sha256-cFE1XjrqyGqwHCYGRucXK+q4k7ftUIbYwBw4WwIFtEc=";
--    };
--
--    doCheck = false;
--  };
--in
--
- buildPythonPackage rec {
-   pname = "pylibjpeg";
-   version = "2.0.0";
-@@ -44,9 +26,9 @@ buildPythonPackage rec {
-     hash = "sha256-qGtrphsBBVieGS/8rdymbsjLMU/QEd7zFNAANN8bD+k=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [ numpy ];
-+  dependencies = [ numpy ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16ffb80ef7e9..a13c5f3f1882 100644
+index a13c5f3f1882..f704d3d042d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11389,6 +11389,8 @@ self: super: with self; {
+@@ -11393,6 +11393,8 @@ self: super: with self; {
  
-   pylibjpeg = callPackage ../development/python-modules/pylibjpeg { };
- 
-+  pylibjpeg-data = callPackage ../development/python-modules/pylibjpeg-data { };
-+
    pylibjpeg-libjpeg = callPackage ../development/python-modules/pylibjpeg-libjpeg { };
  
++  pylibjpeg-openjpeg = callPackage ../development/python-modules/pylibjpeg-openjpeg { };
++
    pyliblo = callPackage ../development/python-modules/pyliblo { };
+ 
+   pylibmc = callPackage ../development/python-modules/pylibmc { };

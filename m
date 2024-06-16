@@ -1,53 +1,44 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] famistudio: Fix GLFW startup
-Date: Sun, 16 Jun 2024 09:25:08 +0000
-Message-ID: <320211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] famistudio: Fix GLFW startup
+Date: Sun, 16 Jun 2024 09:25:09 +0000
+Message-ID: <320211.patch.f3a6952b9263@nixpkgs.nixlore.dev>
+In-Reply-To: <320211@nixpkgs.nixlore.dev>
+References: <320211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320211/commits/f3a6952b9263216126101d652cdc487e3b3ab886
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport of a fix from #317880
-
 Needs libGL.
 
 (cherry picked from commit b5dff14c82667fa0a598fee94e8cf494eb242bb9)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/famistudio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320211
-base-commit: fed2354854f6da852a12e8e59e4414de794771f9
+diff --git a/pkgs/applications/audio/famistudio/default.nix b/pkgs/applications/audio/famistudio/default.nix
+index 3d7b0563ac22..b60b2720e98d 100644
+--- a/pkgs/applications/audio/famistudio/default.nix
++++ b/pkgs/applications/audio/famistudio/default.nix
+@@ -6,6 +6,7 @@
+ , fetchFromGitHub
+ , ffmpeg
+ , glfw
++, libglvnd
+ , libogg
+ , libvorbis
+ , makeWrapper
+@@ -89,6 +90,10 @@ buildDotnetModule rec {
+   dotnet-sdk = dotnetCorePackages.sdk_7_0;
+   dotnet-runtime = dotnetCorePackages.runtime_7_0;
+ 
++  runtimeDeps = lib.optionals stdenv.hostPlatform.isLinux [
++    libglvnd
++  ];
++
+   executables = [ "FamiStudio" ];
+ 
+   postInstall = ''

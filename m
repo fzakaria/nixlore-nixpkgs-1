@@ -1,47 +1,66 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_paho-mqtt-cpp:_1.3.2_=E2=86=92_1.4.0?=
-Date: Mon, 17 Jun 2024 15:54:31 +0000
-Message-ID: <320563@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_paho-mqtt-cpp:_1.3.2_=E2=86=92_1.4.0?=
+Date: Mon, 17 Jun 2024 15:54:32 +0000
+Message-ID: <320563.patch.653397e1ab22@nixpkgs.nixlore.dev>
+In-Reply-To: <320563@nixpkgs.nixlore.dev>
+References: <320563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320563/commits/653397e1ab2236a47e786a48d561c5cbb53a8ccf
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/eclipse/paho.mqtt.cpp/releases
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/paho-mqtt-cpp/default.nix       | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320563
-base-commit: 3d628604006d3f907230810823d345eb9026db50
+diff --git a/pkgs/development/libraries/paho-mqtt-cpp/default.nix b/pkgs/development/libraries/paho-mqtt-cpp/default.nix
+index 6f1b9b215e26..cf94f358cd24 100644
+--- a/pkgs/development/libraries/paho-mqtt-cpp/default.nix
++++ b/pkgs/development/libraries/paho-mqtt-cpp/default.nix
+@@ -1,19 +1,31 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openssl, paho-mqtt-c, enableStatic ? stdenv.hostPlatform.isStatic, enableShared ? !stdenv.hostPlatform.isStatic }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  openssl,
++  paho-mqtt-c,
++  enableStatic ? stdenv.hostPlatform.isStatic,
++  enableShared ? !stdenv.hostPlatform.isStatic,
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "paho.mqtt.cpp";
+-  version = "1.3.2";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eclipse";
+     repo = "paho.mqtt.cpp";
+-    rev = "v${version}";
+-    hash = "sha256-c2umToT4w+L7bgzp1bCEcb0ECHvxKZ2t6JI5SmUySPo=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-XAQSNjO34b2BPzAf7x4a+74UdKFH5lYNMJm4kE16nkA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ openssl paho-mqtt-c ];
++  buildInputs = [
++    openssl
++    paho-mqtt-c
++  ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "PAHO_WITH_SSL" true)
+@@ -28,4 +40,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.unix;
+   };
+-}
++})

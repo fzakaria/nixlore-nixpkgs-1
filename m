@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: 2.10.16 -> 2.10.18
-Date: Mon, 17 Jun 2024 20:25:07 +0000
-Message-ID: <320262.merged.1718655907@nixpkgs.nixlore.dev>
-In-Reply-To: <320262@nixpkgs.nixlore.dev>
-References: <320262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Mon, 17 Jun 2024 20:25:15 +0000
+Message-ID: <320463.rc1643393468@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.r2123841335@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.r2123841335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320262
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1643393468
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3232264ea9a4d15a7decad7fe2e0c75a6fd6b4d.
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  rev = "1.0.6";
+> +
+> +  pname = "fish-lsp";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ndonfris";
+> +    repo = "fish-lsp";
+> +    inherit rev;
+
+```suggestion
+    rev = version;
+```

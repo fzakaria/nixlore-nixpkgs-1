@@ -1,64 +1,81 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos-rebuild, nixos-install: add support for --file and --attr flags
-Date: Mon, 17 Jun 2024 06:57:40 +0000
-Message-ID: <320462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos-rebuild: reverse some conditionals and factor out getNixDrv
+Date: Mon, 17 Jun 2024 06:57:41 +0000
+Message-ID: <320462.patch.94750008787d@nixpkgs.nixlore.dev>
+In-Reply-To: <320462@nixpkgs.nixlore.dev>
+References: <320462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320462/commits/94750008787d0a406b2ef2868f09081fc8d16dcf
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Allows building NixOS and using nixos-rebuild commands with a NixOS configuration located in plain nix file. This is useful for using nixos-rebuild command with a NixOS system configuration located in a nix file that is not a flake or a NixOS configuration module.
-
-if you want to test this feature with your own configuration (if not using flakes), you can use this
-```nix
-{ nixosEval ? import <nixpkgs/nixos/lib/eval-config.nix> }:
-
-nixosEval {
-  modules = [( import <path/to/nixosConfiguration.nix> )];
-}
-```
-NixOS configuration in plain nix file can be created using `nixos` function in nixpkgs, or importing and calling `nixos/lib/eval-config.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - nixos/tests/installer.nix simple
-  - nixos/tests/installer.nix switchToFlake
-  - nixos/tests/installer.nix switchToByAttr (new test)
-  - nixos/tests/installer.nix switchFromByAttrToFlake (new test)
-  - [x] made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+in "building nix" section, removes indent clutter
 ---
+ .../linux/nixos-rebuild/nixos-rebuild.sh      | 48 ++++++++++---------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
 
-maintainer mention: @Profpatsch
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320462
-base-commit: 669466bbc63ce7ba8e111809b83893f8cb8f2475
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index fb7c8b2322a7..364c3dc4c003 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -490,31 +490,35 @@ prebuiltNix() {
+     fi
+ }
+ 
+-if [[ -n $buildNix && -z $flake ]]; then
+-    log "building Nix..."
++getNixDrv() {
+     nixDrv=
+-    if ! nixDrv="$(runCmd nix-instantiate '<nixpkgs/nixos>' --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then
+-        if ! nixDrv="$(runCmd nix-instantiate '<nixpkgs>' --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then
+-            if ! nixStorePath="$(runCmd nix-instantiate --eval '<nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix>' -A "$(nixSystem)" | sed -e 's/^"//' -e 's/"$//')"; then
+-                nixStorePath="$(prebuiltNix "$(uname -m)")"
+-            fi
+-            if ! runCmd nix-store -r "$nixStorePath" --add-root "${tmpDir}/nix" --indirect \
+-                --option extra-binary-caches https://cache.nixos.org/; then
+-                log "warning: don't know how to get latest Nix"
+-            fi
+-            # Older version of nix-store -r don't support --add-root.
+-            [ -e "$tmpDir/nix" ] || ln -sf "$nixStorePath" "$tmpDir/nix"
+-            if [ -n "$buildHost" ]; then
+-                remoteNixStorePath="$(runCmd prebuiltNix "$(buildHostCmd uname -m)")"
+-                remoteNix="$remoteNixStorePath/bin"
+-                if ! buildHostCmd nix-store -r "$remoteNixStorePath" \
+-                  --option extra-binary-caches https://cache.nixos.org/ >/dev/null; then
+-                    remoteNix=
+-                    log "warning: don't know how to get latest Nix"
+-                fi
+-            fi
++
++    if nixDrv="$(runCmd nix-instantiate '<nixpkgs/nixos>' --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
++    if nixDrv="$(runCmd nix-instantiate '<nixpkgs>' --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then return; fi
++
++    if ! nixStorePath="$(runCmd nix-instantiate --eval '<nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix>' -A "$(nixSystem)" | sed -e 's/^"//' -e 's/"$//')"; then
++        nixStorePath="$(prebuiltNix "$(uname -m)")"
++    fi
++    if ! runCmd nix-store -r "$nixStorePath" --add-root "${tmpDir}/nix" --indirect \
++        --option extra-binary-caches https://cache.nixos.org/; then
++        log "warning: don't know how to get latest Nix"
++    fi
++    # Older version of nix-store -r don't support --add-root.
++    [ -e "$tmpDir/nix" ] || ln -sf "$nixStorePath" "$tmpDir/nix"
++    if [ -n "$buildHost" ]; then
++        remoteNixStorePath="$(runCmd prebuiltNix "$(buildHostCmd uname -m)")"
++        remoteNix="$remoteNixStorePath/bin"
++        if ! buildHostCmd nix-store -r "$remoteNixStorePath" \
++          --option extra-binary-caches https://cache.nixos.org/ >/dev/null; then
++            remoteNix=
++            log "warning: don't know how to get latest Nix"
+         fi
+     fi
++}
++
++if [[ -n $buildNix && -z $flake ]]; then
++    log "building Nix..."
++    getNixDrv
+     if [ -a "$nixDrv" ]; then
+         nix-store -r "$nixDrv"'!'"out" --add-root "$tmpDir/nix" --indirect >/dev/null
+         if [ -n "$buildHost" ]; then

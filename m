@@ -1,53 +1,80 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] exhibit: init at 1.2.0; enable f3d and vtk external rendering, add f3d python module
-Date: Mon, 17 Jun 2024 15:10:10 +0000
-Message-ID: <320555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.f3d: add python module
+Date: Mon, 17 Jun 2024 15:10:11 +0000
+Message-ID: <320555.patch.6ffd76f0801f@nixpkgs.nixlore.dev>
+In-Reply-To: <320555@nixpkgs.nixlore.dev>
+References: <320555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555/commits/6ffd76f0801fbcc2c1891a2640619f174f06aa6d
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/5556ac3c-c6d3-4b5b-93db-02562c48cf63)
-
-See https://github.com/Nokse22/Exhibit?tab=readme-ov-file#screenshots-credits for some testing models.
-
-I'm not sure if the changes to vtk are justified, but it built successfully and only increased the closure size by 0.5M. EGL support is necessary to run this application under wayland.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/f3d/default.nix | 17 ++++++++++++++---
+ pkgs/top-level/python-packages.nix         |  5 +++++
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320555
-base-commit: 1006246986bbf219bb1cd52534bef672badef622
+diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
+index dd893ba9a976..ef0ee16e4ed6 100644
+--- a/pkgs/applications/graphics/f3d/default.nix
++++ b/pkgs/applications/graphics/f3d/default.nix
+@@ -6,11 +6,11 @@
+ , gzip
+ , vtk_9
+ , autoPatchelfHook
+-, libX11
+-, libGL
+ , Cocoa
+ , OpenGL
++, python3Packages
+ , withManual ? !stdenv.isDarwin
++, withPythonBinding ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -37,7 +37,16 @@ stdenv.mkDerivation rec {
+     autoPatchelfHook
+   ];
+ 
+-  buildInputs = [ vtk_9 ] ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
++  buildInputs = [
++    vtk_9
++  ] ++ lib.optionals stdenv.isDarwin [
++    Cocoa
++    OpenGL
++  ] ++ lib.optionals withPythonBinding [
++    python3Packages.python
++    # Using C++ header files, not Python import
++    python3Packages.pybind11
++  ];
+ 
+   cmakeFlags = [
+     # conflict between VTK and Nixpkgs;
+@@ -47,6 +56,8 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_INSTALL_BINDIR=bin"
+   ] ++ lib.optionals withManual [
+     "-DF3D_LINUX_GENERATE_MAN=ON"
++  ] ++ lib.optionals withPythonBinding [
++    "-DF3D_BINDINGS_PYTHON=ON"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 483cb05e6996..b7f038b4217a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4052,6 +4052,11 @@ self: super: with self; {
+ 
+   ezyrb = callPackage ../development/python-modules/ezyrb { };
+ 
++  f3d = toPythonModule (pkgs.f3d.override {
++    withPythonBinding = true;
++    python3Packages = self;
++  });
++
+   f5-icontrol-rest = callPackage ../development/python-modules/f5-icontrol-rest { };
+ 
+   f5-sdk = callPackage ../development/python-modules/f5-sdk { };

@@ -1,25 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-24.05] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Mon, 17 Jun 2024 22:11:34 +0000
-Message-ID: <318311.rc1643483661@nixpkgs.nixlore.dev>
-In-Reply-To: <318311.rc1643406330@nixpkgs.nixlore.dev>
-References: <318311@nixpkgs.nixlore.dev> <318311.rc1643406330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: fix gjs
+Date: Mon, 17 Jun 2024 23:43:38 +0000
+Message-ID: <318348.merged.1718667818@nixpkgs.nixlore.dev>
+In-Reply-To: <318348@nixpkgs.nixlore.dev>
+References: <318348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311#discussion_r1643483661
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-> @@ -52,7 +54,7 @@ in
->        description = "Whether to enable seamless mode. When activated windows from the guest appear next to the windows of the host.";
->      };
->  
-> -    draganddrop = mkOption {
-> +    dragAndDrop = mkOption {
-
-Yeah, I added it due to [this](https://github.com/NixOS/nixpkgs/pull/316400#discussion_r1627348536) comment, tbh.
-
-I'll undo the rename-related changes
+Merged into master as 3f170d4126a52e241f4333a2dba9e3f46d75ae37.

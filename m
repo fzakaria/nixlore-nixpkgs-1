@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.bierner.markdown-footnotes: init at 0.1.1
-Date: Mon, 17 Jun 2024 16:40:42 +0000
-Message-ID: <320558.merged.1718642442@nixpkgs.nixlore.dev>
-In-Reply-To: <320558@nixpkgs.nixlore.dev>
-References: <320558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-x: 1.2 -> 1.2.1
+Date: Mon, 17 Jun 2024 16:42:27 +0000
+Message-ID: <320562.merged.1718642547@nixpkgs.nixlore.dev>
+In-Reply-To: <320562@nixpkgs.nixlore.dev>
+References: <320562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320558
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320562
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 132784568c17d4c5a985e23bf280e7040c3e945e.
+Merged into master as e686fb141fe6baf34c864845fdda5f11b3d56b41.

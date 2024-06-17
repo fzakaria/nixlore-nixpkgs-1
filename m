@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thehabbos007" <thehabbos007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.spectral-cube: patch distutils to provide python3.12 compatibility
-Date: Mon, 17 Jun 2024 07:27:44 +0000
-Message-ID: <320017.merged.1718609264@nixpkgs.nixlore.dev>
-In-Reply-To: <320017@nixpkgs.nixlore.dev>
-References: <320017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-rust-crate: quote build script output env var
+Date: Mon, 17 Jun 2024 07:54:49 +0000
+Message-ID: <319782.c2172554616@nixpkgs.nixlore.dev>
+In-Reply-To: <319782@nixpkgs.nixlore.dev>
+References: <319782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320017
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319782#issuecomment-2172554616
+X-GitHub-Login: thehabbos007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11eb12b0cafd044ebdfd7353bd1aafb56976b232.
+@Kranzes Yes, I'll open up a pr soon. I realize we grep for specific values that do not have anything to do with the new `metadata` change. So we should be able to simply adjust the regex

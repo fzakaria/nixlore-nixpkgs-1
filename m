@@ -1,12 +1,12 @@
 From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpng: fix build on FreeBSD
-Date: Mon, 17 Jun 2024 05:51:09 +0000
-Message-ID: <318172.rc1642214658@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 05:52:08 +0000
+Message-ID: <318172.rc1642215184@nixpkgs.nixlore.dev>
 In-Reply-To: <318172.rc1642206197@nixpkgs.nixlore.dev>
 References: <318172@nixpkgs.nixlore.dev> <318172.rc1642206197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318172#discussion_r1642214658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318172#discussion_r1642215184
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-_crosses fingers that I'm doing the rebase right_
+Looks like that worked :) Let's see what ofborg has to say!

@@ -1,48 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `boot.loader.raspberrypi.firmwareConfig` got deprecated without providing alternatives
-Date: Mon, 17 Jun 2024 15:23:46 +0000
-Message-ID: <320557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.bierner.markdown-footnotes: init at 0.1.1
+Date: Mon, 17 Jun 2024 15:24:24 +0000
+Message-ID: <320558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320557
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320558
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Commit https://github.com/NixOS/nixpkgs/commit/a6e61a1ea9c71cec5eb83b1dc800805f55594a83 deprecated several options for raspberrypi boards due to them never having worked well. 
+## Description of changes
 
-Specifically the `boot.loader.raspberryPi.firmwareConfig` was not given any alternative apart from a vague example using `hardware.deviceTree.overlays` on the [wiki](https://wiki.nixos.org/wiki/NixOS_on_ARM/Raspberry_Pi_4#Enabling_the_SPI) with no explanation how to port preexisting `dtoverlay`/`dtparam` entries. Searching for github issues around dtoverlay/peripherals seems to indicate people have kept using the deprecated options which suggests there is an issue in documentation on how to migrate. 
+Adds https://marketplace.visualstudio.com/items?itemName=bierner.markdown-footnotes.
 
-This would also be very useful for people migrating non-nixos setups using `/boot/config.txt` to nixos by greatly lowering the entry barrier of porting peripheral setups. 
+## Things done
 
-### Expected behavior
-A description, or a reference to a chapter in the manual, in the docstring/deprecation warning explaining how to port existing code using `config.txt` entries instead of just telling users their config will break with 24.11. 
-
-### Notify maintainers
-
-@samueldr (as the deprecator of the options)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[root@localhost:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20240612.cc54fb4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/aa0zsahvyqnvzkicsh29jirm9hwv95pg-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/320557
+GitHub: https://github.com/NixOS/nixpkgs/pull/320558
+base-commit: 52210def49219427b7a7d2d275530a1b61b4fc47

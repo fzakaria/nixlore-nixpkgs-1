@@ -1,15 +1,20 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.django-crispy-forms: 2.1 -> 2.2
-Date: Mon, 17 Jun 2024 09:27:14 +0000
-Message-ID: <320392.c2172857363@nixpkgs.nixlore.dev>
-In-Reply-To: <320392@nixpkgs.nixlore.dev>
-References: <320392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.llama-index: relax dependency llama-index-core
+Date: Mon, 17 Jun 2024 09:27:21 +0000
+Message-ID: <320493.c2172857582@nixpkgs.nixlore.dev>
+In-Reply-To: <320493@nixpkgs.nixlore.dev>
+References: <320493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320392#issuecomment-2172857363
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320493#issuecomment-2172857582
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test tandoor-recipes
+Result of `nixpkgs-review pr 320493` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.llama-index
+- python311Packages.llama-index.dist

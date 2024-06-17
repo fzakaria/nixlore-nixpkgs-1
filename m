@@ -1,58 +1,55 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] haskellPackages.scat: unbreak
-Date: Mon, 17 Jun 2024 16:28:39 +0000
-Message-ID: <320568.patch.4636757b18c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] haskell.compiler.ghc96: hadrian patch fix for fully_static
+Date: Mon, 17 Jun 2024 16:28:40 +0000
+Message-ID: <320568.patch.6457cf0c0141@nixpkgs.nixlore.dev>
 In-Reply-To: <320568@nixpkgs.nixlore.dev>
 References: <320568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320568/commits/4636757b18c6c3496f74d5908b871ba56c8273f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320568/commits/6457cf0c0141933ed396d2544b8f52202d5d6803
 X-GitHub-Login: lcoogan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-common.nix | 9 ++++-----
- .../configuration-hackage2nix/broken.yaml                | 1 -
- 2 files changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/ghc/common-hadrian.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5252b2e6c1a0..20db1716580f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1359,18 +1359,17 @@ self: super: {
-     '';
-   }) super.PortMidi;
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 2ebb552ec609..4c74d81e67c9 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -13,6 +13,7 @@
+ , pkgsBuildTarget
+ , pkgsHostTarget
+ , targetPackages
++, fetchpatch
  
--  # Fix for base >= 4.11
-   scat = overrideCabal (drv: {
-     patches = [
--      # Fix build with base >= 4.11
-+      # Fix build with base >= 4.11 (https://github.com/redelmann/scat/pull/6)
-       (fetchpatch {
-         url = "https://github.com/redelmann/scat/commit/429f22944b7634b8789cb3805292bcc2b23e3e9f.diff";
-         hash = "sha256-FLr1KfBaSYzI6MiZIBY1CkgAb5sThvvgjrSAN8EV0h4=";
-       })
--      # Fix build with vector >= 0.13
-+      # Fix build with vector >= 0.13, mtl >= 2.3 (https://github.com/redelmann/scat/pull/8)
-       (fetchpatch {
--        url = "https://github.com/redelmann/scat/commit/e21cc9c17b5b605b5bc0aacad66d44bbe0beb8c4.diff";
--        hash = "sha256-MifHb2EKZx8skOcs+2t54CzxAS4PaEC0OTEfq4yVXzk=";
-+        url = "https://github.com/redelmann/scat/compare/e8e064f7e6a152fe25a6ccd743573a16974239d0..c6a3636548d628f32d8edc73a333188ce24141a7.patch";
-+        hash = "sha256-BU4MUn/TnZHpZBlX1vDHE7QZva5yhlLTb8zwpx7UScI";
-       })
-     ];
-   }) super.scat;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 49153fe02b73..63db50732055 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5187,7 +5187,6 @@ broken-packages:
-   - scale # failure in job https://hydra.nixos.org/build/233222189 at 2023-09-02
-   - scaleimage # failure in job https://hydra.nixos.org/build/233240688 at 2023-09-02
-   - scalendar # failure in job https://hydra.nixos.org/build/233206581 at 2023-09-02
--  - scat # failure in job https://hydra.nixos.org/build/252730427 at 2024-03-16
-   - scc # failure in job https://hydra.nixos.org/build/233247446 at 2023-09-02
-   - scgi # failure in job https://hydra.nixos.org/build/233247314 at 2023-09-02
-   - schedevr # failure in job https://hydra.nixos.org/build/233240124 at 2023-09-02
+ # build-tools
+ , bootPkgs
+@@ -170,6 +171,13 @@
+            then ./docs-sphinx-7-ghc98.patch
+            else ./docs-sphinx-7.patch )
+         ]
++        ++ lib.optionals (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8") [
++          (fetchpatch {
++            name = "fix-fully_static.patch";
++            url = "https://gitlab.haskell.org/ghc/ghc/-/commit/1bb24432ff77e11a0340a7d8586e151e15bba2a1.diff";
++            hash = "sha256-MpvTmFFsNiPDoOp9BhZyWeapeibQ77zgEV+xzZ1UAXs=";
++          })
++        ]
+         ++ lib.optionals (stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64) [
+           # Prevent the paths module from emitting symbols that we don't use
+           # when building with separate outputs.
+@@ -555,10 +563,6 @@ stdenv.mkDerivation ({
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+-    # https://github.com/NixOS/nixpkgs/issues/208959
+-    broken =
+-      (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8")
+-      && stdenv.targetPlatform.isStatic;
+   };
+ 
+   dontStrip = targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm;

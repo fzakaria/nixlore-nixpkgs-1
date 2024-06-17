@@ -1,15 +1,15 @@
-From: "thehabbos007" <thehabbos007@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-rust-crate: quote build script output env var
-Date: Mon, 17 Jun 2024 07:54:49 +0000
-Message-ID: <319782.c2172554616@nixpkgs.nixlore.dev>
-In-Reply-To: <319782@nixpkgs.nixlore.dev>
-References: <319782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.push-notify-apn: unbroken
+Date: Mon, 17 Jun 2024 07:55:27 +0000
+Message-ID: <319890.c2172555741@nixpkgs.nixlore.dev>
+In-Reply-To: <319890@nixpkgs.nixlore.dev>
+References: <319890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319782#issuecomment-2172554616
-X-GitHub-Login: thehabbos007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319890#issuecomment-2172555741
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kranzes Yes, I'll open up a pr soon. I realize we grep for specific values that do not have anything to do with the new `metadata` change. So we should be able to simply adjust the regex
+btw. you might be interested in registering as a maintainer for some haskell packages. Have a look at the maintainers section in the Haskell main.yaml file if that is the case.

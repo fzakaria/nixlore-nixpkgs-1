@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modules/obs-studio: optionally enable v4l2loopback
-Date: Fri, 14 Jun 2024 22:00:29 +0000
-Message-ID: <312112.c2168817141@nixpkgs.nixlore.dev>
-In-Reply-To: <312112@nixpkgs.nixlore.dev>
-References: <312112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] odoo: fix odoo16; add odoo17
+Date: Mon, 17 Jun 2024 08:14:40 +0000
+Message-ID: <312060.c2172594662@nixpkgs.nixlore.dev>
+In-Reply-To: <312060@nixpkgs.nixlore.dev>
+References: <312060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112#issuecomment-2168817141
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312060#issuecomment-2172594662
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @flexiondotorg how can I merge my code with that PR?
+Rebased on top of latest `master`.
 
-My PR is stalled right now as I have not managed to write tests (that would start a VM, run OBS and check that it runs fine using OCR).
-
-If you want to pick my changes and include them in your PR, please do not hesitate to do so.
+@mkg20001 I've polished this as much as I know how, please review.

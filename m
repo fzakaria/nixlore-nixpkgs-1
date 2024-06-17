@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.steam-runtime: 0.20231127.68515 -> 0.20240415.84615
-Date: Mon, 17 Jun 2024 18:29:18 +0000
-Message-ID: <293540.merged.1718648958@nixpkgs.nixlore.dev>
-In-Reply-To: <293540@nixpkgs.nixlore.dev>
-References: <293540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxp-bridge: init at 0.13.0
+Date: Mon, 17 Jun 2024 19:50:13 +0000
+Message-ID: <293268.c2174302074@nixpkgs.nixlore.dev>
+In-Reply-To: <293268@nixpkgs.nixlore.dev>
+References: <293268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293540
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293268#issuecomment-2174302074
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb0dbbfa3b5b1f7c2249d2b8ed688ea4bb06825c.
+Looks like package source repository has been archived.

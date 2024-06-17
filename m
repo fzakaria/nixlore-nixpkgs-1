@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.weconnect: 0.60.2 -> 0.60.3
-Date: Mon, 17 Jun 2024 23:26:49 +0000
-Message-ID: <320636.patch.a11dd36f4108@nixpkgs.nixlore.dev>
-In-Reply-To: <320636@nixpkgs.nixlore.dev>
-References: <320636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.meganrogge.template-string-converter: init at 0.6.1
+Date: Mon, 17 Jun 2024 23:28:17 +0000
+Message-ID: <320592.r2124071367@nixpkgs.nixlore.dev>
+In-Reply-To: <320592@nixpkgs.nixlore.dev>
+References: <320592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320636/commits/a11dd36f4108f0a8b9099134b925d52a543071d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320592#pullrequestreview-2124071367
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
-index e653d684d447..cba91268a5eb 100644
---- a/pkgs/development/python-modules/weconnect/default.nix
-+++ b/pkgs/development/python-modules/weconnect/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect";
--  version = "0.60.2";
-+  version = "0.60.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VM4qCe+VMnfKXioUHTjOeBSniwpq44fvbN1k1jG6puk=";
-+    hash = "sha256-eIGzcuSKzcpE6UPQKmv0kcFcIFizWOunfOJDHfcw7Yk=";
-   };
- 
-   postPatch = ''
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

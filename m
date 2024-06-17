@@ -1,15 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: takes `passthru` and enhance overriding
-Date: Mon, 17 Jun 2024 13:17:46 +0000
-Message-ID: <294329.c2173375307@nixpkgs.nixlore.dev>
-In-Reply-To: <294329@nixpkgs.nixlore.dev>
-References: <294329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] clevis: 19 -> 20
+Date: Mon, 17 Jun 2024 19:26:07 +0000
+Message-ID: <294314.rc1643337079@nixpkgs.nixlore.dev>
+In-Reply-To: <294314.patch.45131772f94c@nixpkgs.nixlore.dev>
+References: <294314@nixpkgs.nixlore.dev> <294314.patch.45131772f94c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329#issuecomment-2173375307
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294314#discussion_r1643337079
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you help take another look?
+> diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
+> @@ -0,0 +1,125 @@
+> +{
+> +  lib,
+> +  asciidoc,
+
+A way to get rid of this `callPackage`, and keep the "API" of this `asciidoc` argument is this:
+
+```suggestion
+  asciidoc-full,
+  asciidoc ? asciidoc-full,
+```

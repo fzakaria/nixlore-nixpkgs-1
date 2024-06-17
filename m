@@ -1,47 +1,39 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.open-webui: add `rapidocr-onnxruntime` deps
-Date: Mon, 17 Jun 2024 19:08:54 +0000
-Message-ID: <320595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.open-webui: add `rapidocr-onnxruntime` deps
+Date: Mon, 17 Jun 2024 19:08:55 +0000
+Message-ID: <320595.patch.5b616f8e4d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <320595@nixpkgs.nixlore.dev>
+References: <320595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320595/commits/5b616f8e4d5cae51489cb3afb15e77e78c7d6f0e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/open-webui/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320595
-base-commit: 6af3bdc983336803670a23e4dc8e5a5317a88eca
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index f0022b07dcfd..1292ff3c2792 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -59,8 +59,6 @@ python3.pkgs.buildPythonApplication rec {
+     "opencv-python-headless"
+     # using `psycopg2` instead
+     "psycopg2-binary"
+-    # package request: https://github.com/NixOS/nixpkgs/issues/317065
+-    "rapidocr-onnxruntime"
+   ];
+ 
+   dependencies = with python3.pkgs; [
+@@ -106,6 +104,7 @@ python3.pkgs.buildPythonApplication rec {
+     pytube
+     pyxlsb
+     rank-bm25
++    rapidocr-onnxruntime
+     requests
+     sentence-transformers
+     unstructured

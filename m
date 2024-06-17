@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/flood: init
-Date: Mon, 17 Jun 2024 22:34:35 +0000
-Message-ID: <317530.rc1643498164@nixpkgs.nixlore.dev>
-In-Reply-To: <317530.rc1643293670@nixpkgs.nixlore.dev>
-References: <317530@nixpkgs.nixlore.dev> <317530.rc1643293670@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 22:34:46 +0000
+Message-ID: <317530.rc1643498262@nixpkgs.nixlore.dev>
+In-Reply-To: <317530.rc1643292206@nixpkgs.nixlore.dev>
+References: <317530@nixpkgs.nixlore.dev> <317530.rc1643292206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317530#discussion_r1643498164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317530#discussion_r1643498262
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/torrent/flood.nix b/nixos/modules/services/torrent/flood.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +      description = "Host to bind webserver.";
-> +      default = "0.0.0.0";
+> +      description = "User account used to run flood.";
+> +      default = "flood";
 > +    };
-> +    runDir = lib.mkOption {
-> +      type = lib.types.path;
-> +      description = "Directory to store Flood configuration. Needs to be readable/writable by Flood's user/group.";
-> +      default = "/var/lib/flood";
+> +    group = lib.mkOption {
+> +      type = lib.types.str;
+> +      description = "Group account used to run flood.";
+> +      default = "flood";
 > +    };
 
 Done.

@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: 0-unstable-2024-06-05 -> 0-unstable-2024-06-13
-Date: Mon, 17 Jun 2024 00:01:26 +0000
-Message-ID: <320390.patch.97b983d0d803@nixpkgs.nixlore.dev>
-In-Reply-To: <320390@nixpkgs.nixlore.dev>
-References: <320390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysmenu: init at unstable-2024-06-13
+Date: Mon, 17 Jun 2024 00:06:01 +0000
+Message-ID: <320387.rc1642018903@nixpkgs.nixlore.dev>
+In-Reply-To: <320387.patch.5a2f8d17cf51@nixpkgs.nixlore.dev>
+References: <320387@nixpkgs.nixlore.dev> <320387.patch.5a2f8d17cf51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320390/commits/97b983d0d803123130281ef77be2c534577ce267
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320387#discussion_r1642018903
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sy/sysmenu/package.nix b/pkgs/by-name/sy/sysmenu/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pname = "sysmenu";
+> +  version = "unstable-13-06-2024";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "System64fumo";
+> +    repo = "sysmenu";
+> +    rev = "0b891e5d27f286b867d4a0984ee284a3456de851";
+> +    sha256 = "sha256-zI6dmS+ZqcGrG/joWouqrMNQfTRflP677kYJLJEWTBc=";
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index 46e0dec0d111..26d4ff979645 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ols";
--  version = "0-unstable-2024-06-05";
-+  version = "0-unstable-2024-06-13";
- 
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "c4996b10d88aed9a0028c92ea54c42e4e9aeb39f";
--    hash = "sha256-PnajCKfk4XVR1FwG5ySzL/ibpwie+Xhr6MxHeXZiKmg=";
-+    rev = "09f865e685f8ebddaf994e51baeabed795e7f849";
-+    hash = "sha256-JdKmXMyRZCf6UYo5sKmiIaeZNgnbUm5ALP39tf6z36w=";
-   };
- 
-   postPatch = ''
+`hash` is preferred over sha256 for new packages
+```suggestion
+    hash = "sha256-zI6dmS+ZqcGrG/joWouqrMNQfTRflP677kYJLJEWTBc=";
+```

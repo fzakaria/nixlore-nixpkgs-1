@@ -1,23 +1,31 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kontemplate: migrate to buildGoModule
-Date: Mon, 17 Jun 2024 14:28:45 +0000
-Message-ID: <318627.r2123073385@nixpkgs.nixlore.dev>
-In-Reply-To: <318627@nixpkgs.nixlore.dev>
-References: <318627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.network: add ipv6 parser
+Date: Mon, 17 Jun 2024 14:38:52 +0000
+Message-ID: <318712.rc1642926712@nixpkgs.nixlore.dev>
+In-Reply-To: <318712.patch.d559eed93af1@nixpkgs.nixlore.dev>
+References: <318712@nixpkgs.nixlore.dev> <318712.patch.d559eed93af1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318627#pullrequestreview-2123073385
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712#discussion_r1642926712
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/network/default.nix b/lib/network/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +        if addr == doubleColon then
+> +          builtins.genList (_: "0") piecesMax
+> +        else if
+> +          emptyCnt != emptyExpected
+> +          || (hasInfix && piecesNoEmptyLen >= piecesMax)
+> +          || (!hasInfix && piecesNoEmptyLen != piecesMax)
+> +        then
+> +          throw "${addr} is incorrect IPv6 address"
 
-Result of `nixpkgs-review pr 318627` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```suggestion
+          throw "${addr} is not a valid IPv6 address"
+```
 
-  1 package built:
-
-- kontemplate
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+I think that makes the error clearer.

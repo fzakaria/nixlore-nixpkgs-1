@@ -1,17 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dae: add missing subcommand `trace`
-Date: Mon, 17 Jun 2024 12:58:44 +0000
-Message-ID: <320321.c2173335947@nixpkgs.nixlore.dev>
-In-Reply-To: <320321@nixpkgs.nixlore.dev>
-References: <320321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debianutils: 5.18 -> 5.19
+Date: Mon, 17 Jun 2024 13:00:59 +0000
+Message-ID: <320510.c2173340465@nixpkgs.nixlore.dev>
+In-Reply-To: <320510@nixpkgs.nixlore.dev>
+References: <320510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320321#issuecomment-2173335947
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320510#issuecomment-2173340465
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This dosen't correctly apply `ldflags` to the `go build`
-
-Yeah, the `ldflags` is now actually redundant. I've removed it.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 8.0.2 -> 8.0.3
-Date: Mon, 17 Jun 2024 18:36:58 +0000
-Message-ID: <317647.c2174158930@nixpkgs.nixlore.dev>
-In-Reply-To: <317647@nixpkgs.nixlore.dev>
-References: <317647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pretix: fix defaultText for celery options
+Date: Mon, 17 Jun 2024 18:38:57 +0000
+Message-ID: <317814.c2174170799@nixpkgs.nixlore.dev>
+In-Reply-To: <317814@nixpkgs.nixlore.dev>
+References: <317814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317647#issuecomment-2174158930
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317814#issuecomment-2174170799
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build kicad
+This is not about it existing or not, but that it is not conditional.

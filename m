@@ -1,46 +1,60 @@
 From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyreqwest-impersonate: 0.4.7 -> 0.4.9
-Date: Mon, 17 Jun 2024 06:39:33 +0000
-Message-ID: <320457.patch.d3d16f9f17b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.duckduckgo-search: 5.3.1 -> 6.1.9
+Date: Mon, 17 Jun 2024 06:39:34 +0000
+Message-ID: <320457.patch.405a5023b8ec@nixpkgs.nixlore.dev>
 In-Reply-To: <320457@nixpkgs.nixlore.dev>
 References: <320457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320457/commits/d3d16f9f17b27dfc1e27a3b44fd4f0db0b89773c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320457/commits/405a5023b8ec0cc90d83a54f375f2f403f459a9d
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyreqwest-impersonate/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/duckduckgo-search/default.nix       | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-index bdb4bb06c167..465615b99ed8 100644
---- a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-+++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-@@ -22,20 +22,20 @@ let
- in
+diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+index f39a99ed5f30..42ba286a55d0 100644
+--- a/pkgs/development/python-modules/duckduckgo-search/default.nix
++++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
+@@ -5,9 +5,7 @@
+   fetchFromGitHub,
+   pythonOlder,
+   setuptools,
+-  orjson,
+   pyreqwest-impersonate,
+-  curl-cffi,
+ 
+   # Optional dependencies
+   lxml,
+@@ -15,7 +13,7 @@
+ 
  buildPythonPackage rec {
-   pname = "pyreqwest-impersonate";
--  version = "0.4.7";
-+  version = "0.4.9";
+   pname = "duckduckgo-search";
+-  version = "v5.3.1";
++  version = "6.1.9";
    pyproject = true;
  
+   disabled = pythonOlder "3.8";
+@@ -23,16 +21,14 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "deedy5";
-     repo = "pyreqwest_impersonate";
-     rev = "v${version}";
--    hash = "sha256-ck5RqSUgnLAjZ+1A1wQRyRMahJRq3nzYvE+WBpu6wk0=";
-+    hash = "sha256-U22NNYN8p3IQIAVb6dOrErFvuJ5m5yXi2ELbyuaNlFc=";
+     repo = "duckduckgo_search";
+-    rev = version;
+-    hash = "sha256-T7rlB3dU7y+HbHr1Ss9KkejlXFORhnv9Va7cFTRtfQU=";
++    rev = "v${version}";
++    hash = "sha256-hw6fe0SDywBQ8k6gpkTVxdJW5AQUk+GY2qoou0JzTlo=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-eGmx4ftS1D7qb2pPZxp4XE44teXcRwKs3tcKm8otsaM=";
-+    hash = "sha256-rj9tfOzhzfWBoxBGlTXHAmiH5qxyoLnHhlEijy/q+Ws=";
-   };
+   build-system = [ setuptools ];
  
-   nativeBuildInputs = [
+   dependencies = [
+     click
+-    curl-cffi
+-    orjson
+     pyreqwest-impersonate
+   ];
+ 

@@ -1,17 +1,17 @@
-From: "austin-artificial" <austin-artificial@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermerd: 0.10.0 -> 0.11.0
-Date: Mon, 17 Jun 2024 07:39:58 +0000
-Message-ID: <320404.r2122119168@nixpkgs.nixlore.dev>
-In-Reply-To: <320404@nixpkgs.nixlore.dev>
-References: <320404@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.curl-cffi on `aarch64-darwin`
+Date: Mon, 17 Jun 2024 07:40:05 +0000
+Message-ID: <320196.c2172526003@nixpkgs.nixlore.dev>
+In-Reply-To: <320196@nixpkgs.nixlore.dev>
+References: <320196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320404#pullrequestreview-2122119168
-X-GitHub-Login: austin-artificial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320196#issuecomment-2172526003
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As a workaround, I just updated `duckduckgo-search` and removed `curl-cffi` at https://github.com/NixOS/nixpkgs/pull/320471
 
-Reviewed-by: austin-artificial <austin-artificial@users.noreply.github.com>
+Reviews are welcome.

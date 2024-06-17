@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: fix icon file locations
-Date: Mon, 17 Jun 2024 23:25:54 +0000
-Message-ID: <320366.merged.1718666754@nixpkgs.nixlore.dev>
-In-Reply-To: <320366@nixpkgs.nixlore.dev>
-References: <320366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.2.14 -> 0.3.1
+Date: Mon, 17 Jun 2024 23:27:06 +0000
+Message-ID: <320423.c2174614444@nixpkgs.nixlore.dev>
+In-Reply-To: <320423@nixpkgs.nixlore.dev>
+References: <320423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320366
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320423#issuecomment-2174614444
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0ec91aab800bd2b748daa569f3ece17a78e46e1.
+Result of `nixpkgs-review pr 320423` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spacedrive

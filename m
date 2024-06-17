@@ -1,116 +1,26 @@
-From: "chermnyx" <chermnyx@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: klassy
-Date: Mon, 10 Jun 2024 09:49:40 +0000
-Message-ID: <272566.c2157880152@nixpkgs.nixlore.dev>
-In-Reply-To: <272566@nixpkgs.nixlore.dev>
-References: <272566@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.huacnlee.autocorrect
+Date: Mon, 17 Jun 2024 01:11:10 +0000
+Message-ID: <272611.c2171990197@nixpkgs.nixlore.dev>
+In-Reply-To: <272611@nixpkgs.nixlore.dev>
+References: <272611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272566#issuecomment-2157880152
-X-GitHub-Login: chermnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272611#issuecomment-2171990197
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{
-  klassy,
-  cmake,
-  kdePackages,
-  libsForQt5,
-  hicolor-icon-theme,
-  xdg-utils,
-  stdenv,
-}:
-stdenv.mkDerivation rec {
-  # based on https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/kde/plasma/breeze/default.nix
-  # & archlinux package
-  pname = "klassy";
-  name = pname;
+Have a look in:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/
 
-  src = klassy;
+Read the README.md:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/README.md
 
-  # dependencies from aur package
-  buildInputs =
-    [
-      hicolor-icon-theme
-      xdg-utils
-    ]
-    ++ (with kdePackages; [
-      wrapQtAppsHook
-      # breeze-icons
-      frameworkintegration
-      kcmutils
-      kcolorscheme
-      kconfig
-      kcoreaddons
-      kdecoration
-      kguiaddons
-      ki18n
-      kiconthemes
-      kirigami
-      kwidgetsaddons
-      kwindowsystem
-      qtbase
-      qtsvg
-      qtdeclarative
-    ]);
+Edit:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/default.nix
 
-  nativeBuildInputs = [
-    cmake
-    kdePackages.extra-cmake-modules
-  ];
+Build as:
 
-  outputs = [
-    "out"
-    "dev"
-    "qt5"
-  ];
-  # We can't add qt5 stuff to dependencies or the hooks blow up,
-  # so manually point everything to everything. Oof.
-  cmakeFlags = [
-    "-DQt5_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5"
-    "-DQt5Core_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Core"
-    "-DQt5DBus_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5DBus"
-    "-DQt5Gui_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Gui"
-    "-DQt5Network_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Network"
-    "-DQt5Qml_DIR=${libsForQt5.qtdeclarative.dev}/lib/cmake/Qt5Qml"
-    "-DQt5QmlModels_DIR=${libsForQt5.qtdeclarative.dev}/lib/cmake/Qt5QmlModels"
-    "-DQt5Quick_DIR=${libsForQt5.qtdeclarative.dev}/lib/cmake/Qt5Quick"
-    "-DQt5Widgets_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Widgets"
-    "-DQt5X11Extras_DIR=${libsForQt5.qtx11extras.dev}/lib/cmake/Qt5X11Extras"
-    "-DQt5Xml_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Xml"
-
-    "-DKF5Auth_DIR=${libsForQt5.kauth.dev}/lib/cmake/KF5Auth"
-    "-DKF5Codecs_DIR=${libsForQt5.kcodecs.dev}/lib/cmake/KF5Codecs"
-    "-DKF5Config_DIR=${libsForQt5.kconfig.dev}/lib/cmake/KF5Config"
-    "-DKF5ConfigWidgets_DIR=${libsForQt5.kconfigwidgets.dev}/lib/cmake/KF5ConfigWidgets"
-    "-DKF5CoreAddons_DIR=${libsForQt5.kcoreaddons.dev}/lib/cmake/KF5CoreAddons"
-    "-DKF5FrameworkIntegration_DIR=${libsForQt5.frameworkintegration.dev}/lib/cmake/KF5FrameworkIntegration"
-    "-DKF5GuiAddons_DIR=${libsForQt5.kguiaddons.dev}/lib/cmake/KF5GuiAddons"
-    "-DKF5IconThemes_DIR=${libsForQt5.kiconthemes.dev}/lib/cmake/KF5IconThemes"
-    "-DKF5Kirigami2_DIR=${libsForQt5.kirigami2.dev}/lib/cmake/KF5Kirigami2"
-    "-DKF5WidgetsAddons_DIR=${libsForQt5.kwidgetsaddons.dev}/lib/cmake/KF5WidgetsAddons"
-    "-DKF5WindowSystem_DIR=${libsForQt5.kwindowsystem.dev}/lib/cmake/KF5WindowSystem"
-
-    "-DKF5I18n_DIR=${libsForQt5.ki18n.dev}/lib/cmake/KF5I18n"
-
-    "-DBUILD_TESTING=ON"
-    "-DBUILD_QT6=ON"
-    "-DBUILD_QT5=ON"
-  ];
-
-  # Move Qt5 plugin to Qt5 plugin path
-  postInstall = ''
-    mkdir -p $qt5/${libsForQt5.qtbase.qtPluginPrefix}/styles
-    mv $out/${kdePackages.qtbase.qtPluginPrefix}/styles/klassy5.so $qt5/${libsForQt5.qtbase.qtPluginPrefix}/styles
-  '';
-}
-```
-
-and then somewhere in the configuration:
-```nix
-klassy = pkgs.kdePackages.callPackage ./klassy.nix { inherit (inputs) klassy; };
-```
-
-If someone is interested in doing a PR based on this code you're free to do so
+> nix build .#vscode-extensions.publisher-name.extension-name

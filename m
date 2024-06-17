@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poutine: init at 0.11.0
-Date: Mon, 17 Jun 2024 09:01:30 +0000
-Message-ID: <320365.merged.1718614890@nixpkgs.nixlore.dev>
-In-Reply-To: <320365@nixpkgs.nixlore.dev>
-References: <320365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.1.0 -> 5.1.3
+Date: Mon, 17 Jun 2024 09:01:57 +0000
+Message-ID: <320406.r2122323798@nixpkgs.nixlore.dev>
+In-Reply-To: <320406@nixpkgs.nixlore.dev>
+References: <320406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320365
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320406#pullrequestreview-2122323798
+X-GitHub-Login: d4ilyrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9b494b6bcc31b6df8459b307448103412270006.
+Approved.
+
+Reviewed-by: d4ilyrun <d4ilyrun@users.noreply.github.com>

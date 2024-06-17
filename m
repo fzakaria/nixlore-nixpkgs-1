@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishu: do not use native Wayland even when NIXOS_OZONE_WL is set
-Date: Mon, 17 Jun 2024 18:03:28 +0000
-Message-ID: <318039.r2123537440@nixpkgs.nixlore.dev>
-In-Reply-To: <318039@nixpkgs.nixlore.dev>
-References: <318039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] losslesscut-bin: 3.58.0 -> 3.61.1
+Date: Mon, 17 Jun 2024 18:26:27 +0000
+Message-ID: <317795.r2123600829@nixpkgs.nixlore.dev>
+In-Reply-To: <317795@nixpkgs.nixlore.dev>
+References: <317795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318039#pullrequestreview-2123537440
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317795#pullrequestreview-2123600829
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-requesting changes - conversion to comment as mentioned earlier
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

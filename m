@@ -1,47 +1,38 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "Brian McGee" <brian@bmcgee.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treefmt2: 2.0.0-rc4 -> 2.0.0-rc5
-Date: Mon, 17 Jun 2024 08:28:01 +0000
-Message-ID: <320482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treefmt2: 2.0.0-rc4 -> 2.0.0-rc5
+Date: Mon, 17 Jun 2024 08:28:02 +0000
+Message-ID: <320482.patch.82b42f55ba66@nixpkgs.nixlore.dev>
+In-Reply-To: <320482@nixpkgs.nixlore.dev>
+References: <320482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320482/commits/82b42f55ba6672103ce909f53ef12d6c71d820a7
 X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tr/treefmt2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320482
-base-commit: c4cb6eb3c9186ab852f11dc1bee3f5bacef1902b
+diff --git a/pkgs/by-name/tr/treefmt2/package.nix b/pkgs/by-name/tr/treefmt2/package.nix
+index 036f9875b979..ab61349bcf7f 100644
+--- a/pkgs/by-name/tr/treefmt2/package.nix
++++ b/pkgs/by-name/tr/treefmt2/package.nix
+@@ -1,13 +1,13 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ buildGoModule rec {
+   pname = "treefmt";
+-  version = "2.0.0-rc4";
++  version = "2.0.0-rc5";
+ 
+   src = fetchFromGitHub {
+     owner = "numtide";
+     repo = "treefmt";
+     rev = "v${version}";
+-    hash = "sha256-8l4d3ABd7XEu3ZrtBPS15N0zNHcb+A36j2EV/QZmA9U=";
++    hash = "sha256-Ckvpb2at7lg7AB0XNtIxeo8lWXX+04MVHHKoUs876dg=";
+   };
+ 
+   vendorHash = "sha256-rjdGNfR2DpLZCzL/+3xiZ7gGDd4bPyBT5qMCO+NyWbg=";

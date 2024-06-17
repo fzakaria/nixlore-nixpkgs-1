@@ -1,17 +1,15 @@
-From: "fmarl" <fmarl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 20240609.1553 -> 20240615.2321
-Date: Mon, 17 Jun 2024 18:45:52 +0000
-Message-ID: <320586.r2123668220@nixpkgs.nixlore.dev>
-In-Reply-To: <320586@nixpkgs.nixlore.dev>
-References: <320586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiringpi: 2.61-1 -> 3.6
+Date: Mon, 17 Jun 2024 18:47:06 +0000
+Message-ID: <320565.c2174193622@nixpkgs.nixlore.dev>
+In-Reply-To: <320565@nixpkgs.nixlore.dev>
+References: <320565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320586#pullrequestreview-2123668220
-X-GitHub-Login: fmarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320565#issuecomment-2174193622
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fmarl <fmarl@users.noreply.github.com>
+Your review is welcome there of course.

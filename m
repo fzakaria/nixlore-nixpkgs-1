@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harminv: fix wrong hash (copy of libgdsii)
+Subject: Re: [PATCH 0/1] haskellPackages.html-parse: unbreak
 Date: Mon, 17 Jun 2024 08:53:11 +0000
-Message-ID: <319801.c2172726494@nixpkgs.nixlore.dev>
-In-Reply-To: <319801@nixpkgs.nixlore.dev>
-References: <319801@nixpkgs.nixlore.dev>
+Message-ID: <320038.merged.1718614391@nixpkgs.nixlore.dev>
+In-Reply-To: <320038@nixpkgs.nixlore.dev>
+References: <320038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319801#issuecomment-2172726494
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320038
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There seems to be a build problem.
-
-Hu, that was why `--enable-maintainer-mode` is required :smile: I will enable it again. Was apparently required in the first place.
+Merged into haskell-updates as eb153034248b6b9079ef9ecd95b625cf87a21b31.

@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jetbrains-jdk: 17.0.11 -> 21.0.3
-Date: Mon, 17 Jun 2024 08:12:32 +0000
-Message-ID: <318036.c2172590546@nixpkgs.nixlore.dev>
-In-Reply-To: <318036@nixpkgs.nixlore.dev>
-References: <318036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312: 3.12.3 -> 3.12.4
+Date: Mon, 17 Jun 2024 11:57:30 +0000
+Message-ID: <317935.c2173192823@nixpkgs.nixlore.dev>
+In-Reply-To: <317935@nixpkgs.nixlore.dev>
+References: <317935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318036#issuecomment-2172590546
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317935#issuecomment-2173192823
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm for defaulting to jdk 21, because as mentioned on https://github.com/jetbrains/jetbrainsruntime?tab=readme-ov-file#releases-based-on-jdk-21, IntelliJ _should_ now (or at least in the 2024.2 release, which should be right around the corner) use JDK21.
+Found issues for makefun and twisted, ended up disabling those tests. Creating an issue for mashumaro, since I assume they fixed the issue in one version, then introduced other issues, because they were testing with Python 3.12.3, not 3.12.4.

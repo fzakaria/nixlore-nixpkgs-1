@@ -1,72 +1,65 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] keymapp: reformat with nixfmt-rfc-style
-Date: Mon, 17 Jun 2024 20:12:50 +0000
-Message-ID: <320606.patch.fa49d6ecd19e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] keymapp: 1.1.1 -> 1.2.1
+Date: Mon, 17 Jun 2024 20:12:51 +0000
+Message-ID: <320606.patch.3f82beef06fb@nixpkgs.nixlore.dev>
 In-Reply-To: <320606@nixpkgs.nixlore.dev>
 References: <320606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320606/commits/fa49d6ecd19edc99e63c5652eab82023b595aacc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320606/commits/3f82beef06fb1e8e990bdcfac1d6b1dbe3639e2e
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ke/keymapp/package.nix | 33 +++++++++++++++++------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+ pkgs/by-name/ke/keymapp/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ke/keymapp/package.nix b/pkgs/by-name/ke/keymapp/package.nix
-index 59dae9589fa7..ca24bcc94a4f 100644
+index ca24bcc94a4f..c2777ce5c8e5 100644
 --- a/pkgs/by-name/ke/keymapp/package.nix
 +++ b/pkgs/by-name/ke/keymapp/package.nix
-@@ -1,21 +1,25 @@
--{ stdenv
--, lib
--, fetchurl
--, autoPatchelfHook
--, wrapGAppsHook3
--, libusb1
--, webkitgtk
--, gtk3
--, writeShellScript
--, makeDesktopItem
--, copyDesktopItems
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  autoPatchelfHook,
-+  wrapGAppsHook3,
-+  libusb1,
-+  webkitgtk,
-+  gtk3,
-+  writeShellScript,
-+  makeDesktopItem,
-+  copyDesktopItems,
- }:
- let
-   desktopItem = makeDesktopItem {
-     name = "keymapp";
-     icon = "keymapp";
-     desktopName = "Keymapp";
--    categories = [ "Settings" "HardwareSettings" ];
-+    categories = [
-+      "Settings"
-+      "HardwareSettings"
-+    ];
-     type = "Application";
-     exec = "keymapp";
+@@ -3,10 +3,10 @@
+   lib,
+   fetchurl,
+   autoPatchelfHook,
+-  wrapGAppsHook3,
++  wrapGAppsHook4,
+   libusb1,
+-  webkitgtk,
+-  gtk3,
++  libsoup_3,
++  webkitgtk_4_1,
+   writeShellScript,
+   makeDesktopItem,
+   copyDesktopItems,
+@@ -26,23 +26,23 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "keymapp";
+-  version = "1.1.1";
++  version = "1.2.1";
+ 
+   src = fetchurl {
+     url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${version}.tar.gz";
+-    hash = "sha256-tbRlJ65hHPBDwoXAXf++OdcW67RcqR1x1vfhbPCo1Ls=";
++    hash = "sha256-WiazQD40dG72B9tl4DwcMJgoVEl/Dgq55AHgeqK+sq8=";
    };
-@@ -61,7 +65,10 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://www.zsa.io/flash/";
-     description = "Application for ZSA keyboards";
--    maintainers = with lib.maintainers; [ jankaifer shawn8901 ];
-+    maintainers = with lib.maintainers; [
-+      jankaifer
-+      shawn8901
-+    ];
-     platforms = platforms.linux;
-     license = lib.licenses.unfree;
-   };
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+     autoPatchelfHook
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     libusb1
+-    webkitgtk
+-    gtk3
++    webkitgtk_4_1
++    libsoup_3
+   ];
+ 
+   sourceRoot = ".";

@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.8.13 -> 0.8.14
-Date: Mon, 17 Jun 2024 07:04:50 +0000
-Message-ID: <320443.c2172456434@nixpkgs.nixlore.dev>
-In-Reply-To: <320443@nixpkgs.nixlore.dev>
-References: <320443@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.curl-cffi on `aarch64-darwin`
+Date: Mon, 17 Jun 2024 07:08:53 +0000
+Message-ID: <320196.c2172462412@nixpkgs.nixlore.dev>
+In-Reply-To: <320196@nixpkgs.nixlore.dev>
+References: <320196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320443#issuecomment-2172456434
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320196#issuecomment-2172462412
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`curl-cffi` on `aarch64-darwin` fails on `pythonImportsCheckPhase` now:
 
-  4 packages built:
-
-- python311Packages.aiortm
-- python311Packages.aiortm.dist
-- python312Packages.aiortm
-- python312Packages.aiortm.dist
+```sh
+@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: curl_cffi
+/nix/store/a4bjry25m308iixlp67kkwxawfd3cg9h-python-imports-check-hook.sh/nix-support/setup-hook: line 10: 63159 Killed: 9               /nix/store/327bf08j5>
+```

@@ -1,28 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vscode-extensions.bodil.blueprint-gtk
-Date: Mon, 17 Jun 2024 00:32:02 +0000
-Message-ID: <289438.c2171965804@nixpkgs.nixlore.dev>
-In-Reply-To: <289438@nixpkgs.nixlore.dev>
-References: <289438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-crystal: 0.22.2 -> 0.24.0
+Date: Mon, 17 Jun 2024 04:31:14 +0000
+Message-ID: <289184.r2121837467@nixpkgs.nixlore.dev>
+In-Reply-To: <289184@nixpkgs.nixlore.dev>
+References: <289184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289438#issuecomment-2171965804
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289184#pullrequestreview-2121837467
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest you package it yourself:
+Approved.
 
-Have a look in:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/
-
-Read the README.md:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/README.md
-
-Edit:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/default.nix
-
-Build as:
-
-> nix build .#vscode-extensions.publisher-name.extension-name
+Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>

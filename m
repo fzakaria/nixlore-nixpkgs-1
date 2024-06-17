@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.home-assistant-bluetooth: 1.12.0 -> 1.12.1
-Date: Mon, 17 Jun 2024 06:49:13 +0000
-Message-ID: <320459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.home-assistant-bluetooth: 1.12.0 -> 1.12.1
+Date: Mon, 17 Jun 2024 06:49:14 +0000
+Message-ID: <320459.patch.31591e093a37@nixpkgs.nixlore.dev>
+In-Reply-To: <320459@nixpkgs.nixlore.dev>
+References: <320459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320459/commits/31591e093a37b07f3a9583b877cb6b0e638799ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,119 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.12.0...v1.12.1
 
 Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.12.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../home-assistant-bluetooth/default.nix      | 18 +++----
+ .../habluetooth-3.0-compat.patch              | 50 -------------------
+ 2 files changed, 7 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320459
-base-commit: 92f31e28bb5ffd9926fb30f7ef0894e3e2582810
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+index f155a5db19c3..b458033d26ac 100644
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "home-assistant-bluetooth";
+-  version = "1.12.0";
++  version = "1.12.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -28,34 +28,30 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "home-assistant-bluetooth";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-KTaZ3xbZpBIN5zP73YdJW6QeCQThGdqejnfWwvL+0R8=";
++    hash = "sha256-3gjx1XA5GJXmSs9SDTXvZlBrKgVkiqw1ikxGrrX43FM=";
+   };
+ 
+-  patches = [
+-    # https://github.com/home-assistant-libs/home-assistant-bluetooth/issues/38
+-    ./habluetooth-3.0-compat.patch
+-  ];
+-
+   postPatch = ''
+     # drop pytest parametrization (coverage, etc.)
+     sed -i '/addopts/d' pyproject.toml
+   '';
+ 
+-  nativeBuildInputs = [
+-    cython
++  build-system = [
+     poetry-core
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [ habluetooth ];
++  nativeBuildInputs = [ cython ];
+ 
+-  pythonImportsCheck = [ "home_assistant_bluetooth" ];
++  dependencies = [ habluetooth ];
+ 
+   nativeCheckInputs = [
+     bleak
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "home_assistant_bluetooth" ];
++
+   meta = with lib; {
+     description = "Basic bluetooth models used by Home Assistant";
+     changelog = "https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v${version}/CHANGELOG.md";
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch b/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
+deleted file mode 100644
+index c56d890fd8aa..000000000000
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
++++ /dev/null
+@@ -1,50 +0,0 @@
+-diff --git a/tests/test_models.py b/tests/test_models.py
+-index ecfd70c..b8001f2 100644
+---- a/tests/test_models.py
+-+++ b/tests/test_models.py
+-@@ -88,6 +88,7 @@ def test_model_from_scanner():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now,
+-+        "tx_power": -127,
+-     }
+- 
+- 
+-@@ -109,6 +110,7 @@ def test_construct_service_info_bleak():
+-         advertisement=switchbot_adv,
+-         connectable=False,
+-         time=now,
+-+        tx_power=None,
+-     )
+- 
+-     assert service_info.service_uuids == ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"]
+-@@ -132,6 +134,7 @@ def test_construct_service_info_bleak():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now,
+-+        "tx_power": None,
+-     }
+- 
+- 
+-@@ -165,6 +168,7 @@ def test_from_device_and_advertisement_data():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now_monotonic,
+-+        "tx_power": -127,
+-     }
+- 
+- 
+-@@ -200,6 +204,7 @@ def test_pyobjc_compat():
+-         advertisement=switchbot_adv,
+-         connectable=False,
+-         time=now,
+-+        tx_power=None,
+-     )
+- 
+-     assert service_info.service_uuids == ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"]
+-@@ -223,4 +228,5 @@ def test_pyobjc_compat():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now,
+-+        "tx_power": None,
+-     }

@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
-Date: Mon, 17 Jun 2024 00:51:15 +0000
-Message-ID: <319865.rc1642035816@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 01:20:45 +0000
+Message-ID: <319865.rc1642047323@nixpkgs.nixlore.dev>
 In-Reply-To: <319865.rc1641983252@nixpkgs.nixlore.dev>
 References: <319865@nixpkgs.nixlore.dev> <319865.rc1641983252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#discussion_r1642035816
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#discussion_r1642047323
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    boot.initrd.kernelModules = lib.optionals cfg.initrd.enable [ "amdgpu" ];
 
-This *is* marked as optional and not enabled by default, no?
+Apparently, I'm blind.

@@ -1,51 +1,82 @@
-From: "lifeich1" <lifeich1@users.noreply.github.com>
+From: "lifeich1" <lifeich0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wiringpi: 2.61-1 -> 3.6
-Date: Mon, 17 Jun 2024 16:17:30 +0000
-Message-ID: <320565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wiringpi: 2.61-1 -> 3.6
+Date: Mon, 17 Jun 2024 16:17:31 +0000
+Message-ID: <320565.patch.48f9c13c86ce@nixpkgs.nixlore.dev>
+In-Reply-To: <320565@nixpkgs.nixlore.dev>
+References: <320565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320565/commits/48f9c13c86ced281fcbd715e79a7cbb323617590
 X-GitHub-Login: lifeich1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-wiringpi: 2.61-1 -> 3.6
-
-Since `linuxKernel.kernels.linux_rpi4` upgrade to `6.1.63-stable_20231123`, `/proc/cpuinfo` remove "Hardware" line. Leading to wiringpi 2.61-1 failure, like https://github.com/WiringPi/WiringPi/issues/194 . Latest version solved this problem.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/wiringpi/default.nix | 53 +++++++++++----------
+ 1 file changed, 27 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320565
-base-commit: fa3885c77ac541f414975d5fac016ffa84552c8e
+diff --git a/pkgs/os-specific/linux/wiringpi/default.nix b/pkgs/os-specific/linux/wiringpi/default.nix
+index bc80e2a33543..b263f55b1b52 100644
+--- a/pkgs/os-specific/linux/wiringpi/default.nix
++++ b/pkgs/os-specific/linux/wiringpi/default.nix
+@@ -6,32 +6,33 @@
+ }:
+ 
+ let
+-  version = "2.61-1";
+-  mkSubProject = { subprj # The only mandatory argument
+-  , buildInputs ? []
+-  , src ? fetchFromGitHub {
+-    owner = "WiringPi";
+-    repo = "WiringPi";
+-    rev = version;
+-    sha256 = "sha256-VxAaPhaPXd9xYt663Ju6SLblqiSLizauhhuFqCqbO5M=";
+-  }
+-  }: stdenv.mkDerivation (finalAttrs: {
+-    pname = "wiringpi-${subprj}";
+-    inherit version src;
+-    sourceRoot = "${src.name}/${subprj}";
+-    inherit buildInputs;
+-    # Remove (meant for other OSs) lines from Makefiles
+-    preInstall = ''
+-      sed -i "/chown root/d" Makefile
+-      sed -i "/chmod/d" Makefile
+-    '';
+-    makeFlags = [
+-      "DESTDIR=${placeholder "out"}"
+-      "PREFIX=/."
+-      # On NixOS we don't need to run ldconfig during build:
+-      "LDCONFIG=echo"
+-    ];
+-  });
++  version = "3.6";
++  mkSubProject =
++    { subprj # The only mandatory argument
++    , buildInputs ? [ ]
++    , src ? fetchFromGitHub {
++        owner = "WiringPi";
++        repo = "WiringPi";
++        rev = version;
++        sha256 = "sha256-Hw81Ua9LTb/9l3Js1rx8TfCOF59MrrvH6AGsAsG1SoE=";
++      }
++    }: stdenv.mkDerivation (finalAttrs: {
++      pname = "wiringpi-${subprj}";
++      inherit version src;
++      sourceRoot = "${src.name}/${subprj}";
++      inherit buildInputs;
++      # Remove (meant for other OSs) lines from Makefiles
++      preInstall = ''
++        sed -i "/chown root/d" Makefile
++        sed -i "/chmod/d" Makefile
++      '';
++      makeFlags = [
++        "DESTDIR=${placeholder "out"}"
++        "PREFIX=/."
++        # On NixOS we don't need to run ldconfig during build:
++        "LDCONFIG=echo"
++      ];
++    });
+   passthru = {
+     inherit mkSubProject;
+     wiringPi = mkSubProject {

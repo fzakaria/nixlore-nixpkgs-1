@@ -1,15 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: fix build on FreeBSD
-Date: Mon, 17 Jun 2024 04:12:57 +0000
-Message-ID: <318172.c2172178990@nixpkgs.nixlore.dev>
-In-Reply-To: <318172@nixpkgs.nixlore.dev>
-References: <318172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marimo: 0.6.17 -> 0.6.19
+Date: Mon, 17 Jun 2024 04:26:13 +0000
+Message-ID: <318367.r2121828972@nixpkgs.nixlore.dev>
+In-Reply-To: <318367@nixpkgs.nixlore.dev>
+References: <318367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318172#issuecomment-2172178990
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318367#pullrequestreview-2121828972
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That patch is already applied to libpng upstream. It doesn't help...
+Approved.
+
+Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>

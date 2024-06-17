@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.52.1 -> 0.52.2
-Date: Mon, 17 Jun 2024 20:24:27 +0000
-Message-ID: <320285.merged.1718655867@nixpkgs.nixlore.dev>
-In-Reply-To: <320285@nixpkgs.nixlore.dev>
-References: <320285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Mon, 17 Jun 2024 20:24:53 +0000
+Message-ID: <320463.rc1643393105@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.r2123841335@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.r2123841335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320285
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1643393105
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1809672fa4cecd78514a702693c912762f9cbab.
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  stdenv,
+> +  fetchYarnDeps,
+> +  fixup-yarn-lock,
+> +  fetchFromGitHub,
+> +  yarn,
+> +  fish,
+> +  nodejs,
+> +  ...
+
+Remove the `...`

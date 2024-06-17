@@ -1,21 +1,26 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.duckduckgo-search: 5.3.1 -> 6.1.6
+Subject: [PATCH 49/65] freebsd.swapon: init
 Date: Mon, 17 Jun 2024 08:09:44 +0000
-Message-ID: <320471.c2172585316@nixpkgs.nixlore.dev>
-In-Reply-To: <320471@nixpkgs.nixlore.dev>
-References: <320471@nixpkgs.nixlore.dev>
+Message-ID: <320475.patch.2da43c394553@nixpkgs.nixlore.dev>
+In-Reply-To: <320475@nixpkgs.nixlore.dev>
+References: <320475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320471#issuecomment-2172585316
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475/commits/2da43c394553e17b3824e21d661ff1e09801f698
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol I had created two different PRs to upgrade `python3Packages.duckduckgo-search`:
+---
+ pkgs/os-specific/bsd/freebsd/pkgs/swapon.nix | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/swapon.nix
 
-upgrade `orjson`: https://github.com/NixOS/nixpkgs/pull/320454, this updates about 3826 other packages and hence didn’t wanna club it into the same PR as upgrading `duckduckgo-search`
-
-Once `orjson` is updated: https://github.com/NixOS/nixpkgs/pull/320457
-
-Happy to close them in favour of this one!
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/swapon.nix b/pkgs/os-specific/bsd/freebsd/pkgs/swapon.nix
+new file mode 100644
+index 000000000000..d7bd8a870b8f
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/swapon.nix
+@@ -0,0 +1 @@
++{ mkDerivation }: mkDerivation { path = "sbin/swapon"; }

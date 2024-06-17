@@ -1,15 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.yoavbls.pretty-ts-errors: init at 0.5.3
-Date: Mon, 17 Jun 2024 16:39:46 +0000
-Message-ID: <320561.merged.1718642386@nixpkgs.nixlore.dev>
-In-Reply-To: <320561@nixpkgs.nixlore.dev>
-References: <320561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.bierner.markdown-footnotes: init at 0.1.1
+Date: Mon, 17 Jun 2024 16:40:36 +0000
+Message-ID: <320558.r2123380070@nixpkgs.nixlore.dev>
+In-Reply-To: <320558@nixpkgs.nixlore.dev>
+References: <320558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320558#pullrequestreview-2123380070
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d255eeb2650991d81ae165697fedabe4ec47918.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.deebot-client: 7.3.0 -> 8.0.0
-Date: Mon, 17 Jun 2024 08:53:49 +0000
-Message-ID: <320458.c2172727920@nixpkgs.nixlore.dev>
-In-Reply-To: <320458@nixpkgs.nixlore.dev>
-References: <320458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
+Date: Mon, 17 Jun 2024 08:53:52 +0000
+Message-ID: <320475.rc1642448511@nixpkgs.nixlore.dev>
+In-Reply-To: <320475.patch.e589fdb72dc1@nixpkgs.nixlore.dev>
+References: <320475@nixpkgs.nixlore.dev> <320475.patch.e589fdb72dc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320458#issuecomment-2172727920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1642448511
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    description = "Linux drm driver, ported to FreeBSD";
+> +    platforms = lib.platforms.freebsd;
+> +    license = with licenses; [
+> +      bsd2
+> +      gpl2Only
+> +    ];
+> +  };
+> +}
 
-  2 packages built:
-
-- python312Packages.deebot-client
-- python312Packages.deebot-client.dist
+CI errors suggests that `nixfmt` fails. Could you format with `nixfmt-rfc-style` instead?

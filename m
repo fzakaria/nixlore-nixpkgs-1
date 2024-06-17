@@ -1,83 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dash-bootstrap-components: init at 1.6.0
-Date: Mon, 17 Jun 2024 09:08:46 +0000
-Message-ID: <320490.patch.8dafc691c567@nixpkgs.nixlore.dev>
-In-Reply-To: <320490@nixpkgs.nixlore.dev>
-References: <320490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
+Date: Mon, 17 Jun 2024 09:12:15 +0000
+Message-ID: <320475.rc1642476728@nixpkgs.nixlore.dev>
+In-Reply-To: <320475.rc1642448511@nixpkgs.nixlore.dev>
+References: <320475@nixpkgs.nixlore.dev> <320475.rc1642448511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320490/commits/8dafc691c567a6f0f51a3f3a61aeefa67f4edf0d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1642476728
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrap components for Plotly Dash
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    description = "Linux drm driver, ported to FreeBSD";
+> +    platforms = lib.platforms.freebsd;
+> +    license = with licenses; [
+> +      bsd2
+> +      gpl2Only
+> +    ];
+> +  };
+> +}
 
-https://github.com/facultyai/dash-bootstrap-components
----
- .../dash-bootstrap-components/default.nix     | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/dash-bootstrap-components/default.nix
+> I am using that. Which rev of nixpkgs is new enough?
 
-diff --git a/pkgs/development/python-modules/dash-bootstrap-components/default.nix b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
-new file mode 100644
-index 000000000000..9e6cfa1daaea
---- /dev/null
-+++ b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  dash,
-+  setuptools,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dash-bootstrap-components";
-+  version = "1.6.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "facultyai";
-+    repo = "dash-bootstrap-components";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-6tx7rOB5FVj44NbTznyZd1Q0HOc8QdxiZOhja5kgpAE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ dash ];
-+
-+  # Tests a additional requirements
-+  doCheck = false;
-+
-+  # Circular import
-+  # pythonImportsCheck = [ "dash_bootstrap_components" ];
-+
-+  meta = with lib; {
-+    description = "Bootstrap components for Plotly Dash";
-+    homepage = "https://github.com/facultyai/dash-bootstrap-components";
-+    changelog = "https://github.com/facultyai/dash-bootstrap-components/releases/tag/${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 483cb05e6996..56ec06cdfb75 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2728,6 +2728,8 @@ self: super: with self; {
- 
-   dash = callPackage ../development/python-modules/dash { };
- 
-+  dash-bootstrap-components = callPackage ../development/python-modules/dash-bootstrap-components { };
-+
-   dash-core-components = callPackage ../development/python-modules/dash-core-components { };
- 
-   dash-html-components = callPackage ../development/python-modules/dash-html-components { };
+not sure if this is the answer to your question but the nixfmt used by the workflow is
+https://github.com/NixOS/nixpkgs/blob/a9b494b6bcc31b6df8459b307448103412270006/.github/workflows/check-nix-format.yml#L28-L30
+```
+NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/4b455dc2048f73a79eb3713f342369ff58f93e0b.tar.gz" nix-env -f '<nixpkgs>' -iAP nixfmt-rfc-style
+```
+it is from months ago.

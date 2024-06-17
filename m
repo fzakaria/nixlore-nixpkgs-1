@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nvim-tree-sitter.withAllGrammars`: tree sitter grammars are missing
-Date: Mon, 17 Jun 2024 21:08:33 +0000
-Message-ID: <319784.c2174427415@nixpkgs.nixlore.dev>
-In-Reply-To: <319784@nixpkgs.nixlore.dev>
-References: <319784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
+Date: Mon, 17 Jun 2024 21:11:46 +0000
+Message-ID: <319818.r2123911718@nixpkgs.nixlore.dev>
+In-Reply-To: <319818@nixpkgs.nixlore.dev>
+References: <319818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319784#issuecomment-2174427415
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#pullrequestreview-2123911718
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related https://github.com/NixOS/nixpkgs/issues/300471. Will try to fix it in upcoming days
+Approved.
+
+Thanks for that, looks good :+1:
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.insightface: mark as broken on aarch64-linux
-Date: Mon, 17 Jun 2024 12:08:02 +0000
-Message-ID: <320521.c2173227424@nixpkgs.nixlore.dev>
-In-Reply-To: <320521@nixpkgs.nixlore.dev>
-References: <320521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/oauth2-proxy: restart service when keyFile option changes
+Date: Mon, 17 Jun 2024 12:08:26 +0000
+Message-ID: <320412.r2122737496@nixpkgs.nixlore.dev>
+In-Reply-To: <320412@nixpkgs.nixlore.dev>
+References: <320412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320521#issuecomment-2173227424
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320412#pullrequestreview-2122737496
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

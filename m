@@ -1,42 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.makefun: disable failing test
-Date: Mon, 17 Jun 2024 11:57:45 +0000
-Message-ID: <320520.patch.8b3c4b49696a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.twisted: disable failing tests
+Date: Mon, 17 Jun 2024 11:57:46 +0000
+Message-ID: <320520.patch.3215c604ed39@nixpkgs.nixlore.dev>
 In-Reply-To: <320520@nixpkgs.nixlore.dev>
 References: <320520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320520/commits/8b3c4b49696a78776e9aa0e49c1afd9228bfe90a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320520/commits/3215c604ed3968c8bf8dbbe79587b758c0b55935
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These started failing with 3.12.4.
 ---
- pkgs/development/python-modules/makefun/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/twisted/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/makefun/default.nix b/pkgs/development/python-modules/makefun/default.nix
-index ab3428b502e6..ece4f85008c6 100644
---- a/pkgs/development/python-modules/makefun/default.nix
-+++ b/pkgs/development/python-modules/makefun/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchPypi,
-   buildPythonPackage,
-+  pythonAtLeast,
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index 8492807e71d2..8449cc2a6f12 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -130,6 +130,10 @@ buildPythonPackage rec {
+       echo 'WorkerReporterTests.test_addSkipPyunit.skip = "'WorkerReporter' object has no attribute '_testStarted'"' >> src/twisted/trial/_dist/test/test_workerreporter.py
+       echo 'LocalWorkerAMPTests.test_runSkip.skip = "twisted.protocols.amp.UnknownRemoteError: Code<UNKNOWN>: Unknown Error"' >> src/twisted/trial/_dist/test/test_worker.py
  
-   # build-system
-   setuptools,
-@@ -33,6 +34,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-+    # https://github.com/smarie/python-makefun/issues/102
-+    "test_args_order_and_kind"
-+  ];
++      # https://github.com/twisted/twisted/issues/12194
++      echo 'FlattenerErrorTests.test_asynchronousFlattenError.skip = "builtins.KeyError: 'root'"' >> src/twisted/web/test/test_flatten.py
++      echo 'FlattenerErrorTests.test_cancel.skip = "builtins.KeyError: 'root'"' >> src/twisted/web/test/test_flatten.py
 +
-   pythonImportsCheck = [ "makefun" ];
- 
-   meta = with lib; {
+       # not packaged
+       substituteInPlace src/twisted/test/test_failure.py \
+         --replace "from cython_test_exception_raiser import raiser  # type: ignore[import]" "raiser = None"

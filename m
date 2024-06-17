@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dtv-scan-tables: update and migrate to by-name and finalAttrs
-Date: Sun, 16 Jun 2024 14:53:59 +0000
-Message-ID: <309331.c2171697885@nixpkgs.nixlore.dev>
-In-Reply-To: <309331@nixpkgs.nixlore.dev>
-References: <309331@nixpkgs.nixlore.dev>
+Subject: Re: Package request: code-cursor
+Date: Mon, 17 Jun 2024 21:55:02 +0000
+Message-ID: <309541.c2174497821@nixpkgs.nixlore.dev>
+In-Reply-To: <309541@nixpkgs.nixlore.dev>
+References: <309541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309331#issuecomment-2171697885
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309541#issuecomment-2174497821
+X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+```nix
+pkgs.appimageTools.wrapType2 {
+          pname = "cursor";
+          version = "0.1.0";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4101
+          src = pkgs.fetchurl {
+            url = "https://downloader.cursor.sh/linux/appImage/x64";
+            hash = "sha256-Fsy9OVP4vryLHNtcPJf0vQvCuu4NEPDTN2rgXO3Znwo=";
+          };
+        }
+```
+
+heres a start if u wanna try it
+if it complains change the hash to the thing it expects
+idk if there are versioned urls for this thing so that the hash is not a problem
+
+on another note this thing is so slow
+like no extensions (except the builtin vim mode) and it is slow and stutters on my machine and idk why
+vscode works fast compared to it
+but idk mby im doing something wrong

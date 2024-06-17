@@ -1,55 +1,90 @@
-From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/25] haskell.compiler.ghc96: hadrian patch fix for fully_static
-Date: Mon, 17 Jun 2024 16:28:40 +0000
-Message-ID: <320568.patch.6457cf0c0141@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] haskellPackages.lens-sop: fix build
+Date: Mon, 17 Jun 2024 16:28:41 +0000
+Message-ID: <320568.patch.3fab5ebff01f@nixpkgs.nixlore.dev>
 In-Reply-To: <320568@nixpkgs.nixlore.dev>
 References: <320568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320568/commits/6457cf0c0141933ed396d2544b8f52202d5d6803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320568/commits/3fab5ebff01f5b9094ab96d207438ad1e271e0b1
 X-GitHub-Login: lcoogan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-common.nix         | 12 ------------
+ .../configuration-hackage2nix/broken.yaml            |  1 -
+ .../configuration-hackage2nix/transitive-broken.yaml |  1 -
+ .../development/haskell-modules/hackage-packages.nix |  3 ---
+ 4 files changed, 17 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 2ebb552ec609..4c74d81e67c9 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -13,6 +13,7 @@
- , pkgsBuildTarget
- , pkgsHostTarget
- , targetPackages
-+, fetchpatch
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cefce06d8431..187fb2c5041e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2647,18 +2647,6 @@ self: super: {
+   # https://github.com/ngless-toolkit/ngless/issues/152
+   NGLess = dontCheck super.NGLess;
  
- # build-tools
- , bootPkgs
-@@ -170,6 +171,13 @@
-            then ./docs-sphinx-7-ghc98.patch
-            else ./docs-sphinx-7.patch )
-         ]
-+        ++ lib.optionals (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8") [
-+          (fetchpatch {
-+            name = "fix-fully_static.patch";
-+            url = "https://gitlab.haskell.org/ghc/ghc/-/commit/1bb24432ff77e11a0340a7d8586e151e15bba2a1.diff";
-+            hash = "sha256-MpvTmFFsNiPDoOp9BhZyWeapeibQ77zgEV+xzZ1UAXs=";
-+          })
-+        ]
-         ++ lib.optionals (stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64) [
-           # Prevent the paths module from emitting symbols that we don't use
-           # when building with separate outputs.
-@@ -555,10 +563,6 @@ stdenv.mkDerivation ({
-     ] ++ lib.teams.haskell.members;
-     timeout = 24 * 3600;
-     inherit (ghc.meta) license platforms;
--    # https://github.com/NixOS/nixpkgs/issues/208959
--    broken =
--      (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8")
--      && stdenv.targetPlatform.isStatic;
-   };
+-  # Raise version bounds: https://github.com/well-typed/lens-sop/pull/4
+-  lens-sop = appendPatches [
+-    (fetchpatch {
+-      url = "https://github.com/well-typed/lens-sop/commit/d8657f27c12191a7c0a91701c0fcd9a590e0090e.patch";
+-      sha256 = "sha256-9ODfbOb6Bs3EVTY9b7cUvkNmqzzZPWUmgmlAneaN3Tw=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/well-typed/lens-sop/commit/b7ecffdeb836d19373871659e2f8cd24da6f7312.patch";
+-      sha256 = "sha256-hDUQ2fW9Qyom65YvtW9bsbz7XtueRmdsAbAB42D+gu4=";
+-    })
+-  ] super.lens-sop;
+-
+   # Raise version bounds: https://github.com/kosmikus/records-sop/pull/15
+   records-sop = appendPatch (fetchpatch {
+     url = "https://github.com/kosmikus/records-sop/commit/fb149f453a816ff14d0cb20b3ea56b80ff49d9f1.patch";
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index fe1e0b579ba3..0f9a395bb888 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3436,7 +3436,6 @@ broken-packages:
+   - lens-process # failure in job https://hydra.nixos.org/build/233242948 at 2023-09-02
+   - lensref # failure in job https://hydra.nixos.org/build/233205479 at 2023-09-02
+   - lens-simple # failure in job https://hydra.nixos.org/build/233245452 at 2023-09-02
+-  - lens-sop # failure in job https://hydra.nixos.org/build/259961739 at 2024-05-19
+   - lens-tell # failure in job https://hydra.nixos.org/build/233234619 at 2023-09-02
+   - lens-text-encoding # failure in job https://hydra.nixos.org/build/233222713 at 2023-09-02
+   - lens-th-rewrite # failure in job https://hydra.nixos.org/build/233201025 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index b048efbfb545..6848451f3aca 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2424,7 +2424,6 @@ dont-distribute-packages:
+  - json-query
+  - json-rpc-client
+  - json-schema
+- - json-sop
+  - json-spec-elm
+  - json-spec-elm-servant
+  - json-spec-openapi
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 23f3c5c2b433..df67fccfa595 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -179537,7 +179537,6 @@ self: {
+        ];
+        description = "Generics JSON (de)serialization using generics-sop";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = [ lib.maintainers.alexfmpe ];
+      }) {};
  
-   dontStrip = targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm;
+@@ -189161,9 +189160,7 @@ self: {
+        ];
+        description = "Computing lenses generically using generics-sop";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = [ lib.maintainers.alexfmpe ];
+-       broken = true;
+      }) {};
+ 
+   "lens-tell" = callPackage

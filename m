@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.bierner.comment-tagged-templates: init at 0.3.3
-Date: Mon, 17 Jun 2024 14:23:09 +0000
-Message-ID: <320525.rc1642903722@nixpkgs.nixlore.dev>
-In-Reply-To: <320525.patch.0fa56095a2c1@nixpkgs.nixlore.dev>
-References: <320525@nixpkgs.nixlore.dev> <320525.patch.0fa56095a2c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] mattermost: remove redundant buildGoModule argument from callPackage site
+Date: Mon, 17 Jun 2024 14:23:32 +0000
+Message-ID: <320408.r2123060207@nixpkgs.nixlore.dev>
+In-Reply-To: <320408@nixpkgs.nixlore.dev>
+References: <320408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320525#discussion_r1642903722
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320408#pullrequestreview-2123060207
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -17,7 +16,6 @@
->    vscode-utils,
->    zlib,
->  }:
-> -
+Approved.
 
-What are you doing?
+Same as in the original PR; I've checked that after evaluation this is a no-op & the output hash of mattermost stays identical.
 
-Please, don't make mixed changes.
-If you are making a PR adding a `vscode-extension` just do that.
-
-For example, I could have accepted your extension, but not the extra changes you made.
+Reviewed-by: stuebinm <stuebinm@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hatch
-Date: Mon, 17 Jun 2024 19:51:01 +0000
-Message-ID: <308121.reopened.1718653861@nixpkgs.nixlore.dev>
-In-Reply-To: <308121@nixpkgs.nixlore.dev>
-References: <308121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubeswitch: use 'runCommand' instead of 'phases'
+Date: Mon, 17 Jun 2024 22:59:30 +0000
+Message-ID: <308341.r2124033310@nixpkgs.nixlore.dev>
+In-Reply-To: <308341@nixpkgs.nixlore.dev>
+References: <308341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308121
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308341#pullrequestreview-2124033310
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

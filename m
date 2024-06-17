@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jetbrains: verify download urls
-Date: Mon, 17 Jun 2024 19:25:41 +0000
-Message-ID: <320186.c2174255630@nixpkgs.nixlore.dev>
-In-Reply-To: <320186@nixpkgs.nixlore.dev>
-References: <320186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
+Date: Mon, 17 Jun 2024 19:27:29 +0000
+Message-ID: <320347.c2174258358@nixpkgs.nixlore.dev>
+In-Reply-To: <320347@nixpkgs.nixlore.dev>
+References: <320347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320186#issuecomment-2174255630
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347#issuecomment-2174258358
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1757
+@JohnRTitor `hyprutils` have been updated to [0.1.3](https://github.com/hyprwm/hyprutils/releases) a few hours ago

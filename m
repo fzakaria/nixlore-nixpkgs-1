@@ -1,27 +1,17 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "ghthor" <ghthor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcontrolcenter: init at 0.4.1
-Date: Sun, 16 Jun 2024 21:48:24 +0000
-Message-ID: <306216.rc1641988965@nixpkgs.nixlore.dev>
-In-Reply-To: <306216.rc1641919700@nixpkgs.nixlore.dev>
-References: <306216@nixpkgs.nixlore.dev> <306216.rc1641919700@nixpkgs.nixlore.dev>
+Subject: Re: tabby: support vulkan backend and consider defaulting to it
+Date: Mon, 17 Jun 2024 14:25:01 +0000
+Message-ID: <306157.c2173567313@nixpkgs.nixlore.dev>
+In-Reply-To: <306157@nixpkgs.nixlore.dev>
+References: <306157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1641988965
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306157#issuecomment-2173567313
+X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcontrolcenter/package.nix b/pkgs/by-name/mc/mcontrolcenter/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    kmod
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 mcontrolcenter $out/bin/mcontrolcenter
-> +    install -Dm755 helper/mcontrolcenter-helper $out/libexec/mcontrolcenter-helper
-> +    install -Dm644 $src/resources/mcontrolcenter.svg $out/share/icons/hicolor/32x32/apps/mcontrolcenter.svg
+Current untested patch, but including your changes that enabled Vulkan.
 
-I replaced `$src` with the relative path, also I replaced `32x32` with `scalable`
+https://github.com/ghthor/nixpkgs/commit/cbb5a94754ba56b383d49fb44cd2af35610a88f8#diff-abdbe2b562428d2ed485d33ee478cf9e126faae74d5cc60b48284c7c254ddf33

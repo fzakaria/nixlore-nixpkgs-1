@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyfftw: remove
-Date: Mon, 17 Jun 2024 11:12:05 +0000
-Message-ID: <320488.c2173104584@nixpkgs.nixlore.dev>
-In-Reply-To: <320488@nixpkgs.nixlore.dev>
-References: <320488@nixpkgs.nixlore.dev>
+Subject: Re: frigate: enables nginx.recommendedProxySettings by default
+Date: Mon, 17 Jun 2024 11:18:01 +0000
+Message-ID: <320512.c2173117474@nixpkgs.nixlore.dev>
+In-Reply-To: <320512@nixpkgs.nixlore.dev>
+References: <320512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320488#issuecomment-2173104584
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320512#issuecomment-2173117474
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+My jellyfin setup also appears to be affected by this.

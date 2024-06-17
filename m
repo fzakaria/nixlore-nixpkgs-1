@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] liblxi: fix darwin build, use finalAttrs
-Date: Mon, 17 Jun 2024 03:08:22 +0000
-Message-ID: <319868.merged.1718593702@nixpkgs.nixlore.dev>
-In-Reply-To: <319868@nixpkgs.nixlore.dev>
-References: <319868@nixpkgs.nixlore.dev>
+Subject: Re: atlauncher: Fails to launch Minecraft 1.20.6: GLFW Failed to detect any supported platform
+Date: Mon, 17 Jun 2024 03:35:24 +0000
+Message-ID: <319632.c2172113109@nixpkgs.nixlore.dev>
+In-Reply-To: <319632@nixpkgs.nixlore.dev>
+References: <319632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319868
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319632#issuecomment-2172113109
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as c0273b5a48340835e95fa71b62e4213353c0bcf7.
+Not fixed. Neither 3.4.36.6 nor 3.4.36.8 fixes the issue. I also tried 3.4.36.9, but it's not good either. Launching with `steam-run` is still fine.

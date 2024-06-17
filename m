@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: 2.0.0 -> 2.1.2
-Date: Mon, 17 Jun 2024 20:58:12 +0000
-Message-ID: <312741.c2174412024@nixpkgs.nixlore.dev>
-In-Reply-To: <312741@nixpkgs.nixlore.dev>
-References: <312741@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nautilus-image-converter
+Date: Mon, 17 Jun 2024 23:25:00 +0000
+Message-ID: <312638.c2174612179@nixpkgs.nixlore.dev>
+In-Reply-To: <312638@nixpkgs.nixlore.dev>
+References: <312638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312741#issuecomment-2174412024
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312638#issuecomment-2174612179
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4106
+With [nautilus-admin](https://github.com/NixOS/nixpkgs/issues/298732), it is probably the two best and important nautilus extension in Gnome DE

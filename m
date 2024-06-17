@@ -1,27 +1,15 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
-Date: Mon, 17 Jun 2024 07:26:42 +0000
-Message-ID: <319818.rc1642312088@nixpkgs.nixlore.dev>
-In-Reply-To: <319818.rc1641980432@nixpkgs.nixlore.dev>
-References: <319818@nixpkgs.nixlore.dev> <319818.rc1641980432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spectral-cube: patch distutils to provide python3.12 compatibility
+Date: Mon, 17 Jun 2024 07:27:44 +0000
+Message-ID: <320017.merged.1718609264@nixpkgs.nixlore.dev>
+In-Reply-To: <320017@nixpkgs.nixlore.dev>
+References: <320017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#discussion_r1642312088
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320017
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  version = "3.7.0";
-> +
-> +  nodejs = nodejs_18;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "CleverCloud";
-> +    repo = "clever-tools";
-> +    rev = "${version}";
-
-Bad habits die hard, this should be fixed now, thanks!
+Merged into master as 11eb12b0cafd044ebdfd7353bd1aafb56976b232.

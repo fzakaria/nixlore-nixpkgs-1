@@ -1,89 +1,66 @@
-From: "Ludovico Piero" <lewdovico@gnuweeb.org>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] meilisearch: format with nixfmt
-Date: Mon, 17 Jun 2024 06:04:45 +0000
-Message-ID: <320435.patch.249343797452@nixpkgs.nixlore.dev>
-In-Reply-To: <320435@nixpkgs.nixlore.dev>
-References: <320435@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsLLVM.xorg.libX11
+Date: Mon, 17 Jun 2024 06:05:28 +0000
+Message-ID: <320436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320435/commits/2493437974528e955d3199765cf9a03a94162f64
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320436
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
----
- pkgs/servers/search/meilisearch/default.nix | 38 ++++++++++++---------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
-index 384cb9b59822..55810cf58997 100644
---- a/pkgs/servers/search/meilisearch/default.nix
-+++ b/pkgs/servers/search/meilisearch/default.nix
-@@ -1,14 +1,16 @@
--{ stdenv
--, lib
--, rustPlatform
--, fetchFromGitHub
--, Security
--, SystemConfiguration
--, nixosTests
--, nix-update-script
-+{
-+  stdenv,
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  Security,
-+  SystemConfiguration,
-+  nixosTests,
-+  nix-update-script,
- }:
- 
--let version = "1.8.2";
-+let
-+  version = "1.8.2";
- in
- rustPlatform.buildRustPackage {
-   pname = "meilisearch";
-@@ -21,9 +23,7 @@ rustPlatform.buildRustPackage {
-     hash = "sha256-x5hHgEhM3iljB7KoJcRoEEZm5bc/lZevT9x/bf2mEMI=";
-   };
- 
--  cargoBuildFlags = [
--    "--package=meilisearch"
--  ];
-+  cargoBuildFlags = [ "--package=meilisearch" ];
- 
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-@@ -37,12 +37,11 @@ rustPlatform.buildRustPackage {
-   # Default features include mini dashboard which downloads something from the internet.
-   buildNoDefaultFeatures = true;
- 
--  nativeBuildInputs = [
--    rustPlatform.bindgenHook
--  ];
-+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
--    Security SystemConfiguration
-+    Security
-+    SystemConfiguration
-   ];
- 
-   passthru = {
-@@ -62,6 +61,11 @@ rustPlatform.buildRustPackage {
-     changelog = "https://github.com/meilisearch/meilisearch/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ happysalada ];
--    platforms = [ "aarch64-linux" "aarch64-darwin" "x86_64-linux" "x86_64-darwin" ];
-+    platforms = [
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+    ];
-   };
- }
+Steps to reproduce the behavior:
+1. build `pkgsLLVM.xorg.libX11`
+
+### Build log
+```
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking if x86_64-unknown-linux-gnu-clang supports -Werror... yes
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking if x86_64-unknown-linux-gnu-clang supports -Werror=attributes... yes
+libX11-x86_64-unknown-linux-gnu-1.8.9> Package xorg-macros was not found in the pkg-config search path.
+libX11-x86_64-unknown-linux-gnu-1.8.9> Perhaps you should add the directory containing `xorg-macros.pc'
+libX11-x86_64-unknown-linux-gnu-1.8.9> to the PKG_CONFIG_PATH environment variable
+libX11-x86_64-unknown-linux-gnu-1.8.9> No package 'xorg-macros' found
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking whether make supports nested variables... (cached) yes
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking whether to build functional specifications... yes
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking for xmlto... no
+libX11-x86_64-unknown-linux-gnu-1.8.9> configure: WARNING: xmlto not found - documentation targets will be skipped
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking for xsltproc... no
+libX11-x86_64-unknown-linux-gnu-1.8.9> configure: WARNING: xsltproc not found - cannot transform XML documents
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking for X.Org SGML entities >= 1.10... no
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking how to run the C preprocessor... x86_64-unknown-linux-gnu-clang -E
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking for x86_64-unknown-linux-gnu-cpp... /nix/store/id84g2s5lmzkkmrmqb7yhrki5hvyymg6-x86_64-unknown-linux-gnu-clang-wrapper-17.0.6/bin/x86_64-unknown-linux-gnu-cpp
+libX11-x86_64-unknown-linux-gnu-1.8.9> checking if /nix/store/id84g2s5lmzkkmrmqb7yhrki5hvyymg6-x86_64-unknown-linux-gnu-clang-wrapper-17.0.6/bin/x86_64-unknown-linux-gnu-cpp requires -undef... configure: error: /nix/store/id84g2s5lmzkkmrmqb7yhrki5hvyymg6-x86_64-unknown-linux-gnu-clang-wrapper-17.0.6/bin/x86_64-unknown-linux-gnu-cpp defines unix with or without -undef.  I don't know what to do
+```
+### Additional context
+
+Discovered via the Nixpkgs LLVM Workspace project.
+
+https://github.com/RossComputerGuy/nixpkgs-llvm-ws/runs/26297896092
+
+### Notify maintainers
+
+No maintainers, CC last person who touched @sdht0
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.158, NixOS, 24.05 (Uakari), 24.05.20240506.6ff120a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/run/current-system/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320436

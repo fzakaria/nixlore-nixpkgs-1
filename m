@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] haskellPackages.jsaddle-hello: fix on darwin
-Date: Mon, 17 Jun 2024 11:29:14 +0000
-Message-ID: <316277.rc1642661544@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 12:39:10 +0000
+Message-ID: <316277.rc1642750352@nixpkgs.nixlore.dev>
 In-Reply-To: <316277.rc1637208938@nixpkgs.nixlore.dev>
 References: <316277@nixpkgs.nixlore.dev> <316277.rc1637208938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316277#discussion_r1642661544
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316277#discussion_r1642750352
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +  warp = super.warp.overrideAttrs (drv: {
 > +    __darwinAllowLocalNetworking = true;
 
-Do you hit this with just GHC 9.8? warp does seem to succeed with GHC 9.6 which is confusing to me.
+On further testing it looks like it only happens when both firewall AND sandboxing are active. 
+Didn't try 9.8.

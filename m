@@ -1,15 +1,22 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.curl-cffi on `aarch64-darwin`
-Date: Mon, 17 Jun 2024 07:18:20 +0000
-Message-ID: <320196.c2172477273@nixpkgs.nixlore.dev>
-In-Reply-To: <320196@nixpkgs.nixlore.dev>
-References: <320196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asyncwhois: 1.1.3 -> 1.1.4
+Date: Mon, 17 Jun 2024 07:21:12 +0000
+Message-ID: <320442.c2172482071@nixpkgs.nixlore.dev>
+In-Reply-To: <320442@nixpkgs.nixlore.dev>
+References: <320442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320196#issuecomment-2172477273
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320442#issuecomment-2172482071
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand. I am checking it out, but can’t do much without more logs :slightly_smiling_face:
+Result of `nixpkgs-review pr 320442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.asyncwhois
+- python311Packages.asyncwhois.dist
+- python312Packages.asyncwhois
+- python312Packages.asyncwhois.dist

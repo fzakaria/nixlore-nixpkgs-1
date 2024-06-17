@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] libpng: fix build on FreeBSD
-Date: Mon, 17 Jun 2024 08:43:51 +0000
-Message-ID: <320486.r2122282087@nixpkgs.nixlore.dev>
-In-Reply-To: <320486@nixpkgs.nixlore.dev>
-References: <320486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
+Date: Mon, 17 Jun 2024 08:45:40 +0000
+Message-ID: <320347.c2172711694@nixpkgs.nixlore.dev>
+In-Reply-To: <320347@nixpkgs.nixlore.dev>
+References: <320347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320486#pullrequestreview-2122282087
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347#issuecomment-2172711694
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Could you do a partial backport of the conflicting commit? (of only the Hyprland package)
 
-I rechecked that building `pkgsCross.x86_64-freebsd.libpng` is fixed, but we can wait a while anyway with stable.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Else further backports to 24.05 will fail as well.

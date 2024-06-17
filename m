@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Skallwar" <Skallwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmus: 2.10.0-unstable-2023-11-05 -> 2.11.0, add sndioSupport feature flag
-Date: Sun, 16 Jun 2024 21:24:54 +0000
-Message-ID: <299621.c2171892658@nixpkgs.nixlore.dev>
-In-Reply-To: <299621@nixpkgs.nixlore.dev>
-References: <299621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 9.6.0 -> 9.7.1
+Date: Mon, 17 Jun 2024 13:31:55 +0000
+Message-ID: <299800.c2173407800@nixpkgs.nixlore.dev>
+In-Reply-To: <299800@nixpkgs.nixlore.dev>
+References: <299800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299621#issuecomment-2171892658
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299800#issuecomment-2173407800
+X-GitHub-Login: Skallwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1755
+Peazip 9.8.0 is out now. I just had to change the version and hash and it worked. Should we reuse this PR or open a new one?

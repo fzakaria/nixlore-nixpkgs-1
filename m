@@ -1,53 +1,35 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Bot_wxt1221" <74451279+Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qq: 3.2.9_240606 -> 3.2.9_240617
-Date: Mon, 17 Jun 2024 14:41:33 +0000
-Message-ID: <320552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Bot-wxt1221
+Date: Mon, 17 Jun 2024 14:41:34 +0000
+Message-ID: <320552.patch.e1fcc33fcdb4@nixpkgs.nixlore.dev>
+In-Reply-To: <320552@nixpkgs.nixlore.dev>
+References: <320552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320552/commits/e1fcc33fcdb4c9bb9c6f0d544777c14a8310e2aa
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-qq: 3.2.9_240606 -> 3.2.9_240617
-
-It is seemed that libuuid.so is used to generate uuid. I found the error when the first time opening the new version.
-
-By the way, add me as maintainer because the old maintainer doesn't response for a long time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320552
-base-commit: 1c3a28d84f970e7774af04372ade06399add182e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 451a76359c6d..46ea75d17061 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2906,6 +2906,12 @@
+     githubId = 3465841;
+     name = "Boris Sukholitko";
+   };
++  bot-wxt1221 = {
++    email = "3264117476@qq.com";
++    github = "Bot-wxt1221";
++    githubId = 74451279;
++    name = "Bot-wxt1221";
++  };
+   bouk = {
+     name = "Bouke van der Bijl";
+     email = "i@bou.ke";

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.curl-cffi on `aarch64-darwin`
-Date: Mon, 17 Jun 2024 08:20:41 +0000
-Message-ID: <320196.c2172606088@nixpkgs.nixlore.dev>
-In-Reply-To: <320196@nixpkgs.nixlore.dev>
-References: <320196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.duckduckgo-search: 5.3.1 -> 6.1.6
+Date: Mon, 17 Jun 2024 08:21:13 +0000
+Message-ID: <320457.c2172607091@nixpkgs.nixlore.dev>
+In-Reply-To: <320457@nixpkgs.nixlore.dev>
+References: <320457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320196#issuecomment-2172606088
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320457#issuecomment-2172607091
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duckduckgo-search update: https://github.com/NixOS/nixpkgs/pull/320457
+I accidentally notified a lot of contributors in https://github.com/NixOS/nixpkgs/pull/320454 , created a new PR https://github.com/NixOS/nixpkgs/pull/320480

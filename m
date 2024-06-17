@@ -1,50 +1,51 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rubyPackages.libv8: use nodejs.libv8
-Date: Mon, 17 Jun 2024 08:15:41 +0000
-Message-ID: <320479.patch.4f6c098bcf30@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rPackages.V8: use nodejs.libv8
+Date: Mon, 17 Jun 2024 08:15:42 +0000
+Message-ID: <320479.patch.474f750457b7@nixpkgs.nixlore.dev>
 In-Reply-To: <320479@nixpkgs.nixlore.dev>
 References: <320479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320479/commits/4f6c098bcf30c5da0fb07f011b7beed1eb998cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320479/commits/474f750457b7f3bfd66faf0026a014761a2bc511
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 826cc7fa1c45a8a5d54c9aa7e262f8a72d056472)
+(cherry picked from commit 214a77ff836ff093229ec6cb6643bac284cfee7d)
 ---
- pkgs/development/ruby-modules/gem-config/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/r-modules/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 02d014bef899..4446626f768e 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -18,7 +18,7 @@
- # (to make gems behave if necessary).
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 8d4004d7580f..f4ce7ca86ac1 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -483,7 +483,7 @@ let
+     units = [ pkgs.udunits ];
+     unigd = [ pkgs.pkg-config ];
+     vdiffr = [ pkgs.libpng.dev ];
+-    V8 = [ pkgs.v8 ];
++    V8 = [ pkgs.nodejs.libv8 ];
+     XBRL = with pkgs; [ zlib libxml2.dev ];
+     XLConnect = [ pkgs.jdk ];
+     xml2 = [ pkgs.libxml2.dev ] ++ lib.optionals stdenv.isDarwin [ pkgs.perl ];
+@@ -1407,12 +1407,15 @@ let
+     V8 = old.V8.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace configure \
+-          --replace " -lv8_libplatform" ""
++          --replace-fail " -lv8_libplatform" ""
++        # Bypass the test checking if pointer compression is needed
++        substituteInPlace configure \
++          --replace-fail "./pctest1" "true"
+       '';
  
- { lib, fetchurl, writeScript, ruby, libkrb5, libxml2, libxslt, python2, stdenv, which
--, libiconv, postgresql, v8, clang, sqlite, zlib, imagemagick, lasem
-+, libiconv, postgresql, nodejs, clang, sqlite, zlib, imagemagick, lasem
- , pkg-config , ncurses, xapian, gpgme, util-linux, tzdata, icu, libffi
- , cmake, libssh2, openssl, openssl_1_1, libmysqlclient, git, perl, pcre, pcre2, gecode_3, curl
- , libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, gtk3, buildRubyGem
-@@ -476,7 +476,7 @@ in
-   # otherwise the gem will fail to link to the libv8 binary.
-   # see: https://github.com/cowboyd/libv8/pull/161
-   libv8 = attrs: {
--    buildInputs = [ which v8 python2 ];
-+    buildInputs = [ which nodejs.libv8 python2 ];
-     buildFlags = [ "--with-system-v8=true" ];
-     dontBuild = false;
-     # The gem includes broken symlinks which are ignored during unpacking, but
-@@ -496,7 +496,7 @@ in
-   };
+       preConfigure = ''
+-        export INCLUDE_DIR=${pkgs.v8}/include
+-        export LIB_DIR=${pkgs.v8}/lib
++        export INCLUDE_DIR=${pkgs.nodejs.libv8}/include
++        export LIB_DIR=${pkgs.nodejs.libv8}/lib
+         patchShebangs configure
+       '';
  
-   execjs = attrs: {
--    propagatedBuildInputs = [ v8 ];
-+    propagatedBuildInputs = [ nodejs.libv8 ];
-   };
- 
-   libxml-ruby = attrs: {

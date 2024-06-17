@@ -1,17 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make NixOS/nixpkgs Flake pure
-Date: Mon, 17 Jun 2024 17:25:57 +0000
-Message-ID: <317772.c2173948255@nixpkgs.nixlore.dev>
-In-Reply-To: <317772@nixpkgs.nixlore.dev>
-References: <317772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pretix: fix defaultText for celery options
+Date: Mon, 17 Jun 2024 17:49:36 +0000
+Message-ID: <317814.r2123514482@nixpkgs.nixlore.dev>
+In-Reply-To: <317814@nixpkgs.nixlore.dev>
+References: <317814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317772#issuecomment-2173948255
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317814#pullrequestreview-2123514482
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a note that it looks like this has a regression, in that `nix flake show --all-systems --json --no-write-lock-file` fails:
+Approved.
 
-> error: missing bootstrap url for platform armv5te-unknown-linux-gnueabi
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

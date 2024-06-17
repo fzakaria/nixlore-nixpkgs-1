@@ -1,15 +1,28 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: Fix compiler-rt missing sanitizers when using useLLVM
-Date: Sun, 16 Jun 2024 13:06:30 +0000
-Message-ID: <297144.c2171581433@nixpkgs.nixlore.dev>
-In-Reply-To: <297144@nixpkgs.nixlore.dev>
-References: <297144@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.natqe.reload
+Date: Mon, 17 Jun 2024 00:31:49 +0000
+Message-ID: <297513.c2171965677@nixpkgs.nixlore.dev>
+In-Reply-To: <297513@nixpkgs.nixlore.dev>
+References: <297513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297144#issuecomment-2171581433
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297513#issuecomment-2171965677
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the fix and general approach. I note that nixpkgs LLVM has changed a fair amount, so this will need reimplementing. Thankfully, you should only need to implement it once for all LLVM versions, since they were made to share 'common' nixpkgs sources.
+I suggest you package it yourself:
+
+Have a look in:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/
+
+Read the README.md:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/README.md
+
+Edit:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/default.nix
+
+Build as:
+
+> nix build .#vscode-extensions.publisher-name.extension-name

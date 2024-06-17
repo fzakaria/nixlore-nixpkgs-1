@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 390 -> 392
-Date: Mon, 17 Jun 2024 20:58:13 +0000
-Message-ID: <311472.c2174412049@nixpkgs.nixlore.dev>
-In-Reply-To: <311472@nixpkgs.nixlore.dev>
-References: <311472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gdal: 3.8.5 -> 3.9.0
+Date: Mon, 17 Jun 2024 22:41:01 +0000
+Message-ID: <311310.r2124015651@nixpkgs.nixlore.dev>
+In-Reply-To: <311310@nixpkgs.nixlore.dev>
+References: <311310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311472#issuecomment-2174412049
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311310#pullrequestreview-2124015651
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4106
+Excellent job, thanks!
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

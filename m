@@ -1,17 +1,27 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: 0.5.16 -> 1.0.0
-Date: Mon, 17 Jun 2024 22:45:03 +0000
-Message-ID: <320399.r2124019134@nixpkgs.nixlore.dev>
-In-Reply-To: <320399@nixpkgs.nixlore.dev>
-References: <320399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.2.14 -> 0.3.1
+Date: Mon, 17 Jun 2024 23:04:32 +0000
+Message-ID: <320423.rc1643516024@nixpkgs.nixlore.dev>
+In-Reply-To: <320423.rc1643425178@nixpkgs.nixlore.dev>
+References: <320423@nixpkgs.nixlore.dev> <320423.rc1643425178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320399#pullrequestreview-2124019134
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320423#discussion_r1643516024
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sp/spacedrive/package.nix b/pkgs/by-name/sp/spacedrive/package.nix
+> @@ -1,73 +1,132 @@
+> [...]
+> +      passthru
+> +      ;
+> +
+> +    sourceRoot = "Spacedrive.app";
+> +
+> +    nativeBuildInputs = [ undmg ];
+> +
+> +    installPhase = ''
 
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+Yup, mb, I totally forget it when I did it and it passed the review. But no longer cannot validate darwin packages. I no longer have a MacOS system at hands ^^.

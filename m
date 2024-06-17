@@ -1,51 +1,183 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] keymapp: Migrate to pkg/by-name, nixfmt-rfc-style and update 1.1.1 -> 1.2.1
-Date: Mon, 17 Jun 2024 20:12:48 +0000
-Message-ID: <320606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] keymapp: migrate to pkgs/by-name
+Date: Mon, 17 Jun 2024 20:12:49 +0000
+Message-ID: <320606.patch.4d5f87ef1fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <320606@nixpkgs.nixlore.dev>
+References: <320606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320606/commits/4d5f87ef1fc8efdf7e4f0bb0331fca7b31150f07
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Wanted initially just to update from 1.1.1 to 1.2.1 but took the chance to apply some housekeeping like reformatting and the pkgs/by-name migration.
-
-For testing i did run keymapp, typed a bit on an attached keyboard (to check if heatmap feature etc are working) and re-flashed my latest firmware to a moonlander.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/keymapp/default.nix | 68 ----------------------
+ pkgs/by-name/ke/keymapp/package.nix        | 68 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 68 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/applications/misc/keymapp/default.nix
+ create mode 100644 pkgs/by-name/ke/keymapp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320606
-base-commit: 96b134d49ff07e220bfe98d413f88be440b50188
+diff --git a/pkgs/applications/misc/keymapp/default.nix b/pkgs/applications/misc/keymapp/default.nix
+deleted file mode 100644
+index 59dae9589fa7..000000000000
+--- a/pkgs/applications/misc/keymapp/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, autoPatchelfHook
+-, wrapGAppsHook3
+-, libusb1
+-, webkitgtk
+-, gtk3
+-, writeShellScript
+-, makeDesktopItem
+-, copyDesktopItems
+-}:
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "keymapp";
+-    icon = "keymapp";
+-    desktopName = "Keymapp";
+-    categories = [ "Settings" "HardwareSettings" ];
+-    type = "Application";
+-    exec = "keymapp";
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "keymapp";
+-  version = "1.1.1";
+-
+-  src = fetchurl {
+-    url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${version}.tar.gz";
+-    hash = "sha256-tbRlJ65hHPBDwoXAXf++OdcW67RcqR1x1vfhbPCo1Ls=";
+-  };
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    autoPatchelfHook
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    libusb1
+-    webkitgtk
+-    gtk3
+-  ];
+-
+-  sourceRoot = ".";
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -m755 -D keymapp "$out/bin/${pname}"
+-    install -Dm644 icon.png "$out/share/pixmaps/${pname}.png"
+-
+-    runHook postInstall
+-  '';
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(--set-default '__NV_PRIME_RENDER_OFFLOAD' 1)
+-  '';
+-
+-  desktopItems = [ desktopItem ];
+-
+-  meta = with lib; {
+-    homepage = "https://www.zsa.io/flash/";
+-    description = "Application for ZSA keyboards";
+-    maintainers = with lib.maintainers; [ jankaifer shawn8901 ];
+-    platforms = platforms.linux;
+-    license = lib.licenses.unfree;
+-  };
+-}
+diff --git a/pkgs/by-name/ke/keymapp/package.nix b/pkgs/by-name/ke/keymapp/package.nix
+new file mode 100644
+index 000000000000..59dae9589fa7
+--- /dev/null
++++ b/pkgs/by-name/ke/keymapp/package.nix
+@@ -0,0 +1,68 @@
++{ stdenv
++, lib
++, fetchurl
++, autoPatchelfHook
++, wrapGAppsHook3
++, libusb1
++, webkitgtk
++, gtk3
++, writeShellScript
++, makeDesktopItem
++, copyDesktopItems
++}:
++let
++  desktopItem = makeDesktopItem {
++    name = "keymapp";
++    icon = "keymapp";
++    desktopName = "Keymapp";
++    categories = [ "Settings" "HardwareSettings" ];
++    type = "Application";
++    exec = "keymapp";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "keymapp";
++  version = "1.1.1";
++
++  src = fetchurl {
++    url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${version}.tar.gz";
++    hash = "sha256-tbRlJ65hHPBDwoXAXf++OdcW67RcqR1x1vfhbPCo1Ls=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    autoPatchelfHook
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    libusb1
++    webkitgtk
++    gtk3
++  ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -m755 -D keymapp "$out/bin/${pname}"
++    install -Dm644 icon.png "$out/share/pixmaps/${pname}.png"
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(--set-default '__NV_PRIME_RENDER_OFFLOAD' 1)
++  '';
++
++  desktopItems = [ desktopItem ];
++
++  meta = with lib; {
++    homepage = "https://www.zsa.io/flash/";
++    description = "Application for ZSA keyboards";
++    maintainers = with lib.maintainers; [ jankaifer shawn8901 ];
++    platforms = platforms.linux;
++    license = lib.licenses.unfree;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c8420c32a01e..616b57dd00dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9495,8 +9495,6 @@ with pkgs;
+ 
+   keyfuzz = callPackage ../tools/inputmethods/keyfuzz { };
+ 
+-  keymapp = callPackage ../applications/misc/keymapp { };
+-
+   keyscope = callPackage ../tools/security/keyscope {
+     inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation IOKit Security;
+   };

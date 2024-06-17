@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdk22_headless: 22-ga -> 22.0.1-ga
+Subject: [PATCH 1/1] jdk22: 22-ga -> 22.0.1-ga
 Date: Mon, 17 Jun 2024 06:10:34 +0000
-Message-ID: <320438.patch.c1681cfed975@nixpkgs.nixlore.dev>
-In-Reply-To: <320438@nixpkgs.nixlore.dev>
-References: <320438@nixpkgs.nixlore.dev>
+Message-ID: <320439.patch.7a1b6c2be4d1@nixpkgs.nixlore.dev>
+In-Reply-To: <320439@nixpkgs.nixlore.dev>
+References: <320439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320438/commits/c1681cfed97595031eae7355997338179ae67ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320439/commits/7a1b6c2be4d19e3e1974352e666976ea574f7294
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

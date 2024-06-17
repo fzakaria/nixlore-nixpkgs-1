@@ -1,17 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macfuse: 4.4.1 -> 4.8.0
-Date: Mon, 17 Jun 2024 17:21:54 +0000
-Message-ID: <320197.r2123459709@nixpkgs.nixlore.dev>
-In-Reply-To: <320197@nixpkgs.nixlore.dev>
-References: <320197@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libiconv-darwin (static)
+Date: Mon, 17 Jun 2024 17:28:03 +0000
+Message-ID: <320448.c2173952605@nixpkgs.nixlore.dev>
+In-Reply-To: <320448@nixpkgs.nixlore.dev>
+References: <320448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320197#pullrequestreview-2123459709
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320448#issuecomment-2173952605
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+Meson expects to invoke `lipo` instead of `${targetPrefix}lipo`. This should be fixed on my ld64 branch, which provides a couple of tools unprefixed that build systems expect to call that way even when cross-compiling.

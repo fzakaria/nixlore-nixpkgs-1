@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-24.05] haskellPackages: backports from #315167
-Date: Mon, 17 Jun 2024 12:43:37 +0000
-Message-ID: <318354.merged.1718628217@nixpkgs.nixlore.dev>
-In-Reply-To: <318354@nixpkgs.nixlore.dev>
-References: <318354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: backup all rsa_keys
+Date: Mon, 17 Jun 2024 14:23:38 +0000
+Message-ID: <318347.r2123060474@nixpkgs.nixlore.dev>
+In-Reply-To: <318347@nixpkgs.nixlore.dev>
+References: <318347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318354
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318347#pullrequestreview-2123060474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 4ea4ec871a8b348991877332e92c39036fd6928f.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

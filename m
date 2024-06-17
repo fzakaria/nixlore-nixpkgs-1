@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pixivfe: init
-Date: Mon, 17 Jun 2024 14:43:29 +0000
-Message-ID: <308720.rc1642933727@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 14:43:47 +0000
+Message-ID: <308720.rc1642934124@nixpkgs.nixlore.dev>
 In-Reply-To: <308720.patch.7ca9329720c3@nixpkgs.nixlore.dev>
 References: <308720@nixpkgs.nixlore.dev> <308720.patch.7ca9329720c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1642933727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1642934124
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/pixivfe.nix b/nixos/modules/services/web-apps/pixivfe.nix
 > @@ -0,0 +1,124 @@
 > [...]
-> +      {
-> +        assertion = if cfg.openFirewall then (cfg.settings ? PIXIVFE_PORT) else true;
-> +        message = ''
-> +          PIXIVFE_PORT must be specified for NixOS to open a port.
+> +    enable = lib.mkEnableOption "PixivFE, a privacy respecting frontend for Pixiv";
 > +
-> +          See https://pixivfe.pages.dev/environment-variables/ for more information.
-> +        '';
-> +      }
+> +    package = lib.mkPackageOption pkgs "pixivfe" { };
+> +
+> +    openFirewall = lib.mkEnableOption "open ports in the firewall needed for the daemon to function";
+> +
+> +    settings = lib.mkOption {
+> +      type = lib.types.nullOr (lib.types.attrsOf lib.types.anything);
 
-Why not set a default port?
+We should use rfc42 style settings here and define the ones that are used in the assertions.

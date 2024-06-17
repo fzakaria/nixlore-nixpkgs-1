@@ -1,48 +1,29 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nekoray: macos support
-Date: Mon, 17 Jun 2024 09:58:46 +0000
-Message-ID: <319825.c2172938133@nixpkgs.nixlore.dev>
-In-Reply-To: <319825@nixpkgs.nixlore.dev>
-References: <319825@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 10:15:46 +0000
+Message-ID: <319825.rc1642571153@nixpkgs.nixlore.dev>
+In-Reply-To: <319825.patch.f206ae9ad255@nixpkgs.nixlore.dev>
+References: <319825@nixpkgs.nixlore.dev> <319825.patch.f206ae9ad255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319825#issuecomment-2172938133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319825#discussion_r1642571153
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> x86_64-darwin build seems to be borked? would be cool if someone tested, i'd then mark it as broken (i don't have an intel mac to test locally nor fix)
+> diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
+> @@ -110,22 +111,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      mkdir -p "$out/bin"
+> +      ln -s "$out/share/nekoray/nekoray" "$out/bin"
+> +      install -Dm644 "$src/res/public/nekoray.png" "$out/share/icons/hicolor/256x256/apps/nekoray.png"
+> +    '' else ''
+> +      install_dir="$out/Applications/nekoray.app/Contents/MacOS"
+> +
+> +      mkdir -p $out/Applications
+> +      cp -r nekoray.app $out/Applications
 
-We probably need force it to use the 11.0 apple SDK, (which is the default on aarch64) (x86_64 has version 10.12 by default)
+Maybe we could also symlink the main executable back into $out/bin, since `nix run` will try to run the executable from there.
 
-You could do something like this:
-```diff
-diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
-index d0246b59a61b..aa4a59ac0e55 100644
---- a/pkgs/by-name/ne/nekoray/package.nix
-+++ b/pkgs/by-name/ne/nekoray/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  overrideSDK,
-   fetchFromGitHub,
-   libsForQt5,
-   cmake,
-@@ -72,8 +73,10 @@ let
-       install -Dm644 ${file} "$install_dir/${filename}"
-     '') geodata
-   );
-+
-+  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
- in
--stdenv.mkDerivation (finalAttrs: {
-+stdenv'.mkDerivation (finalAttrs: {
-   pname = "nekoray";
-   version = "3.26";
-```
-
-This is a bit hack-y, but if we want to keep the package inside `pkgs/by-name` I don't know other solutions.
-
-If we don't care about staying in `pkgs/by-name` then we could do `nekoray = darwin.apple_sdk_11_0.callPackage ../path/to/nekoray { };`
+*(If the symlinking breaks it, try to use `makeWrapper` instead)*

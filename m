@@ -1,46 +1,20 @@
-From: "uncenter" <47499684+uncenter@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.bierner.markdown-preview-github-styles: init at 2.0.4
-Date: Mon, 17 Jun 2024 18:26:56 +0000
-Message-ID: <320590.patch.aaca757e135d@nixpkgs.nixlore.dev>
-In-Reply-To: <320590@nixpkgs.nixlore.dev>
-References: <320590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] losslesscut-bin: 3.58.0 -> 3.61.1
+Date: Mon, 17 Jun 2024 18:27:16 +0000
+Message-ID: <320591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320590/commits/aaca757e135de9fdd09e72f25a6b8f35dfee7d6b
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320591
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #317795.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8a64d7ffe367..166d59420d21 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -655,6 +655,23 @@ let
-         };
-       };
- 
-+      bierner.markdown-preview-github-styles = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "markdown-preview-github-styles";
-+          publisher = "bierner";
-+          version = "2.0.4";
-+          hash = "sha256-jJulxvjMNsqQqmsb5szQIAUuLWuHw824Caa0KArjUVw=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/bierner.markdown-preview-github-styles/changelog";
-+          description = "Changes VS Code's built-in markdown preview to match GitHub's styling";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles";
-+          homepage = "https://github.com/mjbvz/vscode-github-markdown-preview-style";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.uncenter ];
-+        };
-+      };
-+
-       biomejs.biome = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "biome";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320591
+base-commit: 818bf0b7071d25bb7821395e550ee9adccab722c

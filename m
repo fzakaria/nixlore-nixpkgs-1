@@ -1,50 +1,83 @@
-From: "CherryKitten" <CherryKitten@users.noreply.github.com>
+From: "CherryKitten" <sammy@cherrykitten.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openpgp-ca: init at 0.13.1
-Date: Mon, 17 Jun 2024 12:07:53 +0000
-Message-ID: <320522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openpgp-ca: init at 0.13.1
+Date: Mon, 17 Jun 2024 12:07:54 +0000
+Message-ID: <320522.patch.e23711c39379@nixpkgs.nixlore.dev>
+In-Reply-To: <320522@nixpkgs.nixlore.dev>
+References: <320522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320522/commits/e23711c393790bfef8b60718efe8921250c02ad6
 X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-OpenPGP CA (https://openpgp-ca.org/) is a tool for managing OpenPGP keys within organizations.
-https://gitlab.com/openpgp-ca/openpgp-ca
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openpgp-ca/package.nix | 58 ++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/op/openpgp-ca/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320522
-base-commit: 2893f56de08021cffd9b6b6dfc70fd9ccd51eb60
+diff --git a/pkgs/by-name/op/openpgp-ca/package.nix b/pkgs/by-name/op/openpgp-ca/package.nix
+new file mode 100644
+index 000000000000..0db67f6a22a2
+--- /dev/null
++++ b/pkgs/by-name/op/openpgp-ca/package.nix
+@@ -0,0 +1,58 @@
++{ stdenv
++, fetchFromGitLab
++, lib
++, darwin
++, nettle
++, nix-update-script
++, rustPlatform
++, pkg-config
++, pcsclite
++, openssl
++, gnupg
++, sqlite
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "openpgp-ca";
++  version = "0.13.1";
++
++  src = fetchFromGitLab {
++    owner = "openpgp-ca";
++    repo = "openpgp-ca";
++    rev = "openpgp-ca/v${version}";
++    hash = "sha256-6K7H/d82Ge+JQykqTXAD43wlGTQl+U9D/vA+CNz4rfM=";
++  };
++
++  cargoHash = "sha256-PrbepiaQbfGEqJRIcOMR6ED3BLopZLhospTzWRUoW0A=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  nativeCheckInputs = [
++    gnupg
++  ];
++
++  buildInputs = [
++    openssl
++    sqlite
++    pcsclite
++    nettle
++  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ PCSC Security SystemConfiguration ]);
++
++  # Most tests rely on gnupg being able to write to /run/user
++  # gnupg refuses to respect the XDG_RUNTIME_DIR variable, so we skip the tests
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Tool for managing OpenPGP keys within organizations";
++    homepage = "https://openpgp-ca.org/";
++    changelog = "https://openpgp-ca.org/doc/changelog/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ cherrykitten ];
++    mainProgram = "oca";
++  };
++}

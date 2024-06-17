@@ -1,80 +1,33 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.f3d: add python module
-Date: Mon, 17 Jun 2024 15:10:11 +0000
-Message-ID: <320555.patch.6ffd76f0801f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vtk: enable egl and external rendering
+Date: Mon, 17 Jun 2024 15:10:12 +0000
+Message-ID: <320555.patch.99fecbbe2fce@nixpkgs.nixlore.dev>
 In-Reply-To: <320555@nixpkgs.nixlore.dev>
 References: <320555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555/commits/6ffd76f0801fbcc2c1891a2640619f174f06aa6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555/commits/99fecbbe2fce07d839c1dc209bc0dc0967e7405a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/f3d/default.nix | 17 ++++++++++++++---
- pkgs/top-level/python-packages.nix         |  5 +++++
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/vtk/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index dd893ba9a976..ef0ee16e4ed6 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -6,11 +6,11 @@
- , gzip
- , vtk_9
- , autoPatchelfHook
--, libX11
--, libGL
- , Cocoa
- , OpenGL
-+, python3Packages
- , withManual ? !stdenv.isDarwin
-+, withPythonBinding ? false
- }:
- 
- stdenv.mkDerivation rec {
-@@ -37,7 +37,16 @@ stdenv.mkDerivation rec {
-     autoPatchelfHook
-   ];
- 
--  buildInputs = [ vtk_9 ] ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
-+  buildInputs = [
-+    vtk_9
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Cocoa
-+    OpenGL
-+  ] ++ lib.optionals withPythonBinding [
-+    python3Packages.python
-+    # Using C++ header files, not Python import
-+    python3Packages.pybind11
-+  ];
- 
-   cmakeFlags = [
-     # conflict between VTK and Nixpkgs;
-@@ -47,6 +56,8 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_INSTALL_BINDIR=bin"
-   ] ++ lib.optionals withManual [
-     "-DF3D_LINUX_GENERATE_MAN=ON"
-+  ] ++ lib.optionals withPythonBinding [
-+    "-DF3D_BINDINGS_PYTHON=ON"
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 483cb05e6996..b7f038b4217a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4052,6 +4052,11 @@ self: super: with self; {
- 
-   ezyrb = callPackage ../development/python-modules/ezyrb { };
- 
-+  f3d = toPythonModule (pkgs.f3d.override {
-+    withPythonBinding = true;
-+    python3Packages = self;
-+  });
-+
-   f5-icontrol-rest = callPackage ../development/python-modules/f5-icontrol-rest { };
- 
-   f5-sdk = callPackage ../development/python-modules/f5-sdk { };
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 73fc650844db..18e182d3a44e 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -79,8 +79,10 @@ in stdenv.mkDerivation {
+     "-DCMAKE_CXX_FLAGS=-fPIC"
+     "-DVTK_MODULE_USE_EXTERNAL_vtkpng=ON"
+     "-DVTK_MODULE_USE_EXTERNAL_vtktiff=1"
++    "-DVTK_MODULE_ENABLE_VTK_RenderingExternal=YES"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     "-DOPENGL_INCLUDE_DIR=${libGL}/include"
++    "-DVTK_OPENGL_HAS_EGL=ON"
+   ] ++ [
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"

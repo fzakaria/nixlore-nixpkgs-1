@@ -1,29 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.color-operations: 0.1.3 -> 0.1.4
-Date: Mon, 17 Jun 2024 12:27:12 +0000
-Message-ID: <320527.c2173267191@nixpkgs.nixlore.dev>
-In-Reply-To: <320527@nixpkgs.nixlore.dev>
-References: <320527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.insightface: mark as broken on aarch64-linux
+Date: Mon, 17 Jun 2024 12:29:36 +0000
+Message-ID: <320521.r2122779839@nixpkgs.nixlore.dev>
+In-Reply-To: <320521@nixpkgs.nixlore.dev>
+References: <320521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320527#issuecomment-2173267191
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320521#pullrequestreview-2122779839
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320527` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
+This seems to be related to https://github.com/microsoft/onnxruntime/issues/10038, found some related issue here in nixpkgs: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2167713362
 
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
+I guess marking it as broken for aarch64 is good until this is resolved. Thanks :)
 
-  4 packages built:
-
-- python311Packages.color-operations
-- python311Packages.color-operations.dist
-- python312Packages.color-operations
-- python312Packages.color-operations.dist
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>

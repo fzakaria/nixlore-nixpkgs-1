@@ -1,31 +1,21 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/65] freebsd.reboot: init
-Date: Mon, 17 Jun 2024 08:09:43 +0000
-Message-ID: <320475.patch.e87b4f28f73d@nixpkgs.nixlore.dev>
-In-Reply-To: <320475@nixpkgs.nixlore.dev>
-References: <320475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.duckduckgo-search: 5.3.1 -> 6.1.6
+Date: Mon, 17 Jun 2024 08:09:44 +0000
+Message-ID: <320471.c2172585316@nixpkgs.nixlore.dev>
+In-Reply-To: <320471@nixpkgs.nixlore.dev>
+References: <320471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475/commits/e87b4f28f73dfec788a5af89b9f3280a716d99e7
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320471#issuecomment-2172585316
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/freebsd/pkgs/reboot.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/reboot.nix
+@drupol I had created two different PRs to upgrade `python3Packages.duckduckgo-search`:
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/reboot.nix b/pkgs/os-specific/bsd/freebsd/pkgs/reboot.nix
-new file mode 100644
-index 000000000000..10a042dc45fd
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/reboot.nix
-@@ -0,0 +1,6 @@
-+{ mkDerivation }:
-+mkDerivation {
-+  path = "sbin/reboot";
-+
-+  MK_TESTS = "no";
-+}
+upgrade `orjson`: https://github.com/NixOS/nixpkgs/pull/320454, this updates about 3826 other packages and hence didn’t wanna club it into the same PR as upgrading `duckduckgo-search`
+
+Once `orjson` is updated: https://github.com/NixOS/nixpkgs/pull/320457
+
+Happy to close them in favour of this one!

@@ -1,33 +1,30 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vtk: enable egl and external rendering
-Date: Mon, 17 Jun 2024 15:10:12 +0000
-Message-ID: <320555.patch.99fecbbe2fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] f3d: enable external rendering
+Date: Mon, 17 Jun 2024 15:10:13 +0000
+Message-ID: <320555.patch.7bd1f036c48f@nixpkgs.nixlore.dev>
 In-Reply-To: <320555@nixpkgs.nixlore.dev>
 References: <320555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555/commits/99fecbbe2fce07d839c1dc209bc0dc0967e7405a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555/commits/7bd1f036c48fde5c3bfea4bc8e46e1f7906487eb
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vtk/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/graphics/f3d/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-index 73fc650844db..18e182d3a44e 100644
---- a/pkgs/development/libraries/vtk/generic.nix
-+++ b/pkgs/development/libraries/vtk/generic.nix
-@@ -79,8 +79,10 @@ in stdenv.mkDerivation {
-     "-DCMAKE_CXX_FLAGS=-fPIC"
-     "-DVTK_MODULE_USE_EXTERNAL_vtkpng=ON"
-     "-DVTK_MODULE_USE_EXTERNAL_vtktiff=1"
-+    "-DVTK_MODULE_ENABLE_VTK_RenderingExternal=YES"
-   ] ++ lib.optionals (!stdenv.isDarwin) [
-     "-DOPENGL_INCLUDE_DIR=${libGL}/include"
-+    "-DVTK_OPENGL_HAS_EGL=ON"
-   ] ++ [
+diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
+index ef0ee16e4ed6..dc3b9e4b3a61 100644
+--- a/pkgs/applications/graphics/f3d/default.nix
++++ b/pkgs/applications/graphics/f3d/default.nix
+@@ -54,6 +54,7 @@ stdenv.mkDerivation rec {
      "-DCMAKE_INSTALL_LIBDIR=lib"
      "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DF3D_MODULE_EXTERNAL_RENDERING=ON"
+   ] ++ lib.optionals withManual [
+     "-DF3D_LINUX_GENERATE_MAN=ON"
+   ] ++ lib.optionals withPythonBinding [

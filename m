@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
-Date: Fri, 14 Jun 2024 21:02:10 +0000
-Message-ID: <309650.merged.1718398930@nixpkgs.nixlore.dev>
-In-Reply-To: <309650@nixpkgs.nixlore.dev>
-References: <309650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adns: 1.6.0 -> 1.6.1
+Date: Mon, 17 Jun 2024 20:58:14 +0000
+Message-ID: <309651.c2174412064@nixpkgs.nixlore.dev>
+In-Reply-To: <309651@nixpkgs.nixlore.dev>
+References: <309651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309651#issuecomment-2174412064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as cadb3d1df5cc2a98cc62a98a1622ab13af6fb9eb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4106

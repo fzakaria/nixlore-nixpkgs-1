@@ -1,19 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.libunwind
-Date: Sun, 16 Jun 2024 08:41:32 +0000
-Message-ID: <313287.c2171264202@nixpkgs.nixlore.dev>
-In-Reply-To: <313287@nixpkgs.nixlore.dev>
-References: <313287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
+Date: Mon, 17 Jun 2024 19:10:20 +0000
+Message-ID: <313497.rc1643321975@nixpkgs.nixlore.dev>
+In-Reply-To: <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev> <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313287#issuecomment-2171264202
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1643321975
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like libunwind addressed this on main Jun 11th:
+> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.nix b/pkgs/tools/nix/nixos-option/nixos-option.nix
 
-https://github.com/libunwind/libunwind/commit/55448f6a41064dcf34cc6be2947b0882ed744639
-
-And there is a backport PR to the 1.8 series: https://github.com/libunwind/libunwind/pull/770
+Since this is new code, mind formatting it with `nixfmt-rfc-style`? Really increases the readability, I find.

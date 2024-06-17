@@ -1,52 +1,63 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faiss: refactor buildPhase and installPhase
-Date: Mon, 17 Jun 2024 03:07:06 +0000
-Message-ID: <320419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faiss: refactor buildPhase, installPhase and fixupPhase
+Date: Mon, 17 Jun 2024 03:07:07 +0000
+Message-ID: <320419.patch.d2b892c753ec@nixpkgs.nixlore.dev>
+In-Reply-To: <320419@nixpkgs.nixlore.dev>
+References: <320419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320419/commits/d2b892c753ec8ef2bb7d491f0453a6ef517961f1
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-closes: #320382
-
-use buildFlags to specify the targets for make and remove custom buildPhase and installPhase
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+use buildFlags to specify the targets and eliminate the need for custom
+phases. Move remaining code from {build,install,fixup}Phase to
+post{Build,Install,Fixup)
 ---
+ .../libraries/science/math/faiss/default.nix    | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320419
-base-commit: 8ffc704d8c23837502a63f58bd686caed3df5502
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index aedb240caadd..59494fadfd90 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -97,20 +97,21 @@ stdenv.mkDerivation {
+     "-DCUDAToolkit_INCLUDE_DIR=${cudaJoined}/include"
+   ];
+ 
++  buildFlags = [
++    "faiss"
++    "demo_ivfpq_indexing"
++  ] ++ lib.optionals pythonSupport [
++    "swigfaiss"
++  ];
+ 
+   # pip wheel->pip install commands copied over from opencv4
+ 
+-  buildPhase = ''
+-    make -j faiss
+-    make demo_ivfpq_indexing
+-  '' + lib.optionalString pythonSupport ''
+-    make -j swigfaiss
++  postBuild = lib.optionalString pythonSupport ''
+     (cd faiss/python &&
+      python -m pip wheel --verbose --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .)
+   '';
+ 
+-  installPhase = ''
+-    make install
++  postInstall = ''
+     mkdir -p $demos/bin
+     cp ./demos/demo_ivfpq_indexing $demos/bin/
+   '' + lib.optionalString pythonSupport ''
+@@ -118,7 +119,7 @@ stdenv.mkDerivation {
+     (cd faiss/python && python -m pip install dist/*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache)
+   '';
+ 
+-  fixupPhase = lib.optionalString (pythonSupport && cudaSupport) ''
++  postFixup = lib.optionalString (pythonSupport && cudaSupport) ''
+     addOpenGLRunpath $out/${pythonPackages.python.sitePackages}/faiss/*.so
+     addOpenGLRunpath $demos/bin/*
+   '';

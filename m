@@ -1,49 +1,44 @@
-From: "amiryal" <amiryal@users.noreply.github.com>
+From: "Amir Yalon" <git@please.nospammail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Build sphinxsearch using the old c++98 standard
-Date: Mon, 17 Jun 2024 09:13:19 +0000
-Message-ID: <320492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Build sphinxsearch using the old c++98 standard
+Date: Mon, 17 Jun 2024 09:13:20 +0000
+Message-ID: <320492.patch.fd2982de5609@nixpkgs.nixlore.dev>
+In-Reply-To: <320492@nixpkgs.nixlore.dev>
+References: <320492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320492/commits/fd2982de56099d98a725b594603cb65c4a20073a
 X-GitHub-Login: amiryal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Various warnings are emitted when building in Darwin environments, apparently due to the use of Clang as opposed to GCC. We could continue to add more `-Wno-xxx` flags as they arise, either with the existing `stdenv.isDarwin` condition or with the more correct `stdenv.cc.isClang`, but for an older codebase it seems more prodent to stick with the latest standard where it builds cleanly. The newer `-std=c++11` was also attempted, but it still failed to build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Various warnings are emitted when building in Darwin environments,
+apparently due to the use of Clang as opposed to GCC. We could continue
+to add more `-Wno-xxx` flags as they arise, either with the existing
+`stdenv.isDarwin` condition or with the more correct
+`stdenv.cc.isClang`, but for an older codebase it seems more prodent to
+stick with the latest standard where it builds cleanly. The newer
+`-std=c++11` was also attempted, but it still failed to build.
 ---
+ pkgs/servers/search/sphinxsearch/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320492
-base-commit: 2399c2955508031b4bd7cc20d0b0b2bdcb051a20
+diff --git a/pkgs/servers/search/sphinxsearch/default.nix b/pkgs/servers/search/sphinxsearch/default.nix
+index 0b34c1f44a8f..58887c5ef5e3 100644
+--- a/pkgs/servers/search/sphinxsearch/default.nix
++++ b/pkgs/servers/search/sphinxsearch/default.nix
+@@ -31,13 +31,7 @@ stdenv.mkDerivation rec {
+     expat
+   ];
+ 
+-  CXXFLAGS = lib.concatStringsSep " " (lib.optionals stdenv.isDarwin [
+-    # see upstream bug: http://sphinxsearch.com/bugs/view.php?id=2578
+-    # workaround for "error: invalid suffix on literal
+-    "-Wno-reserved-user-defined-literal"
+-    # workaround for "error: non-constant-expression cannot be narrowed from type 'long' to 'int'"
+-    "-Wno-c++11-narrowing"
+-  ]);
++  CXXFLAGS = "-std=c++98";
+ 
+   meta = {
+     description = "Open source full text search server";

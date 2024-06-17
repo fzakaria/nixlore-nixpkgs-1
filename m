@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kafka: versions cleanup and drop older
-Date: Mon, 17 Jun 2024 09:54:12 +0000
-Message-ID: <287036.c2172927852@nixpkgs.nixlore.dev>
-In-Reply-To: <287036@nixpkgs.nixlore.dev>
-References: <287036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_losslesscut-bin_3.58.0_=E2=86=92_3.59.1?=
+Date: Mon, 17 Jun 2024 18:26:49 +0000
+Message-ID: <286569.closed.1718648809@nixpkgs.nixlore.dev>
+In-Reply-To: <286569@nixpkgs.nixlore.dev>
+References: <286569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287036#issuecomment-2172927852
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286569
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great to me (though I do not have commit privileges to merge this myself).
+Closed.

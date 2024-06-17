@@ -1,19 +1,17 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] mattermost: remove redundant buildGoModule argument from callPackage site
-Date: Mon, 17 Jun 2024 14:23:32 +0000
-Message-ID: <320408.r2123060207@nixpkgs.nixlore.dev>
-In-Reply-To: <320408@nixpkgs.nixlore.dev>
-References: <320408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.duckduckgo-search: 5.3.1 -> 6.1.6
+Date: Mon, 17 Jun 2024 14:23:45 +0000
+Message-ID: <320457.c2173564242@nixpkgs.nixlore.dev>
+In-Reply-To: <320457@nixpkgs.nixlore.dev>
+References: <320457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320408#pullrequestreview-2123060207
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320457#issuecomment-2173564242
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@shivaraj-bh Can you change the target branch to `staging`? Don't mark it as ready for review until everything is done, so that in case of issue while rebasing, people are not mass notified.
 
-Same as in the original PR; I've checked that after evaluation this is a no-op & the output hash of mattermost stays identical.
-
-Reviewed-by: stuebinm <stuebinm@users.noreply.github.com>
+@mweinelt told me on matrix it was OK to do that too.

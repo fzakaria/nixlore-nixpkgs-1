@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.126.5 -> 0.126.6
-Date: Sun, 16 Jun 2024 23:13:24 +0000
-Message-ID: <317295.closed.1718579604@nixpkgs.nixlore.dev>
-In-Reply-To: <317295@nixpkgs.nixlore.dev>
-References: <317295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost-build: build correctly with clang (on FreeBSD)
+Date: Mon, 17 Jun 2024 03:18:03 +0000
+Message-ID: <317214.merged.1718594283@nixpkgs.nixlore.dev>
+In-Reply-To: <317214@nixpkgs.nixlore.dev>
+References: <317214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317295
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317214
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 6b93324210a73891e7a74e56eb2526d2fd5ba940.

@@ -1,30 +1,15 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Mon, 17 Jun 2024 08:45:05 +0000
-Message-ID: <318226.c2172710323@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 09:25:09 +0000
+Message-ID: <318226.c2172853396@nixpkgs.nixlore.dev>
 In-Reply-To: <318226@nixpkgs.nixlore.dev>
 References: <318226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2172710323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2172853396
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after a little matrix discussion it seems that we shouldn't be using [CMAKE_PREFIX_PATH](https://cmake.org/cmake/help/latest/envvar/CMAKE_PREFIX_PATH.html#envvar:CMAKE_PREFIX_PATH) to add the buildInputs path as that ends up adding the `bin` directory which seems incorrect.  so instead just add the `include` and `lib` directories to the paths seems better.
-
-```diff
-diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
-index b28ed42b6896..63f42a68f02a 100755
---- a/pkgs/by-name/cm/cmake/setup-hook.sh
-+++ b/pkgs/by-name/cm/cmake/setup-hook.sh
-@@ -1,5 +1,6 @@
- addCMakeParams() {
--    addToSearchPath CMAKE_PREFIX_PATH $1
-+    addToSearchPath CMAKE_INCLUDE_PATH "$1/include"
-+    addToSearchPath CMAKE_LIBRARY_PATH "$1/lib"
- }
- 
- fixCmakeFiles() {
-```
+so it used to just use `CMAKE_{INCLUDE,LIBRARY}_PATH` but that was changed in https://github.com/NixOS/nixpkgs/commit/e0ff817c4071bdd1b4b8bc003110fd2b75c14e7a#diff-a923f95cc35b1a7b2a5853e553cca08989536827d1b7f39942e034c2627db7f7 to use `CMAKE_PREFIX_PATH` in 2010 but perhaps things have changed enough since then to make it work.

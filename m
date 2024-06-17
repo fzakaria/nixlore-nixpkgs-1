@@ -1,70 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libhwy: 1.0.7 -> 1.3.0
-Date: Mon, 17 Jun 2024 21:27:02 +0000
-Message-ID: <320616.patch.80ce203e9200@nixpkgs.nixlore.dev>
-In-Reply-To: <320616@nixpkgs.nixlore.dev>
-References: <320616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ejabberd: 23.10 -> 24.07
+Date: Mon, 17 Jun 2024 21:28:04 +0000
+Message-ID: <320617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616/commits/80ce203e9200e8db2658a1f134ff2ff53e2be69e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320617
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/google/highway/releases/tag/1.1.0
-- https://github.com/google/highway/releases/tag/1.2.0
-- https://github.com/google/highway/releases/tag/1.3.0
----
- pkgs/by-name/li/libhwy/package.nix | 30 +++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/li/libhwy/package.nix b/pkgs/by-name/li/libhwy/package.nix
-index cf30a6fe94d5..d78d12faf698 100644
---- a/pkgs/by-name/li/libhwy/package.nix
-+++ b/pkgs/by-name/li/libhwy/package.nix
-@@ -10,26 +10,30 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libhwy";
--  version = "1.0.7";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "highway";
-     rev = version;
--    hash = "sha256-Z+mAR9nSAbCskUvo6oK79Yd85bu0HtI2aR5THS1EozM=";
-+    hash = "sha256-8QOk96Y3GIIvBUGIDikMgTylx8y5aCyr68/TP5w5ha4=";
-   };
- 
--  patches =
--    lib.optional stdenv.hostPlatform.isRiscV
--      # Adds CMake option HWY_CMAKE_RVV
--      # https://github.com/google/highway/pull/1743
--      (
--        fetchpatch {
--          name = "libhwy-add-rvv-optout.patch";
--          url = "https://github.com/google/highway/commit/5d58d233fbcec0c6a39df8186a877329147324b3.patch";
--          hash = "sha256-ileSNYddOt1F5rooRB0fXT20WkVlnG+gP5w7qJdBuww=";
--        }
--      );
-+  patches = [
-+    # Apply upstream workaround for gcc-15 bug:
-+    #   https://github.com/google/highway/issues/2813
-+    #   https://github.com/google/highway/pull/2824
-+    (fetchpatch {
-+      name = "gcc-15-clone-hack-prerequisite.patch";
-+      url = "https://github.com/google/highway/commit/3b680cde3a556bead9cc23c8f595d07a44d5a0d5.patch";
-+      hash = "sha256-8xBPuhsifalhzKgeEOQq6yZw2NWas+SFQrNIaMicRnY=";
-+    })
-+    (fetchpatch {
-+      name = "gcc-15-clone-hack.patch";
-+      url = "https://github.com/google/highway/commit/5af21b8a9078330a3d7456d855e69245bb87bc7a.patch";
-+      hash = "sha256-hC/oEdxHsdZKlLFIw929ZHjffPURGzk9jiKz6iGSLkY=";
-+    })
-+  ];
- 
-   hardeningDisable = lib.optionals stdenv.hostPlatform.isAarch64 [
-     # aarch64-specific code gets:
+* https://github.com/processone/ejabberd/releases/tag/24.02
+* https://github.com/processone/ejabberd/releases/tag/24.06
+* https://github.com/processone/ejabberd/releases/tag/24.07
+
+Solves #292110
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320617
+base-commit: 50873bb9064dbee42a061a7cc84602ae1d5a982d

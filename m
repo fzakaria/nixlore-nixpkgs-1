@@ -1,15 +1,37 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCodium broken on MacOS
-Date: Mon, 17 Jun 2024 10:19:16 +0000
-Message-ID: <320494.c2172980811@nixpkgs.nixlore.dev>
-In-Reply-To: <320494@nixpkgs.nixlore.dev>
-References: <320494@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_graphite-cli_1.3.6_=E2=86=92_1.3.7?=
+Date: Mon, 17 Jun 2024 10:25:05 +0000
+Message-ID: <320504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320494#issuecomment-2172980811
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320504
+X-GitHub-Login: lukas-mertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like it's complaining about the file date which is normalised to unix epoch?
+- Package name: graphite-cli
+- Latest released version: 1.3.7
+
+- Current version on the unstable channel: 1.3.6
+- Current version on the stable/release channel: 1.3.6
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@r-ryantm
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320504

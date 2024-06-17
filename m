@@ -1,19 +1,27 @@
 From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spacedrive: 0.2.14 -> 0.3.1
-Date: Mon, 17 Jun 2024 20:57:48 +0000
-Message-ID: <320423.c2174411412@nixpkgs.nixlore.dev>
-In-Reply-To: <320423@nixpkgs.nixlore.dev>
-References: <320423@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 21:00:06 +0000
+Message-ID: <320423.rc1643425178@nixpkgs.nixlore.dev>
+In-Reply-To: <320423.patch.a5cf4d944f87@nixpkgs.nixlore.dev>
+References: <320423@nixpkgs.nixlore.dev> <320423.patch.a5cf4d944f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320423#issuecomment-2174411412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320423#discussion_r1643425178
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320423` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sp/spacedrive/package.nix b/pkgs/by-name/sp/spacedrive/package.nix
+> @@ -1,73 +1,132 @@
+> [...]
+> +      passthru
+> +      ;
+> +
+> +    sourceRoot = "Spacedrive.app";
+> +
+> +    nativeBuildInputs = [ undmg ];
+> +
+> +    installPhase = ''
 
-  1 package built:
-
-- spacedrive
+You're missing the runHook's here.

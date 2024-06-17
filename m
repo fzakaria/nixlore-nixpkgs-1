@@ -1,15 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 572 -> 578
-Date: Wed, 12 Jun 2024 19:29:00 +0000
-Message-ID: <308762.merged.1718220540@nixpkgs.nixlore.dev>
-In-Reply-To: <308762@nixpkgs.nixlore.dev>
-References: <308762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pixivfe: init
+Date: Mon, 17 Jun 2024 06:14:43 +0000
+Message-ID: <308720.rc1642230031@nixpkgs.nixlore.dev>
+In-Reply-To: <308720@nixpkgs.nixlore.dev>
+References: <308720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308762
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1642230031
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ac9c7a0b25a500cf799038cd4a253dc5d899c6b.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -13,6 +13,8 @@
+>    for LLMs. Available as [services.open-webui](#opt-services.open-webui.enable)
+>    service.
+>  
+> +- [PixivFE](https://codeberg.org/VnPower/PixivFE), A privacy respecting frontend for Pixiv. Available as [services.pixivfe](#opt-services.pixivfe.enable).
+
+Wouldn't it be nice to explain (in just a few words) what is Pixiv?

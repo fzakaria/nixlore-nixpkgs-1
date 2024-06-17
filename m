@@ -1,57 +1,49 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: systemd-tmpfiles fails silently if / is not owned by root:root
-Date: Mon, 17 Jun 2024 23:35:57 +0000
-Message-ID: <320638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix `nix flake show --all-systems` from failing
+Date: Mon, 17 Jun 2024 23:36:38 +0000
+Message-ID: <320639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320638
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320639
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I bought a Atomic Pi (Atom something board) and tried installing NixOS on it for Kodi and other stuff.
+## Description of changes
 
-Even with `hardware.opengl.enable`, `/run/opengl-driver` didn't appear. At first I thougth that it would be the eMMC because the previous owner had issues with it but actually it wasn't the eMMC.
+Issue discovered at: https://github.com/NixOS/nixpkgs/pull/317772#issuecomment-2173948255
 
-If I ran `systemd-tmpfiles --create` it gave me warnings about / being owned by a user that is not root:root. Something kinda expected as I did the installation from a SteamOS (Holoiso?) recovery image that was there and it auto mounted the partition that would be my / and chmod the mountpoint folder to that current user.
+## Things done
 
-![image](https://github.com/NixOS/nixpkgs/assets/15693688/a103dd33-e7ea-4c64-90dd-069814c15894)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I fixed that by simply doing a `sudo chown root:root /` and it worked properly and Kodi stopped crashlooping.
-
-I am able to solve that by running a `chown root:root /` at boot, activation script maybe? But I need to know a proper way to test this, like, run a command at vm creation time to set the owner of / then the activation step to chmod it back before systemd-tmpfiles kicks in then check if the tmpfiles were created with the fix and if not without the fix.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Mount the rootfs and /boot to install NixOS but actually / is owned by the current user instead of root
-2. Install NixOS there, any generation
-3. Realise that systemd-tmpfiles is broken on first boot
-
-### Expected behavior
-Something chowning it to root before systemd-tmpfiles behave in a broken way.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/320638
+GitHub: https://github.com/NixOS/nixpkgs/pull/320639
+base-commit: d1634b187fdc72c388df477bac00693b0df95637

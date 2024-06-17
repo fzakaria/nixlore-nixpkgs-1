@@ -1,116 +1,47 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] TMP glibc: enableCET by default for pkgsExtraHardening
-Date: Mon, 17 Jun 2024 19:17:21 +0000
-Message-ID: <320597.patch.e0efa3a643ae@nixpkgs.nixlore.dev>
-In-Reply-To: <320597@nixpkgs.nixlore.dev>
-References: <320597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison-ucm: 0.5.21 -> 0.5.22
+Date: Mon, 17 Jun 2024 19:19:00 +0000
+Message-ID: <320598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597/commits/e0efa3a643ae762fadee7be021021f8157269d69
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320598
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../2.39-revert-cet-default-disable.patch     | 49 +++++++++++++++++++
- pkgs/development/libraries/glibc/common.nix   |  3 +-
- pkgs/development/libraries/glibc/default.nix  |  2 +-
- pkgs/top-level/stage.nix                      |  1 +
- 4 files changed, 53 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch
+## Description of changes
 
-diff --git a/pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch b/pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch
-new file mode 100644
-index 000000000000..8590581daf0b
---- /dev/null
-+++ b/pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch
-@@ -0,0 +1,49 @@
-+Revert 55d63e731253de82e96ed4ddca2e294076cd0bc5
-+
-+--- b/sysdeps/x86/cpu-features.c
-++++ a/sysdeps/x86/cpu-features.c
-+@@ -110,7 +110,7 @@
-+   if (!CPU_FEATURES_CPU_P (cpu_features, RTM_ALWAYS_ABORT))
-+     CPU_FEATURE_SET_ACTIVE (cpu_features, RTM);
-+ 
-++#if CET_ENABLED
-+-#if CET_ENABLED && 0
-+   CPU_FEATURE_SET_ACTIVE (cpu_features, IBT);
-+   CPU_FEATURE_SET_ACTIVE (cpu_features, SHSTK);
-+ #endif
-+reverted:
-+--- b/sysdeps/x86/cpu-tunables.c
-++++ a/sysdeps/x86/cpu-tunables.c
-+@@ -35,17 +35,6 @@
-+       break;								\
-+     }
-+ 
-+-#define CHECK_GLIBC_IFUNC_CPU_BOTH(f, cpu_features, name, len)		\
-+-  _Static_assert (sizeof (#name) - 1 == len, #name " != " #len);	\
-+-  if (tunable_str_comma_strcmp_cte (&f, #name))				\
-+-    {									\
-+-      if (f.disable)							\
-+-	CPU_FEATURE_UNSET (cpu_features, name)				\
-+-      else								\
-+-	CPU_FEATURE_SET_ACTIVE (cpu_features, name)			\
-+-      break;								\
-+-    }
-+-
-+ /* Disable a preferred feature NAME.  We don't enable a preferred feature
-+    which isn't available.  */
-+ #define CHECK_GLIBC_IFUNC_PREFERRED_OFF(f, cpu_features, name, len)	\
-+@@ -142,13 +131,11 @@
-+ 	    }
-+ 	  break;
-+ 	case 5:
-+-	  {
-+-	    CHECK_GLIBC_IFUNC_CPU_BOTH (n, cpu_features, SHSTK, 5);
-+-	  }
-+ 	  if (n.disable)
-+ 	    {
-+ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, LZCNT, 5);
-+ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, MOVBE, 5);
-++	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, SHSTK, 5);
-+ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, SSSE3, 5);
-+ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, XSAVE, 5);
-+ 	    }
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 1dde7c44bd47..11e04c2e1e5a 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -114,7 +114,8 @@ stdenv.mkDerivation ({
-       lib.optional (isAarch64 && isLinux) ./0001-aarch64-math-vector.h-add-NVCC-include-guard.patch
-     )
-     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
--    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
-+    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch
-+    ++ lib.optional (enableCET != false) ./2.39-revert-cet-default-disable.patch;
- 
-   postPatch =
-     ''
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index e07c354aa4e0..b838fa154158 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -2,7 +2,7 @@
- , withLinuxHeaders ? true
- , profilingLibraries ? false
- , withGd ? false
--, enableCET ? if stdenv.hostPlatform.isx86_64 then "permissive" else false
-+, enableCET ? false
- , pkgsBuildBuild
- , libgcc
- }:
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index ce1dd55a3d89..40e6f1311966 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -297,6 +297,7 @@ let
-               "trivialautovarinit"
-             ]
-           ) super'.stdenv;
-+          glibc = super'.glibc.override { enableCET = if stdenv.hostPlatform.isx86_64 then "permissive" else false; };
-         })
-       ] ++ overlays;
-     };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320598
+base-commit: 6af3bdc983336803670a23e4dc8e5a5317a88eca

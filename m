@@ -1,31 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
-Date: Mon, 17 Jun 2024 17:57:05 +0000
-Message-ID: <320475.rc1643198399@nixpkgs.nixlore.dev>
-In-Reply-To: <320475.patch.e589fdb72dc1@nixpkgs.nixlore.dev>
-References: <320475@nixpkgs.nixlore.dev> <320475.patch.e589fdb72dc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: init
+Date: Mon, 17 Jun 2024 17:58:42 +0000
+Message-ID: <320266.rc1643200023@nixpkgs.nixlore.dev>
+In-Reply-To: <320266.rc1641912280@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev> <320266.rc1641912280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1643198399
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266#discussion_r1643200023
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  KMODDIR = "${builtins.placeholder "out"}/kernel";
-> +
-> +  meta = with lib; {
-> +    description = "GPU firmware for FreeBSD drm-kmod";
-> +    platforms = lib.platforms.freebsd;
-> +    license =
-> +      lib.optional withAmd licenses.unfreeRedistributableFirmware
-> +      # Intel license requires no modification, this will wrap firmware files in an ELF
+> diff --git a/pkgs/by-name/ve/versionInstallHook/hook.sh b/pkgs/by-name/ve/versionInstallHook/hook.sh
+> @@ -0,0 +1,56 @@
+> +_handleCmdOutput(){
+> +    local versionOutput cmdProgram chdir
+> +    cmdProgram=./"$(basename "$1")"
+> +    chdir="$(dirname "$1")"
 
-This is ambiguous.
+> I'd prefer if a different workdir is used, since this will pass on programs which only works when in CWD, a pretty serious failure mode. Root might be a decent alternative
 
-What does it mean?
-a) does not require modification
-b) prohibits any  modification
+Yes so this was meant to handle a certain different edge case which I now take care of differently. I used `--chdir=/` which is a good idea.

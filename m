@@ -1,52 +1,110 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spades: 3.15.5 -> 4.0.0
-Date: Mon, 17 Jun 2024 10:13:20 +0000
-Message-ID: <320502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spades: 3.15.5 -> 4.0.0
+Date: Mon, 17 Jun 2024 10:13:21 +0000
+Message-ID: <320502.patch.02e1e6f5819c@nixpkgs.nixlore.dev>
+In-Reply-To: <320502@nixpkgs.nixlore.dev>
+References: <320502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320502/commits/02e1e6f5819c0160278043a2d09981a1716d24a8
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade to Spades 4.0.0
-
-- compilation bug with gcc 13 has been fixed upstream
-- copytree.patch suggested and accepted upstream
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`) ---> `./result/bin/spades.py --test`
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release: https://github.com/ablab/spades/releases/tag/v4.0.0
 ---
+ pkgs/by-name/sp/spades/package.nix | 52 +++++++++++++++++++++++-------
+ 1 file changed, 40 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320502
-base-commit: a57aa7f36f7e299b33923aba555956657777fa7d
+diff --git a/pkgs/by-name/sp/spades/package.nix b/pkgs/by-name/sp/spades/package.nix
+index 9a60ee499a64..74b23059cf7b 100644
+--- a/pkgs/by-name/sp/spades/package.nix
++++ b/pkgs/by-name/sp/spades/package.nix
+@@ -1,46 +1,74 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  zlib,
+   bzip2,
+   cmake,
++  fetchFromGitHub,
++  fetchpatch,
++  ncurses,
+   python3,
++  readline,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spades";
+-  version = "3.15.5";
++  version = "4.0.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/ablab/spades/releases/download/v${finalAttrs.version}/SPAdes-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-FVw2QNVx8uexmgUDHR/Q0ZvYLfeF04hw+5O9JBsSu/o=";
++  src = fetchFromGitHub {
++    owner = "ablab";
++    repo = "spades";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-k2+ddJIgGE41KGZODovU9VdurbWerEtdqNrFDwyuFjo=";
+   };
+-  sourceRoot = "SPAdes-${finalAttrs.version}/src";
+ 
+-  env.CXXFLAGS = toString [
+-    # GCC 13: error: 'uint32_t' does not name a type
+-    "-include cstdint"
++  sourceRoot = "source/src";
++
++  patches = [
++    # https://github.com/ablab/spades/pull/1314
++    (fetchpatch {
++      name = "copytree.patch";
++      url = "https://github.com/ablab/spades/commit/af1f756a46c5da669897b841d4f753af1eaa9588.patch";
++      hash = "sha256-tkT7hb0TqsbLkcTs9u43nzvV8bVdh3G9VKYqFFLrQv8=";
++      stripLen = 3;
++      extraPrefix = "projects/";
++    })
++  ];
++
++  cmakeFlags = [
++    "-DZLIB_ENABLE_TESTS=OFF"
++    "-DSPADES_BUILD_INTERNAL=OFF"
+   ];
+ 
++  preConfigure = ''
++    # The CMakeListsInternal.txt file should be empty in the release tarball
++    echo "" > CMakeListsInternal.txt
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    zlib
+     bzip2
++    ncurses
+     python3
++    readline
+   ];
+ 
+   doCheck = true;
+ 
++  strictDeps = true;
++
+   meta = {
+     description = "St. Petersburg genome assembler, a toolkit for assembling and analyzing sequencing data";
+-    license = lib.licenses.gpl2Only;
++    changelog = "https://github.com/ablab/spades/blob/${finalAttrs.version}/changelog.md";
++    downloadPage = "https://github.com/ablab/spades";
+     homepage = "http://ablab.github.io/spades";
++    license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-linux"
+       "x86_64-linux"
+       "x86_64-darwin"
+     ];
+     maintainers = with lib.maintainers; [ bzizou ];
++    broken = stdenv.hostPlatform.isMusl;
+   };
+ })

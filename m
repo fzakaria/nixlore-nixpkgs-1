@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Mon, 17 Jun 2024 08:26:31 +0000
-Message-ID: <319053.c2172619968@nixpkgs.nixlore.dev>
-In-Reply-To: <319053@nixpkgs.nixlore.dev>
-References: <319053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/journalwatch: add package option
+Date: Mon, 17 Jun 2024 10:00:33 +0000
+Message-ID: <318794.r2122471600@nixpkgs.nixlore.dev>
+In-Reply-To: <318794@nixpkgs.nixlore.dev>
+References: <318794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2172619968
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318794#pullrequestreview-2122471600
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium @pluiedev Do you think it's ready for merge or... ?
+Approved.
+
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>

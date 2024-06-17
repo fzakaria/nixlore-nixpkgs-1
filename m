@@ -1,13 +1,13 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cwtch-ui: init at 1.15.0
-Date: Mon, 17 Jun 2024 21:25:42 +0000
-Message-ID: <320396.rc1643448090@nixpkgs.nixlore.dev>
-In-Reply-To: <320396@nixpkgs.nixlore.dev>
-References: <320396@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 21:28:49 +0000
+Message-ID: <320396.rc1643450491@nixpkgs.nixlore.dev>
+In-Reply-To: <320396.rc1643448090@nixpkgs.nixlore.dev>
+References: <320396@nixpkgs.nixlore.dev> <320396.rc1643448090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1643448090
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1643450491
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,12 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  cwtch-ui = callPackage ../by-name/cw/cwtch-ui/package.nix {
 > +    flutter = flutter313;
 
-I feel a bit iffy about calling flutter319 here. flutter319 should also be available in by-name packages. 
-In other packages I see patter like this to pin version.
-https://github.com/NixOS/nixpkgs/blob/5bbede523a48ac140ee25ea6e203f86d79f415b6/pkgs/by-name/bi/bitwarden-desktop/package.nix#L29
+I was following the [recommendations in the by-name docs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults). That argues that the benefit of doing it this way is that it permits someone else to `cwtch-ui.override { flutter = ... }` if they want to.
 
-```
-{ flutter313, ...}: let
-   flutter = flutter313;
-in
-```
+ETA: I've been looking at upstream's development history a lot the last couple days trying to get everything working, and I'm pretty confident that whenever the next version is released, we'll be able to remove this override.

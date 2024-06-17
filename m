@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.asyncwhois: 1.1.3 -> 1.1.4
-Date: Mon, 17 Jun 2024 08:54:45 +0000
-Message-ID: <320442.merged.1718614485@nixpkgs.nixlore.dev>
-In-Reply-To: <320442@nixpkgs.nixlore.dev>
-References: <320442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
+Date: Mon, 17 Jun 2024 08:54:50 +0000
+Message-ID: <320475.rc1642449784@nixpkgs.nixlore.dev>
+In-Reply-To: <320475.rc1642448511@nixpkgs.nixlore.dev>
+References: <320475@nixpkgs.nixlore.dev> <320475.rc1642448511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320442
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1642449784
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bacbbda4170887fbfa6d35ec6c85162bd23d0bcb.
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    description = "Linux drm driver, ported to FreeBSD";
+> +    platforms = lib.platforms.freebsd;
+> +    license = with licenses; [
+> +      bsd2
+> +      gpl2Only
+> +    ];
+> +  };
+> +}
+
+I am using that. Which rev of nixpkgs is new enough?

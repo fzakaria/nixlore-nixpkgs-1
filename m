@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debianutils: 5.18 -> 5.19
-Date: Mon, 17 Jun 2024 10:58:07 +0000
-Message-ID: <320510.patch.587b00cb7a1f@nixpkgs.nixlore.dev>
-In-Reply-To: <320510@nixpkgs.nixlore.dev>
-References: <320510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dash-bootstrap-components: init at 1.6.0
+Date: Mon, 17 Jun 2024 10:58:14 +0000
+Message-ID: <320490.c2173080344@nixpkgs.nixlore.dev>
+In-Reply-To: <320490@nixpkgs.nixlore.dev>
+References: <320490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320510/commits/587b00cb7a1fa19ce363a54a0b113b04e5b77458
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320490#issuecomment-2173080344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/debianutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 320490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/de/debianutils/package.nix b/pkgs/by-name/de/debianutils/package.nix
-index 5696499777fa..c4e968902cba 100644
---- a/pkgs/by-name/de/debianutils/package.nix
-+++ b/pkgs/by-name/de/debianutils/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "debianutils";
--  version = "5.18";
-+  version = "5.19";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "debian";
-     repo = "debianutils";
-     rev = "debian/${finalAttrs.version}";
--    hash = "sha256-rZEDUwx8ldCTVUB1CqghYgaZ4kMGxWCtiFCdoxQDwpo=";
-+    hash = "sha256-2YJgHwjD1JyqzdYaicrgKHA/a5KdkdPJnhGQxoq/KpU=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages built:
+
+- python311Packages.dash-bootstrap-components
+- python311Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist

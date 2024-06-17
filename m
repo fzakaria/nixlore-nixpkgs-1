@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] v8: mark vulnerable, move dependents to `nodejs.libv8`
-Date: Mon, 17 Jun 2024 08:15:40 +0000
-Message-ID: <315851.c2172596901@nixpkgs.nixlore.dev>
-In-Reply-To: <315851@nixpkgs.nixlore.dev>
-References: <315851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport release-24.05] sftpgo: mark as unfreeRedistributable
+Date: Mon, 17 Jun 2024 09:36:33 +0000
+Message-ID: <315671.merged.1718616993@nixpkgs.nixlore.dev>
+In-Reply-To: <315671@nixpkgs.nixlore.dev>
+References: <315671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851#issuecomment-2172596901
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315671
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #320479
+Merged into release-24.05 as c029a8718179d104655656a05ad49804de00860c.

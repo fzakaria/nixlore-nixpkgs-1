@@ -1,27 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
-Date: Mon, 17 Jun 2024 16:15:04 +0000
-Message-ID: <320475.rc1643071648@nixpkgs.nixlore.dev>
-In-Reply-To: <320475.rc1642448511@nixpkgs.nixlore.dev>
-References: <320475@nixpkgs.nixlore.dev> <320475.rc1642448511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.44.1 -> 1.46.0 (fix build and outdated electron)
+Date: Mon, 17 Jun 2024 16:15:12 +0000
+Message-ID: <320554.rc1643071789@nixpkgs.nixlore.dev>
+In-Reply-To: <320554.patch.d768c06184d9@nixpkgs.nixlore.dev>
+References: <320554@nixpkgs.nixlore.dev> <320554.patch.d768c06184d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1643071648
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320554#discussion_r1643071789
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+> @@ -7,15 +7,15 @@
 > [...]
-> +    description = "Linux drm driver, ported to FreeBSD";
-> +    platforms = lib.platforms.freebsd;
-> +    license = with licenses; [
-> +      bsd2
-> +      gpl2Only
-> +    ];
-> +  };
-> +}
+>      owner = "adbenitez";
+>      repo = "deltachat-cursed";
+>      rev = "v${version}";
+> -    hash = "sha256-1QNhNPa6ZKn0lGQXs/cmfdSFHscwlYwFC/2DpnMoHvY=";
+> +    hash = "sha256-z4JKe5soR4FdIn8hugxtnxQr/9V8m8a7QRzE1liIexc=";
+>    };
+>  
+>    nativeBuildInputs = with python3.pythonOnBuildForHost.pkgs; [
 
-Weird thing to note, but ok.
+```suggestion
+  build-system = with python3.pythonOnBuildForHost.pkgs; [
+```

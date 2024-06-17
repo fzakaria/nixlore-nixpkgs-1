@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.rapidocr-onnxruntime: init at 1.3.22
-Date: Mon, 17 Jun 2024 18:22:19 +0000
-Message-ID: <319053.c2174073838@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2024 18:22:39 +0000
+Message-ID: <319053.c2174075885@nixpkgs.nixlore.dev>
 In-Reply-To: <319053@nixpkgs.nixlore.dev>
 References: <319053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2174073838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319053#issuecomment-2174075885
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.rapidocr-onnxruntime
+OK Planning to merge this in 1 or 2 hours.

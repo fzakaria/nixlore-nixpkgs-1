@@ -1,15 +1,19 @@
-From: "lcoogan" <lcoogan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Marked hledger-iadd not broken
-Date: Mon, 17 Jun 2024 03:57:51 +0000
-Message-ID: <319619.c2172147227@nixpkgs.nixlore.dev>
-In-Reply-To: <319619@nixpkgs.nixlore.dev>
-References: <319619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] vimPlugins.neogit: pin to v0.0.1
+Date: Mon, 17 Jun 2024 05:40:45 +0000
+Message-ID: <320028.r2121923781@nixpkgs.nixlore.dev>
+In-Reply-To: <320028@nixpkgs.nixlore.dev>
+References: <320028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319619#issuecomment-2172147227
-X-GitHub-Login: lcoogan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320028#pullrequestreview-2121923781
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to retry in a new PR
+Approved.
+
+LGTM !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "lcoogan" <lcoogan@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] haskellPackages.hledger-iadd: Remove broken flag
-Date: Mon, 17 Jun 2024 16:38:11 +0000
-Message-ID: <320568.c2173863271@nixpkgs.nixlore.dev>
-In-Reply-To: <320568@nixpkgs.nixlore.dev>
-References: <320568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.yoavbls.pretty-ts-errors: init at 0.5.3
+Date: Mon, 17 Jun 2024 16:39:17 +0000
+Message-ID: <320561.c2173865336@nixpkgs.nixlore.dev>
+In-Reply-To: <320561@nixpkgs.nixlore.dev>
+References: <320561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320568#issuecomment-2173863271
-X-GitHub-Login: lcoogan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320561#issuecomment-2173865336
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I need tot stop using `gh`, because I only comitted 3 files, but after running gh pr, 14 files were changed and a bunch of commits from other people were added.
+Result of `nixpkgs-review pr 320561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.yoavbls.pretty-ts-errors

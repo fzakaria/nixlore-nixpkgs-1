@@ -1,32 +1,55 @@
-From: "amiryal" <amiryal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build sphinxsearch using the old c++98 standard
-Date: Mon, 17 Jun 2024 09:21:04 +0000
-Message-ID: <320492.c2172845430@nixpkgs.nixlore.dev>
-In-Reply-To: <320492@nixpkgs.nixlore.dev>
-References: <320492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.llama-index: relax dependency llama-index-core
+Date: Mon, 17 Jun 2024 09:22:24 +0000
+Message-ID: <320493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320492#issuecomment-2172845430
-X-GitHub-Login: amiryal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320493
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current issue that I am facing on Apple M1 hardware, which prompted this PR, is:
+## Description of changes
 
+Was failing with:
 ```
-error: builder for '/nix/store/r47mdk083hnqqnx41chw1y6v22c9map7-sphinxsearch-2.2.11.drv' failed with exit code 2;
-       last 10 log lines:
-       > sphinx.cpp:23569:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
-       >                 register int iWordLen = iLen;
-       >                 ^~~~~~~~~
-       > fatal error: too many errors emitted, stopping now [-ferror-limit=]
-       > 20 errors generated.
-       > make[2]: *** [Makefile:396: sphinx.o] Error 1
-       > make[2]: Leaving directory '/private/tmp/nix-build-sphinxsearch-2.2.11.drv-0/sphinx-2.2.11-release/src'
-       > make[1]: *** [Makefile:244: all] Error 2
-       > make[1]: Leaving directory '/private/tmp/nix-build-sphinxsearch-2.2.11.drv-0/sphinx-2.2.11-release/src'
-       > make: *** [Makefile:331: all-recursive] Error 1
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for llama_index-0.10.45-py3-none-any.whl
+  - llama-index-core==0.10.44 not satisfied by version 0.10.45
 ```
+cc @fabaff
 
-I could simply add `-Wno-register` and call it a day, but `-std=c++98` seems more sustainable going forward.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320493
+base-commit: a9b494b6bcc31b6df8459b307448103412270006

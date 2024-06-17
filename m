@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.deebot-client: 7.3.0 -> 8.0.0
-Date: Mon, 17 Jun 2024 06:40:01 +0000
-Message-ID: <320458.patch.1b57b8ad823c@nixpkgs.nixlore.dev>
-In-Reply-To: <320458@nixpkgs.nixlore.dev>
-References: <320458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.11.10 -> 0.11.11
+Date: Mon, 17 Jun 2024 06:40:59 +0000
+Message-ID: <320441.c2172417145@nixpkgs.nixlore.dev>
+In-Reply-To: <320441@nixpkgs.nixlore.dev>
+References: <320441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320458/commits/1b57b8ad823c29a8d814e3acd26397d166c000a2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320441#issuecomment-2172417145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeebotUniverse/client.py/compare/refs/tags/7.3.0...8.0.0
+Result of `nixpkgs-review pr 320441` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/8.0.0
----
- pkgs/development/python-modules/deebot-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index f075b767500e..697758093fef 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "7.3.0";
-+  version = "8.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-zXe110cGrrnwZvQ3pI9Zka7bcuUS/Js+7A3k6OljAYI=";
-+    hash = "sha256-iAUGk7ErRG7ZgvjbmEZRLAOFlMHKZ/iM8pkwAtFla2E=";
-   };
- 
-   build-system = [
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist

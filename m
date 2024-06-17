@@ -1,60 +1,55 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bug: RaySession fails to start (again)
-Date: Mon, 17 Jun 2024 04:44:54 +0000
-Message-ID: <320429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: refactor buildPhase and installPhase
+Date: Mon, 17 Jun 2024 04:54:31 +0000
+Message-ID: <320419.c2172236924@nixpkgs.nixlore.dev>
+In-Reply-To: <320419@nixpkgs.nixlore.dev>
+References: <320419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320429
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320419#issuecomment-2172236924
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The [raysession](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/raysession/default.nix) package fails to start again due to Qt errors.
+Result of `nixpkgs-review pr 320419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `nix-shell -p raysession --command raysession`, add to NixOS configuration, or install with nix in some other fashion
-2. Run `raysession`
+  2 packages marked as broken and skipped:
 
-### Additional context
+- python312Packages.txtai
+- python312Packages.txtai.dist
 
-The error:
+  4 packages failed to build:
+
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+
+  17 packages built:
+
+- faiss (python311Packages.faiss)
+- faiss.demos (python311Packages.faiss.demos)
+- faissWithCuda
+- faissWithCuda.demos
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-metric-learning.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.faiss
+- python312Packages.faiss.demos
+- sqlite-vss
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+hydra-check --channel master --short python312Packages.pytorch-metric-learning python312Packages.autofaiss
 ```
-qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
-qt.qpa.xcb: could not connect to display
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-
-
-Aborted (core dumped)
+Build Status for python312Packages.pytorch-metric-learning.x86_64-linux on master
+✖ (Failed) python3.12-pytorch-metric-learning-2.5.0 from 2024-06-13 - https://hydra.nixos.org/build/262797425
+Build Status for python312Packages.autofaiss.x86_64-linux on master
+✖ (Failed) python3.12-autofaiss-2.17.0 from 2024-06-14 - https://hydra.nixos.org/build/263156281
 ```
-Maybe related to: #228223 and <https://discourse.nixos.org/t/help-fixing-raysession-package>
-
-### Notify maintainers
-
-@orivej
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.1270.2819fffa7fa4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-24.05, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320429

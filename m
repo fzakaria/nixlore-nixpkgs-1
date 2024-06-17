@@ -1,15 +1,15 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: export GST_PLUGIN_SYSTEM_PATH_1_0
-Date: Sun, 16 Jun 2024 22:19:51 +0000
-Message-ID: <316016.c2171910451@nixpkgs.nixlore.dev>
-In-Reply-To: <316016@nixpkgs.nixlore.dev>
-References: <316016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] v8: mark vulnerable, move dependents to `nodejs.libv8`
+Date: Mon, 17 Jun 2024 08:15:09 +0000
+Message-ID: <315851.merged.1718612109@nixpkgs.nixlore.dev>
+In-Reply-To: <315851@nixpkgs.nixlore.dev>
+References: <315851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316016#issuecomment-2171910451
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging the maintainers of `steam` (@jagajaga, @jonringer), `lutris` (@Madouura), and `bottles` (@psydvl, @SCOTT-HAMILTON) for review. This fix is important, as these packages (along with `heroic`, who's maintainer already approved this change) are actively affected by https://github.com/NixOS/nixpkgs/issues/311004 in 24.05 and unstable right now.
+Merged into master as c4cb6eb3c9186ab852f11dc1bee3f5bacef1902b.

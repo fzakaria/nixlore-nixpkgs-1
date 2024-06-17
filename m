@@ -1,19 +1,17 @@
-From: "cdmistman" <cdmistman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: add baseline release
-Date: Mon, 17 Jun 2024 17:32:56 +0000
-Message-ID: <313760.r2123480963@nixpkgs.nixlore.dev>
-In-Reply-To: <313760@nixpkgs.nixlore.dev>
-References: <313760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappy: 1.2.0 -> 1.2.1
+Date: Mon, 17 Jun 2024 20:58:11 +0000
+Message-ID: <313782.c2174411977@nixpkgs.nixlore.dev>
+In-Reply-To: <313782@nixpkgs.nixlore.dev>
+References: <313782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313760#pullrequestreview-2123480963
-X-GitHub-Login: cdmistman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313782#issuecomment-2174411977
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-reapproving
-
-Reviewed-by: cdmistman <cdmistman@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4106

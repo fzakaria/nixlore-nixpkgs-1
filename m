@@ -1,17 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.busybox
-Date: Sun, 16 Jun 2024 14:13:06 +0000
-Message-ID: <314111.c2171681932@nixpkgs.nixlore.dev>
-In-Reply-To: <314111@nixpkgs.nixlore.dev>
-References: <314111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: init at 2.2.0
+Date: Mon, 17 Jun 2024 07:43:56 +0000
+Message-ID: <314550.c2172533434@nixpkgs.nixlore.dev>
+In-Reply-To: <314550@nixpkgs.nixlore.dev>
+References: <314550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314111#issuecomment-2171681932
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314550#issuecomment-2172533434
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks the same as https://github.com/NixOS/nixpkgs/issues/317526 which is due to https://github.com/llvm/llvm-project/issues/94958 (search path prefers .so files with `-r`). i agree that passing in libunwind unconditionally seems not good.
+Hi, @lheckemann did you maybe have luck with `--default-routes`? 👀 
 
-if one builds libcxx with `LLVM_ENABLE_RUNTIMES=libcxx;libcxxabi;libunwind` the linker script at `libc++.so` will result in `INPUT(libc++.so.1 -lc++abi -lunwind)` but we don't so we add `-lunwind` unconditionally. it is not clear to me why c code needs libunwind.
+It looks like `--add-routes` works correctly on my machine, but `--default-routes true` creates a non-working tunnel (nothing passes through it) and I'm wondering whether maybe that's some NixOS's firewall thingie.

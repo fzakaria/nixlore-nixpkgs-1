@@ -1,223 +1,114 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/65] freebsd.sys: make patched source visible, fix build
-Date: Mon, 17 Jun 2024 08:09:59 +0000
-Message-ID: <320475.patch.f0097d1fe54e@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/65] chore: Remove `with lib` from various freebsd packages
+Date: Mon, 17 Jun 2024 08:10:00 +0000
+Message-ID: <320475.patch.e589fdb72dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <320475@nixpkgs.nixlore.dev>
 References: <320475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475/commits/f0097d1fe54e51e33968949dad4cad43b3184c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475/commits/e589fdb72dc10efa9439d6a69ca2711508fb6063
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- the patched kernel source is useful for a few out-of-tree derivations,
-  similar to how the linux kernel headers are useful for other builds.
-- the build did not work due to stack pointer, relocation, and Makefile
-  shenannigans. Fix these.
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- .../bsd/freebsd/pkgs/sys/package.nix          | 170 ++++++++++++------
- 1 file changed, 111 insertions(+), 59 deletions(-)
+ pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix | 8 ++++----
+ pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix  | 4 ++--
+ pkgs/os-specific/bsd/freebsd/pkgs/libzfs.nix            | 6 +++---
+ pkgs/os-specific/bsd/freebsd/pkgs/syslogd.nix           | 8 ++++----
+ pkgs/os-specific/bsd/freebsd/pkgs/zfs.nix               | 6 +++---
+ 5 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/sys/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/sys/package.nix
-index 86f847cbd45c..5bca92269212 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/sys/package.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/sys/package.nix
-@@ -1,85 +1,137 @@
- {
--  stdenv,
-+  lib,
-   mkDerivation,
--  freebsd-lib,
-+  stdenv,
-   buildPackages,
-+  freebsd-lib,
-+  patches,
-+  filterSource,
-+  applyPatches,
-+  baseConfig ? "GENERIC",
-+  extraFlags ? { },
-   bsdSetupHook,
-+  mandoc,
-+  groff,
-+  gawk,
-   freebsdSetupHook,
-   makeMinimal,
-   install,
--  mandoc,
--  groff,
-   config,
-   rpcgen,
-   file2c,
--  gawk,
--  uudecode,
-+  bintrans,
-   xargs-j,
- }:
--
--mkDerivation (
--  let
--    cfg = "MINIMAL";
--  in
--  rec {
-+let
-+  hostArchBsd = freebsd-lib.mkBsdArch stdenv;
-+  filteredSource = filterSource {
-+    pname = "sys";
-     path = "sys";
--
--    nativeBuildInputs = [
--      bsdSetupHook
--      freebsdSetupHook
--      makeMinimal
--      install
--      mandoc
--      groff
--
--      config
--      rpcgen
--      file2c
--      gawk
--      uudecode
--      xargs-j
-+    extraPaths = [ "include" ];
-+  };
-+  patchedSource = applyPatches {
-+    src = filteredSource;
-+    patches = freebsd-lib.filterPatches patches [
-+      "sys"
-+      "include"
-     ];
-+    postPatch = ''
-+      for f in sys/conf/kmod.mk sys/contrib/dev/acpica/acpica_prep.sh; do
-+        substituteInPlace "$f" --replace-warn 'xargs -J' 'xargs-j '
-+      done
-+
-+      for f in sys/conf/*.mk; do
-+        substituteInPlace "$f" --replace-quiet 'KERN_DEBUGDIR}''${' 'KERN_DEBUGDIR_'
-+      done
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
+index 7e4c13c77b56..002b9276cf5b 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
+@@ -42,13 +42,13 @@ mkDerivation rec {
  
--    # --dynamic-linker /red/herring is used when building the kernel.
--    NIX_ENFORCE_PURITY = 0;
-+      sed -i sys/${hostArchBsd}/conf/${baseConfig} \
-+        -e 's/WITH_CTF=1/WITH_CTF=0/' \
-+        -e '/KDTRACE/d'
-+    '';
-+  };
+   KMODDIR = "${builtins.placeholder "out"}/kernel";
  
--    AWK = "${buildPackages.gawk}/bin/awk";
-+  # Kernel modules need this for kern.opts.mk
-+  env =
-+    {
-+      MK_CTF = "no";
-+    }
-+    // (lib.flip lib.mapAttrs' extraFlags (
-+      name: value: {
-+        name = "MK_${lib.toUpper name}";
-+        value = if value then "yes" else "no";
-+      }
-+    ));
-+in
-+mkDerivation rec {
-+  pname = "sys";
- 
--    CWARNEXTRA = "-Wno-error=shift-negative-value -Wno-address-of-packed-member";
-+  # Patch source outside of this derivation so out-of-tree modules can use it
-+  src = patchedSource;
-+  path = "sys";
-+  autoPickPatches = false;
- 
--    MK_CTF = "no";
-+  nativeBuildInputs = [
-+    bsdSetupHook
-+    mandoc
-+    groff
-+    gawk
-+    freebsdSetupHook
-+    makeMinimal
-+    install
-+    config
-+    rpcgen
-+    file2c
-+    bintrans
-+    xargs-j
-+  ];
- 
--    KODIR = "${builtins.placeholder "out"}/kernel";
--    KMODDIR = "${builtins.placeholder "out"}/kernel";
--    DTBDIR = "${builtins.placeholder "out"}/dbt";
-+  # --dynamic-linker /red/herring is used when building the kernel.
-+  NIX_ENFORCE_PURITY = 0;
- 
--    KERN_DEBUGDIR = "${builtins.placeholder "out"}/debug";
--    KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
--    KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
-+  AWK = "${buildPackages.gawk}/bin/awk";
- 
--    skipIncludesPhase = true;
-+  CWARNEXTRA = "-Wno-error=shift-negative-value -Wno-address-of-packed-member";
- 
--    configurePhase = ''
--      runHook preConfigure
-+  hardeningDisable = [
-+    "pic" # generates relocations the linker can't handle
-+    "stackprotector" # generates stack protection for the function generating the stack canary
-+  ];
- 
--      for f in conf/kmod.mk contrib/dev/acpica/acpica_prep.sh; do
--        substituteInPlace "$f" --replace 'xargs -J' 'xargs-j '
--      done
-+  # hardeningDisable = stackprotector doesn't seem to be enough, put it in cflags too
-+  NIX_CFLAGS_COMPILE = "-fno-stack-protector";
- 
--      for f in conf/*.mk; do
--        substituteInPlace "$f" --replace 'KERN_DEBUGDIR}''${' 'KERN_DEBUGDIR_'
--      done
-+  inherit env;
-+  passthru.env = env;
- 
--      cd ${freebsd-lib.mkBsdArch stdenv}/conf
--      sed -i ${cfg} \
--        -e 's/WITH_CTF=1/WITH_CTF=0/' \
--        -e '/KDTRACE/d'
--      config ${cfg}
-+  KODIR = "${builtins.placeholder "out"}/kernel";
-+  KMODDIR = "${builtins.placeholder "out"}/kernel";
-+  DTBDIR = "${builtins.placeholder "out"}/dbt";
- 
--      runHook postConfigure
--    '';
--    preBuild = ''
--      cd ../compile/${cfg}
--    '';
--  }
--)
-+  KERN_DEBUGDIR = "${builtins.placeholder "debug"}/lib/debug";
-+  KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
-+  KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
-+
-+  skipIncludesPhase = true;
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    cd ${hostArchBsd}/conf
-+    config ${baseConfig}
-+
-+    runHook postConfigure
-+  '';
-+  preBuild = ''
-+    cd ../compile/${baseConfig}
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "debug"
-+  ];
-+
+-  meta = with lib; {
 +  meta = {
-+    description = "FreeBSD kernel and modules";
+     description = "GPU firmware for FreeBSD drm-kmod";
+     platforms = lib.platforms.freebsd;
+     license =
+-      lib.optional withAmd licenses.unfreeRedistributableFirmware
++      lib.optional withAmd lib.licenses.unfreeRedistributableFirmware
+       # Intel license prohibits modification. this will wrap firmware files in an ELF
+-      ++ lib.optional withIntel licenses.unfree;
+-    sourceProvenance = [ sourceTypes.binaryFirmware ];
++      ++ lib.optional withIntel lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryFirmware ];
+   };
+ }
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+index 69d91f7fa048..42806392d217 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+@@ -42,10 +42,10 @@ mkDerivation {
+ 
+   KMODDIR = "${builtins.placeholder "out"}/kernel";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Linux drm driver, ported to FreeBSD";
+     platforms = lib.platforms.freebsd;
+-    license = with licenses; [
++    license = with lib.licenses; [
+       bsd2
+       gpl2Only
+     ];
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libzfs.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libzfs.nix
+index 2ddaa0412fbb..fcb4b29dc14d 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/libzfs.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/libzfs.nix
+@@ -78,8 +78,8 @@ mkDerivation {
+     "debug"
+   ];
+ 
+-  meta = with lib; {
+-    platforms = platforms.freebsd;
+-    license = with licenses; [ cddl ];
++  meta = {
 +    platforms = lib.platforms.freebsd;
-+  };
-+}
++    license = with lib.licenses; [ cddl ];
+   };
+ }
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/syslogd.nix b/pkgs/os-specific/bsd/freebsd/pkgs/syslogd.nix
+index 7a315a13d4ea..33b7acdf9800 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/syslogd.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/syslogd.nix
+@@ -14,10 +14,10 @@ mkDerivation {
+ 
+   MK_TESTS = "no";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "FreeBSD syslog daemon";
+-    maintainers = with maintainers; [ artemist ];
+-    platforms = platforms.freebsd;
+-    license = licenses.bsd2;
++    maintainers = with lib.maintainers; [ artemist ];
++    platforms = lib.platforms.freebsd;
++    license = lib.licenses.bsd2;
+   };
+ }
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/zfs.nix b/pkgs/os-specific/bsd/freebsd/pkgs/zfs.nix
+index 1037ceb0130d..505fa37fe2d7 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/zfs.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/zfs.nix
+@@ -39,9 +39,9 @@ mkDerivation {
+     "debug"
+   ];
+ 
+-  meta = with lib; {
+-    platforms = platforms.freebsd;
+-    license = with licenses; [
++  meta = {
++    platforms = lib.platforms.freebsd;
++    license = with lib.licenses; [
+       cddl
+       bsd2
+     ];

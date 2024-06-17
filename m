@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2024-06-08 -> 0-unstable-2024-06-16
-Date: Mon, 17 Jun 2024 10:25:58 +0000
-Message-ID: <320505.patch.e681a07830e7@nixpkgs.nixlore.dev>
-In-Reply-To: <320505@nixpkgs.nixlore.dev>
-References: <320505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] homebox: init at 0.13.0; nixos/homebox: init
+Date: Mon, 17 Jun 2024 10:28:40 +0000
+Message-ID: <320060.rc1642585512@nixpkgs.nixlore.dev>
+In-Reply-To: <320060.patch.f8639ea08de7@nixpkgs.nixlore.dev>
+References: <320060@nixpkgs.nixlore.dev> <320060.patch.f8639ea08de7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320505/commits/e681a07830e78eb2f443e26ebb6a066a9f6b7bc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320060#discussion_r1642585512
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/nu_scripts/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -15,6 +15,8 @@
+>  
+>  - [Quickwit](https://quickwit.io), sub-second search & analytics engine on cloud storage. Available as [services.quickwit](options.html#opt-services.quickwit).
+>  
+> +- [HomeBox](https://github.com/hay-kot/homebox/) Homebox is the inventory and organization system built for the Home User [services.homebox](#opt-services.homebox.enable).
 
-diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
-index 9815d7934387..47d29b44ac23 100644
---- a/pkgs/shells/nushell/nu_scripts/default.nix
-+++ b/pkgs/shells/nushell/nu_scripts/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "nu_scripts";
--  version = "0-unstable-2024-06-08";
-+  version = "0-unstable-2024-06-16";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = pname;
--    rev = "398cc82308d8ddd0fb09bc9e8fc20cced26a0d30";
--    hash = "sha256-zJWZakNxLQI3vxClzS4B0NqY84Oj5R1BjX2aMjCm/+Q=";
-+    rev = "92f20ff2827b1afb3d06011bc0609a0212c53993";
-+    hash = "sha256-ZYrlX8Kg9VD5/eUctesAXQlBcVPiOZ3W9WCpBkByrpA=";
-   };
- 
-   installPhase = ''
+```suggestion
+- [HomeBox](https://github.com/hay-kot/homebox/): the inventory and organization system built for the Home User. Available as [services.homebox](#opt-services.homebox.enable).
+```

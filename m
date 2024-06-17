@@ -1,35 +1,20 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lesspipe: handle use of locale on FreeBSD
-Date: Mon, 17 Jun 2024 07:15:20 +0000
-Message-ID: <320464.patch.78e7dfd81efb@nixpkgs.nixlore.dev>
-In-Reply-To: <320464@nixpkgs.nixlore.dev>
-References: <320464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-24.05]_coq:_8.19.1_=E2=86=92_8.19?= =?utf-8?q?.2?=
+Date: Mon, 17 Jun 2024 07:15:40 +0000
+Message-ID: <320465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320464/commits/78e7dfd81efb7df626ec012013c9453610ce228a
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320465
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lesspipe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #318799.
 
-diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
-index b29026eb9724..b2c310bc5f40 100644
---- a/pkgs/tools/misc/lesspipe/default.nix
-+++ b/pkgs/tools/misc/lesspipe/default.nix
-@@ -74,9 +74,9 @@ stdenv.mkDerivation rec {
-           "mdcat" "pandoc" "docx2txt" "libreoffice" "pptx2md" "mdcat" "xlscat" "odt2txt" "wvText" "antiword" "catdoc"
-           "broken_catppt" "sxw2txt" "groff" "mandoc" "unrtf" "dvi2tty" "pod2text" "perldoc" "h5dump" "ncdump" "matdump"
-           "djvutxt" "openssl" "gpg" "plistutil" "plutil" "id3v2" "csvlook" "jq" "zlib-flate" "lessfilter"
--        ] ++ lib.optional stdenv.isDarwin [
--          # resholve only identifies this on darwin
--          # call site is gaurded by || so it's safe to leave dynamic
-+        ] ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) [
-+          # resholve only identifies this on darwin/bsd
-+          # call site is guarded by || so it's safe to leave dynamic
-           "locale"
-         ];
-         builtin = [ "setopt" ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320465
+base-commit: f1bf1bf3fe2ae317c4f8c8b4b5c8534d193a5deb

@@ -1,50 +1,40 @@
-From: "networkException" <git@nwex.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] restic-integrity: update src to fetch from git.nwex.de
+Subject: [PATCH 1/1] python311Packages.google-generativeai: 0.6.0 -> 0.7.0
 Date: Tue, 18 Jun 2024 19:36:17 +0000
-Message-ID: <320863.patch.b320638f61b8@nixpkgs.nixlore.dev>
-In-Reply-To: <320863@nixpkgs.nixlore.dev>
-References: <320863@nixpkgs.nixlore.dev>
+Message-ID: <320864.patch.b42bdbe76faf@nixpkgs.nixlore.dev>
+In-Reply-To: <320864@nixpkgs.nixlore.dev>
+References: <320864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320863/commits/b320638f61b8a3762d61604cc29a0e38f7dc04e1
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320864/commits/b42bdbe76faf8addb01ec2955ee3bdfd1de151be
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the repository moved from gitlab.upi.li to git.nwex.de.
 ---
- pkgs/applications/backup/restic-integrity/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/google-generativeai/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/backup/restic-integrity/default.nix b/pkgs/applications/backup/restic-integrity/default.nix
-index b4900eb31b7d..6d69b4d51127 100644
---- a/pkgs/applications/backup/restic-integrity/default.nix
-+++ b/pkgs/applications/backup/restic-integrity/default.nix
-@@ -1,13 +1,14 @@
- { lib
- , rustPlatform
--, fetchFromGitLab
-+, fetchFromGitea
- }:
+diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
+index 2d8673ad3fdf..13f9386eb135 100644
+--- a/pkgs/development/python-modules/google-generativeai/default.nix
++++ b/pkgs/development/python-modules/google-generativeai/default.nix
+@@ -17,7 +17,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "restic-integrity";
-   version = "1.2.1";
--  src = fetchFromGitLab {
--    domain = "gitlab.upi.li";
-+
-+  src = fetchFromGitea {
-+    domain = "git.nwex.de";
-     owner = "networkException";
-     repo = "restic-integrity";
-     rev = version;
-@@ -18,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+ buildPythonPackage rec {
+   pname = "google-generativeai";
+-  version = "0.6.0";
++  version = "0.7.0";
+   pyproject = true;
  
-   meta = with lib; {
-     description = "CLI tool to check the integrity of a restic repository without unlocking it";
--    homepage = "https://gitlab.upi.li/networkException/restic-integrity";
-+    homepage = "https://git.nwex.de/networkException/restic-integrity";
-     license = with licenses; [ bsd2 ];
-     maintainers = with maintainers; [ janik ];
-     mainProgram = "restic-integrity";
+   disabled = pythonOlder "3.9";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "google";
+     repo = "generative-ai-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-LPT7pyI1crgLCMHZmjGLFvDwuLwdPNGojgvli6qUOy8=";
++    hash = "sha256-cK5Go5mFy+dC5/B4aMLDjZytNZn79r+ZvOEwAW0FPrI=";
+   };
+ 
+   pythonRelaxDeps = [ "google-ai-generativelanguage" ];

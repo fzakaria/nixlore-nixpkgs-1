@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.casbin: 1.36.1 -> 1.36.2
+Subject: Re: [PATCH 0/1] vimPlugins.copilot-vim: fix meta attrs
 Date: Tue, 18 Jun 2024 06:36:11 +0000
-Message-ID: <320674.merged.1718692571@nixpkgs.nixlore.dev>
-In-Reply-To: <320674@nixpkgs.nixlore.dev>
-References: <320674@nixpkgs.nixlore.dev>
+Message-ID: <320699.c2175221335@nixpkgs.nixlore.dev>
+In-Reply-To: <320699@nixpkgs.nixlore.dev>
+References: <320699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320674
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320699#issuecomment-2175221335
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f62d59e023fb65a7a94b8f895d6a8185135bdcc9.
+Result of `nixpkgs-review pr 320699` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

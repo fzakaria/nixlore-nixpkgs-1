@@ -1,42 +1,15 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] unison-fsmonitor: 0.3.3 -> 0.3.4
-Date: Tue, 18 Jun 2024 08:55:29 +0000
-Message-ID: <320724.patch.fb42c54c583b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_092/100]_Merge_pull_request_#315045_from_teutat3s/backpo?= =?utf-8?q?rt-314096-to-release-2=E2=80=A6?=
+Date: Tue, 18 Jun 2024 08:55:30 +0000
+Message-ID: <320724.patch.53ac4d3f3c09@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/fb42c54c583bf78257721d48f13765e0790c1698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/53ac4d3f3c09510cecb70e32818cda5712fb4e4b
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b1b7987af4c3ac94c90f8f7a0e4a317d7d03353)
----
- pkgs/by-name/un/unison-fsmonitor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/un/unison-fsmonitor/package.nix b/pkgs/by-name/un/unison-fsmonitor/package.nix
-index 6cc8913d3982..b351071b6d30 100644
---- a/pkgs/by-name/un/unison-fsmonitor/package.nix
-+++ b/pkgs/by-name/un/unison-fsmonitor/package.nix
-@@ -7,15 +7,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "unison-fsmonitor";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "autozimu";
-     repo = "unison-fsmonitor";
-     rev = "v${version}";
--    hash = "sha256-JA0WcHHDNuQOal/Zy3yDb+O3acZN3rVX1hh0rOtRR+8=";
-+    hash = "sha256-U/KMKYqYVSeYBmW+PnXtvjnyUTjTJgtpwy1GPefqJOk=";
-   };
--  cargoHash = "sha256-aqAa0F1NSJI1nckTjG5C7VLxaLjJgD+9yK/IpclSMqs=";
-+  cargoHash = "sha256-eKRayFU3xq2uo6YeFqcTPLInZYlympH6Z01vOCVsVqQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
+[nixlore: commit 53ac4d3f3c09510cecb70e32818cda5712fb4e4b is a merge and has no patch of its own.]

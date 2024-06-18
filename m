@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_losslesscut-bin_3.58.0_=E2=86=92_3.61.1?=
-Date: Tue, 18 Jun 2024 05:32:40 +0000
-Message-ID: <315306.closed.1718688760@nixpkgs.nixlore.dev>
-In-Reply-To: <315306@nixpkgs.nixlore.dev>
-References: <315306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages/rpi-gpio2: remove package
+Date: Tue, 18 Jun 2024 12:27:21 +0000
+Message-ID: <315371.merged.1718713641@nixpkgs.nixlore.dev>
+In-Reply-To: <315371@nixpkgs.nixlore.dev>
+References: <315371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315306
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315371
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0f1ff77e2ce92041ed96ca1e919ee5f6ce2d673b.

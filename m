@@ -1,23 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set path order for systemd user services
-Date: Tue, 18 Jun 2024 10:04:47 +0000
-Message-ID: <320737.rc1644193788@nixpkgs.nixlore.dev>
-In-Reply-To: <320737.patch.dc423d5c69cc@nixpkgs.nixlore.dev>
-References: <320737@nixpkgs.nixlore.dev> <320737.patch.dc423d5c69cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] outline: 0.76.1 -> 0.77.1
+Date: Tue, 18 Jun 2024 10:11:36 +0000
+Message-ID: <320740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320737#discussion_r1644193788
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-> @@ -63,7 +63,7 @@ in
->  
->        systemd = lib.mkIf cfg.systemd.setPath.enable {
->          user.extraConfig = ''
-> -          DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin:/run/wrappers/bin"
-> +          DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH"
+Bot-based backport to `release-24.05`, triggered by a label in #320481.
 
-Is there a reason to prioritise `etc/profiles/per-user` over current system's bin?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320740
+base-commit: 50a41f7bfcbb97a9529ba5f8396ec8390a944ba6

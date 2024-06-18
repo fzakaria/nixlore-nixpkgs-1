@@ -1,53 +1,38 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlib: Fix shared libraries not being built
-Date: Tue, 18 Jun 2024 11:32:49 +0000
-Message-ID: <320756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlib: Fix shared libraries not being built
+Date: Tue, 18 Jun 2024 11:32:50 +0000
+Message-ID: <320756.patch.104af06196f3@nixpkgs.nixlore.dev>
+In-Reply-To: <320756@nixpkgs.nixlore.dev>
+References: <320756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320756/commits/104af06196f35d2c92761def958148d8a60807c6
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently dlib builds only `.a` files, no `.so` files, contrary to NixOS default.
-
-See: https://github.com/davisking/dlib/issues/923#issuecomment-2175865174
-
-CC maintainer @christopherpoole
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/dlib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320756
-base-commit: ccc02ec301830d589835fd80d87c5c5bd4558d18
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index 9a9b774ad265..e7915ad65214 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -11,6 +11,7 @@
+ , config
+ , guiSupport ? false
+ , libX11
++, enableShared ? !stdenv.hostPlatform.isStatic # dlib has a build system that forces the user to choose between either shared or static libraries. See https://github.com/davisking/dlib/issues/923#issuecomment-2175865174
+ , sse4Support ? stdenv.hostPlatform.sse4_1Support
+ , avxSupport ? stdenv.hostPlatform.avxSupport
+ , cudaSupport ? config.cudaSupport
+@@ -32,6 +33,7 @@
+   '';
+ 
+   cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)
+     (lib.cmakeBool "USE_SSE4_INSTRUCTIONS" sse4Support)
+     (lib.cmakeBool "USE_AVX_INSTRUCTIONS" avxSupport)
+     (lib.cmakeBool "DLIB_USE_CUDA" cudaSupport)

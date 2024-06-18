@@ -1,15 +1,36 @@
-From: "mayersj1" <mayersj1@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig-0.12.0
-Date: Tue, 18 Jun 2024 12:21:50 +0000
-Message-ID: <317055.c2175969688@nixpkgs.nixlore.dev>
-In-Reply-To: <317055@nixpkgs.nixlore.dev>
-References: <317055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
+Date: Tue, 18 Jun 2024 13:14:53 +0000
+Message-ID: <316731.rc1644448030@nixpkgs.nixlore.dev>
+In-Reply-To: <316731.patch.38649d653654@nixpkgs.nixlore.dev>
+References: <316731@nixpkgs.nixlore.dev> <316731.patch.38649d653654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2175969688
-X-GitHub-Login: mayersj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#discussion_r1644448030
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have an ETA yet for this to be available in unstable?
+> diff --git a/pkgs/by-name/nu/nuv/package.nix b/pkgs/by-name/nu/nuv/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper jq curl breakpointHook ];
+> +
+> +  buildInputs = [ kubectl eksctl kind k3sup coreutils ];
+> +
+> +  ldflags = [
+> +    "-X main.NuvVersion=${version}"
+> +    "-X main.NuvBranch=${branch}"
+> +  ];
+
+Typical optimization flags
+
+```suggestion
+  ldflags = [
+    "-s"
+    "-w"
+    "-X main.NuvVersion=${version}"
+    "-X main.NuvBranch=${branch}"
+  ];
+```

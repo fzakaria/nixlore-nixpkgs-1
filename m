@@ -1,83 +1,50 @@
-From: "aleksana" <me@aleksana.moe>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iplookup-gtk: init at 0.3.4
-Date: Tue, 18 Jun 2024 10:48:14 +0000
-Message-ID: <320750.patch.4ff1b500f192@nixpkgs.nixlore.dev>
-In-Reply-To: <320750@nixpkgs.nixlore.dev>
-References: <320750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyserial-asyncio-fast: 0.11 -> 0.12
+Date: Tue, 18 Jun 2024 11:01:25 +0000
+Message-ID: <320749.c2175823912@nixpkgs.nixlore.dev>
+In-Reply-To: <320749@nixpkgs.nixlore.dev>
+References: <320749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320750/commits/4ff1b500f1920229b89784ca7866907422822e2c
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320749#issuecomment-2175823912
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/iplookup-gtk/package.nix | 58 ++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/ip/iplookup-gtk/package.nix
+Result of `nixpkgs-review pr 320749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ip/iplookup-gtk/package.nix b/pkgs/by-name/ip/iplookup-gtk/package.nix
-new file mode 100644
-index 000000000000..3d2486fe5b98
---- /dev/null
-+++ b/pkgs/by-name/ip/iplookup-gtk/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  desktop-file-utils,
-+  libadwaita,
-+}:
-+
-+python3Packages.buildPythonPackage rec {
-+  pname = "iplookup-gtk";
-+  version = "0.3.4";
-+  pyproject = false; # Built with meson
-+
-+  src = fetchFromGitHub {
-+    owner = "Bytezz";
-+    repo = "IPLookup-gtk";
-+    rev = "v${version}";
-+    hash = "sha256-NqFE6vRdLpnlCzGAUE4iOfLmTnUgX3CHtoXfsbT3zm4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    gobject-introspection
-+    wrapGAppsHook4
-+    desktop-file-utils
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pygobject3
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  meta = {
-+    description = "Find info about an IP address";
-+    homepage = "https://github.com/Bytezz/IPLookup-gtk";
-+    changelog = "https://github.com/Bytezz/IPLookup-gtk/releases/tag/${src.rev}";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "iplookup";
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+  32 packages built:
+
+- home-assistant-component-tests.elkm1
+- home-assistant-component-tests.homeassistant_green
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.opentherm_gw
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.upb
+- home-assistant-component-tests.velbus
+- home-assistant-component-tests.zha
+- python311Packages.elkm1-lib
+- python311Packages.elkm1-lib.dist
+- python311Packages.pyotgw
+- python311Packages.pyotgw.dist
+- python311Packages.pyserial-asyncio-fast
+- python311Packages.pyserial-asyncio-fast.dist
+- python311Packages.upb-lib
+- python311Packages.upb-lib.dist
+- python311Packages.velbus-aio
+- python311Packages.velbus-aio.dist
+- python312Packages.elkm1-lib
+- python312Packages.elkm1-lib.dist
+- python312Packages.pyotgw
+- python312Packages.pyotgw.dist
+- python312Packages.pyserial-asyncio-fast
+- python312Packages.pyserial-asyncio-fast.dist
+- python312Packages.upb-lib
+- python312Packages.upb-lib.dist
+- python312Packages.velbus-aio
+- python312Packages.velbus-aio.dist
+- python312Packages.zha
+- python312Packages.zha.dist

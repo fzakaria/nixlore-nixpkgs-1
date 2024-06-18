@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] odin: pin llvmPackages_18
-Date: Tue, 18 Jun 2024 11:08:07 +0000
-Message-ID: <319989.rc1644269545@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 11:09:43 +0000
+Message-ID: <319989.rc1644271421@nixpkgs.nixlore.dev>
 In-Reply-To: <319989.rc1643726367@nixpkgs.nixlore.dev>
 References: <319989@nixpkgs.nixlore.dev> <319989.rc1643726367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319989#discussion_r1644269545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319989#discussion_r1644271421
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 > -, llvmPackages_13
 > +, llvmPackages_18
 
-Yes, specify the version in `callPackage`. That allows override to keep working.
+Example from another package:
+> pkgs/top-level/all-packages.nix
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/740daf61-4495-4654-a7a6-518eef6bbc13)

@@ -1,17 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefirst: 2.4.9 -> 2.4.10
-Date: Tue, 18 Jun 2024 23:37:48 +0000
-Message-ID: <320869.r2126731083@nixpkgs.nixlore.dev>
-In-Reply-To: <320869@nixpkgs.nixlore.dev>
-References: <320869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.haskell: prevent unnecessary rebuilds
+Date: Tue, 18 Jun 2024 23:37:53 +0000
+Message-ID: <320572.r2126731150@nixpkgs.nixlore.dev>
+In-Reply-To: <320572@nixpkgs.nixlore.dev>
+References: <320572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320869#pullrequestreview-2126731083
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320572#pullrequestreview-2126731150
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+This seems reasonable.  Thanks
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>

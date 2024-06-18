@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.beancount: 2.3.6 -> 3.0.0
-Date: Tue, 18 Jun 2024 05:29:01 +0000
-Message-ID: <320696.patch.a25f2a9cc019@nixpkgs.nixlore.dev>
-In-Reply-To: <320696@nixpkgs.nixlore.dev>
-References: <320696@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: flyctl-0.2.69
+Date: Tue, 18 Jun 2024 05:34:28 +0000
+Message-ID: <320658.c2175049134@nixpkgs.nixlore.dev>
+In-Reply-To: <320658@nixpkgs.nixlore.dev>
+References: <320658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320696/commits/a25f2a9cc01953a26236f44f3bcefd93cec68797
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320658#issuecomment-2175049134
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beancount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is caused by a weird map merge implementation in the sentry-go SDK used by upstream, that is only hit when the tests are run with `-tags production`.
 
-diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index ebe39136080e..b0e9c97c5d1a 100644
---- a/pkgs/development/python-modules/beancount/default.nix
-+++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -18,7 +18,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.3.6";
-+  version = "3.0.0";
-   format = "setuptools";
-   pname = "beancount";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gB+Tvta1fS4iQ2aIxInVob8fduIQ887RhoB1fmDTR1o=";
-+    hash = "sha256-z2aGhpx+o+78CU7hPthmv196K7DGHk1PXfPjX4Rs/98=";
-   };
- 
-   # Tests require files not included in the PyPI archive.
+Upstream runs tests without the tag, and we have the tag in our derivation which propagates through to the tests
+
+I will include a temporary fix as part of the `0.2.71` bump, and file upstream issues for both flyctl and sentry-go

@@ -1,15 +1,23 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.9.0 -> 2.11.4
-Date: Tue, 18 Jun 2024 17:58:10 +0000
-Message-ID: <320484.r2126163482@nixpkgs.nixlore.dev>
-In-Reply-To: <320484@nixpkgs.nixlore.dev>
-References: <320484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.44.1 -> 1.46.0 (fix build and outdated electron)
+Date: Tue, 18 Jun 2024 18:16:21 +0000
+Message-ID: <320554.rc1644874714@nixpkgs.nixlore.dev>
+In-Reply-To: <320554.rc1644666544@nixpkgs.nixlore.dev>
+References: <320554@nixpkgs.nixlore.dev> <320554.rc1644666544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320484#pullrequestreview-2126163482
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320554#discussion_r1644874714
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, while already updating would you mind adding the shell completions using `cloud-sql-proxy completion`? You can do something similar to the [containerlab package](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/networking/containerlab/default.nix#L30). Otherwise this update looks good to me.
+> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib
+>  , buildNpmPackage
+>  , copyDesktopItems
+> -, electron_28
+> +, electron_30
+
+Why?

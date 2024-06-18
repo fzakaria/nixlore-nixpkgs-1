@@ -1,21 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
-Date: Tue, 18 Jun 2024 18:12:49 +0000
-Message-ID: <310759.c2176690404@nixpkgs.nixlore.dev>
-In-Reply-To: <310759@nixpkgs.nixlore.dev>
-References: <310759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.babeltrace: init at 1.5.11
+Date: Tue, 18 Jun 2024 20:01:27 +0000
+Message-ID: <310617.c2176862906@nixpkgs.nixlore.dev>
+In-Reply-To: <310617@nixpkgs.nixlore.dev>
+References: <310617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#issuecomment-2176690404
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2176862906
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They would still receive PR review requests and the like. 
+> Yes. Using `rec` is slower then evaluating a function.
 
-The tooling can be updated to reflect this.
+Great. I was not aware of that.
 
-> just drop those entries
+> So I hadn't had the patience to wait for it to be perfect, so I did it all myself. Your final approval on my changes will be great, if not, I'll simply wait for CI.
 
-I am accumulating days cleaning up SDL-related packages in a state of abandonment. This is being bureaucratic as hell.
+Thank you for finishing and merging this. I was traveling with my family - sorry for not having time to give it a final testing.

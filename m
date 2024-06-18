@@ -1,15 +1,28 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 3.5.7 -> 3.5.8
-Date: Tue, 18 Jun 2024 16:34:30 +0000
-Message-ID: <320772.merged.1718728470@nixpkgs.nixlore.dev>
-In-Reply-To: <320772@nixpkgs.nixlore.dev>
-References: <320772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartcat: init at 1.3.0
+Date: Tue, 18 Jun 2024 16:35:26 +0000
+Message-ID: <320821.rc1644763583@nixpkgs.nixlore.dev>
+In-Reply-To: <320821.patch.97151c421304@nixpkgs.nixlore.dev>
+References: <320821@nixpkgs.nixlore.dev> <320821.patch.97151c421304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320772
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320821#discussion_r1644763583
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41a3935fd596d6987de2a1cf38efda24311fe07.
+> diff --git a/pkgs/by-name/sm/smartcat/package.nix b/pkgs/by-name/sm/smartcat/package.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +
+> +, openssl
+> +, pkg-config
+> +, xorg
+
+```suggestion
+, libX11
+```
+`callPackage` passes in everything under `xorg`

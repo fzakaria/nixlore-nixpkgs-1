@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geopard: 1.4.0 -> 1.5.0
-Date: Tue, 18 Jun 2024 18:27:22 +0000
-Message-ID: <320736.merged.1718735242@nixpkgs.nixlore.dev>
-In-Reply-To: <320736@nixpkgs.nixlore.dev>
-References: <320736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iplookup-gtk: init at 0.3.4
+Date: Tue, 18 Jun 2024 18:27:48 +0000
+Message-ID: <320750.r2126213900@nixpkgs.nixlore.dev>
+In-Reply-To: <320750@nixpkgs.nixlore.dev>
+References: <320750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320750#pullrequestreview-2126213900
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2edaa2a2ac5786f4fdc9f38f4c764db1b05ef6b.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa update broke Vulkan
-Date: Tue, 18 Jun 2024 12:13:52 +0000
-Message-ID: <320768.c2175954568@nixpkgs.nixlore.dev>
-In-Reply-To: <320768@nixpkgs.nixlore.dev>
-References: <320768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] Revert "julia-mono: 0.054 -> 0.055"
+Date: Tue, 18 Jun 2024 12:14:45 +0000
+Message-ID: <320748.merged.1718712885@nixpkgs.nixlore.dev>
+In-Reply-To: <320748@nixpkgs.nixlore.dev>
+References: <320748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320768#issuecomment-2175954568
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320748
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using Hyprland from the Hyprland flake?
+Merged into release-24.05 as 44dcfc335281a625e5d3966a5b500c1a35a3bae0.

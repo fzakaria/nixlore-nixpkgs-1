@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mailbun" <mailbun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libdevil: 1.7.8 -> 1.8.0
-Date: Tue, 18 Jun 2024 11:39:17 +0000
-Message-ID: <319312.merged.1718710757@nixpkgs.nixlore.dev>
-In-Reply-To: <319312@nixpkgs.nixlore.dev>
-References: <319312@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pantum-driver
+Date: Tue, 18 Jun 2024 11:46:56 +0000
+Message-ID: <319347.c2175906134@nixpkgs.nixlore.dev>
+In-Reply-To: <319347@nixpkgs.nixlore.dev>
+References: <319347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319312
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319347#issuecomment-2175906134
+X-GitHub-Login: mailbun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56fc115880db6498245adecda277ccdb33025bc2.
+Not a proper solution, but I uploaded driver as release in a mockup github repository (https://github.com/jilinoleg/pantum-driver-fake-url) and made a copy of .nix file locally, changing the link in fetcher (but not the checksum). 
+
+It seems to build with this hack, though I am yet to fully rebuild my system to check if driver actually works after that.

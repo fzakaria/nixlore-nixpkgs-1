@@ -1,53 +1,97 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/scrutiny: use genJqSecretsReplacementSnippet
-Date: Tue, 18 Jun 2024 02:19:23 +0000
-Message-ID: <320672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/scrutiny: use genJqSecretsReplacementSnippet
+Date: Tue, 18 Jun 2024 02:19:24 +0000
+Message-ID: <320672.patch.eca4c6ea1911@nixpkgs.nixlore.dev>
+In-Reply-To: <320672@nixpkgs.nixlore.dev>
+References: <320672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672/commits/eca4c6ea1911e565a6d5debd407000a8d0318f2d
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Use `genJqSecretsReplacementSnippet` to support adding secrets in config.
-
-`scrutiny` has [several notifiction methods](https://github.com/AnalogJ/scrutiny/blob/5e6ab2290be335076ab4015b5d607a79a06c5be9/example.scrutiny.yaml#L68-L85) may need password to work
-
-~~should merge after https://github.com/NixOS/nixpkgs/pull/319969 (Done)~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/monitoring/scrutiny.nix  | 27 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320672
-base-commit: d3f6befb7497f9959edf4dbb647096541a93a592
+diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
+index 3265d94f6cd3..121dfc0668ad 100644
+--- a/nixos/modules/services/monitoring/scrutiny.nix
++++ b/nixos/modules/services/monitoring/scrutiny.nix
+@@ -1,10 +1,11 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ let
+   inherit (lib) maintainers;
+   inherit (lib.meta) getExe;
+   inherit (lib.modules) mkIf mkMerge;
+   inherit (lib.options) literalExpression mkEnableOption mkOption mkPackageOption;
+   inherit (lib.types) bool enum nullOr port str submodule;
++  inherit (utils) genJqSecretsReplacementSnippet;
+ 
+   cfg = config.services.scrutiny;
+   # Define the settings format used for this program
+@@ -36,6 +37,11 @@ in
+           Scrutiny settings to be rendered into the configuration file.
+ 
+           See <https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml>.
++
++          Options containing secret data should be set to an attribute set
++          containing the attribute `_secret`. This attribute should be a string
++          or structured JSON with `quote = false;`, pointing to a file that
++          contains the value the option should be set to.
+         '';
+         default = { };
+         type = submodule {
+@@ -130,6 +136,11 @@ in
+             Collector settings to be rendered into the collector configuration file.
+ 
+             See <https://github.com/AnalogJ/scrutiny/blob/master/example.collector.yaml>.
++
++            Options containing secret data should be set to an attribute set
++            containing the attribute `_secret`. This attribute should be a string
++            or structured JSON with `quote = false;`, pointing to a file that
++            contains the value the option should be set to.
+           '';
+           default = { };
+           type = submodule {
+@@ -177,6 +188,9 @@ in
+           SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
+           SCRUTINY_WEB_SRC_FRONTEND_PATH = "${cfg.package}/share/scrutiny";
+         };
++        preStart = ''
++          ${genJqSecretsReplacementSnippet cfg.settings "/run/scrutiny/config.yaml"}
++        '';
+         postStart = ''
+           for i in $(seq 300); do
+               if "${lib.getExe pkgs.curl}" --fail --silent --head "http://${cfg.settings.web.listen.host}:${toString cfg.settings.web.listen.port}" >/dev/null; then
+@@ -191,8 +205,10 @@ in
+         '';
+         serviceConfig = {
+           DynamicUser = true;
+-          ExecStart = "${getExe cfg.package} start --config ${settingsFormat.generate "scrutiny.yaml" cfg.settings}";
++          ExecStart = "${getExe cfg.package} start --config /run/scrutiny/config.yaml";
+           Restart = "always";
++          RuntimeDirectory = "scrutiny";
++          RuntimeDirectoryMode = "0700";
+           StateDirectory = "scrutiny";
+           StateDirectoryMode = "0750";
+         };
+@@ -216,9 +232,14 @@ in
+             COLLECTOR_VERSION = "1";
+             COLLECTOR_API_ENDPOINT = cfg.collector.settings.api.endpoint;
+           };
++          preStart = ''
++            ${genJqSecretsReplacementSnippet cfg.collector.settings "/run/scrutiny-collector/config.yaml"}
++          '';
+           serviceConfig = {
+             Type = "oneshot";
+-            ExecStart = "${getExe cfg.collector.package} run --config ${settingsFormat.generate "scrutiny-collector.yaml" cfg.collector.settings}";
++            ExecStart = "${getExe cfg.collector.package} run --config /run/scrutiny-collector/config.yaml";
++            RuntimeDirectory = "scrutiny-collector";
++            RuntimeDirectoryMode = "0700";
+           };
+           startAt = cfg.collector.schedule;
+         };

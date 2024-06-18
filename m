@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbang: make jbang able to see itself
-Date: Tue, 18 Jun 2024 06:05:23 +0000
-Message-ID: <320698.r2124542096@nixpkgs.nixlore.dev>
-In-Reply-To: <320698@nixpkgs.nixlore.dev>
-References: <320698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.makefun, python312Packages.twisted: disable failing test
+Date: Tue, 18 Jun 2024 06:14:14 +0000
+Message-ID: <320647.merged.1718691254@nixpkgs.nixlore.dev>
+In-Reply-To: <320647@nixpkgs.nixlore.dev>
+References: <320647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320698#pullrequestreview-2124542096
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320647
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd have to be written like this. Also, please follow the commit format in contributing.md
+Merged into staging-next-24.05 as d66710a516b17c75c39de0f6fb460b43b4620b0c.

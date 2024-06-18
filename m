@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lv_img_conv
-Date: Tue, 18 Jun 2024 15:02:55 +0000
-Message-ID: <318122.closed.1718722975@nixpkgs.nixlore.dev>
-In-Reply-To: <318122@nixpkgs.nixlore.dev>
-References: <318122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul-alerts: migrate to buildGoModule
+Date: Tue, 18 Jun 2024 15:13:30 +0000
+Message-ID: <318257.c2176353548@nixpkgs.nixlore.dev>
+In-Reply-To: <318257@nixpkgs.nixlore.dev>
+References: <318257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318122
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318257#issuecomment-2176353548
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I replied in https://github.com/NixOS/nixpkgs/pull/320594#issuecomment-2176353194

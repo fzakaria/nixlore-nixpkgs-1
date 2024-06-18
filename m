@@ -1,17 +1,17 @@
-From: "mailbun" <mailbun@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pantum-driver
-Date: Tue, 18 Jun 2024 11:46:56 +0000
-Message-ID: <319347.c2175906134@nixpkgs.nixlore.dev>
-In-Reply-To: <319347@nixpkgs.nixlore.dev>
-References: <319347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wstunnel: 9.6.2 -> 9.7.0
+Date: Tue, 18 Jun 2024 12:13:54 +0000
+Message-ID: <319516.r2125353260@nixpkgs.nixlore.dev>
+In-Reply-To: <319516@nixpkgs.nixlore.dev>
+References: <319516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319347#issuecomment-2175906134
-X-GitHub-Login: mailbun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319516#pullrequestreview-2125353260
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a proper solution, but I uploaded driver as release in a mockup github repository (https://github.com/jilinoleg/pantum-driver-fake-url) and made a copy of .nix file locally, changing the link in fetcher (but not the checksum). 
+Approved.
 
-It seems to build with this hack, though I am yet to fully rebuild my system to check if driver actually works after that.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

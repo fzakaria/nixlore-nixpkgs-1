@@ -1,47 +1,34 @@
-From: "Sumner Evans" <sumner.evans@automattic.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.108.0 -> 1.109.0
-Date: Tue, 18 Jun 2024 16:44:14 +0000
-Message-ID: <320824.patch.eca03bfe3e3f@nixpkgs.nixlore.dev>
-In-Reply-To: <320824@nixpkgs.nixlore.dev>
-References: <320824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mealie_1.7.0_=E2=86=92_1.9.0?=
+Date: Tue, 18 Jun 2024 16:53:15 +0000
+Message-ID: <320825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320824/commits/eca03bfe3e3fd25760909ef34a2f0163b294ec6f
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320825
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sumner Evans <sumner.evans@automattic.com>
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: `mealie`
+- Latest released version: 1.9.0
+- Current version on the unstable channel: 1.7.0
+- Current version on the stable/release channel: 1.2.0
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 000c56b41d83..136cb0828f32 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -32,20 +32,20 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.108.0";
-+  version = "1.109.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-Pvn6mf1EM7Dj3N7frBzPGU9YmTDhJuAVuvXbYgjnRqk=";
-+    hash = "sha256-AUaHgMKte1EIfI0EQm8YeQVtlXGTm+MZwq22WzYHGsE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-R4V/Z8f2nbSifjlYP2NCP0B6KiAAa+YSmpVLdzeuXWY=";
-+    hash = "sha256-KwRNn2Ypt87QRUTCsj00zsu6uQtP5MSuM6B2DemoFGs=";
-   };
- 
-   postPatch = ''
+**Notify maintainers**
+@litchipi @anoadragon453 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320825

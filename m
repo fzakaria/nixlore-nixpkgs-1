@@ -1,23 +1,24 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] build-support/ocaml: deprecate minimumOCamlVersion
-Date: Tue, 18 Jun 2024 04:42:03 +0000
-Message-ID: <319907.rc1643769892@nixpkgs.nixlore.dev>
-In-Reply-To: <319907@nixpkgs.nixlore.dev>
-References: <319907@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 04:43:48 +0000
+Message-ID: <319907.rc1643771509@nixpkgs.nixlore.dev>
+In-Reply-To: <319907.rc1643758174@nixpkgs.nixlore.dev>
+References: <319907@nixpkgs.nixlore.dev> <319907.rc1643758174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#discussion_r1643769892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#discussion_r1643771509
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
-> @@ -1,14 +1,14 @@
->  { lib, stdenv, ocaml_oasis, ocaml, findlib, ocamlbuild }:
+> diff --git a/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix b/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix
+> @@ -11,6 +9,8 @@ buildDunePackage rec {
+>      sha256 = "1j7848khli4p7j8i2kmnvhdnhcwhy3zgdpf5ds5ic30ax69y3cl9";
+>    };
 >  
->  { pname, version, nativeBuildInputs ? [], meta ? { platforms = ocaml.meta.platforms or []; },
-> -  minimumOCamlVersion ? null,
-> +  minimalOCamlVersion ? null,
+> +  minimalOCamlVersion = "4.02.3";
+> +
+>    useDune2 = true;
 
-Did you change this one on purpose? If you really want to clean up this `buildOasis…` stuff, then you should also fix how this attribute is handled (i.e., not given to `mkDerivation`).
+No, just this one. The other files can be fixed at very little cost.

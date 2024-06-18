@@ -1,32 +1,19 @@
-From: "Matteo Pacini" <matteo@codecraft.it>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-gamesdk: set autoPatchelfHook for linux targets only
-Date: Tue, 18 Jun 2024 08:26:21 +0000
-Message-ID: <320715.patch.d92248fb9227@nixpkgs.nixlore.dev>
-In-Reply-To: <320715@nixpkgs.nixlore.dev>
-References: <320715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: make jbang able to see itself
+Date: Tue, 18 Jun 2024 08:26:40 +0000
+Message-ID: <320698.c2175511070@nixpkgs.nixlore.dev>
+In-Reply-To: <320698@nixpkgs.nixlore.dev>
+References: <320698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320715/commits/d92248fb9227351e50738f3884692c5da780e492
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320698#issuecomment-2175511070
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb0f84991d33113676346184da17b538118a91bc)
----
- pkgs/by-name/di/discord-gamesdk/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > Also, please follow the commit format in contributing.md
+> 
+> I scanned CONTRIBUTING.md for a specific format and didn't see anything (a lot of helpful stuff about how to manage github). Maybe you can help me find it.
 
-diff --git a/pkgs/by-name/di/discord-gamesdk/package.nix b/pkgs/by-name/di/discord-gamesdk/package.nix
-index b2f9a08dc772..40756d68e1e5 100644
---- a/pkgs/by-name/di/discord-gamesdk/package.nix
-+++ b/pkgs/by-name/di/discord-gamesdk/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ (stdenv.cc.cc.libgcc or null) ];
- 
--  nativeBuildInputs = [ autoPatchelfHook ];
-+  nativeBuildInputs = lib.optional stdenv.isLinux autoPatchelfHook;
- 
-   installPhase =
-     let
+You can find the commit conventions in the CONTRIBUTING.md see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

@@ -1,17 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] build-support/ocaml: deprecate minimumOCamlVersion
-Date: Tue, 18 Jun 2024 10:23:34 +0000
-Message-ID: <319907.r2125120556@nixpkgs.nixlore.dev>
-In-Reply-To: <319907@nixpkgs.nixlore.dev>
-References: <319907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: pin llvmPackages_18
+Date: Tue, 18 Jun 2024 11:08:07 +0000
+Message-ID: <319989.rc1644269545@nixpkgs.nixlore.dev>
+In-Reply-To: <319989.rc1643726367@nixpkgs.nixlore.dev>
+References: <319989@nixpkgs.nixlore.dev> <319989.rc1643726367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#pullrequestreview-2125120556
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319989#discussion_r1644269545
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/odin/default.nix b/pkgs/development/compilers/odin/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib
+>  , fetchFromGitHub
+> -, llvmPackages_13
+> +, llvmPackages_18
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Yes, specify the version in `callPackage`. That allows override to keep working.

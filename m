@@ -1,49 +1,60 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unconvert: unstable-2022-09-18 -> 0-unstable-2023-09-07
-Date: Tue, 18 Jun 2024 08:25:54 +0000
-Message-ID: <320714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unconvert: unstable-2022-09-18 -> 0-unstable-2023-09-07
+Date: Tue, 18 Jun 2024 08:25:55 +0000
+Message-ID: <320714.patch.c4508de5d248@nixpkgs.nixlore.dev>
+In-Reply-To: <320714@nixpkgs.nixlore.dev>
+References: <320714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320714/commits/c4508de5d248b37195840067a84f18c371b73064
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/mdempsky/unconvert/compare/3f84926d692329767c21c2aef3dfb7889c956832...415706980c061b6f71ea923bd206aec88785638f
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/unconvert/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix              | 4 +---
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320714
-base-commit: 5c788be318086dba80d3d7e7ee59501570e73195
+diff --git a/pkgs/development/tools/unconvert/default.nix b/pkgs/development/tools/unconvert/default.nix
+index 21c0d08ab5ac..478a111555a6 100644
+--- a/pkgs/development/tools/unconvert/default.nix
++++ b/pkgs/development/tools/unconvert/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "unconvert";
+-  version = "unstable-2022-09-18";
++  version = "0-unstable-2023-09-07";
+ 
+   src = fetchFromGitHub {
+     owner = "mdempsky";
+     repo = "unconvert";
+-    rev = "3f84926d692329767c21c2aef3dfb7889c956832";
+-    sha256 = "sha256-vcRHriFCT5b8SKjtRSg+kZDcCAKySC1cKVq+FMZb+9M=";
++    rev = "415706980c061b6f71ea923bd206aec88785638f";
++    hash = "sha256-MchA8uvy+MyQ/VaglBDTC7j/lNIKAtGeeECLoFfH6pI=";
+   };
+ 
+-  vendorHash = "sha256-p77mLvGtohmC8J+bqqkM5kqc1pMPcFx7GhXOZ4q4jeM=";
++  vendorHash = "sha256-vZDk+ZNCMP5RRNrgeIowdOKPot7rqM84JhlbfvcQbB4=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38c65b8f36c0..dfdde0ab062a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24650,9 +24650,7 @@ with pkgs;
+ 
+   umockdev = callPackage ../development/libraries/umockdev { };
+ 
+-  unconvert = callPackage ../development/tools/unconvert {
+-    buildGoModule = buildGo121Module;
+-  };
++  unconvert = callPackage ../development/tools/unconvert { };
+ 
+   uncover = callPackage ../tools/security/uncover { };
+ 

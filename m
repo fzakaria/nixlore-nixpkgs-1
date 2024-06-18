@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] fluent-bit: 2.2.1 -> 2.2.2
-Date: Tue, 18 Jun 2024 08:54:01 +0000
-Message-ID: <320724.patch.3ecb3eb7121c@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] fluent-bit: 2.2.2 -> 2.2.3
+Date: Tue, 18 Jun 2024 08:54:02 +0000
+Message-ID: <320724.patch.2d0c3a1e1fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/3ecb3eb7121cd89570f05ef2144dc0870235a5b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/2d0c3a1e1fc0cb157a00bca3c138b94289db2c57
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6ebc9b47890b5c23ed2d7445ea39f9181fc52af)
+https://fluentbit.io/blog/2024/05/21/statement-on-cve-2024-4323-and-its-fix/
 ---
  pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-index 8d7955ffc0b5..b5b24e3faee3 100644
+index b5b24e3faee3..653769b984b2 100644
 --- a/pkgs/tools/misc/fluent-bit/default.nix
 +++ b/pkgs/tools/misc/fluent-bit/default.nix
 @@ -12,13 +12,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "fluent-bit";
--  version = "2.2.1";
-+  version = "2.2.2";
+-  version = "2.2.2";
++  version = "2.2.3";
  
    src = fetchFromGitHub {
      owner = "fluent";
      repo = "fluent-bit";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-XGmCEzFa0f+s2J+ZyNXeExxrwS3B7Fr4MUeH5y+hG78=";
-+    hash = "sha256-+AkIoGIAwz5dqQGtTJQjz+a9jgtxU1zwDuivj862Rw0=";
+-    hash = "sha256-+AkIoGIAwz5dqQGtTJQjz+a9jgtxU1zwDuivj862Rw0=";
++    hash = "sha256-EeQFXuS8FR3vcvKGjxkiiehlvMuHHpvT4JU7bYptOnc=";
    };
  
    nativeBuildInputs = [ cmake flex bison ];

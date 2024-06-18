@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
-Date: Tue, 18 Jun 2024 08:42:05 +0000
-Message-ID: <315909.c2175541075@nixpkgs.nixlore.dev>
-In-Reply-To: <315909@nixpkgs.nixlore.dev>
-References: <315909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala: make scala 3 the default
+Date: Tue, 18 Jun 2024 12:26:54 +0000
+Message-ID: <315867.merged.1718713614@nixpkgs.nixlore.dev>
+In-Reply-To: <315867@nixpkgs.nixlore.dev>
+References: <315867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#issuecomment-2175541075
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315867
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-06-14-documentation-team-meeting-notes-132/47182/1
+Merged into master as a4ccd68e9305b35e0a6fb45670d20c976b39dbe6.

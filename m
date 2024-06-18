@@ -1,41 +1,32 @@
 From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] licenses: Add NCBI-PD
-Date: Tue, 18 Jun 2024 08:55:17 +0000
-Message-ID: <320724.patch.e18747fd4d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] sratoolkit: Assign correct license
+Date: Tue, 18 Jun 2024 08:55:18 +0000
+Message-ID: <320724.patch.545db155346c@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/e18747fd4d244682db07514a6ac883f69a9f70d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/545db155346c0bb7810acff940c6474956240cd2
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 361874c944599d40faf1e810a287b3c1d4d29610)
+(cherry picked from commit 438273dac74c61f3c03c81a06dfce4b96454120c)
 ---
- lib/licenses.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/science/biology/sratoolkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index ad6922498ab4..ea23b990eb4c 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -854,6 +854,17 @@ in mkLicense lset) ({
-     free = false;
+diff --git a/pkgs/applications/science/biology/sratoolkit/default.nix b/pkgs/applications/science/biology/sratoolkit/default.nix
+index a36157ed5d16..fa406716fd0f 100644
+--- a/pkgs/applications/science/biology/sratoolkit/default.nix
++++ b/pkgs/applications/science/biology/sratoolkit/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://github.com/ncbi/sra-tools";
+     description = "The SRA Toolkit and SDK from NCBI is a collection of tools and libraries for using data in the INSDC Sequence Read Archives.";
+-    license = licenses.publicDomain;
++    license = licenses.ncbiPd;
+     maintainers = with maintainers; [ thyol ];
+     platforms = [ "x86_64-linux" ];
    };
- 
-+  ncbiPd = {
-+    spdxId = "NCBI-PD";
-+    fullname = "NCBI Public Domain Notice";
-+    # Due to United States copyright law, anything with this "license" does not have a copyright in the
-+    # jurisdiction of the United States. However, other jurisdictions may assign the United States
-+    # government copyright to the work, and the license explicitly states that in such a case, no license
-+    # is granted. This is nonfree and nonredistributable in most jurisdictions other than the United States.
-+    free = false;
-+    redistributable = false;
-+  };
-+
-   ncsa = {
-     spdxId = "NCSA";
-     fullName = "University of Illinois/NCSA Open Source License";

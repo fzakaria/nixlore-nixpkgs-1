@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: add readme with eol-policy
-Date: Tue, 18 Jun 2024 15:54:37 +0000
-Message-ID: <317281.merged.1718726077@nixpkgs.nixlore.dev>
-In-Reply-To: <317281@nixpkgs.nixlore.dev>
-References: <317281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerEnv: Fix passthru not being passed-through
+Date: Tue, 18 Jun 2024 17:36:00 +0000
+Message-ID: <317076.rc1644832005@nixpkgs.nixlore.dev>
+In-Reply-To: <317076.rc1642933912@nixpkgs.nixlore.dev>
+References: <317076@nixpkgs.nixlore.dev> <317076.rc1642933912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317281
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317076#discussion_r1644832005
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d8d21411efd864784b575ea0798d4a8c0863a0b.
+> diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+> @@ -182,7 +183,7 @@ let
+>              exit 1
+>            '';
+>          };
+> -    });
+> +    } // passthru);
+
+OK, I was misled by the `env` above.

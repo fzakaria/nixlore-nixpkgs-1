@@ -1,26 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs eval time is increasing too fast
-Date: Tue, 18 Jun 2024 15:30:15 +0000
-Message-ID: <320528.c2176390036@nixpkgs.nixlore.dev>
-In-Reply-To: <320528@nixpkgs.nixlore.dev>
-References: <320528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.44.1 -> 1.46.0 (fix build and outdated electron)
+Date: Tue, 18 Jun 2024 15:32:13 +0000
+Message-ID: <320554.rc1644666544@nixpkgs.nixlore.dev>
+In-Reply-To: <320554.patch.9f6230fbccb2@nixpkgs.nixlore.dev>
+References: <320554@nixpkgs.nixlore.dev> <320554.patch.9f6230fbccb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2176390036
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320554#discussion_r1644666544
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removing inactive maintainer (already happens every once in a while)
+> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib
+>  , buildNpmPackage
+>  , copyDesktopItems
+> -, electron_28
+> +, electron_30
 
-Self-promotion :) 
+Nit:
+```suggestion
+, electron
+```
 
-#290642
-#310759
-
-> Maybe we should start becoming more picky about packages that we accept in nixpkgs? -> RFC: Relevance criteria for packages accepted in nixpkgs
-
-my two cents:
-
-https://discourse.nixos.org/t/monorepos-dont-map-to-our-social-structure/44162/39
+and override the version in `all-packages.nix`.

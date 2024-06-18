@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql: refresh collation version before creating database
-Date: Tue, 18 Jun 2024 21:13:01 +0000
-Message-ID: <320323.c2176983414@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 21:53:18 +0000
+Message-ID: <320323.c2177141970@nixpkgs.nixlore.dev>
 In-Reply-To: <320323@nixpkgs.nixlore.dev>
 References: <320323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320323#issuecomment-2176983414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320323#issuecomment-2177141970
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, we are leaving databases in a broken state, unable to even start if a new database is in ensureDatabase specified and glibc/icu got ever updated while postgres did the initial start.
+I think the correct solution is to write upgrade notes for that.
 
-Doing a REINDEX is safe it just can take a good amount of time when the database is big.
+Neither locking all DBs on a reindex for everythign in a DB is reasonable nor having all of the disk space eaten up when doing it concurrently.
+
+fwiw to me, this is yet another sign that this ensure* stuff is problematic.

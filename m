@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-depgraph: 1.5.0 -> 1.6.0
-Date: Tue, 18 Jun 2024 08:41:37 +0000
-Message-ID: <320713.c2175540231@nixpkgs.nixlore.dev>
-In-Reply-To: <320713@nixpkgs.nixlore.dev>
-References: <320713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.copilot-vim: fix meta attrs
+Date: Tue, 18 Jun 2024 08:42:07 +0000
+Message-ID: <320699.merged.1718700127@nixpkgs.nixlore.dev>
+In-Reply-To: <320699@nixpkgs.nixlore.dev>
+References: <320699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320713#issuecomment-2175540231
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320699
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-depgraph
+Merged into master as 9c019cce96c230521bb28137d5f17ea9dd1a946a.

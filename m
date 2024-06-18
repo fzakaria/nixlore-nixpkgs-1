@@ -1,43 +1,15 @@
-From: "uncenter" <47499684+uncenter@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.bmalehorn.vscode-fish: 1.0.35 -> 1.0.38
-Date: Tue, 18 Jun 2024 01:55:03 +0000
-Message-ID: <320667.patch.353c49d265b3@nixpkgs.nixlore.dev>
-In-Reply-To: <320667@nixpkgs.nixlore.dev>
-References: <320667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expidus: use call packages and nix built flutter engine
+Date: Tue, 18 Jun 2024 01:56:32 +0000
+Message-ID: <320635.c2174766075@nixpkgs.nixlore.dev>
+In-Reply-To: <320635@nixpkgs.nixlore.dev>
+References: <320635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320667/commits/353c49d265b385e9e7765f01994adc028746d9ec
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320635#issuecomment-2174766075
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix           | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8a64d7ffe367..70c315fb2be2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -680,10 +680,17 @@ let
-         mktplcRef = {
-           name = "vscode-fish";
-           publisher = "bmalehorn";
--          version = "1.0.35";
--          hash = "sha256-V51Qe6M1CMm9fLOSFEwqeZiC8tWCbVH0AzkLe7kR2vY=";
-+          version = "1.0.38";
-+          hash = "sha256-QEifCTlzYMX+5H6+k2o1lsQrhW3vxVpn+KFg/3WVVFo=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/bmalehorn.vscode-fish/changelog";
-+          description = "Fish syntax highlighting and formatting for VS Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=bmalehorn.vscode-fish";
-+          homepage = "https://github.com/bmalehorn/vscode-fish";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.uncenter ];
-         };
--        meta.license = lib.licenses.mit;
-       };
- 
-       bmewburn.vscode-intelephense-client = buildVscodeMarketplaceExtension {
+@ofborg build expidus.file-manager expidus.calculator

@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.neocd: unstable-2024-02-01 -> unstable-2024-06-16
-Date: Tue, 18 Jun 2024 12:54:48 +0000
-Message-ID: <320760.merged.1718715288@nixpkgs.nixlore.dev>
-In-Reply-To: <320760@nixpkgs.nixlore.dev>
-References: <320760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx-hw: unstable-2024-06-07 -> unstable-2024-06-14
+Date: Tue, 18 Jun 2024 12:55:08 +0000
+Message-ID: <320761.r2125444644@nixpkgs.nixlore.dev>
+In-Reply-To: <320761@nixpkgs.nixlore.dev>
+References: <320761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320761#pullrequestreview-2125444644
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11ade430e50f59b976e65ff879e032ec13aa9289.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

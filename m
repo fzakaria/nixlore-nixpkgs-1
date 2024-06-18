@@ -1,33 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312PAckages.zha: relax dependency constraints
-Date: Tue, 18 Jun 2024 10:38:58 +0000
-Message-ID: <320749.patch.20c27d673389@nixpkgs.nixlore.dev>
-In-Reply-To: <320749@nixpkgs.nixlore.dev>
-References: <320749@nixpkgs.nixlore.dev>
+Subject: Re: julia-mono 0.055 breaks Xft-based programs
+Date: Tue, 18 Jun 2024 10:39:33 +0000
+Message-ID: <320702.c2175783553@nixpkgs.nixlore.dev>
+In-Reply-To: <320702@nixpkgs.nixlore.dev>
+References: <320702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320749/commits/20c27d673389ec0defc11894bc2576be10fa304f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320702#issuecomment-2175783553
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zha/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index e3d33af5d068..f8ba88bdf0c6 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -47,8 +47,10 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "bellows"
-+    "pyserial-asyncio-fast"
-     "universal-silabs-flasher"
-     "zha-quirks"
-+    "zigpy"
-   ];
- 
-   nativeBuildInputs = [ pythonRelaxDepsHook ];
+Upstream changelog: https://github.com/cormullion/juliamono/compare/v0.054...v0.055

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] impala: 0.1.1 -> 0.2
-Date: Tue, 18 Jun 2024 20:32:12 +0000
-Message-ID: <320661.r2126439238@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 20:32:16 +0000
+Message-ID: <320661.merged.1718742736@nixpkgs.nixlore.dev>
 In-Reply-To: <320661@nixpkgs.nixlore.dev>
 References: <320661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320661#pullrequestreview-2126439238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320661
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5852620f96e44af8fc48c86bf3efc87d462023ba.

@@ -1,17 +1,20 @@
-From: "blakesmith" <blakesmith@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gotosocial: 0.15.0 -> 0.16.0
-Date: Tue, 18 Jun 2024 11:07:00 +0000
-Message-ID: <320716.r2125203801@nixpkgs.nixlore.dev>
-In-Reply-To: <320716@nixpkgs.nixlore.dev>
-References: <320716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] raycast: 1.76.0 -> 1.76.1
+Date: Tue, 18 Jun 2024 11:09:05 +0000
+Message-ID: <320751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320716#pullrequestreview-2125203801
-X-GitHub-Login: blakesmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320751
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #320549.
 
-Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320751
+base-commit: 03938a7a09ba31f39eae5384dc14617950d4b2c8

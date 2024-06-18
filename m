@@ -1,17 +1,23 @@
-From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halo: 2.16.2 -> 2.16.3
-Date: Tue, 18 Jun 2024 14:54:16 +0000
-Message-ID: <320786.r2125760306@nixpkgs.nixlore.dev>
-In-Reply-To: <320786@nixpkgs.nixlore.dev>
-References: <320786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixf: 2.2.0 -> 2.2.1
+Date: Tue, 18 Jun 2024 14:56:36 +0000
+Message-ID: <320793.c2176314728@nixpkgs.nixlore.dev>
+In-Reply-To: <320793@nixpkgs.nixlore.dev>
+References: <320793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320786#pullrequestreview-2125760306
-X-GitHub-Login: wangxiaoerYah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320793#issuecomment-2176314728
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 320793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
+  5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev

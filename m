@@ -1,53 +1,60 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qdrant-web-ui: init at 0.1.28
-Date: Tue, 18 Jun 2024 12:56:43 +0000
-Message-ID: <320774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qdrant-web-ui: init at 0.1.28
+Date: Tue, 18 Jun 2024 12:56:44 +0000
+Message-ID: <320774.patch.2f88d77a06be@nixpkgs.nixlore.dev>
+In-Reply-To: <320774@nixpkgs.nixlore.dev>
+References: <320774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320774/commits/2f88d77a06be6e94b846cf9146cd28b1505ade49
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [qdrant-web-ui](https://github.com/qdrant/qdrant-web-ui), and wire it into the default module configuration.
-
-To test, add `services.qdrant.enable = true;` to NixOS config and go to http://localhost:6333/dashboard.
-
-cc maintainers/recent contributors: @dit7ya @happysalada @risicle
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qd/qdrant-web-ui/package.nix | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/qd/qdrant-web-ui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320774
-base-commit: 3e11034a8ec4638ec5250436262e93a732e245f9
+diff --git a/pkgs/by-name/qd/qdrant-web-ui/package.nix b/pkgs/by-name/qd/qdrant-web-ui/package.nix
+new file mode 100644
+index 000000000000..333d9eed042d
+--- /dev/null
++++ b/pkgs/by-name/qd/qdrant-web-ui/package.nix
+@@ -0,0 +1,35 @@
++{
++  buildNpmPackage,
++  fetchFromGitHub,
++  lib,
++}:
++buildNpmPackage rec {
++  pname = "qdrant-web-ui";
++  version = "0.1.28";
++
++  src = fetchFromGitHub {
++    owner = "qdrant";
++    repo = "qdrant-web-ui";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jbr1PdoYcBxT7EOksLOPYNGz+GG5HVG406S+GRyWeiE=";
++  };
++
++  npmDepsHash = "sha256-8sk2QyunSrKE5/kjSoo0whdVbY9IXCF+n7ZIjP4Mgq8=";
++
++  npmBuildScript = "build-qdrant";
++
++  installPhase = ''
++    runHook preInstall
++    cp -r dist $out
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Self-hosted web UI for Qdrant";
++    homepage = "https://github.com/qdrant/qdrant-web-ui";
++    changelog = "https://github.com/qdrant/qdrant-web-ui/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ xzfc ];
++    platforms = lib.platforms.all;
++  };
++}

@@ -1,15 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "urioTV" <urioTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] Revert "julia-mono: 0.054 -> 0.055"
-Date: Tue, 18 Jun 2024 12:14:45 +0000
-Message-ID: <320748.merged.1718712885@nixpkgs.nixlore.dev>
-In-Reply-To: <320748@nixpkgs.nixlore.dev>
-References: <320748@nixpkgs.nixlore.dev>
+Subject: Re: Mesa update broke Vulkan
+Date: Tue, 18 Jun 2024 12:16:31 +0000
+Message-ID: <320768.c2175959402@nixpkgs.nixlore.dev>
+In-Reply-To: <320768@nixpkgs.nixlore.dev>
+References: <320768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320748
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320768#issuecomment-2175959402
+X-GitHub-Login: urioTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 44dcfc335281a625e5d3966a5b500c1a35a3bae0.
+```nix
+hyprland = {
+      url = "git+https://github.com/hyprwm/Hyprland?submodules=1&rev=fe7b748eb668136dd0558b7c8279bfcd7ab4d759";
+    };
+```
+
+I'm using this as an input. That a 0.39.1 Hyprland version.

@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oauthenticator: 16.3.0 -> 16.3.1
+Subject: [PATCH 0/1] [Backport release-24.05] virt-manager: cherry-pick fix for weird cursor theme related crash
 Date: Tue, 18 Jun 2024 20:19:09 +0000
-Message-ID: <320872.patch.528b4f204bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <320872@nixpkgs.nixlore.dev>
-References: <320872@nixpkgs.nixlore.dev>
+Message-ID: <320873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320872/commits/528b4f204bd6ac4a49e006107d98a55d2e797f76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320873
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #320860.
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index b8caf2c9bcfe..1f4ff0ea627f 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "oauthenticator";
--  version = "16.3.0";
-+  version = "16.3.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QMddGJUfafXoBxMCjlx1lH45a4Bab3AP4j8Px7JxYaQ=";
-+    hash = "sha256-gFhhOCcmorkrLxrup9fICh5ueCrc64fxfuZXTQG1tMk=";
-   };
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320873
+base-commit: 3e63890c62a81c96a4ce3c48fdc55c16f75c385e

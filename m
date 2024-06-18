@@ -1,36 +1,19 @@
-From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_lighthouse_4.6.0_=E2=86=92_5.2.0?=
-Date: Tue, 18 Jun 2024 18:46:59 +0000
-Message-ID: <320853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: guard assertion messages against eval failures
+Date: Tue, 18 Jun 2024 18:47:41 +0000
+Message-ID: <320850.r2126246493@nixpkgs.nixlore.dev>
+In-Reply-To: <320850@nixpkgs.nixlore.dev>
+References: <320850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320853
-X-GitHub-Login: evilbulgarian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320850#pullrequestreview-2126246493
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: lighthouse
-- Latest released version: 5.2.0
+Approved.
 
-- Current version on the unstable channel: 4.6.0
-- Current version on the stable/release channel: 4.6.0
+LGTM
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@centromere @pmw
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320853
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

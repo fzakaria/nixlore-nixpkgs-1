@@ -1,42 +1,36 @@
-From: "emilylange" <git@emilylange.de>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] chromium: 125.0.6422.76 -> 125.0.6422.112
-Date: Tue, 18 Jun 2024 08:54:32 +0000
-Message-ID: <320724.patch.132a14f87e91@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] perlPackages.FinanceQuote: 1.61 -> 1.62
+Date: Tue, 18 Jun 2024 08:54:33 +0000
+Message-ID: <320724.patch.263568e2b279@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/132a14f87e9101cf4a58e61cb2331aaefe423811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/263568e2b279b860d3eb032ff7e11961280372a9
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_23.html
-
-This update includes 1 security fix. Google is aware that an exploit for
-CVE-2024-5274 exists in the wild.
-
-CVEs:
-CVE-2024-5274
-
-(cherry picked from commit fc37fd1ae241815479b438efa0e2369d40ad0405)
+(cherry picked from commit c0dfedf8b4ee475cee6f320f6f40c3e09b11e99d)
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
+ pkgs/top-level/perl-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 2c78950e3ff1..fe0e6ec6c41c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-04-10";
-       };
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 71feae947dfe..b74dc570508e 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10365,10 +10365,10 @@ with self; {
+ 
+   FinanceQuote = buildPerlPackage rec {
+     pname = "Finance-Quote";
+-    version = "1.61";
++    version = "1.62";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-${version}.tar.gz";
+-      hash = "sha256-Qw7p3yLcqjLrYwpNf7V6KFQvn+UHsmawo39nVLTzWgg=";
++      hash = "sha256-DTEzsL89d5WCxWaFDVd/K76OGsvRFJeDHNQ9jzFgZII=";
      };
--    hash = "sha256-m7WeRloS6tGH2AwhkNicpqThUQmS+9w2xFS2dbmu1vw=";
--    version = "125.0.6422.76";
-+    hash = "sha256-EA8TzemtndFb8qAp4XWNjwWmNRz/P4Keh3k1Cn9qLEU=";
-+    version = "125.0.6422.112";
-   };
-   ungoogled-chromium = {
-     deps = {
+     buildInputs = [ DateManip DateRange DateSimple DateTime DateTimeFormatISO8601 StringUtil TestKwalitee TestPerlCritic TestPod TestPodCoverage ];
+     propagatedBuildInputs = [ DateManip DateTimeFormatStrptime Encode HTMLTableExtract HTMLTokeParserSimple HTMLTree HTMLTreeBuilderXPath HTTPCookies HTTPCookieJar JSON IOCompress IOString LWPProtocolHttps Readonly StringUtil SpreadsheetXLSX TextTemplate TryTiny WebScraper XMLLibXML libwwwperl ];

@@ -1,32 +1,32 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.systems: Default `useLLVM` to true with OpenBSD too
-Date: Tue, 18 Jun 2024 18:05:09 +0000
-Message-ID: <320840.patch.bab20def476e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] release-cross.nix: test cross compilation to x86_64-openbsd
+Date: Tue, 18 Jun 2024 18:05:10 +0000
+Message-ID: <320840.patch.dc1bb1e78078@nixpkgs.nixlore.dev>
 In-Reply-To: <320840@nixpkgs.nixlore.dev>
 References: <320840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320840/commits/bab20def476ecc8d7bc46122affd1712fc0fcb35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320840/commits/dc1bb1e780787e2dfa11b954bb77397dd2eb5fff
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not just FreeBSD.
+It is less mature than the other two, but we are in the process of
+making it better, and caching helps.
 ---
- lib/systems/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/release-cross.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index d37ff720edce..0981122388bb 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -81,7 +81,7 @@ let
-         && final.parsed.kernel == platform.parsed.kernel;
-       isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-       # Derived meta-data
--      useLLVM = final.isFreeBSD;
-+      useLLVM = final.isFreeBSD || final.isOpenBSD;
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index d6896155c920..4b41dc5bdcd2 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -258,6 +258,7 @@ in
  
-       libc =
-         /**/ if final.isDarwin              then "libSystem"
+   x86_64-freebsd = mapTestOnCross systems.examples.x86_64-freebsd common;
+   x86_64-netbsd = mapTestOnCross systems.examples.x86_64-netbsd common;
++  x86_64-openbsd = mapTestOnCross systems.examples.x86_64-openbsd common;
+ 
+   # we test `embedded` instead of `linuxCommon` because very few packages
+   # successfully cross-compile to Redox so far

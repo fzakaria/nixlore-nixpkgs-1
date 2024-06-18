@@ -1,141 +1,49 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "Aman9das" <Aman9das@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] itch: format
-Date: Tue, 18 Jun 2024 19:32:29 +0000
-Message-ID: <320861.patch.1f767392ddab@nixpkgs.nixlore.dev>
-In-Reply-To: <320861@nixpkgs.nixlore.dev>
-References: <320861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logseq: unpin electron
+Date: Tue, 18 Jun 2024 19:33:36 +0000
+Message-ID: <320862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320861/commits/1f767392ddab790418104603b64a38ce855c9581
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320862
+X-GitHub-Login: Aman9das
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itch/package.nix | 80 ++++++++++++++++++--------------
- 1 file changed, 46 insertions(+), 34 deletions(-)
+Upstream depends on v28 as v27 is EOL now.
 
-diff --git a/pkgs/by-name/it/itch/package.nix b/pkgs/by-name/it/itch/package.nix
-index c1f3f2221bc6..4b156fe0b710 100644
---- a/pkgs/by-name/it/itch/package.nix
-+++ b/pkgs/by-name/it/itch/package.nix
-@@ -1,23 +1,17 @@
--{ lib
--, stdenvNoCC
--, fetchzip
--, fetchFromGitHub
--, electron
--, steam-run
--, makeWrapper
--, copyDesktopItems
--, makeDesktopItem
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  fetchFromGitHub,
-+  electron,
-+  steam-run,
-+  makeWrapper,
-+  copyDesktopItems,
-+  makeDesktopItem,
- }:
--stdenvNoCC.mkDerivation rec {
--  pname = "itch";
--  version = "26.1.9";
--
--  src = fetchzip {
--    url = "https://broth.itch.ovh/itch/linux-amd64/${version}/archive/default#.zip";
--    stripRoot = false;
--    hash = "sha256-4k6afBgOKGs7rzXAtIBpmuQeeT/Va8/0bZgNYjuJhgI=";
--  };
- 
-+let
-+  version = "26.1.9";
-   butler = fetchzip {
-     url = "https://broth.itch.zone/butler/linux-amd64/15.21.0/butler.zip";
-     stripRoot = false;
-@@ -30,16 +24,31 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-5MP6X33Jfu97o5R1n6Og64Bv4ZMxVM0A8lXeQug+bNA=";
-   };
- 
--  icons = let sparseCheckout = "/release/images/itch-icons"; in
-+  sparseCheckout = "/release/images/itch-icons";
-+  icons =
-     fetchFromGitHub {
--        owner = "itchio";
--        repo = "itch";
--        rev = "v${version}";
--        hash = "sha256-jugg+hdP0y0OkFhdQuEI9neWDuNf2p3+DQuwxe09Zck=";
--        sparseCheckout = [ sparseCheckout ];
--      } + sparseCheckout;
-+      owner = "itchio";
-+      repo = "itch";
-+      rev = "v${version}";
-+      hash = "sha256-jugg+hdP0y0OkFhdQuEI9neWDuNf2p3+DQuwxe09Zck=";
-+      sparseCheckout = [ sparseCheckout ];
-+    }
-+    + sparseCheckout;
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "itch";
-+  inherit version;
- 
--  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
-+  src = fetchzip {
-+    url = "https://broth.itch.ovh/itch/linux-amd64/${finalAttrs.version}/archive/default#.zip";
-+    stripRoot = false;
-+    hash = "sha256-4k6afBgOKGs7rzXAtIBpmuQeeT/Va8/0bZgNYjuJhgI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+  ];
- 
-   desktopItems = [
-     (makeDesktopItem {
-@@ -48,7 +57,10 @@ stdenvNoCC.mkDerivation rec {
-       tryExec = "itch";
-       icon = "itch";
-       desktopName = "itch";
--      mimeTypes = [ "x-scheme-handler/itchio" "x-scheme-handler/itch" ];
-+      mimeTypes = [
-+        "x-scheme-handler/itchio"
-+        "x-scheme-handler/itch"
-+      ];
-       comment = "Install and play itch.io games easily";
-       categories = [ "Game" ];
-     })
-@@ -64,9 +76,9 @@ stdenvNoCC.mkDerivation rec {
-     install -Dm644 LICENSE -t "$out/share/licenses/$pkgname/"
-     install -Dm644 LICENSES.chromium.html -t "$out/share/licenses/$pkgname/"
- 
--    for icon in $icons/icon*.png
-+    for icon in ${icons}/icon*.png
-     do
--      iconsize="''${icon#$icons/icon}"
-+      iconsize="''${icon#${icons}/icon}"
-       iconsize="''${iconsize%.png}"
-       icondir="$out/share/icons/hicolor/''${iconsize}x''${iconsize}/apps/"
-       install -Dm644 "$icon" "$icondir/itch.png"
-@@ -83,13 +95,13 @@ stdenvNoCC.mkDerivation rec {
-       --prefix PATH : ${butler}:${itch-setup}
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Best way to play itch.io games";
-     homepage = "https://github.com/itchio/itch";
--    license = licenses.mit;
--    platforms = platforms.linux;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
--    maintainers = with maintainers; [ pasqui23 ];
-+    maintainers = with lib.maintainers; [ pasqui23 ];
-     mainProgram = "itch";
-   };
--}
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320862
+base-commit: 4c87dbdc46f0c4cdeb4bde53f1a3f154936391ab

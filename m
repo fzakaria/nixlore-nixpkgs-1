@@ -1,40 +1,36 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] tailscale: 1.66.3 -> 1.66.4
-Date: Tue, 18 Jun 2024 08:54:14 +0000
-Message-ID: <320724.patch.4f92ab9c2e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] gst_all_1.gst-devtools: 1.22.8 -> 1.22.12
+Date: Tue, 18 Jun 2024 08:54:15 +0000
+Message-ID: <320724.patch.8a808475166e@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/4f92ab9c2e4aeba193c2a157a6a222648a7215b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/8a808475166ef6676f5c0066d4e49d691ec46168
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tailscale/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/devtools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 68575b638b65..6ae04e12a798 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -12,7 +12,7 @@
- }:
+diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
+index 6ce4723b5a32..7c3bcfed28e4 100644
+--- a/pkgs/development/libraries/gstreamer/devtools/default.nix
++++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
+@@ -17,11 +17,11 @@
  
- let
--  version = "1.66.3";
-+  version = "1.66.4";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -22,7 +22,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-dFyXOoN4YZfN3G1XfHK1/8M1ROwW9Q9eCl/NjTdfD4Q=";
-+    hash = "sha256-ETBca3qKO2iS30teIF5sr/oyJdRSKFqLFVO3+mmm7bo=";
+ stdenv.mkDerivation rec {
+   pname = "gst-devtools";
+-  version = "1.22.8";
++  version = "1.22.12";
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-zWNAVvyxbQNbPfWVPsha6L1Wxo8pkgtyDvkgynHqdqc=";
++    hash = "sha256-AV/2J4natCPtr+l5sBnH3kyEmit+dJErILdKcOW2j3I=";
    };
-   vendorHash = "sha256-Hd77xy8stw0Y6sfk3/ItqRIbM/349M/4uf0iNy1xJGw=";
  
+   outputs = [

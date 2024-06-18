@@ -1,27 +1,37 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.network: add ipv6 parser
-Date: Tue, 18 Jun 2024 19:56:12 +0000
-Message-ID: <318712.rc1644975645@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 20:00:32 +0000
+Message-ID: <318712.rc1644981937@nixpkgs.nixlore.dev>
 In-Reply-To: <318712.patch.d559eed93af1@nixpkgs.nixlore.dev>
 References: <318712@nixpkgs.nixlore.dev> <318712.patch.d559eed93af1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712#discussion_r1644975645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712#discussion_r1644981937
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/network.sh b/lib/tests/network.sh
-> @@ -0,0 +1,84 @@
+> diff --git a/lib/network/default.nix b/lib/network/default.nix
+> @@ -0,0 +1,107 @@
 > [...]
-> +expectSuccess 'ipv6.fromString "::1"'                                     '[0,0,0,0,0,0,0,1]'
-> +expectSuccess 'ipv6.fromString "::ffff"'                                  '[0,0,0,0,0,0,0,65535]'
-> +expectSuccess 'ipv6.fromString "::000f"'                                  '[0,0,0,0,0,0,0,15]'
-> +expectSuccess 'ipv6.fromString "::1:1:1:1:1:1:1"'                         '[0,1,1,1,1,1,1,1]'
-> +expectSuccess 'ipv6.fromString "1::"'                                     '[1,0,0,0,0,0,0,0]'
-> +expectSuccess 'ipv6.fromString "1:1:1:1:1:1:1::"'                         '[1,1,1,1,1,1,1,0]'
-> +expectSuccess 'ipv6.fromString "1:1:1:1::1:1:1"'                          '[1,1,1,1,0,1,1,1]'
-> +expectSuccess 'ipv6.fromString "1::1"'                                    '[1,0,0,0,0,0,0,1]'
+> +      Normalize an IPv6 address by removing the "::" compressions and padding
+> +      them with the necessary number of zeros to create the correct address. Converts
+> +      an address from the string to the list of strings which then can be parsed using
+> +      `_parseNormalized`. Throws an error when the address is malformed.
+> +
+> +      # Type: String -> [ String ]
+> +    */
+> +    _normalizeIpv6 =
 
-A bit nitpicky maybe, but we should adhere to RFCs and use internet resources reserved for documentation, see [RFC3849](https://datatracker.ietf.org/doc/html/rfc3849).
+```suggestion
+    _normalizeIp =
+```
+This is already defined in the ipv6 scope, so I think it's preferable to have:
+```nix
+lib.network.ipv6._normalizeIp
+```
+over
+```nix
+lib.network.ipv6._normalizeIpv6
+```

@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20240508170917 -> 20240614093027
-Date: Tue, 18 Jun 2024 04:04:27 +0000
-Message-ID: <320682.patch.d61c4d7e7a79@nixpkgs.nixlore.dev>
-In-Reply-To: <320682@nixpkgs.nixlore.dev>
-References: <320682@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_ocamlPackages.apron:_d?= =?utf-8?q?on=E2=80=99t_strip_libraries_on_darwin?=
+Date: Tue, 18 Jun 2024 04:20:50 +0000
+Message-ID: <320678.c2174959584@nixpkgs.nixlore.dev>
+In-Reply-To: <320678@nixpkgs.nixlore.dev>
+References: <320678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320682/commits/d61c4d7e7a7945022e1a8399ae7f4f75c3154f27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320678#issuecomment-2174959584
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index 8e18822299fd..d603364335f5 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20240508170917";
-+    version = "20240614093027";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-fxiKd4bnEqUsqiBkU6EiMe8dd1uaopqU52CgclDFiuI=";
-+      hash = "sha256-IWBih6SyS9rpf6qiQmQSXKsiQeVoBMO9PfB0ZT1FV9c=";
-     };
-     vendorHash = "sha256-NLh14rXRci4hgDkBJVJDIDvobndB7KYRKAX7UjyqSsg=";
-     meta = with lib; {
+@GrahamcOfBorg build framac jasmin-compiler

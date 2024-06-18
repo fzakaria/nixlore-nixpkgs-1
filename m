@@ -1,38 +1,42 @@
 From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flyctl: do not run tests with the flags used by the build
-Date: Tue, 18 Jun 2024 07:16:48 +0000
-Message-ID: <320705.patch.3022e36db0d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flyctl: 0.2.69 -> 0.2.71
+Date: Tue, 18 Jun 2024 07:16:49 +0000
+Message-ID: <320705.patch.fc0b2f8051b7@nixpkgs.nixlore.dev>
 In-Reply-To: <320705@nixpkgs.nixlore.dev>
 References: <320705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320705/commits/3022e36db0d0a5c0e1e1debdda2ce1336473f1c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320705/commits/fc0b2f8051b7c9ba161f2a003ce7ee39f8e8c969
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/flyctl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index de2b1ab03e8c..80af59855ce7 100644
+index 80af59855ce7..f328190773ae 100644
 --- a/pkgs/development/web/flyctl/default.nix
 +++ b/pkgs/development/web/flyctl/default.nix
-@@ -35,12 +35,14 @@ buildGoModule rec {
-   '';
+@@ -2,16 +2,16 @@
  
-   # We override checkPhase to be able to test ./... while using subPackages
-+  # Temporary fix for https://github.com/superfly/flyctl/issues/3642. We
-+  # should go back to buildGoDir instead of go test once that is resolved.
-   checkPhase = ''
-     runHook preCheck
-     # We do not set trimpath for tests, in case they reference test assets
-     export GOFLAGS=''${GOFLAGS//-trimpath/}
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.2.69";
++  version = "0.2.71";
  
--    buildGoDir test ./...
-+    go test ./...
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-6SPJt+az+C0amCnRScp85JqUfnWswHdS1OtOMa40Haw=";
++    hash = "sha256-d2qoTRWuUh7Kn0uqT3fIlB8BbFJmyVEIlfInS3m+etc=";
+   };
  
-     runHook postCheck
-   '';
+-  vendorHash = "sha256-O5lUw0XzQUoy3mAmSpeW6WfBgg0FLxXkk7hCUAS2+o8=";
++  vendorHash = "sha256-iRZrjkWQxuUW/YM5TygFt+g8suM5iLGsWsCt4QQOX3M=";
+ 
+   subPackages = [ "." ];
+ 

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.11.1 -> 2.12.0
-Date: Tue, 18 Jun 2024 20:26:43 +0000
-Message-ID: <320587.merged.1718742403@nixpkgs.nixlore.dev>
-In-Reply-To: <320587@nixpkgs.nixlore.dev>
-References: <320587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.4 -> 5.1.5
+Date: Tue, 18 Jun 2024 20:27:50 +0000
+Message-ID: <320695.r2126432399@nixpkgs.nixlore.dev>
+In-Reply-To: <320695@nixpkgs.nixlore.dev>
+References: <320695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320695#pullrequestreview-2126432399
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43508301175a1257b463d8aa1d64a498f7f86fd0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

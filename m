@@ -1,67 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Jerry" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] nextcloud-notify_push: 0.6.10 -> 0.6.11
-Date: Tue, 18 Jun 2024 08:55:25 +0000
-Message-ID: <320724.patch.9239c59c28d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] linuxKernel.kernels.linux_zen: 6.9.1-zen1 -> 6.9.2-zen1
+Date: Tue, 18 Jun 2024 08:55:26 +0000
+Message-ID: <320724.patch.95999740e16e@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/9239c59c28d1266c8207a4275a9bf48007338d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/95999740e16e6176ba4e9f44304062eb415e93a0
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nextcloud/notify_push/compare/v0.6.10...v0.6.11
-
-Changelog: https://github.com/nextcloud/notify_push/releases/tag/v0.6.11
-(cherry picked from commit dd7a48b54fc63a165cde8300f232f375f50431dc)
+(cherry picked from commit 7359e7f57c4b2a463ff3e678a4b25a8835d98250)
 ---
- pkgs/servers/nextcloud/notify_push.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index 4024c76a316f..00db852c89fe 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "notify_push";
--  version = "0.6.10";
-+  version = "0.6.11";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Kk9l9jowerxh5nsKQ5TOaijSJbs0DgJKaRl9tlAttzI=";
-+    hash = "sha256-241p+9gLyEe2Mkc0GQ/Z0BjbxV5OZfbDC6kqfq7ATaE=";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 900e4dcc48a5..af27b0c9d65f 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.9.1"; #zen
++    version = "6.9.2"; #zen
+     suffix = "zen1"; #zen
+-    sha256 = "1a6jqi474kf3353nx927wj5yqx6pcr3nz9qzrpb1vlrq9mwr7jls"; #zen
++    sha256 = "1fsmpryk7an6xqppvilcf3bmxs41mqpc3v4f4c81jgrikg21gxbb"; #zen
+     isLqx = false;
    };
- 
--  cargoHash = "sha256-wtmYWQOYy8JmbSxgrXkFtDe6KmJJIMVpcELQj06II4k=";
-+  cargoHash = "sha256-fGbRmrOEbs9nGZhcu1w7qOIwYMaTohaUFb7dilPuTHc=";
- 
-   passthru = rec {
-     test_client = rustPlatform.buildRustPackage {
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
- 
-       buildAndTestSubdir = "test_client";
- 
--      cargoHash = "sha256-sPUlke8KI6sX2HneeoZh8RMG7aydC43c37V179ipukU=";
-+      cargoHash = "sha256-RJnNwSDwIA0M+BufBKT9a/pyHwpcpJFR//j0fE4U3gE=";
- 
-       meta = meta // {
-         mainProgram = "test_client";
-@@ -32,9 +32,9 @@ rustPlatform.buildRustPackage rec {
-     };
-     tests = {
-       inherit (nixosTests.nextcloud)
--        with-postgresql-and-redis26
-         with-postgresql-and-redis27
--        with-postgresql-and-redis28;
-+        with-postgresql-and-redis28
-+        with-postgresql-and-redis29;
-       inherit test_client;
-     };
-   };
+   # ./update-zen.py lqx

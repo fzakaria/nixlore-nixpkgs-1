@@ -1,85 +1,53 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: convert makeWrapperArgs to an array
-Date: Tue, 18 Jun 2024 19:11:54 +0000
-Message-ID: <320851.c2176784222@nixpkgs.nixlore.dev>
-In-Reply-To: <320851@nixpkgs.nixlore.dev>
-References: <320851@nixpkgs.nixlore.dev>
+Subject: virt-manager cannot create new domains
+Date: Tue, 18 Jun 2024 19:13:28 +0000
+Message-ID: <320855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320851#issuecomment-2176784222
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320855
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320851` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package marked as broken and skipped:
+Trying to create a new domain in libvirt results in an error.
 
-- naps2
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. create a new domain in virt-manager
+2. ...
+3. ...
 
-  63 packages built:
+### Expected behavior
+Domain would be created successfully
 
-- ArchiSteamFarm
-- am2rlauncher
-- audiobookshelf
-- avalonia-ilspy
-- beatsabermodmanager
-- bicep
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- depotdownloader
-- dotnet-outdated
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- git-credential-manager
-- github-runner
-- gitversion
-- ilspycmd
-- jackett
-- jellyfin
-- kavita
-- knossosnet
-- libation
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- omnisharp-roslyn
-- opentabletdriver
-- openutau
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pupdate
-- retrospy
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- technitium-dns-server
-- tone
-- torrentstream
+### Screenshots
+![screenshot](https://github.com/NixOS/nixpkgs/assets/6035884/95ef4851-4229-4afb-9783-9ca9fbd9270c)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.4, NixOS, 24.11 (Vicuna), 24.11.20240618.31e107d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ii8qrm406k8mlzxqxirphwjwbv7ixx4b-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320855

@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.77.1 -> 0.77.2
-Date: Tue, 18 Jun 2024 13:05:34 +0000
-Message-ID: <320743.merged.1718715934@nixpkgs.nixlore.dev>
-In-Reply-To: <320743@nixpkgs.nixlore.dev>
-References: <320743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyctl: 0.2.69 -> 0.2.71
+Date: Tue, 18 Jun 2024 13:05:37 +0000
+Message-ID: <320705.c2176056857@nixpkgs.nixlore.dev>
+In-Reply-To: <320705@nixpkgs.nixlore.dev>
+References: <320705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320743
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320705#issuecomment-2176056857
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce10c76c491a4bffce0247ea6c33345ab1e6c72.
+Thanks @RaghavSood 😃

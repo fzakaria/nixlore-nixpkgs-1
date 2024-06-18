@@ -1,31 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs eval time is increasing too fast
-Date: Tue, 18 Jun 2024 06:20:18 +0000
-Message-ID: <320528.c2175152121@nixpkgs.nixlore.dev>
-In-Reply-To: <320528@nixpkgs.nixlore.dev>
-References: <320528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Tue, 18 Jun 2024 06:25:41 +0000
+Message-ID: <320463.rc1643889185@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.r2124552611@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.r2124552611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2175152121
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1643889185
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did the number of derivations that we build also grow linear over this time frame?
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  fetchYarnDeps,
+> +  fixup-yarn-lock,
+> +  fetchFromGitHub,
+> +  yarn,
+> +  fish,
+> +  nodejs,
+> +}: let
+> +  version = "1.0.6";
 
-Packages increase ~8k per release.
-
-> We also not just added new packages but also increased derivation count on existing ones i.e. importing Cargo.lock in buildRustPackage.
-
-Also packages 'by-name' is dynamic.
-
-~~I wonder the possibility of having~~ an [eval multi-core](https://determinate.systems/posts/parallel-nix-eval/).
-
-Or some other hack, 'by-name' could be generated and static, also optimized/cached. Would that help? Needs to be confirmed.
-
-Lockfiles and it's bundled dependencies in nixpkgs being bad, yes.
-
-It's hard to point to a single problem here.
-
-This is only getting worse unless we do something. Question is what?
+There's no tag `1.0.6`.

@@ -1,51 +1,60 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "Kartik Gokte" <ksgokte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grafanaPlugins.grafana-oncall-app: 1.5.1 -> 1.7.1
-Date: Tue, 18 Jun 2024 14:09:09 +0000
-Message-ID: <320795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafanaPlugins: added versionPrefix argument
+Date: Tue, 18 Jun 2024 14:09:10 +0000
+Message-ID: <320795.patch.d1b53c4f6fe1@nixpkgs.nixlore.dev>
+In-Reply-To: <320795@nixpkgs.nixlore.dev>
+References: <320795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320795/commits/d1b53c4f6fe1e7b7d6581715ece7082f20c87457
 X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Minor changes to the grafanaPlugins schema, to accommodate versioning schemas with prefixes:
-    - Starting with v1.6.2, the plugin `grafana-oncall-app` changed the versioning schema in the upstream grafana plugin repository, adding a prefix "v" to every version. This creates a minor stylistic break in the current `grafanaPlugins` module, since it expects a version with just numbers and decimal points. By adding the versionPrefix arg, we preserve compatibility with other modules, while keeping with nixpkgs conventions.
-- Updated `grafana-oncall-app` to version 1.7.1.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Starting with v1.6.2, the plugin `grafana-oncall-app` changed the versioning schema in the upstream grafana plugin repository, adding a prefix "v" to every version. This creates a minor stylistic break in the current `grafanaPlugins` module, since it expects a version with just numbers and decimal points. By adding the versionPrefix arg, we preserve compatibility with other modules, while keeping with nixpkgs conventions.
 ---
+ .../monitoring/grafana/plugins/grafana-plugin.nix  | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320795
-base-commit: 88af533d8ae8d1e7e4648decf7817ebff91abf56
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix
+index 57af5d265452..2351df623a56 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix
+@@ -1,14 +1,14 @@
+ { stdenvNoCC, fetchurl, unzip, lib }:
+ 
+-{ pname, version, zipHash, meta ? {}, passthru ? {}, ... }@args:
++{ pname, versionPrefix ? "", version, zipHash, meta ? {}, passthru ? {}, ... }@args:
+ let plat = stdenvNoCC.hostPlatform.system; in stdenvNoCC.mkDerivation ({
+-  inherit pname version;
++  inherit pname versionPrefix version;
+ 
+   src = if lib.isAttrs zipHash then
+     fetchurl {
+-      name = "${pname}-${version}-${plat}.zip";
++      name = "${pname}-${versionPrefix}${version}-${plat}.zip";
+       hash = zipHash.${plat} or (throw "Unsupported system: ${plat}");
+-      url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download" + {
++      url = "https://grafana.com/api/plugins/${pname}/versions/${versionPrefix}${version}/download" + {
+         x86_64-linux = "?os=linux&arch=amd64";
+         aarch64-linux = "?os=linux&arch=arm64";
+         x86_64-darwin = "?os=darwin&arch=amd64";
+@@ -17,9 +17,9 @@ let plat = stdenvNoCC.hostPlatform.system; in stdenvNoCC.mkDerivation ({
+     }
+   else
+     fetchurl {
+-      name = "${pname}-${version}.zip";
++      name = "${pname}-${versionPrefix}${version}.zip";
+       hash = zipHash;
+-      url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download";
++      url = "https://grafana.com/api/plugins/${pname}/versions/${versionPrefix}${version}/download";
+     }
+   ;
+ 
+@@ -38,4 +38,4 @@ let plat = stdenvNoCC.hostPlatform.system; in stdenvNoCC.mkDerivation ({
+   meta = {
+     homepage = "https://grafana.com/grafana/plugins/${pname}";
+   } // meta;
+-} // (builtins.removeAttrs args [ "zipHash" "pname" "version" "sha256" "meta" ]))
++} // (builtins.removeAttrs args [ "zipHash" "pname" "versionPrefix" "version" "sha256" "meta" ]))

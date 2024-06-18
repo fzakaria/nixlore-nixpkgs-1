@@ -1,17 +1,16 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.15.3 -> 3.16.0
-Date: Tue, 18 Jun 2024 05:54:12 +0000
-Message-ID: <320545.r2124531674@nixpkgs.nixlore.dev>
-In-Reply-To: <320545@nixpkgs.nixlore.dev>
-References: <320545@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs eval time is increasing too fast
+Date: Tue, 18 Jun 2024 06:02:46 +0000
+Message-ID: <320528.c2175087036@nixpkgs.nixlore.dev>
+In-Reply-To: <320528@nixpkgs.nixlore.dev>
+References: <320528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320545#pullrequestreview-2124531674
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2175087036
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
+Did the number of derivations that we build also grow linear over this time frame?
+We also not just added new packages but also increased derivation count on existing ones i.e. importing Cargo.lock in buildRustPackage. I also heard that the use of `finalAttrs` can increase eval time, which is inline with other experiences / benchmarks that I made, fixed points computation like the modules and overlays are slow and we should avoid them when possible.

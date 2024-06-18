@@ -1,22 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.qcodes: 0.44.1 -> 0.45.0
-Date: Tue, 18 Jun 2024 13:12:31 +0000
-Message-ID: <320532.rc1644444247@nixpkgs.nixlore.dev>
-In-Reply-To: <320532.rc1644410479@nixpkgs.nixlore.dev>
-References: <320532@nixpkgs.nixlore.dev> <320532.rc1644410479@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs eval time is increasing too fast
+Date: Tue, 18 Jun 2024 13:58:51 +0000
+Message-ID: <320528.c2176177210@nixpkgs.nixlore.dev>
+In-Reply-To: <320528@nixpkgs.nixlore.dev>
+References: <320528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320532#discussion_r1644444247
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2176177210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-> @@ -97,6 +109,34 @@ buildPythonPackage rec {
->      xarray
->    ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
->  
-> +  passthru.optional-dependencies = {
+> * [ ]  More emphasize on performance when reviewing changes. I believe ofborg reports some performance metrics?
+> *
 
-Oh right ! Removed.
+From what I've got told, those are usually a bit wonky unless and only round about.

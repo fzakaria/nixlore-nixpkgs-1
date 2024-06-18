@@ -1,15 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.qcodes: 0.44.1 -> 0.45.0
-Date: Tue, 18 Jun 2024 15:46:09 +0000
-Message-ID: <320532.merged.1718725569@nixpkgs.nixlore.dev>
-In-Reply-To: <320532@nixpkgs.nixlore.dev>
-References: <320532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.color-operations: 0.1.3 -> 0.1.4
+Date: Tue, 18 Jun 2024 15:46:59 +0000
+Message-ID: <320527.r2125889928@nixpkgs.nixlore.dev>
+In-Reply-To: <320527@nixpkgs.nixlore.dev>
+References: <320527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320527#pullrequestreview-2125889928
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ec440147f2896436ba56c2d06b3514167743506.
+Approved.
+
+Thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

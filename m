@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: actually run go tests
-Date: Tue, 18 Jun 2024 23:33:13 +0000
-Message-ID: <320085.r2126727888@nixpkgs.nixlore.dev>
-In-Reply-To: <320085@nixpkgs.nixlore.dev>
-References: <320085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qq: 3.2.9_240606 -> 3.2.9_240617
+Date: Tue, 18 Jun 2024 23:33:52 +0000
+Message-ID: <320552.c2177252576@nixpkgs.nixlore.dev>
+In-Reply-To: <320552@nixpkgs.nixlore.dev>
+References: <320552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085#pullrequestreview-2126727888
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320552#issuecomment-2177252576
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+backport to 24.05 please

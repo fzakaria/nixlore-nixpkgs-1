@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-synapse-unwrapped: 1.108.0 -> 1.109.0
-Date: Tue, 18 Jun 2024 20:20:55 +0000
-Message-ID: <320844.r2126418047@nixpkgs.nixlore.dev>
-In-Reply-To: <320844@nixpkgs.nixlore.dev>
-References: <320844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.weconnect: 0.60.2 -> 0.60.3
+Date: Tue, 18 Jun 2024 20:23:51 +0000
+Message-ID: <320636.r2126423985@nixpkgs.nixlore.dev>
+In-Reply-To: <320636@nixpkgs.nixlore.dev>
+References: <320636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320844#pullrequestreview-2126418047
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320636#pullrequestreview-2126423985
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

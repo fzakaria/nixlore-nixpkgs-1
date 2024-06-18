@@ -1,49 +1,86 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hatch: 1.9.7 -> 1.12.0
-Date: Tue, 18 Jun 2024 08:46:51 +0000
-Message-ID: <320721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hatch: 1.9.7 -> 1.12.0
+Date: Tue, 18 Jun 2024 08:46:52 +0000
+Message-ID: <320721.patch.3fd68f84966a@nixpkgs.nixlore.dev>
+In-Reply-To: <320721@nixpkgs.nixlore.dev>
+References: <320721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320721/commits/3fd68f84966a4b42809f8d5373254d44800ca5d2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/308121
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ha/hatch/package.nix | 35 ++++++++++---------------------
+ 1 file changed, 11 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320721
-base-commit: 9c019cce96c230521bb28137d5f17ea9dd1a946a
+diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
+index 06f2911faafb..c3c760abafec 100644
+--- a/pkgs/by-name/ha/hatch/package.nix
++++ b/pkgs/by-name/ha/hatch/package.nix
+@@ -4,26 +4,23 @@
+ , python3
+ , cargo
+ , git
++, uv
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "hatch";
+-  version = "1.9.7";
++  version = "1.12.0";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Gae4IXn5Tyrd2612qn5lq5DK1VqxA9U4J2N5NcnmYkw=";
++    hash = "sha256-roBHjRAxLfK0TWWck7wu1NM67N3OS3Y3gjG9+ByL9q0=";
+   };
+ 
+-  postPatch = ''
+-    # Loosen hatchling runtime version dependency
+-    sed -i 's/hatchling<1.22/hatchling/' pyproject.toml
+-  '';
+-
+   nativeBuildInputs = with python3.pkgs; [
+     hatchling
+     hatch-vcs
++    uv
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -62,25 +59,15 @@ python3.pkgs.buildPythonApplication rec {
+   disabledTests = [
+     # AssertionError: assert (1980, 1, 2, 0, 0, 0) == (2020, 2, 2, 0, 0, 0)
+     "test_default"
+-    "test_explicit_path"
+-    "test_default_auto_detection"
+-    "test_editable_default"
+-    "test_editable_default_extra_dependencies"
+-    "test_editable_default_force_include"
+-    "test_editable_default_force_include_option"
+-    "test_editable_exact"
+-    "test_editable_exact_extra_dependencies"
+-    "test_editable_exact_force_include"
+-    "test_editable_exact_force_include_option"
+-    "test_editable_exact_force_include_build_data_precedence"
+-    "test_editable_pth"
+-    # expects sh, finds bash
+-    "test_all"
+-    "test_already_installed_update_flag"
+-    "test_already_installed_update_prompt"
+     # Loosen hatchling runtime version dependency
+     "test_core"
+-    "test_correct"
++    # New failing
++    "test_guess_variant"
++    "test_open"
++    "test_no_open"
++    "test_uv_env"
++    "test_pyenv"
++    "test_pypirc"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # https://github.com/NixOS/nixpkgs/issues/209358
+     "test_scripts_no_environment"

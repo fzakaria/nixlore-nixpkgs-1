@@ -1,19 +1,17 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raycast: 1.76.0 -> 1.76.1
-Date: Tue, 18 Jun 2024 10:10:32 +0000
-Message-ID: <320549.c2175722944@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 10:10:40 +0000
+Message-ID: <320549.r2125093697@nixpkgs.nixlore.dev>
 In-Reply-To: <320549@nixpkgs.nixlore.dev>
 References: <320549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320549#issuecomment-2175722944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320549#pullrequestreview-2125093697
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320549` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- raycast
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

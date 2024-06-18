@@ -1,37 +1,15 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] bzip2: update patch URL
-Date: Tue, 18 Jun 2024 08:54:41 +0000
-Message-ID: <320724.patch.4a74faf4e3ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] Merge release-23.11 into staging-next-23.11
+Date: Tue, 18 Jun 2024 08:54:42 +0000
+Message-ID: <320724.patch.c0e8cd76f011@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/4a74faf4e3ec0e554cf0f546916002e60a76b6f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/c0e8cd76f0111a94bb97800c1d11fb4a3418170a
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason ftp.suse.com refuses connections via IPv6 on HTTPS,
-which breaks download from IPv6-only network. This commit changes
-protocol to FTP, which works fine via IPv6 and which is consistent with
-other mention of this domain in nixpkgs.
-
-(cherry picked from commit ab3f8547cbddc167abe1be7092d3a531d7e9f28c)
----
- pkgs/tools/compression/bzip2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index bfab2dbb9467..0268b60afc52 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -25,7 +25,7 @@ in {
- 
-   patches = [
-     (fetchurl {
--      url = "https://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6.2-autoconfiscated.patch";
-+      url = "ftp://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6.2-autoconfiscated.patch";
-       sha256 = "sha256-QMufl6ffJVVVVZespvkCbFpB6++R1lnq1687jEsUjr0=";
-     })
-   ];
+[nixlore: commit c0e8cd76f0111a94bb97800c1d11fb4a3418170a is a merge and has no patch of its own.]

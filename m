@@ -1,34 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] linux_4_19: 4.19.314 -> 4.19.315
-Date: Tue, 18 Jun 2024 08:55:01 +0000
-Message-ID: <320724.patch.5a92646fb824@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] linux-rt_6_1: 6.1.90-rt30 -> 6.1.91-rt31
+Date: Tue, 18 Jun 2024 08:55:02 +0000
+Message-ID: <320724.patch.2b54b30e32a0@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/5a92646fb8242710ddec06ad034ee9aee233095d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/2b54b30e32a0aee7b22e9d56a433e9f3031b451a
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 840294e13e89a9da091e4826d86f5d2d1a258378)
+(cherry picked from commit 6a79d7444503d72d3383361421c5c8a485b7ad0e)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 7761c2dd3380..26c1dbda270c 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:0l8zq3k07hdprfpvw69ykkf2pdg8wiv28xz733yxsjcfb0l5n7vy"
-     },
-     "4.19": {
--        "version": "4.19.314",
--        "hash": "sha256:0nvrpg5aj2q4h2drmczprqaprcc2zhcrijfri77b830ms8rg4y2a"
-+        "version": "4.19.315",
-+        "hash": "sha256:1j1j8awy0237jp2r211qpa305c10y7rlcbkxkzdvzbgyhwy4spkc"
-     },
-     "6.6": {
-         "version": "6.6.32",
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+index ac0f7d6d9d88..5c185e9a2d72 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
+ 
+ let
+-  version = "6.1.90-rt30"; # updated by ./update-rt.sh
++  version = "6.1.91-rt31"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -18,14 +18,14 @@ in buildLinux (args // {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
+-    sha256 = "07cfg0chssvpc4mqls3aln6s4lqjp6k4x2n63wndmkjgfqpdg8w3";
++    sha256 = "1v2d5syxwwqlhvjzxk003qz9sr18r0n8dgg976vbi492r9iww2l8";
+   };
+ 
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "0sgwxdy4bzjqr74nrmsyw1f2lcqpapxmkj5yywf7jkqa20jkdvgr";
++      sha256 = "1p8i0rv4vzm1h50g08mm7a5zbxyaibqs2894nwvalhb4dfj1vas7";
+     };
+   }; in [ rt-patch ] ++ kernelPatches;
+ 

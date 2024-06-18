@@ -1,17 +1,27 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsview: 1.3.1 -> 1.3.2
-Date: Tue, 18 Jun 2024 11:14:04 +0000
-Message-ID: <319641.r2125217047@nixpkgs.nixlore.dev>
-In-Reply-To: <319641@nixpkgs.nixlore.dev>
-References: <319641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
+Date: Tue, 18 Jun 2024 11:39:53 +0000
+Message-ID: <319818.rc1644322450@nixpkgs.nixlore.dev>
+In-Reply-To: <319818.patch.f7d0c482a2e2@nixpkgs.nixlore.dev>
+References: <319818@nixpkgs.nixlore.dev> <319818.patch.f7d0c482a2e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319641#pullrequestreview-2125217047
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#discussion_r1644322450
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  npmDepsHash = "sha256-VQXljlIHAE2o10cXQlsyhTvBSp3/ycQOJydQGNMiWuk=";
+> +
+> +  dontNpmBuild = true;
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/{bash-completion/completions,zsh/site-functions}
+> +    $out/bin/clever --bash-autocomplete-script $out/bin/clever > $out/share/bash-completion/completions/clever
 
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+We'd better use `installShellCompletion`, `mkdir` is also not needed.

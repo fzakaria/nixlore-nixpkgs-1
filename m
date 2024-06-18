@@ -1,23 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.dsview dsview-1.3.1 ModuleNotFoundError
-Date: Tue, 18 Jun 2024 11:13:10 +0000
-Message-ID: <319411.c2175844330@nixpkgs.nixlore.dev>
-In-Reply-To: <319411@nixpkgs.nixlore.dev>
-References: <319411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] segger-jlink: 796b -> 796k, segger-jlink-headless: init, plus misc changes
+Date: Tue, 18 Jun 2024 11:30:31 +0000
+Message-ID: <319342.c2175873558@nixpkgs.nixlore.dev>
+In-Reply-To: <319342@nixpkgs.nixlore.dev>
+References: <319342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319411#issuecomment-2175844330
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319342#issuecomment-2175873558
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I checked this on my box, and I don't seem to be able to reproduce this issue, decoders seem to work for me when trying the demo device.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.12, NixOS, 24.05 (Uakari), 24.05.20240611.47b604b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
-```
+Does `nrfconnect` work with the new `segger-jlink-headless` as a dependency? Then I suggest to use that, see https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/nr/nrfconnect/package.nix#L23 . After this PR is tested and merged, I will also update #214195 .

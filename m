@@ -1,49 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linux-rt_6_6: 6.6.30-rt30 -> 6.6.31-rt31
-Date: Tue, 18 Jun 2024 08:55:03 +0000
-Message-ID: <320724.patch.d2fae7df1569@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] linux_latest-libre: 19546 -> 19569
+Date: Tue, 18 Jun 2024 08:55:04 +0000
+Message-ID: <320724.patch.be5bdd015dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/d2fae7df1569c441d55e9bb777f5e707eedcbbd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/be5bdd015dc75d68a9bb7880adee89f475be79a0
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21493325b135d82bf8c111487e50013d31027248)
+(cherry picked from commit fd29fa20c22083c42efb2c7a70ff5ea1e1f5c144)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index 5a2e8959090f..fa3fe59c134b 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "6.6.30-rt30"; # updated by ./update-rt.sh
-+  version = "6.6.31-rt31"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "1ilwmgpgvddwkd9nx5999cb6z18scjyq7jklid26k1hg7f35nsmn";
-+    sha256 = "080wwrc231fbf43hvvygddmdxdspyw23jc5vnd6fr5ccdybgzv6n";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "05n6fyy5c0f18v4n1rfkcvqj8s0p5x6s16qq5mnmya86rhdr6gn7";
-+      sha256 = "0pj4j420ac9khw7wk6k3bcgdvcmi7p3lwycaa896q2fscz47zf01";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 3344808ca278..3ee93bb04e06 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19546";
+-    sha256 = "1yyj7pbfs02fki1rdxfj9gcrxdrl26igisy4fji7czcc9xbw03qm";
++    rev = "19569";
++    sha256 = "0nm3vzzfwx3g8scgwyszjbf7sa08kwd1xyq4v1m5py63pma7p80r";
+   }
+ , ...
+ }:

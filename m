@@ -1,19 +1,17 @@
-From: "d4rkstar" <d4rkstar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuv: init at 3.0.1-beta.2405292059
-Date: Tue, 18 Jun 2024 19:08:07 +0000
-Message-ID: <316731.rc1644927570@nixpkgs.nixlore.dev>
-In-Reply-To: <316731.rc1644456426@nixpkgs.nixlore.dev>
-References: <316731@nixpkgs.nixlore.dev> <316731.rc1644456426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.prometheus-fastapi-instrumentator: init at 7.0.0
+Date: Tue, 18 Jun 2024 19:20:10 +0000
+Message-ID: <317014.c2176797953@nixpkgs.nixlore.dev>
+In-Reply-To: <317014@nixpkgs.nixlore.dev>
+References: <317014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316731#discussion_r1644927570
-X-GitHub-Login: d4rkstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317014#issuecomment-2176797953
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nuv/tests.nix b/pkgs/by-name/nu/nuv/tests.nix
-> @@ -0,0 +1,17 @@
-> +{ runCommand, nuv, pname, version }:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-also this cleanup is done!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4111

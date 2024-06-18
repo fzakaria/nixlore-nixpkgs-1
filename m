@@ -1,49 +1,176 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "Camille M. (genesis)" <camillemondon@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyseerr: fix update script
-Date: Tue, 18 Jun 2024 22:03:30 +0000
-Message-ID: <320886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyseerr: fix update script
+Date: Tue, 18 Jun 2024 22:03:31 +0000
+Message-ID: <320886.patch.c01bd02dd401@nixpkgs.nixlore.dev>
+In-Reply-To: <320886@nixpkgs.nixlore.dev>
+References: <320886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320886/commits/c01bd02dd401a91d0d858d14bbe3f876e1ce7a6d
 X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes the update script that was broken. Also uses pre-built ```sqlite```.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/jellyseerr/default.nix | 43 +++++++++++++++------------
+ pkgs/servers/jellyseerr/pin.json    |  5 ----
+ pkgs/servers/jellyseerr/update.sh   | 45 +++++++----------------------
+ 3 files changed, 35 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/servers/jellyseerr/pin.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320886
-base-commit: 28e8f35ed7a538d5d0299ade063a944e7b031bf3
+diff --git a/pkgs/servers/jellyseerr/default.nix b/pkgs/servers/jellyseerr/default.nix
+index ca8e93753e69..b469e46cf10d 100644
+--- a/pkgs/servers/jellyseerr/default.nix
++++ b/pkgs/servers/jellyseerr/default.nix
+@@ -1,36 +1,32 @@
+-{ lib
+-, fetchFromGitHub
+-, makeWrapper
+-, mkYarnPackage
+-, nodejs
+-, fetchYarnDeps
+-, python3
++{
++  lib,
++  mkYarnPackage,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  makeWrapper,
++  nodejs,
++  python3,
++  sqlite,
+ }:
+ 
+-let
+-  pin = lib.importJSON ./pin.json;
+-in
+-
+ mkYarnPackage rec {
+   pname = "jellyseerr";
+-  inherit (pin) version;
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Fallenbagel";
+     repo = "jellyseerr";
+     rev = "v${version}";
+-    hash = pin.srcHash;
++    hash = "sha256-B8Hnpi4XwK0WrHRgj7OSVUh49oRH9SVEHdzGbnDa8p8=";
+   };
+ 
+   packageJSON = ./package.json;
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    sha256 = pin.yarnSha256;
++    hash = "sha256-ME19kHlVw0Q5oCytYQCUj4Ek0+712NkqB6eozOtF6/k=";
+   };
+ 
+-  doDist = false;
+-
+   nativeBuildInputs = [
+     nodejs
+     makeWrapper
+@@ -38,16 +34,23 @@ mkYarnPackage rec {
+ 
+   # Fixes "SQLite package has not been found installed" at launch
+   pkgConfig.sqlite3 = {
+-    nativeBuildInputs = [ nodejs.pkgs.node-pre-gyp python3 ];
++    nativeBuildInputs = [
++      nodejs.pkgs.node-pre-gyp
++      python3
++      sqlite
++    ];
+     postInstall = ''
+       export CPPFLAGS="-I${nodejs}/include/node"
+-      node-pre-gyp install --prefer-offline --build-from-source --nodedir=${nodejs}/include/node
++      node-pre-gyp install --prefer-offline --build-from-source --nodedir=${nodejs}/include/node --sqlite=${sqlite.dev}
+       rm -r build-tmp-napi-v6
+     '';
+   };
+ 
+   pkgConfig.bcrypt = {
+-    nativeBuildInputs = [ nodejs.pkgs.node-pre-gyp python3 ];
++    nativeBuildInputs = [
++      nodejs.pkgs.node-pre-gyp
++      python3
++    ];
+     postInstall = ''
+       export CPPFLAGS="-I${nodejs}/include/node"
+       node-pre-gyp install --prefer-offline --build-from-source --nodedir=${nodejs}/include/node
+@@ -72,6 +75,8 @@ mkYarnPackage rec {
+       --set NODE_ENV production
+   '';
+ 
++  doDist = false;
++
+   passthru.updateScript = ./update.sh;
+ 
+   meta = with lib; {
+diff --git a/pkgs/servers/jellyseerr/pin.json b/pkgs/servers/jellyseerr/pin.json
+deleted file mode 100644
+index 715f91a73b31..000000000000
+--- a/pkgs/servers/jellyseerr/pin.json
++++ /dev/null
+@@ -1,5 +0,0 @@
+-{
+-  "version": "1.8.1",
+-  "srcHash": "sha256-B8Hnpi4XwK0WrHRgj7OSVUh49oRH9SVEHdzGbnDa8p8=",
+-  "yarnSha256": "ME19kHlVw0Q5oCytYQCUj4Ek0+712NkqB6eozOtF6/k="
+-}
+diff --git a/pkgs/servers/jellyseerr/update.sh b/pkgs/servers/jellyseerr/update.sh
+index 719fc622a6e4..cd8f6c03081c 100755
+--- a/pkgs/servers/jellyseerr/update.sh
++++ b/pkgs/servers/jellyseerr/update.sh
+@@ -1,39 +1,16 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p nix curl jq prefetch-yarn-deps nix-prefetch-github
++#!nix-shell -i bash -p curl jq common-updater-scripts nix prefetch-yarn-deps
+ 
+-set -euo pipefail
++set -eu -o pipefail
+ 
+-if [[ "$#" -gt 1 || "$1" == -* ]]; then
+-  echo "Regenerates packaging data for jellyseerr."
+-  echo "Usage: $0 [git release tag]"
+-  exit 1
+-fi
++version=${1:-$(curl -s https://api.github.com/repos/Fallenbagel/jellyseerr/releases/latest | jq --raw-output '.tag_name[1:]')}
++update-source-version jellyseerr $version
+ 
+-tag="$1"
++nix_file=$(nix-instantiate --eval --strict -A "jellyseerr.meta.position" | sed -re 's/^"(.*):[0-9]+"$/\1/')
++nix_dir=$(dirname $nix_file)
++cp $(nix-instantiate --eval --expr 'with import ./default.nix { }; "${jellyseerr.src}/package.json"' | sed 's/"//g') $nix_dir
+ 
+-if [ -z "$tag" ]; then
+-  tag="$(
+-    curl "https://api.github.com/repos/Fallenbagel/jellyseerr/releases?per_page=1" |
+-    jq -r '.[0].tag_name'
+-  )"
+-fi
+-
+-src="https://raw.githubusercontent.com/Fallenbagel/jellyseerr/$tag"
+-src_hash=$(nix-prefetch-github Fallenbagel jellyseerr --rev ${tag} | jq -r .sha256)
+-
+-tmpdir=$(mktemp -d)
+-trap 'rm -rf "$tmpdir"' EXIT
+-
+-pushd $tmpdir
+-curl -O "$src/yarn.lock"
+-yarn_sha256=$(prefetch-yarn-deps yarn.lock)
+-popd
+-
+-curl -O "$src/package.json"
+-cat > pin.json << EOF
+-{
+-  "version": "$(echo $tag | grep -P '(\d|\.)+' -o)",
+-  "srcHash": "sha256-$src_hash",
+-  "yarnSha256": "$yarn_sha256"
+-}
+-EOF
++old_yarn_hash=$(nix-instantiate --eval --strict -A "jellyseerr.offlineCache.outputHash" | tr -d '"' | sed -re 's|[+]|\\&|g')
++lock_file=$(nix-instantiate --eval --expr 'with import ./default.nix { }; "${jellyseerr.src}/yarn.lock"' | sed 's/"//g')
++new_yarn_hash=$(nix hash to-sri --type sha256 $(prefetch-yarn-deps $lock_file))
++sed -i "$nix_file" -re "s|\"$old_yarn_hash\"|\"$new_yarn_hash\"|"

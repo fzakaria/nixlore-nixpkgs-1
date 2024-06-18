@@ -1,102 +1,47 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nextcloudPackages.richdocuments: init
-Date: Tue, 18 Jun 2024 08:55:10 +0000
-Message-ID: <320724.patch.373986bfc82b@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] cve-bin-tool: apply patch to avoid a patch traversal when opening a tar file
+Date: Tue, 18 Jun 2024 08:55:11 +0000
+Message-ID: <320724.patch.148c24fd56dc@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/373986bfc82bba44ee8ab56d8ccdc5169327aa55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/148c24fd56dcea055accd8f4f0a4fba5e7eb75e5
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the "Nextcloud Office" app that offers Collabora CODE integration.
+https://www.openwall.com/lists/oss-security/2024/05/26/1
 
-You still need Collabora CODE itself running somewhere but this is one step
-towards https://github.com/NixOS/nixpkgs/issues/218878.
-
-(cherry picked from commit 04445ac13756f849fe1a09410803388de4c18e31)
+Also applied the fix to download CVE data from curl datasources. The issue
+prevented me to properly test the change. Upgrading to 3.2.1 required
+more work.
 ---
- pkgs/servers/nextcloud/packages/27.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/28.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/29.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
- 4 files changed, 31 insertions(+)
+ pkgs/tools/security/cve-bin-tool/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/servers/nextcloud/packages/27.json b/pkgs/servers/nextcloud/packages/27.json
-index 97e3b16c544d..d26abbe5a904 100644
---- a/pkgs/servers/nextcloud/packages/27.json
-+++ b/pkgs/servers/nextcloud/packages/27.json
-@@ -269,6 +269,16 @@
-       "agpl"
-     ]
-   },
-+  "richdocuments": {
-+    "sha256": "161v7gb0zg3anr3322ar2m3f6y0zf5cqrwfdsb04p6pqvfpsy9wh",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.2.10/richdocuments-v8.2.10.tar.gz",
-+    "version": "8.2.10",
-+    "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
-+    "homepage": "https://collaboraoffice.com/",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "spreed": {
-     "sha256": "0699c9xfmzk48q0f48lxw16h9l2300w6vp1sn2vb8wr76fbhm9kf",
-     "url": "https://github.com/nextcloud-releases/spreed/releases/download/v17.1.8/spreed-v17.1.8.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
-index 0c82588a33f4..3341f30bbe1e 100644
---- a/pkgs/servers/nextcloud/packages/28.json
-+++ b/pkgs/servers/nextcloud/packages/28.json
-@@ -239,6 +239,16 @@
-       "agpl"
-     ]
-   },
-+  "richdocuments": {
-+    "sha256": "1rpbzcxi6n656351rlx1gpg2nwz0z5i4107adls9fh1cdvj9vqs6",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.3.7/richdocuments-v8.3.7.tar.gz",
-+    "version": "8.3.7",
-+    "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
-+    "homepage": "https://collaboraoffice.com/",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "spreed": {
-     "sha256": "1d6y473xnlc2n3k9hqb2n2zk780pran77k4frbgfyikinbadd1ci",
-     "url": "https://github.com/nextcloud-releases/spreed/releases/download/v18.0.7/spreed-v18.0.7.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index f7669624b3a1..0bb68e9e9164 100644
---- a/pkgs/servers/nextcloud/packages/29.json
-+++ b/pkgs/servers/nextcloud/packages/29.json
-@@ -239,6 +239,16 @@
-       "agpl"
-     ]
-   },
-+  "richdocuments": {
-+    "sha256": "1gbgygb7ymsg7gjb29r3caglsrimcrk7yn4kka5f8swv9b1k0qx6",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.4.2/richdocuments-v8.4.2.tar.gz",
-+    "version": "8.4.2",
-+    "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
-+    "homepage": "https://collaboraoffice.com/",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "spreed": {
-     "sha256": "07zjf8ci2jysrv0bagcrdfz2afzafha7fs3045p5kzb9zr6yvpy5",
-     "url": "https://github.com/nextcloud-releases/spreed/releases/download/v19.0.0/spreed-v19.0.0.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index b7a48a0baca7..3affc750f982 100644
---- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-+++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -26,6 +26,7 @@
- , "previewgenerator": "agpl3Plus"
- , "qownnotesapi": "agpl3Plus"
- , "registration": "agpl3Plus"
-+, "richdocuments": "agpl3Only"
- , "spreed": "agpl3Plus"
- , "tasks": "agpl3Plus"
- , "twofactor_nextcloud_notification": "agpl3Only"
+diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
+index 88b52da21eb3..0dcddf8cc815 100644
+--- a/pkgs/tools/security/cve-bin-tool/default.nix
++++ b/pkgs/tools/security/cve-bin-tool/default.nix
+@@ -89,6 +89,19 @@ buildPythonApplication rec {
+       url = "https://github.com/intel/cve-bin-tool/commit/6f9bd565219932c565c1443ac467fe4163408dd8.patch";
+       hash = "sha256-Glj6qiOvmvsuetXn4tysyiN/vrcOPFLORh+u3BoGzCI=";
+     })
++    # https://github.com/intel/cve-bin-tool/issues/2977 and https://github.com/intel/cve-bin-tool/issues/2969
++    (fetchpatch {
++      name = "fix-curl-datasource.patch";
++      url = "https://github.com/intel/cve-bin-tool/commit/499e0a036e8abf39b3dcdae5377dc61eb8d4a26f.patch";
++      hash = "sha256-fwvlKwOGiD2Bqr8tjTreukF1ZqaSEspQlVnLbmxYEOk=";
++    })
++    # https://www.openwall.com/lists/oss-security/2024/05/26/1
++    (fetchpatch {
++      name = "path-traversal-tar-extract.patch";
++      url = "https://github.com/intel/cve-bin-tool/commit/b4feb03f19acecc1bb8b18db192d87a510819c24.patch";
++      hash = "sha256-r7WBnuunZoKlq3404kkoaPrTD+QQRw3H2SNsWXC8GUs=";
++      excludes = [ ".pre-commit-config.yaml" ];
++    })
+   ];
+ 
+   # Wants to open a sqlite database, access the internet, etc

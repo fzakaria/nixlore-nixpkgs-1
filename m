@@ -1,23 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gungun974" <gungun974@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.qcodes: 0.44.1 -> 0.45.0
-Date: Tue, 18 Jun 2024 12:25:05 +0000
-Message-ID: <320532.rc1644378301@nixpkgs.nixlore.dev>
-In-Reply-To: <320532.rc1644342059@nixpkgs.nixlore.dev>
-References: <320532@nixpkgs.nixlore.dev> <320532.rc1644342059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Tue, 18 Jun 2024 12:33:22 +0000
+Message-ID: <320463.rc1644389169@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.rc1643867263@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.rc1643867263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320532#discussion_r1644378301
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1644389169
+X-GitHub-Login: gungun974
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-> @@ -79,14 +77,12 @@ buildPythonPackage rec {
->      jsonschema
->      matplotlib
->      numpy
-> -    opencensus
-> -    opencensus-ext-azure
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,85 @@
+> +{
 
-Done (along other optional dependencies).
+Why some lsp server are define in `pkgs/development/tools/language-servers` ?
+
+I'm willing to move the files to `pkgs/by-name` but I'm intrested to the why.

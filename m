@@ -1,19 +1,27 @@
-From: "teidesu" <teidesu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nekoray: macos support
-Date: Tue, 18 Jun 2024 10:14:03 +0000
-Message-ID: <319825.c2175730649@nixpkgs.nixlore.dev>
-In-Reply-To: <319825@nixpkgs.nixlore.dev>
-References: <319825@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 10:17:43 +0000
+Message-ID: <319825.rc1644210044@nixpkgs.nixlore.dev>
+In-Reply-To: <319825.patch.f206ae9ad255@nixpkgs.nixlore.dev>
+References: <319825@nixpkgs.nixlore.dev> <319825.patch.f206ae9ad255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319825#issuecomment-2175730649
-X-GitHub-Login: teidesu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319825#discussion_r1644210044
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a bit hack-y
+> diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
+> @@ -110,22 +111,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -    install -Dm644 "$src/res/public/nekoray.png" "$out/share/icons/hicolor/256x256/apps/nekoray.png"
+> -
+>      runHook postInstall
+>    '';
+>  
+> -  desktopItems = [
+> +  desktopItems = lib.optionals stdenv.isLinux [
 
-https://github.com/NixOS/nixpkgs/assets/86301490/69dbe018-e959-42a2-81f8-7a5970eead50
-
-other packages do this too so i think it's fine :D
+It's `copyDesktopItems` in `nativeBuildInputs` which should be conditional, not this.

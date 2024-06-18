@@ -1,43 +1,65 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flyctl: 0.2.69 -> 0.2.71
-Date: Tue, 18 Jun 2024 13:10:39 +0000
-Message-ID: <320780.patch.b5ed627d6581@nixpkgs.nixlore.dev>
-In-Reply-To: <320780@nixpkgs.nixlore.dev>
-References: <320780@nixpkgs.nixlore.dev>
+Subject: Re: `boot.loader.raspberrypi.firmwareConfig` got deprecated without providing alternatives
+Date: Tue, 18 Jun 2024 13:10:45 +0000
+Message-ID: <320557.c2176067772@nixpkgs.nixlore.dev>
+In-Reply-To: <320557@nixpkgs.nixlore.dev>
+References: <320557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320780/commits/b5ed627d6581e7d607b91a46bc7fa4af7d720abc
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320557#issuecomment-2176067772
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc0b2f8051b7c9ba161f2a003ce7ee39f8e8c969)
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It does seem what i wrote does work, but i had to split off spi1-cs3 and replace `bcrm,bcm2835` with `bcrm,bcm2711` for nix to pick it up. Im unsure why that is as it seems that `bcm2835` is the base?
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 80af59855ce7..f328190773ae 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.69";
-+  version = "0.2.71";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-6SPJt+az+C0amCnRScp85JqUfnWswHdS1OtOMa40Haw=";
-+    hash = "sha256-d2qoTRWuUh7Kn0uqT3fIlB8BbFJmyVEIlfInS3m+etc=";
-   };
- 
--  vendorHash = "sha256-O5lUw0XzQUoy3mAmSpeW6WfBgg0FLxXkk7hCUAS2+o8=";
-+  vendorHash = "sha256-iRZrjkWQxuUW/YM5TygFt+g8suM5iLGsWsCt4QQOX3M=";
- 
-   subPackages = [ "." ];
- 
+I've now made a small module for myself that mimicks the dtoverlay parameter in config.txt by using ovmerge and sed which is probably horrible: 
+```nix
+{self, lib, config, pkgs, ...}: let
+  inherit (builtins) map;
+  inherit (lib) mkOption getExe;
+  inherit (lib.types) listOf str;
+  inherit (self.packages.${pkgs.system}) ovmerge;
+
+  cfg = config.boot.raspi;
+  kernelSrc = pkgs.fetchFromGitHub {
+    owner = "raspberrypi";
+    repo = "linux";
+    rev = "cd92a9591833ea06d1f12391f6b027fcecf436a9";
+    hash = "sha256-+9KpjeYFUeH0YCf40GICfTr/Tz++eNbUPenDOeKy+Vc=";
+  };
+in {
+  options.boot.raspi.dtoverlays = mkOption {
+    type = listOf str;
+    default = [];
+  };
+
+  config = {
+    hardware = {
+      raspberry-pi."4".apply-overlays-dtmerge.enable = true;
+      deviceTree = {
+        enable = true;
+        filter = "*rpi-4*.dtb";
+        overlays = map (name: {
+          inherit name;
+          dtsFile = pkgs.runCommand "dtoverlay-${name}" {} ''
+            cd ${kernelSrc}/arch/arm/boot/dts/overlays
+            ${getExe ovmerge} ${name} | sed "s/brcm,bcm2835/brcm,bcm2711/g" > $out
+          '';
+        }) cfg.dtoverlays;
+      };
+    };
+  };
+}
+```
+
+So my original config.txt example now becomes: 
+```nix
+boot.raspi.dtoverlays = [
+  "spi1-3cs-overlay.dts"
+  "mcp251xfd-overlay.dts,spi0-0,interrupt=25"
+  "mcp251xfd-overlay.dts,spi1-0,interrupt=24"
+];
+```
+which i am personally quite happy with, but the hackiness of the sed and also ordering issues (if i e.g. define the spi1-3cs line in another module and it gets ordered after the others it breaks compilation) makes me reluctant of upstreaming an approach like this.

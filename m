@@ -1,23 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.4.8 -> 0.4.9
-Date: Tue, 18 Jun 2024 20:25:10 +0000
-Message-ID: <319920.c2176908040@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 20:29:16 +0000
+Message-ID: <319920.c2176915709@nixpkgs.nixlore.dev>
 In-Reply-To: <319920@nixpkgs.nixlore.dev>
 References: <319920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319920#issuecomment-2176908040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319920#issuecomment-2176915709
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319920` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 319920` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  8 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 
   8 packages failed to build:
 
@@ -30,22 +36,18 @@ Result of `nixpkgs-review pr 319920` run on x86_64-linux [1](https://github.com/
 - sasview
 - sasview.dist
 
-  54 packages built:
+  48 packages built:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
 - emacsPackages.lsp-bridge
 - nbqa
 - nbqa.dist
-- open-webui
-- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.instructor
 - python311Packages.instructor.dist
 - python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
@@ -64,8 +66,6 @@ Result of `nixpkgs-review pr 319920` run on x86_64-linux [1](https://github.com/
 - python312Packages.instructor
 - python312Packages.instructor.dist
 - python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-core
 - python312Packages.langchain-core.dist
 - python312Packages.langchain-text-splitters

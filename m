@@ -1,44 +1,66 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/filesystems: guard assertion messages against eval failures
-Date: Tue, 18 Jun 2024 18:25:50 +0000
-Message-ID: <320846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/filesystems: guard errors against eval failures
+Date: Tue, 18 Jun 2024 18:25:51 +0000
+Message-ID: <320846.patch.ea760b5995ab@nixpkgs.nixlore.dev>
+In-Reply-To: <320846@nixpkgs.nixlore.dev>
+References: <320846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320846/commits/ea760b5995ab9cf1fbda8f45606566fe866bb977
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The messages for these filesystem assertions ought to be able to be printed even if the assertion condition is not encountered.
-
-I encountered this while testing https://github.com/NixOS/nixpkgs/pull/313497.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These messages ought to be able to be printed even if the assertion condition is not encountered.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/320846
-base-commit: c9d4a05cd86e3bba09cd575f2073c6ab3a5bb444
+ nixos/modules/tasks/filesystems.nix | 31 +++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index cd0ba98ef968..2e53e15599f8 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -321,22 +321,31 @@ in
+       notAutoResizable = fs: fs.autoResize && !(builtins.elem fs.fsType resizableFSes);
+     in [
+       { assertion = ! (fileSystems' ? cycle);
+-        message = "The ‘fileSystems’ option can't be topologically sorted: mountpoint dependency path ${ls " -> " fileSystems'.cycle} loops to ${ls ", " fileSystems'.loops}";
++        message =
++          if fileSystems' ? cycle then
++            "The ‘fileSystems’ option can't be topologically sorted: mountpoint dependency path ${ls " -> " fileSystems'.cycle} loops to ${ls ", " fileSystems'.loops}"
++          else
++            "The ‘fileSystems’ option can't be topologically sorted: there is a loop";
+       }
+       { assertion = ! (any notAutoResizable fileSystems);
+-        message = let
+-          fs = head (filter notAutoResizable fileSystems);
+-        in ''
+-          Mountpoint '${fs.mountPoint}': 'autoResize = true' is not supported for 'fsType = "${fs.fsType}"'
+-          ${optionalString (fs.fsType == "auto") "fsType has to be explicitly set and"}
+-          only the following support it: ${lib.concatStringsSep ", " resizableFSes}.
+-        '';
++        message =
++          if any notAutoResizable fileSystems then
++            let
++              fs = head (filter notAutoResizable fileSystems);
++            in ''
++              Mountpoint '${fs.mountPoint}': 'autoResize = true' is not supported for 'fsType = "${fs.fsType}"'
++              ${optionalString (fs.fsType == "auto") "fsType has to be explicitly set and"}
++              only the following support it: ${lib.concatStringsSep ", " resizableFSes}.
++            ''
++          else
++            ''
++              `fileSystems.<name>.autoResize = true` is only supported for these filesystems:
++              ${lib.concatStringsSep ", " resizableFSes}
++            '';
+       }
+       {
+         assertion = ! (any (fs: fs.formatOptions != null) fileSystems);
+-        message = let
+-          fs = head (filter (fs: fs.formatOptions != null) fileSystems);
+-        in ''
++        message = ''
+           'fileSystems.<name>.formatOptions' has been removed, since
+           systemd-makefs does not support any way to provide formatting
+           options.

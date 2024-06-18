@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.137 -> 3.2.138
-Date: Tue, 18 Jun 2024 20:50:22 +0000
-Message-ID: <320703.merged.1718743822@nixpkgs.nixlore.dev>
-In-Reply-To: <320703@nixpkgs.nixlore.dev>
-References: <320703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.06.11.08.02.stable_01 -> 0.2024.06.11.08.02.stable_03
+Date: Tue, 18 Jun 2024 20:50:39 +0000
+Message-ID: <320755.r2126469984@nixpkgs.nixlore.dev>
+In-Reply-To: <320755@nixpkgs.nixlore.dev>
+References: <320755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320755#pullrequestreview-2126469984
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a9458661e19a27cd243207b74b8fac7105d373.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

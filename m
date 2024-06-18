@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
-Date: Tue, 18 Jun 2024 06:12:30 +0000
-Message-ID: <304204.rc1643869285@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 06:14:29 +0000
+Message-ID: <304204.rc1643871059@nixpkgs.nixlore.dev>
 In-Reply-To: <304204.rc1641620945@nixpkgs.nixlore.dev>
 References: <304204@nixpkgs.nixlore.dev> <304204.rc1641620945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1643869285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1643871059
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # The chosen version of LLVM.
 > +  chosenLLVMPackages = let
 
-Fixed.
+`error: assertion '((versionAtLeast llvmVersion "11") && (versionOlder llvmVersion "17"))' failed` - actually a nice error :-)

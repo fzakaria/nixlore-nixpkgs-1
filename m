@@ -1,19 +1,15 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 1.7.3 -> 1.8.1
-Date: Tue, 18 Jun 2024 01:25:43 +0000
-Message-ID: <318258.r2124159596@nixpkgs.nixlore.dev>
-In-Reply-To: <318258@nixpkgs.nixlore.dev>
-References: <318258@nixpkgs.nixlore.dev>
+Subject: Re: Synology Drive debug messages and fails to load on startup
+Date: Tue, 18 Jun 2024 02:08:05 +0000
+Message-ID: <318399.c2174781722@nixpkgs.nixlore.dev>
+In-Reply-To: <318399@nixpkgs.nixlore.dev>
+References: <318399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318258#pullrequestreview-2124159596
-X-GitHub-Login: emptyflask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318399#issuecomment-2174781722
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested on x86_64-linux (nixos), looks good to me
-
-Reviewed-by: emptyflask <emptyflask@users.noreply.github.com>
+For my fellow Synologists, try ‘QT_STYLE_OVERRIDE=Fusion QT_QPA_PLATFORM=xcb synology-drive autostart’ for your startup command. That worked for me.

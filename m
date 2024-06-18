@@ -1,47 +1,37 @@
-From: "networkException" <git@nwex.de>
+From: "Artem Leshchev" <matshch@avride.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] ungoogled-chromium: 125.0.6422.76-1 -> 125.0.6422.112-1
-Date: Tue, 18 Jun 2024 08:54:40 +0000
-Message-ID: <320724.patch.8508c12e8578@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] bzip2: update patch URL
+Date: Tue, 18 Jun 2024 08:54:41 +0000
+Message-ID: <320724.patch.4a74faf4e3ec@nixpkgs.nixlore.dev>
 In-Reply-To: <320724@nixpkgs.nixlore.dev>
 References: <320724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/8508c12e85782d87cd6ac27fab44b10497c3beba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320724/commits/4a74faf4e3ec0e554cf0f546916002e60a76b6f3
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_23.html
+For some reason ftp.suse.com refuses connections via IPv6 on HTTPS,
+which breaks download from IPv6-only network. This commit changes
+protocol to FTP, which works fine via IPv6 and which is consistent with
+other mention of this domain in nixpkgs.
 
-This update includes 1 security fix. Google is aware that an exploit for
-CVE-2024-5274 exists in the wild.
-
-CVEs:
-CVE-2024-5274
-
-(cherry picked from commit 8d5bbaab45abab9a11eab10797a695507c72a249)
+(cherry picked from commit ab3f8547cbddc167abe1be7092d3a531d7e9f28c)
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/compression/bzip2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index fe0e6ec6c41c..facc0227abd0 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-04-10";
-       };
-       ungoogled-patches = {
--        hash = "sha256-bGc8hQnuiGot0kThSAi4AFAwmvrNPs1bR7oZx2XoAGo=";
--        rev = "125.0.6422.76-1";
-+        hash = "sha256-vHnXIrDdHGIe8byb41CiEWq3FPTecKg006dU7+iESKA=";
-+        rev = "125.0.6422.112-1";
-       };
-     };
--    hash = "sha256-m7WeRloS6tGH2AwhkNicpqThUQmS+9w2xFS2dbmu1vw=";
--    version = "125.0.6422.76";
-+    hash = "sha256-EA8TzemtndFb8qAp4XWNjwWmNRz/P4Keh3k1Cn9qLEU=";
-+    version = "125.0.6422.112";
-   };
- }
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index bfab2dbb9467..0268b60afc52 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -25,7 +25,7 @@ in {
+ 
+   patches = [
+     (fetchurl {
+-      url = "https://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6.2-autoconfiscated.patch";
++      url = "ftp://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6.2-autoconfiscated.patch";
+       sha256 = "sha256-QMufl6ffJVVVVZespvkCbFpB6++R1lnq1687jEsUjr0=";
+     })
+   ];

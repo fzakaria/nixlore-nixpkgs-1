@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter.engine: improvements
-Date: Tue, 18 Jun 2024 14:41:56 +0000
-Message-ID: <320170.c2176278415@nixpkgs.nixlore.dev>
-In-Reply-To: <320170@nixpkgs.nixlore.dev>
-References: <320170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.mint-themes: 2.1.6 -> 2.1.7
+Date: Tue, 18 Jun 2024 14:56:04 +0000
+Message-ID: <320409.c2176313490@nixpkgs.nixlore.dev>
+In-Reply-To: <320409@nixpkgs.nixlore.dev>
+References: <320409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320170#issuecomment-2176278415
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320409#issuecomment-2176313490
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flutterPackages-source.stable
+The changes really have to be tested with Cinnamon 6.2 (like the new polkit dialog), I will just do this there :joy:

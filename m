@@ -1,41 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sqlalchemy: 2.0.30 -> 2.0.31
-Date: Tue, 18 Jun 2024 22:40:42 +0000
-Message-ID: <320893.patch.59339a45b7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <320893@nixpkgs.nixlore.dev>
-References: <320893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.119.0 -> 0.119.1
+Date: Tue, 18 Jun 2024 22:43:26 +0000
+Message-ID: <320884.r2126687369@nixpkgs.nixlore.dev>
+In-Reply-To: <320884@nixpkgs.nixlore.dev>
+References: <320884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320893/commits/59339a45b7f6860f3dc19ff3c29160b54c267479
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320884#pullrequestreview-2126687369
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_31
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 0c9ddbe50744..a40b2897cdab 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage rec {
-   pname = "sqlalchemy";
--  version = "2.0.30";
-+  version = "2.0.31";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-l6VxBK4RT/sAFkz3g633MrfQH9Bvp/JE12mdtqjsxd8=";
-+    hash = "sha256-+bF7pdz8bxkR+mbrOI773qLoZVzBHpzKOENWPEuVFt8=";
-   };
- 
-   postPatch = ''
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

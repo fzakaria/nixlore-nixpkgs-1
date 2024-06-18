@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solana-cli: 1.17.31 -> 1.18.17
-Date: Sun, 09 Jun 2024 23:27:47 +0000
-Message-ID: <301571.c2156874818@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 00:00:58 +0000
+Message-ID: <301571.c2174652150@nixpkgs.nixlore.dev>
 In-Reply-To: <301571@nixpkgs.nixlore.dev>
 References: <301571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301571#issuecomment-2156874818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301571#issuecomment-2174652150
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for solana-cli is: https://solana.com
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/solana-labs/solana/releases/tag/v1.18.16)
+- [Release on GitHub](https://github.com/solana-labs/solana/releases/tag/v1.18.17)
 
-- [Compare changes on GitHub](https://github.com/solana-labs/solana/compare/v1.17.31...v1.18.16)
+- [Compare changes on GitHub](https://github.com/solana-labs/solana/compare/v1.17.31...v1.18.17)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for solana-cli is: https://solana.com
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.18.16 with grep in /nix/store/c6927xxp8pvq290l2bbpla8rv12c0r0z-solana-cli-1.18.16
-- found 1.18.16 in filename of file in /nix/store/c6927xxp8pvq290l2bbpla8rv12c0r0z-solana-cli-1.18.16
+- found 1.18.17 with grep in /nix/store/hk2crd1iw7zqadkziif6im6k3zsdiff5-solana-cli-1.18.17
+- found 1.18.17 in filename of file in /nix/store/hk2crd1iw7zqadkziif6im6k3zsdiff5-solana-cli-1.18.17
 
 ---
 
@@ -55,7 +55,7 @@ solana-cli
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/c6927xxp8pvq290l2bbpla8rv12c0r0z-solana-cli-1.18.16 \
+nix-store -r /nix/store/hk2crd1iw7zqadkziif6im6k3zsdiff5-solana-cli-1.18.17 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,16 +67,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A solana-cli https://github.com/r-ryantm/nixpkgs/archive/31cebcccf7a80d628f3d6b46f4b3df72008fd908.tar.gz
+nix-build -A solana-cli https://github.com/r-ryantm/nixpkgs/archive/4c05a77b364de8d7c4460f3915fb25f35d180464.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/31cebcccf7a80d628f3d6b46f4b3df72008fd908#solana-cli
+nix build github:r-ryantm/nixpkgs/4c05a77b364de8d7c4460f3915fb25f35d180464#solana-cli
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/c6927xxp8pvq290l2bbpla8rv12c0r0z-solana-cli-1.18.16
-ls -la /nix/store/c6927xxp8pvq290l2bbpla8rv12c0r0z-solana-cli-1.18.16/bin
+ls -la /nix/store/hk2crd1iw7zqadkziif6im6k3zsdiff5-solana-cli-1.18.17
+ls -la /nix/store/hk2crd1iw7zqadkziif6im6k3zsdiff5-solana-cli-1.18.17/bin
 ```
 ---
 

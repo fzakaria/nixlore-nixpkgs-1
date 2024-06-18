@@ -1,95 +1,31 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geopard: 1.4.0 -> 1.5.0
-Date: Tue, 18 Jun 2024 09:54:01 +0000
-Message-ID: <320736.patch.13b74e5fbdce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] geopard: add aleksana as maintainer
+Date: Tue, 18 Jun 2024 09:54:02 +0000
+Message-ID: <320736.patch.46ea9c95f9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <320736@nixpkgs.nixlore.dev>
 References: <320736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320736/commits/13b74e5fbdce1499486cd6eeb6045e1671a51f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320736/commits/46ea9c95f9eea5f6d7ba5898c9ed12d685677f35
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geopard/package.nix | 30 +++++++----------------------
- 1 file changed, 7 insertions(+), 23 deletions(-)
+ pkgs/by-name/ge/geopard/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ge/geopard/package.nix b/pkgs/by-name/ge/geopard/package.nix
-index 6ec0127afbe6..9357d4a6634a 100644
+index 9357d4a6634a..4966ee60aa43 100644
 --- a/pkgs/by-name/ge/geopard/package.nix
 +++ b/pkgs/by-name/ge/geopard/package.nix
-@@ -2,65 +2,49 @@
- , cargo
- , rustc
- , fetchFromGitHub
--, glib
--, gtk4
- , libadwaita
- , rustPlatform
--, openssl
- , pkg-config
- , lib
- , wrapGAppsHook4
- , meson
- , ninja
--, gdk-pixbuf
--, cmake
- , desktop-file-utils
--, gettext
- , blueprint-compiler
--, appstream-glib
-+, glib-networking
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "geopard";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "ranfdev";
--    repo = pname;
--    rev = version;
--    hash = "sha256-elHxtFEGkdhEPHxuJtcMYwWnvo6vDaHiOyN51EOzym0=";
-+    repo = "geopard";
-+    rev = "v${version}";
-+    hash = "sha256-QHqhjoiKiwTBDMDhb7Agqe0/o2LyLDs2kl/HC4UfayY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit pname version src;
--    hash = "sha256-80YujPjcmAxH1gITT4OJk8w4m8Z/pAYtBUpCPQOKe3E=";
-+    hash = "sha256-AmGwsSRrZK+oSnkn9Xzmia/Kbkw19v0nb1kFJtymqOs=";
-   };
- 
-   nativeBuildInputs = [
--    openssl
--    gettext
--    glib # for glib-compile-schemas
-     meson
-     ninja
-     pkg-config
-     wrapGAppsHook4
--    cmake
-     blueprint-compiler
-     desktop-file-utils
--    appstream-glib
--    blueprint-compiler
-     cargo
-     rustc
-     rustPlatform.cargoSetupHook
-   ];
- 
-   buildInputs = [
--    desktop-file-utils
--    gdk-pixbuf
--    glib
--    gtk4
-     libadwaita
--    openssl
-+    glib-networking
-   ];
- 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
+     homepage = "https://github.com/ranfdev/Geopard";
+     description = "Colorful, adaptive gemini browser";
+-    maintainers = with maintainers; [ jfvillablanca ];
++    maintainers = with maintainers; [ jfvillablanca aleksana ];
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     mainProgram = "geopard";

@@ -1,43 +1,39 @@
 From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] flyctl: 0.2.66 -> 0.2.69
-Date: Tue, 18 Jun 2024 13:10:37 +0000
-Message-ID: <320780.patch.439fe1fb0f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] flyctl: do not run tests with the flags used by the build
+Date: Tue, 18 Jun 2024 13:10:38 +0000
+Message-ID: <320780.patch.fa086c248d63@nixpkgs.nixlore.dev>
 In-Reply-To: <320780@nixpkgs.nixlore.dev>
 References: <320780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320780/commits/439fe1fb0f8c3f59fca57f575374914ac4fe86f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320780/commits/fa086c248d63f792bda3ee99d9955f24ba2cefa6
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad237c674883bbc0b3b6d361a0c4910802c25fb7)
+(cherry picked from commit 3022e36db0d0a5c0e1e1debdda2ce1336473f1c7)
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index ff8bfa4fa3d7..de2b1ab03e8c 100644
+index de2b1ab03e8c..80af59855ce7 100644
 --- a/pkgs/development/web/flyctl/default.nix
 +++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
+@@ -35,12 +35,14 @@ buildGoModule rec {
+   '';
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.66";
-+  version = "0.2.69";
+   # We override checkPhase to be able to test ./... while using subPackages
++  # Temporary fix for https://github.com/superfly/flyctl/issues/3642. We
++  # should go back to buildGoDir instead of go test once that is resolved.
+   checkPhase = ''
+     runHook preCheck
+     # We do not set trimpath for tests, in case they reference test assets
+     export GOFLAGS=''${GOFLAGS//-trimpath/}
  
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-vdiTlUzrldbxWo5LoYnWTGq/P/QA+Qybk78pqxDoUlQ=";
-+    hash = "sha256-6SPJt+az+C0amCnRScp85JqUfnWswHdS1OtOMa40Haw=";
-   };
+-    buildGoDir test ./...
++    go test ./...
  
--  vendorHash = "sha256-VdOBAxIaQzld4uX42RPYg4+p5F6mnBnI5efV8X48Eh8=";
-+  vendorHash = "sha256-O5lUw0XzQUoy3mAmSpeW6WfBgg0FLxXkk7hCUAS2+o8=";
- 
-   subPackages = [ "." ];
- 
+     runHook postCheck
+   '';

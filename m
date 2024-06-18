@@ -1,29 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amdgpu: init module
-Date: Tue, 18 Jun 2024 04:31:37 +0000
-Message-ID: <319865.rc1643753006@nixpkgs.nixlore.dev>
-In-Reply-To: <319865.rc1643310777@nixpkgs.nixlore.dev>
-References: <319865@nixpkgs.nixlore.dev> <319865.rc1643310777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] build-support/ocaml: deprecate minimumOCamlVersion
+Date: Tue, 18 Jun 2024 04:36:43 +0000
+Message-ID: <319907.rc1643758174@nixpkgs.nixlore.dev>
+In-Reply-To: <319907@nixpkgs.nixlore.dev>
+References: <319907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319865#discussion_r1643753006
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#discussion_r1643758174
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
-> @@ -0,0 +1,43 @@
-> [...]
+> diff --git a/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix b/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix
+> @@ -11,6 +9,8 @@ buildDunePackage rec {
+>      sha256 = "1j7848khli4p7j8i2kmnvhdnhcwhy3zgdpf5ds5ic30ax69y3cl9";
+>    };
+>  
+> +  minimalOCamlVersion = "4.02.3";
 > +
-> +    boot.initrd.kernelModules = lib.optionals cfg.initrd.enable [ "amdgpu" ];
-> +
-> +    hardware.opengl = lib.mkIf cfg.opencl.enable {
-> +      enable = lib.mkDefault true;
-> +      extraPackages = [
-> +        pkgs.rocmPackages.clr
-> +        pkgs.rocmPackages.clr.icd
+>    useDune2 = true;
 
-I have no idea if `rusticl` by Mesa even works.
+```suggestion
+```
 
-But sure, "rocm opencl" done.
+Since you are causing a large rebuild, you should clean a bit more (remove this noisy `useDune2`). Also, I’m not sure it is interesting to set `minimaOCamlVersion` to a value that is already the minimal version supported by `buildDunePackage`.

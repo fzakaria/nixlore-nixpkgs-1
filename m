@@ -1,32 +1,54 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/snapper: Don't create broken snapper-boot.service
-Date: Tue, 18 Jun 2024 02:42:46 +0000
-Message-ID: <320673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/snapper: Don't create broken snapper-boot.service
+Date: Tue, 18 Jun 2024 02:42:47 +0000
+Message-ID: <320673.patch.52ef91d3399b@nixpkgs.nixlore.dev>
+In-Reply-To: <320673@nixpkgs.nixlore.dev>
+References: <320673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320673/commits/52ef91d3399b37085db9726e120bc50b4a57a9cb
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-If `services.snapper.snapshotRootOnBoot` is disabled (the default), the NixOS snapper module still creates an empty and invalid systemd service for snapper-boot. This PR fixes it.
-
-cc: @markuskowa @Artturin
-
-## Things done
-
-- [x] Added a check in the snapper nixos test
-
 ---
+ nixos/modules/services/misc/snapper.nix | 2 +-
+ nixos/tests/snapper.nix                 | 5 ++++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320673
-base-commit: fdf1bf66c5f7825ebd59f71c06b7788312b69e4e
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index a42fca5b6028..4e0b4c551e23 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -235,7 +235,7 @@ in
+       timerConfig.OnUnitActiveSec = cfg.cleanupInterval;
+     };
+ 
+-    systemd.services.snapper-boot = lib.optionalAttrs cfg.snapshotRootOnBoot {
++    systemd.services.snapper-boot = lib.mkIf cfg.snapshotRootOnBoot {
+       description = "Take snapper snapshot of root on boot";
+       inherit documentation;
+       serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
+diff --git a/nixos/tests/snapper.nix b/nixos/tests/snapper.nix
+index 674523584fda..0369419930f1 100644
+--- a/nixos/tests/snapper.nix
++++ b/nixos/tests/snapper.nix
+@@ -19,7 +19,9 @@ import ./make-test-python.nix ({ ... }:
+     services.snapper.filters = "/nix";
+   };
+ 
+-  testScript = ''
++  testScript = { nodes, ... }: let
++    inherit (nodes.machine.services.snapper) snapshotRootOnBoot;
++  in ''
+     machine.succeed("btrfs subvolume create /home/.snapshots")
+     machine.succeed("snapper -c home list")
+     machine.succeed("snapper -c home create --description empty")
+@@ -31,5 +33,6 @@ import ./make-test-python.nix ({ ... }:
+     machine.succeed("snapper -c home delete 2")
+     machine.succeed("systemctl --wait start snapper-timeline.service")
+     machine.succeed("systemctl --wait start snapper-cleanup.service")
++    machine.${if snapshotRootOnBoot then "succeed" else "fail"}("systemctl cat snapper-boot.service")
+   '';
+ })

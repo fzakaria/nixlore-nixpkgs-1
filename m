@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.dgl: init at 1.1.3
-Date: Tue, 18 Jun 2024 13:44:00 +0000
-Message-ID: <319786.rc1644495275@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 13:51:11 +0000
+Message-ID: <319786.rc1644507160@nixpkgs.nixlore.dev>
 In-Reply-To: <319786.patch.dc015d675fec@nixpkgs.nixlore.dev>
 References: <319786@nixpkgs.nixlore.dev> <319786.patch.dc015d675fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319786#discussion_r1644495275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319786#discussion_r1644507160
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,24 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/dgl/default.nix b/pkgs/development/python-modules/dgl/default.nix
 > @@ -0,0 +1,261 @@
 > [...]
-> +    CXXFLAGS = "-include cstdint";
+> +  nativeBuildInputs = [
+> +    cmake
+> +    cython
+> +    pip
+> +  ];
 > +
-> +    # error: ‘iadjwgt’ may be used uninitialized
-> +    NIX_CFLAGS_COMPILE = "-Wno-error=maybe-uninitialized";
-> +  };
-> +
-> +  cmakeFlags = [
-> +    "-DBUILD_CPP_TEST=ON"
+> +  buildInputs = [
+> +    cudaPackages.cudatoolkit
 
-```suggestion
-    lib.cmakeBool "BUILD_CPP_TEST" doCheck;
+Please use `cudaPackages.nvcc`, `cudaPackages.cuda_cudart`, and so on.
+ref. https://github.com/NixOS/nixpkgs/issues/232501
+
+e.g.
+```nix
+  nativeBuildInputs = lib.optionals cudaSupport [ cudaPackages.nvcc ];
+
+  buildInputs = lib.optionals cudaSupport (with cudaPackages; [
+    cuda_cudart
+    ...
+  ]);
 ```
-Tests should be able to be turned off.

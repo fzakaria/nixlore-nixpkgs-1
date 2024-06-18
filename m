@@ -1,100 +1,97 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gnome-feeds: format with nixfmt-rfc-style
-Date: Tue, 18 Jun 2024 14:48:33 +0000
-Message-ID: <320801.patch.7372a014001a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] syndication-domination: init at 1.0-unstable-2023-03-25
+Date: Tue, 18 Jun 2024 14:48:34 +0000
+Message-ID: <320801.patch.b918680e7b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <320801@nixpkgs.nixlore.dev>
 References: <320801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320801/commits/7372a014001a5503aad95abbd4421f63b8fa11b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320801/commits/b918680e7b5fe2ceb097eaf08f07e2c4641e92b7
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-feeds/listparser.nix | 11 +++----
- pkgs/by-name/gn/gnome-feeds/package.nix    | 37 +++++++++++-----------
- 2 files changed, 23 insertions(+), 25 deletions(-)
+ .../sy/syndication-domination/package.nix     | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 ++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/sy/syndication-domination/package.nix
 
-diff --git a/pkgs/by-name/gn/gnome-feeds/listparser.nix b/pkgs/by-name/gn/gnome-feeds/listparser.nix
-index 7dd2f752598f..09e41d63e4c0 100644
---- a/pkgs/by-name/gn/gnome-feeds/listparser.nix
-+++ b/pkgs/by-name/gn/gnome-feeds/listparser.nix
-@@ -1,6 +1,7 @@
--{ lib
--, python3
--, fetchPypi
+diff --git a/pkgs/by-name/sy/syndication-domination/package.nix b/pkgs/by-name/sy/syndication-domination/package.nix
+new file mode 100644
+index 000000000000..10e325d85642
+--- /dev/null
++++ b/pkgs/by-name/sy/syndication-domination/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  python3,
-+  fetchPypi,
- }:
- 
- python3.pkgs.buildPythonPackage rec {
-@@ -25,9 +26,7 @@ python3.pkgs.buildPythonPackage rec {
-     description = "Parser for subscription lists";
-     homepage = "https://github.com/kurtmckee/listparser";
-     license = licenses.lgpl3Plus;
--    maintainers = [
--      maintainers.pbogdan
--    ];
-+    maintainers = [ maintainers.pbogdan ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/by-name/gn/gnome-feeds/package.nix b/pkgs/by-name/gn/gnome-feeds/package.nix
-index def8bfb51520..51200b7c0915 100644
---- a/pkgs/by-name/gn/gnome-feeds/package.nix
-+++ b/pkgs/by-name/gn/gnome-feeds/package.nix
-@@ -1,22 +1,23 @@
--{ lib
--, callPackage
-+{
-+  lib,
-+  callPackage,
- 
--, fetchFromGitLab
++  stdenv,
 +  fetchFromGitLab,
- 
--, appstream
--, gobject-introspection
--, meson
--, ninja
--, pkg-config
--, wrapGAppsHook3
-+  appstream,
-+  gobject-introspection,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  wrapGAppsHook3,
++  pugixml,
++  fmt,
++  html-tidy,
++  enablePython? false,
++  python3Packages,
++}:
++
++stdenv.mkDerivation {
++  pname = "syndication-domination";
++  # author extraction feature needed by gnome-feeds
++  version = "1.0-unstable-2023-03-25";
++
++  src = fetchFromGitLab {
++    owner = "gabmus";
++    repo = "syndication-domination";
++    rev = "75920321062d682437f3fb0319dad227d8b18f6c";
++    hash = "sha256-fOlE9CsNcmGkVBXaqYHxLDWB8voeRp46+dZYIJIwg7o=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    pugixml
++    fmt
++    html-tidy
++  ] ++ lib.optionals enablePython [
++    python3Packages.python
++    python3Packages.pybind11
++  ];
++
++  mesonFlags = [
++    (lib.mesonBool "TO_JSON_BINARY" true)
++    (lib.mesonBool "PYTHON_BINDINGS" enablePython)
++  ];
++
++  meta = {
++    description = "RSS/Atom parser written in C++ with Python binding";
++    homepage = "https://gitlab.com/gabmus/syndication-domination";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "SyndicationDomination";
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 483cb05e6996..5bb5b4fdf1e7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14818,6 +14818,11 @@ self: super: with self; {
  
--, glib
--, glib-networking
--, gtk3
--, libhandy
--, listparser ? callPackage ./listparser.nix { }
--, webkitgtk
--, python3
-+  glib,
-+  glib-networking,
-+  gtk3,
-+  libhandy,
-+  listparser ? callPackage ./listparser.nix { },
-+  webkitgtk,
-+  python3,
- }:
+   syncer = callPackage ../development/python-modules/syncer { };
  
- python3.pkgs.buildPythonApplication rec {
-@@ -81,9 +82,7 @@ python3.pkgs.buildPythonApplication rec {
-     mainProgram = "gfeeds";
-     homepage = "https://gitlab.gnome.org/World/gfeeds";
-     license = licenses.gpl3Plus;
--    maintainers = [
--      maintainers.pbogdan
--    ];
-+    maintainers = [ maintainers.pbogdan ];
-     platforms = platforms.linux;
-   };
- }
++  syndication-domination = toPythonModule (pkgs.syndication-domination.override {
++    enablePython = true;
++    python3Packages = self;
++  });
++
+   synergy = callPackage ../development/python-modules/synergy { };
+ 
+   synologydsm-api = callPackage ../development/python-modules/synologydsm-api { };

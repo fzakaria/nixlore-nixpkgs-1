@@ -1,35 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "gungun974" <gungun974@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.3.2 -> 0.3.3
-Date: Tue, 18 Jun 2024 05:45:59 +0000
-Message-ID: <320206.rc1643841022@nixpkgs.nixlore.dev>
-In-Reply-To: <320206.rc1641784920@nixpkgs.nixlore.dev>
-References: <320206@nixpkgs.nixlore.dev> <320206.rc1641784920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Tue, 18 Jun 2024 05:47:03 +0000
+Message-ID: <320463.rc1643842315@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.rc1643785378@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.rc1643785378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320206#discussion_r1643841022
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1643842315
+X-GitHub-Login: gungun974
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
-> @@ -15,14 +15,14 @@
->  , wayland-protocols
->  , wlroots_0_17
->  , xwayland
-> -, zig_0_12
-> +, zig_0_13
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  fetchFromGitHub,
+> +  yarn,
+> +  fish,
+> +  nodejs,
+> +}: let
+> +  version = "1.0.6";
+> +
+> +  pname = "fish-lsp";
 
-follow the link I've provided 
+`version` is reuse in the `fetchFromGitHub` and the `mkDerivation` so create a common variable make sense.
 
-specifically this
-
-> So instead it is preferable to use the same generic parameter name libbar and override its value in [pkgs/top-level/all-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix):
-> 
-> {
->   libfoo = callPackage ../by-name/so/some-package/package.nix {
->     libbar = libbar_2;
->   };
-> }
-
-normally by-name packages are not listed in all-packages.nix, but for such overrides they can be added to all-packages.nix
+`pname` is not reuse anywhere else except in the `mkDerivation` so I can move it directly inside it.

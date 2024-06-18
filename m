@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.10.1 -> 1.11.1
-Date: Tue, 18 Jun 2024 07:55:16 +0000
-Message-ID: <318854.merged.1718697316@nixpkgs.nixlore.dev>
-In-Reply-To: <318854@nixpkgs.nixlore.dev>
-References: <318854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: add objectstore test, refactor testing structure
+Date: Tue, 18 Jun 2024 08:01:29 +0000
+Message-ID: <319048.c2175456934@nixpkgs.nixlore.dev>
+In-Reply-To: <319048@nixpkgs.nixlore.dev>
+References: <319048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318854
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319048#issuecomment-2175456934
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18705145b85aa18b227225be6f2a845d33132e3b.
+is this ready to merge? :blush:

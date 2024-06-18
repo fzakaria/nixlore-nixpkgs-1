@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: actually run go tests
-Date: Tue, 18 Jun 2024 23:09:20 +0000
-Message-ID: <320085.r2126708372@nixpkgs.nixlore.dev>
-In-Reply-To: <320085@nixpkgs.nixlore.dev>
-References: <320085@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode-js-debug
+Date: Tue, 18 Jun 2024 23:33:02 +0000
+Message-ID: <320507.closed.1718753582@nixpkgs.nixlore.dev>
+In-Reply-To: <320507@nixpkgs.nixlore.dev>
+References: <320507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320085#pullrequestreview-2126708372
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320507
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+Closed.

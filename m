@@ -1,44 +1,56 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia: move TOPOLOGY_FILE_PATH and DATABASE_PATH into nvidia-fabricmanager service definition
-Date: Tue, 18 Jun 2024 17:05:31 +0000
-Message-ID: <320830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia: move the TOPOLOGY_FILE_PATH and DATABASE_PATH keys from hardware.nvidia.datacenter.settings default into the service file
+Date: Tue, 18 Jun 2024 17:05:32 +0000
+Message-ID: <320830.patch.70ff2154497c@nixpkgs.nixlore.dev>
+In-Reply-To: <320830@nixpkgs.nixlore.dev>
+References: <320830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320830/commits/70ff2154497cc235594f01d2531a3647311a6e43
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move the TOPOLOGY_FILE_PATH and DATABASE_PATH keys from `hardware.nvidia.datacenter.settings` default into the service file derivation. As can be seen on line 9, `nvidia_x11` can be null and thus is unsuitable for use in this venue.
-
-I discovered this while testing out https://github.com/NixOS/nixpkgs/pull/313497.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/320830
-base-commit: e2086a7585184f033c4dde6c44319d18fe42126f
+ nixos/modules/hardware/video/nvidia.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index ae5c2aa7a034..bb32f55313af 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -46,8 +46,6 @@ in
+           TRUNK_LINK_FAILURE_MODE = 0;
+           NVSWITCH_FAILURE_MODE = 0;
+           ABORT_CUDA_JOBS_ON_FM_EXIT = 1;
+-          TOPOLOGY_FILE_PATH = "${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
+-          DATABASE_PATH = "${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
+         };
+         defaultText = lib.literalExpression ''
+           {
+@@ -69,8 +67,6 @@ in
+             TRUNK_LINK_FAILURE_MODE=0;
+             NVSWITCH_FAILURE_MODE=0;
+             ABORT_CUDA_JOBS_ON_FM_EXIT=1;
+-            TOPOLOGY_FILE_PATH="''${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
+-            DATABASE_PATH="''${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
+           }
+         '';
+         description = ''
+@@ -628,7 +624,14 @@ in
+                     TimeoutStartSec = 240;
+                     ExecStart =
+                       let
+-                        nv-fab-conf = settingsFormat.generate "fabricmanager.conf" cfg.datacenter.settings;
++                        # Since these rely on the `nvidia_x11.fabricmanager` derivation, they're
++                        # unsuitable to be mentioned in the configuration defaults, but they _can_
++                        # be overridden in `cfg.datacenter.settings` if needed.
++                        fabricManagerConfDefaults = {
++                          TOPOLOGY_FILE_PATH = "${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
++                          DATABASE_PATH = "${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
++                        };
++                        nv-fab-conf = settingsFormat.generate "fabricmanager.conf" (fabricManagerConfDefaults // cfg.datacenter.settings);
+                       in
+                       "${lib.getExe nvidia_x11.fabricmanager} -c ${nv-fab-conf}";
+                     LimitCORE = "infinity";

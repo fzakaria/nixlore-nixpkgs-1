@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/paperless: override enabled tesseract languages with the in paperless configured ones
-Date: Tue, 18 Jun 2024 13:32:01 +0000
-Message-ID: <303388.rc1644475838@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 13:33:07 +0000
+Message-ID: <303388.rc1644477733@nixpkgs.nixlore.dev>
 In-Reply-To: <303388.rc1644466324@nixpkgs.nixlore.dev>
 References: <303388@nixpkgs.nixlore.dev> <303388.rc1644466324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#discussion_r1644475838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#discussion_r1644477733
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-What should then be used instead? When I last looked at this, it wasn't easily possible to do an override in the package for the python package set and here.
-
-The size of the tesseract languagepack is rather big (IIRC close to 1GB) so I think it is worthwhile to keep this.
+It could be an override on the default package, that users need to carry over, if they set their own.

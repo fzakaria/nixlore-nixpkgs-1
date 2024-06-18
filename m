@@ -1,23 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deltachat-desktop: 1.44.1 -> 1.46.0 (fix build and outdated electron)
-Date: Tue, 18 Jun 2024 18:16:21 +0000
-Message-ID: <320554.rc1644874714@nixpkgs.nixlore.dev>
-In-Reply-To: <320554.rc1644666544@nixpkgs.nixlore.dev>
-References: <320554@nixpkgs.nixlore.dev> <320554.rc1644666544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.deltalake: init at 0.18.1
+Date: Tue, 18 Jun 2024 18:26:32 +0000
+Message-ID: <320485.rc1644885198@nixpkgs.nixlore.dev>
+In-Reply-To: <320485.rc1644627347@nixpkgs.nixlore.dev>
+References: <320485@nixpkgs.nixlore.dev> <320485.rc1644627347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320554#discussion_r1644874714
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320485#discussion_r1644885198
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-> @@ -1,7 +1,7 @@
->  { lib
->  , buildNpmPackage
->  , copyDesktopItems
-> -, electron_28
-> +, electron_30
+> diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    # No Cargo.lock file in source
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> + '';
+> +
+> + cargoDeps = rustPlatform.importCargoLock {
+> +   lockFile = ./Cargo.lock;
 
-Why?
+@Aleksanaa thank you for the suggestion. I have have got it to work with `rustPlatform.fetchCargoTarball` and `fetchPypi`. Thanks become much better :-)
+
+Have added changes as commits, and will squash when you have had a look.

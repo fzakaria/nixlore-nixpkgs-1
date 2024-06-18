@@ -1,22 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.crypton(ite): apply argon2 patch only in ghc 9.0.2
-Date: Tue, 18 Jun 2024 14:03:21 +0000
-Message-ID: <320614.rc1644527034@nixpkgs.nixlore.dev>
-In-Reply-To: <320614.patch.7e6dc38f8d13@nixpkgs.nixlore.dev>
-References: <320614@nixpkgs.nixlore.dev> <320614.patch.7e6dc38f8d13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: fix sndioSupportFlag and evdevSupport flags
+Date: Tue, 18 Jun 2024 14:03:49 +0000
+Message-ID: <320789.rc1644527818@nixpkgs.nixlore.dev>
+In-Reply-To: <320789.rc1644508183@nixpkgs.nixlore.dev>
+References: <320789@nixpkgs.nixlore.dev> <320789.rc1644508183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320614#discussion_r1644527034
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320789#discussion_r1644527818
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-> @@ -404,6 +401,13 @@ self: super: ({
->    # https://github.com/NixOS/nixpkgs/issues/149692
->    Agda = disableCabalFlag "optimise-heavily" super.Agda;
+> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+> @@ -150,9 +150,11 @@ stdenv.mkDerivation (finalAttrs: {
 >  
-> +} // lib.optionalAttrs (pkgs.stdenv.isAarch64 && super.ghc.version == "9.0.2") {
+>    mesonFlags =
+>      (lib.mapAttrsToList lib.mesonEnable {
+> -      "cava" = cavaSupport;
+> +      # NOTE: cava subproject requires sndio to build
+> +      "cava" = cavaSupport && sndioSupport;
 
-I seem to recall this also affected x86_64?
+@eclairevoyant Thanks for the suggestion, implemented it in latest push.

@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] build-support/ocaml: deprecate minimumOCamlVersion
-Date: Tue, 18 Jun 2024 04:58:01 +0000
-Message-ID: <319907.rc1643784730@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 05:05:08 +0000
+Message-ID: <319907.rc1643791772@nixpkgs.nixlore.dev>
 In-Reply-To: <319907.rc1643769892@nixpkgs.nixlore.dev>
 References: <319907@nixpkgs.nixlore.dev> <319907.rc1643769892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#discussion_r1643784730
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319907#discussion_r1643791772
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  minimumOCamlVersion ? null,
 > +  minimalOCamlVersion ? null,
 
-Dropped changes to oasis file.
+Then please also drop the changes to ocaml-sat-solvers and tcslib.

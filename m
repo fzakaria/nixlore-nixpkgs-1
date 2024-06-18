@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-supergrafx: unstable-2024-06-07 -> unstable-2024-06-14
-Date: Tue, 18 Jun 2024 12:58:05 +0000
-Message-ID: <320769.merged.1718715485@nixpkgs.nixlore.dev>
-In-Reply-To: <320769@nixpkgs.nixlore.dev>
-References: <320769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyctl: 0.2.69 -> 0.2.71
+Date: Tue, 18 Jun 2024 13:00:40 +0000
+Message-ID: <320705.c2176046414@nixpkgs.nixlore.dev>
+In-Reply-To: <320705@nixpkgs.nixlore.dev>
+References: <320705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320769
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320705#issuecomment-2176046414
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a018e280b4642a548e8a3d73f3a50ab876255767.
+All four builds and passthrus work, looks sane

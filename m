@@ -1,21 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plexamp: 4.8.3 -> 4.10.1
-Date: Tue, 18 Jun 2024 13:43:33 +0000
-Message-ID: <313788.c2176140112@nixpkgs.nixlore.dev>
-In-Reply-To: <313788@nixpkgs.nixlore.dev>
-References: <313788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
+Date: Tue, 18 Jun 2024 14:04:20 +0000
+Message-ID: <313982.c2176190454@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313788#issuecomment-2176140112
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2176190454
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Please squash to two commits:
-> 
-> `maintainers: add redhawk` and `plexamp: 4.8.3 -> 4.10.1`
-> 
-> and I'll go ahead and merge 👍
-
-I'm ready
+Do you have a link or could you copy the output please?

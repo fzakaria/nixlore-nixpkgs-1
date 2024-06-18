@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/paperless: override enabled tesseract languages with the in paperless configured ones
-Date: Tue, 18 Jun 2024 13:33:07 +0000
-Message-ID: <303388.rc1644477733@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 16:05:47 +0000
+Message-ID: <303388.rc1644726521@nixpkgs.nixlore.dev>
 In-Reply-To: <303388.rc1644466324@nixpkgs.nixlore.dev>
 References: <303388@nixpkgs.nixlore.dev> <303388.rc1644466324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#discussion_r1644477733
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#discussion_r1644726521
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-It could be an override on the default package, that users need to carry over, if they set their own.
+Since the override is a bit more complicated, I am not sure that this is the best option.

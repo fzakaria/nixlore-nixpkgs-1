@@ -1,49 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.18.2 -> 1.19.0
-Date: Tue, 18 Jun 2024 10:36:20 +0000
-Message-ID: <320747.patch.20f673cbfcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <320747@nixpkgs.nixlore.dev>
-References: <320747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] Revert "julia-mono: 0.054 -> 0.055"
+Date: Tue, 18 Jun 2024 10:38:49 +0000
+Message-ID: <320748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320747/commits/20f673cbfcd1aefac2593f4b028a5d9feb5fe850
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320748
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index edc3db672bd6..5dc8d88afe34 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.18.2";
-+  version = "1.19.0";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9feeWsCAZKip+AYUJTCcqFOTfxsUFMzTRqHjo/Pptho=";
-+    hash = "sha256-GO2BfdozsAo1r4iSyQdAEG8Tm6OkJhSUrH3bZ9lWuO8=";
-   };
- 
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-bBc3qgPUOmR8c/sFyiskePKLKjHTQcWVTLY6esFIRTc=";
-+  vendorHash = "sha256-h3eTCj/0FPiY/Dj4cMj9VqKBs28ArnTPjRIC3LT06j0=";
- 
-   doCheck = false;
- 
+This updates either crashes or completely breaks text rendeding in programs based on Xft.
+See https://github.com/NixOS/nixpkgs/issues/320702
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320748
+base-commit: 03938a7a09ba31f39eae5384dc14617950d4b2c8

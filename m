@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/flood: init
-Date: Mon, 17 Jun 2024 23:58:10 +0000
-Message-ID: <317530.rc1643563650@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 00:03:36 +0000
+Message-ID: <317530.rc1643566348@nixpkgs.nixlore.dev>
 In-Reply-To: <317530.rc1643509368@nixpkgs.nixlore.dev>
 References: <317530@nixpkgs.nixlore.dev> <317530.rc1643509368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317530#discussion_r1643563650
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317530#discussion_r1643566348
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SystemCallArchitectures = "native";
 > +        SystemCallFilter = [ "~@privileged" ];
 
-Suggestion updated.
+Done.

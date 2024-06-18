@@ -1,15 +1,20 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plexamp: 4.8.3 -> 4.10.1
-Date: Tue, 18 Jun 2024 00:22:56 +0000
-Message-ID: <313788.c2174675725@nixpkgs.nixlore.dev>
-In-Reply-To: <313788@nixpkgs.nixlore.dev>
-References: <313788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
+Date: Tue, 18 Jun 2024 09:03:26 +0000
+Message-ID: <313982.c2175584046@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313788#issuecomment-2174675725
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2175584046
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep that's correct, I'm just saying to squash all the other changes to the package's derivation into the version bump commit.
+On Mon, Jun 17, 2024 at 05:35:40AM -0700, Antoine du Hamel wrote:
+> @alyssais can you give more info regarding what's broken?
+
+They no longer build on x86_64-linux.
+
+(On current staging, nodejs_20 doesn't build either, but that wasn't introduced by this PR, rather by the OpenSSL upgrade, and nodejs has an upstream patch for it.)

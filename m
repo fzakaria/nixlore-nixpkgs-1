@@ -1,22 +1,15 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deltalake: init at 0.18.1
-Date: Tue, 18 Jun 2024 19:17:14 +0000
-Message-ID: <320485.c2176793121@nixpkgs.nixlore.dev>
-In-Reply-To: <320485@nixpkgs.nixlore.dev>
-References: <320485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [Backport 24.05] freebsd: various improvements and new packages
+Date: Tue, 18 Jun 2024 19:23:16 +0000
+Message-ID: <320424.merged.1718738596@nixpkgs.nixlore.dev>
+In-Reply-To: <320424@nixpkgs.nixlore.dev>
+References: <320424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320485#issuecomment-2176793121
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320424
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.deltalake
-- python311Packages.deltalake.dist
-- python312Packages.deltalake
-- python312Packages.deltalake.dist
+Merged into release-24.05 as 3e63890c62a81c96a4ce3c48fdc55c16f75c385e.

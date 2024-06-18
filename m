@@ -1,30 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.color-operations: 0.1.3 -> 0.1.4
-Date: Tue, 18 Jun 2024 14:15:03 +0000
-Message-ID: <320527.rc1644546030@nixpkgs.nixlore.dev>
-In-Reply-To: <320527.patch.235c5134de61@nixpkgs.nixlore.dev>
-References: <320527@nixpkgs.nixlore.dev> <320527.patch.235c5134de61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.44.1 -> 1.46.0 (fix build and outdated electron)
+Date: Tue, 18 Jun 2024 14:17:20 +0000
+Message-ID: <320554.rc1644549650@nixpkgs.nixlore.dev>
+In-Reply-To: <320554.patch.16fc7e414655@nixpkgs.nixlore.dev>
+References: <320554@nixpkgs.nixlore.dev> <320554.patch.16fc7e414655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320527#discussion_r1644546030
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320554#discussion_r1644549650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/color-operations/default.nix b/pkgs/development/python-modules/color-operations/default.nix
-> @@ -1,35 +1,40 @@
+> diff --git a/pkgs/development/python-modules/deltachat2/default.nix b/pkgs/development/python-modules/deltachat2/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> -  nativeBuildInputs = [
-> +  build-system = [
->      cython
->      setuptools
->    ];
->  
-> -  propagatedBuildInputs = [ oldest-supported-numpy ];
-> +  dependencies = [ oldest-supported-numpy ];
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [ "deltachat2" ];
+> +
+> +  meta = with lib; {
+> +    description = "Client library for Delta Chat core JSON-RPC interface";
+> +    homepage = "https://pypi.org/project/deltachat2/";
 
 ```suggestion
-  dependencies = [ numpy ];
+    homepage = "https://github.com/adbenitez/deltachat2";
 ```
-https://github.com/vincentsarago/color-operations/blob/d76a3464bef29e7c2ac29534f474f1f5229237d1/setup.py#L94

@@ -1,19 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glock: migrate to buildGoModule
-Date: Tue, 18 Jun 2024 06:28:07 +0000
-Message-ID: <318572.c2175196170@nixpkgs.nixlore.dev>
-In-Reply-To: <318572@nixpkgs.nixlore.dev>
-References: <318572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordpress: 6.5.2 -> 6.5.4
+Date: Tue, 18 Jun 2024 06:36:47 +0000
+Message-ID: <318898.c2175223268@nixpkgs.nixlore.dev>
+In-Reply-To: <318898@nixpkgs.nixlore.dev>
+References: <318898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318572#issuecomment-2175196170
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318898#issuecomment-2175223268
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- glock
+Did you decide against backporting this? If so for what reason? 
+Otherwise I'd like to also bring this to stable.

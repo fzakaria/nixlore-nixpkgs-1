@@ -1,15 +1,17 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: openscap
-Date: Tue, 18 Jun 2024 03:18:13 +0000
-Message-ID: <316981.c2174888315@nixpkgs.nixlore.dev>
-In-Reply-To: <316981@nixpkgs.nixlore.dev>
-References: <316981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poretools: remove
+Date: Tue, 18 Jun 2024 05:40:29 +0000
+Message-ID: <316782.c2175055778@nixpkgs.nixlore.dev>
+In-Reply-To: <316782@nixpkgs.nixlore.dev>
+References: <316782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316981#issuecomment-2174888315
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316782#issuecomment-2175055778
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[OpenSCAP Developer Manual](https://github.com/OpenSCAP/openscap/blob/main/docs/developer/developer.adoc)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4108

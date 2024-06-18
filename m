@@ -1,32 +1,32 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.4.8 -> 0.4.9
-Date: Tue, 18 Jun 2024 21:32:10 +0000
-Message-ID: <319920.c2177047401@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 21:44:53 +0000
+Message-ID: <319920.c2177110892@nixpkgs.nixlore.dev>
 In-Reply-To: <319920@nixpkgs.nixlore.dev>
 References: <319920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319920#issuecomment-2177047401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319920#issuecomment-2177110892
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319920` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 319920` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- open-webui
+- open-webui.dist
 
-  18 packages failed to build:
+  16 packages failed to build:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
 - maigret
 - maigret.dist
-- open-webui
-- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.pyhanko

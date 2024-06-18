@@ -1,36 +1,27 @@
-From: "betalars" <betalars@users.noreply.github.com>
+From: "lpchaim" <lpchaim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enhancement: setting powerMangement.enable when generating hardware config on a laptop
-Date: Tue, 18 Jun 2024 21:56:57 +0000
-Message-ID: <320885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartcat: init at 1.3.0
+Date: Tue, 18 Jun 2024 22:02:05 +0000
+Message-ID: <320821.rc1645147547@nixpkgs.nixlore.dev>
+In-Reply-To: <320821.rc1644770482@nixpkgs.nixlore.dev>
+References: <320821@nixpkgs.nixlore.dev> <320821.rc1644770482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320885
-X-GitHub-Login: betalars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320821#discussion_r1645147547
+X-GitHub-Login: lpchaim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the ~~bug~~ Issue
+> diff --git a/pkgs/by-name/sm/smartcat/package.nix b/pkgs/by-name/sm/smartcat/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    openssl.dev
+> +    xorg.libX11.dev
+> +  ];
+> +
+> +  PKG_CONFIG_PATH = lib.makeSearchPath "lib/pkgconfig" buildInputs;
+> +
+> +  meta = with lib; {
+> +    description = "A cat-like command to integrate large language models into the command line";
 
-The first thing you read on [the wiki article about laptops](https://wiki.nixos.org/wiki/Laptop) is to enable PowerManagment. 
-
-And I do ask myself:
-Could this just be added to the by `nixos-generate-config` on install?
-
-I am sure in some cases you would want this option to be disabled on a laptop. But I feel like most users would want that to just work.
-
-### Additional Context
-I am also going to open an issue with the same question over on nixos hardware, because I feel like this might also be a sensible place to enable this option in the background.
-
-### Notify maintainers
-@roberth @figsoda  
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/320885
+Right, fair enough. I was trying to somewhat capture the original description's vibes but I think I overcompensated so that's for the best.

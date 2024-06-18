@@ -1,32 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dsyer" <dsyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.127 -> 1.34.128, python312Packages.botocore-stubs: 1.34.127 -> 1.34.128
-Date: Tue, 18 Jun 2024 06:17:55 +0000
-Message-ID: <320623.c2175133165@nixpkgs.nixlore.dev>
-In-Reply-To: <320623@nixpkgs.nixlore.dev>
-References: <320623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: make jbang able to see itself
+Date: Tue, 18 Jun 2024 06:19:07 +0000
+Message-ID: <320698.rc1643875623@nixpkgs.nixlore.dev>
+In-Reply-To: <320698.rc1643860856@nixpkgs.nixlore.dev>
+References: <320698@nixpkgs.nixlore.dev> <320698.rc1643860856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320623#issuecomment-2175133165
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320698#discussion_r1643875623
+X-GitHub-Login: dsyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/jbang/default.nix b/pkgs/development/tools/jbang/default.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+>      cp -r . $out
+>      wrapProgram $out/bin/jbang \
+>        --set JAVA_HOME ${jdk} \
+> -      --set PATH ${lib.makeBinPath [ coreutils jdk curl ]}
+> +      --set PATH ${lib.makeBinPath [ jbang coreutils jdk curl ]}
 
-  14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+That's really helpful thank you.

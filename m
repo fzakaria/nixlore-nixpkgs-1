@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/flood: init
-Date: Tue, 18 Jun 2024 11:32:02 +0000
-Message-ID: <317530.rc1644297299@nixpkgs.nixlore.dev>
-In-Reply-To: <317530.patch.1cfd74809b83@nixpkgs.nixlore.dev>
-References: <317530@nixpkgs.nixlore.dev> <317530.patch.1cfd74809b83@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 11:48:33 +0000
+Message-ID: <317530.rc1644332416@nixpkgs.nixlore.dev>
+In-Reply-To: <317530.rc1644297299@nixpkgs.nixlore.dev>
+References: <317530@nixpkgs.nixlore.dev> <317530.rc1644297299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317530#discussion_r1644297299
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317530#discussion_r1644332416
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      default = true;
 > +    };
 
-It is convention that `openFirewall` options default to false except in the case of sshd.
+Done, also added examples for `port` and `host` and updated the description in `openFirewall` to be more informative.

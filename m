@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oama: init at 0.14
-Date: Tue, 18 Jun 2024 08:04:55 +0000
-Message-ID: <319267.c2175464337@nixpkgs.nixlore.dev>
-In-Reply-To: <319267@nixpkgs.nixlore.dev>
-References: <319267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 7.7.0 -> 7.7.2
+Date: Tue, 18 Jun 2024 08:28:54 +0000
+Message-ID: <319109.merged.1718699334@nixpkgs.nixlore.dev>
+In-Reply-To: <319109@nixpkgs.nixlore.dev>
+References: <319109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319267#issuecomment-2175464337
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319109
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess you'll have to remove the entry in `all-packages.nix` altogether. Only put the package in `pkgs/by-name` and rename the dependency directly to `http2_3_0_3`
+Merged into master as 45e794481ecb713b6b219a7fe2413c7688705a21.

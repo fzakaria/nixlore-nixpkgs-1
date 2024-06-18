@@ -1,49 +1,249 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] werf: 2.5.0 -> 2.6.1
-Date: Tue, 18 Jun 2024 16:07:28 +0000
-Message-ID: <320818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] werf: 2.5.0 -> 2.6.1
+Date: Tue, 18 Jun 2024 16:07:29 +0000
+Message-ID: <320818.patch.a2aafdf35a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <320818@nixpkgs.nixlore.dev>
+References: <320818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320818/commits/a2aafdf35a4b733e43e59f51491bdaa4142fb145
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also move to `pkgs/by-name`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/werf/default.nix       |  97 ----------------
+ pkgs/by-name/we/werf/package.nix              | 105 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 105 insertions(+), 99 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/werf/default.nix
+ create mode 100644 pkgs/by-name/we/werf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320818
-base-commit: 6d8d21411efd864784b575ea0798d4a8c0863a0b
+diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
+deleted file mode 100644
+index b7442da2aedc..000000000000
+--- a/pkgs/applications/networking/cluster/werf/default.nix
++++ /dev/null
+@@ -1,97 +0,0 @@
+-{ lib
+-, stdenv
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-, btrfs-progs
+-, testers
+-, werf
+-}:
+-
+-buildGoModule rec {
+-  pname = "werf";
+-  version = "2.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "werf";
+-    repo = "werf";
+-    rev = "v${version}";
+-    hash = "sha256-dZwZzBisQUmOz1lij6L0NHigXW2DtUd6s86sHYq8UPA=";
+-  };
+-
+-  vendorHash = "sha256-cWOnIEvVer+USqNQJmhZ7pYSJfzY2xjq2oTxRd/y94w=";
+-
+-  proxyVendor = true;
+-
+-  subPackages = [ "cmd/werf" ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs ]
+-    ++ lib.optionals stdenv.hostPlatform.isGnu [ stdenv.cc.libc.static ];
+-
+-  CGO_ENABLED = if stdenv.isLinux then 1 else 0;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/werf/werf/v2/pkg/werf.Version=${src.rev}"
+-  ] ++ lib.optionals (CGO_ENABLED == 1) [
+-    "-extldflags=-static"
+-    "-linkmode external"
+-  ];
+-
+-  tags = [
+-    "containers_image_openpgp"
+-    "dfrunmount"
+-    "dfrunnetwork"
+-    "dfrunsecurity"
+-    "dfssh"
+-  ] ++ lib.optionals (CGO_ENABLED == 1) [
+-    "cni"
+-    "exclude_graphdriver_devicemapper"
+-    "netgo"
+-    "no_devmapper"
+-    "osusergo"
+-    "static_build"
+-  ];
+-
+-  preCheck = ''
+-    # Test all targets.
+-    unset subPackages
+-
+-    # Remove tests that require external services.
+-    rm -rf \
+-      integration/suites \
+-      pkg/true_git/*test.go \
+-      test/e2e
+-  '' + lib.optionalString (CGO_ENABLED == 0) ''
+-    # A workaround for osusergo.
+-    export USER=nixbld
+-  '';
+-
+-  postInstall = ''
+-    installShellCompletion --cmd werf \
+-      --bash <($out/bin/werf completion --shell=bash) \
+-      --zsh <($out/bin/werf completion --shell=zsh)
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = werf;
+-    command = "werf version";
+-    version = src.rev;
+-  };
+-
+-  meta = with lib; {
+-    description = "GitOps delivery tool";
+-    mainProgram = "werf";
+-    longDescription = ''
+-      The CLI tool gluing Git, Docker, Helm & Kubernetes with any CI system to
+-      implement CI/CD and Giterminism.
+-    '';
+-    homepage = "https://werf.io";
+-    changelog = "https://github.com/werf/werf/releases/tag/${src.rev}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ azahi ];
+-  };
+-}
+diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
+new file mode 100644
+index 000000000000..0e9e45603f70
+--- /dev/null
++++ b/pkgs/by-name/we/werf/package.nix
+@@ -0,0 +1,105 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  btrfs-progs,
++  testers,
++  werf,
++}:
++
++buildGoModule rec {
++  pname = "werf";
++  version = "2.6.1";
++
++  src = fetchFromGitHub {
++    owner = "werf";
++    repo = "werf";
++    rev = "v${version}";
++    hash = "sha256-10RyCVF1w5xj/qhFXQTlyrt9HG/4di2fUwUtDHU6t44=";
++  };
++
++  vendorHash = "sha256-d1Dn+JN8tiBVx7YDbtvLW0YgIW2ENrEdx4gKatYy1hw=";
++
++  proxyVendor = true;
++
++  subPackages = [ "cmd/werf" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs =
++    lib.optionals stdenv.isLinux [ btrfs-progs ]
++    ++ lib.optionals stdenv.hostPlatform.isGnu [ stdenv.cc.libc.static ];
++
++  CGO_ENABLED = if stdenv.isLinux then 1 else 0;
++
++  ldflags =
++    [
++      "-s"
++      "-w"
++      "-X github.com/werf/werf/v2/pkg/werf.Version=v${version}"
++    ]
++    ++ lib.optionals (CGO_ENABLED == 1) [
++      "-extldflags=-static"
++      "-linkmode external"
++    ];
++
++  tags =
++    [
++      "containers_image_openpgp"
++      "dfrunmount"
++      "dfrunnetwork"
++      "dfrunsecurity"
++      "dfssh"
++    ]
++    ++ lib.optionals (CGO_ENABLED == 1) [
++      "cni"
++      "exclude_graphdriver_devicemapper"
++      "netgo"
++      "no_devmapper"
++      "osusergo"
++      "static_build"
++    ];
++
++  preCheck =
++    ''
++      # Test all targets.
++      unset subPackages
++
++      # Remove tests that require external services.
++      rm -rf \
++        integration/suites \
++        pkg/true_git/*test.go \
++        test/e2e
++    ''
++    + lib.optionalString (CGO_ENABLED == 0) ''
++      # A workaround for osusergo.
++      export USER=nixbld
++    '';
++
++  postInstall = ''
++    installShellCompletion --cmd werf \
++      --bash <($out/bin/werf completion --shell=bash) \
++      --zsh <($out/bin/werf completion --shell=zsh)
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = werf;
++    command = "werf version";
++    version = src.rev;
++  };
++
++  meta = with lib; {
++    description = "GitOps delivery tool";
++    mainProgram = "werf";
++    longDescription = ''
++      The CLI tool gluing Git, Docker, Helm & Kubernetes with any CI system to
++      implement CI/CD and Giterminism.
++    '';
++    homepage = "https://werf.io";
++    changelog = "https://github.com/werf/werf/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 290279f78a99..15e7a18f5444 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40714,8 +40714,6 @@ with pkgs;
+ 
+   webwormhole = callPackage ../tools/networking/webwormhole { };
+ 
+-  werf = callPackage ../applications/networking/cluster/werf { };
+-
+   yor = callPackage ../applications/networking/cluster/yor { };
+ 
+   wifi-password = callPackage ../os-specific/darwin/wifi-password { };

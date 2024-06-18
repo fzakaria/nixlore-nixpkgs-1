@@ -1,25 +1,27 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: add commandLineArgs
-Date: Tue, 18 Jun 2024 08:33:30 +0000
-Message-ID: <319539.c2175525104@nixpkgs.nixlore.dev>
-In-Reply-To: <319539@nixpkgs.nixlore.dev>
-References: <319539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wstunnel: 9.6.2 -> 9.7.0
+Date: Tue, 18 Jun 2024 08:51:09 +0000
+Message-ID: <319516.rc1644091319@nixpkgs.nixlore.dev>
+In-Reply-To: <319516.rc1643144384@nixpkgs.nixlore.dev>
+References: <319516@nixpkgs.nixlore.dev> <319516.rc1643144384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319539#issuecomment-2175525104
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319516#discussion_r1644091319
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really follow how electron behaves on different platforms these days. I find it odd that the same electron binary needs different GPU configurations depending on the (JS) application it is running. Also, while this is an easy change to make, undoing it in the future will be a break for anyone relying on it.
+> diff --git a/pkgs/by-name/ws/wstunnel/package.nix b/pkgs/by-name/ws/wstunnel/package.nix
+> @@ -1,32 +1,44 @@
+> [...]
+> +, testers
+> +, wstunnel
+> +, nixosTests
+>  }:
+>  
+> -rustPlatform.buildRustPackage rec {
+> +let
+>    pname = "wstunnel";
 
-That said, did you realise that the line above your change already sets `--ozone-platform=wayland` under some conditions? I'd find it confusing if I were to override it with something like:
-
-```nix
-electron.override {
-  commandLineArgs = ["a" "b" "c"];
-}
-```
-
-and suddenly my `ps aux | grep electron` shows that `--ozone-platform=wayland` is also set. For Nix newbies, this may be quite unexpected behaviour.
+Right, I inlined it.

@@ -1,26 +1,34 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Seafile: 10.0.1 -> 11.0.12
-Date: Mon, 17 Jun 2024 20:31:57 +0000
-Message-ID: <318727.c2174370830@nixpkgs.nixlore.dev>
-In-Reply-To: <318727@nixpkgs.nixlore.dev>
-References: <318727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] jellyfin/jellyfin-web: 10.9.3 -> 10.9.6
+Date: Tue, 18 Jun 2024 02:33:17 +0000
+Message-ID: <318923.c2174837312@nixpkgs.nixlore.dev>
+In-Reply-To: <318923@nixpkgs.nixlore.dev>
+References: <318923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318727#issuecomment-2174370830
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318923#issuecomment-2174837312
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've been put off by the deprecation of sqlite (see [upstream changelog](https://manual.seafile.com/upgrade/upgrade_notes_for_11.0.x/#dropped-sqlite-database-support)). It seems to work, but I wouldn't assume this will be the case for long. Are you aware of a decision change?
+It seems this broke the jellyfin-web stuff:
 
-No, I just missed that in the changelog somehow :facepalm:
-I'll re-draft this and see if I can get mysql working in a decent amount of time.
-
->  I see you setup seahub DB from the sql scripts, I've relied on django migrations because it felt weird to have both mechanisms in place. But I guess this is closer to what upstream does.
-
-I actually undid this, I originally thought the SQL script was required because during my first attempted upgrade the migration silently failed. The django migrations do work normally and are simpler to use so I've reverted to only using them.
-
->  Regarding CSRF protection, disabling it is not an option (at least to me), but the CSRF_TRUSTED_ORIGINS approach in conf is quite common (and recommended by upstream). Maybe we should expose this through the module (alternatively, this can already be set through extraConfig)?
-
-By "disabling" CSRF I meant simply adding the domain to CSRF_TRUSTED_ORIGINS, because I saw this as "bypassing" the protection for that specific origin - it was just bad phrasing from me. Exposing the setting in the module seems like a good choice considering how often this will be required for users to set.
+```
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Jellyfin version: 10.9.6
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Environment Variables: ["[JELLYFIN_LOG_DIR, /var/lib/jellyfin/log]", "[DOTNET_ROOT, /nix/store/996mc4y033bwszya06x9bfqhf6b31fn2-aspnetcore-runtime-8.0.6]"]
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Arguments: ["/nix/store/6k8bgqczqfkhgmc3jnm54br9rlh4fx07-jellyfin-10.9.6/lib/jellyfin/jellyfin.dll", "--datadir", "/var/lib/jellyfin", "--configdir", "/var/lib/jellyfin/config", "--cachedir", "/var/cache/jellyfin", "--logdir", "/var/lib/jellyfin/log"]
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Operating system: NixOS 24.11 (Vicuna)
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Architecture: X64
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: 64-Bit Process: True
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: User Interactive: True
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Processor count: 8
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Program data path: /var/lib/jellyfin
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Log directory path: /var/lib/jellyfin/log
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Config directory path: /var/lib/jellyfin/config
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Cache path: /var/cache/jellyfin
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Web resources path: /nix/store/6k8bgqczqfkhgmc3jnm54br9rlh4fx07-jellyfin-10.9.6/lib/jellyfin/jellyfin-web
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [INF] [1] Main: Application directory: /nix/store/6k8bgqczqfkhgmc3jnm54br9rlh4fx07-jellyfin-10.9.6/lib/jellyfin/
+Jun 17 20:25:21 box jellyfin[109458]: [20:25:21] [ERR] [1] Main: The server is expected to host the web client, but the provided content directory is either invalid or empty: /nix/store/6k8bgqczqfkhgmc3jnm54br9rlh4fx07-jellyfin-10.9.6/lib/jellyfin/jellyfin-web. If you do not want to host the web client with the server, you may set the '--nowebclient' command line flag, or set'hostwebclient=false' in your config settings
+Jun 17 20:25:21 box systemd[1]: jellyfin.service: Main process exited, code=exited, status=1/FAILURE
+```

@@ -1,29 +1,88 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
-Date: Tue, 18 Jun 2024 19:22:37 +0000
-Message-ID: <319818.rc1644941560@nixpkgs.nixlore.dev>
-In-Reply-To: <319818.rc1644322450@nixpkgs.nixlore.dev>
-References: <319818@nixpkgs.nixlore.dev> <319818.rc1644322450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.8 -> 0.4.9
+Date: Tue, 18 Jun 2024 20:25:10 +0000
+Message-ID: <319920.c2176908040@nixpkgs.nixlore.dev>
+In-Reply-To: <319920@nixpkgs.nixlore.dev>
+References: <319920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#discussion_r1644941560
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319920#issuecomment-2176908040
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  npmDepsHash = "sha256-VQXljlIHAE2o10cXQlsyhTvBSp3/ycQOJydQGNMiWuk=";
-> +
-> +  dontNpmBuild = true;
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/{bash-completion/completions,zsh/site-functions}
-> +    $out/bin/clever --bash-autocomplete-script $out/bin/clever > $out/share/bash-completion/completions/clever
+Result of `nixpkgs-review pr 319920` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed, thanks I did not know about this one and it is indeed a lot better this way :+1: 
+  2 packages marked as broken and skipped:
 
-Seems like I've picked up formatting issues when rebasing, don't really know why but I'll check tomorrow to fix CI checks.
+- khoj
+- khoj.dist
+
+  8 packages failed to build:
+
+- maigret
+- maigret.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- sasview
+- sasview.dist
+
+  54 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

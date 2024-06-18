@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 1.5.0 -> 1.5.1
-Date: Tue, 18 Jun 2024 08:20:05 +0000
-Message-ID: <320663.merged.1718698805@nixpkgs.nixlore.dev>
-In-Reply-To: <320663@nixpkgs.nixlore.dev>
-References: <320663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.21 -> 0.5.22
+Date: Tue, 18 Jun 2024 08:20:30 +0000
+Message-ID: <320676.r2124845980@nixpkgs.nixlore.dev>
+In-Reply-To: <320676@nixpkgs.nixlore.dev>
+References: <320676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320663
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320676#pullrequestreview-2124845980
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa78eace4e0fc29003396961482cc3a207ed5e5.
+Approved.
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

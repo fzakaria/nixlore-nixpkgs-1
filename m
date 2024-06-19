@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: guard assertion messages against eval failures
-Date: Wed, 19 Jun 2024 18:19:36 +0000
-Message-ID: <320846.c2179275259@nixpkgs.nixlore.dev>
-In-Reply-To: <320846@nixpkgs.nixlore.dev>
-References: <320846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
+Date: Wed, 19 Jun 2024 18:20:22 +0000
+Message-ID: <320597.c2179276105@nixpkgs.nixlore.dev>
+In-Reply-To: <320597@nixpkgs.nixlore.dev>
+References: <320597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320846#issuecomment-2179275259
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2179276105
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron I really dislike this method of repeating the condition in the message to replace the message with a more nonsense one. I think it would have been better for this to have simply altered the behavior of the `assertions` option, maybe with an `apply` setting for the type of `message`, so that it replaces the message with `"assertion not triggered"` or something.
+Good find, my guess is that they needed to do that because certain unnamed distributions started blindly enabling the flag in their builds before it was possible to test for breakage.
+
+I guess we could make `pkgsExtraHardening` revert that change.

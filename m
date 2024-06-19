@@ -1,23 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: wrap up loose ends in js context
-Date: Wed, 19 Jun 2024 12:16:59 +0000
-Message-ID: <321004.rc1646065462@nixpkgs.nixlore.dev>
-In-Reply-To: <321004.rc1646014918@nixpkgs.nixlore.dev>
-References: <321004@nixpkgs.nixlore.dev> <321004.rc1646014918@nixpkgs.nixlore.dev>
+Subject: Re: Quarto cant compile typst document, because unexpected version is used
+Date: Wed, 19 Jun 2024 12:22:09 +0000
+Message-ID: <321006.c2178568123@nixpkgs.nixlore.dev>
+In-Reply-To: <321006@nixpkgs.nixlore.dev>
+References: <321006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321004#discussion_r1646065462
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321006#issuecomment-2178568123
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
-> @@ -24,6 +24,13 @@ self: super:
->      aeson = self.aeson_1_5_6_0;
->    });
->  
-> +  # Some Hackage packages reference this attribute, which exists only in the
-> +  # GHCJS package set. We provide a dummy version here to fix potential
+Ah, unfortunately we will have to wait until Quarto 1.5 is released to have typst 0.11 support… Right now I can't figure out which patches to apply to get typst 0.11 support, and I don't think we can downgrade typst either.
 
-Oh hmm yeah what even happened here? Taking a better look
+You could always use a fixed version of nixpkgs before the typst upgrade, if you need that feature right now.

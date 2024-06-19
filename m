@@ -1,46 +1,50 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "Eric Drechsel" <eric@pdxhub.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hydra-menu: init at 0-unstable-2024-06-18
-Date: Wed, 19 Jun 2024 02:09:15 +0000
-Message-ID: <320916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hydra-menu: init at 0-unstable-2024-06-18
+Date: Wed, 19 Jun 2024 02:09:16 +0000
+Message-ID: <320916.patch.ffba39f7b111@nixpkgs.nixlore.dev>
+In-Reply-To: <320916@nixpkgs.nixlore.dev>
+References: <320916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320916/commits/ffba39f7b1114d50ee77664dc626226b904d3205
 X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [hydra](https://github.com/emad-elsaid/hydra) console menu (clone of emacs hydra) as *hydra-menu*. Similar functionality to existing package tydra but that one isn't currently maintained.
-
-No release yet ~~so this is a draft~~ using unstable version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @emad-elsaid
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/320916
-base-commit: 282a8256970deb911b35a51f4ad1fa817a538cc5
+ pkgs/by-name/hy/hydra-menu/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hydra-menu/package.nix
+
+diff --git a/pkgs/by-name/hy/hydra-menu/package.nix b/pkgs/by-name/hy/hydra-menu/package.nix
+new file mode 100644
+index 000000000000..e1b72a11ace8
+--- /dev/null
++++ b/pkgs/by-name/hy/hydra-menu/package.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, fetchFromGitHub }:
++stdenv.mkDerivation rec {
++  name = "hydra-menu";
++  version = "0-unstable-2024-06-18";
++
++  src = fetchFromGitHub {
++    owner = "emad-elsaid";
++    repo = "hydra";
++    rev = "92d59e3a440eb9ebe098551ba972c894b1601f7f";
++    sha256 = "dSwxIiFqfNp5OhTWl1OCc1XYgMG3pqYfXtQM7thvGOQ=";
++  };
++
++  makeFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "prefix="
++  ];
++
++  meta = with lib; {
++    description = "A C implementation of Emacs Hydra to be used in the terminal.";
++    homepage = "https://hydra.emadelsaid.com/";
++    license = licenses.gpl3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ edrex ];
++  };
++}

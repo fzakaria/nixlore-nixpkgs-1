@@ -1,35 +1,105 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
-Date: Wed, 19 Jun 2024 18:29:01 +0000
-Message-ID: <320597.c2179286136@nixpkgs.nixlore.dev>
-In-Reply-To: <320597@nixpkgs.nixlore.dev>
-References: <320597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: convert makeWrapperArgs to an array
+Date: Wed, 19 Jun 2024 18:29:27 +0000
+Message-ID: <320851.c2179286780@nixpkgs.nixlore.dev>
+In-Reply-To: <320851@nixpkgs.nixlore.dev>
+References: <320851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2179286136
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320851#issuecomment-2179286780
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I actually do see it now but not how I originally thought.
+Result of `nixpkgs-review pr 320851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-GLIBC_TUNABLES=glibc.cpu.hwcaps=SHSTK strace ./result/bin/gqrx 2>&1 | grep prctl
-arch_prctl(ARCH_SET_FS, 0x7f849aa68740) = 0
-arch_prctl(ARCH_SHSTK_ENABLE, 0x1)      = 0
-arch_prctl(ARCH_SHSTK_STATUS, 0x7fffc5c5d400) = 0
-arch_prctl(ARCH_SET_FS, 0x7f0cf80e2f40) = 0
-```
+  1 package failed to build:
 
-```
-strace ./result/bin/gqrx 2>&1 | grep prctl
-arch_prctl(ARCH_SET_FS, 0x7fa38e6a8740) = 0
-arch_prctl(ARCH_SET_FS, 0x7fe76625bf40) = 0
-```
+- nexusmods-app-unfree
 
-Per https://docs.kernel.org/next/x86/shstk.html#proc-status it may not be enabled though?
+  81 packages built:
 
-> To check if an application is actually running with shadow stack, the user can read the /proc/$PID/status. It will report “wrss” or “shstk” depending on what is enabled.
+- ArchiSteamFarm
+- alttpr-opentracker
+- am2rlauncher
+- audiobookshelf
+- avalonia-ilspy
+- azure-functions-core-tools
+- beatsabermodmanager
+- bicep
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-outdated
+- eventstore
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- kavita
+- knossosnet
+- libation
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nexusmods-app
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- parabolic
+- pbm
+- pinta
+- ps3-disc-dumper
+- pupdate
+- retrospy
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- technitium-dns-server
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tone
+- torrentstream
+- wasabibackend
+- xivlauncher
 
-Nothing there.
+`nexusmods-app-unfree` seems to build on its own so seems to be some kind of flakyness/concurrency issue, probably unrelated to this PR.

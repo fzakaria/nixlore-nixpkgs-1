@@ -1,37 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.pytest-cov: 4.1.0 -> 5.0.0
-Date: Wed, 19 Jun 2024 03:15:50 +0000
-Message-ID: <320924.patch.19d9ff0de1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.pytest-md-report: 0.5.1 -> 0.6.2
+Date: Wed, 19 Jun 2024 03:15:51 +0000
+Message-ID: <320924.patch.0ddccff32a99@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/19d9ff0de1e666e66d5bd3bd88cbc59b90b8c1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/0ddccff32a99703117a38c80bc652beb75296ac1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/thombashi/pytest-md-report/releases/tag/v0.6.2
 ---
- pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-md-report/default.nix  | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
-index 15158fe0e0e8..07f162465f9e 100644
---- a/pkgs/development/python-modules/pytest-cov/default.nix
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/pytest-md-report/default.nix b/pkgs/development/python-modules/pytest-md-report/default.nix
+index 8a624e6e48df..5caa41592589 100644
+--- a/pkgs/development/python-modules/pytest-md-report/default.nix
++++ b/pkgs/development/python-modules/pytest-md-report/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
++  setuptools-scm,
+   pytablewriter,
+   pytest,
+   tcolorpy,
+@@ -12,16 +14,22 @@
  
  buildPythonPackage rec {
-   pname = "pytest-cov";
--  version = "4.1.0";
-+  version = "5.0.0";
-   format = "setuptools";
+   pname = "pytest-md-report";
+-  version = "0.5.1";
+-  format = "setuptools";
++  version = "0.6.2";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OQSxPfv+xH8AO453/VtYnNEZBKId3xqzimTyBNahDvY=";
-+    hash = "sha256-WDe1jp9uvTNbD4Bg7szmm2YkFbFtxQOIOgL0Xf6xSFc=";
+-    inherit pname version;
+-    hash = "sha256-WzPspBVcrtcDqZI+PuAttfI7YBKC5DW5IM+Y7iUdQFI=";
++    pname = "pytest_md_report";
++    inherit version;
++    hash = "sha256-XpbGVevJtcPHt4v3xTgsH2gFbpaQRDAlJ5D4c33lzpk=";
    };
  
-   buildInputs = [ pytest ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
+   propagatedBuildInputs = [
+     pytablewriter
+     tcolorpy

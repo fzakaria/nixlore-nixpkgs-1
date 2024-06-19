@@ -1,27 +1,26 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lrcget: init at 0.4.0
-Date: Wed, 19 Jun 2024 10:12:07 +0000
-Message-ID: <318068.rc1645858586@nixpkgs.nixlore.dev>
-In-Reply-To: <318068.rc1641609694@nixpkgs.nixlore.dev>
-References: <318068@nixpkgs.nixlore.dev> <318068.rc1641609694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] haskellPackages: another round of mass-rebuilds
+Date: Wed, 19 Jun 2024 11:38:58 +0000
+Message-ID: <318363.c2178481831@nixpkgs.nixlore.dev>
+In-Reply-To: <318363@nixpkgs.nixlore.dev>
+References: <318363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#discussion_r1645858586
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318363#issuecomment-2178481831
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    '';
-> +  };
-> +
-> +  # copy the frontend static resources to final build directory
-> +  # Also modify tauri.conf.json so that it expects the resources at the new location
-> +  postPatch = ''
-> +    mkdir -p frontend
-> +    cp -r ${frontend}/* frontend
+> ghcjs-dom-hello is failing on aarch64-darwin
 
-in my opinion the `${}` syntax is easier to read
+I think it's not specific to the package and needs the cctools bump, see https://github.com/NixOS/nixpkgs/pull/316277#issue-2328679911
+
+> I think building ghcjs-base simply makes no sense on these plattforms does it?
+Is that a result of removing the  = null overrides from configuration-common?
+
+Correct
+
+> ghcjs-base and ghcjs-websockets are currently failing on all linux and darwin platforms
+
+https://github.com/NixOS/nixpkgs/pull/321004

@@ -1,47 +1,83 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlto: 0.0.28 -> 0.0.29
-Date: Wed, 19 Jun 2024 21:06:03 +0000
-Message-ID: <321117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlto: 0.0.28 -> 0.0.29
+Date: Wed, 19 Jun 2024 21:06:04 +0000
+Message-ID: <321117.patch.5f2e83c77747@nixpkgs.nixlore.dev>
+In-Reply-To: <321117@nixpkgs.nixlore.dev>
+References: <321117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117/commits/5f2e83c77747e3eaa3b66854d0d697c42ab740bf
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/xmlto/default.nix | 30 +++++++-----------------
+ 1 file changed, 9 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321117
-base-commit: af6f4306abc61dda69aca9b827db8c40748b34e6
+diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+index 848b72eee087..a29ef2aaed69 100644
+--- a/pkgs/tools/typesetting/xmlto/default.nix
++++ b/pkgs/tools/typesetting/xmlto/default.nix
+@@ -1,11 +1,11 @@
+ {
++  autoreconfHook,
+   bash,
+   coreutils,
+   docbook_xml_dtd_45,
+   docbook_xsl,
+   docbook-xsl-ns,
+-  fetchpatch,
+-  fetchurl,
++  fetchgit,
+   findutils,
+   flex,
+   getopt,
+@@ -22,32 +22,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xmlto";
+-  version = "0.0.28";
++  version = "0.0.29";
+ 
+-  src = fetchurl {
+-    url = "https://releases.pagure.org/xmlto/xmlto-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-ETDfOnlX659vDSnkqhx1cyp9+21jm+AThZtcfsVCEnY=";
++  src = fetchgit {
++    url = "https://pagure.io/xmlto.git";
++    rev = finalAttrs.version;
++    hash = "sha256-wttag8J1t9cBPBHNY7me2H0IPOzS8IjfCLIHNWq67Do=";
+   };
+ 
+-  # Note: These patches modify `xmlif/xmlif.l`, which requires `flex` to be rerun.
+-  patches = [
+-    # Fixes implicit `int` on `main`, which is an error with clang 16.
+-    (fetchpatch {
+-      url = "https://pagure.io/xmlto/c/8e34f087bf410bcc5fe445933d6ad9bae54f24b5.patch";
+-      hash = "sha256-z5riDBZBVuFeBcjI++dAl3nTIgOPau4Gag0MJbYt+cc=";
+-    })
+-    # Fixes implicit `int` on `ifsense`, which is also an error with clang 16.
+-    (fetchpatch {
+-      url = "https://pagure.io/xmlto/c/1375e2df75530cd198bd16ac3de38e2b0d126276.patch";
+-      hash = "sha256-fM6ZdTigrcC9cbXiKu6oa5Hs71mrREockB1wRlw6nDk=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs xmlif/test/run-test
+ 
+     substituteInPlace "xmlto.in" \
+-      --replace-fail "@BASH@" "${bash}/bin/bash" \
++      --replace-fail "@XMLTO_BASH_PATH@" "${bash}/bin/bash" \
+       --replace-fail "@FIND@" "${findutils}/bin/find" \
+       --replace-fail "@GETOPT@" "${getopt}/bin/getopt" \
+       --replace-fail "@GREP@" "${gnugrep}/bin/grep" \
+@@ -64,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # `libxml2' provides `xmllint', needed at build-time and run-time.
+   # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
+   nativeBuildInputs = [
++    autoreconfHook
+     makeWrapper
+     flex
+     getopt

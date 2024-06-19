@@ -1,51 +1,36 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] lix: 2.90-beta.1 -> 2.90.0-rc1
-Date: Wed, 19 Jun 2024 18:41:53 +0000
-Message-ID: <321090@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libretro.stella: unstable-2024-06-08 -> unstable-2024-06-15
+Date: Wed, 19 Jun 2024 18:41:54 +0000
+Message-ID: <321090.patch.7c86ce4851a9@nixpkgs.nixlore.dev>
+In-Reply-To: <321090@nixpkgs.nixlore.dev>
+References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/7c86ce4851a92e33d72b7a97ec6ac2b1cf4bcd88
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-RC1 is now out, enjoy your "Vanilla" ice cream responsibly!
-
-https://git.lix.systems/lix-project/lix/commits/tag/2.90.0-rc1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321090
-base-commit: b5d723ae3aa5b41fd46043b4c5cf685019a8dac5
+diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
+index a4b58fa08e1a..295dfdecc3d9 100644
+--- a/pkgs/applications/emulators/retroarch/hashes.json
++++ b/pkgs/applications/emulators/retroarch/hashes.json
+@@ -794,10 +794,10 @@
+         "src": {
+             "owner": "stella-emu",
+             "repo": "stella",
+-            "rev": "1c2dceab2b74980effb8d6497ea64fc3bd6b0be3",
+-            "hash": "sha256-UeuSHHAZV798sSws32PhcBq9q2bGfX758mR+mIEnX+I="
++            "rev": "b477cb56bc6fd8b6977dcee279f16de01348bdae",
++            "hash": "sha256-jGyEah9eBEvNB4HewL60yXZvpHseeScYrHsRtzUtjN8="
+         },
+-        "version": "unstable-2024-06-08"
++        "version": "unstable-2024-06-15"
+     },
+     "stella2014": {
+         "fetcher": "fetchFromGitHub",

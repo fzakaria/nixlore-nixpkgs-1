@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptscript: 0.5.0 -> 0.8.2
-Date: Wed, 19 Jun 2024 05:33:05 +0000
-Message-ID: <320386.merged.1718775185@nixpkgs.nixlore.dev>
-In-Reply-To: <320386@nixpkgs.nixlore.dev>
-References: <320386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
+Date: Wed, 19 Jun 2024 05:56:19 +0000
+Message-ID: <320475.rc1645446217@nixpkgs.nixlore.dev>
+In-Reply-To: <320475.rc1643198399@nixpkgs.nixlore.dev>
+References: <320475@nixpkgs.nixlore.dev> <320475.rc1643198399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320386
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1645446217
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c98ea30cf96af3c502eaf1a491c6f579ae87a41.
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  KMODDIR = "${builtins.placeholder "out"}/kernel";
+> +
+> +  meta = with lib; {
+> +    description = "GPU firmware for FreeBSD drm-kmod";
+> +    platforms = lib.platforms.freebsd;
+> +    license =
+> +      lib.optional withAmd licenses.unfreeRedistributableFirmware
+> +      # Intel license requires no modification, this will wrap firmware files in an ELF
+
+I took a look at the actual license file and it seems that it's the latter. I updated the verbage to be more explicit.

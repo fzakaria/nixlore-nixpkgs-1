@@ -1,29 +1,51 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafanaPlugins.grafana-oncall-app: 1.5.1 -> 1.7.1
-Date: Wed, 19 Jun 2024 07:13:03 +0000
-Message-ID: <320795.c2177922428@nixpkgs.nixlore.dev>
-In-Reply-To: <320795@nixpkgs.nixlore.dev>
-References: <320795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.reolink-aio: 0.9.2 -> 0.9.3
+Date: Wed, 19 Jun 2024 07:13:48 +0000
+Message-ID: <320947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320795#issuecomment-2177922428
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320947
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Build result:
-```
-$ nix-build . -A grafanaPlugins
-/nix/store/ngprkfpynqnqnrk3fqldm1sfwy61xag2-doitintl-bigquery-datasource-2.0.3
-/nix/store/x9yjb67q9d7jxs84p25mgl0d55bvbgxi-grafadruid-druid-datasource-1.4.1
-/nix/store/cgkgk8nrnqa60yg0nb0fsvzqpbmbch6f-grafana-clickhouse-datasource-3.3.0
-/nix/store/wdy4dx5p6swhfzgnc2bw2wv5zzy1rz3s-grafana-clock-panel-2.1.3
-/nix/store/4lmxhdfi7n80n85jr0m078mw2h0xaq70-grafana-oncall-app-1.7.1
-/nix/store/qnq81rc4nhzmb3d4skh3rq11jdd5kvi9-grafana-piechart-panel-1.6.4
-/nix/store/927h1lnimnga3gb2z8lj7ps19sjmgjx7-grafana-polystat-panel-2.1.4
-/nix/store/85js187szmcmxa1lnpqhbiyn4hc83n4c-grafana-worldmap-panel-1.0.6
-/nix/store/5qypnfwk6k5hpdpf5k08nxh9wi1d706r-redis-app-2.2.1
-/nix/store/9qy4gc7jkc6rfyld21bd9iywlry0ajnl-redis-datasource-2.2.0
-/nix/store/h6bafkxnyyx6jwyj5j0xis95f7l3k2hn-redis-explorer-app-2.1.1
-```
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.9.2...0.9.3
+
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.9.3
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320947
+base-commit: 4eb5dacee9d369540fac3b492cf813d7eb6758b3

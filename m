@@ -1,20 +1,28 @@
-From: "caffineehacker" <caffineehacker@users.noreply.github.com>
+From: "ony" <ony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: rocmPackages_5.rocblas
-Date: Tue, 18 Jun 2024 17:16:03 +0000
-Message-ID: <302412.c2176597980@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jun 2024 07:04:17 +0000
+Message-ID: <302412.c2177904256@nixpkgs.nixlore.dev>
 In-Reply-To: <302412@nixpkgs.nixlore.dev>
 References: <302412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302412#issuecomment-2176597980
-X-GitHub-Login: caffineehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302412#issuecomment-2177904256
+X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rocblas is in the cache (https://hydra.nixos.org/search?query=rocblas), but Ollama was doing an override so it resulted in a cache miss. Does it work if you use nixpkgs after this commit: https://github.com/NixOS/nixpkgs/commit/fbb5b1be5bbce4ee12d0c05030d1acbd75ace3a8
+Nice finding! I tried to pick it from `master`  and it works for me. Thank you.
 
-I can confirm on my system I was getting a cache miss, but now it is able to use rocblas from Hydra after syncing past that point for nixpkgs.
+Would be nice to backport it to  `nixos-24.05`.
+*(making an override seems to be complicated as it is in `let .. in` section and it might be easier to override `.override` to do nothing)*
 
-
-Edit: Another note is that overriding rocblas the way you are doesn't entirely work. It will override a direct reference, but I find that other rocmPackages (e.g. rocsolver and hipblas) still refer to a non-overridden version of rocblas. I'm still trying to figure out the proper way to do that override.
+P.S. Next override to replicate that change works too:
+```nix
+  ollama = pkgs.ollama.override {
+    rocmPackages = pkgs.rocmPackages // {
+      # Ignore overrides for rocblas
+      rocblas = pkgs.rocmPackages.rocblas // { override = (attrs: pkgs.rocmPackages.rocblas); };
+    };
+  };
+```

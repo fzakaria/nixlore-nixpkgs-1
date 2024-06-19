@@ -1,28 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-gvm: 24.3.0 -> 24.6.0
-Date: Wed, 19 Jun 2024 08:42:51 +0000
-Message-ID: <320949.c2178106657@nixpkgs.nixlore.dev>
-In-Reply-To: <320949@nixpkgs.nixlore.dev>
-References: <320949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.128 -> 1.34.129, python312Packages.botocore-stubs: 1.34.128 -> 1.34.129
+Date: Wed, 19 Jun 2024 08:44:02 +0000
+Message-ID: <320960.c2178110977@nixpkgs.nixlore.dev>
+In-Reply-To: <320960@nixpkgs.nixlore.dev>
+References: <320960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320949#issuecomment-2178106657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320960#issuecomment-2178110977
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 320960` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages built:
+  14 packages built:
 
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python311Packages.gvm-tools)
-- gvm-tools.dist (python311Packages.gvm-tools.dist)
-- python311Packages.python-gvm
-- python311Packages.python-gvm.dist
-- python312Packages.gvm-tools
-- python312Packages.gvm-tools.dist
-- python312Packages.python-gvm
-- python312Packages.python-gvm.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

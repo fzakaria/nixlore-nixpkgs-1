@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] renode-unstable: 1.15.0+20240609git09f623310 -> 1.15.1+20240615gitdd55f8ea4
-Date: Wed, 19 Jun 2024 18:43:28 +0000
-Message-ID: <321090.patch.f8a9b937d8b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] tart: 2.11.1 -> 2.12.0
+Date: Wed, 19 Jun 2024 18:43:29 +0000
+Message-ID: <321090.patch.ed8399123ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/f8a9b937d8b6306dae070f45bebdbb955a648bc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/ed8399123ac777c7dcadfd9eaf558e571b6c4949
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
+ pkgs/applications/virtualization/tart/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index 9938de1d8d85..6fb753a1cbad 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -5,11 +5,11 @@
- 
- renode.overrideAttrs (finalAttrs: _: {
-   pname = "renode-unstable";
--  version = "1.15.0+20240609git09f623310";
-+  version = "1.15.1+20240615gitdd55f8ea4";
+diff --git a/pkgs/applications/virtualization/tart/default.nix b/pkgs/applications/virtualization/tart/default.nix
+index 60a84cd30675..d0f2f3a0127e 100644
+--- a/pkgs/applications/virtualization/tart/default.nix
++++ b/pkgs/applications/virtualization/tart/default.nix
+@@ -10,11 +10,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tart";
+-  version = "2.11.1";
++  version = "2.12.0";
  
    src = fetchurl {
-     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
--    hash = "sha256-jbPvMzGXdBXT92aPXBQzw74hXW9JJeTZQgXKvILMlo0=";
-+    hash = "sha256-CxV92sGxRlITi0jhi/O0J/FwLGyJVS7niIzlO3s3pis=";
+       url = "https://github.com/cirruslabs/tart/releases/download/${finalAttrs.version}/tart-arm64.tar.gz";
+-      hash = "sha256-LOU7nCJChXgYq10AeZVAMa/QSUD4AKUSLLUKUBrk4UA=";
++      hash = "sha256-+33Z7M9Y8fWFfCBNJrXHljwoAn7p70+yvTmBwx1X68M=";
    };
+   sourceRoot = ".";
  
-   passthru.updateScript =

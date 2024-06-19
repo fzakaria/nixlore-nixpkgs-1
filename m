@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.tomlkit: 0.12.4 -> 0.12.5
-Date: Wed, 19 Jun 2024 03:16:48 +0000
-Message-ID: <320924.patch.4cc4c34d592a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.torchdiffeq: 0.2.3 -> 0.2.4
+Date: Wed, 19 Jun 2024 03:16:49 +0000
+Message-ID: <320924.patch.c5a0b31440ae@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/4cc4c34d592a967753a2deebc4df0d543d414c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/c5a0b31440aecece5107b8dc4e44f01db807b292
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sdispater/tomlkit/blob/0.12.5/CHANGELOG.md
 ---
- pkgs/development/python-modules/tomlkit/default.nix | 4 ++--
+ pkgs/development/python-modules/torchdiffeq/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-index e398075acca8..85f9ed273b7d 100644
---- a/pkgs/development/python-modules/tomlkit/default.nix
-+++ b/pkgs/development/python-modules/tomlkit/default.nix
+diff --git a/pkgs/development/python-modules/torchdiffeq/default.nix b/pkgs/development/python-modules/torchdiffeq/default.nix
+index ba3eda8cafbb..455450a718c1 100644
+--- a/pkgs/development/python-modules/torchdiffeq/default.nix
++++ b/pkgs/development/python-modules/torchdiffeq/default.nix
 @@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "tomlkit";
--  version = "0.12.4";
-+  version = "0.12.5";
-   format = "pyproject";
+   pname = "torchdiffeq";
+-  version = "0.2.3";
++  version = "0.2.4";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-fKHPwSIygGUXqFFQR7pmoZNp5x7fJDnQ9YJPkQMrbMM=";
-+    hash = "sha256-7vNPujmDTU1rc8m6fz5NHEF6Tlb4mn6W4JDdDSS4+zw=";
+-    hash = "sha256-/nX0NLkJCsDCdwLgK+0hRysPhwNb5lgfUe3F1AE+oxo=";
++    hash = "sha256-wOV8PIif7dp/I6YBXb/Nba5QcqBt1u0Q6CAMIAmEQEM=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+   propagatedBuildInputs = [

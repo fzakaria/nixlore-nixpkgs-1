@@ -1,15 +1,19 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Discord withVencord override not working
-Date: Wed, 19 Jun 2024 11:47:50 +0000
-Message-ID: <318608.c2178497391@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jun 2024 12:07:23 +0000
+Message-ID: <318608.c2178533659@nixpkgs.nixlore.dev>
 In-Reply-To: <318608@nixpkgs.nixlore.dev>
 References: <318608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318608#issuecomment-2178497391
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318608#issuecomment-2178533659
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the latest Discord updates, Vencord is currently completely broken for reasons that are unrelated to Nix.
+> I kinda have a similar issue with overriding Vencord, whenever I try to open the settings page it crashes with the following:
+
+This is caused by a breaking change from upstream Discord — see https://github.com/Vendicated/Vencord/issues/2584. This issue should be reserved for Nix-specific problems only.
+
+Also, @kutu-dev has the issue ever been fixed on your end? If so, I think this issue could be closed

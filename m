@@ -1,21 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mathutils: init at 3.3.0
-Date: Wed, 19 Jun 2024 20:11:34 +0000
-Message-ID: <320946.c2179402798@nixpkgs.nixlore.dev>
-In-Reply-To: <320946@nixpkgs.nixlore.dev>
-References: <320946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libimobiledevice: 1.3.0-date=2023-04-30 -> 1.3.0-unstable-2024-05-20, libimobiledevice-glue: 1.2.0 -> 1.3.0
+Date: Wed, 19 Jun 2024 20:11:46 +0000
+Message-ID: <320999.c2179402974@nixpkgs.nixlore.dev>
+In-Reply-To: <320999@nixpkgs.nixlore.dev>
+References: <320999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320946#issuecomment-2179402798
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320999#issuecomment-2179402974
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autra greetings !
-
-can you split into two commits
-
-- maintainers: add autra
-- python3Packages.mathutils: init at 3.3.0 
-as per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Did I rebase to the right branch? Hydra reports the last staging build to be at `2020-10-05`?

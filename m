@@ -1,29 +1,32 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysmenu: init at unstable-2024-06-13
-Date: Wed, 19 Jun 2024 13:54:37 +0000
-Message-ID: <320387.rc1646253732@nixpkgs.nixlore.dev>
-In-Reply-To: <320387.rc1645839485@nixpkgs.nixlore.dev>
-References: <320387@nixpkgs.nixlore.dev> <320387.rc1645839485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.44.1 -> 1.46.0 (fix build and outdated electron)
+Date: Wed, 19 Jun 2024 13:59:55 +0000
+Message-ID: <320554.rc1646263856@nixpkgs.nixlore.dev>
+In-Reply-To: <320554.rc1644662673@nixpkgs.nixlore.dev>
+References: <320554@nixpkgs.nixlore.dev> <320554.rc1644662673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320387#discussion_r1646253732
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320554#discussion_r1646263856
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysmenu/package.nix b/pkgs/by-name/sy/sysmenu/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+> @@ -31,17 +31,17 @@ let
 > [...]
-> +  gtkmm4,
-> +  gtk4-layer-shell,
-> +  wrapGAppsHook4,
-> +  unstableGitUpdater,
-> +}:
-> +stdenv.mkDerivation {
-> +  pname = "sysmenu";
-> +  version = "unstable-13-06-2024";
+>      rev = "v${version}";
+> -    hash = "sha256-/ZWpPpxnOCLGswrfbEPvfUn1LpdBQeR5LecRAB0PEhI=";
+> +    hash = "sha256-BSbvgKiI89B+nxp5McBKTJAwgePt27C1QvSQLhTL7pQ=";
+>    };
+>  
+>    patches = [
+> -    ./no-static-lib.patch
+> +    ./0001-no-stabic-lib.patch
 
-@Aleksanaa I'm using that formatting as far as I am aware?
+I don't think we have policy for how to name patches.
+Feel free to keep the prefix.
 
-![image](https://github.com/NixOS/nixpkgs/assets/3139724/8afc2e11-2c17-4433-8f8a-a30f4f9fcb27)
+What made me comment was the fact that the old patch hasn't been deleted and that could have been prevented.
+
+But you fixed that now, thanks. Fine with me.

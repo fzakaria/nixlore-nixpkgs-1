@@ -1,116 +1,49 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-fcitx5: merge with fcitx5-catppuccin
-Date: Wed, 19 Jun 2024 18:55:47 +0000
-Message-ID: <321094.patch.6f52adb1fe16@nixpkgs.nixlore.dev>
-In-Reply-To: <321094@nixpkgs.nixlore.dev>
-References: <321094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: Write config.toml not config
+Date: Wed, 19 Jun 2024 19:02:52 +0000
+Message-ID: <321095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321094/commits/6f52adb1fe16f20a85166fe0b7217ceb5b2cb33e
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321095
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they are the same package
----
- pkgs/by-name/ca/catppuccin-fcitx5/package.nix |  8 +++-
- pkgs/by-name/fc/fcitx5-catppuccin/package.nix | 39 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 8 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/by-name/fc/fcitx5-catppuccin/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ca/catppuccin-fcitx5/package.nix b/pkgs/by-name/ca/catppuccin-fcitx5/package.nix
-index 879b14960b2a..475171ad2cf9 100644
---- a/pkgs/by-name/ca/catppuccin-fcitx5/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-fcitx5/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  unstableGitUpdater,
- }:
- stdenvNoCC.mkDerivation {
-   pname = "catppuccin-fcitx5";
-@@ -14,6 +15,9 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-uFaCbyrEjv4oiKUzLVFzw+UY54/h7wh2cntqeyYwGps=";
-   };
- 
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/share/fcitx5
-@@ -21,11 +25,13 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = {
-     description = "Soothing pastel theme for Fcitx5";
-     homepage = "https://github.com/catppuccin/fcitx5";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pluiedev ];
-+    maintainers = with lib.maintainers; [ pluiedev Guanran928 ];
-     platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/by-name/fc/fcitx5-catppuccin/package.nix b/pkgs/by-name/fc/fcitx5-catppuccin/package.nix
-deleted file mode 100644
-index 954471d71662..000000000000
---- a/pkgs/by-name/fc/fcitx5-catppuccin/package.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{
--  lib,
--  stdenvNoCC,
--  fetchFromGitHub,
--  unstableGitUpdater,
--}:
--stdenvNoCC.mkDerivation {
--  pname = "fcitx5-catppuccin";
--  version = "0-unstable-2022-10-05";
--
--  src = fetchFromGitHub {
--    owner = "catppuccin";
--    repo = "fcitx5";
--    rev = "ce244cfdf43a648d984719fdfd1d60aab09f5c97";
--    hash = "sha256-uFaCbyrEjv4oiKUzLVFzw+UY54/h7wh2cntqeyYwGps=";
--  };
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/fcitx5/themes
--    cp -r src/catppuccin-* $out/share/fcitx5/themes
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = unstableGitUpdater { };
--
--  meta = with lib; {
--    description = "Soothing pastel theme for Fcitx5";
--    homepage = "https://github.com/catppuccin/fcitx5";
--    license = licenses.mit;
--    maintainers = with maintainers; [ Guanran928 ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6609a49b3191..1e842da8fc01 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -376,6 +376,7 @@ mapAliases ({
-   faustStk = faustPhysicalModeling; # Added 2023-05-16
-   fastnlo = fastnlo-toolkit; # Added 2021-04-24
-   fastnlo_toolkit = fastnlo-toolkit; # Added 2024-01-03
-+  fcitx5-catppuccin = catppuccin-fcitx5; # Added 2024-06-19
-   inherit (luaPackages) fennel; # Added 2022-09-24
-   fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve
-   FIL-plugins = fil-plugins; # Added 2024-06-12
+Changes the rust infra to write cargo config to .cargo/config.toml insted of .cargo/config since the latter is deprecated (since 1.38?) and is now warning on stderr.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321095
+base-commit: 4cc52593cd4c6ed72a8c151fa437e87d21a086c5

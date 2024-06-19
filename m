@@ -1,37 +1,170 @@
 From: "John Schmidt" <john@schmidthaus.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add p4p4j0hn
-Date: Wed, 19 Jun 2024 22:00:50 +0000
-Message-ID: <321125.patch.7e3ddae8312e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brother-dcpl2550dw: init at 4.0.0-1
+Date: Wed, 19 Jun 2024 22:00:51 +0000
+Message-ID: <321125.patch.0d09968cd69f@nixpkgs.nixlore.dev>
 In-Reply-To: <321125@nixpkgs.nixlore.dev>
 References: <321125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321125/commits/7e3ddae8312eb399943cb4b6d1a6b5f74098bf02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321125/commits/0d09968cd69f94fa8427423f5ca46bc2590e29b4
 X-GitHub-Login: p4p4j0hn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+This adds the printer driver and cupswrapper for the Brother DCPL2550DW printer/scanner.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 87051d27b230..7f680e4767c3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15313,6 +15313,14 @@
-     github = "p3psi-boo";
-     githubId = 43925055;
-   };
-+  p4p4j0hn = {
-+    name = "John Schmidt";
-+    email = "john@schmidthaus.rocks";
-+    matrix = "@p4p4j0hn:gnulinux.club";
-+    github = "p4p4j0hn";
-+    githubId = 119713522;
-+    keys = [ { fingerprint = "A792 08BD 70D0 2F18 19AB  0AFD 1972 A1A7 296A 2156"; } ];
+I volunteer for maintaining this one as long as I've got the model around.
+---
+ .../br/brother-dcpl2550dw/fix-perm.patch      |  10 ++
+ .../by-name/br/brother-dcpl2550dw/package.nix | 124 ++++++++++++++++++
+ 2 files changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/br/brother-dcpl2550dw/fix-perm.patch
+ create mode 100644 pkgs/by-name/br/brother-dcpl2550dw/package.nix
+
+diff --git a/pkgs/by-name/br/brother-dcpl2550dw/fix-perm.patch b/pkgs/by-name/br/brother-dcpl2550dw/fix-perm.patch
+new file mode 100644
+index 000000000000..b8b71cb26409
+--- /dev/null
++++ b/pkgs/by-name/br/brother-dcpl2550dw/fix-perm.patch
+@@ -0,0 +1,10 @@
++--- a/opt/brother/Printers/DCPL2550DW/cupswrapper/lpdwrapper	2017-07-17 18:34:39.000000000 -0700
+++++ b/opt/brother/Printers/DCPL2550DW/cupswrapper/lpdwrapper	2024-03-22 09:25:37.967798025 -0700
++@@ -379,6 +379,7 @@
++ 
++ 
++ `cp  $basedir/inf/br${PRINTER}rc  $TEMPRC`;
+++`chmod 666  $TEMPRC`;
++ $ENV{BRPRINTERRCFILE} = $TEMPRC;
++ 
++ logprint( 0 , "TEMPRC    = $TEMPRC\n");
+diff --git a/pkgs/by-name/br/brother-dcpl2550dw/package.nix b/pkgs/by-name/br/brother-dcpl2550dw/package.nix
+new file mode 100644
+index 000000000000..62dc544d4857
+--- /dev/null
++++ b/pkgs/by-name/br/brother-dcpl2550dw/package.nix
+@@ -0,0 +1,124 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  dpkg,
++  autoPatchelfHook,
++  makeWrapper,
++  perl,
++  gnused,
++  ghostscript,
++  file,
++  coreutils,
++  gnugrep,
++  which,
++}:
++
++let
++
++  arches = [
++    "x86_64"
++    "i686"
++    "armv7l"
++  ];
++
++  runtimeDeps = [
++    ghostscript
++    file
++    gnused
++    gnugrep
++    coreutils
++    which
++  ];
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "brother-dcpl2550dw";
++  version = "4.0.0-1";
++
++  src = fetchurl {
++    url = "https://download.brother.com/welcome/dlf103577/dcpl2550dwpdrv-${finalAttrs.version}.i386.deb";
++    hash = "sha256-gGW8KDXlmYSMxvI29pfXd/lusg4rd4HaXiGkbBnUuQY=";
 +  };
-   pabloaul = {
-     email = "contact@nojus.org";
-     github = "pabloaul";
++
++  nativeBuildInputs = [
++    dpkg
++    makeWrapper
++    autoPatchelfHook
++  ];
++  buildInputs = [ perl ];
++
++  patches = [
++    # The brother lpdwrapper uses a temporary file to convey the printer settings.
++    # The original settings file will be copied with "400" permissions and the "brprintconflsr3"
++    # binary cannot alter the temporary file later on. This fixes the permissions so the can be modified.
++    # Since this is all in briefly in the temporary directory of systemd-cups and not accessible by others,
++    # it shouldn't be a security concern.
++    ./fix-perm.patch
++  ];
++
++  installPhase =
++    ''
++      runHook preInstall
++      mkdir -p $out
++      cp -ar opt $out/opt
++      # delete unnecessary files for the current architecture
++    ''
++    + lib.concatMapStrings (arch: ''
++      echo Deleting files for ${arch}
++      rm -r "$out/opt/brother/Printers/DCPL2550DW/lpd/${arch}"
++    '') (builtins.filter (arch: arch != stdenv.hostPlatform.linuxArch) arches)
++    + ''
++      # bundled scripts don't understand the arch subdirectories for some reason
++      ln -s \
++        "$out/opt/brother/Printers/DCPL2550DW/lpd/${stdenv.hostPlatform.linuxArch}/"* \
++        "$out/opt/brother/Printers/DCPL2550DW/lpd/"
++
++      # Fix global references and replace auto discovery mechanism with hardcoded values
++      substituteInPlace $out/opt/brother/Printers/DCPL2550DW/lpd/lpdfilter \
++        --replace-fail "my \$BR_PRT_PATH =" "my \$BR_PRT_PATH = \"$out/opt/brother/Printers/DCPL2550DW\"; #" \
++        --replace-fail "PRINTER =~" "PRINTER = \"DCPL2550DW\"; #"
++      substituteInPlace $out/opt/brother/Printers/DCPL2550DW/cupswrapper/lpdwrapper \
++        --replace-fail "my \$basedir = C" "my \$basedir = \"$out/opt/brother/Printers/DCPL2550DW\" ; #" \
++        --replace-fail "PRINTER =~" "PRINTER = \"DCPL2550DW\"; #"
++
++      # Make sure all executables have the necessary runtime dependencies available
++      find "$out" -executable -and -type f | while read file; do
++        wrapProgram "$file" --prefix PATH : "${lib.makeBinPath runtimeDeps}"
++      done
++
++      # Symlink filter and ppd into a location where CUPS will discover it
++      mkdir -p $out/lib/cups/filter
++      mkdir -p $out/share/cups/model
++      mkdir -p $out/etc/opt/brother/Printers/DCPL2550DW/inf
++
++      ln -s $out/opt/brother/Printers/DCPL2550DW/inf/brDCPL2550DWrc \
++        $out/etc/opt/brother/Printers/DCPL2550DW/inf/brDCPL2550DWrc
++      ln -s \
++        $out/opt/brother/Printers/DCPL2550DW/cupswrapper/lpdwrapper \
++        $out/lib/cups/filter/brother_lpdwrapper_DCPL2550DW
++      ln -s \
++        $out/opt/brother/Printers/DCPL2550DW/cupswrapper/brother-DCPL2550DW-cups-en.ppd \
++        $out/share/cups/model/
++      runHook postInstall
++    '';
++
++  meta = with lib; {
++    homepage = "http://www.brother.com/";
++    description = "Brother DCPL2550DW printer driver";
++    longDescription = ''
++      Install this with printing services:
++      ```
++      ...
++        services.printing.enable = true;
++        services.printing.drivers = [
++          pkgs.brother-dcpl2550dw
++        ];
++      ...
++      ```
++    '';
++    license = licenses.unfree;
++    platforms = builtins.map (arch: "${arch}-linux") arches;
++    maintainers = [ maintainers.p4p4j0hn ];
++  };
++})

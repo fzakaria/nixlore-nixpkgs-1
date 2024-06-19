@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cig0" <cig0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.0.2 -> 3.0.3
-Date: Wed, 19 Jun 2024 05:17:27 +0000
-Message-ID: <320937.patch.6518cdbe05bb@nixpkgs.nixlore.dev>
-In-Reply-To: <320937@nixpkgs.nixlore.dev>
-References: <320937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cargo-binstall_1.6.9_=E2=86=92_1.7.1?=
+Date: Wed, 19 Jun 2024 05:19:56 +0000
+Message-ID: <320938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320937/commits/6518cdbe05bb37348c83d82f255dc92a07a8b235
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320938
+X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: cargo-binstall
+- Latest released version: 1.7.1
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index 98f443a28659..375347b22fc1 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    hash = "sha256-h/LN++Jw8Yr08uH5T2Br1YVJtiAToI/1k4YDxqmFCZQ=";
-+    hash = "sha256-vjY8sbNkY/kdQiJ020iUWxIVzxkmpkeLhxBThc6tUuE=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-XVRVrfraI7lQOrQKv0L557903hwZXlzI+9/tpXnAlW0=";
-+  vendorHash = "sha256-rvo3nw9yUfikO82cy6BbukwqwBSrUCCEta3nKBprCbk=";
- 
-   subPackages = [ "cmd/traefik" ];
- 
+- Current version on the unstable channel: 1.6.9
+- Current version on the stable/release channel: 1.6.7
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+/cc @figsoda
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/320938

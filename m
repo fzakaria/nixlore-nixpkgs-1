@@ -1,17 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aflplusplus: 4.10c -> 4.20c
-Date: Fri, 14 Jun 2024 18:14:19 +0000
-Message-ID: <305773.c2168531842@nixpkgs.nixlore.dev>
-In-Reply-To: <305773@nixpkgs.nixlore.dev>
-References: <305773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidpython2: init at 2.1.0
+Date: Wed, 19 Jun 2024 23:25:59 +0000
+Message-ID: <305753.rc1646752406@nixpkgs.nixlore.dev>
+In-Reply-To: <305753.patch.9d942c5b6c92@nixpkgs.nixlore.dev>
+References: <305753@nixpkgs.nixlore.dev> <305753.patch.9d942c5b6c92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#issuecomment-2168531842
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305753#discussion_r1646752406
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll probably pick this up myself soon-ish, but I'm generally a bit conservative with updating this since the upstream build system is not very nixpkgs-friendly. But I'll definitely pick this whenever I do so, so thanks for that.
+> diff --git a/pkgs/development/python-modules/solidpython2/default.nix b/pkgs/development/python-modules/solidpython2/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jeff-dh";
+> +    repo = "SolidPython";
+> +    rev = "v${version}";
+> +    hash = "sha256-Tq3hrsC2MmueCqChk6mY/u/pCjF/pFuU2o3K+qw7ImY=";
+> +  };
+> +
+> +  nativeBuildInputs = [
 
-Disabling tests for this package is probably a bad idea due to the buildsystem.
+```suggestion
+  build-system = [
+```

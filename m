@@ -1,38 +1,42 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] outline: 0.77.1 -> 0.77.2
-Date: Wed, 19 Jun 2024 18:42:00 +0000
-Message-ID: <321090.patch.435baaa3a2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] audion: 0.2.0 -> 0.2.1
+Date: Wed, 19 Jun 2024 18:42:01 +0000
+Message-ID: <321090.patch.3eef41dc3287@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/435baaa3a2d9bbacf2fdef7c1f3f090effd816c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/3eef41dc32876731ad4f1c6bdb3fc4fd25765538
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/outline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/audion/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index 089cd5a0c56d..35437f4fd778 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/au/audion/package.nix b/pkgs/by-name/au/audion/package.nix
+index 0f9b05c527ac..39db0f9d452f 100644
+--- a/pkgs/by-name/au/audion/package.nix
++++ b/pkgs/by-name/au/audion/package.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.77.1";
-+  version = "0.77.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "audion";
+-  version = "0.2.0";
++  version = "0.2.1";
  
    src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-n2TGbCRe/NSX+4lSmLGs2WUh44s+Hr6eblsqnzYNeSs=";
-+    hash = "sha256-Ri2qN7nR79Y1tsUsga/92nS7EuP/nqaUG2FiYJQNAr4=";
+     owner = "audiusGmbH";
+     repo = "audion";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-j8sQCeHpxrpzyY75DypWI9z+JBWq7aaaXPnZh7ksRjc=";
++    hash = "sha256-NtAzh7n5bJXMt73L+FJU3vuNoNgga3wYXdZ2TY8AjIA=";
    };
  
-   nativeBuildInputs = [ makeWrapper prefetch-yarn-deps fixup-yarn-lock ];
+-  cargoHash = "sha256-/x2gjLz73uPY+ouQOxLN2ViET+V/s9jgkgw97yzVj24=";
++  cargoHash = "sha256-0jPAidJu3f3exXkVCLowR1zHsZ3bctWu+O2mQmSwSpE=";
+ 
+   meta = with lib; {
+     description = "Ping the host continuously and write results to a file";

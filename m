@@ -1,70 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.scikit-fmm: 2023.4.2 -> 2024.5.29
-Date: Wed, 19 Jun 2024 03:16:19 +0000
-Message-ID: <320924.patch.c911145b6070@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.scikit-learn: 1.4.2 -> 1.5.0
+Date: Wed, 19 Jun 2024 03:16:20 +0000
+Message-ID: <320924.patch.5eeca5bbd4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/c911145b6070e201ac929cea308e8458f64ae6cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/5eeca5bbd4fe6e75e3460c6335f2c852526e4f06
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://scikit-learn.org/stable/whats_new/v1.5.html#version-1-5-0
 ---
- .../python-modules/scikit-fmm/default.nix     | 29 +++----------------
- 1 file changed, 4 insertions(+), 25 deletions(-)
+ .../python-modules/scikit-learn/default.nix   | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
-index b5ee709b7f62..fb58a91c68e5 100644
---- a/pkgs/development/python-modules/scikit-fmm/default.nix
-+++ b/pkgs/development/python-modules/scikit-fmm/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   fetchPypi,
-   meson-python,
+diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+index 5f9105efbf40..717a732327f7 100644
+--- a/pkgs/development/python-modules/scikit-learn/default.nix
++++ b/pkgs/development/python-modules/scikit-learn/default.nix
+@@ -7,10 +7,9 @@
+   # build-system
+   cython,
+   gfortran,
++  meson-python,
    numpy,
-@@ -10,35 +9,15 @@
+   scipy,
+-  setuptools,
+-  wheel,
+ 
+   # native dependencies
+   glibcLocales,
+@@ -25,20 +24,24 @@
  
  buildPythonPackage rec {
-   pname = "scikit-fmm";
--  version = "2023.4.2";
-+  version = "2024.5.29";
+   pname = "scikit-learn";
+-  version = "1.4.2";
++  version = "1.5.0";
    pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
  
    src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-14ccR/ggdyq6kvJWUe8U5NJ96M45PArjwCqzxuJCPAs=";
-+    pname = "scikit_fmm";
+-    hash = "sha256-2qHEcdlbrQgMbkS0lGyTkKSEKtwwglcsIOT4iE456Vk=";
++    pname = "scikit_learn";
 +    inherit version;
-+    hash = "sha256-sy7J5UKXhuL5K8zr3lBulUMekwNlBFfC8C2VzguVTUE=";
++    hash = "sha256-eJ49sBx1DtbUlvott9UGN4V7RR5XvK6GO/9wfBJHvvc=";
    };
  
--  # TODO: Remove these patches after another stable release is made.
--  # For now, these allow us to build with Python 3.12+ by switching to Meson
--  # and off the deprecated distutils.
--  patches = [
--    (fetchpatch {
--      name = "first-try-at-meson-build.patch";
--      hash = "sha256-Kclg4YrQZL6ZSVsLh6X6DqdztPjDK35L5dp5PqYjzaY=";
--      url = "https://github.com/scikit-fmm/scikit-fmm/commit/a52c0eccb70077553607a5084152316d136b668b.patch";
--    })
--    (fetchpatch {
--      name = "work-in-progress-on-meson-build.patch";
--      hash = "sha256-WvSwBz7exqe1H+CqdoMfT5jEoIHnyt/nbc/CryuEKiA=";
--      url = "https://github.com/scikit-fmm/scikit-fmm/commit/db0e7a5f51541745027c3d081d7841e74587793e.patch";
--    })
--    (fetchpatch {
--      name = "re-cythonize-the-heap-wrapper.patch";
--      hash = "sha256-ro97+06R0szXQ9I8/sR4JAnFxoQwJeiImDcl1Yp9P0Y=";
--      url = "https://github.com/scikit-fmm/scikit-fmm/commit/4168323e209343facd5f6ba93a85893242e781a2.patch";
--    })
--  ];
--
-   postPatch = ''
+-  # Avoid build-system requirements causing failure
+-  prePatch = ''
++  postPatch = ''
      substituteInPlace pyproject.toml \
-       --replace-fail "oldest-supported-numpy" "numpy"
+-      --replace-fail "numpy==2.0.0rc1" "numpy"
++      --replace-fail "numpy>=2.0.0rc2" "numpy"
++
++    substituteInPlace meson.build --replace-fail \
++      "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
++      "'${version}',"
+   '';
+ 
+   buildInputs = [
+@@ -53,10 +56,9 @@ buildPythonPackage rec {
+ 
+   build-system = [
+     cython
++    meson-python
+     numpy
+     scipy
+-    setuptools
+-    wheel
+   ];
+ 
+   dependencies = [

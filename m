@@ -1,21 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: remove with-app-basename flag that exposes LibreWolf in the user agent string when resistFingerprinting is disabled
-Date: Wed, 19 Jun 2024 22:17:47 +0000
-Message-ID: <321083.c2179518716@nixpkgs.nixlore.dev>
-In-Reply-To: <321083@nixpkgs.nixlore.dev>
-References: <321083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.06.11.08.02.stable_01 -> 0.2024.06.11.08.02.stable_03
+Date: Wed, 19 Jun 2024 22:24:40 +0000
+Message-ID: <321127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321083#issuecomment-2179518716
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321127
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix commit title.
+Bot-based backport to `release-24.05`, triggered by a label in #320755.
 
-It must start with package name. Then, `:`. Only then, the description.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-> librewolf: remove with-app-basename flag that exposes LibreWolf in the user agent string when resistFingerprinting is disabled
-
-You can add additional description to the body of commit message. (But not the title.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321127
+base-commit: 3ae565771e104112b1fdc132fb67ae73798881f9

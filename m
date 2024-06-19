@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] ast-grep: 0.22.6 -> 0.23.0
-Date: Wed, 19 Jun 2024 18:43:25 +0000
-Message-ID: <321090.patch.579bf93b22d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python311Packages.weconnect: 0.60.2 -> 0.60.3
+Date: Wed, 19 Jun 2024 18:43:26 +0000
+Message-ID: <321090.patch.b42168f69936@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/579bf93b22d6b552662e0fd5ca3def9d563319bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/b42168f699365751da1809b88f35e791034d5653
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/weconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index c817a6125fc7..e5ffcc27b2ce 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
+index e653d684d447..cba91268a5eb 100644
+--- a/pkgs/development/python-modules/weconnect/default.nix
++++ b/pkgs/development/python-modules/weconnect/default.nix
+@@ -13,7 +13,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "ast-grep";
--  version = "0.22.6";
-+  version = "0.23.0";
+ buildPythonPackage rec {
+   pname = "weconnect";
+-  version = "0.60.2";
++  version = "0.60.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     rev = version;
--    hash = "sha256-QE8bTFlKlaxUeYJoaZyiuv/7zk+Pi3s64Er5YNTUh7I=";
-+    hash = "sha256-QW3ZwALvfSTcvXuH/ploqUD1UJ5fGySIAc3N/TMlB4g=";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "tillsteinbach";
+     repo = "WeConnect-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VM4qCe+VMnfKXioUHTjOeBSniwpq44fvbN1k1jG6puk=";
++    hash = "sha256-eIGzcuSKzcpE6UPQKmv0kcFcIFizWOunfOJDHfcw7Yk=";
    };
  
--  cargoHash = "sha256-tTEZUGC4RHjnAK+fMNkVqgsngBSdVAtoZ5ij3VbzKb4=";
-+  cargoHash = "sha256-MUdHDP+1KQBXy2itOhW6pDuOTwIwXHy4oDfifDRdM94=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   postPatch = ''

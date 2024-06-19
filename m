@@ -1,41 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.sphinx-autodoc-typehints: 2.1.0 -> 2.1.1
-Date: Wed, 19 Jun 2024 03:16:30 +0000
-Message-ID: <320924.patch.b0335be48957@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.sphinxcontrib-katex: 0.9.9 -> 0.9.10
+Date: Wed, 19 Jun 2024 03:16:31 +0000
+Message-ID: <320924.patch.dfed1f6bbcd3@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/b0335be48957da9f53fc134756b8b558e4ef7dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/dfed1f6bbcd3c159d93619708cef7dc2a98eca83
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/2.1.1
+https://github.com/hagenw/sphinxcontrib-katex/blob/v0.9.10/CHANGELOG.rst
 ---
- .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sphinxcontrib-katex/default.nix            | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index 733750844dc9..7d3030c7226a 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
+index 15d1c9f1eaae..6716a3ba7902 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
+@@ -3,25 +3,29 @@
+   buildPythonPackage,
+   fetchPypi,
+   pythonOlder,
++  setuptools,
+   sphinx,
++  pytestCheckHook
+ }:
  
- let
-   pname = "sphinx-autodoc-typehints";
--  version = "2.1.0";
-+  version = "2.1.1";
- in
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-katex";
+-  version = "0.9.9";
+-  format = "setuptools";
++  version = "0.9.10";
++  pyproject = true;
  
- buildPythonPackage {
-@@ -23,7 +23,7 @@ buildPythonPackage {
+   disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
-     pname = "sphinx_autodoc_typehints";
-     inherit version;
--    hash = "sha256-Ub+Nx3xPunR+MvBzUAKpFQB0fQVTyuYWhjhI6PXkn+g=";
-+    hash = "sha256-AHK2X1qygYwinW1sLMmTdwr1XTa7e/sWAB4vzk0UiAw=";
+-    inherit pname version;
+-    hash = "sha256-1ZTILfVLBI1Z1I5GsQn2IhezEaublSCMq5bZAvmj/ik=";
++    pname = "sphinxcontrib_katex";
++    inherit version;
++    hash = "sha256-MJqS2uJF28WE/36l+2VJcnuuleTlIAi3TSWdL9GtDew=";
    };
  
-   nativeBuildInputs = [
+-  propagatedBuildInputs = [ sphinx ];
++  build-system = [ setuptools ];
+ 
+-  # There are no unit tests
+-  doCheck = false;
++  dependencies = [ sphinx ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "sphinxcontrib.katex" ];
+ 

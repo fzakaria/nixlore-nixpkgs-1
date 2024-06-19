@@ -1,41 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.py-vapid: 1.9.0 -> 1.9.1
-Date: Wed, 19 Jun 2024 03:16:03 +0000
-Message-ID: <320924.patch.d6ef160e24bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.pyzmq: 25.1.2 -> 26.0.3
+Date: Wed, 19 Jun 2024 03:16:04 +0000
+Message-ID: <320924.patch.edf481ffdc9e@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/d6ef160e24bd4c018e008b8f505aed4ab5bffe2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/edf481ffdc9e95061726dfc0272750fece91775c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-vapid/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/pyzmq/default.nix          | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-vapid/default.nix b/pkgs/development/python-modules/py-vapid/default.nix
-index dd18c14f87ea..5a546643e17e 100644
---- a/pkgs/development/python-modules/py-vapid/default.nix
-+++ b/pkgs/development/python-modules/py-vapid/default.nix
-@@ -10,14 +10,15 @@
+diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
+index cf07118b5d02..f927515894c3 100644
+--- a/pkgs/development/python-modules/pyzmq/default.nix
++++ b/pkgs/development/python-modules/pyzmq/default.nix
+@@ -5,15 +5,15 @@
+   isPyPy,
+ 
+   # build-system
++  cffi,
+   cython,
+-  setuptools,
+-  setuptools-scm,
++  cmake,
++  ninja,
+   packaging,
+-  cffi,
++  pathspec,
++  scikit-build-core,
+ 
+-  # dependencies
+-
+-  py,
++  # checks
+   pytestCheckHook,
+   python,
+   pythonOlder,
+@@ -24,25 +24,29 @@
  
  buildPythonPackage rec {
-   pname = "py-vapid";
--  version = "1.9.0";
-+  version = "1.9.1";
-   format = "setuptools";
+   pname = "pyzmq";
+-  version = "25.1.2";
++  version = "26.0.3";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-BmSreJl0LvKyhzl6TUYe9pHtDML1hyBRKNjPYX/9uRk=";
-+    pname = "py_vapid";
-+    inherit version;
-+    hash = "sha256-/itUYb9Fx7r/EDnfaYHwO4f6qHzeBIKt36NbP+Y2rBs=";
+     inherit pname version;
+-    hash = "sha256-k/GqMR6LuRLjTwBM8YZAek6Q7sTw7MDv0mBWv37aAiY=";
++    hash = "sha256-26fZ8uBH36K8o7AfT4SqUkZyUgPWKE43kPLKFfumtAo=";
    };
  
-   propagatedBuildInputs = [ cryptography ];
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
++  build-system = [
++    cmake
++    ninja
+     packaging
++    pathspec
++    scikit-build-core
+   ] ++ (if isPyPy then [ cffi ] else [ cython ]);
+ 
++  dontUseCmakeConfigure = true;
++
+   buildInputs = [ zeromq ];
+ 
+-  propagatedBuildInputs = lib.optionals isPyPy [ cffi ];
++  dependencies = lib.optionals isPyPy [ cffi ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

@@ -1,27 +1,27 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tor-browser: 13.0.16 -> 13.5
-Date: Wed, 19 Jun 2024 18:24:23 +0000
-Message-ID: <321087.patch.e54cfd5d2a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-browser: 13.0.16 -> 13.5
+Date: Wed, 19 Jun 2024 18:24:24 +0000
+Message-ID: <321087.patch.eca17be005fa@nixpkgs.nixlore.dev>
 In-Reply-To: <321087@nixpkgs.nixlore.dev>
 References: <321087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321087/commits/e54cfd5d2a6772e6de7a162030f677305fb7fb1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321087/commits/eca17be005fa93fce831e2d7604eed0e7f7b4cae
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-135/
+https://github.com/mullvad/mullvad-browser/releases/tag/13.5
 ---
- .../networking/browsers/tor-browser/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/mullvad-browser/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
-index 508946278f92..f19da4505789 100644
---- a/pkgs/applications/networking/browsers/tor-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser/default.nix
-@@ -101,7 +101,7 @@ lib.warnIf (useHardenedMalloc != null)
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+index 08385de1bff2..b9a0b49bab2b 100644
+--- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
++++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+@@ -90,7 +90,7 @@ let
        ++ lib.optionals mediaSupport [ ffmpeg ]
    );
  
@@ -30,21 +30,12 @@ index 508946278f92..f19da4505789 100644
  
    sources = {
      x86_64-linux = fetchurl {
-@@ -111,7 +111,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+@@ -102,7 +102,7 @@ let
+         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
        ];
--      hash = "sha256-gSV2G9U0fh+PAe/vCInIjssBFk0ciiD6h0rpZUxVzs0=";
-+      hash = "sha256-npqrGyCwqMeZ8JssR/EpvDClkLQ3K0xEfE19fHn+GDs=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -121,7 +121,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-Lh9rHrqX+eeQ47Z8e9ChRH8qWeDwSbyR5TnNfwHAb9M=";
-+      hash = "sha256-qeXLBFhcCPDWRuCZiLL1wOY6BRWsk0h36jWe5U6eCJ8=";
+-      hash = "sha256-+8jur2Fc+fhrWO9xyaSuwzUZnLLhTP/uz15+EX6E7K4=";
++      hash = "sha256-Wz1gYK1CqfK4aa7K2PR8wKx7VcvALquYKA2vetUAdeU=";
      };
    };
  

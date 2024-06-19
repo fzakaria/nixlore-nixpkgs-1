@@ -1,17 +1,26 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 390 -> 392
-Date: Wed, 19 Jun 2024 10:54:42 +0000
-Message-ID: <311472.r2127871060@nixpkgs.nixlore.dev>
-In-Reply-To: <311472@nixpkgs.nixlore.dev>
-References: <311472@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Wed, 19 Jun 2024 17:30:31 +0000
+Message-ID: <311198.rc1646542256@nixpkgs.nixlore.dev>
+In-Reply-To: <311198.rc1645186794@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev> <311198.rc1645186794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311472#pullrequestreview-2127871060
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1646542256
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
+> @@ -36,6 +36,17 @@ buildPythonPackage rec {
+>      export BERKELEYDB_DIR=${pkgs.db.dev};
+>    '';
+>  
+> +  postPatch = ''
+> +    substituteInPlace test3.py \
+> +      --replace-fail "from distutils.util import get_platform" "import platform" \
+> +      --replace-fail "get_platform()" "f'{platform.system().lower()}-{platform.machine()}'" \
+> +      --replace-fail "_TextTestResult" "TextTestResult"
 
-Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
+We could remove all the block of subsitute and replace-fail too no ?

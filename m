@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.bulky: 3.2 -> 3.3
-Date: Wed, 19 Jun 2024 02:23:32 +0000
-Message-ID: <320918.patch.7873e4dc265c@nixpkgs.nixlore.dev>
-In-Reply-To: <320918@nixpkgs.nixlore.dev>
-References: <320918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linuxKernel.kernels.linux_zen: 6.9.3-zen1 -> 6.9.5-zen1 ; linuxKernel.kernels.linux_lqx: 6.9.3-lqx1 -> 6.9.5-lqx1
+Date: Wed, 19 Jun 2024 02:36:27 +0000
+Message-ID: <320902.r2126894105@nixpkgs.nixlore.dev>
+In-Reply-To: <320902@nixpkgs.nixlore.dev>
+References: <320902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320918/commits/7873e4dc265c1d7179bafe114575ca0d24f7c9eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320902#pullrequestreview-2126894105
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/bulky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/cinnamon/bulky/default.nix b/pkgs/desktops/cinnamon/bulky/default.nix
-index c3927ece2548..587018695d59 100644
---- a/pkgs/desktops/cinnamon/bulky/default.nix
-+++ b/pkgs/desktops/cinnamon/bulky/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bulky";
--  version = "3.2";
-+  version = "3.3";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "bulky";
-     rev = version;
--    hash = "sha256-Zt5J8+CYiPxp/e1wDaJp7R91vYJmGNqPQs39J/OIwiQ=";
-+    hash = "sha256-S4wAcwlJnXHYQEnP9WApCTjvVHKMrAt7gQ2l8zvFrs0=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

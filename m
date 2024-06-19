@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.pydantic-settings: 2.2.1 -> 2.3.2
-Date: Wed, 19 Jun 2024 03:15:38 +0000
-Message-ID: <320924.patch.256097ded8f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.pydata-sphinx-theme: 0.15.2 -> 0.15.3
+Date: Wed, 19 Jun 2024 03:15:39 +0000
+Message-ID: <320924.patch.480dea4ed314@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/256097ded8f7c569946ac241d03d45843cf1879f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/480dea4ed314825e225fa59eb9278f3f48f539f1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pydata/pydata-sphinx-theme/releases/tag/v0.15.3
 ---
- pkgs/development/python-modules/pydantic-settings/default.nix | 4 ++--
+ .../python-modules/pydata-sphinx-theme/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
-index 15685c8c66bc..2d158699724a 100644
---- a/pkgs/development/python-modules/pydantic-settings/default.nix
-+++ b/pkgs/development/python-modules/pydantic-settings/default.nix
-@@ -14,7 +14,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "pydantic-settings";
--    version = "2.2.1";
-+    version = "2.3.2";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
+index 25afee42bffd..081c08582b6e 100644
+--- a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
++++ b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
+@@ -13,7 +13,7 @@
  
-     disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ let
-       owner = "pydantic";
-       repo = "pydantic-settings";
-       rev = "refs/tags/v${version}";
--      hash = "sha256-4o8LlIFVizoxb484lVT67e24jhtUl49otr1lX/2zZ4M=";
-+      hash = "sha256-1wnTAoF9xi1xLgSWl0FhtIddWPpHgDJPxJlsctJvFQo=";
-     };
+ buildPythonPackage rec {
+   pname = "pydata-sphinx-theme";
+-  version = "0.15.2";
++  version = "0.15.3";
  
-     nativeBuildInputs = [ hatchling ];
+   format = "wheel";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     dist = "py3";
+     python = "py3";
+     pname = "pydata_sphinx_theme";
+-    hash = "sha256-DF+h+pipsm2uWQZm/1dvJ+Jse6cI/udU7Lngc1ntRYg=";
++    hash = "sha256-pI7gSdybD3Bk27j3Bksc865Iqhk/qv4Uq9QDobcQKBA=";
+   };
+ 
+   propagatedBuildInputs = [

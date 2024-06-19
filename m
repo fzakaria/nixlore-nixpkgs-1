@@ -1,40 +1,38 @@
-From: "Pavel Sobolev" <contact@paveloom.dev>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cppcheck: 2.14.1 -> 2.14.2
-Date: Wed, 19 Jun 2024 18:42:30 +0000
-Message-ID: <321091.patch.3ce10ce5559e@nixpkgs.nixlore.dev>
-In-Reply-To: <321091@nixpkgs.nixlore.dev>
-References: <321091@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] cemu: 2.0-85 -> 2.0-86
+Date: Wed, 19 Jun 2024 18:42:31 +0000
+Message-ID: <321090.patch.a4a2f60f22f5@nixpkgs.nixlore.dev>
+In-Reply-To: <321090@nixpkgs.nixlore.dev>
+References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321091/commits/3ce10ce5559e76ab19e99fbf4d9662dd2f9367db
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/a4a2f60f22f51daba111aceddf415e8e1de6f718
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cp/cppcheck/package.nix | 4 ++--
+ pkgs/by-name/ce/cemu/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
-index 122d1f8525ea..ed12a43f2b3d 100644
---- a/pkgs/by-name/cp/cppcheck/package.nix
-+++ b/pkgs/by-name/cp/cppcheck/package.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/ce/cemu/package.nix b/pkgs/by-name/ce/cemu/package.nix
+index 77bf4fe9447d..3a009ea0cb3b 100644
+--- a/pkgs/by-name/ce/cemu/package.nix
++++ b/pkgs/by-name/ce/cemu/package.nix
+@@ -48,13 +48,13 @@ let
+   };
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "cemu";
+-  version = "2.0-85";
++  version = "2.0-86";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cppcheck";
--  version = "2.14.1";
-+  version = "2.14.2";
- 
-   outputs = [
-     "out"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "danmar";
-     repo = "cppcheck";
-     rev = finalAttrs.version;
--    hash = "sha256-KXE3zmhaTweQhs0Qh7Xd5ILiuGVewtrvOkRkt8hjU58=";
-+    hash = "sha256-aVjQqwsTw6TCLxs2oQif3hX5kfXHua7ekBpO/PyneAQ=";
+   src = fetchFromGitHub {
+     owner = "cemu-project";
+     repo = "Cemu";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-uMVbKJhdHLLKsJnj7YFIG+S5pm7rSZfBSWebhTP01Y8=";
++    hash = "sha256-AS5Qo4J0U1MeTYWl4jiJMi879bhBuioU1BikxGKtUrE=";
    };
  
-   nativeBuildInputs = [
+   patches = [

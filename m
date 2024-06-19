@@ -1,43 +1,33 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.ghcjs-base: disable support when building outside of js context
-Date: Wed, 19 Jun 2024 11:38:36 +0000
-Message-ID: <321004.patch.b552f61df93a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskellPackages.ghcjs-prim: Clarify comment
+Date: Wed, 19 Jun 2024 11:38:37 +0000
+Message-ID: <321004.patch.e9a349aea9bf@nixpkgs.nixlore.dev>
 In-Reply-To: <321004@nixpkgs.nixlore.dev>
 References: <321004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321004/commits/b552f61df93a6d13aa52830130bf6eb6760361b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321004/commits/e9a349aea9bf98bd8929575034c231cc08cff584
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 9dbb6480584e..984eeb3a6af3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -791,6 +791,7 @@ supported-platforms:
-   geomancy:                                     [ platforms.x86 ] # x86 intrinsics
-   geomancy-layout:                              [ platforms.x86 ] # x86 intrinsics
-   gi-gtkosxapplication:                         [ platforms.darwin ]
-+  ghcjs-base:                                   [ javascript-ghcjs ]
-   ghcjs-dom-javascript:                         [ javascript-ghcjs ]
-   gtk-mac-integration:                          [ platforms.darwin ]
-   gtk3-mac-integration:                         [ platforms.darwin ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 90155cd0fef6..babb4a166fd4 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -121346,6 +121346,7 @@ self: {
-        sha256 = "1cx9jqpbr6b30qckp2zpsfk3swa58snjb79pq0l6485nvrxa9mls";
-        description = "base library for GHCJS";
-        license = lib.licenses.mit;
-+       platforms = [ "javascript-ghcjs" ];
-        maintainers = [ lib.maintainers.alexfmpe ];
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
+index fd85cb75531c..3f6e399f795b 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
+@@ -24,9 +24,7 @@ self: super:
+     aeson = self.aeson_1_5_6_0;
+   });
  
+-  # Some Hackage packages reference this attribute, which exists only in the
+-  # GHCJS package set. We provide a dummy version here to fix potential
+-  # evaluation errors.
++  # Included in ghcjs itself
+   ghcjs-prim = null;
+ 
+   ghcjs-websockets = markUnbroken super.ghcjs-websockets;

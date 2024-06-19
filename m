@@ -1,80 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.chromadb: 0.5.0 -> 0.5.3
-Date: Wed, 19 Jun 2024 09:27:18 +0000
-Message-ID: <320981.patch.5edf9a567a0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.llama-index-core: 0.10.45 -> 0.10.46
+Date: Wed, 19 Jun 2024 09:27:19 +0000
+Message-ID: <320981.patch.11f5b8b66b7d@nixpkgs.nixlore.dev>
 In-Reply-To: <320981@nixpkgs.nixlore.dev>
 References: <320981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320981/commits/5edf9a567a0b1003750048542e8c805c33d866d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320981/commits/11f5b8b66b7d48ec1a08ced43e393ea51fcec1b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/chroma-core/chroma/releases/tag/0.5.3
----
- .../development/python-modules/chromadb/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.45...v0.10.46
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 976d2fb9a9cf..867a380d7897 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -10,6 +10,7 @@
-   fastapi,
-   fetchFromGitHub,
-   grpcio,
-+  httpx,
-   hypothesis,
-   importlib-resources,
-   kubernetes,
-@@ -50,7 +51,7 @@
+Changelog: https://github.com/run-llama/llama_index/blob/0.10.46/CHANGELOG.md
+---
+ pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
+index 3d0d9921c688..542aa1e9e184 100644
+--- a/pkgs/development/python-modules/llama-index-core/default.nix
++++ b/pkgs/development/python-modules/llama-index-core/default.nix
+@@ -46,7 +46,7 @@ in
  
  buildPythonPackage rec {
-   pname = "chromadb";
--  version = "0.5.0";
-+  version = "0.5.3";
+   pname = "llama-index-core";
+-  version = "0.10.45";
++  version = "0.10.46";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -59,13 +60,13 @@ buildPythonPackage rec {
-     owner = "chroma-core";
-     repo = "chroma";
-     rev = "refs/tags/${version}";
--    hash = "sha256-gM+fexjwifF3evR8jZvMbIDz655RFKPUizrsB2q5tbw=";
-+    hash = "sha256-czDL2b+Jj7mrYZCTfnaZArkOHBaWyTV0BTE2wvykHps=";
+   disabled = pythonOlder "3.8";
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     owner = "run-llama";
+     repo = "llama_index";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-mI2Cx3ZMW8cLiA7wIo/QwxZrlBVR9W/TMAD5l0TjBQo=";
++    hash = "sha256-k9SltX3QvrCYszyJqfpzhuI0JwpzsVTMkK3pIX/wyrg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-zyiFv/gswGupm7Y8BhviklqJzM914v0QyUsRwbGKZ48=";
-+    hash = "sha256-eTVT1yowuDsajjceWojdUdX466FKneUt1i5QipBFdp4=";
-   };
- 
-   pythonRelaxDeps = [ "orjson" ];
-@@ -92,6 +93,7 @@ buildPythonPackage rec {
-     chroma-hnswlib
-     fastapi
-     grpcio
-+    httpx
-     importlib-resources
-     kubernetes
-     mmh3
-@@ -143,12 +145,13 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # Tests require network access
--    "chromadb/test/property/test_cross_version_persist.py"
-     "chromadb/test/auth/test_simple_rbac_authz.py"
-+    "chromadb/test/db/test_system.py"
-     "chromadb/test/ef/test_default_ef.py"
--    "chromadb/test/test_api.py"
-     "chromadb/test/property/"
-+    "chromadb/test/property/test_cross_version_persist.py"
-     "chromadb/test/stress/"
-+    "chromadb/test/test_api.py"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+   sourceRoot = "${src.name}/${pname}";

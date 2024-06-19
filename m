@@ -1,42 +1,35 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.05] nixos/nextcloud: remove spurious warning referencing 24.11
-Date: Wed, 19 Jun 2024 18:48:57 +0000
-Message-ID: <321093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: remove warning referencing 24.11 from 24.05
+Date: Wed, 19 Jun 2024 18:48:58 +0000
+Message-ID: <321093.patch.0a3a4f27243e@nixpkgs.nixlore.dev>
+In-Reply-To: <321093@nixpkgs.nixlore.dev>
+References: <321093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321093/commits/0a3a4f27243e91d60a156a90594f3f0b142d289e
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The warning for nextcloud 29 does not apply here: It warns against having a nextcloud install from a NixOS version older than 24.11 on NixOS installations which are older than 24.11, which is superfluous.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The warning for nextcloud 29 does not apply here: It warns against
+having a nextcloud install older than nixos 24.11 on installations
+which are older than 24.11, which is superfluous.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321093
-base-commit: 79f152a46bd42ba3a9fe96513e0fd9ac88190079
+ nixos/modules/services/web-apps/nextcloud.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 91d03dc16077..8f23517b7181 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -819,8 +819,7 @@ in {
+         ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
+         ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
+         ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
+-        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"))
+-        ++ (optional (versionOlder cfg.package.version "29") (upgradeWarning 28 "24.11"));
++        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"));
+ 
+       services.nextcloud.package = with pkgs;
+         mkDefault (

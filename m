@@ -1,104 +1,53 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.deltachat2: init at 0.6.2
-Date: Wed, 19 Jun 2024 14:58:45 +0000
-Message-ID: <321047.patch.935eb1544296@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deltachat-cursed: 0.8.0 -> 0.9.0
+Date: Wed, 19 Jun 2024 14:58:46 +0000
+Message-ID: <321047.patch.e924ef5224c3@nixpkgs.nixlore.dev>
 In-Reply-To: <321047@nixpkgs.nixlore.dev>
 References: <321047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321047/commits/935eb15442967e297e439f022af091c2b9fbdb61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321047/commits/e924ef5224c33919f4b46a5e8d8572328506bec1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: Robert Schütz <nix@dotlambda.de>
 ---
- .../python-modules/deltachat2/default.nix     | 42 +++++++++++++++++++
- .../python-modules/deltachat2/paths.patch     | 13 ++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/deltachat2/default.nix
- create mode 100644 pkgs/development/python-modules/deltachat2/paths.patch
+ .../instant-messengers/deltachat-cursed/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deltachat2/default.nix b/pkgs/development/python-modules/deltachat2/default.nix
-new file mode 100644
-index 000000000000..78d10679a307
---- /dev/null
-+++ b/pkgs/development/python-modules/deltachat2/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, deltachat-rpc-server
-+, libdeltachat
-+, setuptools-scm
-+, substituteAll
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "deltachat2";
-+  version = "0.6.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "adbenitez";
-+    repo = "deltachat2";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-bp4bi+EeMaWP8zOaPp0eaPKn71F055QgMOOSDzIJUH4=";
-+  };
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./paths.patch;
-+      deltachatrpcserver = lib.getExe deltachat-rpc-server;
-+    })
-+  ];
-+
-+  build-system = [
-+    setuptools-scm
-+  ];
-+
-+  pythonImportsCheck = [ "deltachat2" ];
-+
-+  meta = {
-+    description = "Client library for Delta Chat core JSON-RPC interface";
-+    homepage = "https://github.com/adbenitez/deltachat2";
-+    license = lib.licenses.mpl20;
-+    mainProgram = "deltachat2";
-+    inherit (libdeltachat.meta) maintainers;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/deltachat2/paths.patch b/pkgs/development/python-modules/deltachat2/paths.patch
-new file mode 100644
-index 000000000000..92cfe11fc6f0
---- /dev/null
-+++ b/pkgs/development/python-modules/deltachat2/paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/deltachat2/transport.py b/deltachat2/transport.py
-+index a93dc7e..251947b 100644
-+--- a/deltachat2/transport.py
-++++ b/deltachat2/transport.py
-+@@ -71,7 +71,7 @@ class IOTransport:
-+             # `process_group` is not supported before Python 3.11.
-+             kwargs = {"preexec_fn": os.setpgrp, **self._kwargs}  # noqa: PLW1509
-+         self.process = subprocess.Popen(  # noqa: R1732
-+-            "deltachat-rpc-server",
-++            "@deltachatrpcserver@",
-+             stdin=subprocess.PIPE,
-+             stdout=subprocess.PIPE,
-+             **kwargs,
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 483cb05e6996..b14adb9f5783 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2944,6 +2944,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+index 8e496c6c1101..a8299361d928 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+@@ -7,7 +7,7 @@
  
-   deltachat = callPackage ../development/python-modules/deltachat { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "deltachat-cursed";
+-  version = "0.8.0";
++  version = "0.9.0";
  
-+  deltachat2 = callPackage ../development/python-modules/deltachat2 { };
-+
-   deluge-client = callPackage ../development/python-modules/deluge-client { };
+   pyproject = true;
  
-   demes = callPackage ../development/python-modules/demes { };
+@@ -15,17 +15,17 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "adbenitez";
+     repo = "deltachat-cursed";
+     rev = "v${version}";
+-    hash = "sha256-1QNhNPa6ZKn0lGQXs/cmfdSFHscwlYwFC/2DpnMoHvY=";
++    hash = "sha256-z4JKe5soR4FdIn8hugxtnxQr/9V8m8a7QRzE1liIexc=";
+   };
+ 
+-  nativeBuildInputs = with python3.pythonOnBuildForHost.pkgs; [
++  build-system = with python3.pythonOnBuildForHost.pkgs; [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     appdirs
+-    deltachat
++    deltachat2
+     emoji
+     notify-py
+     setuptools # for pkg_resources

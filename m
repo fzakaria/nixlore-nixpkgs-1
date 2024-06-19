@@ -1,19 +1,22 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 24.6.1 -> 24.6.3
-Date: Wed, 19 Jun 2024 11:42:42 +0000
-Message-ID: <320995.r2127998274@nixpkgs.nixlore.dev>
-In-Reply-To: <320995@nixpkgs.nixlore.dev>
-References: <320995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.2.11 -> 0.2.13
+Date: Wed, 19 Jun 2024 11:42:53 +0000
+Message-ID: <320996.c2178488258@nixpkgs.nixlore.dev>
+In-Reply-To: <320996@nixpkgs.nixlore.dev>
+References: <320996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320995#pullrequestreview-2127998274
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320996#issuecomment-2178488258
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 320996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me!
+  4 packages built:
 
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+- uv (python311Packages.uv)
+- uv.dist (python311Packages.uv.dist)
+- python312Packages.uv
+- python312Packages.uv.dist

@@ -1,21 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "FireyFly" <FireyFly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libimobiledevice: 1.3.0-date=2023-04-30 -> 1.3.0-unstable-2024-05-20, libimobiledevice-glue: 1.2.0 -> 1.3.0
-Date: Wed, 19 Jun 2024 20:58:12 +0000
-Message-ID: <320999.c2179448634@nixpkgs.nixlore.dev>
-In-Reply-To: <320999@nixpkgs.nixlore.dev>
-References: <320999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: move TOPOLOGY_FILE_PATH and DATABASE_PATH into nvidia-fabricmanager service definition
+Date: Wed, 19 Jun 2024 20:59:48 +0000
+Message-ID: <320830.r2129036346@nixpkgs.nixlore.dev>
+In-Reply-To: <320830@nixpkgs.nixlore.dev>
+References: <320830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320999#issuecomment-2179448634
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320830#pullrequestreview-2129036346
+X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The naming isn't the best, but I'm scared to try to rename the branch using github's ui.
+Approved.
 
-I did not suggest you to rename it at this point in time. Only mentioned it for you awareness. (That you pick a better name for next time.)
+Makes sense to me, reducing the scope to one where `nvidia_x11` is known to be non-null
 
-> Also I suppose this supersedes #320292 .
-
-Yes, will close it.
+Reviewed-by: FireyFly <FireyFly@users.noreply.github.com>

@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.traitlets: 5.14.2 -> 5.14.3
-Date: Wed, 19 Jun 2024 03:16:51 +0000
-Message-ID: <320924.patch.925a3a934174@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.trove-classifiers: 2024.4.10 -> 2024.5.22
+Date: Wed, 19 Jun 2024 03:16:52 +0000
+Message-ID: <320924.patch.55a4702b01fc@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/925a3a934174c5a5cb0e898ce0ca313d3913f96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/55a4702b01fcb2ce612332a69306eb4c5d008dda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipython/traitlets/blob/v5.14.3/CHANGELOG.md
+https://github.com/pypa/trove-classifiers/releases/tag/2024.5.22
 ---
- pkgs/development/python-modules/traitlets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/trove-classifiers/default.nix           | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/traitlets/default.nix b/pkgs/development/python-modules/traitlets/default.nix
-index cb657033ef24..09a4e2d944ac 100644
---- a/pkgs/development/python-modules/traitlets/default.nix
-+++ b/pkgs/development/python-modules/traitlets/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
+index 5f75a4331a4c..ec13fb857cee 100644
+--- a/pkgs/development/python-modules/trove-classifiers/default.nix
++++ b/pkgs/development/python-modules/trove-classifiers/default.nix
+@@ -11,14 +11,15 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "trove-classifiers";
+-    version = "2024.4.10";
++    version = "2024.5.22";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "traitlets";
--  version = "5.14.2";
-+  version = "5.14.3";
-   format = "pyproject";
+     disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
+     src = fetchPypi {
+-      inherit pname version;
+-      hash = "sha256-SfQLtqdGtyocuk+NVe6CUhac2g9wgC4/0k8Et/slpJI=";
++      pname = "trove_classifiers";
++      inherit version;
++      hash = "sha256-imJCu7XJrojTTPZl6Bayh9IhKXPId336717BjXKsHQM=";
+     };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jN2DwEDat9He6CJnjl9dEAtRT3tysBYVsm/FcYkW/fk=";
-+    hash = "sha256-ntBXnTUCyUtLNzKsEgN1zalvkjEUUihH3ks7uYuWtrc=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+     postPatch = ''

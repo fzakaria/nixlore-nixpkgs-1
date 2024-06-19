@@ -1,42 +1,40 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] flyctl: 0.2.69 -> 0.2.71
-Date: Wed, 19 Jun 2024 18:41:58 +0000
-Message-ID: <321090.patch.11e99aefd5a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python311Packages.nodeenv: 1.9.0 -> 1.9.1
+Date: Wed, 19 Jun 2024 18:41:59 +0000
+Message-ID: <321090.patch.091abdca23f1@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/11e99aefd5a9c7ab5551b03c34dd7a3eb5caacd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/091abdca23f15877b6b6b161bf3957b2f7b1a417
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nodeenv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 80af59855ce7..f328190773ae 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/nodeenv/default.nix b/pkgs/development/python-modules/nodeenv/default.nix
+index 82a33716b219..6ee3b9033f3d 100644
+--- a/pkgs/development/python-modules/nodeenv/default.nix
++++ b/pkgs/development/python-modules/nodeenv/default.nix
+@@ -13,7 +13,7 @@
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.69";
-+  version = "0.2.71";
+ buildPythonPackage rec {
+   pname = "nodeenv";
+-  version = "1.9.0";
++  version = "1.9.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-6SPJt+az+C0amCnRScp85JqUfnWswHdS1OtOMa40Haw=";
-+    hash = "sha256-d2qoTRWuUh7Kn0uqT3fIlB8BbFJmyVEIlfInS3m+etc=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "ekalinin";
+     repo = "nodeenv";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-85Zr4RbmNeW3JAdtvDblWaPTivWWUJKh+mJbtsGJVO4=";
++    hash = "sha256-nud8HSfx1ri0UZf25VPCy7swfaSM13u5+HzozK+ikeY=";
    };
  
--  vendorHash = "sha256-O5lUw0XzQUoy3mAmSpeW6WfBgg0FLxXkk7hCUAS2+o8=";
-+  vendorHash = "sha256-iRZrjkWQxuUW/YM5TygFt+g8suM5iLGsWsCt4QQOX3M=";
- 
-   subPackages = [ "." ];
- 
+   build-system = [

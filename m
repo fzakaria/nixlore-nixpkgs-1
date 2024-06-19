@@ -1,27 +1,17 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librandombytes: init at 20240318
-Date: Wed, 19 Jun 2024 14:47:34 +0000
-Message-ID: <317781.rc1646336443@nixpkgs.nixlore.dev>
-In-Reply-To: <317781.rc1644743664@nixpkgs.nixlore.dev>
-References: <317781@nixpkgs.nixlore.dev> <317781.rc1644743664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlog: 0.35.2 -> 0.36.0
+Date: Wed, 19 Jun 2024 16:55:38 +0000
+Message-ID: <318037.r2128756457@nixpkgs.nixlore.dev>
+In-Reply-To: <318037@nixpkgs.nixlore.dev>
+References: <318037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317781#discussion_r1646336443
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318037#pullrequestreview-2128756457
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librandombytes/package.nix b/pkgs/by-name/li/librandombytes/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      mit0
-> +    ];
-> +    maintainers = with lib.maintainers; [
-> +      kiike
-> +      imadnyc
-> +      jleightcap
-> +    ];
-> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
+Approved.
 
-yeah, you're right: we found a relevant build configuration (in another project, but with shared lineage with this library): updated here https://github.com/NixOS/nixpkgs/blob/a39f5aaa5d28cc8638f72e8787e0bca9d81f1cee/pkgs/by-name/li/librandombytes/package.nix#L62-L77
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

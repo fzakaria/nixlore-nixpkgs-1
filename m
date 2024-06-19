@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.torchdiffeq: 0.2.3 -> 0.2.4
-Date: Wed, 19 Jun 2024 03:16:49 +0000
-Message-ID: <320924.patch.c5a0b31440ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.trafilatura: 1.9.0 -> 1.10.0
+Date: Wed, 19 Jun 2024 03:16:50 +0000
+Message-ID: <320924.patch.3f56bd7114b0@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/c5a0b31440aecece5107b8dc4e44f01db807b292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/3f56bd7114b0be6b0980feddd0096f3a0bd210a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/adbar/trafilatura/blob/v1.10.0/HISTORY.md
 ---
- pkgs/development/python-modules/torchdiffeq/default.nix | 4 ++--
+ pkgs/development/python-modules/trafilatura/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchdiffeq/default.nix b/pkgs/development/python-modules/torchdiffeq/default.nix
-index ba3eda8cafbb..455450a718c1 100644
---- a/pkgs/development/python-modules/torchdiffeq/default.nix
-+++ b/pkgs/development/python-modules/torchdiffeq/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+index a8183bf3f841..720ead19e010 100644
+--- a/pkgs/development/python-modules/trafilatura/default.nix
++++ b/pkgs/development/python-modules/trafilatura/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "torchdiffeq";
--  version = "0.2.3";
-+  version = "0.2.4";
-   format = "setuptools";
+   pname = "trafilatura";
+-  version = "1.9.0";
++  version = "1.10.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-/nX0NLkJCsDCdwLgK+0hRysPhwNb5lgfUe3F1AE+oxo=";
-+    hash = "sha256-wOV8PIif7dp/I6YBXb/Nba5QcqBt1u0Q6CAMIAmEQEM=";
+-    hash = "sha256-5oM9KauKE+2FOTfXyR5oaLxi774QIUrCsQZDbdI9FBI=";
++    hash = "sha256-exBXPi3Ra2cC9W9WhYsl80/4HWsW5CmvCjsmbwdGru4=";
    };
  
-   propagatedBuildInputs = [
+   # Patch out gui cli because it is not supported in this packaging and

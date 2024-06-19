@@ -1,26 +1,33 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] haskellPackages: another round of mass-rebuilds
-Date: Wed, 19 Jun 2024 11:38:58 +0000
-Message-ID: <318363.c2178481831@nixpkgs.nixlore.dev>
-In-Reply-To: <318363@nixpkgs.nixlore.dev>
-References: <318363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lrcget: init at 0.4.0
+Date: Wed, 19 Jun 2024 12:46:09 +0000
+Message-ID: <318068.rc1646141927@nixpkgs.nixlore.dev>
+In-Reply-To: <318068.rc1641609694@nixpkgs.nixlore.dev>
+References: <318068@nixpkgs.nixlore.dev> <318068.rc1641609694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318363#issuecomment-2178481831
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#discussion_r1646141927
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ghcjs-dom-hello is failing on aarch64-darwin
+> diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    '';
+> +  };
+> +
+> +  # copy the frontend static resources to final build directory
+> +  # Also modify tauri.conf.json so that it expects the resources at the new location
+> +  postPatch = ''
+> +    mkdir -p frontend
+> +    cp -r ${frontend}/* frontend
 
-I think it's not specific to the package and needs the cctools bump, see https://github.com/NixOS/nixpkgs/pull/316277#issue-2328679911
+The `${var}` syntax is semantically different to `$var`
 
-> I think building ghcjs-base simply makes no sense on these plattforms does it?
-Is that a result of removing the  = null overrides from configuration-common?
+`${var}` means that Nix will substitute the variable during evaluation time and as you use `rec` here it will always be the attribute in this file.
 
-Correct
+`$var` is just the notation to let Bash substitute the variable, so its scope won't be the this nix file, but rather the (environment) variables set by stdenv.
 
-> ghcjs-base and ghcjs-websockets are currently failing on all linux and darwin platforms
-
-https://github.com/NixOS/nixpkgs/pull/321004
+The reason this is important is that `$var` will always have the actual final value of `var` while `${var}` (assuming rec is used) will only have the initial value.

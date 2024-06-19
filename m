@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.pyannote-audio: 3.1.1 -> 3.3.0
-Date: Wed, 19 Jun 2024 03:15:33 +0000
-Message-ID: <320924.patch.2de80c1d7af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.pycatch22: 0.4.4 -> 0.4.5
+Date: Wed, 19 Jun 2024 03:15:34 +0000
+Message-ID: <320924.patch.584c864cf17b@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/2de80c1d7af4effaabb203d62391e0b69733fe56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/584c864cf17bacb0487f2d00460722f7e5d68f4b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyannote/pyannote-audio/blob/refs/tags/3.3.0/CHANGELOG.md
+https://github.com/DynamicsAndNeuralSystems/pycatch22/releases/tag/v0.4.5
 ---
- pkgs/development/python-modules/pyannote-audio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pycatch22/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyannote-audio/default.nix b/pkgs/development/python-modules/pyannote-audio/default.nix
-index 661bf3cd3ff4..9f4510785b0f 100644
---- a/pkgs/development/python-modules/pyannote-audio/default.nix
-+++ b/pkgs/development/python-modules/pyannote-audio/default.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/development/python-modules/pycatch22/default.nix b/pkgs/development/python-modules/pycatch22/default.nix
+index 0f777bb361af..69b218ec66b0 100644
+--- a/pkgs/development/python-modules/pycatch22/default.nix
++++ b/pkgs/development/python-modules/pycatch22/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pyannote-audio";
--  version = "3.1.1";
-+  version = "3.3.0";
+   pname = "pycatch22";
+-  version = "0.4.4";
++  version = "0.4.5";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pyannote";
-     repo = "pyannote-audio";
--    rev = version;
--    hash = "sha256-BxmEJE6v+QkEaAJ2oB2LwDQIoRajv6F9SRc8lP9iRLM=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-AFBT6vpOgEIqEn778TWJ04gai7UOyfOeZdmtliYJLvs=";
-     fetchSubmodules = true;
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "DynamicsAndNeuralSystems";
+     repo = "pycatch22";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-l41LLo9k075EL8rV48bwa4Yw12XuqNJSDYtd9kyqS3U=";
++    hash = "sha256-NvZrjOdC6rV4hwCuGcc2Br/VDhLwZcYpfnNvQpqU134=";
    };
  
+   nativeBuildInputs = [ setuptools ];

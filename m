@@ -1,43 +1,27 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/firefly-iii: enhance provisioning service
-Date: Wed, 19 Jun 2024 19:32:07 +0000
-Message-ID: <321097.patch.615427945562@nixpkgs.nixlore.dev>
-In-Reply-To: <321097@nixpkgs.nixlore.dev>
-References: <321097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cppcheck: 2.14.1 -> 2.14.2 + reformat
+Date: Wed, 19 Jun 2024 19:32:09 +0000
+Message-ID: <321091.rc1646625973@nixpkgs.nixlore.dev>
+In-Reply-To: <321091.rc1646618699@nixpkgs.nixlore.dev>
+References: <321091@nixpkgs.nixlore.dev> <321091.rc1646618699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321097/commits/615427945562a23c44594a2b329a17e046a1ad33
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321091#discussion_r1646625973
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/firefly-iii.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
+> @@ -73,13 +82,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    homepage = "http://cppcheck.sourceforge.net";
+> +    license = lib.licenses.gpl3Plus;
+>      platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [
+> +      joachifm
+> +      paveloom
+> +    ];
+>    };
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
-index 3e51bd226b02..338f04909320 100644
---- a/nixos/modules/services/web-apps/firefly-iii.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii.nix
-@@ -33,10 +33,10 @@ let
- 
-     ${optionalString (cfg.settings.DB_CONNECTION == "sqlite")
-       "touch ${cfg.dataDir}/storage/database/database.sqlite"}
-+    ${artisan} cache:clear
-     ${artisan} package:discover
-     ${artisan} firefly-iii:upgrade-database
-     ${artisan} firefly-iii:laravel-passport-keys
--    ${artisan} cache:clear
-     ${artisan} view:cache
-     ${artisan} route:cache
-     ${artisan} config:cache
-@@ -283,8 +283,6 @@ in {
-       before = [ "phpfpm-firefly-iii.service" ];
-       serviceConfig = {
-         ExecStart = firefly-iii-maintenance;
--        RuntimeDirectory = "phpfpm";
--        RuntimeDirectoryPreserve = true;
-         RemainAfterExit = true;
-       } // commonServiceConfig;
-       unitConfig.JoinsNamespaceOf = "phpfpm-firefly-iii.service";
+My bad here, but I think the order from the [manual](https://nixos.org/manual/nixpkgs/unstable/#chap-meta) is more appropriate rather that ASCIIbetical (otherwise, I would need to put `longDescription` under `license`).

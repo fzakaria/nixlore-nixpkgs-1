@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyasn1-modules: 0.3.0 -> 0.4.0
-Date: Wed, 19 Jun 2024 01:33:52 +0000
-Message-ID: <313613.c2177355770@nixpkgs.nixlore.dev>
-In-Reply-To: <313613@nixpkgs.nixlore.dev>
-References: <313613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
+Date: Wed, 19 Jun 2024 08:03:23 +0000
+Message-ID: <313982.c2178027103@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313613#issuecomment-2177355770
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2178027103
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-313613-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-313613-to-staging-24.05
-git switch --create backport-313613-to-staging-24.05
-git cherry-pick -x 85326a0b8e5738773287a7459a3015582c5671b5 a4a8a0663f7fedd844d7e34761dbc8af89a00081
-```
+Hum unfortunately some tests are flaky (it's also a problem for Node.js CI, but unfortunately quite tricky to fix). I'll try to make a patch to automatically re-run failing tests to avoid failing the build just because of a flake.

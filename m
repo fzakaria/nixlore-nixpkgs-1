@@ -1,33 +1,27 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskellPackages.ghcjs-prim: Clarify comment
-Date: Wed, 19 Jun 2024 11:38:37 +0000
-Message-ID: <321004.patch.e9a349aea9bf@nixpkgs.nixlore.dev>
-In-Reply-To: <321004@nixpkgs.nixlore.dev>
-References: <321004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easytag: fix ogg corruption, darwin build, add maintainer
+Date: Wed, 19 Jun 2024 11:42:31 +0000
+Message-ID: <320833.rc1646013461@nixpkgs.nixlore.dev>
+In-Reply-To: <320833.patch.0361511cda72@nixpkgs.nixlore.dev>
+References: <320833@nixpkgs.nixlore.dev> <320833.patch.0361511cda72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321004/commits/e9a349aea9bf98bd8929575034c231cc08cff584
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320833#discussion_r1646013461
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/applications/audio/easytag/default.nix b/pkgs/applications/audio/easytag/default.nix
+> @@ -1,25 +1,65 @@
+> [...]
+> +    hash = "sha256-/FHukqcF48WXnf8WVfdJbv+2i5jxraBUfoy7wDO2fdU=";
+>    };
+>  
+> +  patches = [
+> +    # https://gitlab.gnome.org/GNOME/easytag/-/merge_requests/8
+> +    # Borrowed from Gentoo
+> +    (fetchpatch {
+> +      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-sound/easytag/files/easytag-2.4.3-ogg-corruption.patch";
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
-index fd85cb75531c..3f6e399f795b 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
-@@ -24,9 +24,7 @@ self: super:
-     aeson = self.aeson_1_5_6_0;
-   });
- 
--  # Some Hackage packages reference this attribute, which exists only in the
--  # GHCJS package set. We provide a dummy version here to fix potential
--  # evaluation errors.
-+  # Included in ghcjs itself
-   ghcjs-prim = null;
- 
-   ghcjs-websockets = markUnbroken super.ghcjs-websockets;
+this url is not tied to a specific commit of the upstream git repository so the patch can change. Please make another pr with a fixed url, like there: https://github.com/NixOS/nixpkgs/blob/219ca58153d25cd5be7ac179ff941e7f0d3547c2/pkgs/os-specific/linux/fuse/common.nix#L37

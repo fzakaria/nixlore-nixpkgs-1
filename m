@@ -1,41 +1,35 @@
-From: "nat" <nat@nekopon.pl>
+From: "Postboote1" <Postboote1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furmark: add an icon
-Date: Wed, 19 Jun 2024 14:48:22 +0000
-Message-ID: <321044.patch.1b5c2460cb3f@nixpkgs.nixlore.dev>
-In-Reply-To: <321044@nixpkgs.nixlore.dev>
-References: <321044@nixpkgs.nixlore.dev>
+Subject: Package request: mapscii
+Date: Wed, 19 Jun 2024 14:49:31 +0000
+Message-ID: <321045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321044/commits/1b5c2460cb3f4872fc96953a2ff59ced3132d523
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321045
+X-GitHub-Login: Postboote1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/furmark/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+**Project description**
 
-diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
-index bc7e18d3c021..c3e84546f826 100644
---- a/pkgs/by-name/fu/furmark/package.nix
-+++ b/pkgs/by-name/fu/furmark/package.nix
-@@ -1,6 +1,7 @@
- {
-   autoPatchelfHook,
-   copyDesktopItems,
-+  fetchurl,
-   fetchzip,
-   lib,
-   libGL,
-@@ -79,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
-       comment = description;
-       desktopName = name;
-       genericName = name;
-+      icon = fetchurl {
-+        url = "https://www.geeks3d.com/furmark/i/20240220-furmark-logo-02.png";
-+        hash = "sha256-EqhWQgTEmF/2AcqDxgGtr2m5SMYup28hPEhI6ssFw7g=";
-+      };
-       categories = [
-         "System"
-         "Monitor"
+This is a fun terminal programm for using maps in the terminal. Its just that. Google Maps in your terminal.
+
+**Metadata**
+
+* homepage URL: https://github.com/rastapasta/mapscii?tab=readme-ov-file
+* source URL:https://github.com/rastapasta/mapscii?tab=readme-ov-file
+* license: MIT License
+
+                 Copyright (c) 2017 Michael Straßburger
+                 Copyright (c) 2019 The MapSCII authors
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321045

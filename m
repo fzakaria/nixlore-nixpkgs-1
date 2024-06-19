@@ -1,49 +1,87 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pwvucontrol: 0.4.2 -> 0.4.3
-Date: Wed, 19 Jun 2024 16:03:13 +0000
-Message-ID: <321062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pwvucontrol: 0.4.2 -> 0.4.3
+Date: Wed, 19 Jun 2024 16:03:14 +0000
+Message-ID: <321062.patch.ca08c9b3841f@nixpkgs.nixlore.dev>
+In-Reply-To: <321062@nixpkgs.nixlore.dev>
+References: <321062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321062/commits/ca08c9b3841f78eb3f625d81bc5b99a54189ff07
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/5789f54c-c075-4a2c-b9c6-23ba9439a0d7)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/pwvucontrol/Cargo.lock |  2 +-
+ .../applications/audio/pwvucontrol/default.nix | 18 +++++-------------
+ 2 files changed, 6 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321062
-base-commit: 8575f6e2331b2b7b906fa2528bda25c880302e0b
+diff --git a/pkgs/applications/audio/pwvucontrol/Cargo.lock b/pkgs/applications/audio/pwvucontrol/Cargo.lock
+index c07b91890643..82df57eb5730 100644
+--- a/pkgs/applications/audio/pwvucontrol/Cargo.lock
++++ b/pkgs/applications/audio/pwvucontrol/Cargo.lock
+@@ -920,7 +920,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "pwvucontrol"
+-version = "0.1.0"
++version = "0.4.3"
+ dependencies = [
+  "anyhow",
+  "futures",
+diff --git a/pkgs/applications/audio/pwvucontrol/default.nix b/pkgs/applications/audio/pwvucontrol/default.nix
+index f6733b1e4fdf..31cb91f177cf 100644
+--- a/pkgs/applications/audio/pwvucontrol/default.nix
++++ b/pkgs/applications/audio/pwvucontrol/default.nix
+@@ -10,12 +10,7 @@
+ , rustPlatform
+ , rustc
+ , wrapGAppsHook4
+-, cairo
+-, gdk-pixbuf
+-, glib
+-, gtk4
+ , libadwaita
+-, pango
+ , pipewire
+ , wireplumber
+ }:
+@@ -34,13 +29,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "pwvucontrol";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "saivert";
+     repo = "pwvucontrol";
+     rev = version;
+-    hash = "sha256-cWNWdCMk9hF8Nzq2UFBEKSx1zS8JlplMG7B5gv7BaZA=";
++    hash = "sha256-Y8/W0gPWWYatZ/voAX7iddEtmZ2/lIpcuBPNaH52WGQ=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {
+@@ -63,18 +58,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    cairo
+-    gdk-pixbuf
+-    glib
+-    gtk4
+     libadwaita
+-    pango
+     pipewire
+     wireplumber_0_4
+   ];
+ 
++  strictDeps = true;
++
+   meta = with lib; {
+-    description = "Pipewire Volume Control";
++    description = "Pipewire volume control applet";
+     homepage = "https://github.com/saivert/pwvucontrol";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ figsoda Guanran928 ];

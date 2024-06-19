@@ -1,73 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.schwifty: 2024.4.0 -> 2024.6.1
-Date: Wed, 19 Jun 2024 03:16:17 +0000
-Message-ID: <320924.patch.358b195ff6e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.scikit-build-core: 0.8.2 -> 0.9.6
+Date: Wed, 19 Jun 2024 03:16:18 +0000
+Message-ID: <320924.patch.bdd15d6f6bdb@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/358b195ff6e3a53653f986deeca85746bbd693e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/bdd15d6f6bdbbd2480e56dd861eb1159bbc1e9db
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mdomke/schwifty/blob/2024.6.1/CHANGELOG.rst
+https://github.com/scikit-build/scikit-build-core/releases/tag/v0.9.6
 ---
- .../python-modules/schwifty/default.nix            | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../development/python-modules/scikit-build-core/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/schwifty/default.nix b/pkgs/development/python-modules/schwifty/default.nix
-index a3b5467b70d7..6a3c7d25f9cf 100644
---- a/pkgs/development/python-modules/schwifty/default.nix
-+++ b/pkgs/development/python-modules/schwifty/default.nix
-@@ -11,6 +11,7 @@
-   importlib-resources,
-   iso3166,
-   pycountry,
-+  rstr,
- 
-   # optional-dependencies
-   pydantic,
-@@ -23,34 +24,35 @@
+diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
+index 91795a3484a5..f9081c6265c4 100644
+--- a/pkgs/development/python-modules/scikit-build-core/default.nix
++++ b/pkgs/development/python-modules/scikit-build-core/default.nix
+@@ -23,13 +23,13 @@
  
  buildPythonPackage rec {
-   pname = "schwifty";
--  version = "2024.4.0";
-+  version = "2024.6.1";
+   pname = "scikit-build-core";
+-  version = "0.8.2";
++  version = "0.9.6";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1EV2oi2LBcjw2U7nKqdVUVDlFCzR8RqX5tVIciw1trg=";
-+    hash = "sha256-32+YpDIXcgldwtxU5s9V6cong70EiyEgf9QCNYdEvp0=";
+     pname = "scikit_build_core";
+     inherit version;
+-    hash = "sha256-UOwkuVaMmqbicjPe6yl4kyvHmFYhKzBXXL+kBJZVxDY=";
++    hash = "sha256-e+r5M89zSsvrttlsApNlQQIkcJvN5o87C08MsD4FSTk=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-     hatch-vcs
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     iso3166
-     pycountry
-+    rstr
-   ] ++ lib.optionals (pythonOlder "3.12") [ importlib-resources ];
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     pydantic = [ pydantic ];
-   };
- 
-   nativeCheckInputs = [
-     pytest-cov
-     pytestCheckHook
--  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "schwifty" ];
- 
+   postPatch = lib.optionalString (pythonOlder "3.11") ''
+@@ -73,6 +73,7 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # runs pip, requires network access
+     "tests/test_custom_modules.py"
++    "tests/test_hatchling.py"
+     "tests/test_pyproject_pep517.py"
+     "tests/test_pyproject_pep518.py"
+     "tests/test_pyproject_pep660.py"

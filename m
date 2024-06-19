@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Kitt3120" <Kitt3120@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
-Date: Wed, 19 Jun 2024 16:10:42 +0000
-Message-ID: <307068.c2179056957@nixpkgs.nixlore.dev>
-In-Reply-To: <307068@nixpkgs.nixlore.dev>
-References: <307068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputmodule: init inputmodule-control (pkg), init inputmodule (module)
+Date: Wed, 19 Jun 2024 18:40:45 +0000
+Message-ID: <307293.c2179301953@nixpkgs.nixlore.dev>
+In-Reply-To: <307293@nixpkgs.nixlore.dev>
+References: <307293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068#issuecomment-2179056957
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293#issuecomment-2179301953
+X-GitHub-Login: Kitt3120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could try setting `systemd.journald.forward_to_console` on the kernel command line and see if you can get the logs that way
+After merging this, I think it would be a good idea to enable this module in the nixos-hardware profile for the Framework 16: https://github.com/NixOS/nixos-hardware/issues/859

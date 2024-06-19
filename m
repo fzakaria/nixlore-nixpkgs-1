@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-index-embeddings-huggingface: 0.2.1 -> 0.2.2
-Date: Wed, 19 Jun 2024 12:06:57 +0000
-Message-ID: <321008.patch.3f13871d641a@nixpkgs.nixlore.dev>
-In-Reply-To: <321008@nixpkgs.nixlore.dev>
-References: <321008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kops: 1.28.5, add kops_1_29
+Date: Wed, 19 Jun 2024 12:07:47 +0000
+Message-ID: <320978.r2128053548@nixpkgs.nixlore.dev>
+In-Reply-To: <320978@nixpkgs.nixlore.dev>
+References: <320978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321008/commits/3f13871d641acf55d28691f0ac303f7eadc67057
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320978#pullrequestreview-2128053548
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-embeddings-huggingface/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
-index c61fa49b9a9c..4da4ef2ab654 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-embeddings-huggingface";
--  version = "0.2.1";
-+  version = "0.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_embeddings_huggingface";
-     inherit version;
--    hash = "sha256-usaKE61RMaBV2j7xdMynDhUjBCbux9Rxs3LoHoSJ2Ig=";
-+    hash = "sha256-Q7KXh0DSkpGuTHVmki0rHHVD3JeeJoeUtXjhoq37Qxk=";
-   };
- 
-   build-system = [ poetry-core ];
+LGTM.
+
+Caveat: Since the update script created this problem. It will happen again unless update script is fixed.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.regex: 2023.12.25 -> 2024.5.15
-Date: Wed, 19 Jun 2024 03:16:08 +0000
-Message-ID: <320924.patch.4858f756604b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.requests-ntlm: 1.2.0 -> 1.3.0
+Date: Wed, 19 Jun 2024 03:16:09 +0000
+Message-ID: <320924.patch.f371f566288e@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/4858f756604bb97fd755c0ceec9904af82dbfd9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/f371f566288e39cad6cf6859df319c0308414001
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/requests/requests-ntlm/releases/tag/v1.3.0
 ---
- pkgs/development/python-modules/regex/default.nix | 4 ++--
+ pkgs/development/python-modules/requests-ntlm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index 76506e1f0f9b..4434ff860134 100644
---- a/pkgs/development/python-modules/regex/default.nix
-+++ b/pkgs/development/python-modules/regex/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/requests-ntlm/default.nix b/pkgs/development/python-modules/requests-ntlm/default.nix
+index 347bf8cbee72..baa445aeb17c 100644
+--- a/pkgs/development/python-modules/requests-ntlm/default.nix
++++ b/pkgs/development/python-modules/requests-ntlm/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "regex";
--  version = "2023.12.25";
-+  version = "2024.5.15";
-   format = "setuptools";
+   pname = "requests-ntlm";
+-  version = "1.2.0";
++  version = "1.3.0";
  
-   disabled = pythonOlder "3.6";
+   format = "pyproject";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KRcaoSjaaa/fS95BLVvtwzXyyo/P5EiQOFd9BfFhgeU=";
-+    hash = "sha256-0+4C2eX0gsyDCRNKke6qy90iYboRGw/vN0jutJE+aiw=";
+     pname = "requests_ntlm";
+     inherit version;
+-    hash = "sha256-M8KF9QdOMXy90zjRma+kanwBEy5cER02vUFVNOm5Fqg=";
++    hash = "sha256-spzCRiYj3/35uIxD4YDMtzW0AHIopUIiDogsWK5Wxmg=";
    };
  
-   checkPhase = ''
+   nativeBuildInputs = [ setuptools ];

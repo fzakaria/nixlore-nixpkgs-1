@@ -1,47 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.scikit-build-core: 0.8.2 -> 0.9.6
-Date: Wed, 19 Jun 2024 03:16:18 +0000
-Message-ID: <320924.patch.bdd15d6f6bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.scikit-fmm: 2023.4.2 -> 2024.5.29
+Date: Wed, 19 Jun 2024 03:16:19 +0000
+Message-ID: <320924.patch.c911145b6070@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/bdd15d6f6bdbbd2480e56dd861eb1159bbc1e9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/c911145b6070e201ac929cea308e8458f64ae6cb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-build/scikit-build-core/releases/tag/v0.9.6
 ---
- .../development/python-modules/scikit-build-core/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/scikit-fmm/default.nix     | 29 +++----------------
+ 1 file changed, 4 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index 91795a3484a5..f9081c6265c4 100644
---- a/pkgs/development/python-modules/scikit-build-core/default.nix
-+++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
+index b5ee709b7f62..fb58a91c68e5 100644
+--- a/pkgs/development/python-modules/scikit-fmm/default.nix
++++ b/pkgs/development/python-modules/scikit-fmm/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchpatch,
+   fetchPypi,
+   meson-python,
+   numpy,
+@@ -10,35 +9,15 @@
  
  buildPythonPackage rec {
-   pname = "scikit-build-core";
--  version = "0.8.2";
-+  version = "0.9.6";
+   pname = "scikit-fmm";
+-  version = "2023.4.2";
++  version = "2024.5.29";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "scikit_build_core";
-     inherit version;
--    hash = "sha256-UOwkuVaMmqbicjPe6yl4kyvHmFYhKzBXXL+kBJZVxDY=";
-+    hash = "sha256-e+r5M89zSsvrttlsApNlQQIkcJvN5o87C08MsD4FSTk=";
+-    inherit pname version;
+-    hash = "sha256-14ccR/ggdyq6kvJWUe8U5NJ96M45PArjwCqzxuJCPAs=";
++    pname = "scikit_fmm";
++    inherit version;
++    hash = "sha256-sy7J5UKXhuL5K8zr3lBulUMekwNlBFfC8C2VzguVTUE=";
    };
  
-   postPatch = lib.optionalString (pythonOlder "3.11") ''
-@@ -73,6 +73,7 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # runs pip, requires network access
-     "tests/test_custom_modules.py"
-+    "tests/test_hatchling.py"
-     "tests/test_pyproject_pep517.py"
-     "tests/test_pyproject_pep518.py"
-     "tests/test_pyproject_pep660.py"
+-  # TODO: Remove these patches after another stable release is made.
+-  # For now, these allow us to build with Python 3.12+ by switching to Meson
+-  # and off the deprecated distutils.
+-  patches = [
+-    (fetchpatch {
+-      name = "first-try-at-meson-build.patch";
+-      hash = "sha256-Kclg4YrQZL6ZSVsLh6X6DqdztPjDK35L5dp5PqYjzaY=";
+-      url = "https://github.com/scikit-fmm/scikit-fmm/commit/a52c0eccb70077553607a5084152316d136b668b.patch";
+-    })
+-    (fetchpatch {
+-      name = "work-in-progress-on-meson-build.patch";
+-      hash = "sha256-WvSwBz7exqe1H+CqdoMfT5jEoIHnyt/nbc/CryuEKiA=";
+-      url = "https://github.com/scikit-fmm/scikit-fmm/commit/db0e7a5f51541745027c3d081d7841e74587793e.patch";
+-    })
+-    (fetchpatch {
+-      name = "re-cythonize-the-heap-wrapper.patch";
+-      hash = "sha256-ro97+06R0szXQ9I8/sR4JAnFxoQwJeiImDcl1Yp9P0Y=";
+-      url = "https://github.com/scikit-fmm/scikit-fmm/commit/4168323e209343facd5f6ba93a85893242e781a2.patch";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "oldest-supported-numpy" "numpy"

@@ -1,19 +1,21 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfd: 6.0.1 -> 7.0.0
-Date: Wed, 19 Jun 2024 11:08:00 +0000
-Message-ID: <320969.r2127912099@nixpkgs.nixlore.dev>
-In-Reply-To: <320969@nixpkgs.nixlore.dev>
-References: <320969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-tools: init at 2.9
+Date: Wed, 19 Jun 2024 11:15:55 +0000
+Message-ID: <320704.rc1645969998@nixpkgs.nixlore.dev>
+In-Reply-To: <320704.rc1644647903@nixpkgs.nixlore.dev>
+References: <320704@nixpkgs.nixlore.dev> <320704.rc1644647903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320969#pullrequestreview-2127912099
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320704#discussion_r1645969998
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/so/sof-tools/package.nix b/pkgs/by-name/so/sof-tools/package.nix
+> @@ -0,0 +1,26 @@
+> +{ pkgs, lib, cmake, alsa-lib }:
+> +
+> +pkgs.stdenv.mkDerivation rec {
 
-LGTM
-
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+Oh right, thanks! It's been a couple years since I contributed to nixos :)

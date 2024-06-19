@@ -1,22 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.2.11 -> 0.2.13
-Date: Wed, 19 Jun 2024 11:48:57 +0000
-Message-ID: <320996.c2178500137@nixpkgs.nixlore.dev>
-In-Reply-To: <320996@nixpkgs.nixlore.dev>
-References: <320996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.sdras.night-owl: init 2.0.1
+Date: Wed, 19 Jun 2024 11:50:01 +0000
+Message-ID: <320649.c2178501966@nixpkgs.nixlore.dev>
+In-Reply-To: <320649@nixpkgs.nixlore.dev>
+References: <320649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320996#issuecomment-2178500137
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320649#issuecomment-2178501966
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320996` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@pladypus I suggest you to rebase to master:
 
-  4 packages built:
+> git rebase source master
 
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+`source` being the name of (git) `remote`.
+`master` being the remote branch you are going to rebase over.

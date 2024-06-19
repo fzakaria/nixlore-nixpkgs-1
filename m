@@ -1,85 +1,76 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] qmplay2: detach sources acquisition to `sources.nix`
-Date: Wed, 19 Jun 2024 15:47:18 +0000
-Message-ID: <321056.patch.02dfdf731e80@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] qmplay2: fetch submodules directly (get rid of fetchSubmodules)
+Date: Wed, 19 Jun 2024 15:47:19 +0000
+Message-ID: <321056.patch.365e7e5d07f3@nixpkgs.nixlore.dev>
 In-Reply-To: <321056@nixpkgs.nixlore.dev>
 References: <321056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056/commits/02dfdf731e801a6181ff4838d48c0da9ada02075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056/commits/365e7e5d07f3b2962ab87ed28fcf74204577a712
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because it uses fetchSubmodules, and maybe in the future it will
-become discouraged.
 ---
- pkgs/by-name/qm/qmplay2/package.nix | 16 +++++-----------
- pkgs/by-name/qm/qmplay2/sources.nix | 21 +++++++++++++++++++++
- 2 files changed, 26 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/by-name/qm/qmplay2/sources.nix
+ pkgs/by-name/qm/qmplay2/package.nix | 11 +++++++++++
+ pkgs/by-name/qm/qmplay2/sources.nix | 15 +++++++++++++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
-index 5832ac7bf92e..9c2697827421 100644
+index 9c2697827421..f28084047c7c 100644
 --- a/pkgs/by-name/qm/qmplay2/package.nix
 +++ b/pkgs/by-name/qm/qmplay2/package.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   alsa-lib,
-+  callPackage,
-   cmake,
--  fetchFromGitHub,
-   ffmpeg,
-   fribidi,
-   game-music-emu,
-@@ -23,17 +23,11 @@
-   vulkan-tools,
- }:
- 
-+let
-+  sources = callPackage ./sources.nix { };
-+in
+@@ -29,6 +29,13 @@ in
  stdenv.mkDerivation (finalAttrs: {
--  pname = "qmplay2";
--  version = "24.04.07";
--
--  src = fetchFromGitHub {
--    owner = "zaps166";
--    repo = "QMPlay2";
--    rev = finalAttrs.version;
--    fetchSubmodules = true;
--    hash = "sha256-WIDGApvl+aaB3Vdv0sHY+FHWqzreWWd3/xOLV11YfxM=";
--  };
-+  inherit (sources.qmplay2) pname version src;
+   inherit (sources.qmplay2) pname version src;
  
++  postPatch = ''
++    pushd src
++    cp -va ${sources.qmvk.src}/* qmvk/
++    chmod --recursive 744 qmvk
++    popd
++  '';
++
    nativeBuildInputs = [
      cmake
+     pkg-config
+@@ -66,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
+     [ -e $out/bin/qmplay2 ] || ln -s $out/bin/QMPlay2 $out/bin/qmplay2
+   '';
+ 
++  passthru = {
++    inherit sources;
++  };
++
+   meta = {
+     homepage = "https://github.com/zaps166/QMPlay2/";
+     description = "Qt-based Multimedia player";
 diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
-new file mode 100644
-index 000000000000..e32b640a6e47
---- /dev/null
+index e32b640a6e47..1cd64fae7f98 100644
+--- a/pkgs/by-name/qm/qmplay2/sources.nix
 +++ b/pkgs/by-name/qm/qmplay2/sources.nix
-@@ -0,0 +1,21 @@
-+{
-+  fetchFromGitHub,
-+}:
+@@ -12,10 +12,21 @@
+         owner = "zaps166";
+         repo = "QMPlay2";
+         rev = self.version;
+-        fetchSubmodules = true;
+-        hash = "sha256-WIDGApvl+aaB3Vdv0sHY+FHWqzreWWd3/xOLV11YfxM=";
++        hash = "sha256-achnbloKJq4t7xwJ7Qn0bAEGjuLx8wiZK7+BOLYZaN0=";
+       };
+     };
+   in
+     self;
 +
-+{
-+  qmplay2 = let
-+    self = {
-+      pname = "qmplay2";
-+      version = "24.04.07";
++  qmvk = {
++    pname = "qmvk";
++    version = "0-unstable-2024-03-30";
 +
-+      src = fetchFromGitHub {
-+        owner = "zaps166";
-+        repo = "QMPlay2";
-+        rev = self.version;
-+        fetchSubmodules = true;
-+        hash = "sha256-WIDGApvl+aaB3Vdv0sHY+FHWqzreWWd3/xOLV11YfxM=";
-+      };
++    src = fetchFromGitHub {
++      owner = "zaps166";
++      repo = "QmVk";
++      rev = "50826653f34140afd03ccb7e8032715092b34446";
++      hash = "sha256-p2yt0PE5j9+YGOj3T1y/z9N3djbXzxh7h27xHCMnAwo=";
 +    };
-+  in
-+    self;
-+}
++  };
+ }

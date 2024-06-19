@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pyenv: 2.4.2 -> 2.4.3
-Date: Wed, 19 Jun 2024 18:43:21 +0000
-Message-ID: <321090.patch.93b1368c986e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python311Packages.puremagic: 1.23 -> 1.24
+Date: Wed, 19 Jun 2024 18:43:22 +0000
+Message-ID: <321090.patch.bdd22ba02f97@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/93b1368c986ebee577954511019ecabbacfcdd8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/bdd22ba02f973c1360fa643690c00814e6cfcbfb
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pyenv/default.nix | 4 ++--
+ pkgs/development/python-modules/puremagic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
-index 007cf3b1dd6a..9f761ef0be27 100644
---- a/pkgs/development/tools/pyenv/default.nix
-+++ b/pkgs/development/tools/pyenv/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
+index fc54dbdaa6ec..b3bcbbacec39 100644
+--- a/pkgs/development/python-modules/puremagic/default.nix
++++ b/pkgs/development/python-modules/puremagic/default.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "pyenv";
--  version = "2.4.2";
-+  version = "2.4.3";
+ buildPythonPackage rec {
+   pname = "puremagic";
+-  version = "1.23";
++  version = "1.24";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hPbXKUg7jl4Dd4m29yaEJVX+jl8c/1oODEcRGTao58w=";
-+    hash = "sha256-jYBKTrpc3KI1iW/VCw4Udk4TS8dXFGg5WgbEWZ+vWqE=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "cdgriffith";
+     repo = "puremagic";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-DhOTx4Zpux2IiHkw/0nWwWfpnoqxrqqMJw4hrS4ZNGE=";
++    hash = "sha256-omVSSxMAQQm+Sy023xIGBYm55qrb1dbds1Jj9WCtNfw=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ setuptools ];

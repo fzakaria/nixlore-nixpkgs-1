@@ -1,74 +1,53 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: 10.5.25, 10.6.18, 10.11.8, 11.0.6
-Date: Wed, 19 Jun 2024 16:44:32 +0000
-Message-ID: <321071.patch.70469a349790@nixpkgs.nixlore.dev>
-In-Reply-To: <321071@nixpkgs.nixlore.dev>
-References: <321071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paperless-ngx: 2.9.0 -> 2.10.1, python3Packages.django-soft-delete: init at 1.0.13
+Date: Wed, 19 Jun 2024 16:49:21 +0000
+Message-ID: <321072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321071/commits/70469a34979059ca2cd7b11d6f850730f539ec2a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321072
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e27837a7a56f9fdff00558dbe73ae1fb21f1e6ad)
----
- pkgs/servers/sql/mariadb/default.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+## Description of changes
+Adds the django-soft-delete package that paperless-ngx needs as a dependency from 2.10.0 onwards, and updates to the latest release of paperless-ngx. No breaking changes in this release.
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 3ff31ba1d3ab..9f679424dbff 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -58,10 +58,6 @@ let
- 
-       patches = [
-         ./patch/cmake-includedir.patch
--
--        # Fix build with libxml 2.12 and Clang 16.
--        # https://github.com/MariaDB/server/pull/2983
--        ./patch/0001-Fix-build-with-libxml2-2.12.patch
-       ]
-         # Fixes a build issue as documented on
-         # https://jira.mariadb.org/browse/MDEV-26769?focusedCommentId=206073&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-206073
-@@ -248,29 +244,31 @@ in
-     # see https://mariadb.org/about/#maintenance-policy for EOLs
-     mariadb_105 = self.callPackage generic {
-       # Supported until 2025-06-24
--      version = "10.5.23";
--      hash = "sha256-P3wzsgjLeZ2wFKh09WcY6t/yLulXgfo2Cqa8aWEJrP4=";
-+      # TODO should be removed
-+      version = "10.5.25";
-+      hash = "sha256-lhnQ9R6GQ1dGayxjMBo0pT99/ZnxjE/UUvqyK/Obpk4=";
-       inherit (self.darwin) cctools;
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
-     mariadb_106 = self.callPackage generic {
-       # Supported until 2026-07-06
--      version = "10.6.16";
--      hash = "sha256-Xvg4Q+eW3Nqa6keyRpDd9thI9D9D4R+dmgzCHHj7uc8=";
-+      version = "10.6.18";
-+      hash = "sha256-aJihER9HEwcJ4ouix70aV+S7VxAfbhCeWX1R5tOFzxg=";
-       inherit (self.darwin) cctools;
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
-     mariadb_1011 = self.callPackage generic {
-       # Supported until 2028-02-16
--      version = "10.11.6";
--      hash = "sha256-HAFjRj6Y1x9HgHQWEaQJge7ivETTkmAcpJu/lI0E3Wc=";
-+      version = "10.11.8";
-+      hash = "sha256-XwTz4z2fHL7/BeecVNQdMCYwUAyZWu5ysGOOL5383w8=";
-       inherit (self.darwin) cctools;
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
-     mariadb_110 = self.callPackage generic {
-       # Supported until 2024-06-07
--      version = "11.0.4";
--      hash = "sha256-J2ls3zEVnyJUEOtchmW4VkWhxZmBzlr2vP9sll/u3ms=";
-+      # TODO should be removed
-+      version = "11.0.6";
-+      hash = "sha256-AYnWKUbDfG20a/GkaLqVgLy6joDwWVjsSDwzh+zPmgA=";
-       inherit (self.darwin) cctools;
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
+Upstream has also changed from psycopg2 to psycopg, so that dependency was updated here.
+
+2.10.0 changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.10.0
+2.10.1 changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.10.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321072
+base-commit: d62d2c6b491b8d59c43949eb02b8d44f657ff17d

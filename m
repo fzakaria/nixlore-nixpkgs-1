@@ -1,56 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.python-lzf: 0.2.4 -> 0.2.6
-Date: Wed, 19 Jun 2024 03:15:58 +0000
-Message-ID: <320924.patch.beb513a1e557@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.python-nomad: 2.0.0 -> 2.0.1
+Date: Wed, 19 Jun 2024 03:15:59 +0000
+Message-ID: <320924.patch.99602dd922b7@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/beb513a1e55750d4bd2fd969062732aedac3e28e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/99602dd922b7371997f56730618a1b8286faa2b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jrxFive/python-nomad/blob/2.0.1/CHANGELOG.md
 ---
- .../python-modules/python-lzf/default.nix     | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ .../python-modules/python-nomad/default.nix        | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lzf/default.nix b/pkgs/development/python-modules/python-lzf/default.nix
-index bcf7ea480a42..c2592f956253 100644
---- a/pkgs/development/python-modules/python-lzf/default.nix
-+++ b/pkgs/development/python-modules/python-lzf/default.nix
-@@ -1,19 +1,27 @@
- {
+diff --git a/pkgs/development/python-modules/python-nomad/default.nix b/pkgs/development/python-modules/python-nomad/default.nix
+index 5969aeb56b78..2f4cfc1fef7f 100644
+--- a/pkgs/development/python-modules/python-nomad/default.nix
++++ b/pkgs/development/python-modules/python-nomad/default.nix
+@@ -2,23 +2,27 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+   fetchPypi,
 +  setuptools,
-+  unittestCheckHook,
+   requests,
+   pythonOlder,
  }:
  
  buildPythonPackage rec {
--  version = "0.2.4";
+   pname = "python-nomad";
+-  version = "2.0.0";
 -  format = "setuptools";
-+  version = "0.2.6";
-   pname = "python-lzf";
++  version = "2.0.1";
 +  pyproject = true;
  
--  src = fetchPypi {
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
 -    inherit pname version;
--    sha256 = "1l8m6vzwm1m8hn7ldw8j8r2b6r199k8z3q0wnhdyy4p68hahyhni";
-+  src = fetchFromGitHub {
-+    owner = "teepark";
-+    repo = "python-lzf";
-+    rev = "refs/tags/release-${version}";
-+    hash = "sha256-n5E75kRqe0dDbyFicoyLBAVi/SuoUU7qJka3viipQk8=";
+-    hash = "sha256-5IyHNw1ArE8fU9DoSQMGkDI9d/OiR1YI/7nTPeFIK+A=";
++    pname = "python_nomad";
++    inherit version;
++    hash = "sha256-TXCm6FxYoavjN3ASioQ7yXQVsDDXedDKBgGGP8ghQdM=";
    };
  
+-  propagatedBuildInputs = [ requests ];
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-   meta = with lib; {
-     description = "liblzf python bindings";
-     homepage = "https://github.com/teepark/python-lzf";
++  dependencies = [ requests ];
+ 
+   # Tests require nomad agent
+   doCheck = false;

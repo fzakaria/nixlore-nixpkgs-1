@@ -1,73 +1,56 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxPackages.broadcom_sta: fix build
-Date: Wed, 19 Jun 2024 23:34:11 +0000
-Message-ID: <321134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linuxPackages.broadcom_sta: remove i686-build-failure.patch since it was applied upstream
+Date: Wed, 19 Jun 2024 23:34:12 +0000
+Message-ID: <321134.patch.9080e9067e51@nixpkgs.nixlore.dev>
+In-Reply-To: <321134@nixpkgs.nixlore.dev>
+References: <321134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321134/commits/9080e9067e5101d6c3f116b8a67162c77dbeb8b8
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #177798. It wasn't building due to a re-defined function introduced in `pkgs/os-specific/linux/broadcom-sta/linux-5.17.patch`.
-
-I also formatted all the patches with `git format-patch` so that they're easy to apply on top of an extracted tarball, and added patch metadata so that the commits that result are true to their origins.
-
-Patch `pkgs/os-specific/linux/broadcom-sta/i686-build-failure.patch` is removed as it was already applied.
-
-These derivations now successfully build:
-
-* `linuxKernel.packages.linux_4_19.broadcom_sta`
-* `linuxKernel.packages.linux_4_19_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_5_10.broadcom_sta`
-* `linuxKernel.packages.linux_5_10_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_5_15.broadcom_sta`
-* `linuxKernel.packages.linux_5_15_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_5_4.broadcom_sta`
-* `linuxKernel.packages.linux_5_4_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_6_1.broadcom_sta`
-* `linuxKernel.packages.linux_6_1_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_6_6.broadcom_sta`
-* `linuxKernel.packages.linux_6_8.broadcom_sta`
-* `linuxKernel.packages.linux_6_8_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_6_9.broadcom_sta`
-* `linuxKernel.packages.linux_6_9_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_hardened.broadcom_sta`
-* `linuxKernel.packages.linux_latest_libre.broadcom_sta`
-* `linuxKernel.packages.linux_libre.broadcom_sta`
-* `linuxKernel.packages.linux_lqx.broadcom_sta`
-* `linuxKernel.packages.linux_xanmod.broadcom_sta`
-* `linuxKernel.packages.linux_xanmod_latest.broadcom_sta`
-* `linuxKernel.packages.linux_zen.broadcom_sta`
-
-As I do not have hardware to test this driver out, building will have to do as far as testing is concerned.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321134
-base-commit: 7876d878cffc97dddb3078cffa3cd728f32d298f
+ .../os-specific/linux/broadcom-sta/default.nix |  1 -
+ .../broadcom-sta/i686-build-failure.patch      | 18 ------------------
+ 2 files changed, 19 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/broadcom-sta/i686-build-failure.patch
+
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index 6b7d8b912fa2..bb482d34e79f 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -24,7 +24,6 @@ stdenv.mkDerivation {
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+   patches = [
+-    ./i686-build-failure.patch
+     ./license.patch
+     ./linux-4.7.patch
+     # source: https://git.archlinux.org/svntogit/community.git/tree/trunk/004-linux48.patch?h=packages/broadcom-wl-dkms
+diff --git a/pkgs/os-specific/linux/broadcom-sta/i686-build-failure.patch b/pkgs/os-specific/linux/broadcom-sta/i686-build-failure.patch
+deleted file mode 100644
+index 9bb093ca49c5..000000000000
+--- a/pkgs/os-specific/linux/broadcom-sta/i686-build-failure.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit?id=fe47ae6e1a5005b2e82f7eab57b5c3820453293a
+-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit?id=4ea1636b04dbd66536fa387bae2eea463efc705b
+-
+-diff -ru a/src/shared/linux_osl.c b/src/shared/linux_osl.c
+---- a/src/shared/linux_osl.c	2015-09-19 01:47:15.000000000 +0300
+-+++ b/src/shared/linux_osl.c	2015-11-21 15:20:30.585902518 +0200
+-@@ -932,7 +932,11 @@
+- 	uint cycles;
+- 
+- #if defined(__i386__)
+-+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 3, 0)
+-+	cycles = (u32)rdtsc();
+-+#else
+- 	rdtscl(cycles);
+-+#endif
+- #else
+- 	cycles = 0;
+- #endif 

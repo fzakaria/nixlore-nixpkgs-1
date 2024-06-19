@@ -1,66 +1,49 @@
-From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotter: 0.13.1 -> 0.13.2
-Date: Wed, 19 Jun 2024 16:56:31 +0000
-Message-ID: <321074.patch.36959a99339d@nixpkgs.nixlore.dev>
-In-Reply-To: <321074@nixpkgs.nixlore.dev>
-References: <321074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] emote: 4.0.1 -> 4.1.0
+Date: Wed, 19 Jun 2024 17:02:52 +0000
+Message-ID: <321075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321074/commits/36959a99339d47b95ab5a0f55361f868755ce795
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321075
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: linsui <linsui@users.noreply.github.com>
----
- pkgs/tools/misc/dotter/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/dotter/default.nix b/pkgs/tools/misc/dotter/default.nix
-index 48d89dd86b33..ec8232ffc0fd 100644
---- a/pkgs/tools/misc/dotter/default.nix
-+++ b/pkgs/tools/misc/dotter/default.nix
-@@ -5,29 +5,38 @@
- , rustPlatform
- , CoreServices
- , which
-+, installShellFiles
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dotter";
--  version = "0.13.1";
-+  version = "0.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "SuperCuber";
-     repo = "dotter";
-     rev = "v${version}";
--    hash = "sha256-Xmdg5ITKWhL5AxTS7z4f9ecigQpBqna+kZclA+mDJhA=";
-+    hash = "sha256-IV3wvmRiRtzu5UhIlL1BnL8hy+fQHQA9Mfiy6dIsjdw=";
-   };
- 
--  cargoHash = "sha256-W8khm9E5f/PROVJDAUr57nAiTEXV4a0fepzV00HoT8c=";
-+  cargoHash = "sha256-jNHq1cH3I29b6LIoO2ApLDTYzFGGSua1lACvYCBpbQQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
--  nativeCheckInputs = [ which ];
-+  nativeCheckInputs = [ which installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd dotter \
-+      --bash <($out/bin/dotter gen-completions --shell bash) \
-+      --fish <($out/bin/dotter gen-completions --shell fish) \
-+      --zsh <($out/bin/dotter gen-completions --shell zsh)
-+  '';
- 
-   passthru = {
-     updateScript = nix-update-script { };
-   };
- 
-+
-   meta = with lib; {
-     description = "Dotfile manager and templater written in rust 🦀";
-     homepage = "https://github.com/SuperCuber/dotter";
+![image](https://github.com/NixOS/nixpkgs/assets/42209822/2d6e5718-c604-4144-8170-97c1b2be9560)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321075
+base-commit: 3f30378a4e4f85095b994a31446056e672434f2a

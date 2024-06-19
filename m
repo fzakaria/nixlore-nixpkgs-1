@@ -1,49 +1,48 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "0x61nas" <anas.elgarhy.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tabiew: 0.3.4 -> 0.3.5
-Date: Wed, 19 Jun 2024 10:46:09 +0000
-Message-ID: <320994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tabiew: 0.3.4 -> 0.3.5
+Date: Wed, 19 Jun 2024 10:46:10 +0000
+Message-ID: <320994.patch.c9cd0d61aaf7@nixpkgs.nixlore.dev>
+In-Reply-To: <320994@nixpkgs.nixlore.dev>
+References: <320994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320994/commits/c9cd0d61aaf7b325e37b1c4b9080c8e7174cc81a
 X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-upgrade `tabiew` package to v0.3.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/tabiew/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320994
-base-commit: 4d9d3bc483197f974433ca2c5b962154be4162ea
+diff --git a/pkgs/by-name/ta/tabiew/package.nix b/pkgs/by-name/ta/tabiew/package.nix
+index 3c562a146666..92560fb9247a 100644
+--- a/pkgs/by-name/ta/tabiew/package.nix
++++ b/pkgs/by-name/ta/tabiew/package.nix
+@@ -1,17 +1,20 @@
+-{ lib, fetchFromGitHub, rustPlatform, stdenv, installShellFiles }:
+-
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, installShellFiles
++}:
+ rustPlatform.buildRustPackage rec {
+   pname = "tabiew";
+-  version = "0.3.4";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "shshemi";
+     repo = "tabiew";
+     rev = "v${version}";
+-    hash = "sha256-sJQlvJxVXHgkE4RUtlM3BNL1rZKvQa7C5wlPHjFSuus=";
++    hash = "sha256-ObS+8901Uw9mIzMK14D0UgCWJFRNaQ0tOIq5merHYIo=";
+   };
+ 
+-  cargoHash = "sha256-QpeCGeId6pPYSGQvcI06zFC013RLcv7ryZlEn3F9dAI=";
++  cargoHash = "sha256-vOdjHBR/FZjYkLMvPvBZ/xTPKXgchv92BQSLLodymgY=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

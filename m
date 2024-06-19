@@ -1,47 +1,50 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lxc: lxc does not look under /etc/lxc for its config
-Date: Wed, 19 Jun 2024 19:36:24 +0000
-Message-ID: <321099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefly-iii: add updateScript
+Date: Wed, 19 Jun 2024 19:42:50 +0000
+Message-ID: <321100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321099
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321100
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Lxc does not look in `/etc/lxc/` for the `lxc.conf` file. Instead (if `lxc.system.conf(5)` is anything to go by), it currently looks under `$out/etc/lxc` instead, which is of course not writable. Among other things, this breaks the `virtualisation.lxc.systemConfig` nixos option; options set there are ignored.
+Added an automatic update script so we don't have to get the new hashes by hand every time.
+Also added myself as a maintainer so I don't just load this onto @savyajha.
 
-### Expected behavior
+Since we have two packages, that are build from the same source the basic update script does not work as it only ever updates one of them. That's why I first get the new revision, update the npmHash and then let nix-update update the main package by itself.
 
-Lxc should look for its configuration under `/etc/lxc`, as it did in previous versions (and still does on NixOS 23.11 with lxc version `4.0.12`).
-
-### Additional context
-
-This appears to have been caused by the change of lxc's build system between versions `5.0.3` and `4.0.12` that was introduced to nixpkgs in 46974ccd231890913c840627d2227825b7f9a7c3 (https://github.com/NixOS/nixpkgs/pull/277160).
-
-### Notify maintainers
-
-@aanderse @adamcstephens @jnsgruk @megheaiulian @mkg20001
-
-(via the maintainer teams list)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.2, NixOS, 24.05 (Uakari), 24.05.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0-lix`
- - channels(root): `"nixos-22.11"`
- - channels(stuebinm): `""`
- - nixpkgs: `/nix/store/i1aw9jjgxcvyd642s12kw3iasmarwd42-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321099
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321100
+base-commit: 09dc39f239dd64684717f7877fa513e00a58b25f

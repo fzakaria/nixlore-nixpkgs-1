@@ -1,15 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
-Date: Wed, 19 Jun 2024 19:10:13 +0000
-Message-ID: <320597.c2179334719@nixpkgs.nixlore.dev>
-In-Reply-To: <320597@nixpkgs.nixlore.dev>
-References: <320597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lazydev-nvim: fix pname
+Date: Wed, 19 Jun 2024 19:12:05 +0000
+Message-ID: <320746.c2179336584@nixpkgs.nixlore.dev>
+In-Reply-To: <320746@nixpkgs.nixlore.dev>
+References: <320746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2179334719
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320746#issuecomment-2179336584
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll spend about an hour bootstrapping everything again with those enabled once the change is up :-)
+> Sorry, I don't understand how it works...
+
+in pkgs/applications/editors/vim/plugins/overrides.nix, add 
+```
+  lazydev-nvim = super.lazydev-nvim.overrideAttrs {
+
+  doInstallCheck = true;
+  vimCommandCheck = "LazyDev";
+}
+```

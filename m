@@ -1,18 +1,24 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] itch: 26.1.3 -> 26.1.9
-Date: Wed, 19 Jun 2024 00:40:34 +0000
-Message-ID: <320861.rc1645252003@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jun 2024 00:41:01 +0000
+Message-ID: <320861.rc1645252312@nixpkgs.nixlore.dev>
 In-Reply-To: <320861.patch.65319e291ba6@nixpkgs.nixlore.dev>
 References: <320861@nixpkgs.nixlore.dev> <320861.patch.65319e291ba6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320861#discussion_r1645252003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320861#discussion_r1645252312
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -141,6 +141,7 @@ mapAliases ({
+>    bro = throw "'bro' has been renamed to/replaced by 'zeek'"; # Converted to throw 2023-09-10
+>    inherit (libsForQt5.mauiPackages) buho; # added 2022-05-17
+>    bukut = throw "bukut has been removed since it has been archived by upstream"; # Added 2023-05-24
+> +  butler = "butlerwas removed because it was broken and abandoned upstream"; # added 2024-06-18
 
-Can we try to apply this patch instead?
-https://github.com/itchio/butler/issues/256#issuecomment-1977622895
+```suggestion
+  butler = "butler was removed because it was broken and abandoned upstream"; # added 2024-06-18
+```

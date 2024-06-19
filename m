@@ -1,48 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.pyqt-builder: 1.16.0 -> 1.16.2
-Date: Wed, 19 Jun 2024 03:15:47 +0000
-Message-ID: <320924.patch.b3fa352e027a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.pyro-ppl: 1.9.0 -> 1.9.1
+Date: Wed, 19 Jun 2024 03:15:48 +0000
+Message-ID: <320924.patch.82b5ba7c4c4f@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/b3fa352e027aea2fde1c466fb47cc9ece5422566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/82b5ba7c4c4f07f2627f39f514c68e6143fe4e45
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pyro-ppl/pyro/releases/tag/1.9.1
 ---
- pkgs/development/python-modules/pyqt-builder/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyro-ppl/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt-builder/default.nix b/pkgs/development/python-modules/pyqt-builder/default.nix
-index ef380a7b872f..ef00791037b3 100644
---- a/pkgs/development/python-modules/pyqt-builder/default.nix
-+++ b/pkgs/development/python-modules/pyqt-builder/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+index 0c1d05fa284c..ca8ef85186c4 100644
+--- a/pkgs/development/python-modules/pyro-ppl/default.nix
++++ b/pkgs/development/python-modules/pyro-ppl/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   graphviz,
+   jupyter,
+   matplotlib,
+@@ -22,14 +22,16 @@
  
  buildPythonPackage rec {
-   pname = "pyqt-builder";
--  version = "1.16.0";
-+  version = "1.16.2";
-   format = "pyproject";
+   pname = "pyro-ppl";
+-  version = "1.9.0";
++  version = "1.9.1";
+   pyproject = true;
  
-   src = fetchPypi {
--    pname = "PyQt-builder";
-+    pname = "pyqt_builder";
-     inherit version;
--    hash = "sha256-R7vSz6VDACAQj59AMB4WbL6pi27z5TlTNQvdTGsxqxg=";
-+    hash = "sha256-v3I823zSPSUS4qzae8a4HwD7BczF6aiEa9NNR1FM3bk=";
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit version pname;
+-    hash = "sha256-QfTABRWVaCgPvFEWSJYKmKKxpBACfYvQpDIgrJsQLN8=";
++  src = fetchFromGitHub {
++    owner = "pyro-ppl";
++    repo = "pyro";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Dvbl/80EGoGWGhWYVIf/xjovUJG1+3WtpMH+lx1oB2E=";
    };
  
-   nativeBuildInputs = [
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "PEP 517 compliant build system for PyQt";
--    homepage = "https://pypi.org/project/PyQt-builder/";
-+    homepage = "https://github.com/Python-PyQt/PyQt-builder";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ nrdxp ];
-   };
+   nativeBuildInputs = [ setuptools ];

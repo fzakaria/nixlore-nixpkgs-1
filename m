@@ -1,37 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.pycocotools: 2.0.7 -> 2.0.8
-Date: Wed, 19 Jun 2024 03:15:35 +0000
-Message-ID: <320924.patch.6d185cf35b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.pycodestyle: 2.11.1 -> 2.12.0
+Date: Wed, 19 Jun 2024 03:15:36 +0000
+Message-ID: <320924.patch.53d0886d75de@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/6d185cf35b96e3c5ae48ef83f4e5209bd8d85548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/53d0886d75de5039d59898153426fd0e6bc2a1ed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/PyCQA/pycodestyle/blob/2.12.0/CHANGES.txt
 ---
- pkgs/development/python-modules/pycocotools/default.nix | 4 ++--
+ pkgs/development/python-modules/pycodestyle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycocotools/default.nix b/pkgs/development/python-modules/pycocotools/default.nix
-index ccca116a7f0a..64f64a51fc58 100644
---- a/pkgs/development/python-modules/pycocotools/default.nix
-+++ b/pkgs/development/python-modules/pycocotools/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
+index 519d14215578..9c6133207a3c 100644
+--- a/pkgs/development/python-modules/pycodestyle/default.nix
++++ b/pkgs/development/python-modules/pycodestyle/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pycocotools";
--  version = "2.0.7";
-+  version = "2.0.8";
-   format = "setuptools";
+   pname = "pycodestyle";
+-  version = "2.11.1";
++  version = "2.12.0";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-2ot4FRlu6/Ctq/Z/zEWRJsvGSYu8arH9FEw3FGXYaHk=";
-+    hash = "sha256-jyvO23hromw2ejaA+cTrWyrZ3MsrNOrrIF4KAh4d+40=";
+-    hash = "sha256-QboOevyXUt+1PO1UieifgYa+AOWZ5xJmBpW3p1/yZj8=";
++    hash = "sha256-RC+VAUG09D33Ut0wNRH/3tOgTCtvt/ZZgFdPDDHm55w=";
    };
  
-   propagatedBuildInputs = [
+   pythonImportsCheck = [ "pycodestyle" ];

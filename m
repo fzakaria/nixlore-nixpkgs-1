@@ -1,47 +1,77 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.eigenpy: 3.6.0 -> 3.7.0, build with buildPythonPackage
-Date: Wed, 19 Jun 2024 07:06:05 +0000
-Message-ID: <320945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.eigenpy: build with buildPythonPackage
+Date: Wed, 19 Jun 2024 07:06:06 +0000
+Message-ID: <320945.patch.d1197b441970@nixpkgs.nixlore.dev>
+In-Reply-To: <320945@nixpkgs.nixlore.dev>
+References: <320945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320945/commits/d1197b4419706c5e715973e1897c736641802b8c
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/eigenpy/default.nix | 11 ++++++-----
+ pkgs/top-level/python-packages.nix                  |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320945
-base-commit: 4eb5dacee9d369540fac3b492cf813d7eb6758b3
+diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+index 8cf0e827a8d3..01b96ecc90eb 100644
+--- a/pkgs/development/python-modules/eigenpy/default.nix
++++ b/pkgs/development/python-modules/eigenpy/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  buildPythonPackage,
+   fetchFromGitHub,
+   cmake,
+   doxygen,
+@@ -11,14 +11,15 @@
+   scipy,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++buildPythonPackage rec {
+   pname = "eigenpy";
+   version = "3.6.0";
++  pyproject = false; # Built with cmake
+ 
+   src = fetchFromGitHub {
+     owner = "stack-of-tasks";
+     repo = "eigenpy";
+-    rev = "v${finalAttrs.version}";
++    rev = "v${version}";
+     hash = "sha256-S6kMfpTOMqJPIFgvdcHHFDvIl2b+GE8dhJH0QFDdC1c=";
+   };
+ 
+@@ -55,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Bindings between Numpy and Eigen using Boost.Python";
+     homepage = "https://github.com/stack-of-tasks/eigenpy";
+-    changelog = "https://github.com/stack-of-tasks/eigenpy/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/stack-of-tasks/eigenpy/releases/tag/v${version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [
+       nim65s
+@@ -63,4 +64,4 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     platforms = platforms.unix;
+   };
+-})
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 483cb05e6996..3a962e4b2e1c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3763,7 +3763,7 @@ self: super: with self; {
+ 
+   eggdeps = callPackage ../development/python-modules/eggdeps { };
+ 
+-  eigenpy = toPythonModule (callPackage ../development/python-modules/eigenpy { });
++  eigenpy = callPackage ../development/python-modules/eigenpy { };
+ 
+   einops = callPackage ../development/python-modules/einops { };
+ 

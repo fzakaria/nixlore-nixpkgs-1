@@ -1,38 +1,32 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] openmolcas: 24.02 -> 24.06
-Date: Wed, 19 Jun 2024 18:43:10 +0000
-Message-ID: <321090.patch.37d9341ad01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] lib.systems: Default `useLLVM` to true with OpenBSD too
+Date: Wed, 19 Jun 2024 18:43:11 +0000
+Message-ID: <321090.patch.ec239e0058b6@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/37d9341ad01bd27e068af528d59dff6c9c1f7691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/ec239e0058b63659fc14245585e998ff82779914
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not just FreeBSD.
 ---
- pkgs/applications/science/chemistry/openmolcas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/systems/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
-index 8ad979473955..d500e78b2482 100644
---- a/pkgs/applications/science/chemistry/openmolcas/default.nix
-+++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
-@@ -43,13 +43,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openmolcas";
--  version = "24.02";
-+  version = "24.06";
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index d37ff720edce..0981122388bb 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -81,7 +81,7 @@ let
+         && final.parsed.kernel == platform.parsed.kernel;
+       isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
+       # Derived meta-data
+-      useLLVM = final.isFreeBSD;
++      useLLVM = final.isFreeBSD || final.isOpenBSD;
  
-   src = fetchFromGitLab {
-     owner = "Molcas";
-     repo = "OpenMolcas";
-     rev = "v${version}";
--    hash = "sha256-4Ek0cnaRfLEbj1Nj31rRp9b2sois4rIFTcpOUq9h2mw=";
-+    hash = "sha256-/y6vEvA1Zf+p7Z0WpcN4P5voLN8MmfbKz1FuthgVQp0=";
-   };
- 
-   patches = [
+       libc =
+         /**/ if final.isDarwin              then "libSystem"

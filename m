@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.32.4 -> 0.32.5
-Date: Wed, 19 Jun 2024 22:40:58 +0000
-Message-ID: <321130.patch.330d634b5411@nixpkgs.nixlore.dev>
-In-Reply-To: <321130@nixpkgs.nixlore.dev>
-References: <321130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvmtool: cleanup make flags
+Date: Wed, 19 Jun 2024 22:42:27 +0000
+Message-ID: <321116.c2179537109@nixpkgs.nixlore.dev>
+In-Reply-To: <321116@nixpkgs.nixlore.dev>
+References: <321116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321130/commits/330d634b541138ad644d5ce719e2cb525f3849b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321116#issuecomment-2179537109
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 321116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index 274bff5d253f..c83566170d0f 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.32.4";
-+  version = "0.32.5";
- 
-   src = fetchFromGitHub {
-     owner = "derailed";
-     repo = "k9s";
-     rev = "v${version}";
--    hash = "sha256-0MAnN1ekzHLs25EspDN3xacmDvwXGwKO/5RsCMMwTI8=";
-+    hash = "sha256-H0PimkPXs2/iirOpN82az3Bge71k1RZOhMtr0UmGOy8=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-Eaz56iU862KDAlVPuMo8qPuWSFCxEFcJ3Qubl9TUiyI=";
-+  vendorHash = "sha256-U/tIsYpoog3S8V2yQGGqaQ+Av7TfvCYt3zn74qWuQKs=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
+  1 package built:
+
+- kvmtool

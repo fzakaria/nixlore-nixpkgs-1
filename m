@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adns: 1.6.0 -> 1.6.1
-Date: Mon, 17 Jun 2024 20:58:14 +0000
-Message-ID: <309651.c2174412064@nixpkgs.nixlore.dev>
-In-Reply-To: <309651@nixpkgs.nixlore.dev>
-References: <309651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
+Date: Wed, 19 Jun 2024 15:33:36 +0000
+Message-ID: <309595.c2178991704@nixpkgs.nixlore.dev>
+In-Reply-To: <309595@nixpkgs.nixlore.dev>
+References: <309595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309651#issuecomment-2174412064
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2178991704
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4106
+Now that GDAL 3.9.0 is merged, should we move forward with merging this PR?

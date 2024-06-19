@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hclfmt: 2.20.1 -> 2.21.0
-Date: Wed, 19 Jun 2024 18:55:55 +0000
-Message-ID: <321035.merged.1718823355@nixpkgs.nixlore.dev>
-In-Reply-To: <321035@nixpkgs.nixlore.dev>
-References: <321035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] envision: init at 0-unstable-2024-06-23
+Date: Wed, 19 Jun 2024 18:56:13 +0000
+Message-ID: <321015.c2179318750@nixpkgs.nixlore.dev>
+In-Reply-To: <321015@nixpkgs.nixlore.dev>
+References: <321015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321035
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321015#issuecomment-2179318750
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282a8256970deb911b35a51f4ad1fa817a538cc5.
+Soft-blocked by https://github.com/NixOS/nixpkgs/pull/316975

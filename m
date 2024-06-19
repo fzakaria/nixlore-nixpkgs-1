@@ -1,15 +1,17 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
-Date: Wed, 19 Jun 2024 08:12:42 +0000
-Message-ID: <320597.c2178044620@nixpkgs.nixlore.dev>
-In-Reply-To: <320597@nixpkgs.nixlore.dev>
-References: <320597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dnf-plugins-core: 4.7.0 -> 4.8.0
+Date: Wed, 19 Jun 2024 08:18:30 +0000
+Message-ID: <320925.r2127473228@nixpkgs.nixlore.dev>
+In-Reply-To: <320925@nixpkgs.nixlore.dev>
+References: <320925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2178044620
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320925#pullrequestreview-2127473228
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceware.org/git/?p=glibc.git;a=commit;h=55d63e731253de82e96ed4ddca2e294076cd0bc5 looks relevant, as it disabled shadow stack by default.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

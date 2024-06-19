@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AdguardHome ignores `bind_host` and `bind_port` settings.
-Date: Sun, 09 Jun 2024 09:48:21 +0000
-Message-ID: <281995.closed.1717926501@nixpkgs.nixlore.dev>
-In-Reply-To: <281995@nixpkgs.nixlore.dev>
-References: <281995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: 3.1.2 -> 4.0
+Date: Wed, 19 Jun 2024 09:26:05 +0000
+Message-ID: <281660.c2178199482@nixpkgs.nixlore.dev>
+In-Reply-To: <281660@nixpkgs.nixlore.dev>
+References: <281660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281995
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281660#issuecomment-2178199482
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What is the situation here? I need this for the Python 3.12 migration.

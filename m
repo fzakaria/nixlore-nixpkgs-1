@@ -1,50 +1,60 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefly-iii: add updateScript
-Date: Wed, 19 Jun 2024 19:42:50 +0000
-Message-ID: <321100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefly-iii: add updateScript
+Date: Wed, 19 Jun 2024 19:42:51 +0000
+Message-ID: <321100.patch.2a501003c7cc@nixpkgs.nixlore.dev>
+In-Reply-To: <321100@nixpkgs.nixlore.dev>
+References: <321100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321100/commits/2a501003c7cc333ce302e4100f6f1559ca9f7695
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added an automatic update script so we don't have to get the new hashes by hand every time.
-Also added myself as a maintainer so I don't just load this onto @savyajha.
-
-Since we have two packages, that are build from the same source the basic update script does not work as it only ever updates one of them. That's why I first get the new revision, update the npmHash and then let nix-update update the main package by itself.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/firefly-iii/package.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321100
-base-commit: 09dc39f239dd64684717f7877fa513e00a58b25f
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index 6d94cf3ad4eb..20cd4742a49b 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -3,6 +3,9 @@
+ , buildNpmPackage
+ , php83
+ , nixosTests
++, writeScript
++, prefetch-npm-deps
++, nix-update
+ , dataDir ? "/var/lib/firefly-iii"
+ }:
+ 
+@@ -39,8 +42,18 @@ phpPackage.buildComposerProject (finalAttrs: {
+   vendorHash = "sha256-mDVmZUCER1eaTXhh8VIbGbPkkpOeE6fTBhq8UnTlWPc=";
+ 
+   passthru = {
+-    inherit phpPackage;
++    inherit phpPackage assets;
+     tests = nixosTests.firefly-iii;
++    updateScript = writeScript "update-firefly" ''
++        NEW_VERSION=$(curl --silent https://api.github.com/repos/firefly-iii/firefly-iii/releases/latest | jq -r '.tag_name')
++        OLD_HASH="$(nix --extra-experimental-features nix-command eval -f default.nix --raw firefly-iii.assets.npmDepsHash)"
++        FILE="$(mktemp)"
++        curl --silent https://raw.githubusercontent.com/firefly-iii/firefly-iii/$NEW_VERSION/package-lock.json > "$FILE"
++        NEW_HASH=$(${lib.getExe prefetch-npm-deps} "$FILE")
++        rm "$FILE"
++        sed -e "s#$OLD_HASH#$NEW_HASH#" -i pkgs/by-name/fi/firefly-iii/package.nix
++        ${lib.getExe nix-update} firefly-iii --version "$NEW_VERSION"
++      '';
+   };
+ 
+   postInstall = ''
+@@ -56,6 +69,6 @@ phpPackage.buildComposerProject (finalAttrs: {
+     description = "Firefly III: a personal finances manager";
+     homepage = "https://github.com/firefly-iii/firefly-iii";
+     license = lib.licenses.agpl3Only;
+-    maintainers = [ lib.maintainers.savyajha ];
++    maintainers = [ lib.maintainers.savyajha lib.maintainers.patrickdag ];
+   };
+ })

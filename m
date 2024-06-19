@@ -1,46 +1,142 @@
-From: "uncenter" <47499684+uncenter@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] vscode-extensions.kravets.vscode-publint: init at 0.0.1
-Date: Wed, 19 Jun 2024 18:42:48 +0000
-Message-ID: <321090.patch.123665c9d0a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] glock: migrate to buildGoModule
+Date: Wed, 19 Jun 2024 18:42:49 +0000
+Message-ID: <321090.patch.3e13332d3504@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/123665c9d0a21506f4b5769ead9e398e23add146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/3e13332d3504670a78c4ca742092d1c6796dbe3c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/by-name/gl/glock/package.nix        | 40 ++++++++++++++++++++++++
+ pkgs/development/tools/glock/default.nix | 26 ---------------
+ pkgs/development/tools/glock/deps.nix    | 21 -------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 4 files changed, 40 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/gl/glock/package.nix
+ delete mode 100644 pkgs/development/tools/glock/default.nix
+ delete mode 100644 pkgs/development/tools/glock/deps.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1c221195203d..b8ee9984adc4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2708,6 +2708,23 @@ let
-           };
-         };
- 
-+      kravets.vscode-publint = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-publint";
-+          publisher = "Kravets";
-+          version = "0.0.1";
-+          hash = "sha256-6nG5Yqi8liumQ2K9ynV8mNXiXGaGo/cp4Cib1kqdp1c=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/Kravets.vscode-publint/changelog";
-+          description = "Lint packaging errors in VS Code with publint";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Kravets.vscode-publint";
-+          homepage = "https://github.com/kravetsone/vscode-publint";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.uncenter ];
-+        };
-+      };
+diff --git a/pkgs/by-name/gl/glock/package.nix b/pkgs/by-name/gl/glock/package.nix
+new file mode 100644
+index 000000000000..c573d06af7d0
+--- /dev/null
++++ b/pkgs/by-name/gl/glock/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, fetchpatch
++}:
 +
-       kubukoz.nickel-syntax = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "nickel-syntax";
++buildGoModule {
++  pname = "glock";
++  version = "0-unstable-2021-03-19";
++
++  src = fetchFromGitHub {
++    owner = "robfig";
++    repo = "glock";
++    rev = "0ac7e52a4c8a9a7039a72b3c6a10e8be59bc6599";
++    hash = "sha256-EDaLk83u1gRcvEjrfBrLZBQZ5unyD9LQA2TccOawXII=";
++  };
++
++  patches = [
++    # Migrate to Go modules
++    (fetchpatch {
++      url = "https://github.com/robfig/glock/commit/943afe5e26dd64ebad5ca17613ae3700c53fb25d.patch";
++      hash = "sha256-nk+5uHlCv7Hxbo0Axvi15nJVzEcb++gOJpF3w06yQsk=";
++    })
++  ];
++
++  vendorHash = "sha256-v3lfb+CXbTxzObDpubufD3Q1h6IhULcC/6spA6StfGw=";
++
++  checkFlags = [ "-skip=^TestSave$" ];
++
++  meta = {
++    homepage = "https://github.com/robfig/glock";
++    description = "Command-line tool to lock Go dependencies to specific revisions";
++    mainProgram = "glock";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      luftmensch-luftmensch
++      rushmorem
++    ];
++  };
++}
+diff --git a/pkgs/development/tools/glock/default.nix b/pkgs/development/tools/glock/default.nix
+deleted file mode 100644
+index bef0dbb6cab8..000000000000
+--- a/pkgs/development/tools/glock/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "glock";
+-  version = "20160816-${lib.strings.substring 0 7 rev}";
+-  rev = "b8c84ff5ade15a6238ca61c20d3afc70d2e41276";
+-
+-  goPackagePath = "github.com/robfig/glock";
+-
+-  src = fetchFromGitHub {
+-    inherit rev;
+-    owner = "robfig";
+-    repo = "glock";
+-    sha256 = "10jwn3k71p340g8d43zjx7k1j534rcd7rss8pif09mpfrn9qndhh";
+-  };
+-
+-  goDeps = ./deps.nix;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/robfig/glock";
+-    description = "Command-line tool to lock Go dependencies to specific revisions";
+-    mainProgram = "glock";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.rushmorem ];
+-  };
+-}
+diff --git a/pkgs/development/tools/glock/deps.nix b/pkgs/development/tools/glock/deps.nix
+deleted file mode 100644
+index b7392d757cfc..000000000000
+--- a/pkgs/development/tools/glock/deps.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# This file was generated by go2nix.
+-[
+-  {
+-    goPackagePath = "github.com/agtorre/gocolorize";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/agtorre/gocolorize";
+-      rev = "f42b554bf7f006936130c9bb4f971afd2d87f671";
+-      sha256 = "1dj7s8bgw9qky344d0k9gz661c0m317a08a590184drw7m51hy9p";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/tools";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/tools";
+-      rev = "f1a397bba50dee815e8c73f3ec94ffc0e8df1a09";
+-      sha256 = "1wy8nn2vg70n98g80i1zrk49129phyfbzxbicj748bmf82rnaxzg";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49ad98fcbb79..4ae0dbac83ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5381,8 +5381,6 @@ with pkgs;
+ 
+   globalarrays = callPackage ../development/libraries/globalarrays { };
+ 
+-  glock = callPackage ../development/tools/glock { };
+-
+   glslviewer = callPackage ../development/tools/glslviewer {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };

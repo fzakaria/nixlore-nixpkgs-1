@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-make: 0.33.0 -> 0.34.0
-Date: Wed, 19 Jun 2024 14:31:03 +0000
-Message-ID: <320898.merged.1718807463@nixpkgs.nixlore.dev>
-In-Reply-To: <320898@nixpkgs.nixlore.dev>
-References: <320898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: init at 2024-05-08
+Date: Wed, 19 Jun 2024 14:31:18 +0000
+Message-ID: <321030.rc1646310730@nixpkgs.nixlore.dev>
+In-Reply-To: <321030.rc1646291317@nixpkgs.nixlore.dev>
+References: <321030@nixpkgs.nixlore.dev> <321030.rc1646291317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320898
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321030#discussion_r1646310730
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cc486b74aab0e5d8a9e1c18dd246833f58e0ade.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -60,6 +60,10 @@
+>  , zsh
+>  , # codeium-nvim dependencies
+>    codeium
+> +, # codesnap-nvim dependencies
+> +  clang
+> +, libclang
+
+Indeed it seems to work without it. I removed it.

@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] top-level/aliases: Clean up outdated Nix aliases
-Date: Wed, 19 Jun 2024 04:28:32 +0000
-Message-ID: <320879.c2177660356@nixpkgs.nixlore.dev>
-In-Reply-To: <320879@nixpkgs.nixlore.dev>
-References: <320879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.30.3 -> 2.30.4
+Date: Wed, 19 Jun 2024 04:31:32 +0000
+Message-ID: <320876.c2177669055@nixpkgs.nixlore.dev>
+In-Reply-To: <320876@nixpkgs.nixlore.dev>
+References: <320876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320879#issuecomment-2177660356
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320876#issuecomment-2177669055
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are only removing aliases to `throw`. Well, I guess this could trip up code that expects `nix_2_6`  attribute to exist but does not use it for anything (or `tryEval`s it).
+We need Darwin testers again.
+The refactor and removal of dormant maintainers can wait.
+
+Besides, LGTM.

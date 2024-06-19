@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.pycodestyle: 2.11.1 -> 2.12.0
-Date: Wed, 19 Jun 2024 03:15:36 +0000
-Message-ID: <320924.patch.53d0886d75de@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.pydantic-extra-types: 2.6.0 -> 2.8.2
+Date: Wed, 19 Jun 2024 03:15:37 +0000
+Message-ID: <320924.patch.58d1767deaa3@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/53d0886d75de5039d59898153426fd0e6bc2a1ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/58d1767deaa3c13d23cd9c663728a20e383bc5ce
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyCQA/pycodestyle/blob/2.12.0/CHANGES.txt
+https://github.com/pydantic/pydantic-extra-types/blob/refs/tags/v2.8.2/HISTORY.md
 ---
- pkgs/development/python-modules/pycodestyle/default.nix | 4 ++--
+ .../python-modules/pydantic-extra-types/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
-index 519d14215578..9c6133207a3c 100644
---- a/pkgs/development/python-modules/pycodestyle/default.nix
-+++ b/pkgs/development/python-modules/pycodestyle/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
+index 0a9970552c81..6a9cfaaeb29f 100644
+--- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
++++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "pycodestyle";
--  version = "2.11.1";
-+  version = "2.12.0";
+   pname = "pydantic-extra-types";
+-  version = "2.6.0";
++  version = "2.8.2";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QboOevyXUt+1PO1UieifgYa+AOWZ5xJmBpW3p1/yZj8=";
-+    hash = "sha256-RC+VAUG09D33Ut0wNRH/3tOgTCtvt/ZZgFdPDDHm55w=";
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pydantic-extra-types";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XLVhoZ3+TfVYEuk/5fORaGpCBaB5NcuskWhHgt+llS0=";
++    hash = "sha256-YNr3eKwlPmLpYp0Z4WAOmWNMjta22ZZMuSlONkONxZU=";
    };
  
-   pythonImportsCheck = [ "pycodestyle" ];
+   nativeBuildInputs = [ hatchling ];

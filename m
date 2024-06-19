@@ -1,52 +1,25 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/virtualbox-host: remove obsolete warnings
-Date: Wed, 19 Jun 2024 12:15:40 +0000
-Message-ID: <321010.patch.9cec4b55f690@nixpkgs.nixlore.dev>
-In-Reply-To: <321010@nixpkgs.nixlore.dev>
-References: <321010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ihm: 1.1 -> 1.2
+Date: Wed, 19 Jun 2024 12:16:52 +0000
+Message-ID: <320834.c2178555241@nixpkgs.nixlore.dev>
+In-Reply-To: <320834@nixpkgs.nixlore.dev>
+References: <320834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321010/commits/9cec4b55f69077d9e6d3d938fec055be54745020
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320834#issuecomment-2178555241
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 20240617 of the KVM patch allows for turning hardening on in
-VirtualBox.
----
- nixos/modules/virtualisation/virtualbox-host.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+Result of `nixpkgs-review pr 320834` at 016bf820 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index a34fe132ba7e..4808652a542a 100644
---- a/nixos/modules/virtualisation/virtualbox-host.nix
-+++ b/nixos/modules/virtualisation/virtualbox-host.nix
-@@ -89,7 +89,7 @@ in
-         Enable KVM support for VirtualBox. This increases compatibility with Linux kernel versions, because the VirtualBox kernel modules
-         are not required.
- 
--        This option is incompatible with `enableHardening` and `addNetworkInterface`.
-+        This option is incompatible with `addNetworkInterface`.
- 
-         Note: This is experimental. Please check https://github.com/cyberus-technology/virtualbox-kvm/issues.
-       '';
-@@ -136,18 +136,6 @@ in
-         assertion = !cfg.addNetworkInterface;
-         message = "VirtualBox KVM only supports standard NAT networking for VMs. Please turn off virtualisation.virtualbox.host.addNetworkInterface.";
-       }
--
--      {
--        assertion = !cfg.enableHardening;
--        message = "VirtualBox KVM is not compatible with hardening: Please turn off virtualisation.virtualbox.host.enableHardening.";
--      }
--    ];
--
--    warnings = [
--      ''
--        KVM support in VirtualBox is experimental. Not all security features are available yet.
--        See: https://github.com/cyberus-technology/virtualbox-kvm/issues/12
--      ''
-     ];
-   }) (mkIf (!cfg.enableKvm) {
-     boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
+  2 packages failed to build:
+
+- python311Packages.modelcif <https://gist.github.com/natsukium/db303dc94f70517ebe7a5169ad63eca8>
+- python312Packages.modelcif <https://gist.github.com/natsukium/a1999c3c518e05ce4dfed42fad46fe1a>
+
+  2 packages built successfully:
+
+- python311Packages.ihm
+- python312Packages.ihm

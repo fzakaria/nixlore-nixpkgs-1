@@ -1,40 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: fix makeWrapperArgs after #313005
-Date: Wed, 19 Jun 2024 12:32:13 +0000
-Message-ID: <321013.patch.d60c311fae40@nixpkgs.nixlore.dev>
-In-Reply-To: <321013@nixpkgs.nixlore.dev>
-References: <321013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] cryptsetup: 2.7.1 -> 2.7.3
+Date: Wed, 19 Jun 2024 12:33:16 +0000
+Message-ID: <321014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321013/commits/d60c311fae40309991d735478f29d638d548500e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321014
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e4c724f83c83f82bd356a58d5c57b37948157e1)
----
- pkgs/by-name/je/jellyfin/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Bot-based backport to `staging-24.05`, triggered by a label in #308340.
 
-diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
-index b4392dcfa431..ea916aff0219 100644
---- a/pkgs/by-name/je/jellyfin/package.nix
-+++ b/pkgs/by-name/je/jellyfin/package.nix
-@@ -36,12 +36,10 @@ buildDotnetModule rec {
-   dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
-   dotnetBuildFlags = [ "--no-self-contained" ];
- 
--  preInstall = ''
--    makeWrapperArgs+=(
--      --add-flags "--ffmpeg ${jellyfin-ffmpeg}/bin/ffmpeg"
--      --add-flags "--webdir ${jellyfin-web}/share/jellyfin-web"
--    )
--  '';
-+  makeWrapperArgs = [
-+    "--add-flags" "--ffmpeg=${jellyfin-ffmpeg}/bin/ffmpeg"
-+    "--add-flags" "--webdir=${jellyfin-web}/share/jellyfin-web"
-+  ];
- 
-   passthru.tests = {
-     smoke-test = nixosTests.jellyfin;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321014
+base-commit: 411f2afb4d5162875ccaea2fcb816efa29ab37e9

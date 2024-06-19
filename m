@@ -1,94 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.pyopencl: 2024.1 -> 2024.2.6
-Date: Wed, 19 Jun 2024 03:15:45 +0000
-Message-ID: <320924.patch.88ba04a24d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.pyperclip: 1.8.2 -> 1.9.0
+Date: Wed, 19 Jun 2024 03:15:46 +0000
+Message-ID: <320924.patch.cd564e910f98@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/88ba04a24d7fa03bc3e11f698c09b67efa08f6bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/cd564e910f984a4e7e747997ab6718d18abb777e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyopencl/default.nix       | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ .../python-modules/pyperclip/default.nix           | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index 95aa20b78d45..0f9e4808cb97 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -1,8 +1,17 @@
- {
+diff --git a/pkgs/development/python-modules/pyperclip/default.nix b/pkgs/development/python-modules/pyperclip/default.nix
+index 22c2af63e439..2354927ec2d7 100644
+--- a/pkgs/development/python-modules/pyperclip/default.nix
++++ b/pkgs/development/python-modules/pyperclip/default.nix
+@@ -2,22 +2,24 @@
    lib,
-   stdenv,
--  fetchPypi,
-+  fetchFromGitHub,
    buildPythonPackage,
-+
-+  # build-system
-+  cmake,
-+  scikit-build-core,
-+  pathspec,
-+  ninja,
-+  nanobind,
-+
-+  # dependencies
-   appdirs,
-   cffi,
-   darwin,
-@@ -16,9 +25,7 @@
-   pybind11,
-   pytestCheckHook,
-   pytools,
--  setuptools,
-   six,
--  wheel,
+   fetchPypi,
+-  stdenv,
+   python,
++  setuptools,
  }:
  
- let
-@@ -26,20 +33,28 @@ let
- in
  buildPythonPackage rec {
-   pname = "pyopencl";
--  version = "2024.1";
-+  version = "2024.2.6";
-   format = "pyproject";
+-  version = "1.8.2";
+-  format = "setuptools";
++  version = "1.9.0";
+   pname = "pyperclip";
++  pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-7NVy7pQK2L2hY5w6e+tog0/JqYrX6z9uAarE99nUusE=";
-+  src = fetchFromGitHub {
-+    owner = "inducer";
-+    repo = "pyopencl";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-nP7ZAGeRXrjqDRWlc2SDP1hk1fseGeu9Zx0lOp9Pchs=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "105254a8b04934f0bc84e9c24eb360a591aaf6535c9def5f29d92af107a9bf57";
++    hash = "sha256-t94BQt3IG/xcdQfuoZ2pILkiUrVIuWGGyvlKXiUn0xA=";
    };
  
-   nativeBuildInputs = [
-+    cmake
-+    nanobind
-+    ninja
-+    numpy
-     oldest-supported-numpy
--    setuptools
--    wheel
-+    pathspec
-+    scikit-build-core
-   ];
- 
-+  dontUseCmakeConfigure = true;
+-  # No such file or directory: 'pbcopy'
+-  doCheck = !stdenv.isDarwin;
++  build-system = [ setuptools ];
 +
-   buildInputs = [
-     opencl-headers
-     pybind11
-@@ -60,6 +75,7 @@ buildPythonPackage rec {
++  # https://github.com/asweigart/pyperclip/issues/263
++  doCheck = false;
  
-   preBuild = ''
-     export HOME=$(mktemp -d)
-+    rm -rf pyopencl
-   '';
- 
-   # gcc: error: pygpu_language_opencl.cpp: No such file or directory
+   checkPhase = ''
+     ${python.interpreter} tests/test_pyperclip.py

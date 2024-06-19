@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/openssh: Add settings to comply with RFC42
-Date: Tue, 18 Jun 2024 21:38:37 +0000
-Message-ID: <316111.rc1645109741@nixpkgs.nixlore.dev>
-In-Reply-To: <316111.patch.58cb4b15ef92@nixpkgs.nixlore.dev>
-References: <316111@nixpkgs.nixlore.dev> <316111.patch.58cb4b15ef92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.pydantic: 2.6.3 -> 2.7.2
+Date: Wed, 19 Jun 2024 01:37:02 +0000
+Message-ID: <316542.closed.1718761022@nixpkgs.nixlore.dev>
+In-Reply-To: <316542@nixpkgs.nixlore.dev>
+References: <316542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316111#discussion_r1645109741
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316542
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -71,22 +149,27 @@ in
-> [...]
-> -        type = lib.types.listOf lib.types.str;
-> -        default = [];
-> -        example = [ "ssh-ed25519" "ssh-rsa" ];
-> -        description = ''
-> -          Specifies the host key algorithms that the client wants to use in order of preference.
-> -        '';
-> +      matchSettings = lib.mkOption {
-> +        type = lib.types.attrsOf settingsNameValueType;
-
-For `Match` blocks, ordering is important, isn't it? That's actually a reason against using attrsOf here.
+Closed without merging.

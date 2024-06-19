@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hayden Gray" <35206453+A1029384756@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] consul: 1.18.2 -> 1.19.0
-Date: Wed, 19 Jun 2024 18:42:02 +0000
-Message-ID: <321090.patch.368f0a5a5ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] odin: pin llvmPackages_18
+Date: Wed, 19 Jun 2024 18:42:03 +0000
+Message-ID: <321090.patch.cb1ef682b358@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/368f0a5a5ed0e7ad9a383e2203d3a6a5797bca20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/cb1ef682b35861f58bbdd407d1019c79819e213a
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/odin/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index edc3db672bd6..5dc8d88afe34 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/compilers/odin/default.nix b/pkgs/development/compilers/odin/default.nix
+index 25d08ce06e68..d8a608508c55 100644
+--- a/pkgs/development/compilers/odin/default.nix
++++ b/pkgs/development/compilers/odin/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , fetchFromGitHub
+-, llvmPackages_13
++, llvmPackages
+ , makeBinaryWrapper
+ , libiconv
+ , MacOSX-SDK
+@@ -9,7 +9,6 @@
+ }:
  
- buildGoModule rec {
-   pname = "consul";
--  version = "1.18.2";
-+  version = "1.19.0";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9feeWsCAZKip+AYUJTCcqFOTfxsUFMzTRqHjo/Pptho=";
-+    hash = "sha256-GO2BfdozsAo1r4iSyQdAEG8Tm6OkJhSUrH3bZ9lWuO8=";
+ let
+-  llvmPackages = llvmPackages_13;
+   inherit (llvmPackages) stdenv;
+ in stdenv.mkDerivation rec {
+   pname = "odin";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 717b793fcc15..19df5bcff7f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27578,6 +27578,7 @@ with pkgs;
+   odin = callPackage ../development/compilers/odin {
+     inherit (pkgs.darwin.apple_sdk_11_0) MacOSX-SDK;
+     inherit (pkgs.darwin.apple_sdk_11_0.frameworks) Security;
++    llvmPackages = llvmPackages_18;
    };
  
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-bBc3qgPUOmR8c/sFyiskePKLKjHTQcWVTLY6esFIRTc=";
-+  vendorHash = "sha256-h3eTCj/0FPiY/Dj4cMj9VqKBs28ArnTPjRIC3LT06j0=";
- 
-   doCheck = false;
- 
+   odp-dpdk = callPackage ../os-specific/linux/odp-dpdk { };

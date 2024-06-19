@@ -1,53 +1,95 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@lelgenio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dart-sass: 1.77.4 -> 1.77.6, chores
-Date: Wed, 19 Jun 2024 02:56:07 +0000
-Message-ID: <320921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dart-sass: 1.77.4 -> 1.77.6
+Date: Wed, 19 Jun 2024 02:56:08 +0000
+Message-ID: <320921.patch.96857a6cf8e7@nixpkgs.nixlore.dev>
+In-Reply-To: <320921@nixpkgs.nixlore.dev>
+References: <320921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320921/commits/96857a6cf8e7144a70bb093a91de47a47bab51bf
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Minor update to 1.77.6 (r-ryantm [failed](https://r.ryantm.com/log/dart-sass/2024-06-16.log) to update?)
-- Move package to `pkgs/by-name`
-- Fix ordering of passthru and meta
-- Don't use `with` in meta
-- Reformat with `nixfmt-rfc-style`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/tools/misc/dart-sass/default.nix |  4 ++--
+ .../tools/misc/dart-sass/pubspec.lock.json       | 16 ++++++++--------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320921
-base-commit: 971ea0a28ad94b23d221c8377120340a303fc736
+diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
+index f3e30557ae9b..bf6bc7eb3283 100644
+--- a/pkgs/development/tools/misc/dart-sass/default.nix
++++ b/pkgs/development/tools/misc/dart-sass/default.nix
+@@ -21,13 +21,13 @@ let
+ in
+ buildDartApplication rec {
+   pname = "dart-sass";
+-  version = "1.77.4";
++  version = "1.77.6";
+ 
+   src = fetchFromGitHub {
+     owner = "sass";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-xHOZDeK6xYnfrb6yih6jzRDZLRvyp0EeKZynEq3A4aI=";
++    hash = "sha256-GiZbx60HtyFTsargh0UVhjzOwlw3VWkhUEaX0s2ehos=";
+   };
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+diff --git a/pkgs/development/tools/misc/dart-sass/pubspec.lock.json b/pkgs/development/tools/misc/dart-sass/pubspec.lock.json
+index da5e7ea435f1..8c3f3c83dce3 100644
+--- a/pkgs/development/tools/misc/dart-sass/pubspec.lock.json
++++ b/pkgs/development/tools/misc/dart-sass/pubspec.lock.json
+@@ -674,31 +674,31 @@
+       "dependency": "direct dev",
+       "description": {
+         "name": "test",
+-        "sha256": "d11b55850c68c1f6c0cf00eabded4e66c4043feaf6c0d7ce4a36785137df6331",
++        "sha256": "7ee44229615f8f642b68120165ae4c2a75fe77ae2065b1e55ae4711f6cf0899e",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "1.25.5"
++      "version": "1.25.7"
+     },
+     "test_api": {
+       "dependency": "transitive",
+       "description": {
+         "name": "test_api",
+-        "sha256": "2419f20b0c8677b2d67c8ac4d1ac7372d862dc6c460cdbb052b40155408cd794",
++        "sha256": "5b8a98dafc4d5c4c9c72d8b31ab2b23fc13422348d2997120294d3bac86b4ddb",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "0.7.1"
++      "version": "0.7.2"
+     },
+     "test_core": {
+       "dependency": "transitive",
+       "description": {
+         "name": "test_core",
+-        "sha256": "4d070a6bc36c1c4e89f20d353bfd71dc30cdf2bd0e14349090af360a029ab292",
++        "sha256": "55ea5a652e38a1dfb32943a7973f3681a60f872f8c3a05a14664ad54ef9c6696",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "0.6.2"
++      "version": "0.6.4"
+     },
+     "test_descriptor": {
+       "dependency": "direct dev",
+@@ -754,11 +754,11 @@
+       "dependency": "transitive",
+       "description": {
+         "name": "vm_service",
+-        "sha256": "360c4271613beb44db559547d02f8b0dc044741d0eeb9aa6ccdb47e8ec54c63a",
++        "sha256": "f652077d0bdf60abe4c1f6377448e8655008eef28f128bc023f7b5e8dfeb48fc",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "14.2.3"
++      "version": "14.2.4"
+     },
+     "watcher": {
+       "dependency": "direct main",

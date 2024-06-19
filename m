@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.pix: 3.4.0 -> 3.4.1
+Subject: [PATCH 1/1] gnome-online-accounts-gtk: 3.50.2 -> 3.50.3
 Date: Wed, 19 Jun 2024 13:06:00 +0000
-Message-ID: <321019.patch.e7b8b841e1b2@nixpkgs.nixlore.dev>
-In-Reply-To: <321019@nixpkgs.nixlore.dev>
-References: <321019@nixpkgs.nixlore.dev>
+Message-ID: <321020.patch.0e7976d01f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <321020@nixpkgs.nixlore.dev>
+References: <321020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321019/commits/e7b8b841e1b23de6ad4334a35b81491d9729bd80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321020/commits/0e7976d01f2a2d12c082fab0811b0e2ca76bc9b7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/pix/default.nix | 4 ++--
+ pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/pix/default.nix b/pkgs/desktops/cinnamon/pix/default.nix
-index e02d43ba16c0..8d74bdbe7122 100644
---- a/pkgs/desktops/cinnamon/pix/default.nix
-+++ b/pkgs/desktops/cinnamon/pix/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
+index d8dbbc5806b2..f10af60422c1 100644
+--- a/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
++++ b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
+@@ -14,13 +14,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "pix";
--  version = "3.4.0";
-+  version = "3.4.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-online-accounts-gtk";
+-  version = "3.50.2";
++  version = "3.50.3";
  
    src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-XXt5tq+Zfm6fqorsFAWV3guii6gTK5JRgw26GkNkoos=";
-+    sha256 = "sha256-QkgjUzoBOXE3mxXy/Lq3YkHq7f9oE97FeP7PHIBDHvc=";
+     owner = "xapp-project";
+     repo = "gnome-online-accounts-gtk";
+     rev = finalAttrs.version;
+-    hash = "sha256-6yGesg/L/9syX990uDuw5Or/uEQ8DGPQYiCRRw4OMzY=";
++    hash = "sha256-peElSkGl2dYeJmMUeB+xDoOY3MhHs7IsIQYr0iJZP58=";
    };
  
    nativeBuildInputs = [

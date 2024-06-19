@@ -1,55 +1,23 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Tue, 18 Jun 2024 23:15:49 +0000
-Message-ID: <299309.c2177238167@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jun 2024 16:27:31 +0000
+Message-ID: <299309.c2179088043@nixpkgs.nixlore.dev>
 In-Reply-To: <299309@nixpkgs.nixlore.dev>
 References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2177238167
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2179088043
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 for patching PRs into my config, I've got this in my `flake.nix` (switched back to my old PR for now):
+@bendlas
+- On the error message:
+  - Good catch! I readded the option and put an `internal = true;`
+- On accepting `oidcIssuerPrivateKeyFile`:
+  - I am quite against writing the file content directly into the YAML file: secrets should not be put into the nix store as it is readable by everyone
+  - #319716 is the prerequisite to be able to set this secret securely from the module. From my understanding, the only secure workaround is to do something like what was said previously: [comment 1](https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2045898077), [comment 2](https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2108501250)
 
-```nix
-  outputs = { self, ... }@inputs
-  : let
-    nixpkgs = import ./patched-nixpkgs.nix self inputs.nixpkgs "x86_64-linux" [
-      ## authelia 4.38
-      # ## TODO https://github.com/NixOS/nixpkgs/pull/299309
-      { url = "https://github.com/NixOS/nixpkgs/pull/317164.patch";
-        hash = "sha256-x7ba8hYxvAfmUln5KSZDcp2AQ4BzL77yccIAR8Pu0sk="; }
-      # ## authelia openapi
-      # { url = "https://github.com/NixOS/nixpkgs/pull/320645.patch";
-      #   hash = "sha256-dmQIdd7EdyRbiZ41DJZrZ/d/2A5wtAkaocHQu1zIuWM="; }
-    ];
-   in ....
-```
-
-where `patched-nixpkgs.nix` is
-
-```nix
-## https://discourse.nixos.org/t/proper-way-of-applying-patch-to-system-managed-via-flake/21073/26
-self: nixpkgs: system: fetchpatchDescriptors: let
-
-  pkgs-boot = import nixpkgs { inherit system; };
-
-  patches = map
-    (dsc: pkgs-boot.fetchpatch dsc)
-    fetchpatchDescriptors;
-
-  nixpkgs-patched =
-    pkgs-boot.applyPatches {
-      name = "nixpkgs-patched";
-      src = nixpkgs;
-      inherit patches;
-    };
-
-in ((import "${nixpkgs-patched}/flake.nix").outputs { inherit self; })
-   // {
-     sourceInfo.outPath = nixpkgs-patched;
-   }
-```
+@hatch01
+- Good catch, my bad. Fixed it, `nixos-rebuild` now works on my machine

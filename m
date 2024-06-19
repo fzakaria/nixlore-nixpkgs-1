@@ -1,49 +1,81 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gr-framework: 0.73.5 -> 0.73.6 + reformat
-Date: Wed, 19 Jun 2024 18:26:22 +0000
-Message-ID: <321088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gr-framework: reformat
+Date: Wed, 19 Jun 2024 18:26:23 +0000
+Message-ID: <321088.patch.7d6f59689bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <321088@nixpkgs.nixlore.dev>
+References: <321088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321088/commits/7d6f59689bf4a6f1a9c908e6b6e9d2c5ec3dd81c
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/sciapp/gr/releases/tag/v0.73.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/gr-framework/package.nix | 39 ++++++++++++------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321088
-base-commit: de4fa967d9ce1535980cc9cae43db0766037201b
+diff --git a/pkgs/by-name/gr/gr-framework/package.nix b/pkgs/by-name/gr/gr-framework/package.nix
+index 533391a9504e..2e541d820364 100644
+--- a/pkgs/by-name/gr/gr-framework/package.nix
++++ b/pkgs/by-name/gr/gr-framework/package.nix
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, qt5
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  qt5,
+ 
+-, cmake
++  cmake,
+ 
+-, cairo
+-, ffmpeg
+-, freetype
+-, ghostscript
+-, glfw
+-, libjpeg
+-, libtiff
+-, qhull
+-, xorg
+-, zeromq
++  cairo,
++  ffmpeg,
++  freetype,
++  ghostscript,
++  glfw,
++  libjpeg,
++  libtiff,
++  qhull,
++  xorg,
++  zeromq,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -29,9 +30,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-9Py2r774GaUXWhF3yO3ceT1rPi/uqMVZVAo0xs9n+I0=";
+   };
+ 
+-  patches = [
+-    ./patches/use-the-module-mode-to-search-for-the-LibXml2-package.patch
+-  ];
++  patches = [ ./patches/use-the-module-mode-to-search-for-the-LibXml2-package.patch ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -64,7 +63,7 @@ stdenv.mkDerivation rec {
+     description = "GR framework is a graphics library for visualisation applications";
+     homepage = "https://gr-framework.org";
+     license = licenses.mit;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ paveloom ];
++    platforms = platforms.unix;
+   };
+ }

@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.6.0 -> 1.7.0
-Date: Wed, 19 Jun 2024 07:20:29 +0000
-Message-ID: <320942.c2177934491@nixpkgs.nixlore.dev>
-In-Reply-To: <320942@nixpkgs.nixlore.dev>
-References: <320942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] troubadix: 24.6.1 -> 24.6.5
+Date: Wed, 19 Jun 2024 07:23:50 +0000
+Message-ID: <320881.r2127287956@nixpkgs.nixlore.dev>
+In-Reply-To: <320881@nixpkgs.nixlore.dev>
+References: <320881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320942#issuecomment-2177934491
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320881#pullrequestreview-2127287956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

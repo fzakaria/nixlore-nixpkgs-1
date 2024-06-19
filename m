@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.reolink-aio: 0.9.2 -> 0.9.3
-Date: Wed, 19 Jun 2024 07:13:49 +0000
-Message-ID: <320947.patch.63d99778f6a2@nixpkgs.nixlore.dev>
-In-Reply-To: <320947@nixpkgs.nixlore.dev>
-References: <320947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
+Date: Wed, 19 Jun 2024 07:13:55 +0000
+Message-ID: <320597.c2177923904@nixpkgs.nixlore.dev>
+In-Reply-To: <320597@nixpkgs.nixlore.dev>
+References: <320597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320947/commits/63d99778f6a2fc49b888c53bc0293f38792b95e7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2177923904
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.9.2...0.9.3
+How exactly do I turn this on? I've compiled something like `.#pkgsExtraHardening.gqrx` but only see `x86_Thread_features:` in /proc/$PID/status. I see `user_shstk` in /proc/cpuinfo (I'm on zen4) and am running:
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.9.3
----
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 2d05f0d7eb3b..e681e1f6d555 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.9.2";
-+  version = "0.9.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wkOmwZ4pE5AqZkAUyxgBHywCcJlcMauzJ8OO3Po2u4s=";
-+    hash = "sha256-tCT43wbDScL/aoQFmLPkrw59a88f4qpNeNa0Q27H9wA=";
-   };
- 
-   build-system = [ setuptools ];
+`Linux monomyth 6.8.11-xanmod1 #1-NixOS SMP PREEMPT_DYNAMIC Tue Jan  1 00:00:00 UTC 1980 x86_64 GNU/Linux`

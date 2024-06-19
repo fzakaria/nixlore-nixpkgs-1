@@ -1,15 +1,20 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb: broken on m1 mac
-Date: Mon, 17 Jun 2024 02:29:17 +0000
-Message-ID: <278980.closed.1718591357@nixpkgs.nixlore.dev>
-In-Reply-To: <278980@nixpkgs.nixlore.dev>
-References: <278980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdftitle: init at 0.11
+Date: Wed, 19 Jun 2024 08:22:44 +0000
+Message-ID: <278823.c2178064153@nixpkgs.nixlore.dev>
+In-Reply-To: <278823@nixpkgs.nixlore.dev>
+References: <278823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278980
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278823#issuecomment-2178064153
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 278823` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pdftitle
+- pdftitle.dist

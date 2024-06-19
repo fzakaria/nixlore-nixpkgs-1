@@ -1,53 +1,43 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] virtualboxKvm: 20240515 -> 20240617
-Date: Wed, 19 Jun 2024 12:15:38 +0000
-Message-ID: <321010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] virtualboxKvm: 20240515 -> 20240617
+Date: Wed, 19 Jun 2024 12:15:39 +0000
+Message-ID: <321010.patch.84df77263db2@nixpkgs.nixlore.dev>
+In-Reply-To: <321010@nixpkgs.nixlore.dev>
+References: <321010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321010/commits/84df77263db2e7c1193d5b4257a0c97694ad527c
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This updates the KVM patch for VirtualBox to its most recent version. The main improvement from a packaging viewpoint is that VBox hardening should now work.
-
-I've tested running my office Windows 11 VM with this version and saw no issues.
-
-**Note:** I don't have a good setup for testing the hardening part. Please report back whether this works for you!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/virtualbox/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321010
-base-commit: fa2bb6f5af1b0d2f8c82b62359eb2e93d947fc36
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index dd9b99f7f9bc..244d1237152e 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -22,9 +22,6 @@
+ , extraConfigureFlags ? ""
+ }:
+ 
+-# See https://github.com/cyberus-technology/virtualbox-kvm/issues/12
+-assert enableKvm -> !enableHardening;
+-
+ # The web services use Java infrastructure.
+ assert enableWebService -> javaBindings;
+ 
+@@ -35,8 +32,8 @@ let
+   virtualboxVersion = "7.0.18";
+   virtualboxSha256 = "d999513533631674a024762668de999411d8197060c51e68c5faf0a2c0eea1a5";
+ 
+-  kvmPatchVersion = "20240515";
+-  kvmPatchHash = "sha256-Kh/tlPScdf7CbEEpL54iqMpeUIdmnJL2r/mxnlEzLd0=";
++  kvmPatchVersion = "20240617";
++  kvmPatchHash = "sha256-bOcM9xA1SXB1uTwljpw2vevVeSdHa3omCRon/8DoAUk=";
+ 
+   # The KVM build is not compatible to VirtualBox's kernel modules. So don't export
+   # modsrc at all.

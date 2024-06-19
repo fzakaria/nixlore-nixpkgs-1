@@ -1,69 +1,49 @@
-From: "seth" <getchoo@tuta.io>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.gunicorn: 21.2.0 -> 22.0.0
-Date: Wed, 19 Jun 2024 21:38:54 +0000
-Message-ID: <321120.patch.f302a0e1d45c@nixpkgs.nixlore.dev>
-In-Reply-To: <321120@nixpkgs.nixlore.dev>
-References: <321120@nixpkgs.nixlore.dev>
+Subject: nixos/geoclue2: not working because Mozilla Location Service is retiring
+Date: Wed, 19 Jun 2024 21:48:45 +0000
+Message-ID: <321121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321120/commits/f302a0e1d45c3119627efea375f4ab3b6c1ab442
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2024-1135
-https://github.com/advisories/GHSA-w3h3-4rj7-4ph4
----
- .../python-modules/gunicorn/default.nix       | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+### Describe the bug
+Since June 12 Mozilla has shutdown their location service (see https://gitlab.freedesktop.org/geoclue/geoclue/-/issues/186, https://github.com/mozilla/ichnaea/issues/2065). This means that the nixos geoclue service in its current state does not work anymore.
+Quoting the upstream maintainer: "It is up to the distros and individual users to decide what backend they use for wifi and cell location and to get the necessary API keys. MLS already required distro-specific keys."
 
-diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
-index 25296b64d9ba..909fff5b5aaa 100644
---- a/pkgs/development/python-modules/gunicorn/default.nix
-+++ b/pkgs/development/python-modules/gunicorn/default.nix
-@@ -17,27 +17,23 @@
-   setproctitle,
- 
-   pytestCheckHook,
-+  pytest-cov,
- }:
- 
- buildPythonPackage rec {
-   pname = "gunicorn";
--  version = "21.2.0";
-+  version = "22.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "benoitc";
-     repo = "gunicorn";
--    rev = version;
--    hash = "sha256-xP7NNKtz3KNrhcAc00ovLZRx2h6ZqHbwiFOpCiuwf98=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xIXQMAdTZEBORu6789tLpT1OpBL+aveL/MfDj4f4bes=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--cov=gunicorn --cov-report=xml" ""
--  '';
--
-   build-system = [ setuptools ];
- 
-   dependencies = [ packaging ];
-@@ -52,7 +48,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "gunicorn" ];
- 
--  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   meta = {
-     description = "gunicorn 'Green Unicorn' is a WSGI HTTP Server for UNIX, fast clients and sleepy applications";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set `services.geoclue2.enable = true;`
+
+### Expected behavior
+Geoclue service working out of the box.
+
+### Additional information
+Geoclue service logs:
+```
+Jun 19 23:34:26 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:35:31 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:36:44 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Could not connect to location.services.mozilla.com: No route to host
+Jun 19 23:36:49 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:38:56 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:41:02 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:41:34 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:41:52 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:42:55 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+Jun 19 23:46:20 leon-inspiron .geoclue-wrappe[294835]: Failed to query location: Query location SOUP error: Not Found
+```
+### Notify maintainers
+@davidak @bobby285271 @lovesegfault @peterhoeg @worldofpeace
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321121

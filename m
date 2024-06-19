@@ -1,53 +1,206 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] deltachat-cursed: 0.8.0 -> 0.9.0
-Date: Wed, 19 Jun 2024 14:58:46 +0000
-Message-ID: <321047.patch.e924ef5224c3@nixpkgs.nixlore.dev>
-In-Reply-To: <321047@nixpkgs.nixlore.dev>
-References: <321047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-06-19
+Date: Wed, 19 Jun 2024 15:00:11 +0000
+Message-ID: <321039.c2178922004@nixpkgs.nixlore.dev>
+In-Reply-To: <321039@nixpkgs.nixlore.dev>
+References: <321039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321047/commits/e924ef5224c33919f4b46a5e8d8572328506bec1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321039#issuecomment-2178922004
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/deltachat-cursed/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 321039` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-index 8e496c6c1101..a8299361d928 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-@@ -7,7 +7,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "deltachat-cursed";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   pyproject = true;
- 
-@@ -15,17 +15,17 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "adbenitez";
-     repo = "deltachat-cursed";
-     rev = "v${version}";
--    hash = "sha256-1QNhNPa6ZKn0lGQXs/cmfdSFHscwlYwFC/2DpnMoHvY=";
-+    hash = "sha256-z4JKe5soR4FdIn8hugxtnxQr/9V8m8a7QRzE1liIexc=";
-   };
- 
--  nativeBuildInputs = with python3.pythonOnBuildForHost.pkgs; [
-+  build-system = with python3.pythonOnBuildForHost.pkgs; [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     appdirs
--    deltachat
-+    deltachat2
-     emoji
-     notify-py
-     setuptools # for pkg_resources
+  188 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.actions-preview-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.astrotheme
+- vimPlugins.asynctasks-vim
+- vimPlugins.aurora
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bluloco-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cinnamon-nvim
+- vimPlugins.cloak-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.codeium-vim
+- vimPlugins.compiler-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.conjure
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-vim
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.dashboard-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.deol-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.dracula-vim
+- vimPlugins.dressing-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.edgy-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.embark-vim
+- vimPlugins.emmet-vim
+- vimPlugins.flit-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.git-prompt-string-lualine-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.gruvbox-material-nvim
+- vimPlugins.guess-indent-nvim
+- vimPlugins.hardhat-nvim
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hover-nvim
+- vimPlugins.iceberg-vim
+- vimPlugins.idris2-nvim
+- vimPlugins.image-nvim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.knap
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lazydev-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.llm-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.ltex_extra-nvim
+- vimPlugins.luatab-nvim
+- vimPlugins.lz-n
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.modicator-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-java
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-zig
+- vimPlugins.nightfly
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nordic-nvim
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-genghis
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.corn
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.hcl
+- vimPlugins.nvim-treesitter-parsers.hyprlang
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.liquid
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.rego
+- vimPlugins.nvim-treesitter-parsers.roc
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.svelte
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.terraform
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.zig
+- vimPlugins.nvim-ts-autotag
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.overseer-nvim
+- vimPlugins.parpar-nvim
+- vimPlugins.persisted-nvim
+- vimPlugins.persistence-nvim
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.remember-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.satellite-nvim
+- vimPlugins.slimv
+- vimPlugins.smart-splits-nvim
+- vimPlugins.ssr
+- vimPlugins.statuscol-nvim
+- vimPlugins.sved
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tmux-nvim
+- vimPlugins.todo-comments-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.trouble-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vim-DetectSpellLang
+- vimPlugins.vim-airline
+- vimPlugins.vim-better-whitespace
+- vimPlugins.vim-flog
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-glsl
+- vimPlugins.vim-go
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-plug
+- vimPlugins.vim-pluto
+- vimPlugins.vim-prosession
+- vimPlugins.vim-snipmate
+- vimPlugins.vim-spirv
+- vimPlugins.vim-teal
+- vimPlugins.vim-test
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-xkbswitch
+- vimPlugins.vimtex
+- vimPlugins.vista-vim
+- vimPlugins.wiki-vim
+- vimPlugins.zenbones-nvim

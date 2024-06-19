@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lpchaim" <lpchaim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errands: 46.2.2 -> 46.2.3
-Date: Wed, 19 Jun 2024 13:13:56 +0000
-Message-ID: <320773.c2178693965@nixpkgs.nixlore.dev>
-In-Reply-To: <320773@nixpkgs.nixlore.dev>
-References: <320773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartcat: init at 1.3.0
+Date: Wed, 19 Jun 2024 13:17:14 +0000
+Message-ID: <320821.rc1646188851@nixpkgs.nixlore.dev>
+In-Reply-To: <320821.rc1645294481@nixpkgs.nixlore.dev>
+References: <320821@nixpkgs.nixlore.dev> <320821.rc1645294481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320773#issuecomment-2178693965
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320821#discussion_r1646188851
+X-GitHub-Login: lpchaim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/sm/smartcat/package.nix b/pkgs/by-name/sm/smartcat/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "efugier";
+> +    repo = "smartcat";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-iCtNNKXo0peGGUaQXKaaYaEo7MAL70PX0BAWPERNmlo=";
+> +  };
+> +
+> +  cargoLock.lockFile = "${src}/Cargo.lock";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1762
+Right, that makes a lot of sense in hindsight. Probably safe to assume that's a given any time you pass a path as an argument to a builder, I'll keep it in mind.

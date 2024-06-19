@@ -1,97 +1,51 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] re2: apply nixfmt and sort inputs
-Date: Wed, 19 Jun 2024 08:51:19 +0000
-Message-ID: <320970.patch.fe4760b753a8@nixpkgs.nixlore.dev>
-In-Reply-To: <320970@nixpkgs.nixlore.dev>
-References: <320970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.lmcloud: 1.1.11 -> .1.1.13
+Date: Wed, 19 Jun 2024 08:56:20 +0000
+Message-ID: <320971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320970/commits/fe4760b753a8cbaf05fb2c0567d1b8be75a6b8eb
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320971
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/re2/default.nix | 54 ++++++++++++++--------
- 1 file changed, 35 insertions(+), 19 deletions(-)
+Diff: https://github.com/zweckj/lmcloud/compare/refs/tags/v1.1.11...v.1.1.13
 
-diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
-index 910a0a0f1921..09d2f7539f15 100644
---- a/pkgs/development/libraries/re2/default.nix
-+++ b/pkgs/development/libraries/re2/default.nix
-@@ -1,17 +1,18 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, ninja
--, gtest
--, gbenchmark
--, abseil-cpp
--, icu
--, chromium
--, grpc
--, mercurial
--, python3Packages
--, haskellPackages
-+{
-+  abseil-cpp,
-+  chromium,
-+  cmake,
-+  fetchFromGitHub,
-+  gbenchmark,
-+  grpc,
-+  gtest,
-+  haskellPackages,
-+  icu,
-+  lib,
-+  mercurial,
-+  ninja,
-+  python3Packages,
-+  stdenv,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -25,13 +26,25 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-iQETsjdIFcYM5I/W8ytvV3z/4va6TaZ/+KkSjb8CtF0=";
-   };
- 
--  outputs = [ "out" "dev" ];
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
- 
--  nativeBuildInputs = [ cmake ninja ];
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
- 
--  buildInputs = lib.optionals finalAttrs.doCheck [ gtest gbenchmark ];
-+  buildInputs = lib.optionals finalAttrs.doCheck [
-+    gbenchmark
-+    gtest
-+  ];
- 
--  propagatedBuildInputs = [ abseil-cpp icu ];
-+  propagatedBuildInputs = [
-+    abseil-cpp
-+    icu
-+  ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "RE2_BUILD_TESTING" finalAttrs.doCheck)
-@@ -55,7 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = licenses.bsd3;
-     homepage = "https://github.com/google/re2";
--    maintainers = with maintainers; [ azahi networkexception ];
-+    maintainers = with maintainers; [
-+      azahi
-+      networkexception
-+    ];
-     platforms = platforms.all;
-   };
- })
+Changelog: https://github.com/zweckj/lmcloud/releases/tag/v.1.1.13
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/320971
+base-commit: 4313155cb0428700e2ffd67db73b7d24d14f1252

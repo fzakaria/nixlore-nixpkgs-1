@@ -1,22 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
-Date: Wed, 19 Jun 2024 19:06:36 +0000
-Message-ID: <320597.c2179331072@nixpkgs.nixlore.dev>
-In-Reply-To: <320597@nixpkgs.nixlore.dev>
-References: <320597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-06-19
+Date: Wed, 19 Jun 2024 19:06:39 +0000
+Message-ID: <321039.merged.1718823999@nixpkgs.nixlore.dev>
+In-Reply-To: <321039@nixpkgs.nixlore.dev>
+References: <321039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2179331072
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321039
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - the ENDBR opcodes inserted by the compiler to mark valid branch targets on x64 are NOPs on old CPUs, so it should be safe to compile this on CPUs that don't support it
-> - maybe we should use `-fcf-protection=full`: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fcf-protection though the backedge CFI flag would then mean more than pac-ret
-
-TODO. I'm currently only looking at stack-protecting features as they appear to have fewer caveats. I expect we'll end up covering forward-edge CFI with a different flag.
-
-> - those tunables need to be enabled by default somehow
-
-On it.
+Merged into master as 9de6cd553845e4b7b77549fec7b553d8a46301ce.

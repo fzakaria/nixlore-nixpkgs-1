@@ -1,21 +1,47 @@
-From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libimobiledevice: 1.3.0-date=2023-04-30 -> 1.3.0-unstable-2024-05-20, libimobiledevice-glue: 1.2.0 -> 1.3.0
-Date: Wed, 19 Jun 2024 15:25:27 +0000
-Message-ID: <320999.c2178975371@nixpkgs.nixlore.dev>
-In-Reply-To: <320999@nixpkgs.nixlore.dev>
-References: <320999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromedriver: 126.0.6478.61 -> 126.0.6478.62, chromium: 126.0.6478.61 -> 126.0.6478.114
+Date: Wed, 19 Jun 2024 15:26:44 +0000
+Message-ID: <321053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320999#issuecomment-2178975371
-X-GitHub-Login: C0D3-M4513R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321053
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the `libimobiledevice-glue` bump from this pr, added the `unstableGitUpdater`, made sure `nix-shell maintainers/scripts/update.nix --argstr package libimobiledevice` works and am currently (again) building.
+## Description of changes
 
-Please note, that the previous build still has not completed for me.
-If that's what you meant, when you said "And follow the contribution guidelines", then I'm sorry.
-`ofborg-eval` is in this case simply way faster at building c.a. 454 packages from source.
+https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_18.html
 
-I take it, that's all you wanted to happen?
+This update includes 6 security fixes.
+
+CVEs:
+CVE-2024-6100 CVE-2024-6101 CVE-2024-6102 CVE-2024-6103
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321053
+base-commit: c217dc9717e9250e5cd05139e2dee3c8fa150e49

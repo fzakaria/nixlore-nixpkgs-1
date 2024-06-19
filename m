@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libimobiledevice: 1.3.0-date=2023-04-30 -> 1.3.0-unstable-2024-05-20, libimobiledevice-glue: 1.2.0 -> 1.3.0
-Date: Wed, 19 Jun 2024 21:59:21 +0000
-Message-ID: <320999.merged.1718834361@nixpkgs.nixlore.dev>
-In-Reply-To: <320999@nixpkgs.nixlore.dev>
-References: <320999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textidote: init at 0.8.3
+Date: Wed, 19 Jun 2024 21:59:42 +0000
+Message-ID: <321054.c2179504616@nixpkgs.nixlore.dev>
+In-Reply-To: <321054@nixpkgs.nixlore.dev>
+References: <321054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320999
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321054#issuecomment-2179504616
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7d12c615cabf7fce5e4e84e19c8017b917aa70a4.
+To anyone more experienced at this: is this the best way to go about tracking the dozen or so dependencies? Unfortunately this Ant build isn't much better than a Makefile so there's no lockfile to track dependencies like with NPM, Cargo, Maven, or Gradle. I've never messed around with "manually" creating a Fixed Output Derivation before, but it seems kinda like how the Maven wrapper is built (except in this case our dependencies are downloaded manually and mixed in with the source code :roll_eyes:).

@@ -1,45 +1,32 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.210.0 -> 1.211.1
-Date: Wed, 19 Jun 2024 08:00:28 +0000
-Message-ID: <320964.patch.4b1c77e9c59a@nixpkgs.nixlore.dev>
-In-Reply-To: <320964@nixpkgs.nixlore.dev>
-References: <320964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.timm: 1.0.3 -> 1.0.7
+Date: Wed, 19 Jun 2024 08:02:02 +0000
+Message-ID: <320956.c2178023825@nixpkgs.nixlore.dev>
+In-Reply-To: <320956@nixpkgs.nixlore.dev>
+References: <320956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320964/commits/4b1c77e9c59a4d4c624426fe4e8f372d0617aa49
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320956#issuecomment-2178023825
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 320956` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index dc83c150d11e..e89628a117ff 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.210.0";
-+  version = "1.211.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-qp00/cgx2FpdBbt5CXYFD/V6SOtz7VQfRq0zJsELVuc=";
-+    hash = "sha256-xd5/QB6/V8cyoygShmcIzUgXZNs+kBuPtKy56BSoxKo=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-jNr0oyd+8E5ppPcV5LMAbOro4ZodgskCHAhe5TgC/6I=";
-+  cargoHash = "sha256-H3eEwVZB6xzZwW5Bvgs7yPV58QUNvLSWSDigLzs2uG0=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
+  14 packages built:
+
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- rclip
+- rclip.dist

@@ -1,36 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 0.10.1.20240616 -> 0.10.1.20240618
-Date: Wed, 19 Jun 2024 08:41:54 +0000
-Message-ID: <320948.c2178104736@nixpkgs.nixlore.dev>
-In-Reply-To: <320948@nixpkgs.nixlore.dev>
-References: <320948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] flyctl: 0.2.71 -> 0.2.72
+Date: Wed, 19 Jun 2024 08:42:23 +0000
+Message-ID: <320944.merged.1718786543@nixpkgs.nixlore.dev>
+In-Reply-To: <320944@nixpkgs.nixlore.dev>
+References: <320944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320948#issuecomment-2178104736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320944
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-
-  13 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+Merged into release-24.05 as b9bb121348b1392a5994cb333559fd158b8b9fc5.

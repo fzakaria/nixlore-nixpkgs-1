@@ -1,31 +1,24 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_18: 18.1.7 -> 18.1.8
-Date: Wed, 19 Jun 2024 01:12:02 +0000
-Message-ID: <320911.patch.599b8ebad130@nixpkgs.nixlore.dev>
-In-Reply-To: <320911@nixpkgs.nixlore.dev>
-References: <320911@nixpkgs.nixlore.dev>
+Subject: Re: snicat: installs generic binary name (sc)
+Date: Wed, 19 Jun 2024 01:13:14 +0000
+Message-ID: <320831.c2177338186@nixpkgs.nixlore.dev>
+In-Reply-To: <320831@nixpkgs.nixlore.dev>
+References: <320831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320911/commits/599b8ebad130e5dc958a36df2c1fc3c6ac1d7119
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320831#issuecomment-2177338186
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/18/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I saw the `mv` command in `snicat`'s source and assumed it was renamed in nixpkgs:
+https://github.com/NixOS/nixpkgs/blob/971ea0a28ad94b23d221c8377120340a303fc736/pkgs/by-name/sn/snicat/package.nix#L31
 
-diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
-index d62ae9c820b2..fe42fb4312cf 100644
---- a/pkgs/development/compilers/llvm/18/default.nix
-+++ b/pkgs/development/compilers/llvm/18/default.nix
-@@ -25,7 +25,7 @@
-   #   rev-version = /* human readable version; i.e. "unstable-2022-26-07" */;
-   #   sha256 = /* checksum for this release, can omit if specifying your own `monorepoSrc` */;
-   # }
--, officialRelease ? { version = "18.1.7"; sha256 = "sha256-qBL/1zh2YFabiPAyHehvzDSDfnwnCvyH6nY/pzG757A="; }
-+, officialRelease ? { version = "18.1.8"; sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE="; }
-   # i.e.:
-   # {
-   #   version = /* i.e. "15.0.0" */;
+but you're right, it's `sc` in the upstream docs, not just a nixpkgs thing.
+
+Here's my take: I created this issue because a two-letter name is pretty highly likely for collision, and I found an example too - I just reviewed #320821 (unmerged) which also has the binary `sc`. If a user puts both packages into the same package set, they would presumably collide, and one of the packages becomes unusable.
+
+I don't think it makes sense to say either is more popular and has "rights" to the name. If anything, `smartcat` is pretty obscure too; both projects have <100 stars and <10 forks. I made my original suggestion in the interest of avoiding some future confusion for the end users, and my original assumption that we were renaming `snicat` just for nixpkgs.
+
+If it's primarily a convenience naming, people can use `security.wrappers` (on NixOS) or use one of the trivial builders (on any system) to effectively rename one of the binaries. Or maybe we just leave it as is, and users use `lib.hiPrio` on the package that should "win" out, or use `lib.getExe pkgname` in scripts. Hopefully this issue is a decent signpost if we go with the latter option.

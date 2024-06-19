@@ -1,47 +1,164 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "yihuang" <yi.codeplayer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add python module kr8s
-Date: Wed, 19 Jun 2024 09:27:09 +0000
-Message-ID: <320980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add python module kr8s
+Date: Wed, 19 Jun 2024 09:27:10 +0000
+Message-ID: <320980.patch.ece247c8e4fe@nixpkgs.nixlore.dev>
+In-Reply-To: <320980@nixpkgs.nixlore.dev>
+References: <320980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320980/commits/ece247c8e4fe1ea3897df39d821ca18bb8856b22
 X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/asyncache/default.nix      | 35 ++++++++++++
+ .../python-modules/kr8s/default.nix           | 55 +++++++++++++++++++
+ .../python-jsonpath/default.nix               | 33 +++++++++++
+ 3 files changed, 123 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asyncache/default.nix
+ create mode 100644 pkgs/development/python-modules/kr8s/default.nix
+ create mode 100644 pkgs/development/python-modules/python-jsonpath/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320980
-base-commit: 2dbcf7101a397c243aa2011b4a53db73f1f1448c
+diff --git a/pkgs/development/python-modules/asyncache/default.nix b/pkgs/development/python-modules/asyncache/default.nix
+new file mode 100644
+index 000000000000..0c158ae07b23
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncache/default.nix
+@@ -0,0 +1,35 @@
++{ buildPythonPackage
++, fetchPypi
++, pythonOlder
++, poetry-core
++, lib
++, cachetools
++}:
++
++
++buildPythonPackage rec {
++  pname = "asyncache";
++  version = "0.3.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-mh5gp1Zo55RldIm96mVA7n4yWcSDUXuTRnDbdgC/UDU=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    cachetools
++  ];
++
++  meta = with lib; {
++    description = "Helpers to use cachetools with async code";
++    homepage = "https://pypi.org/project/asyncache/";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/development/python-modules/kr8s/default.nix b/pkgs/development/python-modules/kr8s/default.nix
+new file mode 100644
+index 000000000000..a54e6d5e4304
+--- /dev/null
++++ b/pkgs/development/python-modules/kr8s/default.nix
+@@ -0,0 +1,55 @@
++{ buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, lib
++, hatch-vcs
++, hatchling
++, anyio
++, cryptography
++, exceptiongroup
++, httpx-ws
++, httpx
++, python-box
++, python-jsonpath
++, pyyaml
++, asyncache
++}:
++
++buildPythonPackage rec {
++  pname = "kubernetes";
++  version = "0.16.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "kr8s-org";
++    repo = "kr8s";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jI5qAYhBpY6XFFBlIuGNY6/oBYClCbiSzuJY3METmjg=";
++  };
++
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = [
++    anyio
++    cryptography
++    exceptiongroup
++    httpx-ws
++    httpx
++    python-box
++    python-jsonpath
++    pyyaml
++    asyncache
++  ];
++
++  meta = with lib;
++    {
++      description = "A batteries-included Python client library for Kubernetes that feels familiar for folks who already know how to use kubectl";
++      homepage = "https://github.com/kr8s-org/kr8s";
++      license = licenses.bsd3;
++    };
++}
+diff --git a/pkgs/development/python-modules/python-jsonpath/default.nix b/pkgs/development/python-modules/python-jsonpath/default.nix
+new file mode 100644
+index 000000000000..ddf69b8d7a7d
+--- /dev/null
++++ b/pkgs/development/python-modules/python-jsonpath/default.nix
+@@ -0,0 +1,33 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, hatchling
++, lib
++}:
++
++
++buildPythonPackage rec {
++  pname = "python-jsonpath";
++  version = "1.1.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jg-rp";
++    repo = "python-jsonpath";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DaxBs/Bljmj8L2SIqHfBnuhdaNLLTRdytRn3oWPl30I=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  meta = with lib; {
++    description = "A flexible JSONPath engine for Python with JSON Pointer and JSON Patch";
++    homepage = "https://github.com/jg-rp/python-jsonpath";
++    license = licenses.mit;
++  };
++}
++

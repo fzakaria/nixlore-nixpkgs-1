@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] seclists: 2024.1 -> 2024.2
-Date: Wed, 19 Jun 2024 18:42:46 +0000
-Message-ID: <321090.patch.1629aee3cb6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] bundlerEnv: Fix passthru not being passed-through
+Date: Wed, 19 Jun 2024 18:42:47 +0000
+Message-ID: <321090.patch.afc5c639d495@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/1629aee3cb6b21b564890b92c73ba9b670dc6cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/afc5c639d4957d41bc36bfe397be16ae4d6939da
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+E.g. `pkgs.bundlerEnv { passthru = { ... }; ... }` previously would not
+result in the `passthru` attrs not being concatenated onto the returned
+derivation. Now it will be.
 ---
- pkgs/by-name/se/seclists/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ruby-modules/bundled-common/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/se/seclists/package.nix b/pkgs/by-name/se/seclists/package.nix
-index 1d41e6343ea7..7a149ca92a74 100644
---- a/pkgs/by-name/se/seclists/package.nix
-+++ b/pkgs/by-name/se/seclists/package.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index cd2f6f379efc..3bb95521132b 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -23,6 +23,7 @@
+ , nativeBuildInputs ? []
+ , buildInputs ? []
+ , extraConfigPaths ? []
++, passthru ? {}
+ , ...
+ }@args:
  
- stdenvNoCC.mkDerivation {
-   pname = "seclists";
--  version = "2024.1";
-+  version = "2024.2";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "SecLists";
--    rev = "2024.1";
--    hash = "sha256-0wK/8cJC9FSFrQUPhRy1/uwQONx2dR3U0XOdnMpxBuA=";
-+    rev = "2024.2";
-+    hash = "sha256-qqXOLuZOj+mF7kXrdO62HZTrGsyepOSWr5v6j4WFGcc=";
+@@ -182,7 +183,7 @@ let
+             exit 1
+           '';
+         };
+-    });
++    } // passthru);
    };
  
-   installPhase = ''
+   basicEnv =

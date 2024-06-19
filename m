@@ -1,27 +1,15 @@
-From: "lpchaim" <lpchaim@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartcat: init at 1.3.0
+Subject: Re: [PATCH 0/1] cinnamon.xviewer: 3.4.4 -> 3.4.5
 Date: Wed, 19 Jun 2024 13:27:45 +0000
-Message-ID: <320821.rc1646205608@nixpkgs.nixlore.dev>
-In-Reply-To: <320821.rc1645294481@nixpkgs.nixlore.dev>
-References: <320821@nixpkgs.nixlore.dev> <320821.rc1645294481@nixpkgs.nixlore.dev>
+Message-ID: <321021.c2178721789@nixpkgs.nixlore.dev>
+In-Reply-To: <321021@nixpkgs.nixlore.dev>
+References: <321021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320821#discussion_r1646205608
-X-GitHub-Login: lpchaim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321021#issuecomment-2178721789
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smartcat/package.nix b/pkgs/by-name/sm/smartcat/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "efugier";
-> +    repo = "smartcat";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-iCtNNKXo0peGGUaQXKaaYaEo7MAL70PX0BAWPERNmlo=";
-> +  };
-> +
-> +  cargoLock.lockFile = "${src}/Cargo.lock";
-
-I see, thanks for elaborating
+@ofborg build cinnamon.xviewer

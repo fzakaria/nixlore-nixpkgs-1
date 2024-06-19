@@ -1,39 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] rubyfmt: mark as broken
-Date: Wed, 19 Jun 2024 18:42:55 +0000
-Message-ID: <321090.patch.7ec01be08058@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] fluent-bit: update source hash
+Date: Wed, 19 Jun 2024 18:42:56 +0000
+Message-ID: <321090.patch.582f72f270ca@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/7ec01be0805814af59fd3b9bf96d327a53a08068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/582f72f270ca2b6e0f217340041ee047c4b02da5
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rubyfmt/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/fluent-bit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rubyfmt/default.nix b/pkgs/development/tools/rubyfmt/default.nix
-index 729a58b53383..272fe25a5b14 100644
---- a/pkgs/development/tools/rubyfmt/default.nix
-+++ b/pkgs/development/tools/rubyfmt/default.nix
-@@ -76,10 +76,12 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/fables-tales/rubyfmt";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bobvanderlinden ];
--    # = note: Undefined symbols for architecture x86_64:
--    #       "_utimensat", referenced from:
--    #           _utime_internal in librubyfmt-3c969812b3b27083.rlib(file.o)
--    broken = stdenv.isDarwin && stdenv.isx86_64;
-+    # https://github.com/NixOS/nixpkgs/issues/320722
-+    broken = true
-+      # = note: Undefined symbols for architecture x86_64:
-+      #       "_utimensat", referenced from:
-+      #           _utime_internal in librubyfmt-3c969812b3b27083.rlib(file.o)
-+      || stdenv.isDarwin && stdenv.isx86_64;
-     mainProgram = "rubyfmt";
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+index ab22715e0ee7..20349aa8ff4d 100644
+--- a/pkgs/tools/misc/fluent-bit/default.nix
++++ b/pkgs/tools/misc/fluent-bit/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "fluent";
+     repo = "fluent-bit";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UoNzgTWPyDoa3hLh9z/aw78lmGcA/ujihUuXnKKqtPc=";
++    hash = "sha256-AR+YmxIP6VZlpztpez6OViX1cGqoP/jeOiuzBcav1Eg=";
    };
- }
+ 
+   # optional only to avoid linux rebuild

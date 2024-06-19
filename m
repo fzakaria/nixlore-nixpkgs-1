@@ -1,32 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cppcheck: 2.14.1 -> 2.14.2 + reformat
-Date: Wed, 19 Jun 2024 19:19:59 +0000
-Message-ID: <321091.rc1646618699@nixpkgs.nixlore.dev>
-In-Reply-To: <321091.patch.3ce10ce5559e@nixpkgs.nixlore.dev>
-References: <321091@nixpkgs.nixlore.dev> <321091.patch.3ce10ce5559e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] cppreference-doc: 20230810 -> 20240610
+Date: Wed, 19 Jun 2024 19:23:35 +0000
+Message-ID: <321096.c2179349153@nixpkgs.nixlore.dev>
+In-Reply-To: <321096@nixpkgs.nixlore.dev>
+References: <321096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321091#discussion_r1646618699
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321096#issuecomment-2179349153
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
-> @@ -73,13 +82,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    homepage = "http://cppcheck.sourceforge.net";
-> +    license = lib.licenses.gpl3Plus;
->      platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [
-> +      joachifm
-> +      paveloom
-> +    ];
->    };
+Result of `nixpkgs-review pr 321096` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    platforms = lib.platforms.unix;
-  };
-```
+  1 package built:
 
-ASCIIbetical as before
+- cppreference-doc
+
+I requested the backport, because I would find it very useful to have the updated documentation available in 24.05. The package is not updated often, so if we didn't do it now it would be quite outdated when there is the next update. Pages render fine for me and include documentation up to C++26.

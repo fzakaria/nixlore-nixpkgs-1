@@ -1,22 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.2.11 -> 0.2.13
-Date: Wed, 19 Jun 2024 11:42:53 +0000
-Message-ID: <320996.c2178488258@nixpkgs.nixlore.dev>
-In-Reply-To: <320996@nixpkgs.nixlore.dev>
-References: <320996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: wrap up loose ends in js context
+Date: Wed, 19 Jun 2024 11:43:31 +0000
+Message-ID: <321004.rc1646014918@nixpkgs.nixlore.dev>
+In-Reply-To: <321004.patch.e9a349aea9bf@nixpkgs.nixlore.dev>
+References: <321004@nixpkgs.nixlore.dev> <321004.patch.e9a349aea9bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320996#issuecomment-2178488258
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321004#discussion_r1646014918
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-8.x.nix
+> @@ -24,6 +24,13 @@ self: super:
+>      aeson = self.aeson_1_5_6_0;
+>    });
+>  
+> +  # Some Hackage packages reference this attribute, which exists only in the
+> +  # GHCJS package set. We provide a dummy version here to fix potential
 
-  4 packages built:
-
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+This is the definition of the ghcjs package set?

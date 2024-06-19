@@ -1,37 +1,29 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "RegularTetragon" <RegularTetragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_cargo-binstall_1.6.9_=E2=86=92_1.7.1?=
-Date: Wed, 19 Jun 2024 05:19:56 +0000
-Message-ID: <320938@nixpkgs.nixlore.dev>
+Subject: Package request: ardugotools
+Date: Wed, 19 Jun 2024 05:30:29 +0000
+Message-ID: <320939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320938
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320939
+X-GitHub-Login: RegularTetragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: cargo-binstall
-- Latest released version: 1.7.1
+**Project description**
 
-- Current version on the unstable channel: 1.6.9
-- Current version on the stable/release channel: 1.6.7
+[Ardugotools](https://github.com/randomouscrap98/ardugotools/): A single-executable, statically linked CLI program runnable on most hardware (written in go). This provides most of the functionality of the [Arduboy Toolset 4](https://community.arduboy.com/t/arduboy-toolset/11227), but on the command line for your scripting needs!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+**Metadata**
 
-**Notify maintainers**
-
-/cc @figsoda
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* homepage URL: https://community.arduboy.com/t/ardugotools-command-line-tools-for-arduboy/11756
+* source URL: https://github.com/randomouscrap98/ardugotools/
+* license: mit
+* platforms: unix, linux, darwin
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+I have created a nix flake that packages ardugotools [here](https://github.com/RegularTetragon/ardugotools-flake), so most of the work is already done, it would just need to be added to the main repo.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/320938
+GitHub: https://github.com/NixOS/nixpkgs/issues/320939

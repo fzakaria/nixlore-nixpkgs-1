@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 0.10.1.20240616 -> 0.10.1.20240618
-Date: Wed, 19 Jun 2024 09:12:25 +0000
-Message-ID: <320948.merged.1718788345@nixpkgs.nixlore.dev>
-In-Reply-To: <320948@nixpkgs.nixlore.dev>
-References: <320948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.12.6 -> 1.13.1
+Date: Wed, 19 Jun 2024 09:12:41 +0000
+Message-ID: <320941.r2127619178@nixpkgs.nixlore.dev>
+In-Reply-To: <320941@nixpkgs.nixlore.dev>
+References: <320941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320948
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320941#pullrequestreview-2127619178
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48c60ec243d29bd467b26066cc8c4dee33d4433c.
+Approved.
+
+That was fast! The changes look good to me. Thanks @GaetanLepage!
+
+Reviewed-by: kiike <kiike@users.noreply.github.com>

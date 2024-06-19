@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-06-18
-Date: Wed, 19 Jun 2024 13:52:39 +0000
-Message-ID: <320866.c2178778549@nixpkgs.nixlore.dev>
-In-Reply-To: <320866@nixpkgs.nixlore.dev>
-References: <320866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
+Date: Wed, 19 Jun 2024 13:53:38 +0000
+Message-ID: <320783.rc1646252302@nixpkgs.nixlore.dev>
+In-Reply-To: <320783.rc1644484201@nixpkgs.nixlore.dev>
+References: <320783@nixpkgs.nixlore.dev> <320783.rc1644484201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320866#issuecomment-2178778549
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1646252302
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +      meta = {
+> +        description = "Python bindings for ${langIdent} tree-sitter grammar";
+> +        maintainers = with lib.maintainers; [ a-jay98 adfaure mightyiam stepbrobd ];
+> +        license = lib.licenses.mit;
+> +      };
+> +    };
+> +in
+> +# TODO pkgset or flattened?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-320866-to-release-24.05 origin/release-24.05
-cd .worktree/backport-320866-to-release-24.05
-git switch --create backport-320866-to-release-24.05
-git cherry-pick -x cf524d2185bdbb71fa99730092455ff7423caaa8 a36965d8f041679216a0b188c7418e3e78797c74
-```
+We changed our minds. We saw at least two package sets nested in `python3Packages`. We saw `bootstrap` and `qt6`. And this one is literally mapped from an existing package set (`tree-sitter.builtGrammars`) so it seems appropriate.

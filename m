@@ -1,31 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libimobiledevice: 1.3.0-date=2023-04-30 -> 1.3.0-unstable-2024-05-20, libimobiledevice-glue: 1.2.0 -> 1.3.0
-Date: Wed, 19 Jun 2024 16:02:24 +0000
-Message-ID: <320999.rc1646462755@nixpkgs.nixlore.dev>
-In-Reply-To: <320999.rc1646448832@nixpkgs.nixlore.dev>
-References: <320999@nixpkgs.nixlore.dev> <320999.rc1646448832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] hyprland-protocols: 0.2 -> 0.3.0
+Date: Wed, 19 Jun 2024 16:03:14 +0000
+Message-ID: <321048.r2128679432@nixpkgs.nixlore.dev>
+In-Reply-To: <321048@nixpkgs.nixlore.dev>
+References: <321048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320999#discussion_r1646462755
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321048#pullrequestreview-2128679432
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
-> @@ -12,29 +12,24 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "libimobiledevice";
-> -  version = "1.3.0+date=2023-04-30";
-> +  version = "1.3.0-unstable-2024-05-20";
->  
->    outputs = [ "out" "dev" ];
->  
-> +  passthru.updateScript = unstableGitUpdater { };
+Approved.
 
-I just told you the answer [of what is wrong].
-
-![image](https://github.com/NixOS/nixpkgs/assets/5861043/c0cb4034-2460-4aae-93a8-73d7ec0c852c)
-
-`preAutoreconf`, `configureFlags` are part of `configurePhase`.
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

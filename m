@@ -1,30 +1,15 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.PROJ: fixed build
-Date: Wed, 19 Jun 2024 13:06:42 +0000
-Message-ID: <321022.patch.4da5ce0176e6@nixpkgs.nixlore.dev>
-In-Reply-To: <321022@nixpkgs.nixlore.dev>
-References: <321022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: 127.0 -> 127.0.1
+Date: Wed, 19 Jun 2024 13:06:51 +0000
+Message-ID: <320991.merged.1718802411@nixpkgs.nixlore.dev>
+In-Reply-To: <320991@nixpkgs.nixlore.dev>
+References: <320991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321022/commits/4da5ce0176e68a99101dfa3629e6f15bbc6472a5
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index ef32f8b09c17..53323e766313 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -759,6 +759,7 @@ let
-     RITCH = [ pkgs.zlib.dev ];
-     RcppMeCab = [ pkgs.mecab ];
-     PING = [ pkgs.gsl ];
-+    PROJ = [ pkgs.proj.dev ];
-     RcppAlgos = [ pkgs.gmp.dev ];
-     RcppBigIntAlgos = [ pkgs.gmp.dev ];
-     spaMM = [ pkgs.gsl ];
+Merged into master as dd7475aff89259284a4818a47774097deecb7a8a.

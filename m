@@ -1,22 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "shiryel" <shiryel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libimobiledevice: 1.3.0-date=2023-04-30 -> 1.3.0-unstable-2024-05-20, libimobiledevice-glue: 1.2.0 -> 1.3.0
-Date: Wed, 19 Jun 2024 19:38:54 +0000
-Message-ID: <320999.r2128947821@nixpkgs.nixlore.dev>
-In-Reply-To: <320999@nixpkgs.nixlore.dev>
-References: <320999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyprland: set path order for systemd user services
+Date: Wed, 19 Jun 2024 19:39:10 +0000
+Message-ID: <320737.rc1646630333@nixpkgs.nixlore.dev>
+In-Reply-To: <320737.rc1644193788@nixpkgs.nixlore.dev>
+References: <320737@nixpkgs.nixlore.dev> <320737.rc1644193788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320999#pullrequestreview-2128947821
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320737#discussion_r1646630333
+X-GitHub-Login: shiryel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -63,7 +63,7 @@ in
+>  
+>        systemd = lib.mkIf cfg.systemd.setPath.enable {
+>          user.extraConfig = ''
+> -          DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin:/run/wrappers/bin"
+> +          DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH"
 
-Rebase to staging.
+Just to let you guys know, Hyprland already has integration with systemd and dbus by default, see: https://github.com/hyprwm/Hyprland/blob/c1e21719a2fff2fa9549f00053ac40173da54af9/src/config/ConfigManager.cpp#L1288
 
-First, mark the PR as draft. (Actually, only verify it is marked as draft. I've marked it as draft for you.)
-
-Then:
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+And for me, using flatpak with `xdg.portal.xdgOpenUsePortal = true;` and `programs.hyprland.systemd.setPath.enable = false;`, Discord can open links on Firefox and invite links also work from Firefox to the Discord client. But maybe other configs can be affecting this issue, I'm not sure.

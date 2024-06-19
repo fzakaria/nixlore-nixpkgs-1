@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] ethq: 0.6.3 -> 0.7.0
-Date: Wed, 19 Jun 2024 18:43:31 +0000
-Message-ID: <321090.patch.02fb20688c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] gource: 0.54 -> 0.55
+Date: Wed, 19 Jun 2024 18:43:32 +0000
+Message-ID: <321090.patch.e940780c8144@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/02fb20688c15895709f4e0217e7761e37922d29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/e940780c8144e4e33093e890e7de2bffd2ec3213
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ethq/default.nix | 4 ++--
+ pkgs/applications/version-management/gource/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ethq/default.nix b/pkgs/os-specific/linux/ethq/default.nix
-index 581382e4faf2..94f18cccd943 100644
---- a/pkgs/os-specific/linux/ethq/default.nix
-+++ b/pkgs/os-specific/linux/ethq/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/version-management/gource/default.nix b/pkgs/applications/version-management/gource/default.nix
+index c6e699ac1b51..60f11d5168b1 100644
+--- a/pkgs/applications/version-management/gource/default.nix
++++ b/pkgs/applications/version-management/gource/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "ethq";
--  version = "0.6.3";
-+  version = "0.7.0";
+   pname = "gource";
+-  version = "0.54";
++  version = "0.55";
  
-   src = fetchFromGitHub {
-     owner = "isc-projects";
-     repo = "ethq";
-     rev = "refs/tags/v${builtins.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-dr37KiSnP0S0OjQof242EcbH+y4pCCzu6R9D6fXR9qc=";
-+    hash = "sha256-ye5ep9EM9Sq/NqNZHENPmFZefVBx1BGrPm3YEG1NcSc=";
+   src = fetchurl {
+     url = "https://github.com/acaudwell/Gource/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-HcvO32XSz01p/gtjPlTCApJsCLgpvK0Lc+r54pzW+uU=";
++    hash = "sha256-yCOSEtKLB1CNnkd2GZdoAmgWKPwl6z4E9mcRdwE8AUI=";
    };
  
-   buildInputs = [ ncurses ];
+   postPatch = ''

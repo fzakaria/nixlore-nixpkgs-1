@@ -1,19 +1,36 @@
-From: "nagi" <nagi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: make dropboxd outlive `dropbox-cli start`
-Date: Wed, 12 Jun 2024 12:46:08 +0000
-Message-ID: <277422.rc1636394526@nixpkgs.nixlore.dev>
-In-Reply-To: <277422.patch.8c79e5994e28@nixpkgs.nixlore.dev>
-References: <277422@nixpkgs.nixlore.dev> <277422.patch.8c79e5994e28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relnotes: init at 0.1.2
+Date: Wed, 19 Jun 2024 17:15:52 +0000
+Message-ID: <277438.rc1646531060@nixpkgs.nixlore.dev>
+In-Reply-To: <277438.patch.be5c5b714ca3@nixpkgs.nixlore.dev>
+References: <277438@nixpkgs.nixlore.dev> <277438.patch.be5c5b714ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277422#discussion_r1636394526
-X-GitHub-Login: nagi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438#discussion_r1646531060
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+> diff --git a/pkgs/by-name/re/relnotes/package.nix b/pkgs/by-name/re/relnotes/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Automatic GitHub Release Notes";
+> +    homepage = "https://github.com/EmbarkStudios/relnotes";
+> +    changelog = "https://github.com/EmbarkStudios/relnotes/blob/${src.rev}/CHANGELOG.md";
+> +    license = with licenses; [ asl20 mit ];
+> +    maintainers = with maintainers; [ david-r-cox ];
+> +    mainProgram = "relnotes";
+> +  };
 
-The version needs to be updated, otherwise I see a message to the effect of "You're client is too old" when trying to log into dropbox via Firefox.
-
-At the time of writing, it seems to be: `version = "200.4.7134";`
+```suggestion
+  meta = {
+    description = "Automatic GitHub Release Notes";
+    homepage = "https://github.com/EmbarkStudios/relnotes";
+    changelog = "https://github.com/EmbarkStudios/relnotes/blob/${src.rev}/CHANGELOG.md";
+    license = with lib.licenses; [ asl20 mit ];
+    maintainers = with lib.maintainers; [ david-r-cox ];
+    mainProgram = "relnotes";
+  };
+```

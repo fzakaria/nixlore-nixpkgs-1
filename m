@@ -1,60 +1,83 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: deprecate dbtableprefix
-Date: Wed, 19 Jun 2024 09:54:05 +0000
-Message-ID: <320983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: deprecated dbtableprefix
+Date: Wed, 19 Jun 2024 09:54:06 +0000
+Message-ID: <320983.patch.45d2b8b536f8@nixpkgs.nixlore.dev>
+In-Reply-To: <320983@nixpkgs.nixlore.dev>
+References: <320983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320983/commits/45d2b8b536f8065544268f11a63376c5f19f00cc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 Closes #320381
 
-Installation with a custom dbtableprefix is not allowed anymore for a while[1] and we shouldn't advertise it as such.
+Installation with a custom dbtableprefix is not allowed anymore for a
+while[1] and we shouldn't advertise it as such.
 
-The option is deprecated for now since I'm not sure if there are some weird corner-cases where removing the option directly would break existing installations from before <20 with a custom dbtableprefix. The migration-path for such a case is as follows:
+The option is deprecated for now since I'm not sure if there are some
+weird corner-cases where removing the option directly would break
+existing installations from before <20 with a custom dbtableprefix. The
+migration-path for such a case is as follows:
 
-* Check if /var/lib/nextcloud/config/config.php has the correct dbtableprefix set and if not, take care of it.
-* Remove `dbtableprefix` from the NixOS configuration. It's effectively state anyways.
+* Check if /var/lib/nextcloud/config/config.php has the correct
+  dbtableprefix set and if not, take care of it.
+* Remove `dbtableprefix` from the NixOS configuration. It's effectively
+  state anyways.
 
-After a bit of time to switch (perhaps after the next release branchoff), the option can be removed.
+After a bit of time to switch (perhaps after the next release
+branchoff), the option can be removed.
 
 [1] https://github.com/nextcloud/server/issues/24836
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 15 ++++++++++++++-
+ nixos/tests/nextcloud/basic.nix               |  1 -
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320983
-base-commit: a3767d4749eb4f81dbe311dff02bd3461ba64299
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index d7eb2c6cb734..2bf993cffec3 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -446,7 +446,13 @@ in {
+       dbtableprefix = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        description = "Table prefix in Nextcloud's database.";
++        description = ''
++          Table prefix in Nextcloud's database.
++
++          __Note:__ since Nextcloud 20 it's not an option anymore to create a database
++          schema with a custom table prefix. This option only exists for backwards compatibility
++          with installations that were originally provisioned with Nextcloud <20.
++        '';
+       };
+       adminuser = mkOption {
+         type = types.str;
+@@ -826,6 +832,13 @@ in {
+           Using config.services.nextcloud.poolConfig is deprecated and will become unsupported in a future release.
+           Please migrate your configuration to config.services.nextcloud.poolSettings.
+         '')
++        ++ (optional (cfg.config.dbtableprefix != null) ''
++          Using `services.nextcloud.config.dbtableprefix` is deprecated. Fresh installations with this
++          option set are not allowed anymore since v20.
++
++          If you have an existing installation with a custom table prefix, make sure it is
++          set correctly in `config.php` and remove the option from your NixOS config.
++        '')
+         ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
+         ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
+         ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
+diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+index 2a32f2b4d199..bea08e323110 100644
+--- a/nixos/tests/nextcloud/basic.nix
++++ b/nixos/tests/nextcloud/basic.nix
+@@ -38,7 +38,6 @@ runTest ({ config, ... }: {
+       services.nextcloud = {
+         enable = true;
+         datadir = "/var/lib/nextcloud-data";
+-        config.dbtableprefix = "nixos_";
+         autoUpdateApps = {
+           enable = true;
+           startAt = "20:00";

@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: init at 2024-05-08
-Date: Wed, 19 Jun 2024 13:55:08 +0000
-Message-ID: <321030.c2178783831@nixpkgs.nixlore.dev>
-In-Reply-To: <321030@nixpkgs.nixlore.dev>
-References: <321030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.30.3 -> 2.30.4
+Date: Wed, 19 Jun 2024 13:56:38 +0000
+Message-ID: <320876.r2128377473@nixpkgs.nixlore.dev>
+In-Reply-To: <320876@nixpkgs.nixlore.dev>
+References: <320876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321030#issuecomment-2178783831
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320876#pullrequestreview-2128377473
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM.
 
-- vimPlugins.codesnap-nvim
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

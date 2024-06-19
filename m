@@ -1,54 +1,49 @@
-From: "Matthieu C." <886074+teto@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.rocks-nvim: added rocks.nvim
-Date: Wed, 19 Jun 2024 21:01:10 +0000
-Message-ID: <321114.patch.002fc347224b@nixpkgs.nixlore.dev>
-In-Reply-To: <321114@nixpkgs.nixlore.dev>
-References: <321114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parallel-launcher: init at 7.8.0
+Date: Wed, 19 Jun 2024 21:04:13 +0000
+Message-ID: <321115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321114/commits/002fc347224ba2f8e4ffee872677a5b1ce0a8643
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321115
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 6c9f4646e45e..29e087d801fe 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -9676,6 +9676,18 @@ final: prev:
-     meta.homepage = "https://github.com/mfukar/robotframework-vim/";
-   };
- 
-+  rocks-nvim = buildNeovimPlugin {
-+    pname = "rocks.nvim";
-+    version = "2024-06-19";
-+    src = fetchFromGitHub {
-+      owner = "nvim-neorocks";
-+      repo = "rocks.nvim";
-+      rev = "6737e01a76eaaae06d11b45c8b5b774fa97c283b";
-+      sha256 = "0vl6rm3rv1730iw3bwzrwjsgr1hw5h4ksdgpir5spd3vqj7i97lz";
-+    };
-+    meta.homepage = "https://github.com/nvim-neorocks/rocks.nvim/";
-+  };
-+
-   ron-vim = buildVimPlugin {
-     pname = "ron.vim";
-     version = "2022-08-19";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 09aee5e0dc77..b2370410771a 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -813,6 +813,7 @@ https://github.com/vim-scripts/restore_view.vim/,HEAD,restore-view-vim
- https://github.com/gu-fan/riv.vim/,,
- https://github.com/kevinhwang91/rnvimr/,,
- https://github.com/mfukar/robotframework-vim/,,
-+https://github.com/nvim-neorocks/rocks.nvim/,,
- https://github.com/ron-rs/ron.vim/,,
- https://github.com/jmederosalvarado/roslyn.nvim/,HEAD,
- https://github.com/keith/rspec.vim/,,
+Fixes #320311. I don't have any ROMs to test this with, so any feedback from testing by actual users is very welcome!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321115
+base-commit: d13c9db8c31172de7dc424ca7d78fb08ed2dcc40

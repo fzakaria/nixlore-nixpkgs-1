@@ -1,51 +1,69 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.gunicorn: 21.2.0 -> 22.0.0
-Date: Wed, 19 Jun 2024 21:38:53 +0000
-Message-ID: <321120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.gunicorn: 21.2.0 -> 22.0.0
+Date: Wed, 19 Jun 2024 21:38:54 +0000
+Message-ID: <321120.patch.f302a0e1d45c@nixpkgs.nixlore.dev>
+In-Reply-To: <321120@nixpkgs.nixlore.dev>
+References: <321120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321120/commits/f302a0e1d45c3119627efea375f4ab3b6c1ab442
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Major changes include fixing [CVE-2024-1135](https://github.com/advisories/GHSA-w3h3-4rj7-4ph4) and the minimum Python version being bumped to 3.7
-
-Changelog: https://github.com/benoitc/gunicorn/releases/tag/22.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixes CVE-2024-1135
+https://github.com/advisories/GHSA-w3h3-4rj7-4ph4
 ---
+ .../python-modules/gunicorn/default.nix       | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321120
-base-commit: 1ae061e86f7140a94ac2fae7770649fc0c119d63
+diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
+index 25296b64d9ba..909fff5b5aaa 100644
+--- a/pkgs/development/python-modules/gunicorn/default.nix
++++ b/pkgs/development/python-modules/gunicorn/default.nix
+@@ -17,27 +17,23 @@
+   setproctitle,
+ 
+   pytestCheckHook,
++  pytest-cov,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gunicorn";
+-  version = "21.2.0";
++  version = "22.0.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "benoitc";
+     repo = "gunicorn";
+-    rev = version;
+-    hash = "sha256-xP7NNKtz3KNrhcAc00ovLZRx2h6ZqHbwiFOpCiuwf98=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-xIXQMAdTZEBORu6789tLpT1OpBL+aveL/MfDj4f4bes=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=gunicorn --cov-report=xml" ""
+-  '';
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [ packaging ];
+@@ -52,7 +48,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "gunicorn" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   meta = {
+     description = "gunicorn 'Green Unicorn' is a WSGI HTTP Server for UNIX, fast clients and sleepy applications";

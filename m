@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.tensorboard: 2.16.2 -> 2.17.0
-Date: Wed, 19 Jun 2024 03:16:42 +0000
-Message-ID: <320924.patch.eded3090eeb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.terminaltexteffects: 0.10.1 -> 0.11.0
+Date: Wed, 19 Jun 2024 03:16:43 +0000
+Message-ID: <320924.patch.e1f58b47055c@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/eded3090eeb2818d558a367af7d63b3d88bc62a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/e1f58b47055cb05dbfa45b1d20d6e1dfc8d811bc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tensorflow/tensorboard/blob/2.17.0/RELEASE.md
+https://chrisbuilds.github.io/terminaltexteffects/changeblog/
 ---
- pkgs/development/python-modules/tensorboard/default.nix | 4 ++--
+ .../python-modules/terminaltexteffects/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
-index 68e469eed725..2c09edbf60a4 100644
---- a/pkgs/development/python-modules/tensorboard/default.nix
-+++ b/pkgs/development/python-modules/tensorboard/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/terminaltexteffects/default.nix b/pkgs/development/python-modules/terminaltexteffects/default.nix
+index 8cea46f094e6..78310f2fd967 100644
+--- a/pkgs/development/python-modules/terminaltexteffects/default.nix
++++ b/pkgs/development/python-modules/terminaltexteffects/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "tensorboard";
--  version = "2.16.2";
-+  version = "2.17.0";
-   format = "wheel";
-   disabled = pythonOlder "3.9";
+   pname = "terminaltexteffects";
+-  version = "0.10.1";
++  version = "0.11.0";
+   pyproject = true;
  
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-nytOfa2GZnYVwOXNBy8eqEA/wDKimfAHLW90hVd1zEU=";
-+    hash = "sha256-hZpJmpsftooFiFiWRIZicQC3H8shZGhhxh0xhGpkePs=";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+    # no tests on pypi, no tags on github
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-NyWPfdgLeXAxKPJOzB7j4aT+zjrURN59CGcv0Vt99y0=";
++    hash = "sha256-FDDLc7oAOgSpaxmuS6Wzej+vEOuSx3WT2ntpfoET3LI=";
    };
  
- 
+   build-system = [ poetry-core ];

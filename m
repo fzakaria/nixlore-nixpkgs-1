@@ -1,38 +1,95 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] liboqs: 0.10.0 -> 0.10.1
-Date: Wed, 19 Jun 2024 18:42:59 +0000
-Message-ID: <321090.patch.8ca76478c78a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] geopard: 1.4.0 -> 1.5.0
+Date: Wed, 19 Jun 2024 18:43:00 +0000
+Message-ID: <321090.patch.9e05e1546016@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/8ca76478c78a4defbc085d5a1970b84392a27bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/9e05e154601696c15d4c58745421b532a79e5c90
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/liboqs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ge/geopard/package.nix | 30 +++++++----------------------
+ 1 file changed, 7 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/li/liboqs/package.nix b/pkgs/by-name/li/liboqs/package.nix
-index f6d996bc1b1d..36d9d042ca4e 100644
---- a/pkgs/by-name/li/liboqs/package.nix
-+++ b/pkgs/by-name/li/liboqs/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/ge/geopard/package.nix b/pkgs/by-name/ge/geopard/package.nix
+index 6ec0127afbe6..9357d4a6634a 100644
+--- a/pkgs/by-name/ge/geopard/package.nix
++++ b/pkgs/by-name/ge/geopard/package.nix
+@@ -2,65 +2,49 @@
+ , cargo
+ , rustc
+ , fetchFromGitHub
+-, glib
+-, gtk4
+ , libadwaita
+ , rustPlatform
+-, openssl
+ , pkg-config
+ , lib
+ , wrapGAppsHook4
+ , meson
+ , ninja
+-, gdk-pixbuf
+-, cmake
+ , desktop-file-utils
+-, gettext
+ , blueprint-compiler
+-, appstream-glib
++, glib-networking
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liboqs";
--  version = "0.10.0";
-+  version = "0.10.1";
+ stdenv.mkDerivation rec {
+   pname = "geopard";
+-  version = "1.4.0";
++  version = "1.5.0";
  
    src = fetchFromGitHub {
-     owner = "open-quantum-safe";
-     repo = "liboqs";
-     rev = finalAttrs.version;
--    hash = "sha256-BFDa5NUr02lFPcT4Hnb2rjGAi+2cXvh1SHLfqX/zLlI=";
-+    hash = "sha256-zsSKFUs75K0Byxh3KVCZ8lIOf/vpbyMJXfk6fa2u+aE=";
+     owner = "ranfdev";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-elHxtFEGkdhEPHxuJtcMYwWnvo6vDaHiOyN51EOzym0=";
++    repo = "geopard";
++    rev = "v${version}";
++    hash = "sha256-QHqhjoiKiwTBDMDhb7Agqe0/o2LyLDs2kl/HC4UfayY=";
    };
  
-   patches = [
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit pname version src;
+-    hash = "sha256-80YujPjcmAxH1gITT4OJk8w4m8Z/pAYtBUpCPQOKe3E=";
++    hash = "sha256-AmGwsSRrZK+oSnkn9Xzmia/Kbkw19v0nb1kFJtymqOs=";
+   };
+ 
+   nativeBuildInputs = [
+-    openssl
+-    gettext
+-    glib # for glib-compile-schemas
+     meson
+     ninja
+     pkg-config
+     wrapGAppsHook4
+-    cmake
+     blueprint-compiler
+     desktop-file-utils
+-    appstream-glib
+-    blueprint-compiler
+     cargo
+     rustc
+     rustPlatform.cargoSetupHook
+   ];
+ 
+   buildInputs = [
+-    desktop-file-utils
+-    gdk-pixbuf
+-    glib
+-    gtk4
+     libadwaita
+-    openssl
++    glib-networking
+   ];
+ 
+   meta = with lib; {

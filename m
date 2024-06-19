@@ -1,39 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] evcc: 0.127.1 -> 0.127.2
-Date: Wed, 19 Jun 2024 18:43:18 +0000
-Message-ID: <321090.patch.6a2ee63d6d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] nu_scripts: 0-unstable-2024-06-08 -> 0-unstable-2024-06-16
+Date: Wed, 19 Jun 2024 18:43:19 +0000
+Message-ID: <321090.patch.dad957b63a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <321090@nixpkgs.nixlore.dev>
 References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/6a2ee63d6d36a66d92a5f09b639b46c0b43179f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090/commits/dad957b63a1a592e8288da023a5673f4f8f74878
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.127.2
 ---
- pkgs/servers/home-automation/evcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/nushell/nu_scripts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index 2a83b6d5b8a9..b20fbee94591 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -21,13 +21,13 @@ in
+diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
+index 9815d7934387..47d29b44ac23 100644
+--- a/pkgs/shells/nushell/nu_scripts/default.nix
++++ b/pkgs/shells/nushell/nu_scripts/default.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "evcc";
--  version = "0.127.1";
-+  version = "0.127.2";
+ stdenvNoCC.mkDerivation rec {
+   pname = "nu_scripts";
+-  version = "0-unstable-2024-06-08";
++  version = "0-unstable-2024-06-16";
  
    src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     rev = version;
--    hash = "sha256-wyx0/exXi+LWC3w4VZa9AWpenSHkqn7R91HnTxO68HY=";
-+    hash = "sha256-85AhiqAvjr63tfXovH2bt1b583ak1N09EtbLLtW7qeA=";
+     owner = "nushell";
+     repo = pname;
+-    rev = "398cc82308d8ddd0fb09bc9e8fc20cced26a0d30";
+-    hash = "sha256-zJWZakNxLQI3vxClzS4B0NqY84Oj5R1BjX2aMjCm/+Q=";
++    rev = "92f20ff2827b1afb3d06011bc0609a0212c53993";
++    hash = "sha256-ZYrlX8Kg9VD5/eUctesAXQlBcVPiOZ3W9WCpBkByrpA=";
    };
  
-   vendorHash = "sha256-MdfLJpPEi6Cr34W6eJSraKJwBPtR66HM2tJIbPE9mZs=";
+   installPhase = ''

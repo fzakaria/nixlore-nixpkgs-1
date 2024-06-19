@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.pluggy: 1.4.0 -> 1.5.0
-Date: Wed, 19 Jun 2024 02:15:54 +0000
-Message-ID: <306354.merged.1718763354@nixpkgs.nixlore.dev>
-In-Reply-To: <306354@nixpkgs.nixlore.dev>
-References: <306354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: build from source
+Date: Wed, 19 Jun 2024 10:13:22 +0000
+Message-ID: <306292.r2127772661@nixpkgs.nixlore.dev>
+In-Reply-To: <306292@nixpkgs.nixlore.dev>
+References: <306292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306354
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306292#pullrequestreview-2127772661
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as .
+Approved.
+
+Reviewed-by: avdv <avdv@users.noreply.github.com>

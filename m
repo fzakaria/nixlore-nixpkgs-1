@@ -1,15 +1,29 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: 2.30.3 -> 2.30.4
-Date: Wed, 19 Jun 2024 12:35:19 +0000
-Message-ID: <320876.c2178594509@nixpkgs.nixlore.dev>
-In-Reply-To: <320876@nixpkgs.nixlore.dev>
-References: <320876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.44.2 -> 1.44.3
+Date: Wed, 19 Jun 2024 12:39:48 +0000
+Message-ID: <320968.c2178602642@nixpkgs.nixlore.dev>
+In-Reply-To: <320968@nixpkgs.nixlore.dev>
+References: <320968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320876#issuecomment-2178594509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320968#issuecomment-2178602642
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers Any Darwin people to test this? Only block for being merged atm.
+Result of `nixpkgs-review pr 320968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- deno
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet
+- vimPlugins.denops-vim
+- vimPlugins.vim-pluto
+- windmill

@@ -1,47 +1,190 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] searxng: 0-unstable-2024-05-31 -> 0-unstable-2024-06-19
-Date: Wed, 19 Jun 2024 04:46:45 +0000
-Message-ID: <320935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] searxng: reformat with `nixfmt-rfc-style`
+Date: Wed, 19 Jun 2024 04:46:46 +0000
+Message-ID: <320935.patch.3fdff9acf898@nixpkgs.nixlore.dev>
+In-Reply-To: <320935@nixpkgs.nixlore.dev>
+References: <320935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320935/commits/3fdff9acf898749e83ce6fd4111234db38230775
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/searxng/package.nix | 155 +++++++++++++++-------------
+ 1 file changed, 83 insertions(+), 72 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/320935
-base-commit: 31a131649c0bcd9d7d9b87786b3fbb54b4dbe6e0
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index 7bca3ca181a7..bc347fb4966e 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -1,84 +1,95 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
++{
++  lib,
++  python3,
++  fetchFromGitHub,
+ }:
+ 
+-python3.pkgs.toPythonModule (python3.pkgs.buildPythonApplication rec {
+-  pname = "searxng";
+-  version = "0-unstable-2024-05-31";
++python3.pkgs.toPythonModule (
++  python3.pkgs.buildPythonApplication rec {
++    pname = "searxng";
++    version = "0-unstable-2024-05-31";
+ 
+-  src = fetchFromGitHub {
+-    owner = "searxng";
+-    repo = "searxng";
+-    rev = "18fb701be225560b3fb1011cc533f785823f26a4";
+-    hash = "sha256-okE/Uxl7YqcM99kLJ4KAlMQi50x5m0bPfYp5bv62WEw=";
+-  };
++    src = fetchFromGitHub {
++      owner = "searxng";
++      repo = "searxng";
++      rev = "18fb701be225560b3fb1011cc533f785823f26a4";
++      hash = "sha256-okE/Uxl7YqcM99kLJ4KAlMQi50x5m0bPfYp5bv62WEw=";
++    };
+ 
+-  postPatch = ''
+-    sed -i 's/==.*$//' requirements.txt
++    postPatch = ''
++      sed -i 's/==.*$//' requirements.txt
+ 
+-    # can't be fetchpatched as it is essentially empty and it complains about that
+-    # TODO: drop when updating to a version that includes https://github.com/searxng/searxng/pull/3563
+-    touch searx/answerers/random/__init__.py
+-    touch searx/answerers/statistics/__init__.py
+-  '';
++      # can't be fetchpatched as it is essentially empty and it complains about that
++      # TODO: drop when updating to a version that includes https://github.com/searxng/searxng/pull/3563
++      touch searx/answerers/random/__init__.py
++      touch searx/answerers/statistics/__init__.py
++    '';
+ 
+-  preBuild =
+-    let
+-      versionString = lib.concatStringsSep "." (builtins.tail (lib.splitString "-" (lib.removePrefix "0-" version)));
+-      commitAbbrev = builtins.substring 0 8 src.rev;
+-    in
+-    ''
+-      export SEARX_DEBUG="true";
++    preBuild =
++      let
++        versionString = lib.concatStringsSep "." (
++          builtins.tail (lib.splitString "-" (lib.removePrefix "0-" version))
++        );
++        commitAbbrev = builtins.substring 0 8 src.rev;
++      in
++      ''
++        export SEARX_DEBUG="true";
+ 
+-      cat > searx/version_frozen.py <<EOF
+-      VERSION_STRING="${versionString}+${commitAbbrev}"
+-      VERSION_TAG="${versionString}+${commitAbbrev}"
+-      DOCKER_TAG="${versionString}-${commitAbbrev}"
+-      GIT_URL="https://github.com/searxng/searxng"
+-      GIT_BRANCH="master"
+-      EOF
+-    '';
++        cat > searx/version_frozen.py <<EOF
++        VERSION_STRING="${versionString}+${commitAbbrev}"
++        VERSION_TAG="${versionString}+${commitAbbrev}"
++        DOCKER_TAG="${versionString}-${commitAbbrev}"
++        GIT_URL="https://github.com/searxng/searxng"
++        GIT_BRANCH="master"
++        EOF
++      '';
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    babel
+-    certifi
+-    python-dateutil
+-    fasttext-predict
+-    flask
+-    flask-babel
+-    brotli
+-    jinja2
+-    lxml
+-    pygments
+-    pytomlpp
+-    pyyaml
+-    redis
+-    uvloop
+-    setproctitle
+-    httpx
+-    httpx-socks
+-    markdown-it-py
+-  ] ++ httpx.optional-dependencies.http2
+-  ++ httpx-socks.optional-dependencies.asyncio;
++    propagatedBuildInputs =
++      with python3.pkgs;
++      [
++        babel
++        certifi
++        python-dateutil
++        fasttext-predict
++        flask
++        flask-babel
++        brotli
++        jinja2
++        lxml
++        pygments
++        pytomlpp
++        pyyaml
++        redis
++        uvloop
++        setproctitle
++        httpx
++        httpx-socks
++        markdown-it-py
++      ]
++      ++ httpx.optional-dependencies.http2
++      ++ httpx-socks.optional-dependencies.asyncio;
+ 
+-  # tests try to connect to network
+-  doCheck = false;
++    # tests try to connect to network
++    doCheck = false;
+ 
+-  postInstall = ''
+-    # Create a symlink for easier access to static data
+-    mkdir -p $out/share
+-    ln -s ../${python3.sitePackages}/searx/static $out/share/
++    postInstall = ''
++      # Create a symlink for easier access to static data
++      mkdir -p $out/share
++      ln -s ../${python3.sitePackages}/searx/static $out/share/
+ 
+-    # copy config schema for the limiter
+-    cp searx/limiter.toml $out/${python3.sitePackages}/searx/limiter.toml
+-  '';
++      # copy config schema for the limiter
++      cp searx/limiter.toml $out/${python3.sitePackages}/searx/limiter.toml
++    '';
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/searxng/searxng";
+-    description = "Fork of Searx, a privacy-respecting, hackable metasearch engine";
+-    license = licenses.agpl3Plus;
+-    mainProgram = "searxng-run";
+-    maintainers = with maintainers; [ SuperSandro2000 _999eagle ];
+-  };
+-})
++    meta = with lib; {
++      homepage = "https://github.com/searxng/searxng";
++      description = "Fork of Searx, a privacy-respecting, hackable metasearch engine";
++      license = licenses.agpl3Plus;
++      mainProgram = "searxng-run";
++      maintainers = with maintainers; [
++        SuperSandro2000
++        _999eagle
++      ];
++    };
++  }
++)

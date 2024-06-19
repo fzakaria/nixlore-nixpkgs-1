@@ -1,17 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mapscii
-Date: Wed, 19 Jun 2024 17:24:05 +0000
-Message-ID: <321045.c2179208097@nixpkgs.nixlore.dev>
-In-Reply-To: <321045@nixpkgs.nixlore.dev>
-References: <321045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluemap: fix defaults issue with `services.bluemap.host`
+Date: Wed, 19 Jun 2024 17:25:08 +0000
+Message-ID: <320836.c2179209669@nixpkgs.nixlore.dev>
+In-Reply-To: <320836@nixpkgs.nixlore.dev>
+References: <320836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321045#issuecomment-2179208097
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320836#issuecomment-2179209669
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Postboote1 I think we already have this ?
+> Maybe we could just remove the default entirely?
 
-https://search.nixos.org/packages?type=packages&query=MapSCII
+I started with that, but went the way I currently did in order to not have a breaking change. If you're OK with breaking any users that were relying on `bluemap.${config.networking.domain}`, I'll gladly update the PR.

@@ -1,17 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluemap: 3.21 -> 5.3
-Date: Wed, 19 Jun 2024 18:39:09 +0000
-Message-ID: <320653.r2128887488@nixpkgs.nixlore.dev>
-In-Reply-To: <320653@nixpkgs.nixlore.dev>
-References: <320653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: convert makeWrapperArgs to an array
+Date: Wed, 19 Jun 2024 18:41:31 +0000
+Message-ID: <320851.r2128890278@nixpkgs.nixlore.dev>
+In-Reply-To: <320851@nixpkgs.nixlore.dev>
+References: <320851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320653#pullrequestreview-2128887488
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320851#pullrequestreview-2128890278
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This needs an update to the module as well
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>

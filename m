@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.xviewer: 3.4.4 -> 3.4.5
-Date: Wed, 19 Jun 2024 13:40:24 +0000
-Message-ID: <321021.merged.1718804424@nixpkgs.nixlore.dev>
-In-Reply-To: <321021@nixpkgs.nixlore.dev>
-References: <321021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2024-06-18
+Date: Wed, 19 Jun 2024 13:51:47 +0000
+Message-ID: <320866.r2128360200@nixpkgs.nixlore.dev>
+In-Reply-To: <320866@nixpkgs.nixlore.dev>
+References: <320866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321021
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320866#pullrequestreview-2128360200
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6952b7e948f49f2af6dfc82a7125cd63bc35951c.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

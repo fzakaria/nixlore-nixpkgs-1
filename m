@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] exhibit: init at 1.2.0; enable f3d and vtk external rendering, add f3d python module
-Date: Wed, 19 Jun 2024 14:37:57 +0000
-Message-ID: <320555.c2178875963@nixpkgs.nixlore.dev>
-In-Reply-To: <320555@nixpkgs.nixlore.dev>
-References: <320555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: Don't use package-qualified and non-package-qualified grep
+Date: Wed, 19 Jun 2024 14:41:59 +0000
+Message-ID: <320148.c2178884290@nixpkgs.nixlore.dev>
+In-Reply-To: <320148@nixpkgs.nixlore.dev>
+References: <320148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320555#issuecomment-2178875963
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320148#issuecomment-2178884290
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VTK change is fine by me :+1:
+No rush from my side. It was just a drive-by cleanup.

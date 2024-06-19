@@ -1,53 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.pyperclip: 1.8.2 -> 1.9.0
-Date: Wed, 19 Jun 2024 03:15:46 +0000
-Message-ID: <320924.patch.cd564e910f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.pyqt-builder: 1.16.0 -> 1.16.2
+Date: Wed, 19 Jun 2024 03:15:47 +0000
+Message-ID: <320924.patch.b3fa352e027a@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/cd564e910f984a4e7e747997ab6718d18abb777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/b3fa352e027aea2fde1c466fb47cc9ece5422566
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyperclip/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pyqt-builder/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyperclip/default.nix b/pkgs/development/python-modules/pyperclip/default.nix
-index 22c2af63e439..2354927ec2d7 100644
---- a/pkgs/development/python-modules/pyperclip/default.nix
-+++ b/pkgs/development/python-modules/pyperclip/default.nix
-@@ -2,22 +2,24 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  stdenv,
-   python,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/pyqt-builder/default.nix b/pkgs/development/python-modules/pyqt-builder/default.nix
+index ef380a7b872f..ef00791037b3 100644
+--- a/pkgs/development/python-modules/pyqt-builder/default.nix
++++ b/pkgs/development/python-modules/pyqt-builder/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage rec {
--  version = "1.8.2";
--  format = "setuptools";
-+  version = "1.9.0";
-   pname = "pyperclip";
-+  pyproject = true;
+   pname = "pyqt-builder";
+-  version = "1.16.0";
++  version = "1.16.2";
+   format = "pyproject";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "105254a8b04934f0bc84e9c24eb360a591aaf6535c9def5f29d92af107a9bf57";
-+    hash = "sha256-t94BQt3IG/xcdQfuoZ2pILkiUrVIuWGGyvlKXiUn0xA=";
+-    pname = "PyQt-builder";
++    pname = "pyqt_builder";
+     inherit version;
+-    hash = "sha256-R7vSz6VDACAQj59AMB4WbL6pi27z5TlTNQvdTGsxqxg=";
++    hash = "sha256-v3I823zSPSUS4qzae8a4HwD7BczF6aiEa9NNR1FM3bk=";
    };
  
--  # No such file or directory: 'pbcopy'
--  doCheck = !stdenv.isDarwin;
-+  build-system = [ setuptools ];
-+
-+  # https://github.com/asweigart/pyperclip/issues/263
-+  doCheck = false;
+   nativeBuildInputs = [
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
  
-   checkPhase = ''
-     ${python.interpreter} tests/test_pyperclip.py
+   meta = with lib; {
+     description = "PEP 517 compliant build system for PyQt";
+-    homepage = "https://pypi.org/project/PyQt-builder/";
++    homepage = "https://github.com/Python-PyQt/PyQt-builder";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ nrdxp ];
+   };

@@ -1,21 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FireyFly" <FireyFly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add force-build-new-FODs.sh maintainer script
-Date: Wed, 19 Jun 2024 20:28:32 +0000
-Message-ID: <313248.c2179419906@nixpkgs.nixlore.dev>
-In-Reply-To: <313248@nixpkgs.nixlore.dev>
-References: <313248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
+Date: Wed, 19 Jun 2024 21:01:12 +0000
+Message-ID: <313497.rc1646685597@nixpkgs.nixlore.dev>
+In-Reply-To: <313497.rc1635066173@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev> <313497.rc1635066173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313248#issuecomment-2179419906
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1646685597
+X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:grin: 
+> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.nix b/pkgs/tools/nix/nixos-option/nixos-option.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +      mapAttrsRecursive' = safeMapAttrsRecursiveCond (x: !lib.isDerivation x);
+> +    in
+> +      if lib.isAttrs config
+> +      then lib.concatStringsSep "\n" (lib.collect lib.isString (mapAttrsRecursive' renderShort config))
+> +      else renderShort [] config;
+> +
+> +in
+> +  if !lib.hasAttrByPath path' nixos.config
 
-It takes just about as long as you suspect, which is why I was interested in piggy-backing on ofborg - it already does the required evals.
-
-There's actually no limit to how long it can take when e.g. a common fetcher's hash changes - it can technically want to build quite a few non-FOD derivations in order to be able to build the FOD derivations. But ofborg itself isn't immune to this sort of thing and usually people ignore crazy ofborg results for staging PRs and the like.
-
-It occurred to me the other day that this script would still have some value if it were simply run periodically against master. Might not catch things pre-merge, but it's better than the current situation.
+Hm, that was intentional since I found it easier to read (kind of as an "early return" of sorts, taking care of the error case first) but I'm happy to rephrase it if it's easier to read without the negation

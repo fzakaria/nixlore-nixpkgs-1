@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: add stack clash protection hardening flag
-Date: Wed, 19 Jun 2024 17:54:30 +0000
-Message-ID: <318256.merged.1718819670@nixpkgs.nixlore.dev>
-In-Reply-To: <318256@nixpkgs.nixlore.dev>
-References: <318256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avr-libc: 2.1.0 -> 2.2.0
+Date: Wed, 19 Jun 2024 20:02:05 +0000
+Message-ID: <318395.c2179390800@nixpkgs.nixlore.dev>
+In-Reply-To: <318395@nixpkgs.nixlore.dev>
+References: <318395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318256
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318395#issuecomment-2179390800
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 43ce0f9ee0d351f11d1e12b010e1567577661b93.
+Maybe this review went under the radar ?

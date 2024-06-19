@@ -1,59 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.pytest-md-report: 0.5.1 -> 0.6.2
-Date: Wed, 19 Jun 2024 03:15:51 +0000
-Message-ID: <320924.patch.0ddccff32a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.pytest-openfiles: 0.5.0 -> 0.6.0
+Date: Wed, 19 Jun 2024 03:15:52 +0000
+Message-ID: <320924.patch.2135b880fe43@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/0ddccff32a99703117a38c80bc652beb75296ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/2135b880fe43a4e9e7d31385aa3fe3aa28829191
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thombashi/pytest-md-report/releases/tag/v0.6.2
 ---
- .../python-modules/pytest-md-report/default.nix  | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytest-openfiles/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-md-report/default.nix b/pkgs/development/python-modules/pytest-md-report/default.nix
-index 8a624e6e48df..5caa41592589 100644
---- a/pkgs/development/python-modules/pytest-md-report/default.nix
-+++ b/pkgs/development/python-modules/pytest-md-report/default.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-+  setuptools-scm,
-   pytablewriter,
-   pytest,
-   tcolorpy,
-@@ -12,16 +14,22 @@
+diff --git a/pkgs/development/python-modules/pytest-openfiles/default.nix b/pkgs/development/python-modules/pytest-openfiles/default.nix
+index ebd0a0976c64..477624862407 100644
+--- a/pkgs/development/python-modules/pytest-openfiles/default.nix
++++ b/pkgs/development/python-modules/pytest-openfiles/default.nix
+@@ -13,13 +13,13 @@
  
  buildPythonPackage rec {
-   pname = "pytest-md-report";
--  version = "0.5.1";
--  format = "setuptools";
-+  version = "0.6.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
+   pname = "pytest-openfiles";
+-  version = "0.5.0";
++  version = "0.6.0";
+   format = "setuptools";
+   disabled = isPy27; # abandoned
  
    src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-WzPspBVcrtcDqZI+PuAttfI7YBKC5DW5IM+Y7iUdQFI=";
-+    pname = "pytest_md_report";
-+    inherit version;
-+    hash = "sha256-XpbGVevJtcPHt4v3xTgsH2gFbpaQRDAlJ5D4c33lzpk=";
+     inherit pname version;
+-    sha256 = "179c2911d8aee3441fee051aba08e0d9b4dab61b829ae4811906d5c49a3b0a58";
++    sha256 = "sha256-/1Fgw06q2oK5g6LDFvzMsw4AlGMOl3hEcfAVlWhwqZM=";
    };
  
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     pytablewriter
-     tcolorpy
+   patches = [

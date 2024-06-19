@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adminy" <adminy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vkd3d: 1.10 -> 1.12
-Date: Wed, 19 Jun 2024 02:41:18 +0000
-Message-ID: <294280.rc1645326529@nixpkgs.nixlore.dev>
-In-Reply-To: <294280.rc1643549631@nixpkgs.nixlore.dev>
-References: <294280@nixpkgs.nixlore.dev> <294280.rc1643549631@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PANTSBUILD
+Date: Wed, 19 Jun 2024 05:57:42 +0000
+Message-ID: <294330.c2177811642@nixpkgs.nixlore.dev>
+In-Reply-To: <294330@nixpkgs.nixlore.dev>
+References: <294330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294280#discussion_r1645326529
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294330#issuecomment-2177811642
+X-GitHub-Login: adminy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vk/vkd3d/package.nix b/pkgs/by-name/vk/vkd3d/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  outputs = [ "out" "dev" "lib" ];
-> +
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    bison
-> +    flex
-> +    pkg-config
-> +    wine
-
-I said in the sense SDL requires both nativeBuildInputs and buildInputs, because each has a distinct role.
+a few months back I got `scie-pants` rust derivation from source properly compiling the rust source code. the issue is in `pants` project itself. that's a little messy since its not a proper python package. pants builds itself ...

@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "charging1948" <charging1948@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypnotix: 4.4 -> 4.5
-Date: Wed, 19 Jun 2024 14:22:55 +0000
-Message-ID: <321038.patch.64bb037d87de@nixpkgs.nixlore.dev>
-In-Reply-To: <321038@nixpkgs.nixlore.dev>
-References: <321038@nixpkgs.nixlore.dev>
+Subject: Re: Quarto cant compile typst document, because unexpected version is used
+Date: Wed, 19 Jun 2024 14:23:04 +0000
+Message-ID: <321006.c2178846126@nixpkgs.nixlore.dev>
+In-Reply-To: <321006@nixpkgs.nixlore.dev>
+References: <321006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321038/commits/64bb037d87ded76b01022f9c43ed5a8b83f20d1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321006#issuecomment-2178846126
+X-GitHub-Login: charging1948
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/hypnotix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was afraid that this is not easily solvable. Thanks for looking into this.
+Would it be feasible to maintain a typst-version that is compatible with quarto?
 
-diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
-index e164666e85f1..00f8eb6b024b 100644
---- a/pkgs/applications/video/hypnotix/default.nix
-+++ b/pkgs/applications/video/hypnotix/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hypnotix";
--  version = "4.4";
-+  version = "4.5";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "hypnotix";
-     rev = version;
--    hash = "sha256-SGKa3yo3iEDAjsvfa6dBfM7sAnBVr0pB6zLKQb6e4Ys=";
-+    hash = "sha256-tcBBPJr9C+3FC8VWAM+KzETKAovfyehBvlmn7mIR7VQ=";
-   };
- 
-   patches = [
+Typst will surely introduce more breaking changes in the future, even after the release of Quarto 1.5.
+
+The least that we could do is document, that there could be issues with typst support.
+Perhaps on https://wiki.nixos.org?

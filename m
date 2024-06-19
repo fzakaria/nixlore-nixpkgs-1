@@ -1,144 +1,118 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lomiri.lomiri-calculator-app: init at 4.0.2
-Date: Wed, 19 Jun 2024 14:50:55 +0000
-Message-ID: <321046.patch.acd87b6984ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tests/lomiri-calculator-app: init
+Date: Wed, 19 Jun 2024 14:50:56 +0000
+Message-ID: <321046.patch.7a3cb59d2ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <321046@nixpkgs.nixlore.dev>
 References: <321046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321046/commits/acd87b6984ec8818632e9bfee9c9e3daa9352088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321046/commits/7a3cb59d2ac440897b94ea43a7da808c3e3c0124
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri-calculator-app/default.nix         | 106 ++++++++++++++++++
- pkgs/desktops/lomiri/default.nix              |   1 +
- 2 files changed, 107 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/lomiri-calculator-app.nix         | 59 +++++++++++++++++++
+ .../lomiri-calculator-app/default.nix         |  2 +
+ 3 files changed, 62 insertions(+)
+ create mode 100644 nixos/tests/lomiri-calculator-app.nix
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d9551c33d8f6..a76cb1dc3d77 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -522,6 +522,7 @@ in {
+   lxd-image-server = handleTest ./lxd-image-server.nix {};
+   #logstash = handleTest ./logstash.nix {};
+   lomiri = handleTest ./lomiri.nix {};
++  lomiri-calculator-app = runTest ./lomiri-calculator-app.nix;
+   lomiri-filemanager-app = runTest ./lomiri-filemanager-app.nix;
+   lomiri-system-settings = handleTest ./lomiri-system-settings.nix {};
+   lorri = handleTest ./lorri/default.nix {};
+diff --git a/nixos/tests/lomiri-calculator-app.nix b/nixos/tests/lomiri-calculator-app.nix
 new file mode 100644
-index 000000000000..5e7744072382
+index 000000000000..3231353097a7
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix
-@@ -0,0 +1,106 @@
++++ b/nixos/tests/lomiri-calculator-app.nix
+@@ -0,0 +1,59 @@
++{ pkgs, lib, ... }:
 +{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  fetchpatch,
-+  gitUpdater,
-+  cmake,
-+  gettext,
-+  lomiri-ui-toolkit,
-+  pkg-config,
-+  qqc2-suru-style,
-+  qtbase,
-+  wrapQtAppsHook,
-+}:
++  name = "lomiri-calculator-app-standalone";
++  meta.maintainers = lib.teams.lomiri.members;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lomiri-calculator-app";
-+  version = "4.0.2";
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      imports = [ ./common/x11.nix ];
 +
-+  src = fetchFromGitLab {
-+    owner = "ubports";
-+    repo = "development/apps/lomiri-calculator-app";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-NyLEis+rIx2ELUiGrGCeFX/tlt43UgPBkb9aUs1tkgk=";
-+  };
++      services.xserver.enable = true;
 +
-+  patches = [
-+    # Remove when version > 4.0.2
-+    (fetchpatch {
-+      name = "0001-lomiri-calculator-app-Fix-GNUInstallDirs-variable-concatenations.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-calculator-app/-/commit/0bd6ef6c3470bcecf90a88e1e5568a5ce5ad6d06.patch";
-+      hash = "sha256-2FCLZ/LY3xTPGDmX+M8LiqlbcNQJu5hulkOf+V+3hWY=";
-+    })
++      environment = {
++        systemPackages = with pkgs.lomiri; [
++          suru-icon-theme
++          lomiri-calculator-app
++        ];
++        variables = {
++          UITK_ICON_THEME = "suru";
++        };
++      };
 +
-+    # Remove when version > 4.0.2
-+    # Must apply separately because merge has hunk with changes to new file before hunk that inits said file
-+    (fetchpatch {
-+      name = "0002-lomiri-calculator-app-Migrate-to-C++-app.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-calculator-app/-/commit/035e5b8000ad1c8149a6b024fa8fed2667fbb659.patch";
-+      hash = "sha256-2BTFOrH/gjIzXBmnTPMi+mPpUA7e/+6O/E3pdxhjZYQ=";
-+    })
-+    (fetchpatch {
-+      name = "0003-lomiri-calculator-app-Call-i18n.bindtextdomain.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-calculator-app/-/commit/7cb5e56958e41a8f7a51e00d81d9b2bc24de32b0.patch";
-+      hash = "sha256-k/Civ0+SCNDDok9bUdb48FKC+LPlM13ASFP6CbBvBVs=";
-+    })
-+  ];
++      i18n.supportedLocales = [ "all" ];
 +
-+  postPatch =
-+    # We don't want absolute paths in desktop files
-+    ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'ICON ''${LOMIRI-CALCULATOR-APP_DIR}/''${ICON_FILE}' 'ICON ''${APP_HARDCODE}' \
-+        --replace-fail 'SPLASH ''${LOMIRI-CALCULATOR-APP_DIR}/''${SPLASH_FILE}' 'SPLASH lomiri-app-launch/splash/''${APP_HARDCODE}.svg'
-+    ''
-+    + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'add_subdirectory(tests)' ""
-+    '';
++      fonts.packages = with pkgs; [
++        # Intended font & helps with OCR
++        ubuntu_font_family
++      ];
++    };
 +
-+  strictDeps = true;
++  enableOCR = true;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    gettext
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
++  testScript = ''
++    machine.wait_for_x()
 +
-+  buildInputs = [
-+    qtbase
++    with subtest("lomiri calculator launches"):
++        machine.execute("lomiri-calculator-app >&2 &")
++        machine.wait_for_text("Calculator")
++        machine.screenshot("lomiri-calculator")
 +
-+    # QML
-+    lomiri-ui-toolkit
-+    qqc2-suru-style
-+  ];
++    with subtest("lomiri calculator works"):
++        machine.send_key("tab") # Fix focus
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "CLICK_MODE" false)
-+    (lib.cmakeBool "INSTALL_TESTS" false)
-+  ];
++        machine.send_chars("22*16\n")
++        machine.wait_for_text("352")
++        machine.screenshot("lomiri-calculator_caninfactdobasicmath")
 +
-+  # No tests we can actually run (just autopilot)
-+  doCheck = false;
++    machine.succeed("pkill -f lomiri-calculator-app")
 +
-+  postInstall = ''
-+    mkdir -p $out/share/{icons/hicolor/scalable/apps,lomiri-app-launch/splash}
++    with subtest("lomiri calculator localisation works"):
++        machine.execute("env LANG=de_DE.UTF-8 lomiri-calculator-app >&2 &")
++        machine.wait_for_text("Rechner")
++        machine.screenshot("lomiri-calculator_localised")
 +
-+    ln -s $out/share/{lomiri-calculator-app,icons/hicolor/scalable/apps}/lomiri-calculator-app.svg
-+    ln -s $out/share/{lomiri-calculator-app/lomiri-calculator-app-splash.svg,lomiri-app-launch/splash/lomiri-calculator-app.svg}
++    # History of previous run should have loaded
++    with subtest("lomiri calculator history works"):
++        machine.wait_for_text("352")
 +  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-+  meta = {
-+    description = "Powerful and easy to use calculator for Ubuntu Touch, with calculations history and formula validation";
-+    homepage = "https://gitlab.com/ubports/development/apps/lomiri-calculator-app";
-+    changelog = "https://gitlab.com/ubports/development/apps/lomiri-calculator-app/-/blob/v${finalAttrs.version}/ChangeLog";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "lomiri-calculator-app";
-+    maintainers = lib.teams.lomiri.members;
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 03d8e9451bbb..1a84a9024c8f 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -9,6 +9,7 @@ let
-   in {
-     #### Core Apps
-     lomiri = callPackage ./applications/lomiri { };
-+    lomiri-calculator-app = callPackage ./applications/lomiri-calculator-app { };
-     lomiri-filemanager-app = callPackage ./applications/lomiri-filemanager-app { };
-     lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };
-     lomiri-system-settings-security-privacy = callPackage ./applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix { };
++}
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix
+index 5e7744072382..0fcfa9dc1bf3 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-calculator-app/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitLab,
+   fetchpatch,
+   gitUpdater,
++  nixosTests,
+   cmake,
+   gettext,
+   lomiri-ui-toolkit,
+@@ -91,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
++    tests.vm = nixosTests.lomiri-calculator-app;
+     updateScript = gitUpdater { rev-prefix = "v"; };
+   };
+ 

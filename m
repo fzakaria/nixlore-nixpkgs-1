@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_18: 18.1.7 -> 18.1.8
-Date: Wed, 19 Jun 2024 12:30:21 +0000
-Message-ID: <320911.c2178585690@nixpkgs.nixlore.dev>
-In-Reply-To: <320911@nixpkgs.nixlore.dev>
-References: <320911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] jellyfin: fix makeWrapperArgs after #313005
+Date: Wed, 19 Jun 2024 12:32:12 +0000
+Message-ID: <321013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320911#issuecomment-2178585690
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321013
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy Keep an eye in Hydra builds, to check for downstream, to see if something unusual happens. (When this goes wrong, it can break a lot of things, you know...)
+Bot-based backport to `release-24.05`, triggered by a label in #320711.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321013
+base-commit: 99bb854bc15d9e475ad2743de986848c9e41ff34

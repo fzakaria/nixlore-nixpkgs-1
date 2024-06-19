@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.210.0 -> 1.211.1
-Date: Wed, 19 Jun 2024 19:48:21 +0000
-Message-ID: <321042.merged.1718826501@nixpkgs.nixlore.dev>
-In-Reply-To: <321042@nixpkgs.nixlore.dev>
-References: <321042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
+Date: Wed, 19 Jun 2024 19:55:01 +0000
+Message-ID: <320597.c2179383052@nixpkgs.nixlore.dev>
+In-Reply-To: <320597@nixpkgs.nixlore.dev>
+References: <320597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321042
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2179383052
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as c74acf25ebe42f8c34358c5e92f43e9981051fc9.
+Hopefully this doesn't cause a rebuild for non-x86_64.
+
+It builds for me on x86_64.

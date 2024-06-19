@@ -1,42 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.python-gitlab: 4.4.0 -> 4.6.0
-Date: Wed, 19 Jun 2024 03:15:57 +0000
-Message-ID: <320924.patch.d894cb8eaac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.python-lzf: 0.2.4 -> 0.2.6
+Date: Wed, 19 Jun 2024 03:15:58 +0000
+Message-ID: <320924.patch.beb513a1e557@nixpkgs.nixlore.dev>
 In-Reply-To: <320924@nixpkgs.nixlore.dev>
 References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/d894cb8eaac264dd50e53178f75c7557634efa6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924/commits/beb513a1e55750d4bd2fd969062732aedac3e28e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-gitlab/python-gitlab/blob/v4.6.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/python-gitlab/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/python-lzf/default.nix     | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-gitlab/default.nix b/pkgs/development/python-modules/python-gitlab/default.nix
-index 2209320f8712..8d7d40c4a734 100644
---- a/pkgs/development/python-modules/python-gitlab/default.nix
-+++ b/pkgs/development/python-modules/python-gitlab/default.nix
-@@ -16,14 +16,15 @@
+diff --git a/pkgs/development/python-modules/python-lzf/default.nix b/pkgs/development/python-modules/python-lzf/default.nix
+index bcf7ea480a42..c2592f956253 100644
+--- a/pkgs/development/python-modules/python-lzf/default.nix
++++ b/pkgs/development/python-modules/python-lzf/default.nix
+@@ -1,19 +1,27 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
++  unittestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-gitlab";
--  version = "4.4.0";
-+  version = "4.6.0";
-   pyproject = true;
+-  version = "0.2.4";
+-  format = "setuptools";
++  version = "0.2.6";
+   pname = "python-lzf";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
+-  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-HRF797QzroJV5ddOcsZgl49Q7oXrYiSMn7Uu9Dw+OBQ=";
-+    pname = "python_gitlab";
-+    inherit version;
-+    hash = "sha256-tWrjY4kDdMrt6FPvVS6SxBVR1gWADeHGS6YbzyXyN7A=";
+-    sha256 = "1l8m6vzwm1m8hn7ldw8j8r2b6r199k8z3q0wnhdyy4p68hahyhni";
++  src = fetchFromGitHub {
++    owner = "teepark";
++    repo = "python-lzf";
++    rev = "refs/tags/release-${version}";
++    hash = "sha256-n5E75kRqe0dDbyFicoyLBAVi/SuoUU7qJka3viipQk8=";
    };
  
-   nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ unittestCheckHook ];
++
+   meta = with lib; {
+     description = "liblzf python bindings";
+     homepage = "https://github.com/teepark/python-lzf";

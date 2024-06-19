@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.hledger-iadd: Remove broken flag
-Date: Wed, 19 Jun 2024 13:13:18 +0000
-Message-ID: <320798.merged.1718802798@nixpkgs.nixlore.dev>
-In-Reply-To: <320798@nixpkgs.nixlore.dev>
-References: <320798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.30.3 -> 2.30.4
+Date: Wed, 19 Jun 2024 13:13:25 +0000
+Message-ID: <320876.r2128252951@nixpkgs.nixlore.dev>
+In-Reply-To: <320876@nixpkgs.nixlore.dev>
+References: <320876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320798
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320876#pullrequestreview-2128252951
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as f7227f35973556a4445f3baef030b91bfaa8c75f.
+Approved.
+
+Built and run `brogue-ce` successfully on `x86_64-darwin`. Let me know if there’s any more testing needed.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

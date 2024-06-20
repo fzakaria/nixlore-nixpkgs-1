@@ -1,55 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jokeks" <jokeks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zsh-zhooks: fix version, refactor
-Date: Thu, 20 Jun 2024 18:56:29 +0000
-Message-ID: <321321.patch.890e4c18fb91@nixpkgs.nixlore.dev>
-In-Reply-To: <321321@nixpkgs.nixlore.dev>
-References: <321321@nixpkgs.nixlore.dev>
+Subject: Remove request: isoimagewriter 1.0.0 because of up to date duplicate kdePackages.isoimagewriter 24.05.1
+Date: Thu, 20 Jun 2024 18:57:26 +0000
+Message-ID: <321323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321321/commits/890e4c18fb9174101efd53e0c666af685bf4ee50
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321323
+X-GitHub-Login: jokeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d80ad7987fcbba1a6bf8f2bc9db5c581954e797)
----
- pkgs/by-name/zs/zsh-zhooks/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+The package `isoimagewriter` seems to be an outdated version of `kdePackages.isoimagewriter`
 
-diff --git a/pkgs/by-name/zs/zsh-zhooks/package.nix b/pkgs/by-name/zs/zsh-zhooks/package.nix
-index 1fea11eb4e6a..f787f4eb4309 100644
---- a/pkgs/by-name/zs/zsh-zhooks/package.nix
-+++ b/pkgs/by-name/zs/zsh-zhooks/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
- }:
--stdenv.mkDerivation {
-+stdenvNoCC.mkDerivation {
-   pname = "zsh-zhooks";
--  version = "0-unstable-10-31-2021";
-+  version = "0-unstable-2021-10-31";
- 
-   src = fetchFromGitHub {
-     owner = "agkozak";
-@@ -17,7 +17,9 @@ stdenv.mkDerivation {
-   dontBuild = true;
- 
-   installPhase = ''
-+    runHook preInstall
-     install -m755 -D zhooks.plugin.zsh --target-directory $out/share/zsh/zhooks
-+    runHook postInstall
-   '';
- 
-   meta = {
-@@ -29,5 +31,6 @@ stdenv.mkDerivation {
-       hook arrays (such as precmd_functions).
-     '';
-     maintainers = [ lib.maintainers.fidgetingbits ];
-+    platforms = lib.platforms.all;
-   };
- }
+https://invent.kde.org/utilities/isoimagewriter/-/tags -> Latest [v24.05.1](https://invent.kde.org/utilities/isoimagewriter/-/tags/v24.05.1) 
+
+- Package name: isoimagewriter
+- Latest released version: v24.05.1
+[https://search.nixos.org/packages?channel=unstable&show=isoimagewriter&from=0&size=50&sort=relevance&type=packages&query=isoimagewriter](https://search.nixos.org/packages?channel=unstable&show=isoimagewriter&from=0&size=50&sort=relevance&type=packages&query=isoimagewriter)
+- Current version on the unstable channel: 1.0.0 
+- Current version on the stable/release channel:1.0.0 
+
+kdePackages.isoimagewriter is up to date
+
+**Notify maintainers**
+@K900 
+
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321323

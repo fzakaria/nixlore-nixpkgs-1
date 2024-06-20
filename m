@@ -1,50 +1,36 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: 1.2.31.1205.g4d59ad7c -> 1.2.37.701.ge66eb7bc
-Date: Thu, 20 Jun 2024 18:50:21 +0000
-Message-ID: <321319.patch.2a50215418eb@nixpkgs.nixlore.dev>
-In-Reply-To: <321319@nixpkgs.nixlore.dev>
-References: <321319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linux/common-config: enable IPsec over TCP
+Date: Thu, 20 Jun 2024 18:54:53 +0000
+Message-ID: <321320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321319/commits/2a50215418eb0564fd62edb02f3852f182e92388
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321320
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/linux.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
-index 88e4e8658a8b..cef748b195cd 100644
---- a/pkgs/applications/audio/spotify/linux.nix
-+++ b/pkgs/applications/audio/spotify/linux.nix
-@@ -14,14 +14,14 @@ let
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.31.1205.g4d59ad7c";
-+  version = "1.2.37.701.ge66eb7bc";
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-   # To get general information:
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "75";
-+  rev = "76";
- 
-   deps = [
-     alsa-lib
-@@ -86,8 +86,9 @@ stdenv.mkDerivation {
-   # spotify ourselves:
-   # https://community.spotify.com/t5/Desktop-Linux/Redistribute-Spotify-on-Linux-Distributions/td-p/1695334
-   src = fetchurl {
-+    name = "spotify-${version}-${rev}.snap";
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
--    hash = "sha512-o4iLcbNqbsxo9YJMy0SXO7Udv4CMhhBcsf53UuqWKFFWY/jKVN+Lb+dB7Jf9+UowpmbrP44w97Oi+dnbfFXYjQ==";
-+    hash = "sha512-k7aw1QM3NCFkm0tXcHgYyeEBagGFpCL6JdWlFruJszPloiCy5vopOsD4PdqyiSEs0rSUP0rLxX2UBs3XuI5cUA==";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook3 makeShellWrapper squashfsTools ];
+Enable support for IPsec over TCP and add a comprehensive test for libreswan 5.0.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested via `libreswan.tests`
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321320
+base-commit: abeb3e408631b70c4f477a827e60856320e65557

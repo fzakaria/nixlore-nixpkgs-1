@@ -1,48 +1,20 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mount -t <TAB> autocomplete is broken. Looks for kernel modules in the wrong place
-Date: Thu, 20 Jun 2024 08:13:54 +0000
-Message-ID: <321194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] powerpipe: 0.3.1 -> 0.4.0
+Date: Thu, 20 Jun 2024 08:15:05 +0000
+Message-ID: <321195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321194
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321195
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-24.05`, triggered by a label in #320803.
 
-`mount` autoccompleter doesn't autocomplete filesystems anymore
-
-### Steps To Reproduce
-```
-[root@utm:~]# mount -t ls: cannot access '/lib/modules/6.6.33/kernel/fs': No such file or directory
-^C
-```
-### Expected behavior
-
-`mount`'s autocompleter looks for `/run/current-system/lib/modules` not `/lib/modules`
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321194
+GitHub: https://github.com/NixOS/nixpkgs/pull/321195
+base-commit: dd457de7e08c6d06789b1f5b88fc9327f4d96309

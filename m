@@ -1,49 +1,42 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] routinator: 0.13.2 -> 0.14.0
-Date: Thu, 20 Jun 2024 19:05:35 +0000
-Message-ID: <321325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] routinator: 0.13.2 -> 0.14.0
+Date: Thu, 20 Jun 2024 19:05:36 +0000
+Message-ID: <321325.patch.1d4535ec011c@nixpkgs.nixlore.dev>
+In-Reply-To: <321325@nixpkgs.nixlore.dev>
+References: <321325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321325/commits/1d4535ec011c7f96fb24cc60880a10652825da9a
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade to [0.14.0](https://github.com/NLnetLabs/routinator/releases/tag/v0.14.0) including these [changes](https://github.com/NLnetLabs/routinator/compare/v0.13.2...v0.14.0).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/routinator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321325
-base-commit: 19cd1c918369d89128bcb6a6da87137bdf42e997
+diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
+index 1276bd273130..16badea16908 100644
+--- a/pkgs/servers/routinator/default.nix
++++ b/pkgs/servers/routinator/default.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "routinator";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-DCejOfL+c04MABweyuvDLImlYKj/SONxBfXD/4OVzH0=";
++    hash = "sha256-SUcAhXIPgYGFkUIgSrUJrxwWQvkkmWG/d12hv8+PQI0=";
+   };
+ 
+-  cargoHash = "sha256-X+pAvudfbxng6kMv0NO00v6mMBXUMaXvZb/L1OgWd38=";
++  cargoHash = "sha256-1JxAbQPCQqDVry3wGIdY4q18rzCXlJ7Dnc8LIvhkW1g=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+ 

@@ -1,22 +1,20 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netbsd.libc: Create from constituent pkgs not hack
-Date: Thu, 20 Jun 2024 19:55:35 +0000
-Message-ID: <321301.rc1648061820@nixpkgs.nixlore.dev>
-In-Reply-To: <321301.patch.e34c3f785631@nixpkgs.nixlore.dev>
-References: <321301@nixpkgs.nixlore.dev> <321301.patch.e34c3f785631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] ollama: remove rocblas override
+Date: Thu, 20 Jun 2024 19:56:27 +0000
+Message-ID: <321335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321301#discussion_r1648061820
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321335
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix
-> @@ -28,6 +29,8 @@ lib.makeOverridable (
->          stdenvNoCC
->        else if attrs.noLibc or false then
->          stdenvNoLibc
-> +      else if attrs.libc-minimal or false then
+Bot-based backport to `release-24.05`, triggered by a label in #320202.
 
-can we name this minimalLibc (preferred) or libcMinimal?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321335
+base-commit: 88e0b3e4a94842d5ddadc0956803ca59ddf91453

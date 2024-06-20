@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpaper: 0.6.0 -> 0.7.0
-Date: Thu, 20 Jun 2024 14:08:31 +0000
-Message-ID: <309255.c2180804110@nixpkgs.nixlore.dev>
-In-Reply-To: <309255@nixpkgs.nixlore.dev>
-References: <309255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lxml: 5.1.0 -> 5.2.1
+Date: Thu, 20 Jun 2024 14:15:55 +0000
+Message-ID: <309077.closed.1718892955@nixpkgs.nixlore.dev>
+In-Reply-To: <309077@nixpkgs.nixlore.dev>
+References: <309077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309255#issuecomment-2180804110
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309077
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor yeah, completely forgot about it.
+Closed without merging.

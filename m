@@ -1,49 +1,185 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gabutdm: 2.1.6 -> 2.2.8
-Date: Thu, 20 Jun 2024 09:57:51 +0000
-Message-ID: <321222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gabutdm: move to pkgs/by-name
+Date: Thu, 20 Jun 2024 09:57:52 +0000
+Message-ID: <321222.patch.b4df3a109fa0@nixpkgs.nixlore.dev>
+In-Reply-To: <321222@nixpkgs.nixlore.dev>
+References: <321222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321222/commits/b4df3a109fa008afde40a7092d69bf8ce2fd1277
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/380d143a-87c7-41af-9496-e88b12b1ebe3)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/gabutdm/default.nix            | 69 -------------------
+ pkgs/by-name/ga/gabutdm/package.nix           | 69 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 69 insertions(+), 71 deletions(-)
+ delete mode 100644 pkgs/applications/networking/gabutdm/default.nix
+ create mode 100644 pkgs/by-name/ga/gabutdm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321222
-base-commit: d01280a978c7403f23e2bc650aa43804420b4b52
+diff --git a/pkgs/applications/networking/gabutdm/default.nix b/pkgs/applications/networking/gabutdm/default.nix
+deleted file mode 100644
+index cb587ea7f093..000000000000
+--- a/pkgs/applications/networking/gabutdm/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, meson
+-, pkg-config
+-, ninja
+-, vala
+-, wrapGAppsHook4
+-, desktop-file-utils
+-, sqlite
+-, libcanberra
+-, libsoup_3
+-, libgee
+-, json-glib
+-, qrencode
+-, curl
+-, aria2
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gabutdm";
+-  version = "2.1.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "gabutakut";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-ai5LsoK21XwXqL4LRuKsOR1/JV6LnP+1ZJ9fMHpj178=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    pkg-config
+-    ninja
+-    vala
+-    wrapGAppsHook4
+-    desktop-file-utils
+-  ];
+-
+-  buildInputs = [
+-    sqlite
+-    libcanberra
+-    libsoup_3
+-    libgee
+-    json-glib
+-    qrencode
+-    curl
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace meson/post_install.py \
+-      --replace gtk-update-icon-cache gtk4-update-icon-cache
+-  '';
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix PATH : ${lib.makeBinPath [ aria2 ]}
+-    )
+-  '';
+-
+-  meta = with lib; {
+-    description = "Simple and fast download manager";
+-    homepage = "https://github.com/gabutakut/gabutdm";
+-    license = licenses.lgpl21Plus;
+-    mainProgram = "com.github.gabutakut.gabutdm";
+-    maintainers = with maintainers; [ aleksana ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/by-name/ga/gabutdm/package.nix b/pkgs/by-name/ga/gabutdm/package.nix
+new file mode 100644
+index 000000000000..cb587ea7f093
+--- /dev/null
++++ b/pkgs/by-name/ga/gabutdm/package.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, pkg-config
++, ninja
++, vala
++, wrapGAppsHook4
++, desktop-file-utils
++, sqlite
++, libcanberra
++, libsoup_3
++, libgee
++, json-glib
++, qrencode
++, curl
++, aria2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gabutdm";
++  version = "2.1.6";
++
++  src = fetchFromGitHub {
++    owner = "gabutakut";
++    repo = pname;
++    rev = version;
++    hash = "sha256-ai5LsoK21XwXqL4LRuKsOR1/JV6LnP+1ZJ9fMHpj178=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++    vala
++    wrapGAppsHook4
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    sqlite
++    libcanberra
++    libsoup_3
++    libgee
++    json-glib
++    qrencode
++    curl
++  ];
++
++  postPatch = ''
++    substituteInPlace meson/post_install.py \
++      --replace gtk-update-icon-cache gtk4-update-icon-cache
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : ${lib.makeBinPath [ aria2 ]}
++    )
++  '';
++
++  meta = with lib; {
++    description = "Simple and fast download manager";
++    homepage = "https://github.com/gabutakut/gabutdm";
++    license = licenses.lgpl21Plus;
++    mainProgram = "com.github.gabutakut.gabutdm";
++    maintainers = with maintainers; [ aleksana ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e6d8abd8253..ac65543a5261 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1753,8 +1753,6 @@ with pkgs;
+ 
+   copier = callPackage ../tools/misc/copier { };
+ 
+-  gabutdm = callPackage ../applications/networking/gabutdm { };
+-
+   gamemode = callPackage ../tools/games/gamemode {
+     libgamemode32 = pkgsi686Linux.gamemode.lib;
+   };

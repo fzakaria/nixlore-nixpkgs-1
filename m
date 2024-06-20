@@ -1,43 +1,49 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satty: 0.12.1 -> 0.13.0
-Date: Thu, 20 Jun 2024 10:59:45 +0000
-Message-ID: <321231.patch.db431d82cde8@nixpkgs.nixlore.dev>
-In-Reply-To: <321231@nixpkgs.nixlore.dev>
-References: <321231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/oci-image: expose diskSize as a configurable option
+Date: Thu, 20 Jun 2024 11:04:43 +0000
+Message-ID: <321232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321231/commits/db431d82cde8fc9686f5571093969a6738d00d8f
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321232
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gabm/Satty/compare/v0.12.1...v0.13.0
----
- pkgs/by-name/sa/satty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+diskSize defaults to the previous hard-coded 8192: no change for existing users.
 
-diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
-index db708a46ed01..2dfb009c5cd2 100644
---- a/pkgs/by-name/sa/satty/package.nix
-+++ b/pkgs/by-name/sa/satty/package.nix
-@@ -16,16 +16,16 @@
- rustPlatform.buildRustPackage rec {
- 
-   pname = "satty";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "gabm";
-     repo = "Satty";
-     rev = "v${version}";
--    hash = "sha256-4upjVP7DEWD76wycmCQxl86nsJYI0+V7dSThRFJu9Ds=";
-+    hash = "sha256-sEAAK8WeDQrRY6IEaiQwsDdKXetjuMCjhElbM6S8vsA=";
-   };
- 
--  cargoHash = "sha256-z2hRSGAwCI6DiXP87OzyyhJYjdB/7hSxYlUsKij1WQk=";
-+  cargoHash = "sha256-no5M/Zxu5YQjI2HdxC/fU5YIq8L6iuSAvUQ4dHkA2r4=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Users can set diskSize when building images which require larger disk space; thus avoiding the error:
+
+    ERROR: cptofs failed. diskSize might be too small for closure.
+
+## Description of changes
+
+- add `diskSize` to `nixos/modules/virtualisation/oci-options.nix`
+- reference `diskSize` in `nixos/modules/virtualisation/oci-image.nix`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [N/A] x86_64-darwin
+  - [N/A] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [N/A] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [N/A] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [N/A] (Package updates) Added a release notes entry if the change is major or breaking
+  - [N/A] (Module updates) Added a release notes entry if the change is significant
+  - [N/A] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321232
+base-commit: ed0af8c19f55bede71dc9c2002185cf228339901

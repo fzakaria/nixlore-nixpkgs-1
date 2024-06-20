@@ -1,17 +1,19 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.119 -> 3.3.120
-Date: Thu, 20 Jun 2024 08:22:11 +0000
-Message-ID: <320912.r2129767967@nixpkgs.nixlore.dev>
-In-Reply-To: <320912@nixpkgs.nixlore.dev>
-References: <320912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.llama-index-embeddings-huggingface: 0.2.1 -> 0.2.2
+Date: Thu, 20 Jun 2024 08:22:32 +0000
+Message-ID: <321008.r2129768776@nixpkgs.nixlore.dev>
+In-Reply-To: <321008@nixpkgs.nixlore.dev>
+References: <321008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320912#pullrequestreview-2129767967
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321008#pullrequestreview-2129768776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jiegec <jiegec@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

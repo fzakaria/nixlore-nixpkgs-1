@@ -1,17 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "lpchaim" <lpchaim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_19.coqhammer: init
-Date: Thu, 20 Jun 2024 10:08:10 +0000
-Message-ID: <320697.c2180305698@nixpkgs.nixlore.dev>
-In-Reply-To: <320697@nixpkgs.nixlore.dev>
-References: <320697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartcat: init at 1.3.0
+Date: Thu, 20 Jun 2024 10:10:07 +0000
+Message-ID: <320821.c2180309386@nixpkgs.nixlore.dev>
+In-Reply-To: <320821@nixpkgs.nixlore.dev>
+References: <320821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320697#issuecomment-2180305698
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320821#issuecomment-2180309386
+X-GitHub-Login: lpchaim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this build? IIRC, the upstream build-system is broken and the package should be split into tactics & plugin.
-
-The answer, which you knew, is it does not build.
+Sweet, this turned out quite a messy first contribution so thanks for your patience!

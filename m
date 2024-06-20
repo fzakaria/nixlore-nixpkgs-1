@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] llvmPackages_18: 18.1.7 -> 18.1.8
-Date: Thu, 20 Jun 2024 15:39:35 +0000
-Message-ID: <321279.merged.1718897975@nixpkgs.nixlore.dev>
-In-Reply-To: <321279@nixpkgs.nixlore.dev>
-References: <321279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add RossComputerGuy for Flutter, ExpidusOS, LLVM, SELinux, Zip, and GNU Tar
+Date: Thu, 20 Jun 2024 15:40:48 +0000
+Message-ID: <321276.merged.1718898048@nixpkgs.nixlore.dev>
+In-Reply-To: <321276@nixpkgs.nixlore.dev>
+References: <321276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321279
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321276
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 81e1552bb86603431c42e013a46f27f057e38831.
+Merged into master as 8b3be30c9e173990605ca5ef9611c63d4c045a1e.

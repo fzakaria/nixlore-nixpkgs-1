@@ -1,22 +1,15 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: link native-messaging-hosts to correct location
-Date: Thu, 20 Jun 2024 12:32:26 +0000
-Message-ID: <303562.rc1647501103@nixpkgs.nixlore.dev>
-In-Reply-To: <303562.rc1645676936@nixpkgs.nixlore.dev>
-References: <303562@nixpkgs.nixlore.dev> <303562.rc1645676936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils 2.41 -> 2.42
+Date: Thu, 20 Jun 2024 18:03:44 +0000
+Message-ID: <304035.c2181249649@nixpkgs.nixlore.dev>
+In-Reply-To: <304035@nixpkgs.nixlore.dev>
+References: <304035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#discussion_r1647501103
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304035#issuecomment-2181249649
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -52,6 +52,7 @@ let
->      , extraPoliciesFiles ? []
->      , libName ? browser.libName or "firefox" # Important for tor package or the like
->      , nixExtensions ? null
-> +    , hasMozSystemDirPatch ? pname != "firefox-bin"
-
-That might also trigger for `thunderbird-bin`. How about matching `firefox.*-bin` regex? Should also avoid issues if in the future e.g. a `librewolf-bin` gets added.
+Alright, the aarch64-linux build was successful, I've pushed it to cachix and pinned it: https://app.cachix.org/api/v1/cache/binutils/serve/bhgrm272wfmgdgfjf7i81njb3n6lwwy8/iso/nixos-gnome-24.11pre56789.gfedcba-aarch64-linux.iso

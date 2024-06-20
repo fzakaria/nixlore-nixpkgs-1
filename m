@@ -1,16 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 126.0.6478.61-1 -> 126.0.6478.114-1
+Subject: [PATCH 1/1] ungoogled-chromium: 126.0.6478.61-1 -> 126.0.6478.114-1
 Date: Thu, 20 Jun 2024 16:36:36 +0000
-Message-ID: <321262.c2181110379@nixpkgs.nixlore.dev>
-In-Reply-To: <321262@nixpkgs.nixlore.dev>
-References: <321262@nixpkgs.nixlore.dev>
+Message-ID: <321295.patch.ca85ef785d10@nixpkgs.nixlore.dev>
+In-Reply-To: <321295@nixpkgs.nixlore.dev>
+References: <321295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321262#issuecomment-2181110379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321295/commits/ca85ef785d101f1e4648dc2a92f020f70ef0230a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #321295
+https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_18.html
+
+This update includes 6 security fixes.
+
+CVEs:
+CVE-2024-6100 CVE-2024-6101 CVE-2024-6102 CVE-2024-6103
+
+(cherry picked from commit 2f503b5ac20daf304d1d20adcd624078ce0ee4de)
+---
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 746cc6d6068b..97f9337d5667 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -27,11 +27,11 @@
+         version = "2024-05-13";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-vQrUQMmNSw+b9nPzP1RmkncQHasmZvnxNHjfiPoMUXo=";
+-        rev = "126.0.6478.61-1";
++        hash = "sha256-lj/XYWkEo7M1i3D5e1MVXTXh02U55lNoo+sxKpu8FNc=";
++        rev = "126.0.6478.114-1";
+       };
+     };
+-    hash = "sha256-cB2jrasrtaFWM8tpG9leuC+jUAvoU8g5977cn4r7rbw=";
+-    version = "126.0.6478.61";
++    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
++    version = "126.0.6478.114";
+   };
+ }

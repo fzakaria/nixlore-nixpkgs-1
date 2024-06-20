@@ -1,17 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.copilot-node-server: init at 1.30.0
-Date: Wed, 19 Jun 2024 23:04:15 +0000
-Message-ID: <309722.c2179549538@nixpkgs.nixlore.dev>
-In-Reply-To: <309722@nixpkgs.nixlore.dev>
-References: <309722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
+Date: Thu, 20 Jun 2024 08:06:58 +0000
+Message-ID: <309595.c2180069396@nixpkgs.nixlore.dev>
+In-Reply-To: <309595@nixpkgs.nixlore.dev>
+References: <309595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309722#issuecomment-2179549538
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2180069396
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could this be done using [buildNpmPackage](https://nixos.org/manual/nixpkgs/stable/#javascript-buildNpmPackage)?
+> Now that GDAL 3.9.0 is merged, should we move forward with merging this PR?
 
-Is that recommended? I thought the way I did was the standard way (https://nixos.org/manual/nixpkgs/stable/#javascript-adding-or-updating-packages).
+Yes !

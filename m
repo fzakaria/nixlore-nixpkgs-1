@@ -1,50 +1,53 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mealie: 1.7.0 -> 1.9.0
-Date: Thu, 20 Jun 2024 00:50:40 +0000
-Message-ID: <321140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mealie: 1.7.0 -> 1.9.0
+Date: Thu, 20 Jun 2024 00:50:41 +0000
+Message-ID: <321140.patch.d94a39f87de4@nixpkgs.nixlore.dev>
+In-Reply-To: <321140@nixpkgs.nixlore.dev>
+References: <321140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321140/commits/d94a39f87de439090cdc23663d082396d3ce468d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Upstream changelogs: https://github.com/mealie-recipes/mealie/releases/tag/v1.8.0 and https://github.com/mealie-recipes/mealie/releases/tag/v1.9.0 , no breaking changes in either release.
-Also fix a small issue with the module not casting the port number to a string, which caused an evaluation error when running the tests.
-Closes #320825
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also fix a small issue with the module not casting the port number
+to a string
 ---
+ nixos/modules/services/web-apps/mealie.nix | 2 +-
+ pkgs/by-name/me/mealie/package.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321140
-base-commit: babf045aae3a4e77c39e68969bc9a957a0da69bb
+diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+index 0d41cffd3d9d..2484b2489c0d 100644
+--- a/nixos/modules/services/web-apps/mealie.nix
++++ b/nixos/modules/services/web-apps/mealie.nix
+@@ -59,7 +59,7 @@ in
+         PRODUCTION = "true";
+         ALEMBIC_CONFIG_FILE="${pkg}/config/alembic.ini";
+         API_PORT = toString cfg.port;
+-        BASE_URL = "http://localhost:${cfg.port}";
++        BASE_URL = "http://localhost:${toString cfg.port}";
+         DATA_DIR = "/var/lib/mealie";
+         CRF_MODEL_PATH = "/var/lib/mealie/model.crfmodel";
+       } // (builtins.mapAttrs (_: val: toString val) cfg.settings);
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index 040cf175bb6f..6646a8ec0980 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -9,12 +9,12 @@
+ }:
+ 
+ let
+-  version = "1.7.0";
++  version = "1.9.0";
+   src = fetchFromGitHub {
+     owner = "mealie-recipes";
+     repo = "mealie";
+     rev = "v${version}";
+-    hash = "sha256-z7kLBDzvzPWY7XmpROMpw3LcDpsl+hA+w1SdhrD/yNU=";
++    hash = "sha256-gg7ClclBS9j9n4/3HLxbX8HXTz9Zw5+BYG2MEYRsRBU=";
+   };
+ 
+   frontend = callPackage (import ./mealie-frontend.nix src version) { };

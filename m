@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
-Date: Thu, 20 Jun 2024 17:58:41 +0000
-Message-ID: <313982.c2181241187@nixpkgs.nixlore.dev>
-In-Reply-To: <313982@nixpkgs.nixlore.dev>
-References: <313982@nixpkgs.nixlore.dev>
+Subject: Re: cmake-language-server hangs during nix-review runs
+Date: Thu, 20 Jun 2024 18:06:26 +0000
+Message-ID: <313911.c2181253890@nixpkgs.nixlore.dev>
+In-Reply-To: <313911@nixpkgs.nixlore.dev>
+References: <313911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2181241187
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313911#issuecomment-2181253890
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asked about backporting the nodejs-side fix: https://github.com/nodejs/node/pull/53373#issuecomment-2181240666
+Mine stuck on 43% during `home-manager switch`. Cancelling the current process and retrying solved the issue.

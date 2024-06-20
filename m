@@ -1,35 +1,22 @@
-From: "Honnip" <me@honnip.page>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rquickshare: 0.7.1 -> 0.8.2
-Date: Thu, 20 Jun 2024 03:17:10 +0000
-Message-ID: <321148.patch.32725fa67464@nixpkgs.nixlore.dev>
-In-Reply-To: <321148@nixpkgs.nixlore.dev>
-References: <321148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: add updateScript
+Date: Thu, 20 Jun 2024 03:18:35 +0000
+Message-ID: <321100.rc1646874398@nixpkgs.nixlore.dev>
+In-Reply-To: <321100.patch.2a501003c7cc@nixpkgs.nixlore.dev>
+References: <321100@nixpkgs.nixlore.dev> <321100.patch.2a501003c7cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321148/commits/32725fa67464d0d740c88d8a47ed61e43b8d071a
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321100#discussion_r1646874398
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rquickshare/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+> @@ -33,14 +36,23 @@ let
+>    };
+>  in
+>  
+> -phpPackage.buildComposerProject (finalAttrs: {
 
-diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-index 89effd8427b0..6f47876dc2e4 100644
---- a/pkgs/by-name/rq/rquickshare/package.nix
-+++ b/pkgs/by-name/rq/rquickshare/package.nix
-@@ -5,10 +5,10 @@
- }:
- let
-   pname = "rquickshare";
--  version = "0.7.1";
-+  version = "0.8.2";
-   src = fetchurl {
-     url = "https://github.com/Martichou/rquickshare/releases/download/v${version}/r-quick-share_${version}_amd64.AppImage";
--    hash = "sha256-716d7T4nbs/dDS4KVGTADCpLO31U8iq6hDVD+c7Ks1I=";
-+    hash = "sha256-0r8G3f46nHfTeReai4mWCykyx65AoaoGc0L7nrGEhTQ=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+Given that the docs use `finalAttrs` let's keep it that way. I know that when I'm trying to copy nix expressions myself being able to match `finalAttrs` with what's given in the docs is easier than understanding what `_` does.

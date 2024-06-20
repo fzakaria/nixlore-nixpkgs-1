@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add darwin support
-Date: Thu, 20 Jun 2024 17:57:23 +0000
-Message-ID: <313973.c2181239136@nixpkgs.nixlore.dev>
-In-Reply-To: <313973@nixpkgs.nixlore.dev>
-References: <313973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
+Date: Thu, 20 Jun 2024 17:58:41 +0000
+Message-ID: <313982.c2181241187@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313973#issuecomment-2181239136
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2181241187
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DontEatOreo could you check this if this builds and runs properly on darwin?
+Asked about backporting the nodejs-side fix: https://github.com/nodejs/node/pull/53373#issuecomment-2181240666

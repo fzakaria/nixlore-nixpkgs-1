@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-swift: 0.6.1 -> 0.7.1
-Date: Thu, 20 Jun 2024 15:06:16 +0000
-Message-ID: <321273.patch.c75640cd5eb4@nixpkgs.nixlore.dev>
-In-Reply-To: <321273@nixpkgs.nixlore.dev>
-References: <321273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-image: expose diskSize as a configurable option
+Date: Thu, 20 Jun 2024 15:06:38 +0000
+Message-ID: <321232.rc1647738512@nixpkgs.nixlore.dev>
+In-Reply-To: <321232.patch.80712f254c21@nixpkgs.nixlore.dev>
+References: <321232@nixpkgs.nixlore.dev> <321232.patch.80712f254c21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321273/commits/c75640cd5eb4629a4402882d15b6a2cd7514491f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321232#discussion_r1647738512
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-swift/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/virtualisation/oci-options.nix b/nixos/modules/virtualisation/oci-options.nix
+> @@ -9,6 +9,12 @@
+>            Whether the OCI instance is using EFI.
+>          '';
+>        };
+> +      diskSize = lib.mkOption {
+> +        type = lib.types.int;
+> +        default = 8192;
+> +        description = "Size of the disk image created in MB.";
+> +        example = "diskSize = 12288; # 12GiB";
 
-diff --git a/pkgs/by-name/ca/cargo-swift/package.nix b/pkgs/by-name/ca/cargo-swift/package.nix
-index 1cdfb0f46466..18b2cecbd5cc 100644
---- a/pkgs/by-name/ca/cargo-swift/package.nix
-+++ b/pkgs/by-name/ca/cargo-swift/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-swift";
--  version = "0.6.1";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "antoniusnaumann";
-     repo = "cargo-swift";
-     rev = "v${version}";
--    hash = "sha256-hTlgIPXXdhxFtK/acXITwitIg1DGgF4cCVaAxogWPrk=";
-+    hash = "sha256-2jKu1Hl+2HnlZWu+mLmrhrhzH1Q/S9ej+SJyjeMr4CI=";
-   };
- 
--  cargoHash = "sha256-6F4CX9uiCfPbgFRZ0hC/s5xT42S2V5ZgGQ+O2bHb9vg=";
-+  cargoHash = "sha256-PQkV2Gz1whIM772bGAEC0TQO9w4DaWSrtCejgVCFTpA=";
- 
-   meta = with lib; {
-     description = "Cargo plugin to easily build Swift packages from Rust code";
+```suggestion
+        example = "diskSize = 12 * 1024; # 12GiB";
+```
+Easier on humans. They're bad at division. Humans can patch though.

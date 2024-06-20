@@ -1,27 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "raininthemist" <raininthemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotter: 0.13.1 -> 0.13.2
-Date: Thu, 20 Jun 2024 12:57:58 +0000
-Message-ID: <321074.rc1647535433@nixpkgs.nixlore.dev>
-In-Reply-To: <321074.rc1646944051@nixpkgs.nixlore.dev>
-References: <321074@nixpkgs.nixlore.dev> <321074.rc1646944051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: remove with-app-basename flag that exposes LibreWolf in the user agent string when resistFingerprinting is disabled
+Date: Thu, 20 Jun 2024 12:59:42 +0000
+Message-ID: <321083.c2180619746@nixpkgs.nixlore.dev>
+In-Reply-To: <321083@nixpkgs.nixlore.dev>
+References: <321083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321074#discussion_r1647535433
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321083#issuecomment-2180619746
+X-GitHub-Login: raininthemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dotter/default.nix b/pkgs/tools/misc/dotter/default.nix
-> @@ -9,16 +9,16 @@
-> [...]
-> -    hash = "sha256-Xmdg5ITKWhL5AxTS7z4f9ecigQpBqna+kZclA+mDJhA=";
-> +    hash = "sha256-IV3wvmRiRtzu5UhIlL1BnL8hy+fQHQA9Mfiy6dIsjdw=";
->    };
->  
-> -  cargoHash = "sha256-W8khm9E5f/PROVJDAUr57nAiTEXV4a0fepzV00HoT8c=";
-> +  cargoHash = "sha256-jNHq1cH3I29b6LIoO2ApLDTYzFGGSua1lACvYCBpbQQ=";
->  
->    buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
-
-Implemented requested changes and added you as a co-author of the commit
+thanks for the feedback, will try to read more into the docs next time

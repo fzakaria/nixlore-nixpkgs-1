@@ -1,20 +1,19 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.14.0 -> 0.14.1
-Date: Thu, 20 Jun 2024 13:58:56 +0000
-Message-ID: <321238.c2180780648@nixpkgs.nixlore.dev>
-In-Reply-To: <321238@nixpkgs.nixlore.dev>
-References: <321238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 126.0.1-1 -> 127.0-1
+Date: Thu, 20 Jun 2024 14:00:40 +0000
+Message-ID: <321228.r2130529818@nixpkgs.nixlore.dev>
+In-Reply-To: <321228@nixpkgs.nixlore.dev>
+References: <321228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321238#issuecomment-2180780648
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321228#pullrequestreview-2130529818
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM per ofborg
 
-- buildkit
-- nerdctl
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

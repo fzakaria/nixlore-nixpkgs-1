@@ -1,45 +1,25 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/davfs2: Add deprecation notice
-Date: Thu, 20 Jun 2024 12:00:08 +0000
-Message-ID: <321242.patch.2eb7209481b0@nixpkgs.nixlore.dev>
-In-Reply-To: <321242@nixpkgs.nixlore.dev>
-References: <321242@nixpkgs.nixlore.dev>
+Subject: Package request: umami
+Date: Thu, 20 Jun 2024 12:07:25 +0000
+Message-ID: <321243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321242/commits/2eb7209481b08fe200f32d89ba3977fa03e14dd1
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321243
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/davfs2.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/nixos/modules/services/network-filesystems/davfs2.nix b/nixos/modules/services/network-filesystems/davfs2.nix
-index 9a7d0daa6421..49a363476c97 100644
---- a/nixos/modules/services/network-filesystems/davfs2.nix
-+++ b/nixos/modules/services/network-filesystems/davfs2.nix
-@@ -4,7 +4,7 @@ let
-   inherit (lib.attrsets) optionalAttrs;
-   inherit (lib.generators) toINIWithGlobalSection;
-   inherit (lib.lists) optional;
--  inherit (lib.modules) mkIf;
-+  inherit (lib.modules) mkIf mkRemovedOptionModule;
-   inherit (lib.options) literalExpression mkEnableOption mkOption;
-   inherit (lib.strings) escape;
-   inherit (lib.types) attrsOf bool int lines oneOf str submodule;
-@@ -27,6 +27,13 @@ let
- in
- {
- 
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "davfs2" "extraConfig" ] ''
-+      The option extraConfig got removed, please migrate to
-+      services.davfs2.settings instead.
-+    '')
-+  ];
-+
-   options.services.davfs2 = {
-     enable = mkEnableOption "davfs2";
- 
+Website analytics built for speed and efficiency. Umami website analytics provides the data you need to make decisions in real-time. No Cookie Banners required by anonymizing data.
+
+**Metadata**
+
+* homepage URL: https://umami.is/
+* source URL: https://github.com/umami-software/umami
+* license: MIT
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321243

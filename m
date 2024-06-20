@@ -1,41 +1,20 @@
-From: "emilylange" <git@emilylange.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chromium: 126.0.6478.114 -> 126.0.6478.126
-Date: Thu, 20 Jun 2024 00:25:21 +0000
-Message-ID: <321137.patch.01b68e40ee15@nixpkgs.nixlore.dev>
-In-Reply-To: <321137@nixpkgs.nixlore.dev>
-References: <321137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] chromedriver: 126.0.6478.61 -> 126.0.6478.126, chromium: 126.0.6478.61 -> 126.0.6478.126
+Date: Thu, 20 Jun 2024 00:25:30 +0000
+Message-ID: <321138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321137/commits/01b68e40ee154f7740105333cfd267fa04a9650f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321138
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_24.html
+Bot-based backport to `release-24.05`, triggered by a label in #321053.
 
-This update includes 5 security fixes.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-CVEs:
-CVE-2024-6290 CVE-2024-6291 CVE-2024-6292 CVE-2024-6293
-
-(cherry picked from commit 010fac78763b8b92bad3e298767b24421f694e0c)
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index b70da3324924..c426337836f5 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-05-13";
-       };
-     };
--    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
--    version = "126.0.6478.114";
-+    hash = "sha256-Z0QeUG4ykNqdlxXYgLteJQ0jS8apC5kwW5hwlUnhod0=";
-+    version = "126.0.6478.126";
-   };
-   ungoogled-chromium = {
-     deps = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/321138
+base-commit: dd457de7e08c6d06789b1f5b88fc9327f4d96309

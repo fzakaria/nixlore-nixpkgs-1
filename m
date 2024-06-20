@@ -1,49 +1,85 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
-Date: Thu, 20 Jun 2024 22:41:44 +0000
-Message-ID: <321359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libkrunfw: 4.0.0 -> 4.0.0-unstable-2024-06-10, build on aarch64
+Date: Thu, 20 Jun 2024 22:41:45 +0000
+Message-ID: <321359.patch.3f6aa2017aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <321359@nixpkgs.nixlore.dev>
+References: <321359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359/commits/3f6aa2017aa8a61a173b343dc4a551182488e1f9
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates `libkrun` and `libkrunfw`, adds `krun`. Good way to test is `NIXOS_CURRENT_SYSTEM=$(readlink -e /run/current-system/) ./result/bin/krun bash`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libkrunfw/default.nix           | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321359
-base-commit: f9d6696ca6090498f2dcb04ae4116ab4e3300a60
+diff --git a/pkgs/development/libraries/libkrunfw/default.nix b/pkgs/development/libraries/libkrunfw/default.nix
+index 0485c82ffb41..21b8918d75ec 100644
+--- a/pkgs/development/libraries/libkrunfw/default.nix
++++ b/pkgs/development/libraries/libkrunfw/default.nix
+@@ -5,25 +5,27 @@
+ , flex
+ , bison
+ , bc
++, cpio
++, perl
+ , elfutils
+ , python3
+ , sevVariant ? false
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libkrunfw";
+-  version = "4.0.0";
++  version = "4.0.0-unstable-2024-06-10";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "libkrunfw";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-9oVl4mlJE7QHeehG86pbh7KdShZNUGwlnO75k/F/PQ0=";
++    rev = "12236fa4caa42423ff3081b6179aa0a5f37c67c9";
++    hash = "sha256-Vcbg2zBVMQsiAQF/cEEIRMqppMBVGnqUBlDquGzRBsc=";
+   };
+ 
+   kernelSrc = fetchurl {
+-    url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.4.7.tar.xz";
+-    hash = "sha256-3hQ8th3Kp1bAX1b/NRRDFtgQYVgZUYoz40dU8GTEp9g=";
++    url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.32.tar.xz";
++    hash = "sha256-qqgk6vB/YZEdIrdf8JCkA8PdC9c+I5M+C7qLWXFDbOE=";
+   };
+ 
+   postPatch = ''
+@@ -35,6 +37,8 @@ stdenv.mkDerivation rec {
+     flex
+     bison
+     bc
++    cpio
++    perl
+     python3
+     python3.pkgs.pyelftools
+   ];
+@@ -49,13 +53,16 @@ stdenv.mkDerivation rec {
+     "SEV=1"
+   ];
+ 
++  # Fixes https://github.com/containers/libkrunfw/issues/55
++  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.targetPlatform.isAarch64 "-march=armv8-a+crypto";
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "Dynamic library bundling the guest payload consumed by libkrun";
+     homepage = "https://github.com/containers/libkrunfw";
+     license = with licenses; [ lgpl2Only lgpl21Only ];
+-    maintainers = with maintainers; [ nickcao ];
+-    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ nickcao RossComputerGuy ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+   };
+-}
++})

@@ -1,15 +1,15 @@
-From: "0david0mp" <0david0mp@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmenu: allow config file argument
-Date: Thu, 20 Jun 2024 14:41:20 +0000
-Message-ID: <321234.c2180883316@nixpkgs.nixlore.dev>
-In-Reply-To: <321234@nixpkgs.nixlore.dev>
-References: <321234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.2.1 -> 3.2.2
+Date: Thu, 20 Jun 2024 14:42:28 +0000
+Message-ID: <321108.merged.1718894548@nixpkgs.nixlore.dev>
+In-Reply-To: <321108@nixpkgs.nixlore.dev>
+References: <321108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321234#issuecomment-2180883316
-X-GitHub-Login: 0david0mp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321108
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should i just move the `dmenu` directory or is there something else to be done? i wil format  it :)
+Merged into master as fd469c24af2e16aad2c2b4fc90fc8c74af36e773.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates, python 3.12 as default - 2024-06-19
-Date: Thu, 20 Jun 2024 21:08:10 +0000
-Message-ID: <320924.c2181565228@nixpkgs.nixlore.dev>
-In-Reply-To: <320924@nixpkgs.nixlore.dev>
-References: <320924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mathutils: init at 3.3.0
+Date: Thu, 20 Jun 2024 21:26:08 +0000
+Message-ID: <320946.c2181589368@nixpkgs.nixlore.dev>
+In-Reply-To: <320946@nixpkgs.nixlore.dev>
+References: <320946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924#issuecomment-2181565228
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320946#issuecomment-2181589368
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/262.html
+@kirillrdy done! Thanks for educating me :-)

@@ -1,32 +1,32 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib.removeAttrs: Export from lib.attrsets.removeAttrs
-Date: Thu, 20 Jun 2024 17:57:33 +0000
-Message-ID: <321309.patch.30fdfef44c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib.match: Export from lib.strings.match
+Date: Thu, 20 Jun 2024 17:57:34 +0000
+Message-ID: <321309.patch.de136430c7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <321309@nixpkgs.nixlore.dev>
 References: <321309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321309/commits/30fdfef44c75d5214c97d16de405bc3c4118fffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321309/commits/de136430c7e1fe743386b45b3add9f95d9457855
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 18382c2ec80a7eb656732dc2e1345ae76c2746b3)
+(cherry picked from commit 6c6244c37f6cdcb71305ae4871ccba3621c69a05)
 ---
  lib/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index eb4890b94229..66f8c7da38dc 100644
+index 66f8c7da38dc..5eaaba8867c2 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -87,7 +87,7 @@ let
-       recursiveUpdate matchAttrs mergeAttrsList overrideExisting showAttrPath getOutput
-       getBin getLib getDev getMan chooseDevOutputs zipWithNames zip
-       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
--      mapCartesianProduct updateManyAttrsByPath intersectAttrs;
-+      mapCartesianProduct updateManyAttrsByPath intersectAttrs removeAttrs;
-     inherit (self.lists) singleton forEach map foldr fold foldl foldl' imap0 imap1
-       ifilter0 concatMap flatten remove findSingle findFirst any all count
-       optional optionals toList range replicate partition zipListsWith zipLists
+@@ -105,7 +105,7 @@ let
+       escapeRegex escapeURL escapeXML replaceChars lowerChars
+       upperChars toLower toUpper addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast
+-      getName getVersion
++      getName getVersion match
+       cmakeOptionType cmakeBool cmakeFeature
+       mesonOption mesonBool mesonEnable
+       nameFromURL enableFeature enableFeatureAs withFeature

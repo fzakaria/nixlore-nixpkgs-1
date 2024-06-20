@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] httping: 2.9 -> 3.6
-Date: Thu, 20 Jun 2024 12:59:36 +0000
-Message-ID: <300106.merged.1718888376@nixpkgs.nixlore.dev>
-In-Reply-To: <300106@nixpkgs.nixlore.dev>
-References: <300106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/binfmt: Add support for using statically-linked QEMU (continuation of #160802)
+Date: Thu, 20 Jun 2024 14:17:37 +0000
+Message-ID: <300070.r2130582790@nixpkgs.nixlore.dev>
+In-Reply-To: <300070@nixpkgs.nixlore.dev>
+References: <300070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300106
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300070#pullrequestreview-2130582790
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba66cae43ec4af7c4a6387772daf7851eb56f9fa.
+With comments resolved, I approve. I need this

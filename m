@@ -1,37 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_iterm2:_3.4.23_=E2=86=92_3.5.2?=
-Date: Thu, 20 Jun 2024 20:51:39 +0000
-Message-ID: <321341.patch.ed68596c5801@nixpkgs.nixlore.dev>
-In-Reply-To: <321341@nixpkgs.nixlore.dev>
-References: <321341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 6.7.4 -> 6.8.1
+Date: Thu, 20 Jun 2024 20:52:28 +0000
+Message-ID: <321342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321341/commits/ed68596c5801483c56b075ebbac25ec4da70e7e2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321342
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc6c8bd02a14be99602ae3b7e0a7d86f7c521320)
----
- pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Replaces #321287
 
-diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-index e81648d23144..55040abba021 100644
---- a/pkgs/applications/terminal-emulators/iterm2/default.nix
-+++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.4.23";
-+  version = "3.5.2";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
--    hash = "sha256-hQV/jGT/3JOvHBICyCeNnuSYMeeF7lfErN55f+Frg2w=";
-+    hash = "sha256-WiRRxklI3A/3MtJY63jAkUVe8qa5jfRACzUESfwAmmw=";
-   };
- 
-   dontFixup = true;
+The difference from automated update is this drops exceptiongroup as a dependency input, as it is not needed for Python >= 3.11
+
+changes:
+* https://github.com/streamlink/streamlink/releases/tag/6.8.0
+* https://github.com/streamlink/streamlink/releases/tag/6.8.1
+
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321342
+base-commit: d7c01adbc136cff5acbe65b5a311923e57412139

@@ -1,19 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xdg-desktop-portal
-Date: Thu, 20 Jun 2024 08:43:49 +0000
-Message-ID: <321135.c2180143416@nixpkgs.nixlore.dev>
-In-Reply-To: <321135@nixpkgs.nixlore.dev>
-References: <321135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spsdk 2.1.1 -> 2.2.0
+Date: Thu, 20 Jun 2024 08:44:08 +0000
+Message-ID: <321158.rc1647209893@nixpkgs.nixlore.dev>
+In-Reply-To: <321158.patch.719a79df78c1@nixpkgs.nixlore.dev>
+References: <321158@nixpkgs.nixlore.dev> <321158.patch.719a79df78c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321135#issuecomment-2180143416
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#discussion_r1647209893
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I am unable to reproduce locally.
+> diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+> @@ -18,16 +18,15 @@
+> [...]
+> -  pylink-square,
+>    pyocd,
+> -  pyocd-pemicro,
+> -  pypemicro,
+>    pyserial,
+>    requests,
+>    ruamel-yaml,
+>    setuptools,
 
-There was an upstream fix for some tests https://github.com/flatpak/xdg-desktop-portal/commit/740e3754829677e549e3bbae519a4726e6ca2e43 in but then I would expect Hydra to fail on the other portals test mentioned in https://github.com/flatpak/xdg-desktop-portal/issues/1278.
-
-If someone is able to reproduce, could you please extract `/build/source/build/meson-logs/testlog.txt` from the build directory?
+```suggestion
+```

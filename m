@@ -1,15 +1,22 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lint-staged: 15.2.6 -> 15.2.7
-Date: Thu, 20 Jun 2024 13:41:32 +0000
-Message-ID: <321239.merged.1718890892@nixpkgs.nixlore.dev>
-In-Reply-To: <321239@nixpkgs.nixlore.dev>
-References: <321239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsl: make python both a build and runtime dependency
+Date: Thu, 20 Jun 2024 13:45:50 +0000
+Message-ID: <321150.rc1647607346@nixpkgs.nixlore.dev>
+In-Reply-To: <321150.rc1647091287@nixpkgs.nixlore.dev>
+References: <321150@nixpkgs.nixlore.dev> <321150.rc1647091287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321239
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321150#discussion_r1647607346
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1655b257db11584efb063692b1603ca0ae0c1919.
+> diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+> @@ -61,6 +62,7 @@ stdenv.mkDerivation rec {
+>      "--with-psl-distfile=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+>      "--with-psl-file=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+>      "--with-psl-testfile=${publicsuffix-list}/share/publicsuffix/test_psl.txt"
+> +    "PYTHON=${lib.getBin buildPackages.python3}/bin/python3"
+
+Fixed

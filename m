@@ -1,15 +1,17 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ananicy-cpp: support wrapped applications
-Date: Thu, 20 Jun 2024 10:31:58 +0000
-Message-ID: <319634.c2180348457@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 10:35:39 +0000
+Message-ID: <319634.c2180355690@nixpkgs.nixlore.dev>
 In-Reply-To: <319634@nixpkgs.nixlore.dev>
 References: <319634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319634#issuecomment-2180348457
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319634#issuecomment-2180355690
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor can you make a pr to remove all the now reduant rules in the cachyos rules repo?
+I think those can stay, for those using just `ananicy` (non cpp) and who are not on the version with the patch. 
+
+Future rules to the repo, won't need to account for wrapped processes.

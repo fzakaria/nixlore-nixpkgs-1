@@ -1,124 +1,49 @@
-From: "Ethan Rooke" <ethan@roo.ke>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytask: init at 0.5.1
-Date: Thu, 20 Jun 2024 17:30:35 +0000
-Message-ID: <321304.patch.aef583fa260c@nixpkgs.nixlore.dev>
-In-Reply-To: <321304@nixpkgs.nixlore.dev>
-References: <321304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/nix: convert buildMachines to an attrset to allow overriding
+Date: Thu, 20 Jun 2024 17:31:31 +0000
+Message-ID: <321305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321304/commits/aef583fa260ca9a8b043ef321b317c5172a04f29
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321305
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytask/default.nix         | 85 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytask/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pytask/default.nix b/pkgs/development/python-modules/pytask/default.nix
-new file mode 100644
-index 000000000000..260b9634b311
---- /dev/null
-+++ b/pkgs/development/python-modules/pytask/default.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
-+  attrs,
-+  click,
-+  click-default-group,
-+  networkx,
-+  optree,
-+  packaging,
-+  pluggy,
-+  rich,
-+  sqlalchemy,
-+  universal-pathlib,
-+  pytestCheckHook,
-+  nbmake,
-+  pexpect,
-+  pytest-xdist,
-+  syrupy,
-+  git,
-+  tomli,
-+}:
-+buildPythonPackage rec {
-+  pname = "pytask";
-+  version = "0.5.1";
-+  pyproject = true;
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "pytask-dev";
-+    repo = "pytask";
-+    rev = "v${version}";
-+    hash = "sha256-b+sS+l0Rp5bb8Dh6UBv3xHYTYKFp3dD5AuLqxB3n6Go=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    attrs
-+    click
-+    click-default-group
-+    networkx
-+    optree
-+    packaging
-+    pluggy
-+    rich
-+    sqlalchemy
-+    universal-pathlib
-+  ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    git
-+    nbmake
-+    pexpect
-+    pytest-xdist
-+    syrupy
-+  ];
-+
-+  # The test suite runs the installed command for e2e tests
-+  preCheck = ''
-+    export PATH="$PATH:$out/bin";
-+  '';
-+
-+  disabledTests = [
-+    # This accesses the network
-+    "test_download_file"
-+    # Racy
-+    "test_more_nested_pytree_and_python_node_as_return_with_names"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Workflow management system that facilitates reproducible data analyses";
-+    homepage = "https://github.com/pytask-dev/pytask";
-+    changelog = "https://github.com/pytask-dev/pytask/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ erooke ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae8070db1bb9..929db7d2531c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10412,6 +10412,8 @@ self: super: with self; {
- 
-   pysyncthru = callPackage ../development/python-modules/pysyncthru { };
- 
-+  pytask = callPackage ../development/python-modules/pytask { };
-+
-   pytest-mockito = callPackage ../development/python-modules/pytest-mockito { };
- 
-   pytest-pudb = callPackage ../development/python-modules/pytest-pudb { };
+I used `types.either` because submodules are not allowed in `types.coercedTo`. The other alternative is to use `apply`, but I think its use is discouraged.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321305
+base-commit: db4b034aef336492d25f8be92d2a12cbdec0695f

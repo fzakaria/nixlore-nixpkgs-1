@@ -1,17 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-dart: add passthru.updateScript
-Date: Wed, 19 Jun 2024 02:45:59 +0000
-Message-ID: <282445.c2177439796@nixpkgs.nixlore.dev>
-In-Reply-To: <282445@nixpkgs.nixlore.dev>
-References: <282445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: autologin unlocks keyring when possible
+Date: Thu, 20 Jun 2024 05:44:30 +0000
+Message-ID: <282317.c2179863180@nixpkgs.nixlore.dev>
+In-Reply-To: <282317@nixpkgs.nixlore.dev>
+References: <282317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282445#issuecomment-2177439796
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282317#issuecomment-2179863180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for being a poor communicator, I meant you could revert it to `default.nix`. This works too, but you're the package maintainer so I leave the choice to you.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oh, I understood what you meant :smiley:, I think it's fine either way 🤷🏼, so let's just leave it as is with `flake.nix`
+https://discourse.nixos.org/t/encrypted-root-with-single-password-prompt/17054/11

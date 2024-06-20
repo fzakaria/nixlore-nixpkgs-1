@@ -1,17 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.docarray: init at 0.40.0
-Date: Tue, 04 Jun 2024 20:55:31 +0000
-Message-ID: <296615.r2097371294@nixpkgs.nixlore.dev>
-In-Reply-To: <296615@nixpkgs.nixlore.dev>
-References: <296615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unstoppableswap: init at 0.6.3
+Date: Thu, 20 Jun 2024 11:55:54 +0000
+Message-ID: <296637.rc1647457442@nixpkgs.nixlore.dev>
+In-Reply-To: <296637.patch.dcbb1a00b352@nixpkgs.nixlore.dev>
+References: <296637@nixpkgs.nixlore.dev> <296637.patch.dcbb1a00b352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615#pullrequestreview-2097371294
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296637#discussion_r1647457442
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/un/unstoppableswap/package.nix b/pkgs/by-name/un/unstoppableswap/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    categories = [ "Utility" ];
+> +    startupWMClass = "UnstoppableSwap";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postInstall = ''
+> +    makeWrapper ${electron}/bin/electron $out/bin/UnstoppableSwap \
 
-Reviewed-by: onny <onny@users.noreply.github.com>
+```suggestion
+    makeWrapper ${lib.getExe electron} $out/bin/UnstoppableSwap \
+```

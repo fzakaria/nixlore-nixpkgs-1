@@ -1,46 +1,52 @@
-From: "networkException" <git@nwex.de>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 126.0.6478.61-1 -> 126.0.6478.114-1
-Date: Thu, 20 Jun 2024 16:36:36 +0000
-Message-ID: <321295.patch.ca85ef785d10@nixpkgs.nixlore.dev>
-In-Reply-To: <321295@nixpkgs.nixlore.dev>
-References: <321295@nixpkgs.nixlore.dev>
+Subject: Build failure: sox
+Date: Thu, 20 Jun 2024 16:37:16 +0000
+Message-ID: <321296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321295/commits/ca85ef785d101f1e4648dc2a92f020f70ef0230a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321296
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_18.html
+package sox fails in the autoreconf process when any of the options are overridden. For example: enableLame.
 
-This update includes 6 security fixes.
+This used to work properly with nixpkgs commit 1487bdea619e4a7a53a4590c475deabb5a9d1bfb (on 23.11), but ran into this when I updated the flake to 24.05 recently.
 
-CVEs:
-CVE-2024-6100 CVE-2024-6101 CVE-2024-6102 CVE-2024-6103
+(Update: This seems to fail only on non-nixos hosts)
 
-(cherry picked from commit 2f503b5ac20daf304d1d20adcd624078ce0ee4de)
+### Steps To Reproduce
+
+flake.nix:
+
+```
+{
+  description = "A very basic flake";
+
+  inputs = { nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05"; };
+
+  outputs = { self, nixpkgs }: {
+    packages.x86_64-linux.soxTest =
+      nixpkgs.legacyPackages.x86_64-linux.sox.override { enableLame = true; };
+
+  };
+}
+```
+
+build:
+```
+nix build .#soxTest
+```
+
+error returned:
+```
+       > aclocal: error: cannot open /nix/store/yy413rsx6x9p824zd0hz3wj4w788r6zk-autoconf-2.72/bin/autom4te --language Autoconf-without-aclocal-m4 /nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/internal/ac-config-macro-dirs.m4 '/nix/store/zdvrzlvzbn9ymb0z8na50w995j8np16z-pkg-config-wrapper-0.29.2/share/aclocal/pkg.m4' '/nix/store/l92yxzbafga5ygvabd3h4yqgrc1jj1y4-autoconf-archive-2023.02.20/share/aclocal/ax_append_compile_flags.m4' '/nix/store/l92yxzbafga5ygvabd3h4yqgrc1jj1y4-autoconf-archive-2023.02.20/share/aclocal/ax_append_flag.m4' '/nix/store/l92yxzbafga5ygvabd3h4yqgrc1jj1y4-autoconf-archive-2023.02.20/share/aclocal/ax_append_link_flags.m4' '/nix/store/l92yxzbafga5ygvabd3h4yqgrc1jj1y4-autoconf-archive-2023.02.20/share/aclocal/ax_check_compile_flag.m4' '/nix/store/l92yxzbafga5ygvabd3h4yqgrc1jj1y4-autoconf-archive-2023.02.20/share/aclocal/ax_check_link_flag.m4' '/nix/store/l92yxzbafga5ygvabd3h4yqgrc1jj1y4-autoconf-archive-2023.02.20/share/aclocal/ax_require_defined.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/libtool.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/ltargz.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/ltdl.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/ltoptions.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/ltsugar.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/ltversion.m4' '/nix/store/d8h4nkkbsl4829sz5fjhbsxcj07x91ij-libtool-2.4.7/share/aclocal/lt~obsolete.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/amversion.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/auxdir.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/cond.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/depend.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/depout.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/init.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/install-sh.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/lead-dot.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/make.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/missing.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/options.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/prog-cc-c-o.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/runlog.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/sanity.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/silent.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/strip.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/substnot.m4' '/nix/store/rdj6qspsv1bssl7hvs0dyg4db8jbacy3-automake-1.16.5/share/aclocal-1.16/tar.m4' 'm4/sox.m4' --trace='AC_DEFUN:$f::$n::${::}%' --trace='AC_DEFUN_ONCE:$f::$n::${::}%' --trace='AU_DEFUN:$f::$n::${::}%' --trace='_AM_AUTOCONF_VERSION:$f::$n::${::}%' --trace='AC_CONFIG_MACRO_DIR_TRACE:$f::$n::${::}%' --trace='AC_CONFIG_MACRO_DIR:$f::$n::${::}%' --trace='_AM_CONFIG_MACRO_DIRS:$f::$n::${::}%' --trace='PKG_CHECK_VAR:$f::$n' --trace='AC_LTDL_SHLIBPATH:$f::$n' --trace='AX_APPEND_FLAG:$f::$n' --trace='AM_PROG_LD:$f::$n' --trace='_PKG_SHORT_ERRORS_SUPPORTED:$f::$n' --trace='AC_ENABLE_STATIC:$f::$n' --trace='AC_LIBTOOL_FC:$f::$n' --trace='_AC_PROG_LIBTOOL:$f::$n' --trace='_LT_AC_TAGCONFIG:$f::$n' --trace='AC_LIBTOOL_DLOPEN_SELF:$f::$n' --trace='PKG_PROG_PKG_CONFIG:$f::$n' --trace='AM_PROG_CC_C_O:$f::$n' --trace='AC_LIBTOOL_LINKER_OPTION:$f::$n' --trace='_LT_AC_FILE_LTDLL_C:$f::$n' --trace='_LT_AC_SYS_COMPILER:$f::$n' --trace='_AM_SET_OPTIONS:$f::$n' --trace='AC_LIBTOOL_F77:$f::$n' --trace='_LT_AC_LANG_GCJ_CONFIG:$f::$n' --trace='AC_WITH_LTDL:$f::$n' --trace='LT_CONFIG_LTDL_DIR:$f::$n' --trace='SOX_REQUIRE:$f::$n' --trace='LT_PATH_NM:$f::$n' --trace='SOX_REPORT_PRINT:$f::$n' --trace='_LT_PREPARE_SED_QUOTE_VARS:$f::$n' --trace='LT_SUPPORTED_TAG:$f::$n' --trace='_AM_IF_OPTION:$f::$n' --trace='LT_SYS_MODULE_EXT:$f::$n' --trace='_AC_AM_CONFIG_HEADER_HOOK:$f::$n' --trace='SOX_FMT_HEADERS:$f::$n' --trace='AM_PROG_INSTALL_SH:$f::$n' --trace='AX_APPEND_COMPILE_FLAGS:$f::$n' --trace='AC_PROG_LD:$f::$n' --trace='AC_LIBTOOL_LANG_F77_CONFIG:$f::$n' --trace='PKG_CHECK_EXISTS:$f::$n' --trace='_LT_AC_LANG_CXX_CONFIG:$f::$n' --trace='AM_ENABLE_STATIC:$f::$n' --trace='LTSUGAR_VERSION:$f::$n' --trace='LT_AC_PROG_GCJ:$f::$n' --trace='_LT_AC_CHECK_DLFCN:$f::$n' --trace='_AM_PROG_CC_C_O:$f::$n' --trace='AC_DEPLIBS_CHECK_METHOD:$f::$n' --trace='LTDL_INSTALLABLE:$f::$n' --trace='_LT_AC_LANG_RC_CONFIG:$f::$n' --trace='AC_LIBTOOL_LANG_RC_CONFIG:$f::$n' --trace='SOX_ENABLE:$f::$n' --trace='AM_SET_DEPDIR:$f::$n' --trace='_LT_AC_LANG_CXX:$f::$n' --trace='LTOPTIONS_VERSION:$f::$n' --trace='AC_LIBTOOL_RC:$f::$n' --trace='_LT_AC_LOCK:$f::$n' --trace='SOX_INCLUDE:$f::$n' --trace='_LT_WITH_SYSROOT:$f::$n' --trace='SOX_REPORT_PRINT1:$f::$n' --trace='_LT_PATH_TOOL_PREFIX:$f::$n' --trace='AC_LIBTOOL_SYS_OLD_ARCHIVE:$f::$n' --trace='SOX_FMT_LIB:$f::$n' --trace='LT_INIT:$f::$n' --trace='LT_PROG_RC:$f::$n' --trace='LT_FUNC_DLSYM_USCORE:$f::$n' --trace='AC_LIBTOOL_SYS_LIB_STRIP:$f::$n' --trace='LT_LIB_M:$f::$n' --trace='AX_APPEND_LINK_FLAGS:$f::$n' --trace='SOX_CHECK_LIB:$f::$n' --trace='AM_AUTOMAKE_VERSION:$f::$n' --trace='AC_PATH_TOOL_PREFIX:$f::$n' --trace='LT_AC_PROG_SED:$f::$n' --trace='AC_LIBTOOL_SYS_MAX_CMD_LEN:$f::$n' --trace='AC_LTDL_SYSSEARCHPATH:$f::$n' --trace='AM_INIT_AUTOMAKE:$f::$n' --trace='SOX_REPORT_SECTION:$f::$n' --trace='AC_LTDL_PREOPEN:$f::$n' --trace='AC_PATH_MAGIC:$f::$n' --trace='AX_REQUIRE_DEFINED:$f::$n' --trace='LT_SYS_MODULE_PATH:$f::$n' --trace='SOX_REQUIRE1:$f::$n' --trace='AC_LIBTOOL_LANG_C_CONFIG:$f::$n' --trace='_LT_PROG_FC:$f::$n' --trace='AC_LIBTOOL_OBJDIR:$f::$n' --trace='AC_CHECK_LIBM:$f::$n' --trace='LT_SYS_DLOPEN_SELF:$f::$n' --trace='_LT_AC_PROG_ECHO_BACKSLASH:$f::$n' --trace='_LT_PROG_LTMAIN:$f::$n' --trace='_LT_AC_LANG_GCJ:$f::$n' --trace='AC_LIBTOOL_SYS_GLOBAL_SYMBOL_PIPE:$f::$n' --trace='SOX_ARG:$f::$n' --trace='AM_AUX_DIR_EXPAND:$f::$n' --trace='AM_SET_LEADING_DOT:$f::$n' --trace='_LT_COMPILER_BOILERPLATE:$f::$n' --trace='AM_SET_CURRENT_AUTOMAKE_VERSION:$f::$n' --trace='_LT_AC_PROG_CXXCPP:$f::$n' --trace='_LT_AC_SYS_LIBPATH_AIX:$f::$n' --trace='_LT_COMPILER_OPTION:$f::$n' --trace='SOX_FMT:$f::$n' --trace='AC_DISABLE_FAST_INSTALL:$f::$n' --trace='_LT_LINKER_OPTION:$f::$n' --trace='LTDL_CONVENIENCE:$f::$n' --trace='AC_LIBTOOL_PICMODE:$f::$n' --trace='_LT_AC_SHELL_INIT:$f::$n' --trace='_AM_MANGLE_OPTION:$f::$n' --trace='AC_LIBTOOL_PROG_CC_C_O:$f::$n' --trace='_LT_AC_TRY_DLOPEN_SELF:$f::$n' --trace='AC_LTDL_SYS_DLOPEN_DEPLIBS:$f::$n' --trace='_AM_PROG_TAR:$f::$n' --trace='AC_LIBTOOL_PROG_COMPILER_PIC:$f::$n' --trace='_LT_AC_LANG_F77:$f::$n' --trace='AM_OUTPUT_DEPENDENCY_COMMANDS:$f::$n' --trace='LT_OUTPUT:$f::$n' --trace='LT_LIB_DLLOAD:$f::$n' --trace='AM_MISSING_PROG:$f::$n' --trace='_LT_LINKER_BOILERPLATE:$f::$n' --trace='AC_LTDL_DLSYM_USCORE:$f::$n' --trace='AC_LIBTOOL_LANG_CXX_CONFIG:$f::$n' --trace='LTVERSION_VERSION:$f::$n' --trace='AC_LTDL_SHLIBEXT:$f::$n' --trace='LT_LANG:$f::$n' --trace='_LT_AC_LANG_C_CONFIG:$f::$n' --trace='SOX_FMT_PKG:$f::$n' --trace='AC_LIBTOOL_SYS_HARD_LINK_LOCKS:$f::$n' --trace='SOX_FMT_REQ:$f::$n' --trace='AC_LIBTOOL_PROG_LD_SHLIBS:$f::$n' --trace='AC_LIBTOOL_CONFIG:$f::$n' --trace='_AM_DEPENDENCIES:$f::$n' --trace='AC_LIBTOOL_SETUP:$f::$n' --trace='AC_PROG_EGREP:$f::$n' --trace='AC_LTDL_SYMBOL_USCORE:$f::$n' --trace='_AM_SET_OPTION:$f::$n' --trace='LT_WITH_LTDL:$f::$n' --trace='AC_LIBTOOL_CXX:$f::$n' --trace='PKG_NOARCH_INSTALLDIR:$f::$n' --trace='AX_CHECK_COMPILE_FLAG:$f::$n' --trace='AX_CHECK_LINK_FLAG:$f::$n' --trace='AC_LIBTOOL_WIN32_DLL:$f::$n' --trace='AC_LIBLTDL_CONVENIENCE:$f::$n' --trace='_AM_SUBST_NOTMAKE:$f::$n' --trace='AC_LIBTOOL_POSTDEP_PREDEP:$f::$n' --trace='SOX_NEED_DL:$f::$n' --trace='LT_AC_PROG_RC:$f::$n' --trace='AC_LIBTOOL_PROG_LD_HARDCODE_LIBPATH:$f::$n' --trace='_LTDL_SETUP:$f::$n' --trace='_LT_AC_TAGVAR:$f::$n' --trace='_LT_LIBOBJ:$f::$n' --trace='AC_LTDL_ENABLE_INSTALL:$f::$n' --trace='AC_LIBTOOL_GCJ:$f::$n' --trace='AM_MAKE_INCLUDE:$f::$n' --trace='SOX_CHECK_HEADERS:$f::$n' --trace='AC_LTDL_OBJDIR:$f::$n' --trace='AM_DISABLE_STATIC:$f::$n' --trace='LT_SYS_DLSEARCH_PATH:$f::$n' --trace='AM_PROG_NM:$f::$n' --trace='AM_SUBST_NOTMAKE:$f::$n' --trace='_LT_PROG_F77:$f::$n' --trace='PKG_CHECK_MODULES:$f::$n' --trace='LTDL_INIT:$f::$n' --trace='AM_MISSING_HAS_RUN:$f::$n' --trace='AC_ENABLE_SHARED:$f::$n' --trace='SOX_WITH_LIB:$f::$n' --trace='SOX_DL_LIB:$f::$n' --trace='LT_SYS_SYMBOL_USCORE:$f::$n' --trace='AC_PROG_LIBTOOL:$f::$n' --trace='SOX_WITH:$f::$n' --trace='AC_LIBTOOL_COMPILER_OPTION:$f::$n' --trace='PKG_CHECK_MODULES_STATIC:$f::$n' --trace='AC_ENABLE_FAST_INSTALL:$f::$n' --trace='AM_SANITY_CHECK:$f::$n' --trace='AC_PROG_LD_RELOAD_FLAG:$f::$n' --trace='AM_RUN_LOG:$f::$n' --trace='AM_DEP_TRACK:$f::$n' --trace='AC_LTDL_DLLIB:$f::$n' --trace='LT_CMD_MAX_LEN:$f::$n' --trace='AC_DISABLE_SHARED:$f::$n' --trace='AM_CONDITIONAL:$f::$n' --trace='AC_LIBTOOL_PROG_COMPILER_NO_RTTI:$f::$n' --trace='AM_PROG_INSTALL_STRIP:$f::$n' --trace='LTOBSOLETE_VERSION:$f::$n' --trace='AM_DISABLE_SHARED:$f::$n' --trace='LT_PATH_LD:$f::$n' --trace='_LT_CC_BASENAME:$f::$n' --trace='LT_SYS_DLOPEN_DEPLIBS:$f::$n' --trace='PKG_INSTALLDIR:$f::$n' --trace='AM_SILENT_RULES:$f::$n' --trace='AM_PROG_LIBTOOL:$f::$n' --trace='LT_FUNC_ARGZ:$f::$n' --trace='SOX_NAME_TAG:$f::$n' --trace='LT_PROG_GO:$f::$n' --trace='_LT_PROG_ECHO_BACKSLASH:$f::$n' --trace='AC_DISABLE_STATIC:$f::$n' --trace='_LT_PROG_CXX:$f::$n' --trace='AC_LIBTOOL_LANG_GCJ_CONFIG:$f::$n' --trace='AC_LIBTOOL_SYS_DYNAMIC_LINKER:$f::$n' --trace='AC_LIB_LTDL:$f::$n' --trace='_LT_AC_LANG_F77_CONFIG:$f::$n' --trace='SOX_REPORT:$f::$n' --trace='AC_LIBLTDL_INSTALLABLE:$f::$n' --trace='AC_PROG_NM:$f::$n' --trace='LT_AC_PROG_EGREP:$f::$n' --trace='AM_ENABLE_SHARED:$f::$n' --trace='_AM_OUTPUT_DEPENDENCY_COMMANDS:$f::$n' --trace='_LT_REQUIRED_DARWIN_CHECKS:$f::$n' --trace='AC_PROG_LD_GNU:$f::$n' --trace='_LT_DLL_DEF_P:$f::$n' --trace='LT_PROG_GCJ:$f::$n' --trace='AC_LIBTOOL_DLOPEN:$f::$n' configure.ac |: No such file or directory
+       > autoreconf: error: aclocal failed with exit status: 1
+```
+
+### Notify maintainers
+cc @MarcWeber
+
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 746cc6d6068b..97f9337d5667 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-05-13";
-       };
-       ungoogled-patches = {
--        hash = "sha256-vQrUQMmNSw+b9nPzP1RmkncQHasmZvnxNHjfiPoMUXo=";
--        rev = "126.0.6478.61-1";
-+        hash = "sha256-lj/XYWkEo7M1i3D5e1MVXTXh02U55lNoo+sxKpu8FNc=";
-+        rev = "126.0.6478.114-1";
-       };
-     };
--    hash = "sha256-cB2jrasrtaFWM8tpG9leuC+jUAvoU8g5977cn4r7rbw=";
--    version = "126.0.6478.61";
-+    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
-+    version = "126.0.6478.114";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/321296

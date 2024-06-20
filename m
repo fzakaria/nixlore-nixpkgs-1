@@ -1,15 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kerberos_server: use krb format generator, plus misc cleanup
-Date: Fri, 14 Jun 2024 15:04:55 +0000
-Message-ID: <287611.merged.1718377495@nixpkgs.nixlore.dev>
-In-Reply-To: <287611@nixpkgs.nixlore.dev>
-References: <287611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: Adding OpenEXR Support
+Date: Thu, 20 Jun 2024 11:09:36 +0000
+Message-ID: <287566.rc1647404057@nixpkgs.nixlore.dev>
+In-Reply-To: <287566.patch.286a1ee6d83e@nixpkgs.nixlore.dev>
+References: <287566@nixpkgs.nixlore.dev> <287566.patch.286a1ee6d83e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287611
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287566#discussion_r1647404057
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8ddf6fb6d99a016bbb0ca7d2aecda5ce9d9e43a.
+> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+> @@ -150,6 +151,7 @@ stdenv.mkDerivation rec {
+>      freetype
+>      opencolorio_1
+>      djv-deps
+> +    openexr.dev
+
+```suggestion
+    openexr
+```
+
+(This is completely equivalent.)

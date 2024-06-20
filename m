@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arduino-cli: 0.35.3 -> 1.0.1
-Date: Thu, 20 Jun 2024 19:09:31 +0000
-Message-ID: <319349.c2181356551@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 21:25:53 +0000
+Message-ID: <319349.c2181589082@nixpkgs.nixlore.dev>
 In-Reply-To: <319349@nixpkgs.nixlore.dev>
 References: <319349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319349#issuecomment-2181356551
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319349#issuecomment-2181589082
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and added new bugfix release.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4121

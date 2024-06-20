@@ -1,15 +1,20 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: make fetchpatch urls reproducible
-Date: Thu, 20 Jun 2024 01:01:00 +0000
-Message-ID: <318783.merged.1718845260@nixpkgs.nixlore.dev>
-In-Reply-To: <318783@nixpkgs.nixlore.dev>
-References: <318783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.16.2 -> 1.17.0
+Date: Thu, 20 Jun 2024 01:44:10 +0000
+Message-ID: <319022.c2179665115@nixpkgs.nixlore.dev>
+In-Reply-To: <319022@nixpkgs.nixlore.dev>
+References: <319022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318783
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319022#issuecomment-2179665115
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd3cf6eb699a599d41a2ed85fa6a22b7578d6756.
+Result of `nixpkgs-review pr 319022` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- vault

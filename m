@@ -1,41 +1,23 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua 0.1.0-1 -> 0.2.0-1
-Date: Thu, 20 Jun 2024 21:30:50 +0000
-Message-ID: <321345.c2181595100@nixpkgs.nixlore.dev>
-In-Reply-To: <321345@nixpkgs.nixlore.dev>
-References: <321345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_iterm2:_3.4.23_?= =?utf-8?q?=E2=86=92_3.5.2?=
+Date: Thu, 20 Jun 2024 21:35:28 +0000
+Message-ID: <321341.r2131422958@nixpkgs.nixlore.dev>
+In-Reply-To: <321341@nixpkgs.nixlore.dev>
+References: <321341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321345#issuecomment-2181595100
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321341#pullrequestreview-2131422958
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
+esult of `nixpkgs-review pr 321341` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- lua52Packages.neotest
-- lua53Packages.neotest
-- lua54Packages.neotest
-- luajitPackages.neotest
+  1 package built:
 
-  1 package failed to build:
+- iterm2
 
-- lua51Packages.neotest
-
-  12 packages built:
-
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lz-n
-- lua51Packages.nlua
-- lua52Packages.nlua
-- lua53Packages.nlua
-- lua54Packages.nlua
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lz-n
-- luajitPackages.nlua
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lz-n
-- vimPlugins.neotest
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

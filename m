@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "slopsec" <slopsec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
-Date: Thu, 20 Jun 2024 14:36:49 +0000
-Message-ID: <320347.c2180872033@nixpkgs.nixlore.dev>
-In-Reply-To: <320347@nixpkgs.nixlore.dev>
-References: <320347@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: floorp
+Date: Thu, 20 Jun 2024 14:38:12 +0000
+Message-ID: <320073.c2180875120@nixpkgs.nixlore.dev>
+In-Reply-To: <320073@nixpkgs.nixlore.dev>
+References: <320073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347#issuecomment-2180872033
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320073#issuecomment-2180875120
+X-GitHub-Login: slopsec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like #309255 should be included as well since v0.40 changed the socket address.
+> Oh, I see, Github just truncated the file in the UI. That's what you get from hosting projects on crappy, proprietary software ..
+> 
+> Pointing out the exact error too from the get-go would have been helpful in any case. Anyway - seems it broke with a recent rustc upgrade in nixpkgs. This is already fixed with 11.14.1, as it updates the firefox base source. See #320114.
+
+Any ETA on the PR merge?

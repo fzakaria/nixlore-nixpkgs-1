@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce: 2.27.0 -> 2.28.0
-Date: Thu, 20 Jun 2024 08:46:33 +0000
-Message-ID: <321067.merged.1718873193@nixpkgs.nixlore.dev>
-In-Reply-To: <321067@nixpkgs.nixlore.dev>
-References: <321067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] lix: 2.90-beta.1 -> 2.90.0-rc1
+Date: Thu, 20 Jun 2024 08:47:51 +0000
+Message-ID: <321090.c2180151109@nixpkgs.nixlore.dev>
+In-Reply-To: <321090@nixpkgs.nixlore.dev>
+References: <321090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321067
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090#issuecomment-2180151109
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e40a84d032815ead01d71a891589de1b1b773d2.
+> https://github.com/NixOS/nixpkgs/blob/5e952b64ad938a827829d28de4c680b924bf02ce/pkgs/tools/package-management/lix/common.nix#L223
+> 
+> I suppose libnix should now be liblix?
+
+Yep!

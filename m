@@ -1,76 +1,54 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tg-archive: init at 1.1.3
-Date: Thu, 20 Jun 2024 18:46:32 +0000
-Message-ID: <321318.patch.22e93398bc46@nixpkgs.nixlore.dev>
-In-Reply-To: <321318@nixpkgs.nixlore.dev>
-References: <321318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.2.31.1205.g4d59ad7c -> 1.2.37.701.ge66eb7bc
+Date: Thu, 20 Jun 2024 18:50:20 +0000
+Message-ID: <321319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321318/commits/22e93398bc4694d245b19eebaaf3aacacaaae06c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321319
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa4afc89317e684899b96068bdf74c59961083c7)
----
- pkgs/by-name/tg/tg-archive/package.nix | 50 ++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/tg/tg-archive/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/tg/tg-archive/package.nix b/pkgs/by-name/tg/tg-archive/package.nix
-new file mode 100644
-index 000000000000..7fd336ecedec
---- /dev/null
-+++ b/pkgs/by-name/tg/tg-archive/package.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+let
-+  pname = "tg-archive";
-+  version = "1.1.3";
-+
-+in python3.pkgs.buildPythonApplication {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "knadh";
-+    repo = "tg-archive";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-mcobB/z+e4LzEbqELWlUzhbdV5RIM2iImeg9JdVQQZc=";
-+  };
-+
-+  pyproject = true;
-+  pythonRelaxDeps = true;
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    setuptools
-+    telethon
-+    jinja2
-+    pyyaml
-+    cryptg
-+    pillow
-+    feedgen
-+    python-magic
-+    pytz
-+  ];
-+
-+  pythonImportsCheck = [
-+    "tgarchive"
-+  ];
-+
-+  meta = {
-+    description = "A tool for exporting Telegram group chats into static websites like mailing list archives";
-+    homepage = "https://github.com/knadh/tg-archive";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pacien ];
-+    mainProgram = "tg-archive";
-+  };
-+}
+## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- spotify
+- spotifywm
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321319
+base-commit: c497e80fffd5595f2ab09fd6c49491b7e503e528

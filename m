@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mealie_1.7.0_=E2=86=92_1.9.0?=
-Date: Thu, 20 Jun 2024 14:57:20 +0000
-Message-ID: <320825.closed.1718895440@nixpkgs.nixlore.dev>
-In-Reply-To: <320825@nixpkgs.nixlore.dev>
-References: <320825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-gitops-pusher: init at 1.68.0
+Date: Thu, 20 Jun 2024 15:02:03 +0000
+Message-ID: <320800.c2180927506@nixpkgs.nixlore.dev>
+In-Reply-To: <320800@nixpkgs.nixlore.dev>
+References: <320800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320825
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320800#issuecomment-2180927506
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4118

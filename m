@@ -1,35 +1,28 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsignal-ffi: move rustPlatform.bindgenHook to nativeBuildInputs
-Date: Thu, 20 Jun 2024 23:35:05 +0000
-Message-ID: <321368.patch.31dd38aece85@nixpkgs.nixlore.dev>
-In-Reply-To: <321368@nixpkgs.nixlore.dev>
-References: <321368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ollama: remove rocblas override
+Date: Thu, 20 Jun 2024 23:36:00 +0000
+Message-ID: <321335.c2181721760@nixpkgs.nixlore.dev>
+In-Reply-To: <321335@nixpkgs.nixlore.dev>
+References: <321335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321368/commits/31dd38aece85938abc4db5abbfee2f226a5ad3ba
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321335#issuecomment-2181721760
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsignal-ffi/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I originally added the tensile overrides because ollama was otherwise unable to detect my gpu by default. I had to set `HSA_OVERRIDE_GFX_VERSION` to get ollama to use rocm. I'd guess that's what you'll have to do as well.
 
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index d2c8f1f3df80..c78efec962b3 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -21,8 +21,10 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-HqnxemAPjjKl/l4dVjEUIIvgW3ibNtQWnA10QYcd8Os=";
-   };
- 
--  nativeBuildInputs = [ protobuf ] ++ lib.optionals stdenv.isDarwin [ xcodebuild ];
--  buildInputs = [ rustPlatform.bindgenHook ];
-+  nativeBuildInputs = [
-+    protobuf
-+    rustPlatform.bindgenHook
-+  ] ++ lib.optionals stdenv.isDarwin [ xcodebuild ];
- 
-   env.BORING_BSSL_PATH = "${boringssl-wrapper}";
- 
+I think setting  `HSA_OVERRIDE_GFX_VERSION="11.0.0"` would work for the RX 7900 XTX. See [ollama's docs](https://github.com/ollama/ollama/blob/main/docs/gpu.md#amd-radeon) for more details.
+
+Try adding this to ollama's config, or set `HSA_OVERRIDE_GFX_VERSION` directly in your shell, as applicable:
+``` diff
+services.ollama = {
+  enable = true;
+  acceleration = "rocm";
++  environmentVariables = {
++    HSA_OVERRIDE_GFX_VERSION = "11.0.0";
++  };
+};
+```

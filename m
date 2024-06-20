@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nco: 5.2.4 -> 5.2.5
-Date: Thu, 20 Jun 2024 04:40:42 +0000
-Message-ID: <321157.patch.a2b84543425b@nixpkgs.nixlore.dev>
-In-Reply-To: <321157@nixpkgs.nixlore.dev>
-References: <321157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.50.1 -> 4.51.0
+Date: Thu, 20 Jun 2024 04:44:32 +0000
+Message-ID: <321124.merged.1718858672@nixpkgs.nixlore.dev>
+In-Reply-To: <321124@nixpkgs.nixlore.dev>
+References: <321124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321157/commits/a2b84543425b72147fa5ffc016b8a3867147da47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321124
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nco/default.nix b/pkgs/development/libraries/nco/default.nix
-index cb4a38cded27..baae6b953f9b 100644
---- a/pkgs/development/libraries/nco/default.nix
-+++ b/pkgs/development/libraries/nco/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nco";
--  version = "5.2.4";
-+  version = "5.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "nco";
-     repo = "nco";
-     rev = finalAttrs.version;
--    hash = "sha256-1+nC5Io459T/Czr6bTfdGy2GB5MMrhK+EBLQIPIX5QM=";
-+    hash = "sha256-QGHmet7Tbuyue48hjtqdl6F2PzQLuWAVwW4xvPEI3NU=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 026f02ce7dfeba48a1c1a2b3cd8c7d8329f1f5b2.

@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services/hardware/undervolt: Fix several issues
-Date: Thu, 20 Jun 2024 16:16:07 +0000
-Message-ID: <320288.rc1647830348@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 16:16:08 +0000
+Message-ID: <320288.rc1647830376@nixpkgs.nixlore.dev>
 In-Reply-To: <320288.rc1641904191@nixpkgs.nixlore.dev>
 References: <320288@nixpkgs.nixlore.dev> <320288.rc1641904191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320288#discussion_r1647830348
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320288#discussion_r1647830376
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -    systemd.services.undervolt = {
 > +    systemd.services.undervolt = mkIf hasCliArgs {
 
-> Maintaining a list of every single flag by hand is error prone
+> Maintaining a list of every single flag by hand is error prone.
 
-This is true.  However, I guess we have to do this for undervolt.  Both of your proposals are essentially doing so.  The difference is maintaining all "important" flags or maintaining all "unimportant" flags like `verbose`.  I do not have a strong opinion on this.
+No, it's not? It's necessarily less error prone than having it programmatically update.
+
+Since there doesn't seem to be consensus here, I've asked the Nix/NixOS discord to contribute to this discussion.

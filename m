@@ -1,44 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdePackages.kdenlive: backport bug fix
-Date: Thu, 20 Jun 2024 12:40:46 +0000
-Message-ID: <321250.patch.e4c66a8a2aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <321250@nixpkgs.nixlore.dev>
-References: <321250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] edk2: 202402 -> 202405
+Date: Thu, 20 Jun 2024 12:42:28 +0000
+Message-ID: <321143.rc1647514315@nixpkgs.nixlore.dev>
+In-Reply-To: <321143.rc1646911022@nixpkgs.nixlore.dev>
+References: <321143@nixpkgs.nixlore.dev> <321143.rc1646911022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321250/commits/e4c66a8a2aa64707a5cda7aac673dab5a1e3b306
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321143#discussion_r1647514315
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/gear/kdenlive/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+> @@ -48,29 +46,27 @@ edk2 = stdenv.mkDerivation rec {
+> [...]
+> +    postFetch = ''
+> +      rm -rf $out/CryptoPkg/Library/OpensslLib/openssl
+> +      mkdir -p $out/CryptoPkg/Library/OpensslLib/openssl
+> +      tar --strip-components=1 -xf ${buildPackages.openssl.src} -C $out/CryptoPkg/Library/OpensslLib/openssl
+> +
+> +      # Fix missing INT64_MAX include that edk2 explicitly does not provide
+> +      # via it's own <stdint.h>. Let's pull in openssl's definition instead:
+> +      sed -i $out/CryptoPkg/Library/OpensslLib/openssl/crypto/property/property_parse.c \
 
-diff --git a/pkgs/kde/gear/kdenlive/default.nix b/pkgs/kde/gear/kdenlive/default.nix
-index ad866db67a79..fe5f7e4c13b1 100644
---- a/pkgs/kde/gear/kdenlive/default.nix
-+++ b/pkgs/kde/gear/kdenlive/default.nix
-@@ -11,6 +11,7 @@
-   shared-mime-info,
-   libv4l,
-   frei0r,
-+  fetchpatch,
- }:
- mkKdeDerivation {
-   pname = "kdenlive";
-@@ -23,6 +24,13 @@ mkKdeDerivation {
-         ffmpeg = ffmpeg-full;
-       }
-     )
-+
-+    # Backport fix for crash after 5 minutes
-+    # FIXME: remove in next release
-+    (fetchpatch {
-+      url = "https://invent.kde.org/multimedia/kdenlive/-/commit/8be0e826471332bb739344ebe1859298c46e9e0f.patch";
-+      hash = "sha256-5hLePH5NlO4Lx8lg9kjBPI4jTmP666RGplaVCmS/9TA=";
-+    })
-   ];
- 
-   extraBuildInputs = [
+I think OpenSSL needs to be replaced in src since the src derivation is reused below in edk2.mkDerivation

@@ -1,15 +1,19 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] indico: init at 3.3.2
-Date: Thu, 20 Jun 2024 14:16:21 +0000
-Message-ID: <309071.closed.1718892981@nixpkgs.nixlore.dev>
-In-Reply-To: <309071@nixpkgs.nixlore.dev>
-References: <309071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpaper: 0.6.0 -> 0.7.0
+Date: Thu, 20 Jun 2024 14:33:44 +0000
+Message-ID: <309255.c2180865404@nixpkgs.nixlore.dev>
+In-Reply-To: <309255@nixpkgs.nixlore.dev>
+References: <309255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309255#issuecomment-2180865404
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 309255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hyprpaper

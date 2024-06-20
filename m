@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprutils: 0.1.2 -> 0.1.4
-Date: Thu, 20 Jun 2024 07:18:41 +0000
-Message-ID: <321069.c2179986352@nixpkgs.nixlore.dev>
-In-Reply-To: <321069@nixpkgs.nixlore.dev>
-References: <321069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: clean up wrapper, add options and format
+Date: Thu, 20 Jun 2024 07:21:14 +0000
+Message-ID: <321076.c2179990203@nixpkgs.nixlore.dev>
+In-Reply-To: <321076@nixpkgs.nixlore.dev>
+References: <321076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321069#issuecomment-2179986352
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321076#issuecomment-2179990203
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+@XYenon As a new user, I expect things to work out of the box without me having to configure anything. Also, looking at the history of that config file, `exiftool` has always been there, so I don't think it's likely to change in the future.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-321069-to-release-24.05 origin/release-24.05
-cd .worktree/backport-321069-to-release-24.05
-git switch --create backport-321069-to-release-24.05
-git cherry-pick -x dda39b703d8760ddf05a10031ea3d246d406127b
-```
+That being said, if you still don't want to add it, how about adding an `extraPackages` option, instead?
+
+That way, users will easily be able to simply add the tools they need to the wrapper.

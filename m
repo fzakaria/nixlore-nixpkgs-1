@@ -1,88 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.9 -> 0.4.10
+Subject: [PATCH 2/2] nixos/firefly-iii: enhance provisioning service
 Date: Thu, 20 Jun 2024 21:04:18 +0000
-Message-ID: <321336.c2181560348@nixpkgs.nixlore.dev>
-In-Reply-To: <321336@nixpkgs.nixlore.dev>
-References: <321336@nixpkgs.nixlore.dev>
+Message-ID: <321344.patch.5028226c9cc1@nixpkgs.nixlore.dev>
+In-Reply-To: <321344@nixpkgs.nixlore.dev>
+References: <321344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321336#issuecomment-2181560348
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321344/commits/5028226c9cc12563dffed0affb70496ab1d361d0
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+(cherry picked from commit 615427945562a23c44594a2b329a17e046a1ad33)
+---
+ nixos/modules/services/web-apps/firefly-iii.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-  2 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-
-  8 packages failed to build:
-
-- maigret
-- maigret.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- sasview
-- sasview.dist
-
-  54 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- nbqa
-- nbqa.dist
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- shell-gpt
-- shell-gpt.dist
-- vunnel
-- vunnel.dist
+diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
+index 6b383139c891..4d79359dda8d 100644
+--- a/nixos/modules/services/web-apps/firefly-iii.nix
++++ b/nixos/modules/services/web-apps/firefly-iii.nix
+@@ -33,10 +33,10 @@ let
+ 
+     ${optionalString (cfg.settings.DB_CONNECTION == "sqlite")
+       "touch ${cfg.dataDir}/storage/database/database.sqlite"}
++    ${artisan} cache:clear
+     ${artisan} package:discover
+     ${artisan} firefly-iii:upgrade-database
+     ${artisan} firefly-iii:laravel-passport-keys
+-    ${artisan} cache:clear
+     ${artisan} view:cache
+     ${artisan} route:cache
+     ${artisan} config:cache
+@@ -282,8 +282,6 @@ in {
+       before = [ "phpfpm-firefly-iii.service" ];
+       serviceConfig = {
+         ExecStart = firefly-iii-maintenance;
+-        RuntimeDirectory = "phpfpm";
+-        RuntimeDirectoryPreserve = true;
+         RemainAfterExit = true;
+       } // commonServiceConfig;
+       unitConfig.JoinsNamespaceOf = "phpfpm-firefly-iii.service";

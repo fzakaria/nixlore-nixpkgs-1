@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] wordpress: 6.5.2 -> 6.5.4
-Date: Thu, 20 Jun 2024 08:18:42 +0000
-Message-ID: <320701.merged.1718871522@nixpkgs.nixlore.dev>
-In-Reply-To: <320701@nixpkgs.nixlore.dev>
-References: <320701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.8.0 -> 11.9.0
+Date: Thu, 20 Jun 2024 08:21:49 +0000
+Message-ID: <321018.r2129767165@nixpkgs.nixlore.dev>
+In-Reply-To: <321018@nixpkgs.nixlore.dev>
+References: <321018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321018#pullrequestreview-2129767165
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 0ae435eda5b994748a58d1c690f8017b8870c2f0.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.11.1 -> 7.12.0
-Date: Thu, 20 Jun 2024 09:29:54 +0000
-Message-ID: <321216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 7.11.1 -> 7.12.0
+Date: Thu, 20 Jun 2024 09:29:55 +0000
+Message-ID: <321216.patch.6c43e77772f0@nixpkgs.nixlore.dev>
+In-Reply-To: <321216@nixpkgs.nixlore.dev>
+References: <321216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321216/commits/6c43e77772f0a62cc77320c11b68483621796c29
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #321188.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 74cf25b5ce30b91c6b21ff24e264d76bf1d10dc3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321216
-base-commit: 4ecf8a7f1b20bf0bbe29140815d929d3cf644277
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index 4e1797127b24..09485b3d7f1d 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.11.1";
++  version = "7.12.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-ROJ2aQY0NPZD2GcjdQ1OxbeXKC+60n791Nxs93CyJ/Y=";
++  hash = "sha256-k8Dp3MiWRNpWEGqYtt5o8FtL3fJ9AkIm+hjvW8r6qG0=";
+ }

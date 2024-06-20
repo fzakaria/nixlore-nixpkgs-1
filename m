@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: drop exceptiongroup input
-Date: Thu, 20 Jun 2024 20:53:24 +0000
-Message-ID: <311963.closed.1718916804@nixpkgs.nixlore.dev>
-In-Reply-To: <311963@nixpkgs.nixlore.dev>
-References: <311963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv/freebsd: revive
+Date: Thu, 20 Jun 2024 23:01:13 +0000
+Message-ID: <311795.c2181682737@nixpkgs.nixlore.dev>
+In-Reply-To: <311795@nixpkgs.nixlore.dev>
+References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311963
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795#issuecomment-2181682737
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Good news everyone! All of @paparodeo's concerns have been addressed. There are now stage0.nar.xz (1.8MB compressed, 5MB decompressed) and stage1.tar.xz (50MB compressed, 292MB decompressed). I was able to accomplish this by generating and committing a large list of unused files. I wasn't able to come up with a good method for doing it more generically, but this has the best savings anyway. I did verify that stdenv builds fine with the shrunken files.

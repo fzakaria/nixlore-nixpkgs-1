@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cnspec: 11.8.0 -> 11.9.0
-Date: Thu, 20 Jun 2024 08:21:49 +0000
-Message-ID: <321018.r2129767165@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 08:21:55 +0000
+Message-ID: <321018.merged.1718871715@nixpkgs.nixlore.dev>
 In-Reply-To: <321018@nixpkgs.nixlore.dev>
 References: <321018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321018#pullrequestreview-2129767165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321018
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 8a0a8b65dc082cde6ffcef029042c6935f9725f2.

@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iterm2:_3.4.23_=E2=86=92_3.5.2?=
-Date: Thu, 20 Jun 2024 20:51:59 +0000
-Message-ID: <313708.c2181543058@nixpkgs.nixlore.dev>
-In-Reply-To: <313708@nixpkgs.nixlore.dev>
-References: <313708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: add darwin support
+Date: Thu, 20 Jun 2024 21:44:19 +0000
+Message-ID: <313973.c2181610367@nixpkgs.nixlore.dev>
+In-Reply-To: <313973@nixpkgs.nixlore.dev>
+References: <313973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313708#issuecomment-2181543058
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313973#issuecomment-2181610367
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Result of `nixpkgs-review pr 313973` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- teams-for-linux

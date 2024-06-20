@@ -1,15 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] *bsd.mkDerivation: Fix comment about `STRIPBIN`
-Date: Thu, 20 Jun 2024 16:59:20 +0000
-Message-ID: <321270.merged.1718902760@nixpkgs.nixlore.dev>
-In-Reply-To: <321270@nixpkgs.nixlore.dev>
-References: <321270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware/amdgpu: change default opencl runtime
+Date: Thu, 20 Jun 2024 17:00:12 +0000
+Message-ID: <321297.rc1647879159@nixpkgs.nixlore.dev>
+In-Reply-To: <321297.rc1647877442@nixpkgs.nixlore.dev>
+References: <321297@nixpkgs.nixlore.dev> <321297.rc1647877442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321270
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321297#discussion_r1647879159
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8c50e09ae7e9392b91ebf8bd942568e597e2792.
+> diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
+> @@ -30,10 +41,7 @@ in {
+>  
+>      hardware.opengl = lib.mkIf cfg.opencl.enable {
+>        enable = lib.mkDefault true;
+> -      extraPackages = [
+> -        pkgs.rocmPackages.clr
+> -        pkgs.rocmPackages.clr.icd
+> -      ];
+> +      extraPackages = [ pkgs.mesa.opencl ];
+
+We should keep ROCm here as an option, I think, and add a global Mesa OpenCL option (that's on my list of yaks for this weekend probably). Also, which claim?

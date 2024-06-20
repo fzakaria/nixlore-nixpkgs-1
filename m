@@ -1,52 +1,34 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/console: add systemd-getty-generator
-Date: Thu, 20 Jun 2024 22:36:11 +0000
-Message-ID: <321358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/console: add systemd-getty-generator
+Date: Thu, 20 Jun 2024 22:36:12 +0000
+Message-ID: <321358.patch.bf8b3faa4064@nixpkgs.nixlore.dev>
+In-Reply-To: <321358@nixpkgs.nixlore.dev>
+References: <321358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321358/commits/bf8b3faa40640de75392b216b1b9813c50eff9f5
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-`systemd-getty-generator` is helpful for automatically adding a getty instance for all consoles enabled via the kernel command line with `console=`.
-
-This makes the instruction [here](https://github.com/nixos/nixpkgs/issues/84105#issuecomment-608084218) work OOTB just by adding the correct contents to `boot.kernelParams`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`systemd-getty-generator` is helpful for automatically adding a getty
+instance for all consoles enabled via the kernel command line with
+`console=`.
 ---
+ nixos/modules/config/console.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321358
-base-commit: 88130cec79267ea323ed7a31e60affbd9ca0cc3d
+diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+index 5aadc0836fe7..dcd56535547e 100644
+--- a/nixos/modules/config/console.nix
++++ b/nixos/modules/config/console.nix
+@@ -145,6 +145,8 @@ in
+     (mkIf cfg.enable (mkMerge [
+       { environment.systemPackages = [ pkgs.kbd ];
+ 
++        systemd.generators.systemd-getty-generator = "${config.systemd.package}/lib/systemd/system-generators/systemd-getty-generator";
++
+         # Let systemd-vconsole-setup.service do the work of setting up the
+         # virtual consoles.
+         environment.etc."vconsole.conf".source = vconsoleConf;

@@ -1,17 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Polexy" <Polexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/prosody:_provide_an_(internal)_escape_hat?= =?utf-8?q?ch_for_overriding_the_=E2=80=A6?=
-Date: Thu, 20 Jun 2024 10:04:23 +0000
-Message-ID: <321061.r2130009000@nixpkgs.nixlore.dev>
-In-Reply-To: <321061@nixpkgs.nixlore.dev>
-References: <321061@nixpkgs.nixlore.dev>
+Subject: Package request: Elang + FIPS
+Date: Thu, 20 Jun 2024 10:12:12 +0000
+Message-ID: <321227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321061#pullrequestreview-2130009000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321227
+X-GitHub-Login: Polexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
 
-Lets not mark this internal. We already have many options which can crash the program when used incorrectly.
+Please add Erlang with fips enabled version
+
+
+**Metadata**
+https://www.erlang.org/doc/apps/crypto/fips.html
+https://github.com/erlang/otp/issues/6566
+
+```
+# to check may use
+erl>
+crypto:info_fips().
+enabled
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321227

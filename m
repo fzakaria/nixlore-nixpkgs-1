@@ -1,19 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: patch out giflib dependency, format
-Date: Thu, 20 Jun 2024 18:16:24 +0000
-Message-ID: <319759.c2181269034@nixpkgs.nixlore.dev>
-In-Reply-To: <319759@nixpkgs.nixlore.dev>
-References: <319759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: 0.5.3 -> 0.5.4
+Date: Thu, 20 Jun 2024 18:21:22 +0000
+Message-ID: <319722.c2181280501@nixpkgs.nixlore.dev>
+In-Reply-To: <319722@nixpkgs.nixlore.dev>
+References: <319722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319759#issuecomment-2181269034
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319722#issuecomment-2181280501
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we need to provide a custom `npmConfigHook` that doesn't call `npm rebuild`, or patch the current hook if that's possible. I'll look further into it later which may be multiple days.
+Result of `nixpkgs-review pr 319722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-There was a much simpler way to skip building canvas: passing `--ignore-scripts` to `npm rebuild`.
+  1 package built:
 
-@mattpolzin can you test it on darwin?
+- mpvScripts.thumbnail

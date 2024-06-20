@@ -1,33 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] `lib`: Re-export expected builtins
-Date: Thu, 20 Jun 2024 16:17:09 +0000
-Message-ID: <321283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib.map: Export from lib.lists.map
+Date: Thu, 20 Jun 2024 16:17:10 +0000
+Message-ID: <321283.patch.4413a877bb3e@nixpkgs.nixlore.dev>
+In-Reply-To: <321283@nixpkgs.nixlore.dev>
+References: <321283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321283/commits/4413a877bb3e86eee0420e7f4beba0fcf02aa409
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I've been annoyed for too long about these builtins not being available under `lib.*`! This adds:
-- `lib.map` (previously only under `lib.lists`, `builtins` and in the default scope)
-- `lib.intersectAttrs` and `lib.attrsets.intersectAttrs` (previously only under `builtins`)
-- `lib.removeAttrs` (previously only under `lib.attrsets` and `builtins`)
-- `lib.match` (previously only under `lib.strings` and `builtins`)
-- `lib.split` (previously only under `lib.strings` and `builtins`)
-
-Ping @roberth
-
 ---
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321283
-base-commit: f16ae124e8ff2798662bd4a25a5260d410f5c16e
+diff --git a/lib/default.nix b/lib/default.nix
+index d5d47defb8e6..0e7b1d72337f 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -88,7 +88,7 @@ let
+       getBin getLib getDev getMan chooseDevOutputs zipWithNames zip
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
+       mapCartesianProduct updateManyAttrsByPath;
+-    inherit (self.lists) singleton forEach foldr fold foldl foldl' imap0 imap1
++    inherit (self.lists) singleton forEach map foldr fold foldl foldl' imap0 imap1
+       ifilter0 concatMap flatten remove findSingle findFirst any all count
+       optional optionals toList range replicate partition zipListsWith zipLists
+       reverseList listDfs toposort sort sortOn naturalSort compareLists take

@@ -1,17 +1,15 @@
-From: "pladypus" <pladypus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.sdras.night-owl: init 2.0.1
-Date: Thu, 20 Jun 2024 20:57:35 +0000
-Message-ID: <320649.c2181550295@nixpkgs.nixlore.dev>
-In-Reply-To: <320649@nixpkgs.nixlore.dev>
-References: <320649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] major updates, python 3.12 as default - 2024-06-19
+Date: Thu, 20 Jun 2024 21:08:10 +0000
+Message-ID: <320924.c2181565228@nixpkgs.nixlore.dev>
+In-Reply-To: <320924@nixpkgs.nixlore.dev>
+References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320649#issuecomment-2181550295
-X-GitHub-Login: pladypus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924#issuecomment-2181565228
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pladypus Any problem?
-
-I'm working on getting the correct formatter to work but no issues. Just limited on time.
+https://shells.darmstadt.ccc.de/~hexa/262.html

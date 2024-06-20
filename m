@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waylyrics: 0.3.11 -> 0.3.12
-Date: Thu, 20 Jun 2024 07:23:18 +0000
-Message-ID: <321184.patch.41d88dfb9b34@nixpkgs.nixlore.dev>
-In-Reply-To: <321184@nixpkgs.nixlore.dev>
-References: <321184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsl: make python both a build and runtime dependency
+Date: Thu, 20 Jun 2024 07:24:45 +0000
+Message-ID: <321150.rc1647091287@nixpkgs.nixlore.dev>
+In-Reply-To: <321150.patch.feabbe8bc4e0@nixpkgs.nixlore.dev>
+References: <321150@nixpkgs.nixlore.dev> <321150.patch.feabbe8bc4e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321184/commits/41d88dfb9b34f6da5b40a80179628b7bfd490a66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321150#discussion_r1647091287
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/waylyrics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+> @@ -61,6 +62,7 @@ stdenv.mkDerivation rec {
+>      "--with-psl-distfile=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+>      "--with-psl-file=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+>      "--with-psl-testfile=${publicsuffix-list}/share/publicsuffix/test_psl.txt"
+> +    "PYTHON=${lib.getBin buildPackages.python3}/bin/python3"
 
-diff --git a/pkgs/applications/audio/waylyrics/default.nix b/pkgs/applications/audio/waylyrics/default.nix
-index 15cec6faa8a7..69069f01243c 100644
---- a/pkgs/applications/audio/waylyrics/default.nix
-+++ b/pkgs/applications/audio/waylyrics/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "waylyrics";
--  version = "0.3.11";
-+  version = "0.3.12";
- 
-   src = fetchFromGitHub {
-     owner = "waylyrics";
-     repo = "waylyrics";
-     rev = "v${version}";
--    hash = "sha256-8jmB6kJUNHTT0w/1ADgjoMAP1zNpohsPl9FIGoh8UG4=";
-+    hash = "sha256-FfrgeUDKiM9m0mvKlu02KEuvsq+3Gv3yPFW1DIQw05I=";
-   };
- 
--  cargoHash = "sha256-hH9EQAH1uSD6uRUxKv7O3ewZsijrbCSWWY7EmC0Z7tI=";
-+  cargoHash = "sha256-xD46aKT18Kl+81Pfv+zleUUKhSV1Px7JFjhXw1/4cBA=";
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
-   buildInputs = [ openssl dbus ];
+```suggestion
+    "PYTHON=${lib.getExe buildPackages.python3}"
+```

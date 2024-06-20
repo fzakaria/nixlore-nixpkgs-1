@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb: 1.33.0 -> 1.33.1
-Date: Thu, 20 Jun 2024 18:59:24 +0000
-Message-ID: <321324.patch.c778efe8622e@nixpkgs.nixlore.dev>
-In-Reply-To: <321324@nixpkgs.nixlore.dev>
-References: <321324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poutine: add shell completions
+Date: Thu, 20 Jun 2024 19:00:50 +0000
+Message-ID: <321317.rc1648012823@nixpkgs.nixlore.dev>
+In-Reply-To: <321317.patch.d0fe03881d2b@nixpkgs.nixlore.dev>
+References: <321317@nixpkgs.nixlore.dev> <321317.patch.d0fe03881d2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321324/commits/c778efe8622e482386d524da39747a54ec88eeba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321317#discussion_r1648012823
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/spicedb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/poutine/package.nix b/pkgs/by-name/po/poutine/package.nix
+> @@ -15,13 +16,22 @@ buildGoModule rec {
+> [...]
+>    vendorHash = "sha256-/chq40j+puAI3KdI15vbZwrnzCKrU7g+Z/t9aOXQ1Sg=";
+>  
+>    ldflags = [
+>      "-s"
+>      "-w"
+>    ];
+>  
+> +  postInstall = ''
 
-diff --git a/pkgs/servers/spicedb/default.nix b/pkgs/servers/spicedb/default.nix
-index 412f8d4de2e9..a7afa073b122 100644
---- a/pkgs/servers/spicedb/default.nix
-+++ b/pkgs/servers/spicedb/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "spicedb";
--  version = "1.33.0";
-+  version = "1.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "spicedb";
-     rev = "v${version}";
--    hash = "sha256-DjicS/rrSMcdUkRPOJ5jon2uYVKF+3DkHBvM93v/CmQ=";
-+    hash = "sha256-qEEttgo7OqCEuC+mj2e5HW1IpIl5czxScBmaLiJJuUY=";
-   };
- 
-   vendorHash = "sha256-pqHDSQQMvfas9yeyhs5cWokBPISQygz2aHf6W5Zc+co=";
+Could you add `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)` to improve cross compilation?

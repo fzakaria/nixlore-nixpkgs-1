@@ -1,23 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Thu, 20 Jun 2024 17:02:23 +0000
-Message-ID: <320432.c2181153441@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 17:04:55 +0000
+Message-ID: <320432.c2181157325@nixpkgs.nixlore.dev>
 In-Reply-To: <320432@nixpkgs.nixlore.dev>
 References: <320432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2181153441
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2181157325
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still get this on x86_64-linux:
-```
-      >   = note: /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lgcc_s: No such file or directory
-       >           clang: error: linker command failed with exit code 1 (use -v to see invocation)
-       >
-       >
-       > error: could not compile `typenum` (build script) due to 1 previous error
-       > failed to run: /nix/store/qyw7qc22j2ngf9wip8sxagaxb0387gnq-cargo-1.78.0/bin/cargo build --manifest-path /build/rustc-1.78.0-src/src/bootstrap/Cargo.toml --frozen
-```
+@tomberek Yes, this seems to still occur on aarch64-linux as well. Not entirely sure why we are still facing this issue. Looking at the documentation comments in `config.example.toml` in rust, it should work. Likely an upstream issue with rustc not detecting things right?

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itools: init at 1.1
-Date: Thu, 20 Jun 2024 08:25:28 +0000
-Message-ID: <315797.merged.1718871928@nixpkgs.nixlore.dev>
-In-Reply-To: <315797@nixpkgs.nixlore.dev>
-References: <315797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
+Date: Thu, 20 Jun 2024 12:42:33 +0000
+Message-ID: <315874.c2180575863@nixpkgs.nixlore.dev>
+In-Reply-To: <315874@nixpkgs.nixlore.dev>
+References: <315874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#issuecomment-2180575863
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e8a5c8be07ac2dd8980f1072d473d4f6a74c039.
+I feel like getting this to be reviewed and tested will take a lot of time. @jtojnar so can we just drop all changes to PAM except for gdm-password, and get this merged?

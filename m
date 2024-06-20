@@ -1,23 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsimd: fix cross compilation
-Date: Thu, 20 Jun 2024 15:20:59 +0000
-Message-ID: <321253.rc1647758655@nixpkgs.nixlore.dev>
-In-Reply-To: <321253.rc1647659708@nixpkgs.nixlore.dev>
-References: <321253@nixpkgs.nixlore.dev> <321253.rc1647659708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stevenblack-blocklist: 3.14.71 -> 3.14.79
+Date: Thu, 20 Jun 2024 15:21:54 +0000
+Message-ID: <321133.c2180968513@nixpkgs.nixlore.dev>
+In-Reply-To: <321133@nixpkgs.nixlore.dev>
+References: <321133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321253#discussion_r1647758655
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321133#issuecomment-2180968513
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-> @@ -32,16 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
->      cmake
->    ];
->  
-> +  buildInputs = [
-> +    doctest
+Result of `nixpkgs-review pr 321133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Well remembered, we should set `strictDeps = true;` then.
+  1 package built:
+
+- stevenblack-blocklist

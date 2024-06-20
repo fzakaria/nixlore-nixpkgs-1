@@ -1,86 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.dask: 2024.6.0 -> 2024.6.2
-Date: Thu, 20 Jun 2024 06:58:47 +0000
-Message-ID: <321175.patch.3bb7edec4278@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.dask-expr: 1.1.3 -> 1.1.4
+Date: Thu, 20 Jun 2024 06:58:48 +0000
+Message-ID: <321175.patch.2f3ea2a07f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <321175@nixpkgs.nixlore.dev>
 References: <321175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321175/commits/3bb7edec427852e98e5c061cec2a13ea519d40d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321175/commits/2f3ea2a07f3b0cd533ba33ccd3fe0bedbadc6b35
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/dask/compare/refs/tags/2024.6.0...2024.6.2
-
-Changelog: https://docs.dask.org/en/latest/changelog.html
+Diff: https://github.com/dask/dask-expr/compare/refs/tags/v1.1.3...v1.1.4
 ---
- .../python-modules/dask/default.nix           | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/dask-expr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 08ce62f9e701..c4988b4c8c5b 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -41,7 +41,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "dask";
--    version = "2024.6.0";
-+    version = "2024.6.2";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
+index 930581b563a6..e5e4a1342051 100644
+--- a/pkgs/development/python-modules/dask-expr/default.nix
++++ b/pkgs/development/python-modules/dask-expr/default.nix
+@@ -15,7 +15,7 @@
  
-     disabled = pythonOlder "3.9";
-@@ -50,7 +50,7 @@ let
-       owner = "dask";
-       repo = "dask";
-       rev = "refs/tags/${version}";
--      hash = "sha256-HtWxVWMk0G2OeBnZKLF5tuOohPbg20Ufl+VH/MX8vK0=";
-+      hash = "sha256-5jG9hx1tZkqLwjWF73Fm2oJBuejbq4a7GP9fMd8hRJg=";
-     };
+ buildPythonPackage rec {
+   pname = "dask-expr";
+-  version = "1.1.3";
++  version = "1.1.5";
+   pyproject = true;
  
-     build-system = [
-@@ -69,7 +69,7 @@ let
-       toolz
-     ];
+   disabled = pythonOlder "3.9";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = "dask-expr";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-20gVzmOnVWoPGrGcLp8nhAoiHWunaYZIXOxYho7ZhUs=";
++    hash = "sha256-ON2Fyyq5fa0TgS28v6FAbR6MpI1k8EOS8HWchfZyT+g=";
+   };
  
--    passthru.optional-dependencies = lib.fix (self: {
-+    optional-dependencies = lib.fix (self: {
-       array = [ numpy ];
-       complete = [
-         pyarrow
-@@ -97,8 +97,8 @@ let
-         hypothesis
-         pytest-asyncio
-       ]
--      ++ passthru.optional-dependencies.array
--      ++ passthru.optional-dependencies.dataframe
-+      ++ self.optional-dependencies.array
-+      ++ self.optional-dependencies.dataframe
-       ++ lib.optionals (!arrow-cpp.meta.broken) [
-         # support is sparse on aarch64
-         pyarrow
-@@ -111,15 +111,15 @@ let
-       echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
- 
-       substituteInPlace setup.py \
--        --replace "import versioneer" "" \
--        --replace "version=versioneer.get_version()," "version='${version}'," \
--        --replace "cmdclass=versioneer.get_cmdclass()," ""
-+        --replace-fail "import versioneer" "" \
-+        --replace-fail "version=versioneer.get_version()," "version='${version}'," \
-+        --replace-fail "cmdclass=versioneer.get_cmdclass()," ""
- 
-       substituteInPlace pyproject.toml \
--        --replace ', "versioneer[toml]==0.29"' "" \
--        --replace " --durations=10" "" \
--        --replace " --cov-config=pyproject.toml" "" \
--        --replace "\"-v" "\" "
-+        --replace-fail ', "versioneer[toml]==0.29"' "" \
-+        --replace-fail " --durations=10" "" \
-+        --replace-fail " --cov-config=pyproject.toml" "" \
-+        --replace-fail "\"-v" "\" "
-     '';
- 
-     pytestFlagsArray = [
+   postPatch = ''

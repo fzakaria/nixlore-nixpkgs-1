@@ -1,53 +1,94 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] edk2: 202402 -> 202405
-Date: Thu, 20 Jun 2024 01:57:55 +0000
-Message-ID: <321143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] edk2: simplify src by using postFetch
+Date: Thu, 20 Jun 2024 01:57:56 +0000
+Message-ID: <321143.patch.161355f6c371@nixpkgs.nixlore.dev>
+In-Reply-To: <321143@nixpkgs.nixlore.dev>
+References: <321143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321143/commits/161355f6c3713deb29f2bfcb954ba9fc7c630217
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+❯ ls -ld result-new result-statusquo
+lrwxrwxrwx - adam 19 Jun 21:20 result-new -> /nix/store/srk9dl484fh6fr4qpzxah0cwmhhz86xd-source
+lrwxrwxrwx - adam 19 Jun 21:09 result-statusquo -> /nix/store/p3kl9i7xwpaczbh30riqgj1z51w1zilr-edk2-unvendored-src
 
-https://github.com/tianocore/edk2/releases/tag/edk2-stable202405
-
-- **edk2: simplify src by using postFetch**
-- **edk2: move to by-name**
-- **edk2: add updateScript and changelog**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+❯ diff -r result-new result-statusquo
+diff: result-new/EmulatorPkg/Unix/Host/X11IncludeHack: No such file or directory
+diff: result-statusquo/EmulatorPkg/Unix/Host/X11IncludeHack: No such file or directory
 ---
+ pkgs/development/compilers/edk2/default.nix | 37 +++++++++------------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321143
-base-commit: 794e497348ea2019c258aeefc2c9526a0873f9be
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index cd15f29e370c..524ff18471b8 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -1,10 +1,7 @@
+ { stdenv
+-, clangStdenv
+ , fetchFromGitHub
+ , fetchpatch
+-, runCommand
+ , libuuid
+-, python3
+ , bc
+ , lib
+ , buildPackages
+@@ -31,7 +28,7 @@ buildType = if stdenv.isDarwin then
+   else
+     "GCC5";
+ 
+-edk2 = stdenv.mkDerivation rec {
++edk2 = stdenv.mkDerivation {
+   pname = "edk2";
+   version = "202402";
+ 
+@@ -48,29 +45,27 @@ edk2 = stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  srcWithVendoring = fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "tianocore";
+     repo = "edk2";
+     rev = "edk2-stable${edk2.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-Nurm6QNKCyV6wvbj0ELdYAL7mbZ0yg/tTwnEJ+N18ng=";
++    hash = "sha256-xIOaM4l08R7OqYgCIl17qeKO0xWy+3qTwyrknzQWA40=";
++
++    # We don't want EDK2 to keep track of OpenSSL,
++    # they're frankly bad at it.
++    postFetch = ''
++      rm -rf $out/CryptoPkg/Library/OpensslLib/openssl
++      mkdir -p $out/CryptoPkg/Library/OpensslLib/openssl
++      tar --strip-components=1 -xf ${buildPackages.openssl.src} -C $out/CryptoPkg/Library/OpensslLib/openssl
++
++      # Fix missing INT64_MAX include that edk2 explicitly does not provide
++      # via it's own <stdint.h>. Let's pull in openssl's definition instead:
++      sed -i $out/CryptoPkg/Library/OpensslLib/openssl/crypto/property/property_parse.c \
++          -e '1i #include "internal/numbers.h"'
++    '';
+   };
+ 
+-  # We don't want EDK2 to keep track of OpenSSL,
+-  # they're frankly bad at it.
+-  src = runCommand "edk2-unvendored-src" { } ''
+-    cp --no-preserve=mode -r ${srcWithVendoring} $out
+-    rm -rf $out/CryptoPkg/Library/OpensslLib/openssl
+-    mkdir -p $out/CryptoPkg/Library/OpensslLib/openssl
+-    tar --strip-components=1 -xf ${buildPackages.openssl.src} -C $out/CryptoPkg/Library/OpensslLib/openssl
+-    chmod -R +w $out/
+-
+-    # Fix missing INT64_MAX include that edk2 explicitly does not provide
+-    # via it's own <stdint.h>. Let's pull in openssl's definition instead:
+-    sed -i $out/CryptoPkg/Library/OpensslLib/openssl/crypto/property/property_parse.c \
+-        -e '1i #include "internal/numbers.h"'
+-  '';
+-
+   nativeBuildInputs = [ pythonEnv ];
+   depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.bash ];
+   depsHostHost = [ libuuid ];

@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware/amdgpu: change default opencl runtime
-Date: Thu, 20 Jun 2024 17:00:12 +0000
-Message-ID: <321297.rc1647879159@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 17:01:10 +0000
+Message-ID: <321297.rc1647880288@nixpkgs.nixlore.dev>
 In-Reply-To: <321297.rc1647877442@nixpkgs.nixlore.dev>
 References: <321297@nixpkgs.nixlore.dev> <321297.rc1647877442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321297#discussion_r1647879159
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321297#discussion_r1647880288
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -      ];
 > +      extraPackages = [ pkgs.mesa.opencl ];
 
-We should keep ROCm here as an option, I think, and add a global Mesa OpenCL option (that's on my list of yaks for this weekend probably). Also, which claim?
+That rusticl is faster than rocm. Or more generally speaking better.

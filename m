@@ -1,27 +1,20 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Clean up cross bootstrapping
-Date: Thu, 20 Jun 2024 14:45:47 +0000
-Message-ID: <320852.rc1647707600@nixpkgs.nixlore.dev>
-In-Reply-To: <320852.rc1645525717@nixpkgs.nixlore.dev>
-References: <320852@nixpkgs.nixlore.dev> <320852.rc1645525717@nixpkgs.nixlore.dev>
+Subject: Re: Backport request: neovim-0.10.0
+Date: Thu, 20 Jun 2024 14:50:31 +0000
+Message-ID: <321051.c2180902997@nixpkgs.nixlore.dev>
+In-Reply-To: <321051@nixpkgs.nixlore.dev>
+References: <321051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320852#discussion_r1647707600
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321051#issuecomment-2180902997
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -41,25 +41,43 @@ in lib.init bootStages ++ [
-> [...]
-> +
-> +      cc = null;
-> +      hasCC = false;
-> +
-> +      extraNativeBuildInputs = old.extraNativeBuildInputs
-> +        ++ lib.optionals
-> +             (hostPlatform.isLinux && !buildPlatform.isLinux)
-> +             [ buildPackages.patchelf ]
+Updates that include breaking changes are unacceptable.
 
-I suppose [glass houses](https://github.com/rhelmot/nixpkgs/blob/a7cf88713e88a75074eaaf65c21692a2fc5542c1/pkgs/stdenv/freebsd/default.nix#L315) and so forth
+see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
+> Minor versions with new functionality, but no breaking changes
+
+see also https://github.com/NixOS/nixpkgs/pull/313359

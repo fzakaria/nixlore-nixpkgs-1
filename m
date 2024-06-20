@@ -1,36 +1,45 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] edk2: 202402 -> 202405
-Date: Thu, 20 Jun 2024 13:53:31 +0000
-Message-ID: <321143.rc1647619102@nixpkgs.nixlore.dev>
-In-Reply-To: <321143.rc1646911022@nixpkgs.nixlore.dev>
-References: <321143@nixpkgs.nixlore.dev> <321143.rc1646911022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.77.0 -> 1.77.1
+Date: Thu, 20 Jun 2024 13:54:31 +0000
+Message-ID: <321261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321143#discussion_r1647619102
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321261
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-> @@ -48,29 +46,27 @@ edk2 = stdenv.mkDerivation rec {
-> [...]
-> +    postFetch = ''
-> +      rm -rf $out/CryptoPkg/Library/OpensslLib/openssl
-> +      mkdir -p $out/CryptoPkg/Library/OpensslLib/openssl
-> +      tar --strip-components=1 -xf ${buildPackages.openssl.src} -C $out/CryptoPkg/Library/OpensslLib/openssl
-> +
-> +      # Fix missing INT64_MAX include that edk2 explicitly does not provide
-> +      # via it's own <stdint.h>. Let's pull in openssl's definition instead:
-> +      sed -i $out/CryptoPkg/Library/OpensslLib/openssl/crypto/property/property_parse.c \
+## Things done
 
-Yeah, `nix-update` doesn't know how to handle the source hash not being in `src`. 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-nix_update.errors.UpdateError: Could not find a url in the derivations src attribute
-```
+---
 
-I think our options are either:
+Add a :+1: [reaction] to [pull requests you find important].
 
-1. Move back to the separate `runCommand` wrapper we had before this PR, and write a custom update script
-2. Accept that we'll have to re-fetch the source if we want to modify the content in that previous `runCommand` (e.g. the openssl replacement I put in `postFetch` and you moved to `postPatch`)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321261
+base-commit: 0abe6cae0cb7f63c2e966b1a3784d3935b539986

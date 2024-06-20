@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gabutdm: 2.1.6 -> 2.2.8
-Date: Thu, 20 Jun 2024 14:27:27 +0000
-Message-ID: <321222.c2180851681@nixpkgs.nixlore.dev>
-In-Reply-To: <321222@nixpkgs.nixlore.dev>
-References: <321222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] violet: 0.4.6 -> 0.5.0
+Date: Thu, 20 Jun 2024 14:28:08 +0000
+Message-ID: <321210.c2180853068@nixpkgs.nixlore.dev>
+In-Reply-To: <321210@nixpkgs.nixlore.dev>
+References: <321210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321222#issuecomment-2180851681
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321210#issuecomment-2180853068
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321222` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 321210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- gabutdm
+- violet

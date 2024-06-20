@@ -1,17 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] lix: 2.90-beta.1 -> 2.90.0-rc1
-Date: Thu, 20 Jun 2024 08:44:41 +0000
-Message-ID: <321090.c2180144980@nixpkgs.nixlore.dev>
-In-Reply-To: <321090@nixpkgs.nixlore.dev>
-References: <321090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.weatherflow4py: 0.2.20 -> 0.2.21
+Date: Thu, 20 Jun 2024 08:44:48 +0000
+Message-ID: <321198.c2180145179@nixpkgs.nixlore.dev>
+In-Reply-To: <321198@nixpkgs.nixlore.dev>
+References: <321198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321090#issuecomment-2180144980
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321198#issuecomment-2180145179
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/5e952b64ad938a827829d28de4c680b924bf02ce/pkgs/tools/package-management/lix/common.nix#L223
+Result of `nixpkgs-review pr 321198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I suppose libnix should now be liblix?
+  5 packages built:
+
+- home-assistant-component-tests.weatherflow_cloud
+- python311Packages.weatherflow4py
+- python311Packages.weatherflow4py.dist
+- python312Packages.weatherflow4py
+- python312Packages.weatherflow4py.dist

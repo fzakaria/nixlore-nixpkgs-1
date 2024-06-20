@@ -1,17 +1,20 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Plasma 6.1
-Date: Wed, 19 Jun 2024 19:53:22 +0000
-Message-ID: <314371.c2179381301@nixpkgs.nixlore.dev>
-In-Reply-To: <314371@nixpkgs.nixlore.dev>
-References: <314371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: init services
+Date: Thu, 20 Jun 2024 12:43:05 +0000
+Message-ID: <314440.c2180576855@nixpkgs.nixlore.dev>
+In-Reply-To: <314440@nixpkgs.nixlore.dev>
+References: <314440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314371#issuecomment-2179381301
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2180576855
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am keen to stay on stable if possible but also want Plasma 6.1.
+Radicle v1.0.0-rc.11 [has been released](https://radicle.zulipchat.com/#narrow/stream/409174-announcements/topic/1.2E0.2E0-rc.2E11).
+This includes some breaking changes, notable:
+>radicle-httpd and rad-web are no longer part of this release, they are
+>now part of the radicle-explorer repo and will be released separately.
 
-The DE is the base of stability for your computer so this doesn't have much sense. The better way in such case is to switch to unstable and get software which is critical for you selectively from stable.
+Do you want to include the newer release here in the PR and update the raddicle-httpd service, or should we merge this one and update radicle alongside this module in a seperate PR?

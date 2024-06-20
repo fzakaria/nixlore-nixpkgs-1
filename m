@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routinator: 0.13.2 -> 0.14.0
-Date: Thu, 20 Jun 2024 18:19:21 +0000
-Message-ID: <321311.patch.747eeb536236@nixpkgs.nixlore.dev>
-In-Reply-To: <321311@nixpkgs.nixlore.dev>
-References: <321311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1171 -> 3.0.1172
+Date: Thu, 20 Jun 2024 18:19:23 +0000
+Message-ID: <321192.merged.1718907563@nixpkgs.nixlore.dev>
+In-Reply-To: <321192@nixpkgs.nixlore.dev>
+References: <321192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321311/commits/747eeb536236c1b5fac68f6e1fab9ceb7ff9e331
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321192
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/routinator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
-index 1276bd273130..16badea16908 100644
---- a/pkgs/servers/routinator/default.nix
-+++ b/pkgs/servers/routinator/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "routinator";
--  version = "0.13.2";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-DCejOfL+c04MABweyuvDLImlYKj/SONxBfXD/4OVzH0=";
-+    hash = "sha256-SUcAhXIPgYGFkUIgSrUJrxwWQvkkmWG/d12hv8+PQI0=";
-   };
- 
--  cargoHash = "sha256-X+pAvudfbxng6kMv0NO00v6mMBXUMaXvZb/L1OgWd38=";
-+  cargoHash = "sha256-1JxAbQPCQqDVry3wGIdY4q18rzCXlJ7Dnc8LIvhkW1g=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
+Merged into master as cf2f3ec8fdccfdf35b2f6205e3793b6c55b935d8.

@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-zigbuild: 0.18.4 -> 0.19.0
-Date: Thu, 20 Jun 2024 13:37:59 +0000
-Message-ID: <321257.patch.af7995aa159d@nixpkgs.nixlore.dev>
-In-Reply-To: <321257@nixpkgs.nixlore.dev>
-References: <321257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: fix build, move to by-name
+Date: Thu, 20 Jun 2024 13:38:00 +0000
+Message-ID: <321236.c2180726611@nixpkgs.nixlore.dev>
+In-Reply-To: <321236@nixpkgs.nixlore.dev>
+References: <321236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321257/commits/af7995aa159dead11d8bd826035a028fa96ca876
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321236#issuecomment-2180726611
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-zigbuild/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Oh, that's too bad, we're not really fixing the build as both Electrons are EOL...
+> Electron 30 does seem preferable in this case, I think.
 
-diff --git a/pkgs/development/tools/rust/cargo-zigbuild/default.nix b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-index 4ffd90ca1f83..d4ba928a104d 100644
---- a/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-+++ b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-zigbuild";
--  version = "0.18.4";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-J9R/cT58wjvDcS5AKhGtbxbFYiNGFBmrLtIF2CfTIaE=";
-+    hash = "sha256-1WTV6XqV9Y7d6WlH7rBb0Lfki6ftf+3z/azqQwzcOts=";
-   };
- 
--  cargoHash = "sha256-F9QOlYpKAQx7xF6yyGa/tOkziEyXCg5LW6gH0X6uXRc=";
-+  cargoHash = "sha256-Msi3V8mVnz9AqXdci79N9cbCouOyvVI4NdUAFP2IEsg=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+But then, we're not fixing the process. And there's the issue of application not working properly still.
+The fix has to come from upstream. We don't have a good fix here.
+I'd keep format right and seek a fix at upstream.
+Also, whoever wants to still use this package can add the security exception.
+
+I'd favor keeping package right.
+
+@wegank What do we do?

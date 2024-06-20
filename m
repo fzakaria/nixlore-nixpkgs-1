@@ -1,15 +1,27 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2024-04-30 -> 8.2-unstable-2024-06-13
-Date: Thu, 20 Jun 2024 01:16:58 +0000
-Message-ID: <316783.c2179646523@nixpkgs.nixlore.dev>
-In-Reply-To: <316783@nixpkgs.nixlore.dev>
-References: <316783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Thu, 20 Jun 2024 01:18:39 +0000
+Message-ID: <316975.rc1646809972@nixpkgs.nixlore.dev>
+In-Reply-To: <316975.rc1646700755@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev> <316975.rc1646700755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316783#issuecomment-2179646523
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1646809972
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been done @JohnRTitor, please review whether the commits are fine, thank you in advance
+> diff --git a/nixos/modules/services/video/wivrn.nix b/nixos/modules/services/video/wivrn.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +          '';
+> +          default = {
+> +            scale = 0.8;
+> +            bitrate = 50000000;
+> +            encoders = [
+> +              {
+> +                encoder = "x264";
+> +                codec = "h265";
+
+With it needing to be enabled, I believe it functions more as a template.

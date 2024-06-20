@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FidgetingBits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] zsh-zhooks: init at 0-unstable-10-31-2021
-Date: Thu, 20 Jun 2024 18:56:26 +0000
-Message-ID: <321321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add fidgetingbits
+Date: Thu, 20 Jun 2024 18:56:27 +0000
+Message-ID: <321321.patch.e961383ee45e@nixpkgs.nixlore.dev>
+In-Reply-To: <321321@nixpkgs.nixlore.dev>
+References: <321321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321321/commits/e961383ee45ef69778653468af5ae9ee9a3cf7d1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #296562.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 453e3947068d9beb1153b59f0062d84b20b5f969)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321321
-base-commit: e71c475a83880ca7c95ea5b35710448c76e5b743
+ maintainers/maintainer-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a05e8a8d63f..11405ab34839 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6709,6 +6709,18 @@
+     githubId = 8182846;
+     name = "Francesco Gazzetta";
+   };
++  fidgetingbits = {
++    name = "fidgetingbits";
++    email = "nixpkgs.xe7au@passmail.net";
++    matrix = "@fidgetingbits:matrix.org";
++    github = "fidgetingbits";
++    githubId = 13679876;
++    keys = [
++      { fingerprint = "U+vNNrQxJRj3NPu9EoD0LFZssRbk6LBg4YPN5nFvQvs"; }
++      { fingerprint = "lX5ewVcaQLxuzqI92gujs3jFNki4d8qF+PATexMijoQ"; }
++      { fingerprint = "elY15tXap1tddxbBVoUoAioe1u0RDWti5rc9cauSmwo"; }
++    ];
++  };
+   figsoda = {
+     email = "figsoda@pm.me";
+     matrix = "@figsoda:matrix.org";

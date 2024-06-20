@@ -1,32 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.11.1 -> 7.12.0
-Date: Thu, 20 Jun 2024 07:57:40 +0000
-Message-ID: <321188.patch.74cf25b5ce30@nixpkgs.nixlore.dev>
-In-Reply-To: <321188@nixpkgs.nixlore.dev>
-References: <321188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.18.18 -> 0.18.19
+Date: Thu, 20 Jun 2024 07:57:48 +0000
+Message-ID: <321163.r2129699419@nixpkgs.nixlore.dev>
+In-Reply-To: <321163@nixpkgs.nixlore.dev>
+References: <321163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321188/commits/74cf25b5ce30b91c6b21ff24e264d76bf1d10dc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321163#pullrequestreview-2129699419
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index 4e1797127b24..09485b3d7f1d 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.11.1";
-+  version = "7.12.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-ROJ2aQY0NPZD2GcjdQ1OxbeXKC+60n791Nxs93CyJ/Y=";
-+  hash = "sha256-k8Dp3MiWRNpWEGqYtt5o8FtL3fJ9AkIm+hjvW8r6qG0=";
- }
+Result of `nixpkgs-review pr 321163` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- eza
+- eza.man
+
+LGTM
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

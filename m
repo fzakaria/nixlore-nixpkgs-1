@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.xxxx.stow
-Date: Thu, 20 Jun 2024 07:15:23 +0000
-Message-ID: <321182.c2179980908@nixpkgs.nixlore.dev>
-In-Reply-To: <321182@nixpkgs.nixlore.dev>
-References: <321182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.76.1 -> 1.77.0
+Date: Thu, 20 Jun 2024 07:17:58 +0000
+Message-ID: <321080.merged.1718867878@nixpkgs.nixlore.dev>
+In-Reply-To: <321080@nixpkgs.nixlore.dev>
+References: <321080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321182#issuecomment-2179980908
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321080
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cross-compiling-perl-packages-like-stow-riscv-aarch/39221/2
+Merged into master as 98e8403e17536bc4d6b1655ede9775809cdea615.

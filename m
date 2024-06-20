@@ -1,8 +1,8 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport release-24.05] `lib`: Re-export expected builtins
-Date: Thu, 20 Jun 2024 18:00:32 +0000
-Message-ID: <321309.closed.1718906432@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 18:00:34 +0000
+Message-ID: <321309.reopened.1718906434@nixpkgs.nixlore.dev>
 In-Reply-To: <321309@nixpkgs.nixlore.dev>
 References: <321309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

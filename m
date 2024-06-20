@@ -1,109 +1,95 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libkrun: 1.9.2 -> 1.9.3, add more options
-Date: Thu, 20 Jun 2024 22:41:46 +0000
-Message-ID: <321359.patch.0d44d96f5b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] krun: init at 0-unstable-2024-06-18
+Date: Thu, 20 Jun 2024 22:41:47 +0000
+Message-ID: <321359.patch.ab4247be8c8d@nixpkgs.nixlore.dev>
 In-Reply-To: <321359@nixpkgs.nixlore.dev>
 References: <321359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359/commits/0d44d96f5b9b838358fbdead146ddee8d551c858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359/commits/ab4247be8c8dd04b8bd49057e0fdd64a95f8937c
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libkrun/default.nix | 46 +++++++++++++------
- 1 file changed, 32 insertions(+), 14 deletions(-)
+ pkgs/by-name/kr/krun/package.nix | 70 ++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/kr/krun/package.nix
 
-diff --git a/pkgs/development/libraries/libkrun/default.nix b/pkgs/development/libraries/libkrun/default.nix
-index de0e20d93ff2..30730d38a6f7 100644
---- a/pkgs/development/libraries/libkrun/default.nix
-+++ b/pkgs/development/libraries/libkrun/default.nix
-@@ -6,54 +6,72 @@
- , pkg-config
- , glibc
- , openssl
-+, libepoxy
-+, libdrm
-+, pipewire
-+, virglrenderer
- , libkrunfw
-+, llvmPackages
- , rustc
-+, withGpu ? false
-+, withSound ? false
-+, withNet ? false
- , sevVariant ? false
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libkrun";
-   version = "1.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "libkrun";
--    rev = "refs/tags/v${version}";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     hash = "sha256-LIp2/794gbHPweBJcHCjbF0m+bJAs0SPF7WivW7fxLI=";
-   };
- 
-+  outputs = [ "out" "dev" ];
+diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
+new file mode 100644
+index 000000000000..d851203a30fd
+--- /dev/null
++++ b/pkgs/by-name/kr/krun/package.nix
+@@ -0,0 +1,70 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, rustPlatform
++, libiconv
++, libkrun
++, makeWrapper
++, passt
++, sommelier
++, mesa
++, opengl-driver ? mesa.drivers
++, withSommelier ? false
++}:
 +
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-g4ceYi16mjEgvWTAQEW8ShT/e5IKnlgLgk49Mg0N2fQ=";
-   };
- 
-   nativeBuildInputs = [
-+    llvmPackages.clang
-     rustPlatform.cargoSetupHook
-     cargo
-     rustc
--  ] ++ lib.optionals sevVariant [
--    pkg-config
--  ];
-+  ] ++ lib.optional (sevVariant || withGpu) pkg-config;
- 
-   buildInputs = [
-     (libkrunfw.override { inherit sevVariant; })
-     glibc
-     glibc.static
--  ] ++ lib.optionals sevVariant [
--    openssl
--  ];
-+  ] ++ lib.optionals withGpu [ libepoxy libdrm virglrenderer ]
-+    ++ lib.optional withSound pipewire
-+    ++ lib.optional sevVariant openssl;
++rustPlatform.buildRustPackage rec {
++  pname = "krun";
++  version = "0-unstable-2024-06-18";
 +
-+  env.LIBCLANG_PATH = "${llvmPackages.clang-unwrapped.lib}/lib/libclang.so";
- 
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
--  ] ++ lib.optionals sevVariant [
--    "SEV=1"
--  ];
-+  ] ++ lib.optional withGpu "GPU=1"
-+    ++ lib.optional withSound "SND=1"
-+    ++ lib.optional withNet "NET=1"
-+    ++ lib.optional sevVariant "SEV=1";
++  src = fetchFromGitHub {
++    owner = "slp";
++    repo = pname;
++    rev = "912afa5c6525b7c8f83dffd65ec4b1425b3f7521";
++    hash = "sha256-rDuxv3UakAemDnj4Nsbpqsykts2IcseuQmDwO24L+u8=";
++  };
 +
-+  postInstall = ''
-+    mkdir -p $dev/lib/pkgconfig
-+    mv $out/lib64/pkgconfig $dev/lib/pkgconfig
-+    mv $out/include $dev/include
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/slp/krun/pull/39.diff";
++      hash = "sha256-CV69L+VDDLRcWgpgDCAYKLlTU9ytFcHhzNgOibWD8KY=";
++    })
++    (fetchpatch {
++      url = "https://github.com/slp/krun/pull/38.diff";
++      hash = "sha256-cK3iDhh+33H16V65lWUXahjmpSxI1HhiLUmkjfkRB7A=";
++    })
++  ];
++
++  cargoHash = "sha256-NahnigxJaY2QwWnySCRrnf3JyqZ+7jRA1CpE7ON0OOE=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    makeWrapper
++  ];
++
++  buildInputs = [
++    (libkrun.override {
++      withGpu = true;
++      withNet = true;
++    })
++  ];
++
++  # Allow for sommelier to be disabled as it can cause problems.
++  wrapArgs = [
++    "--prefix PATH : ${lib.makeBinPath (lib.optional withSommelier [ sommelier ] ++ [ passt ])}"
++  ];
++
++  postFixup = ''
++    wrapProgram $out/bin/krun $wrapArgs \
++      --set-default OPENGL_DRIVER ${opengl-driver}
 +  '';
- 
-   meta = with lib; {
-     description = "Dynamic library providing Virtualization-based process isolation capabilities";
-     homepage = "https://github.com/containers/libkrun";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ nickcao ];
-+    maintainers = with maintainers; [ nickcao RossComputerGuy ];
-     platforms = libkrunfw.meta.platforms;
-   };
--}
-+})
++
++  meta = {
++    description = "Run programs from your system in a microVM";
++    homepage = "https://github.com/slp/krun";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ RossComputerGuy ];
++    platforms = libkrun.meta.platforms;
++    mainProgram = "krun";
++  };
++}

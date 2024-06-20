@@ -1,15 +1,15 @@
-From: "Postboote1" <Postboote1@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mapscii
-Date: Thu, 20 Jun 2024 07:17:03 +0000
-Message-ID: <321045.closed.1718867823@nixpkgs.nixlore.dev>
-In-Reply-To: <321045@nixpkgs.nixlore.dev>
-References: <321045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spsdk: relax dependency on requests
+Date: Thu, 20 Jun 2024 07:18:46 +0000
+Message-ID: <321011.c2179986478@nixpkgs.nixlore.dev>
+In-Reply-To: <321011@nixpkgs.nixlore.dev>
+References: <321011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321045
-X-GitHub-Login: Postboote1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321011#issuecomment-2179986478
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+done in #320892

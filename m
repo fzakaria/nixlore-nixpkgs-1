@@ -1,19 +1,36 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: clean up wrapper, add options and format
-Date: Thu, 20 Jun 2024 09:01:51 +0000
-Message-ID: <321076.c2180178982@nixpkgs.nixlore.dev>
-In-Reply-To: <321076@nixpkgs.nixlore.dev>
-References: <321076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] nixos/nextcloud: remove spurious warning referencing 24.11
+Date: Thu, 20 Jun 2024 09:02:54 +0000
+Message-ID: <321093.c2180180900@nixpkgs.nixlore.dev>
+In-Reply-To: <321093@nixpkgs.nixlore.dev>
+References: <321093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321076#issuecomment-2180178982
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321093#issuecomment-2180180900
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linsui Well, the main benefit is making sure those packages are installed/deleted with the program and that it functions as it should out of the box.
+Apologies, this must have been my fuckup.
 
-For example, say that I want to try yazi but `unar` has not been added to the wrapper. This means I also need to install `unar` in order to preview archive files. As such, I need to remember to remove `unar` when I no longer want to use yazi, else I'd have a package I don't need in my PATH, which also won't be cleaned up by the GC.
+Le jeu. 20 juin 2024, 11:01, Shawn8901 ***@***.***> a écrit :
 
-Therefore, by adding the tools we need to the wrapper, we're effectively coupling them to the main program.
+> I wa s also wondering about that warning but unsure if it was intended and
+> did not receive feedback on the question in the PR.
+> Removing it is definitely less confusing for stable users.
+>
+> I recall that there was a comment asking about that, but it slipped off my
+> radar. Apologies!
+>
+> No problem about that :) thank you still for the answer.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/321093#issuecomment-2180176520>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACMZRAI56MGAIXT2COX63TZIKK43AVCNFSM6AAAAABJSRVACGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCOBQGE3TMNJSGA>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>

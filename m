@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] hyprland-protocols: 0.2 -> 0.3.0
-Date: Thu, 20 Jun 2024 13:43:23 +0000
-Message-ID: <321048.merged.1718891003@nixpkgs.nixlore.dev>
-In-Reply-To: <321048@nixpkgs.nixlore.dev>
-References: <321048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trivial-builders: add missing passthru argument
+Date: Thu, 20 Jun 2024 13:50:43 +0000
+Message-ID: <320973.c2180761700@nixpkgs.nixlore.dev>
+In-Reply-To: <320973@nixpkgs.nixlore.dev>
+References: <320973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321048
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320973#issuecomment-2180761700
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e1f28318af992dd5e18b75bf65fbfd1adabbe2a8.
+@infinisil oops. I went ahead and added it to all the trivial builders that also take the meta argument :)

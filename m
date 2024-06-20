@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin: link native-messaging-hosts to correct location
-Date: Thu, 20 Jun 2024 12:23:15 +0000
-Message-ID: <303562.rc1647489618@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 12:32:26 +0000
+Message-ID: <303562.rc1647501103@nixpkgs.nixlore.dev>
 In-Reply-To: <303562.rc1645676936@nixpkgs.nixlore.dev>
 References: <303562@nixpkgs.nixlore.dev> <303562.rc1645676936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#discussion_r1647489618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#discussion_r1647501103
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      , nixExtensions ? null
 > +    , hasMozSystemDirPatch ? pname != "firefox-bin"
 
-Sigh, that gets more complicated that I want it to be. How about we check if the pname ends in `-bin`?
+That might also trigger for `thunderbird-bin`. How about matching `firefox.*-bin` regex? Should also avoid issues if in the future e.g. a `librewolf-bin` gets added.

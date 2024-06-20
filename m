@@ -1,72 +1,41 @@
-From: "David Mieres" <davidmrpr@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dmenu: allow config file argument
-Date: Thu, 20 Jun 2024 11:13:08 +0000
-Message-ID: <321234.patch.ca726da66bba@nixpkgs.nixlore.dev>
-In-Reply-To: <321234@nixpkgs.nixlore.dev>
-References: <321234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: remove with-app-basename flag that exposes LibreWolf in the user agent string when resistFingerprinting is disabled
+Date: Thu, 20 Jun 2024 11:15:45 +0000
+Message-ID: <321083.c2180423141@nixpkgs.nixlore.dev>
+In-Reply-To: <321083@nixpkgs.nixlore.dev>
+References: <321083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321234/commits/ca726da66bba0899ae6d23ee62c25212f652ac47
-X-GitHub-Login: 0david0mp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321083#issuecomment-2180423141
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix: formated dmenu package
----
- pkgs/applications/misc/dmenu/default.nix | 25 ++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+> i apologize for all of that, i'm still kinda new to all this
 
-diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
-index 109befe7594c..089a421ccc15 100644
---- a/pkgs/applications/misc/dmenu/default.nix
-+++ b/pkgs/applications/misc/dmenu/default.nix
-@@ -1,7 +1,7 @@
--{ lib, stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? null
--# update script dependencies
--, gitUpdater
--}:
-+{ lib, stdenv, fetchurl, libX11, libXinerama, libXft, zlib, writeText
-+, conf ? null, patches ? null
-+  # update script dependencies
-+, gitUpdater }:
- 
- stdenv.mkDerivation rec {
-   pname = "dmenu";
-@@ -16,9 +16,15 @@ stdenv.mkDerivation rec {
- 
-   inherit patches;
- 
--  postPatch = ''
-+  postPatch = let
-+    configFile = if lib.isDerivation conf || builtins.isPath conf then
-+      conf
-+    else
-+      writeText "config.def.h" conf;
-+  in ''
-     sed -ri -e 's!\<(dmenu|dmenu_path|stest)\>!'"$out/bin"'/&!g' dmenu_run
-     sed -ri -e 's!\<stest\>!'"$out/bin"'/&!g' dmenu_path
-+    ${lib.optionalString (conf != null) "cp ${configFile} config.def.h"}
-   '';
- 
-   preConfigure = ''
-@@ -27,15 +33,14 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "CC:=$(CC)" ];
- 
--  passthru.updateScript = gitUpdater {
--    url = "git://git.suckless.org/dmenu";
--  };
-+  passthru.updateScript = gitUpdater { url = "git://git.suckless.org/dmenu"; };
- 
-   meta = with lib; {
--    description = "Generic, highly customizable, and efficient menu for the X Window System";
-+    description =
-+      "Generic, highly customizable, and efficient menu for the X Window System";
-     homepage = "https://tools.suckless.org/dmenu";
-     license = licenses.mit;
--    maintainers = with maintainers; [ pSub globin qusic ];
-+    maintainers = with maintainers; [ pSub globin qusic _0david0mp ];
-     platforms = platforms.all;
-     mainProgram = "dmenu";
-   };
+Read the docs. There are contribution guidelines. And they are helpful.
+In case you don't, you'll be wasting reviewers time reminding you of basic things.
+Which only detracts from what you are trying to accomplish.
+
+> should be good now
+
+Then, you should add as reviewers the `meta.maintainers` of package. (ping if you can't)
+
+https://github.com/NixOS/nixpkgs/blob/dc018d967b98c6b558e0c815015af949e722e2bf/pkgs/applications/networking/browsers/librewolf/default.nix#L20C43-L20C60
+
+(I just added them as reviewers for you.)
+
+---
+
+On commit message, I still think that commit message is far too long. And it's not fully in lowercase.
+
+I'd suggest removal of:
+> hurting privacy and web compatibility
+
+But still, as it is now, it is better still.
+
+---
+
+I won't be reviewing your PR further because I'm not a maintainer of this package.
+And I don't have opinions on matter.

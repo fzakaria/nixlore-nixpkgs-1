@@ -1,15 +1,20 @@
-From: "amyipdev" <amyipdev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] itools: init at 1.1
-Date: Thu, 20 Jun 2024 07:04:35 +0000
-Message-ID: <315797.c2179964349@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 08:24:48 +0000
+Message-ID: <315797.c2180106180@nixpkgs.nixlore.dev>
 In-Reply-To: <315797@nixpkgs.nixlore.dev>
 References: <315797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797#issuecomment-2179964349
-X-GitHub-Login: amyipdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797#issuecomment-2180106180
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping again to avoid this going stale.
+Result of `nixpkgs-review pr 315797` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- itools
+- itools.man

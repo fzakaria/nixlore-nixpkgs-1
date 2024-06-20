@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] misconfig-mapper: 1.3.1 -> 1.5.0
-Date: Thu, 20 Jun 2024 12:52:49 +0000
-Message-ID: <321251.patch.489e046074bb@nixpkgs.nixlore.dev>
-In-Reply-To: <321251@nixpkgs.nixlore.dev>
-References: <321251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotter: 0.13.1 -> 0.13.2
+Date: Thu, 20 Jun 2024 12:57:58 +0000
+Message-ID: <321074.rc1647535433@nixpkgs.nixlore.dev>
+In-Reply-To: <321074.rc1646944051@nixpkgs.nixlore.dev>
+References: <321074@nixpkgs.nixlore.dev> <321074.rc1646944051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321251/commits/489e046074bb5bb761e3b9682ba5a4e2fcaec109
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321074#discussion_r1647535433
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/misconfig-mapper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/dotter/default.nix b/pkgs/tools/misc/dotter/default.nix
+> @@ -9,16 +9,16 @@
+> [...]
+> -    hash = "sha256-Xmdg5ITKWhL5AxTS7z4f9ecigQpBqna+kZclA+mDJhA=";
+> +    hash = "sha256-IV3wvmRiRtzu5UhIlL1BnL8hy+fQHQA9Mfiy6dIsjdw=";
+>    };
+>  
+> -  cargoHash = "sha256-W8khm9E5f/PROVJDAUr57nAiTEXV4a0fepzV00HoT8c=";
+> +  cargoHash = "sha256-jNHq1cH3I29b6LIoO2ApLDTYzFGGSua1lACvYCBpbQQ=";
+>  
+>    buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
 
-diff --git a/pkgs/by-name/mi/misconfig-mapper/package.nix b/pkgs/by-name/mi/misconfig-mapper/package.nix
-index 5db723ea0365..bd57dbbb5d55 100644
---- a/pkgs/by-name/mi/misconfig-mapper/package.nix
-+++ b/pkgs/by-name/mi/misconfig-mapper/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "misconfig-mapper";
--  version = "1.3.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "intigriti";
-     repo = "misconfig-mapper";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pQAv4waEocsSDGSOJlK7s5g9rkQGVJRGOpcB3HvG2yo=";
-+    hash = "sha256-kudzShQdTHjv8ahdNavQHBSV0+xM7wygJNZbOz/stQI=";
-   };
- 
-   vendorHash = "sha256-T4SDL1Pq3mfN6Qd13Safof1EgCqQVB2+K1qJHm+2ilc=";
+Implemented requested changes and added you as a co-author of the commit

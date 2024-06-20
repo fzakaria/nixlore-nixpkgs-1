@@ -1,26 +1,15 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-python: init at 0.1.12
-Date: Wed, 19 Jun 2024 21:23:39 +0000
-Message-ID: <288952.r2129051986@nixpkgs.nixlore.dev>
-In-Reply-To: <288952@nixpkgs.nixlore.dev>
-References: <288952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akku: Add akkuPackages, introduce deps.toml
+Date: Thu, 20 Jun 2024 00:13:28 +0000
+Message-ID: <288691.c2179598887@nixpkgs.nixlore.dev>
+In-Reply-To: <288691@nixpkgs.nixlore.dev>
+References: <288691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288952#pullrequestreview-2129051986
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288691#issuecomment-2179598887
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-##### Reviewed points
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] source is fetched using the appropriate function
+Force pushed to fix the type error for licenses in metadata, all checks should pass now :crossed_fingers:

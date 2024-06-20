@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
-Date: Thu, 20 Jun 2024 04:45:26 +0000
-Message-ID: <320347.c2179795229@nixpkgs.nixlore.dev>
-In-Reply-To: <320347@nixpkgs.nixlore.dev>
-References: <320347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-ffmpeg: init at 2.0.12
+Date: Thu, 20 Jun 2024 04:57:02 +0000
+Message-ID: <320185.c2179809451@nixpkgs.nixlore.dev>
+In-Reply-To: <320185@nixpkgs.nixlore.dev>
+References: <320185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347#issuecomment-2179795229
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320185#issuecomment-2179809451
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch. Upstream issue: https://github.com/outfoxxed/hy3/issues/120
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4117

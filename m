@@ -1,49 +1,74 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] juicefs: 1.1.2 -> 1.2.0
-Date: Thu, 20 Jun 2024 06:10:31 +0000
-Message-ID: <321166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] juicefs: 1.1.2 -> 1.2.0
+Date: Thu, 20 Jun 2024 06:10:32 +0000
+Message-ID: <321166.patch.4bca415f5624@nixpkgs.nixlore.dev>
+In-Reply-To: <321166@nixpkgs.nixlore.dev>
+References: <321166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321166/commits/4bca415f562418660a9ea27f74538708c8091b6e
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/juicedata/juicefs/releases/tag/v1.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/juicefs/default.nix | 27 ++++++++++------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321166
-base-commit: 8c811054a5b5d48945673684068c9abbc0ebdab9
+diff --git a/pkgs/tools/filesystems/juicefs/default.nix b/pkgs/tools/filesystems/juicefs/default.nix
+index 518a5ca55f5c..2bca01f54527 100644
+--- a/pkgs/tools/filesystems/juicefs/default.nix
++++ b/pkgs/tools/filesystems/juicefs/default.nix
+@@ -1,32 +1,30 @@
+ { lib
+-, buildGo121Module
++, buildGoModule
+ , fetchFromGitHub
+-, stdenv
+ }:
+ 
+-# JuiceFS 1.1.2 doesn't build with Go 1.22. Fixed in upstream. This can be
+-# reverted in future releases. https://github.com/juicedata/juicefs/issues/4339
+-buildGo121Module rec {
++buildGoModule rec {
+   pname = "juicefs";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "juicedata";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Sf68N5ZKveKM6xZEqF7Ah0KGgOx1cGZpJ2lYkUlgpI0=";
++    hash = "sha256-qPdrcWCD8BYwRwnynNhcti7eUskgHP1kAS6KiS0LHsc=";
+   };
+ 
+-  vendorHash = "sha256-ofUo/3EQPhXPNeD/3to5oFir/3eAaf9WBHR4DOzcxBQ=";
++  vendorHash = "sha256-tKbn/dFnYTc0fYwYUrrpdN1hzx047yQSFdTG94CifhM=";
+ 
+-  ldflags = [ "-s" "-w" ];
++  excludedPackages = [ "sdk/java/libjfs" ];
+ 
+-  doCheck = false; # requires network access
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/juicedata/juicefs/pkg/version.version=${version}"
++  ];
+ 
+-  # we dont need the libjfs binary
+-  postFixup = ''
+-    rm $out/bin/libjfs
+-  '';
++  doCheck = false; # requires network access
+ 
+   postInstall = ''
+     ln -s $out/bin/juicefs $out/bin/mount.juicefs
+@@ -37,6 +35,5 @@ buildGo121Module rec {
+     homepage = "https://www.juicefs.com/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dit7ya ];
+-    broken = stdenv.isDarwin;
+   };
+ }

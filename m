@@ -1,17 +1,22 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 1.76.1 -> 1.77.0
-Date: Thu, 20 Jun 2024 06:29:09 +0000
-Message-ID: <321080.r2129527640@nixpkgs.nixlore.dev>
-In-Reply-To: <321080@nixpkgs.nixlore.dev>
-References: <321080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsl: make python both a build and runtime dependency
+Date: Thu, 20 Jun 2024 06:30:51 +0000
+Message-ID: <321150.rc1647029630@nixpkgs.nixlore.dev>
+In-Reply-To: <321150.patch.feabbe8bc4e0@nixpkgs.nixlore.dev>
+References: <321150@nixpkgs.nixlore.dev> <321150.patch.feabbe8bc4e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321080#pullrequestreview-2129527640
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321150#discussion_r1647029630
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+> @@ -61,6 +62,7 @@ stdenv.mkDerivation rec {
+>      "--with-psl-distfile=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+>      "--with-psl-file=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+>      "--with-psl-testfile=${publicsuffix-list}/share/publicsuffix/test_psl.txt"
+> +    "PYTHON=${lib.getDev buildPackages.python3}/bin/python3"
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Why getDev,  dev output usually doesn't have bin

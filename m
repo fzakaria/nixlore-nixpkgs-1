@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf2 2.2.0 update
-Date: Thu, 20 Jun 2024 23:02:13 +0000
-Message-ID: <318618.c2181683692@nixpkgs.nixlore.dev>
-In-Reply-To: <318618@nixpkgs.nixlore.dev>
-References: <318618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
+Date: Thu, 20 Jun 2024 23:31:34 +0000
+Message-ID: <318647.rc1648240341@nixpkgs.nixlore.dev>
+In-Reply-To: <318647.patch.8e951c23494a@nixpkgs.nixlore.dev>
+References: <318647@nixpkgs.nixlore.dev> <318647.patch.8e951c23494a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318618#issuecomment-2181683692
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1648240341
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -44,44 +38,59 @@ buildDotnetModule rec {
+> [...]
+> +    "--property:TieredCompilation=true"
+> +    "--property:PublishReadyToRun=true"
+> +    "--property:PublishSingleFile=true"
+> +  ];
+> 
+>    makeWrapperArgs = [
+> -    "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
+> +    "--prefix PATH : ${lib.makeBinPath [ desktop-file-utils ]}"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4122
+```suggestion
+```

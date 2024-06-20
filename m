@@ -1,27 +1,15 @@
-From: "sshilovsky" <sshilovsky@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.vosk: init at 0.3.45
-Date: Thu, 20 Jun 2024 07:15:36 +0000
-Message-ID: <303328.rc1647077061@nixpkgs.nixlore.dev>
-In-Reply-To: <303328.rc1646776797@nixpkgs.nixlore.dev>
-References: <303328@nixpkgs.nixlore.dev> <303328.rc1646776797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gns3-server: fix ubridge support
+Date: Thu, 20 Jun 2024 09:49:39 +0000
+Message-ID: <303442.c2180271535@nixpkgs.nixlore.dev>
+In-Reply-To: <303442@nixpkgs.nixlore.dev>
+References: <303442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303328#discussion_r1647077061
-X-GitHub-Login: sshilovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303442#issuecomment-2180271535
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vosk/default.nix b/pkgs/development/python-modules/vosk/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    requests
-> +    tqdm
-> +    websockets
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Offline open source speech recognition toolkit";
-> +    mainProgram = "vosk-transcriber";
-
-it does provide an executable
+@haras-unicorn Thanks for the review. I changed UMask to its default value (0022).

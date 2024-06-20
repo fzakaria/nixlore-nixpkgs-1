@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.angr: 9.2.106 -> 9.2.107
-Date: Thu, 20 Jun 2024 08:03:00 +0000
-Message-ID: <320982.merged.1718870580@nixpkgs.nixlore.dev>
-In-Reply-To: <320982@nixpkgs.nixlore.dev>
-References: <320982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.chromadb: 0.5.0 -> 0.5.3, python311Packages.llama-index-core: 0.10.45 -> 0.10.46
+Date: Thu, 20 Jun 2024 08:03:35 +0000
+Message-ID: <320981.merged.1718870615@nixpkgs.nixlore.dev>
+In-Reply-To: <320981@nixpkgs.nixlore.dev>
+References: <320981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320981
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce05bf13520ba4c20163cafe46265b42a5045232.
+Merged into master as d3c9121d0de363d95508433e9d0fdf8c71aa93ee.

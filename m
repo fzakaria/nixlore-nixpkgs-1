@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.open-bar: init at unstable-2024-06-17
-Date: Thu, 20 Jun 2024 08:01:08 +0000
-Message-ID: <320626.c2180058165@nixpkgs.nixlore.dev>
-In-Reply-To: <320626@nixpkgs.nixlore.dev>
-References: <320626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.angr: 9.2.106 -> 9.2.107
+Date: Thu, 20 Jun 2024 08:03:00 +0000
+Message-ID: <320982.merged.1718870580@nixpkgs.nixlore.dev>
+In-Reply-To: <320982@nixpkgs.nixlore.dev>
+References: <320982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320626#issuecomment-2180058165
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that we have it already packaged by the automatic import from e.g.o: https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome/extensions/README.md
-
-Is there a specific reason you need an unstable version?
+Merged into master as ce05bf13520ba4c20163cafe46265b42a5045232.

@@ -1,25 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add darwin support
-Date: Thu, 20 Jun 2024 21:56:05 +0000
-Message-ID: <313973.c2181623168@nixpkgs.nixlore.dev>
-In-Reply-To: <313973@nixpkgs.nixlore.dev>
-References: <313973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iterm2:_3.4.23_=E2=86=92_3.5.2?=
+Date: Thu, 20 Jun 2024 22:02:49 +0000
+Message-ID: <313708.c2181630952@nixpkgs.nixlore.dev>
+In-Reply-To: <313708@nixpkgs.nixlore.dev>
+References: <313708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313973#issuecomment-2181623168
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313708#issuecomment-2181630952
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 313973` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
->
->   1 package failed to build:
->
->
-- teams-for-linux
->
->
->
+CVE-2024-38395 & CVE-2024-38396 have been assigned to the security issues.
 
-I don't have access to my mac VM right now, so I don't know why its failing... Is it still failing at the codesigning step? Could you send some logs of the error, if possible?
+https://www.openwall.com/lists/oss-security/2024/06/17/1

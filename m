@@ -1,19 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: 0.5.3 -> 0.5.4
-Date: Thu, 20 Jun 2024 18:21:22 +0000
-Message-ID: <319722.c2181280501@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jun 2024 18:22:20 +0000
+Message-ID: <319722.merged.1718907740@nixpkgs.nixlore.dev>
 In-Reply-To: <319722@nixpkgs.nixlore.dev>
 References: <319722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319722#issuecomment-2181280501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319722
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mpvScripts.thumbnail
+Merged into master as 19be9b98eb67d85136e08c61dc148ebc4d648e08.

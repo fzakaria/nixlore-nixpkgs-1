@@ -1,27 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] munge: Fix installation paths
-Date: Thu, 20 Jun 2024 06:33:17 +0000
-Message-ID: <319401.rc1647032186@nixpkgs.nixlore.dev>
-In-Reply-To: <319401.rc1638046865@nixpkgs.nixlore.dev>
-References: <319401@nixpkgs.nixlore.dev> <319401.rc1638046865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.23.0 -> 0.24.2
+Date: Thu, 20 Jun 2024 07:07:18 +0000
+Message-ID: <319466.rc1647067617@nixpkgs.nixlore.dev>
+In-Reply-To: <319466.rc1646609669@nixpkgs.nixlore.dev>
+References: <319466@nixpkgs.nixlore.dev> <319466.rc1646609669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319401#discussion_r1647032186
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319466#discussion_r1647067617
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/munge/default.nix b/pkgs/tools/security/munge/default.nix
-> @@ -1,42 +1,73 @@
-> [...]
-> +    # Cross-compilation fixes
->      "--with-libgcrypt-prefix=${libgcrypt.dev}"
->      # workaround for cross compilation: https://github.com/dun/munge/issues/103
->      "ac_cv_file__dev_spx=no"
->      "x_ac_cv_check_fifo_recvfd=no"
->    ];
+> diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+> @@ -72,7 +72,10 @@ rustPlatform.buildRustPackage rec {
+>      "--skip=test_purl_are_added_for_pypi"
 >  
-> +  installFlags = [
+>      # `/usr/bin/env` required
 
-Oops, I previously pushed `echo rmdir`. Fixed now and double checked that the directories are removed.
+Not available during build. 
+
+> Can you expand on this comment?
+
+Sure thing.

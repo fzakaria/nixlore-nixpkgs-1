@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: 2.7.8 -> 2.7.9
-Date: Thu, 20 Jun 2024 07:02:12 +0000
-Message-ID: <321178.patch.e6b0f860eb72@nixpkgs.nixlore.dev>
-In-Reply-To: <321178@nixpkgs.nixlore.dev>
-References: <321178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 2.0.4 -> 2.0.6
+Date: Thu, 20 Jun 2024 07:02:59 +0000
+Message-ID: <321092.c2179961895@nixpkgs.nixlore.dev>
+In-Reply-To: <321092@nixpkgs.nixlore.dev>
+References: <321092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321178/commits/e6b0f860eb7214a41c84e59b24066751894d1e26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321092#issuecomment-2179961895
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/keepassxc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 321092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
-index abeaa45047aa..ec633ac7514b 100644
---- a/pkgs/applications/misc/keepassxc/default.nix
-+++ b/pkgs/applications/misc/keepassxc/default.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keepassxc";
--  version = "2.7.8";
-+  version = "2.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "keepassxreboot";
-     repo = "keepassxc";
-     rev = version;
--    hash = "sha256-Gb5/CPhn/phVVvz9BFv7rb12n/P3rPNl5r2gA+E5b0o=";
-+    hash = "sha256-rnietdc8eDNTag0GaZ8VJb28JsKKD/qrQ0Gg6FMWpr0=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [
+  3 packages failed to build:
+
+- chawan
+- eriscmd
+- eriscmd.bin
+
+  25 packages built:
+
+- base45
+- c2nim
+- emocli
+- hottext
+- min
+- mosdepth
+- nim (nim2)
+- nim-atlas
+- nim-unwrapped-2
+- nim_builder
+- nim_lk
+- nimble
+- nimdow
+- nimlangserver
+- nimlsp
+- nimmm
+- nitch
+- nitter
+- nrpl
+- promexplorer
+- snekim
+- swaycwd
+- syndicate_utils
+- tridactyl-native
+- ttop

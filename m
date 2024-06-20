@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] libdnf: 0.73.1 -> 0.73.2
-Date: Thu, 20 Jun 2024 19:10:29 +0000
-Message-ID: <321028.merged.1718910629@nixpkgs.nixlore.dev>
-In-Reply-To: <321028@nixpkgs.nixlore.dev>
-References: <321028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] major updates, python 3.12 as default - 2024-06-19
+Date: Thu, 20 Jun 2024 19:31:39 +0000
+Message-ID: <320924.c2181389846@nixpkgs.nixlore.dev>
+In-Reply-To: <320924@nixpkgs.nixlore.dev>
+References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321028
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924#issuecomment-2181389846
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 88e0b3e4a94842d5ddadc0956803ca59ddf91453.
+https://shells.darmstadt.ccc.de/~hexa/261.html

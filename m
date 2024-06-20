@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugins-aws: init at 0.132.0
-Date: Thu, 20 Jun 2024 09:51:38 +0000
-Message-ID: <299274.c2180275188@nixpkgs.nixlore.dev>
-In-Reply-To: <299274@nixpkgs.nixlore.dev>
-References: <299274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modules.nixosTest.setPackage: init
+Date: Thu, 20 Jun 2024 14:14:44 +0000
+Message-ID: <299542.c2180818921@nixpkgs.nixlore.dev>
+In-Reply-To: <299542@nixpkgs.nixlore.dev>
+References: <299542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299274#issuecomment-2180275188
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542#issuecomment-2180818921
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1764
+Thanks for the ping, I will review this when I have some time.

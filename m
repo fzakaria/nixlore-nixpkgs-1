@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numi: init at 3.32.721
-Date: Thu, 20 Jun 2024 10:02:05 +0000
-Message-ID: <318359.merged.1718877725@nixpkgs.nixlore.dev>
-In-Reply-To: <318359@nixpkgs.nixlore.dev>
-References: <318359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [Backport release-24.05] virtualbox & virtualboxGuestAdditions: cleanup
+Date: Thu, 20 Jun 2024 10:35:40 +0000
+Message-ID: <318311.r2130071908@nixpkgs.nixlore.dev>
+In-Reply-To: <318311@nixpkgs.nixlore.dev>
+References: <318311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318359
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318311#pullrequestreview-2130071908
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68614f8d3445312021e7f0d31d85f8ba26363600.
+Approved.
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>

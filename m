@@ -1,35 +1,19 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spsdk 2.1.1 -> 2.2.0
-Date: Thu, 20 Jun 2024 08:41:10 +0000
-Message-ID: <321158.c2180138482@nixpkgs.nixlore.dev>
-In-Reply-To: <321158@nixpkgs.nixlore.dev>
-References: <321158@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xdg-desktop-portal
+Date: Thu, 20 Jun 2024 08:43:49 +0000
+Message-ID: <321135.c2180143416@nixpkgs.nixlore.dev>
+In-Reply-To: <321135@nixpkgs.nixlore.dev>
+References: <321135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#issuecomment-2180138482
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321135#issuecomment-2180143416
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Unfortunately, I am unable to reproduce locally.
 
-  4 packages marked as broken and skipped:
+There was an upstream fix for some tests https://github.com/flatpak/xdg-desktop-portal/commit/740e3754829677e549e3bbae519a4726e6ca2e43 in but then I would expect Hydra to fail on the other portals test mentioned in https://github.com/flatpak/xdg-desktop-portal/issues/1278.
 
-- python312Packages.pynitrokey
-- python312Packages.pynitrokey.dist
-- python312Packages.spsdk
-- python312Packages.spsdk.dist
-
-  10 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey (python311Packages.pynitrokey)
-- pynitrokey.dist (python311Packages.pynitrokey.dist)
-- python311Packages.libusbsio
-- python311Packages.libusbsio.dist
-- python311Packages.spsdk
-- python311Packages.spsdk.dist
-- python312Packages.libusbsio
-- python312Packages.libusbsio.dist
+If someone is able to reproduce, could you please extract `/build/source/build/meson-logs/testlog.txt` from the build directory?

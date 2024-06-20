@@ -1,49 +1,52 @@
-From: "magistau" <magistau@users.noreply.github.com>
+From: "Alice Carroll" <git@alice-carroll.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaml-language-server: 1.14.0 -> 1.15.0
-Date: Thu, 20 Jun 2024 02:43:42 +0000
-Message-ID: <321147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaml-language-server: 1.14.0 -> 1.15.0
+Date: Thu, 20 Jun 2024 02:43:43 +0000
+Message-ID: <321147.patch.6a6d9d824605@nixpkgs.nixlore.dev>
+In-Reply-To: <321147@nixpkgs.nixlore.dev>
+References: <321147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321147/commits/6a6d9d824605f0cecc13823c83d62ff316311616
 X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/redhat-developer/yaml-language-server/blob/1.15.0/CHANGELOG.md#1150
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/language-servers/yaml-language-server/default.nix   | 4 ++--
+ .../tools/language-servers/yaml-language-server/package.json  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321147
-base-commit: 113b2b372946983cb231458256d058890bf6bafe
+diff --git a/pkgs/development/tools/language-servers/yaml-language-server/default.nix b/pkgs/development/tools/language-servers/yaml-language-server/default.nix
+index 080b39dcf46e..1737b2a8656e 100644
+--- a/pkgs/development/tools/language-servers/yaml-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/yaml-language-server/default.nix
+@@ -6,13 +6,13 @@
+ 
+ mkYarnPackage rec {
+   pname = "yaml-language-server";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "redhat-developer";
+     repo = "yaml-language-server";
+     rev = version;
+-    hash = "sha256-DS5kMw/x8hP2MzxHdHXnBqqBGLq21NiZBb5ApjEe/ts=";
++    hash = "sha256-Y3Q/y9UIiy7US8Jl4vxT0Pfw8h3hiXK+Cu9TEQHyAaA=";
+   };
+ 
+   packageJSON = ./package.json;
+diff --git a/pkgs/development/tools/language-servers/yaml-language-server/package.json b/pkgs/development/tools/language-servers/yaml-language-server/package.json
+index c270da41f4df..62be0e23edba 100644
+--- a/pkgs/development/tools/language-servers/yaml-language-server/package.json
++++ b/pkgs/development/tools/language-servers/yaml-language-server/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "yaml-language-server",
+   "description": "YAML language server",
+-  "version": "1.14.0",
++  "version": "1.15.0",
+   "author": "Gorkem Ercan (Red Hat)",
+   "license": "MIT",
+   "contributors": [

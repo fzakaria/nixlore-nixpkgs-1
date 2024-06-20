@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oelint-adv: 5.5.0 -> 5.6.0
-Date: Thu, 20 Jun 2024 19:49:54 +0000
-Message-ID: <321331.patch.1fbb99350cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <321331@nixpkgs.nixlore.dev>
-References: <321331@nixpkgs.nixlore.dev>
+Subject: winbox: may fail due to outdated WINEPREFIX
+Date: Thu, 20 Jun 2024 19:50:27 +0000
+Message-ID: <321332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321331/commits/1fbb99350cbcbd4e9604bf7c41e88f144d7e4756
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321332
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`winePackages.stable` was upgraded from 8 -> 9 in #281752, causing Winbox to fail to start if it has previously run using wine 8 (e.g. NixOS 23.11):
 
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 5548ac818766..efadd6e13f5a 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "oelint-adv";
--  version = "5.5.0";
-+  version = "5.6.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oelint_adv";
--    hash = "sha256-9cyYBPDYbhDVaKNLAm1LjB5/UfnYkAuT46XI0JaHg3I=";
-+    hash = "sha256-8y+7FUxsw5nxyCYdukigyQDkCgcHYLFSoIVmr0P/IVs=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+```
+0024:err:module:import_dll Library coml2.dll (which is needed by L"C:\\windows\\system32\\ole32.dll") not found
+0024:err:module:import_dll Library ole32.dll (which is needed by L"Z:\\nix\\store\\gba7rmwkk2fkidzh2xnamaq6kvh3576p-winbox64.exe") not found
+0024:err:module:loader_init Importing dlls for L"Z:\\nix\\store\\gba7rmwkk2fkidzh2xnamaq6kvh3576p-winbox64.exe" failed, status c0000135
+```
+
+### Workaround
+Updating the Winbox `WINEPREFIX` fixes it, which leads me to believe we should have wine update the `WINEPREFIX`. A manual `wineboot -u` fixes it (even though `rundll` crashes, which I didn't investigate any further).
+
+Note: I believe wine should actually auto upgrade its `WINEPREFIX` but this functionality is broken on NixOS. Refer to the bug report which should get automatically linked below.
+
+### Notify maintainers
+@yrd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321332

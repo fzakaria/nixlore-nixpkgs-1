@@ -1,19 +1,27 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.14.1 -> 0.15.1
-Date: Thu, 20 Jun 2024 14:55:28 +0000
-Message-ID: <319195.r2130678934@nixpkgs.nixlore.dev>
-In-Reply-To: <319195@nixpkgs.nixlore.dev>
-References: <319195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 1.9.3 -> 1.46.0, repackage with pnpm.fetchDeps
+Date: Thu, 20 Jun 2024 15:08:50 +0000
+Message-ID: <319310.rc1647741565@nixpkgs.nixlore.dev>
+In-Reply-To: <319310.rc1647696000@nixpkgs.nixlore.dev>
+References: <319310@nixpkgs.nixlore.dev> <319310.rc1647696000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319195#pullrequestreview-2130678934
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319310#discussion_r1647741565
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  passthru = {
+> +    tests = nixosTests.n8n;
+> +  };
+> +
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    description = "Free and source-available fair-code licensed workflow automation tool. Easily automate tasks across different services";
 
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Good catch, we could also use `meta.longDescription`.

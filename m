@@ -1,43 +1,17 @@
-From: "Colin" <colin@uninsane.org>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsimd: fix cross compilation
-Date: Thu, 20 Jun 2024 13:24:07 +0000
-Message-ID: <321253.patch.b2092f085968@nixpkgs.nixlore.dev>
-In-Reply-To: <321253@nixpkgs.nixlore.dev>
-References: <321253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: clean up wrapper, add options and format
+Date: Thu, 20 Jun 2024 13:27:07 +0000
+Message-ID: <321076.c2180691541@nixpkgs.nixlore.dev>
+In-Reply-To: <321076@nixpkgs.nixlore.dev>
+References: <321076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321253/commits/b2092f085968880d91e77e5ea6c52adc55775bfa
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321076#issuecomment-2180691541
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xsimd/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> They can get a full-featured yazi by default. When they want to override yazi they can keep what they want. The benefit is that we have less options.
 
-diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-index 019b3afbefc8..44d954850e7b 100644
---- a/pkgs/development/libraries/xsimd/default.nix
-+++ b/pkgs/development/libraries/xsimd/default.nix
-@@ -32,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
- 
-+  buildInputs = [
-+    doctest
-+  ];
-+
-   cmakeFlags = [
-     # Always build the tests, even if not running them, because testing whether
-     # they can be built is a test in itself.
-@@ -39,9 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   doCheck = true;
--  nativeCheckInputs = [
--    doctest
--  ];
-   checkTarget = "xtest";
- 
-   meta = with lib; {
+But if a user want to remove, for example, unar, maybe because a build failure, they have to add all others to `extraPackages` manually.

@@ -1,19 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: clean up wrapper, add options and format
-Date: Thu, 20 Jun 2024 11:06:41 +0000
-Message-ID: <321076.c2180408260@nixpkgs.nixlore.dev>
-In-Reply-To: <321076@nixpkgs.nixlore.dev>
-References: <321076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-pubsub: 2.21.3 -> 2.21.4
+Date: Thu, 20 Jun 2024 11:11:33 +0000
+Message-ID: <321233.c2180416406@nixpkgs.nixlore.dev>
+In-Reply-To: <321233@nixpkgs.nixlore.dev>
+References: <321233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321076#issuecomment-2180408260
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321233#issuecomment-2180416406
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That won't work because those packages are essential for running the program, while the `extraPackages` option is meant for users to add their own **extra** packages.
+Result of `nixpkgs-review pr 321233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From the example above, having `extraPackages = [ exiftool ];` will just replace `[ file jq ... ]`.
+  10 packages built:
 
-That said, we already have all the tools grouped together in `runtimePaths`, both the default and user-defined ones.
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist
+- python312Packages.google-cloud-pubsub
+- python312Packages.google-cloud-pubsub.dist
+- python312Packages.google-nest-sdm
+- python312Packages.google-nest-sdm.dist

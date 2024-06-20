@@ -1,29 +1,39 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spsdk 2.1.1 -> 2.2.0
-Date: Thu, 20 Jun 2024 08:44:25 +0000
-Message-ID: <321158.rc1647210295@nixpkgs.nixlore.dev>
-In-Reply-To: <321158.patch.719a79df78c1@nixpkgs.nixlore.dev>
-References: <321158@nixpkgs.nixlore.dev> <321158.patch.719a79df78c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.1.20240618 -> 1.0.0.20240620
+Date: Thu, 20 Jun 2024 08:44:40 +0000
+Message-ID: <321199.c2180144958@nixpkgs.nixlore.dev>
+In-Reply-To: <321199@nixpkgs.nixlore.dev>
+References: <321199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#discussion_r1647210295
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321199#issuecomment-2180144958
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
-> @@ -63,6 +63,13 @@ buildPythonPackage rec {
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace ./requirements.txt \
-> +      --replace "pyocd-pemicro<1.2,>=1.1.5" ""
-> +  '';
-> +
->    propagatedBuildInputs = [
->      asn1crypto
->      astunparse
+Result of `nixpkgs-review pr 321199` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
-`astunparse` should also be removed from the top of the file.
+  2 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+
+  3 packages failed to build:
+
+- pretalx
+- pretalx.dist
+- pretalx.static
+
+  10 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

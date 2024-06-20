@@ -1,44 +1,15 @@
-From: "networkException" <git@nwex.de>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 126.0.6478.61-1 -> 126.0.6478.114-1
-Date: Thu, 20 Jun 2024 14:06:51 +0000
-Message-ID: <321262.patch.2f503b5ac20d@nixpkgs.nixlore.dev>
-In-Reply-To: <321262@nixpkgs.nixlore.dev>
-References: <321262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: 2.90-beta.1 -> 2.90.0-rc1
+Date: Thu, 20 Jun 2024 14:08:11 +0000
+Message-ID: <321215.c2180803394@nixpkgs.nixlore.dev>
+In-Reply-To: <321215@nixpkgs.nixlore.dev>
+References: <321215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321262/commits/2f503b5ac20daf304d1d20adcd624078ce0ee4de
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321215#issuecomment-2180803394
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_18.html
-
-This update includes 6 security fixes.
-
-CVEs:
-CVE-2024-6100 CVE-2024-6101 CVE-2024-6102 CVE-2024-6103
----
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 6f432bc71a9e..bbcfc835071c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-05-13";
-       };
-       ungoogled-patches = {
--        hash = "sha256-vQrUQMmNSw+b9nPzP1RmkncQHasmZvnxNHjfiPoMUXo=";
--        rev = "126.0.6478.61-1";
-+        hash = "sha256-lj/XYWkEo7M1i3D5e1MVXTXh02U55lNoo+sxKpu8FNc=";
-+        rev = "126.0.6478.114-1";
-       };
-     };
--    hash = "sha256-cB2jrasrtaFWM8tpG9leuC+jUAvoU8g5977cn4r7rbw=";
--    version = "126.0.6478.61";
-+    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
-+    version = "126.0.6478.114";
-   };
- }
+@wegank Please don't merge such PRs by yourself :/.

@@ -1,45 +1,48 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: 6.1.17 -> 6.1.18
-Date: Thu, 20 Jun 2024 03:15:00 +0000
-Message-ID: <321097.c2179730666@nixpkgs.nixlore.dev>
-In-Reply-To: <321097@nixpkgs.nixlore.dev>
-References: <321097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rquickshare: 0.7.1 -> 0.8.2
+Date: Thu, 20 Jun 2024 03:17:09 +0000
+Message-ID: <321148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321097#issuecomment-2179730666
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321148
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PatrickDaG while this is fine, can I ask you to make a couple of changes to the module while you're at it?
+## Description of changes
+https://github.com/Martichou/rquickshare/compare/v0.7.1...v0.8.2
 
-```nix
-diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
-index 3e51bd226b02..338f04909320 100644
---- a/nixos/modules/services/web-apps/firefly-iii.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii.nix
-@@ -33,10 +33,10 @@ let
+## Things done
 
-     ${optionalString (cfg.settings.DB_CONNECTION == "sqlite")
-       "touch ${cfg.dataDir}/storage/database/database.sqlite"}
-+    ${artisan} cache:clear
-     ${artisan} package:discover
-     ${artisan} firefly-iii:upgrade-database
-     ${artisan} firefly-iii:laravel-passport-keys
--    ${artisan} cache:clear
-     ${artisan} view:cache
-     ${artisan} route:cache
-     ${artisan} config:cache
-@@ -283,8 +283,6 @@ in {
-       before = [ "phpfpm-firefly-iii.service" ];
-       serviceConfig = {
-         ExecStart = firefly-iii-maintenance;
--        RuntimeDirectory = "phpfpm";
--        RuntimeDirectoryPreserve = true;
-         RemainAfterExit = true;
-       } // commonServiceConfig;
-       unitConfig.JoinsNamespaceOf = "phpfpm-firefly-iii.service";
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If you could apply this diff to the module I think it would make the service a bit stronger.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321148
+base-commit: a3000ac8ff4b6dd4b7013a91b42d8658cdeb0439

@@ -1,32 +1,25 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xsimd: add meta.changelog
-Date: Thu, 20 Jun 2024 16:19:26 +0000
-Message-ID: <321288.patch.b75ea1a777ae@nixpkgs.nixlore.dev>
-In-Reply-To: <321288@nixpkgs.nixlore.dev>
-References: <321288@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install just Symbols Only Nerd Font
+Date: Thu, 20 Jun 2024 16:21:54 +0000
+Message-ID: <321263.c2181086005@nixpkgs.nixlore.dev>
+In-Reply-To: <321263@nixpkgs.nixlore.dev>
+References: <321263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321288/commits/b75ea1a777aeea33aa99b1727f462b00c8012e90
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321263#issuecomment-2181086005
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xs/xsimd/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Yea so it seems to me that the main problem with this expression is that it may run out of memory if you want to choose only a single font - I too remember experiencing something similar in the past... @auroraanna could you share please exactly what expression failed to build for you do to a memory issue? I bet the memory issue you encountered can be reproduced on your machine with:
 
-diff --git a/pkgs/by-name/xs/xsimd/package.nix b/pkgs/by-name/xs/xsimd/package.nix
-index 4e4583af6917..8f8c72bc3f6a 100644
---- a/pkgs/by-name/xs/xsimd/package.nix
-+++ b/pkgs/by-name/xs/xsimd/package.nix
-@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
-   checkTarget = "xtest";
- 
-   meta = with lib; {
-+    changelog = "https://github.com/xtensor-stack/xsimd/blob/${finalAttrs.version}/Changelog.rst#${
-+      builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
-+    }";
-     description = "C++ wrappers for SIMD intrinsics";
-     homepage = "https://github.com/xtensor-stack/xsimd";
-     license = licenses.bsd3;
+```sh
+nix build --print-build-log --impure \
+  --expr 'with (builtins.getFlake "nixpkgs").legacyPackages.${builtins.currentSystem};
+    nerdfonts.override {
+      fonts = [
+        "NerdFontsSymbolsOnly"
+    ];
+  }'
+```

@@ -1,15 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server: GHC ABIs don't match!
-Date: Fri, 21 Jun 2024 18:32:17 +0000
-Message-ID: <321569.c2183261786@nixpkgs.nixlore.dev>
-In-Reply-To: <321569@nixpkgs.nixlore.dev>
-References: <321569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] rquickshare: 0.7.1 -> 0.8.2
+Date: Fri, 21 Jun 2024 18:37:55 +0000
+Message-ID: <321576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321569#issuecomment-2183261786
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321576
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting this. That ABI mismatch detection is sadly a bit brittle. I will investigate.
+Bot-based backport to `release-24.05`, triggered by a label in #321148.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321576
+base-commit: 6a1ddc7fc24beae7ddc040cdedecaea5077879a5

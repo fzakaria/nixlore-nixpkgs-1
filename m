@@ -1,15 +1,17 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.15.1 -> 0.17.0
-Date: Thu, 20 Jun 2024 17:55:55 +0000
-Message-ID: <314728.c2181236850@nixpkgs.nixlore.dev>
-In-Reply-To: <314728@nixpkgs.nixlore.dev>
-References: <314728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
+Date: Fri, 21 Jun 2024 14:10:20 +0000
+Message-ID: <314668.c2182831898@nixpkgs.nixlore.dev>
+In-Reply-To: <314668@nixpkgs.nixlore.dev>
+References: <314668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314728#issuecomment-2181236850
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2182831898
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/147

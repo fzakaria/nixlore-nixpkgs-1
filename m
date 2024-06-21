@@ -1,15 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] modules.nixosTest.setPackage: init
-Date: Thu, 20 Jun 2024 14:14:44 +0000
-Message-ID: <299542.c2180818921@nixpkgs.nixlore.dev>
-In-Reply-To: <299542@nixpkgs.nixlore.dev>
-References: <299542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
+Date: Fri, 21 Jun 2024 18:15:46 +0000
+Message-ID: <299309.c2183221051@nixpkgs.nixlore.dev>
+In-Reply-To: <299309@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542#issuecomment-2180818921
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2183221051
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping, I will review this when I have some time.
+@bendlas Sorry I misunderstood what you were trying to say.
+That is a good idea, which should probably work! I'll try doing that

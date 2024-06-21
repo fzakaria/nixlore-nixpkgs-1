@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [23.11] Bambu Studio backport
-Date: Thu, 20 Jun 2024 15:06:01 +0000
-Message-ID: <291203.merged.1718895961@nixpkgs.nixlore.dev>
-In-Reply-To: <291203@nixpkgs.nixlore.dev>
-References: <291203@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 5: should not set `services.xserver.displayManager.defaultSession`
+Date: Fri, 21 Jun 2024 05:24:48 +0000
+Message-ID: <291501.c2182024013@nixpkgs.nixlore.dev>
+In-Reply-To: <291501@nixpkgs.nixlore.dev>
+References: <291501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291203
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291501#issuecomment-2182024013
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 8800065598d62909d4ae195b9a87bf81430e022c.
+What Plasma and Pantheon are doing is not what the option is for – it is meant to select the specified session in session chooser (and by extension auto-login), since by default, DMs will typically pre-select the last used.
+
+Yes, the option name is a bit confusing.

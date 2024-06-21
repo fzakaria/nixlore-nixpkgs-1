@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM not localized when using Plasma 6
-Date: Fri, 21 Jun 2024 21:56:40 +0000
-Message-ID: <321520.c2183515276@nixpkgs.nixlore.dev>
-In-Reply-To: <321520@nixpkgs.nixlore.dev>
-References: <321520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transifex-cli: 1.6.13 -> 1.6.14
+Date: Fri, 21 Jun 2024 21:56:47 +0000
+Message-ID: <321543.r2133466813@nixpkgs.nixlore.dev>
+In-Reply-To: <321543@nixpkgs.nixlore.dev>
+References: <321543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321520#issuecomment-2183515276
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321543#pullrequestreview-2133466813
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how did you configure/install sddm?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

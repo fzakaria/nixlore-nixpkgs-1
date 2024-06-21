@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmc: 5.95.1 -> 6.0.0
-Date: Fri, 21 Jun 2024 04:25:24 +0000
-Message-ID: <320775.merged.1718943924@nixpkgs.nixlore.dev>
-In-Reply-To: <320775@nixpkgs.nixlore.dev>
-References: <320775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cc-wrapper: add support for `hardbackedgecfi` hardening flag on x86_64 & aarch64
+Date: Fri, 21 Jun 2024 05:07:42 +0000
+Message-ID: <320597.c2182009457@nixpkgs.nixlore.dev>
+In-Reply-To: <320597@nixpkgs.nixlore.dev>
+References: <320597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320775
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320597#issuecomment-2182009457
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e4351dee7b8aebb25557d62f6913d6a77fed8a6.
+So, it was actually LLVM that caused the problem. What would cause a process to not report `shstk` in its thread features? I can build `armagetronad.dedicated` and have it work, but `armagetronad` the desktop app doesn't support shadow stacks.
+
+... Wait, as I was writing this, I answered my own question. My system isn't compiled with CFI, so it's graphics drivers!

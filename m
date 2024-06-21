@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tpanum" <tpanum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer: 1.2.2 -> 1.2.4, singularity-ce: 3.11.4 -> 4.0.1
-Date: Thu, 13 Jun 2024 20:49:09 +0000
-Message-ID: <266628.rc1638904673@nixpkgs.nixlore.dev>
-In-Reply-To: <266628.rc1638843044@nixpkgs.nixlore.dev>
-References: <266628@nixpkgs.nixlore.dev> <266628.rc1638843044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2023.2.4 -> 2023.10.24
+Date: Fri, 21 Jun 2024 12:30:30 +0000
+Message-ID: <266877.c2182662526@nixpkgs.nixlore.dev>
+In-Reply-To: <266877@nixpkgs.nixlore.dev>
+References: <266877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266628#discussion_r1638904673
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266877#issuecomment-2182662526
+X-GitHub-Login: tpanum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-> @@ -7,14 +7,14 @@ let
-> [...]
->        projectName = "apptainer";
->  
->        src = fetchFromGitHub {
->          owner = "apptainer";
->          repo = "apptainer";
-> -        rev = "v${version}";
-> -        hash = "sha256-CpNuoG+QykP+HDCyFuIbZKYez5XnYrE75SWFoWu34rg=";
-> +        rev = "refs/tags/v${version}";
-
-We don't "need" it per say, but it is recommended as it prevents any branch/tag ambiguity.
+Why is this pull request stalled?

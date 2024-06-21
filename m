@@ -1,82 +1,78 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] input-utils: Drop unmaintained package
-Date: Fri, 21 Jun 2024 05:55:27 +0000
-Message-ID: <321436.patch.b93fea815d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] mailman-rss: Drop unmaintained package
+Date: Fri, 21 Jun 2024 05:55:28 +0000
+Message-ID: <321436.patch.1dacc56cb749@nixpkgs.nixlore.dev>
 In-Reply-To: <321436@nixpkgs.nixlore.dev>
 References: <321436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/b93fea815d2942822286cf28d21d2d05aac529df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/1dacc56cb749b284b3d55b2400f965db2a628c4b
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/input-utils/default.nix | 30 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/input-utils/default.nix
+ pkgs/tools/misc/mailman-rss/default.nix | 26 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/tools/misc/mailman-rss/default.nix
 
-diff --git a/pkgs/os-specific/linux/input-utils/default.nix b/pkgs/os-specific/linux/input-utils/default.nix
+diff --git a/pkgs/tools/misc/mailman-rss/default.nix b/pkgs/tools/misc/mailman-rss/default.nix
 deleted file mode 100644
-index 36a203a47c76..000000000000
---- a/pkgs/os-specific/linux/input-utils/default.nix
+index d71ee8795528..000000000000
+--- a/pkgs/tools/misc/mailman-rss/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, stdenv, fetchurl, linuxHeaders }:
+@@ -1,26 +0,0 @@
+-{ lib, python3Packages, fetchPypi, withTwitter ? false}:
 -
--stdenv.mkDerivation rec {
--  pname = "input-utils";
--  version = "1.3";
+-python3Packages.buildPythonApplication rec {
+-  pname = "mailman-rss";
+-  version = "0.2.4";
 -
--  src = fetchurl {
--    url = "https://www.kraxel.org/releases/input/input-${version}.tar.gz";
--    sha256 = "11w0pp20knx6qpgzmawdbk1nj2z3fzp8yd6nag6s8bcga16w6hli";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1brrik70jyagxa9l0cfmlxvqpilwj1q655bphxnvjxyganxf4c00";
 -  };
 -
--  prePatch = ''
--    # Use proper include path for kernel include files.
--    substituteInPlace ./name.sh --replace "/usr/include/linux/" "${linuxHeaders}/include/linux/"
--    substituteInPlace ./lirc.sh --replace "/usr/include/linux/" "${linuxHeaders}/include/linux/"
--  '';
+-  propagatedBuildInputs = with python3Packages; [ python-dateutil future requests beautifulsoup4 ]
+-    ++ lib.optional withTwitter python3Packages.twitter
+-  ;
 -
--  makeFlags = [
--    "prefix=$(out)"
--    "STRIP="
--  ];
+-  # No tests in Pypi Tarball
+-  doCheck = false;
 -
 -  meta = with lib; {
--    description = "Input layer utilities, includes lsinput";
--    homepage    = "https://www.kraxel.org/blog/linux/input/";
--    license     = licenses.gpl2;
+-    description = "Mailman archive -> rss converter";
+-    homepage = "https://github.com/kyamagu/mailman-rss";
+-    license = licenses.mit;
 -    maintainers = with maintainers; [ samueldr ];
--    platforms   = platforms.linux;
+-    mainProgram = "mailman-rss";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4361c58e4437..4c9b67d31afc 100644
+index 4c9b67d31afc..908fc5c467fc 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -580,6 +580,7 @@ mapAliases ({
-   imlib = throw "imlib has been dropped due to the lack of maintenance from upstream since 2004"; # Added 2023-01-04
-   indiepass-desktop = throw "indiepass-desktop has been dropped because it does not work with recent Electron versions"; # Added 2024-03-14
-   indigenous-desktop = throw "'indigenous-desktop' has been renamed to/replaced by 'indiepass-desktop'"; # Added 2023-11-08
-+  input-utils = throw "The input-utils package was dropped since it was unmaintained."; # Added 2024-06-21
-   instead-launcher = throw "instead-launcher has been removed, because it depended on qt4"; # Added 2023-07-26
-   insync-v3 = throw "insync-v3 has been merged into the insync package; use insync instead"; #Added 2023-05-13
-   index-fm = libsForQt5.mauiPackages.index; # added 2022-05-17
+@@ -820,6 +820,7 @@ mapAliases ({
+   ### M ###
+ 
+   MACS2 = macs2; # Added 2023-06-12
++  mailman-rss = throw "The mailman-rss package was dropped since it was unmaintained."; # Added 2024-06-21
+   mariadb_104 = throw "mariadb_104 has been removed from nixpkgs, please switch to another version like mariadb_106"; # Added 2023-09-11
+   mariadb_1010 = throw "mariadb_1010 has been removed from nixpkgs, please switch to another version like mariadb_1011"; # Added 2023-11-14
+   mariadb-client = hiPrio mariadb.client; #added 2019.07.28
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0902a31d9712..4f819c253c2a 100644
+index 4f819c253c2a..4efa9bc53b0d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9124,8 +9124,6 @@ with pkgs;
+@@ -25790,8 +25790,6 @@ with pkgs;
+   inherit (mailmanPackages) mailman mailman-hyperkitty;
+   mailman-web = mailmanPackages.web;
  
-   input-remapper = python3Packages.callPackage ../tools/inputmethods/input-remapper { };
- 
--  input-utils = callPackage ../os-specific/linux/input-utils { };
+-  mailman-rss = callPackage ../tools/misc/mailman-rss { };
 -
-   inql = callPackage ../tools/security/inql { };
+   listadmin = callPackage ../applications/networking/listadmin { };
  
-   intel-media-sdk = callPackage ../development/libraries/intel-media-sdk { };
+   maker-panel = callPackage ../tools/misc/maker-panel { };

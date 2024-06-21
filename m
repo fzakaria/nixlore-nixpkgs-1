@@ -1,27 +1,35 @@
-From: "MaxTan" <MaxTan@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: obinskit
-Date: Fri, 21 Jun 2024 11:31:34 +0000
-Message-ID: <321486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isa-l: fix darwin aarch64 build
+Date: Fri, 21 Jun 2024 11:33:20 +0000
+Message-ID: <321482.c2182577991@nixpkgs.nixlore.dev>
+In-Reply-To: <321482@nixpkgs.nixlore.dev>
+References: <321482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321486
-X-GitHub-Login: MaxTan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321482#issuecomment-2182577991
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**obinskit**
+Result of `nixpkgs-review pr 321482` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Graphical configurator for Anne Pro and Anne Pro II keyboards.
+  12 packages failed to build:
 
-This package was originally available in 23.11, but it was deleted somehow in 24.05.
+- python311Packages.aiohttp-fast-zlib
+- python311Packages.aiohttp-fast-zlib.dist
+- python311Packages.aiohttp-isal
+- python311Packages.aiohttp-isal.dist
+- python311Packages.isal
+- python311Packages.isal.dist
+- python312Packages.aiohttp-fast-zlib
+- python312Packages.aiohttp-fast-zlib.dist
+- python312Packages.aiohttp-isal
+- python312Packages.aiohttp-isal.dist
+- python312Packages.isal
+- python312Packages.isal.dist
 
-**Metadata**
+  2 packages built:
 
-* homepage URL:https://www.hexcore.xyz/obinskit
-* source URL:https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/applications/misc/obinskit/default.nix
-* license:
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/321486
+- isa-l
+- seqtk

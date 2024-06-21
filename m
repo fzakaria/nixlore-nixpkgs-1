@@ -1,19 +1,17 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.9.0 -> 11.9.1
-Date: Fri, 21 Jun 2024 08:41:21 +0000
-Message-ID: <321450.r2132126185@nixpkgs.nixlore.dev>
-In-Reply-To: <321450@nixpkgs.nixlore.dev>
-References: <321450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortls: 3.1.1 -> 3.1.2
+Date: Fri, 21 Jun 2024 08:42:02 +0000
+Message-ID: <321432.r2132127512@nixpkgs.nixlore.dev>
+In-Reply-To: <321432@nixpkgs.nixlore.dev>
+References: <321432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321450#pullrequestreview-2132126185
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321432#pullrequestreview-2132127512
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

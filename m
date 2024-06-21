@@ -1,30 +1,30 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] raspberrypi-armstubs: Drop samueldr as maintainer
-Date: Fri, 21 Jun 2024 05:55:21 +0000
-Message-ID: <321436.patch.c9d484b7b84d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] vboot_reference: Drop samueldr as maintainer
+Date: Fri, 21 Jun 2024 05:55:22 +0000
+Message-ID: <321436.patch.02c489f38011@nixpkgs.nixlore.dev>
 In-Reply-To: <321436@nixpkgs.nixlore.dev>
 References: <321436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/c9d484b7b84d211e3d4222837c67cd5a3783c23f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/02c489f3801132b6d4b3cb025db15d6db6d642bd
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix | 2 +-
+ pkgs/tools/system/vboot_reference/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-index 72c6f6235548..4ff7bf48b920 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-@@ -48,6 +48,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/raspberrypi/tools";
+diff --git a/pkgs/tools/system/vboot_reference/default.nix b/pkgs/tools/system/vboot_reference/default.nix
+index 4718173e430d..b5cd5cd19320 100644
+--- a/pkgs/tools/system/vboot_reference/default.nix
++++ b/pkgs/tools/system/vboot_reference/default.nix
+@@ -56,6 +56,6 @@ stdenv.mkDerivation rec {
+     description = "Chrome OS partitioning and kernel signing tools";
      license = licenses.bsd3;
-     platforms = [ "armv6l-linux" "armv7l-linux" "aarch64-linux" ];
--    maintainers = with maintainers; [ samueldr ];
-+    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ lheckemann samueldr ];
++    maintainers = with maintainers; [ lheckemann ];
    };
  }

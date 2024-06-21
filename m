@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.todo-comments-nvim: add plenary dependency
-Date: Fri, 21 Jun 2024 07:16:09 +0000
-Message-ID: <321455.c2182151979@nixpkgs.nixlore.dev>
-In-Reply-To: <321455@nixpkgs.nixlore.dev>
-References: <321455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poutine: add shell completions
+Date: Fri, 21 Jun 2024 07:16:23 +0000
+Message-ID: <321317.r2131954703@nixpkgs.nixlore.dev>
+In-Reply-To: <321317@nixpkgs.nixlore.dev>
+References: <321317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321455#issuecomment-2182151979
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321317#pullrequestreview-2131954703
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- vimPlugins.todo-comments-nvim
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

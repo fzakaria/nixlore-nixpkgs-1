@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.jaxlib: fix bazel hash
-Date: Fri, 21 Jun 2024 16:26:47 +0000
-Message-ID: <321559.c2183064296@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 16:27:21 +0000
+Message-ID: <321559.c2183065174@nixpkgs.nixlore.dev>
 In-Reply-To: <321559@nixpkgs.nixlore.dev>
 References: <321559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321559#issuecomment-2183064296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321559#issuecomment-2183065174
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321559` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 321559` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)

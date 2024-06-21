@@ -1,18 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] maintainers: Drop samueldr
-Date: Fri, 21 Jun 2024 06:48:44 +0000
-Message-ID: <321436.c2182115148@nixpkgs.nixlore.dev>
-In-Reply-To: <321436@nixpkgs.nixlore.dev>
-References: <321436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.94.13 -> 0.94.14
+Date: Fri, 21 Jun 2024 06:49:45 +0000
+Message-ID: <321452.c2182116390@nixpkgs.nixlore.dev>
+In-Reply-To: <321452@nixpkgs.nixlore.dev>
+References: <321452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436#issuecomment-2182115148
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321452#issuecomment-2182116390
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the discourse thread is better suited for such discussion (though Samuel doesn't seem to want any reactions).
+Result of `nixpkgs-review pr 321452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Anyone has an idea what this GitHub warning is about?  I couldn't find anything.  (It's well hidden I guess?)
-> The head ref may contain hidden characters: "ce\u00A0n'est\u00A0qu'un\u00A0au\u00A0revoir,\u00A0\u00E0\u00A0la\u00A0prochaine!"
+  1 package built:
+
+- qovery-cli

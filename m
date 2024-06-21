@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zmberber" <zmberber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] ibus: 1.5.29 -> 1.5.30
-Date: Fri, 21 Jun 2024 07:59:19 +0000
-Message-ID: <316860.c2182215798@nixpkgs.nixlore.dev>
-In-Reply-To: <316860@nixpkgs.nixlore.dev>
-References: <316860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloudPackages: add oidc_login
+Date: Fri, 21 Jun 2024 10:08:57 +0000
+Message-ID: <316928.rc1648749481@nixpkgs.nixlore.dev>
+In-Reply-To: <316928.rc1647465553@nixpkgs.nixlore.dev>
+References: <316928@nixpkgs.nixlore.dev> <316928.rc1647465553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316860#issuecomment-2182215798
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928#discussion_r1648749481
+X-GitHub-Login: zmberber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
+> @@ -130,8 +130,8 @@
+>      ]
+>    },
+>    "maps": {
+> -    "sha256": "1gqms3rrdpjmpb1h5d72b4lwbvsl8p10zwnkhgnsmvfcf93h3r1c",
+> -    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0/maps-1.4.0.tar.gz",
+> +    "sha256": "18gln06hgljgnr90ki95nl7b8986ivf3cymr6hajilszlr77hk22",
+> +    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0-1-nightly/maps-1.4.0-1-nightly.tar.gz",
+>      "version": "1.4.0",
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4126
+hm, good point.  this is what happened automatically with the updater script, as is described in the README.  this is the recommended updating procedure, to just run the updater script.  it is a bit tedious to go through all of these apps for each individual update to check for such things as weight nightly builds, but maybe we should check for this everytime, and add this note to the README...

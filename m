@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yad: 13.0 -> 14.0
-Date: Fri, 21 Jun 2024 15:28:47 +0000
-Message-ID: <321552.patch.c6e86bb19203@nixpkgs.nixlore.dev>
-In-Reply-To: <321552@nixpkgs.nixlore.dev>
-References: <321552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
+Date: Fri, 21 Jun 2024 15:35:52 +0000
+Message-ID: <321359.rc1649126108@nixpkgs.nixlore.dev>
+In-Reply-To: <321359.patch.ab4247be8c8d@nixpkgs.nixlore.dev>
+References: <321359@nixpkgs.nixlore.dev> <321359.patch.ab4247be8c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321552/commits/c6e86bb19203fd7217186a74834a3bd040db6fd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649126108
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "krun";
+> +  version = "0.0.0-unstable-2024-06-18";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "slp";
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index 7c2e100a33f7..82d0f78257bb 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yad";
--  version = "13.0";
-+  version = "14.0";
- 
-   src = fetchFromGitHub {
-     owner = "v1cont";
-     repo = "yad";
-     rev = "v${version}";
--    sha256 = "sha256-iYAhiaGfC9/OQ5HrSjX2fhpbwdZun6sxyw8o+8svcvY=";
-+    sha256 = "sha256-gkaWXch+WL1POQrcpB6TRjBXBNeFHDOXWjHp0cHTS5s=";
-   };
- 
-   configureFlags = [
+https://github.com/slp/krunvm seems to be outdated (last commit on `main` 2 years ago), while forked off https://github.com/containers/krunvm, which was last touched two weeks ago (by `slp`). Are you sure the upstream is correct?

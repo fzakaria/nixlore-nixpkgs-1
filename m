@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpExtensions.intl: icu64 -> icu73
-Date: Fri, 21 Jun 2024 17:12:50 +0000
-Message-ID: <276054.r2133103347@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 17:12:59 +0000
+Message-ID: <276054.merged.1718989979@nixpkgs.nixlore.dev>
 In-Reply-To: <276054@nixpkgs.nixlore.dev>
 References: <276054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276054#pullrequestreview-2133103347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276054
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 64a63f0a579a2b710f7acda7084310036123a1e8.

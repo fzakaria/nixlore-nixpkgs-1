@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] *bsdCross: Remove these package sets
-Date: Fri, 21 Jun 2024 20:46:31 +0000
-Message-ID: <321538.c2183434075@nixpkgs.nixlore.dev>
-In-Reply-To: <321538@nixpkgs.nixlore.dev>
-References: <321538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
+Date: Fri, 21 Jun 2024 20:51:13 +0000
+Message-ID: <321359.rc1649418911@nixpkgs.nixlore.dev>
+In-Reply-To: <321359.rc1649173678@nixpkgs.nixlore.dev>
+References: <321359@nixpkgs.nixlore.dev> <321359.rc1649173678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321538#issuecomment-2183434075
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649418911
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +, mesa
+> +, opengl-driver ? mesa.drivers
+> +, withSommelier ? false
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "krun";
+> +  version = "0.0.0-unstable-2024-06-18";
+
+Done

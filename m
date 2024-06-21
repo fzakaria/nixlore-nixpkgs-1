@@ -1,59 +1,52 @@
-From: "pastly" <pastly@users.noreply.github.com>
+From: "Matt Traudt" <sirmatt@ksu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Re-add grab-site with updates to dependencies for python 3.12
-Date: Fri, 21 Jun 2024 21:32:51 +0000
-Message-ID: <321601@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] yapsy: add 'packaging' dependency
+Date: Fri, 21 Jun 2024 21:32:52 +0000
+Message-ID: <321601.patch.2c0e6327049b@nixpkgs.nixlore.dev>
+In-Reply-To: <321601@nixpkgs.nixlore.dev>
+References: <321601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601/commits/2c0e6327049bbae921bf5cf66be9eea5f95e9a0e
 X-GitHub-Login: pastly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Upstream's[0] requirements.txt files don't list it as a dependency, but
+it totally is one[1].
 
-Re-adds and bumps the version of ludios_wpull as necessary for grab-site to work with python 3.12. Consequently bumps tornado to 6.4 and adds `packaging` as a dependency to yapsy (like it's supposed to be!).
+I hit a runtime error when trying to package ludios_wpull, which
+itself addresses[2] yapsy's dependency on packaging.
 
-The ludios_wpull version update sounds huge, but it's just one real bump. No changelog in the project, but [see release notes](https://github.com/ArchiveTeam/ludios_wpull/releases).
-
-Tornado [release notes page](https://www.tornadoweb.org/en/stable/releases.html). It's only a bump of two versions. I stopped at 6.4.0 instead of going to 6.4.1 so that the nix mitmproxy tests wouldn't barf at a tornado version greater than 6.4 (I was running `nix-build -A pkgs.python3Packages.tornado.passthru.tests` as docs suggested`)
-
-I'm running the above `passthru.tests` command now ... but it's seemingly going to take a long time since tornado is a popular library.
-
-Do I need to run it myself? Do I need to run it for more versions of python?
-
-Thanks
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true` (it's Linux)
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+0: https://github.com/tibonihoo/yapsy
+1: https://github.com/tibonihoo/yapsy/blob/6b487b04affb19ab40adbbc87827668bea0abcee/package/yapsy/PluginInfo.py#L16
+2: https://github.com/ArchiveTeam/ludios_wpull/blob/f6cf1c3375d6722a742aa7e3dc463e528eaec906/pyproject.toml#L31
 ---
+ pkgs/development/python-modules/yapsy/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321601
-base-commit: bd47fbaf9b34b9dcc79b65023980b932c79707ac
+diff --git a/pkgs/development/python-modules/yapsy/default.nix b/pkgs/development/python-modules/yapsy/default.nix
+index 12ad6fc215f8..3d0d425ce81d 100644
+--- a/pkgs/development/python-modules/yapsy/default.nix
++++ b/pkgs/development/python-modules/yapsy/default.nix
+@@ -4,9 +4,10 @@
+   fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
++  python,
+ }:
+ 
+-buildPythonPackage {
++with python.pkgs; buildPythonPackage {
+   pname = "yapsy";
+   version = "1.12.2-unstable-2023-03-29";
+   pyproject = true;
+@@ -26,6 +27,8 @@ buildPythonPackage {
+ 
+   pythonImportsCheck = [ "yapsy" ];
+ 
++  propagatedBuildInputs = [ packaging ];
++
+   meta = with lib; {
+     homepage = "https://yapsy.sourceforge.net/";
+     description = "Yet another plugin system";

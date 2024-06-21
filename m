@@ -1,37 +1,21 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.46.0-50665 -> 1.47.1-50893
-Date: Fri, 21 Jun 2024 12:02:45 +0000
-Message-ID: <321488.patch.7008a5b92601@nixpkgs.nixlore.dev>
-In-Reply-To: <321488@nixpkgs.nixlore.dev>
-References: <321488@nixpkgs.nixlore.dev>
+Subject: Re: TeamViewer 15.49.2: Window for remote connection does not appear
+Date: Fri, 21 Jun 2024 12:10:16 +0000
+Message-ID: <321333.c2182631409@nixpkgs.nixlore.dev>
+In-Reply-To: <321333@nixpkgs.nixlore.dev>
+References: <321333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321488/commits/7008a5b92601ff50902d3445b8d07d9357ffdbb2
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321333#issuecomment-2182631409
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/DD1FEC13-D73D-4EAE-8233-883A3FE1D564
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I can confirm that it work!!! 🥳 Thanks for the fast reply :)) 
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index a4b1b5fcb89f..65a323f684fd 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.46.0-50665";
-+  version = "1.47.1-50893";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-k1guZWLeA9obSYRPSKObGhYYjRKxPBQ0wtAGSU2REjA=";
-+    hash = "sha256-BiEJDs5cHXkmfT9omxG7uk/6zXdOa/69Zn/Y0HqclQc=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+yay!
+
+> However, I'm now getting a commercial use restriction !I dont know if this has anything to do with nixpkgs or if its just because I tried to connect many times now. On the teamviewer website I have requested to remove my restriction lets see how it goes ;)
+
+I am pretty sure this is independent of NixOS. I had this in the past as well (independent of NixOS). I don't know how teamviewer tries to detect commercial use. But glad to here it works!

@@ -1,30 +1,23 @@
-From: "souxd" <souxd@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: chipStar
-Date: Tue, 11 Jun 2024 19:48:36 +0000
-Message-ID: <265086.c2161494667@nixpkgs.nixlore.dev>
-In-Reply-To: <265086@nixpkgs.nixlore.dev>
-References: <265086@nixpkgs.nixlore.dev>
+Subject: Re: rofi plugins and rofi-wayland
+Date: Fri, 21 Jun 2024 04:13:57 +0000
+Message-ID: <265122.c2181967686@nixpkgs.nixlore.dev>
+In-Reply-To: <265122@nixpkgs.nixlore.dev>
+References: <265122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265086#issuecomment-2161494667
-X-GitHub-Login: souxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265122#issuecomment-2181967686
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **Project description**
-> 
-> chipStar is a tool for compiling and running HIP/CUDA on SPIR-V via OpenCL or Level Zero APIs.
-> 
-> **Metadata**
-> 
->     * homepage URL: https://github.com/CHIP-SPV/chipStar
-> 
->     * source URL: https://github.com/CHIP-SPV/chipStar
-> 
->     * license: https://github.com/CHIP-SPV/chipStar/blob/main/LICENSE
-> 
->     * platforms: linux
->       @NixOS/rocm-maintainers @NixOS/cuda-maintainers
+I am having same issue with rofimoji, download it with `nixpkgs -p rofimoji` and then it uses XWayland version... I install it via home manager plugins thingy and it no worky it just can't find it :/
 
-Are there any benchmarks using ChipStar for applications like blender 3 and 4 for example? That's an interesting project
+Work around does work though :)
+```nix
+nixpkgs.overlays = [(final: prev: {
+    rofimoji = prev.rofimoji.override { rofi = prev.rofi-wayland; };
+  })];
+```
+The package seems to have a `supportWayland` flag imo it should be disabled by default and when enabled install rofi-wayland instead? Right now that just enables/disables clipboard stuff that isn't the issue. I am really shocked this is a issue with how common rofi is of a program

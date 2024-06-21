@@ -1,13 +1,13 @@
-From: "zmberber" <zmberber@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloudPackages: add oidc_login
-Date: Fri, 21 Jun 2024 10:08:57 +0000
-Message-ID: <316928.rc1648749481@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 10:12:16 +0000
+Message-ID: <316928.rc1648755563@nixpkgs.nixlore.dev>
 In-Reply-To: <316928.rc1647465553@nixpkgs.nixlore.dev>
 References: <316928@nixpkgs.nixlore.dev> <316928.rc1647465553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928#discussion_r1648749481
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928#discussion_r1648755563
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0-1-nightly/maps-1.4.0-1-nightly.tar.gz",
 >      "version": "1.4.0",
 
-hm, good point.  this is what happened automatically with the updater script, as is described in the README.  this is the recommended updating procedure, to just run the updater script.  it is a bit tedious to go through all of these apps for each individual update to check for such things as weight nightly builds, but maybe we should check for this everytime, and add this note to the README...
+There is already a note, though maybe it should be clearer:
+
+https://github.com/NixOS/nixpkgs/blob/448ded81f2784cb8826ca787b554afcfb5ae7954/pkgs/servers/nextcloud/packages/README.md?plain=1#L32

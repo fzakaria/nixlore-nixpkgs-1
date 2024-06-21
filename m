@@ -1,36 +1,56 @@
 From: "emneo" <emneo@kreog.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add emneo
-Date: Fri, 21 Jun 2024 14:07:09 +0000
-Message-ID: <321523.patch.57609481a8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] concord: init at 2.2.1
+Date: Fri, 21 Jun 2024 14:07:10 +0000
+Message-ID: <321523.patch.61b9cbba76da@nixpkgs.nixlore.dev>
 In-Reply-To: <321523@nixpkgs.nixlore.dev>
 References: <321523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321523/commits/57609481a8e3c1518ad014a3240311d685324970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321523/commits/61b9cbba76da7a6009eb37d1b65d1970f63863c8
 X-GitHub-Login: emneo-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/co/concord/package.nix | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/co/concord/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 516ef1a8da7d..5e46108d2dfc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5867,6 +5867,13 @@
-     githubId = 13485450;
-     name = "Emmanuel Rosa";
-   };
-+  emneo = {
-+    name = "emneo";
-+    email = "emneo@kreog.com";
-+    github = "emneo-dev";
-+    githubId = 44233177;
-+    keys = [ { fingerprint = "5FD0 400D 0E78 EAF9 8431  4880 8EBF C4B9 24C6 2D20"; } ];
+diff --git a/pkgs/by-name/co/concord/package.nix b/pkgs/by-name/co/concord/package.nix
+new file mode 100644
+index 000000000000..b79368bf0ff9
+--- /dev/null
++++ b/pkgs/by-name/co/concord/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  curl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "concord";
++  version = "2.2.1";
++
++  src = fetchFromGitHub {
++    owner = "Cogmasters";
++    repo = "concord";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-8k/W6007U1/s3vx03i1929a5RKZtpW/jOr4JDwmzwp8=";
 +  };
-   emptyflask = {
-     email = "jon@emptyflask.dev";
-     github = "emptyflask";
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  buildInputs = [ curl ];
++
++  meta = {
++    description = "Discord API wrapper library made in C";
++    homepage = "https://cogmasters.github.io/concord/";
++    changelog = "https://github.com/Cogmasters/concord/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ emneo ];
++    platforms = lib.platforms.unix;
++  };
++})

@@ -1,119 +1,99 @@
 From: "Matt Traudt" <sirmatt@ksu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] ludios_wpull: 3.0.9 -> 5.0.3
-Date: Fri, 21 Jun 2024 21:32:54 +0000
-Message-ID: <321601.patch.7417f4b667fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] grab-site: re-add package, updated for python 3.12
+Date: Fri, 21 Jun 2024 21:32:55 +0000
+Message-ID: <321601.patch.7eb5e01ae74b@nixpkgs.nixlore.dev>
 In-Reply-To: <321601@nixpkgs.nixlore.dev>
 References: <321601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601/commits/7417f4b667fa6210bfa5d541a3024ab8a2175295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601/commits/7eb5e01ae74b8d3978beef4899c4b4d2e5924b37
 X-GitHub-Login: pastly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ludios_wpull/default.nix   | 67 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 -
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 69 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/ludios_wpull/default.nix
+ pkgs/tools/backup/grab-site/default.nix | 47 +++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix              |  1 -
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/backup/grab-site/default.nix
 
-diff --git a/pkgs/development/python-modules/ludios_wpull/default.nix b/pkgs/development/python-modules/ludios_wpull/default.nix
+diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
 new file mode 100644
-index 000000000000..747ab7ce79ad
+index 000000000000..5f58a37d5c63
 --- /dev/null
-+++ b/pkgs/development/python-modules/ludios_wpull/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/tools/backup/grab-site/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
++, python312
 +, fetchPypi
-+, chardet
-+, dnspython
-+, html5-parser
-+, lxml
-+, namedlist
-+, psutil
-+, setuptools
-+, sqlalchemy
-+, tornado
-+, yapsy
-+, python
-+, pythonOlder
-+# Override Python packages using
-+# self: super: { pkg = super.pkg.overridePythonAttrs (oldAttrs: { ... }); }
-+# Applied after defaultOverrides
-+, packageOverrides ? self: super: {}
++, fetchFromGitHub
 +}:
-+
-+let
-+  defaultOverrides = [
-+    # override the version of packages pinned in pyproject.toml
-+    (self: super: {
-+      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.0.23";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+          hash = "sha256-UIQlYsiZk1fzxDxKHNTBL06Ua/xPZQ15H5coEdkWc90=";
-+        };
-+      });
-+    })
-+  ];
-+  py = python.override {
-+    # Put packageOverrides at the start so they are applied after defaultOverrides
-+    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([ packageOverrides ] ++ defaultOverrides);
-+  };
-+in with py.pkgs; buildPythonPackage rec {
-+  pname = "ludios_wpull";
-+  version = "5.0.3";
++with python312.pkgs;
++buildPythonApplication rec {
++  pname = "grab-site";
++  version = "2.2.7";
 +
 +  disabled = pythonOlder "3.12";
-+
-+  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    rev = version;
 +    owner = "ArchiveTeam";
-+    repo = "ludios_wpull";
-+    hash = "sha256-TAyqgp5KOvwXMzb66meVX1iPWQihb3nSCYmikt0xeOU=";
++    repo = "grab-site";
++    sha256 = "sha256-tf8GyFjya3+TVc2VjlY6ztfjCJgof6tg4an18pz+Ig8=";
 +  };
 +
-+  propagatedBuildInputs = [ chardet dnspython html5-parser lxml namedlist psutil setuptools py.pkgs.sqlalchemy tornado yapsy ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"wpull @ https://github.com/ArchiveTeam/ludios_wpull/tarball/master#egg=wpull-${ludios_wpull.version}"' '"wpull"'
++  '';
 +
-+  # Test suite has tests that fail on all platforms
-+  doCheck = false;
++  propagatedBuildInputs = [
++    click
++    ludios_wpull
++    manhole
++    lmdb
++    autobahn
++    fb-re2
++    websockets
++    faust-cchardet
++  ];
 +
-+  meta = {
-+    description = "Web crawler; fork of wpull used by grab-site";
-+    homepage = "https://github.com/ArchiveTeam/ludios_wpull";
-+    license = lib.licenses.gpl3;
-+    broken = lib.versions.major tornado.version != "6";
++  checkPhase = ''
++    export PATH=$PATH:$out/bin
++    bash ./tests/offline-tests
++  '';
++
++  meta = with lib; {
++    description = "Crawler for web archiving with WARC output";
++    homepage = "https://github.com/ArchiveTeam/grab-site";
++    license = licenses.mit;
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 09a3029bda53..c387aa0dcf07 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -280,7 +280,6 @@ mapAliases ({
-   logilab_astng = throw "logilab-astng has not been released since 2013 and is unmaintained"; # added 2022-11-29
-   logilab_common = logilab-common; # added 2022-11-21
-   loo-py = loopy; # added 2022-05-03
--  ludios_wpull = throw "ludios_wpull has been removed because it's unmaintained and broken"; # added 2023-11-12
-   lcov_cobertura = lcov-cobertura; # added 2024-01-07
-   Mako = mako; # added 2023-02-19
-   Markups = markups; # added 2022-02-14
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17bc295d63f0..b738c528fc9f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7138,6 +7138,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8a5e10e86faf..c230b03227cb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -544,7 +544,6 @@ mapAliases ({
+   graalvm11-ce = throw "graalvm11-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm17-ce = throw "graalvm17-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm19-ce = throw "graalvm19-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+-  grab-site = throw "grab-site has been removed because it's unmaintained and broken"; # Added 2023-11-12
+   gradle_4 = throw "gradle_4 has been removed because it's no longer being updated"; # Added 2023-01-17
+   gradle_5 = throw "gradle_5 has been removed because it's no longer being updated"; # Added 2023-01-17
+   grafana_reporter = grafana-reporter; # Added 2024-06-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5020c42dfb9..4cb7b78fb33a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20981,6 +20981,8 @@ with pkgs;
  
-   luddite = callPackage ../development/python-modules/luddite { };
+   gperftools = callPackage ../development/libraries/gperftools { };
  
-+  ludios_wpull = callPackage ../development/python-modules/ludios_wpull { };
++  grab-site = callPackage ../tools/backup/grab-site { };
 +
-   luftdaten = callPackage ../development/python-modules/luftdaten { };
+   grilo = callPackage ../development/libraries/grilo { };
  
-   luhn = callPackage ../development/python-modules/luhn { };
+   grilo-plugins = callPackage ../development/libraries/grilo-plugins { };

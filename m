@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walk: 1.7.0 -> 1.8.0
-Date: Fri, 21 Jun 2024 15:24:42 +0000
-Message-ID: <321542.c2182963740@nixpkgs.nixlore.dev>
-In-Reply-To: <321542@nixpkgs.nixlore.dev>
-References: <321542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-21
+Date: Fri, 21 Jun 2024 15:24:46 +0000
+Message-ID: <321534.c2182963872@nixpkgs.nixlore.dev>
+In-Reply-To: <321534@nixpkgs.nixlore.dev>
+References: <321534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321542#issuecomment-2182963740
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321534#issuecomment-2182963872
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Tested on my usual pile of hardware, and it seems to have some security relevant fixes, so let's just merge.

@@ -1,51 +1,46 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gdm: allow logging in via fingerprint
-Date: Fri, 21 Jun 2024 19:58:50 +0000
-Message-ID: <321591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gdm: add fingerprint pam rules
+Date: Fri, 21 Jun 2024 19:58:51 +0000
+Message-ID: <321591.patch.9d41fe6fcc4d@nixpkgs.nixlore.dev>
+In-Reply-To: <321591@nixpkgs.nixlore.dev>
+References: <321591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321591/commits/9d41fe6fcc4df838a56b1cfb2512b65e5e655958
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Lets GDM/GNOME users to login via fingerprint if fprintd service is enabled.
-
-Cherry-picked from #306338. Have not tested but should work fine. Originally borrowed from https://gitlab.gnome.org/GNOME/gdm/-/blob/main/data/pam-arch/gdm-fingerprint.pam
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ .../services/x11/display-managers/gdm.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321591
-base-commit: f5afb674ec28f3647113ed7918adf8618de381df
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 107a2f164792..51ab08e74f86 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -321,6 +321,22 @@ in
+         session   include       login
+       '';
+ 
++      login.fprintAuth = mkIf config.services.fprintd.enable false;
++      gdm-fingerprint.text = mkIf config.services.fprintd.enable ''
++        auth       required                    pam_shells.so
++        auth       requisite                   pam_nologin.so
++        auth       requisite                   pam_faillock.so      preauth
++        auth       required                    ${pkgs.fprintd}/lib/security/pam_fprintd.so
++        auth       optional                    pam_permit.so
++        auth       required                    pam_env.so
++        auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
++
++        account    include                     login
++
++        password   required                    pam_deny.so
++
++        session    include                     login
++      '';
+     };
+ 
+   };

@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: sec-pkgs.makeSetupHook-usage-example unclear
-Date: Fri, 21 Jun 2024 21:10:42 +0000
-Message-ID: <320047.closed.1719004242@nixpkgs.nixlore.dev>
-In-Reply-To: <320047@nixpkgs.nixlore.dev>
-References: <320047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: 1.1.39 -> 1.1.41
+Date: Fri, 21 Jun 2024 21:49:33 +0000
+Message-ID: <319625.merged.1719006573@nixpkgs.nixlore.dev>
+In-Reply-To: <319625@nixpkgs.nixlore.dev>
+References: <319625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320047
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319625
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 1ce8bebc61c219ed8d5ac7d988681bc633a80d46.

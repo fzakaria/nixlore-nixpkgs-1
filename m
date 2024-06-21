@@ -1,42 +1,29 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "erri120" <erri120@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
-Date: Fri, 21 Jun 2024 14:05:39 +0000
-Message-ID: <318647.c2182823042@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 14:10:43 +0000
+Message-ID: <318647.c2182832559@nixpkgs.nixlore.dev>
 In-Reply-To: <318647@nixpkgs.nixlore.dev>
 References: <318647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#issuecomment-2182823042
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#issuecomment-2182832559
+X-GitHub-Login: erri120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now the changes I've made are the following:
+> Good to know. Based on Nexus-Mods/NexusMods.App#1669, Nexus-Mods/NexusMods.App#1668 and similar issues, upstream seem keen to streamline the packaging process. I wonder if they'd be willing to move desktop files into the "main" build process?
 
-```patch
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 5162cc9d396a..ddf9cb63920f 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -38,7 +38,7 @@ buildDotnetModule rec {
- 
-   dotnetBuildFlags = [
-     # Tell the app it is a distro package; affects wording in update prompts
--    "--property:INSTALLATION_METHOD_PACKAGE_MANAGER=1"
-+    "--property:DefineConstants=INSTALLATION_METHOD_PACKAGE_MANAGER"
- 
-     # Don't include upstream's 7zz binary; we use the nixpkgs version
-     "--property:NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR=1"
-@@ -49,7 +49,7 @@ buildDotnetModule rec {
-   ];
- 
-   makeWrapperArgs = [
--    "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
-+    "--set APPIMAGE ${placeholder "out"}/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
-   ];
- 
-   propagatedBuildInputs = [ (_7zz.override { inherit enableUnfree; }) ];
+What would be the easiest for you? I was thinking about having a `nexusmods-app.desktop` and `nexusmods-app-nxm.desktop` file inside the repo itself, containing everything except the `Path` value. Example:
+
+```
+[Desktop Entry]
+Name=NexusMods.App NXM Handler
+Terminal=false
+Type=Application
+Exec=NexusMods.App protocol-invoke --url %u
+NoDisplay=true
+MimeType=x-scheme-handler/nxm
 ```
 
-still trying to get the UI to work but unable to.
+`Exec` and either be a full path or just the file name. We can't use a static full path, and if you just have a file name, then the executable has to be inside `$PATH`, as detailed by the [specs](https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html#exec-variables).

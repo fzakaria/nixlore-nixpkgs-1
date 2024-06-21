@@ -1,40 +1,30 @@
 From: "Matt Traudt" <sirmatt@ksu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] yapsy: remove 'with python.pkgs;'
-Date: Fri, 21 Jun 2024 21:32:58 +0000
-Message-ID: <321601.patch.3532d41c8108@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] ludios_wpull: re-add ivan as maintainer
+Date: Fri, 21 Jun 2024 21:32:59 +0000
+Message-ID: <321601.patch.af7e11ef1398@nixpkgs.nixlore.dev>
 In-Reply-To: <321601@nixpkgs.nixlore.dev>
 References: <321601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601/commits/3532d41c8108fffa306f5e52d2cf98d4547c9b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601/commits/af7e11ef1398916e480836cdd0976f1e7e83f8e7
 X-GitHub-Login: pastly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yapsy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ludios_wpull/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/yapsy/default.nix b/pkgs/development/python-modules/yapsy/default.nix
-index 3d0d425ce81d..b2b83cb44048 100644
---- a/pkgs/development/python-modules/yapsy/default.nix
-+++ b/pkgs/development/python-modules/yapsy/default.nix
-@@ -7,7 +7,7 @@
-   python,
- }:
- 
--with python.pkgs; buildPythonPackage {
-+buildPythonPackage {
-   pname = "yapsy";
-   version = "1.12.2-unstable-2023-03-29";
-   pyproject = true;
-@@ -27,7 +27,7 @@ with python.pkgs; buildPythonPackage {
- 
-   pythonImportsCheck = [ "yapsy" ];
- 
--  propagatedBuildInputs = [ packaging ];
-+  propagatedBuildInputs = [ python.pkgs.packaging ];
- 
-   meta = with lib; {
-     homepage = "https://yapsy.sourceforge.net/";
+diff --git a/pkgs/development/python-modules/ludios_wpull/default.nix b/pkgs/development/python-modules/ludios_wpull/default.nix
+index 747ab7ce79ad..99acfde2c821 100644
+--- a/pkgs/development/python-modules/ludios_wpull/default.nix
++++ b/pkgs/development/python-modules/ludios_wpull/default.nix
+@@ -62,6 +62,7 @@ in with py.pkgs; buildPythonPackage rec {
+     description = "Web crawler; fork of wpull used by grab-site";
+     homepage = "https://github.com/ArchiveTeam/ludios_wpull";
+     license = lib.licenses.gpl3;
++    maintainers = with maintainers; [ ivan ];
+     broken = lib.versions.major tornado.version != "6";
+   };
+ }

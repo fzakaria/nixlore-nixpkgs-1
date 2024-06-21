@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove one year inactive maintainer kiwi
-Date: Fri, 21 Jun 2024 06:40:32 +0000
-Message-ID: <319269.merged.1718952032@nixpkgs.nixlore.dev>
-In-Reply-To: <319269@nixpkgs.nixlore.dev>
-References: <319269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wstunnel: 9.6.2 -> 9.7.0
+Date: Fri, 21 Jun 2024 07:16:04 +0000
+Message-ID: <319516.c2182151894@nixpkgs.nixlore.dev>
+In-Reply-To: <319516@nixpkgs.nixlore.dev>
+References: <319516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319269
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319516#issuecomment-2182151894
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed0af8c19f55bede71dc9c2002185cf228339901.
+Are we good to merge this?

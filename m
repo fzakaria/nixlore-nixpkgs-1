@@ -1,23 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: use `enableUnfree` in name + description
-Date: Fri, 21 Jun 2024 21:55:33 +0000
-Message-ID: <321405.rc1649459963@nixpkgs.nixlore.dev>
-In-Reply-To: <321405.patch.f2ef402b522c@nixpkgs.nixlore.dev>
-References: <321405@nixpkgs.nixlore.dev> <321405.patch.f2ef402b522c@nixpkgs.nixlore.dev>
+Subject: Re: SDDM not localized when using Plasma 6
+Date: Fri, 21 Jun 2024 21:56:40 +0000
+Message-ID: <321520.c2183515276@nixpkgs.nixlore.dev>
+In-Reply-To: <321520@nixpkgs.nixlore.dev>
+References: <321520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321405#discussion_r1649459963
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321520#issuecomment-2183515276
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-> @@ -32,6 +32,8 @@ jobs:
->          # Each environment variable beginning with NIX_FMT_PATHS_ is a list of
->          # paths to check with nixfmt.
->          env:
-> +          NIX_FMT_PATHS_BY_NAME: |
-> +            pkgs/by-name/ne/nexusmods-app
-
-Nit: Why split this into two lines?
+how did you configure/install sddm?

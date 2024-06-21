@@ -1,17 +1,25 @@
-From: "syntaxman" <syntaxman@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kmscon does not reset when login shell exits
-Date: Fri, 21 Jun 2024 10:58:08 +0000
-Message-ID: <315198.c2182523405@nixpkgs.nixlore.dev>
-In-Reply-To: <315198@nixpkgs.nixlore.dev>
-References: <315198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.5.25, 10.6.18, 10.11.8, 11.0.6
+Date: Fri, 21 Jun 2024 13:55:42 +0000
+Message-ID: <315099.rc1649002001@nixpkgs.nixlore.dev>
+In-Reply-To: <315099.patch.e27837a7a56f@nixpkgs.nixlore.dev>
+References: <315099@nixpkgs.nixlore.dev> <315099.patch.e27837a7a56f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315198#issuecomment-2182523405
-X-GitHub-Login: syntaxman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315099#discussion_r1649002001
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, there was another fork from [Aetf's](https://github.com/Aetf/kmscon) version:  [MacSlow/kmscon](https://github.com/MacSlow/kmscon)   It has several improvements.  Those were included in a PR that Aetf never applied, unfortunately.  I doubt he ever even saw the PR. 
+> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+> @@ -58,10 +58,6 @@ let
+>  
+>        patches = [
+>          ./patch/cmake-includedir.patch
+> -
+> -        # Fix build with libxml 2.12 and Clang 16.
+> -        # https://github.com/MariaDB/server/pull/2983
+> -        ./patch/0001-Fix-build-with-libxml2-2.12.patch
 
-I rather hoped that MacSlow would be willing to take over the project and keep it going.  At this point, it would be nice if the derivation for this package included those patches.  I'm not knowledgeable enough about nix to create or override the derivation myself, at least not yet.
+why was this file not deleted from the tree?

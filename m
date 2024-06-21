@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: remove myself from "code ownership" and 2.3 maintenance
-Date: Fri, 21 Jun 2024 20:11:45 +0000
-Message-ID: <314065.merged.1719000705@nixpkgs.nixlore.dev>
-In-Reply-To: <314065@nixpkgs.nixlore.dev>
-References: <314065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: init services
+Date: Fri, 21 Jun 2024 23:04:02 +0000
+Message-ID: <314440.c2183563666@nixpkgs.nixlore.dev>
+In-Reply-To: <314440@nixpkgs.nixlore.dev>
+References: <314440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314065
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2183563666
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5afb674ec28f3647113ed7918adf8618de381df.
+- [X] Fix `services.radicle.httpd.nginx = null;`
+- [X] Rebase after https://github.com/NixOS/nixpkgs/pull/321299
+- [X] Include https://github.com/NixOS/nixpkgs/pull/321580 to still have `radicle-httpd` (will drop it once it's merged).

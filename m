@@ -1,17 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2023.08.06-00.28.06 -> 2024.04.22-11.50.26
-Date: Thu, 20 Jun 2024 15:01:35 +0000
-Message-ID: <310027.r2130693874@nixpkgs.nixlore.dev>
-In-Reply-To: <310027@nixpkgs.nixlore.dev>
-References: <310027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack2: fix missing dependency: db (required for metadata)
+Date: Fri, 21 Jun 2024 01:50:49 +0000
+Message-ID: <309801.c2181836217@nixpkgs.nixlore.dev>
+In-Reply-To: <309801@nixpkgs.nixlore.dev>
+References: <309801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310027#pullrequestreview-2130693874
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309801#issuecomment-2181836217
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Ah drats, #245492 has this change as well.. Better look at that one :)
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Yeah, sorry about that - I will try to get it merged.

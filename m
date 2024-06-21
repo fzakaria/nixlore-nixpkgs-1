@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
-Date: Fri, 21 Jun 2024 15:39:17 +0000
-Message-ID: <321359.rc1649129763@nixpkgs.nixlore.dev>
-In-Reply-To: <321359.rc1649126449@nixpkgs.nixlore.dev>
-References: <321359@nixpkgs.nixlore.dev> <321359.rc1649126449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.4.1 -> 2024.6.0
+Date: Fri, 21 Jun 2024 15:39:33 +0000
+Message-ID: <321479.c2182989074@nixpkgs.nixlore.dev>
+In-Reply-To: <321479@nixpkgs.nixlore.dev>
+References: <321479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649129763
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321479#issuecomment-2182989074
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  postFixup = ''
-> +    wrapProgram $out/bin/krun $wrapArgs \
-> +      --set-default OPENGL_DRIVER ${opengl-driver}
-> +  '';
-> +
-> +  meta = {
-> +    description = "krun - run programs from your system in a microVM";
-> +    homepage = "https://github.com/slp/krunvm";
-
-Fixed
+@ofborg eval

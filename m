@@ -1,17 +1,25 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: use `enableUnfree` in name + description
-Date: Fri, 21 Jun 2024 04:05:47 +0000
-Message-ID: <321405.c2181961688@nixpkgs.nixlore.dev>
-In-Reply-To: <321405@nixpkgs.nixlore.dev>
-References: <321405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] maintainers: remove arcayr
+Date: Fri, 21 Jun 2024 04:08:13 +0000
+Message-ID: <321416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321405#issuecomment-2181961688
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321416
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I considered adding the package to the [check-nixfmt workflow](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/check-nix-format.yml?rgh-link-date=2024-06-21T03%3A33%3A18Z), however that'd mean we'd have to format deps.nix too.
+## Description of changes
 
-I'd be in favour of adding it, even if we have to reformat deps.nix. Making all the code (including generated code) easier to read will help.
+remove myself from the maintainers list, and remove my maintainership from packages i maintained.
+
+`mitm6` will be orphaned by my removal from the maintainers list.
+
+`burpsuite` is officially still maintained, however the other maintainer hasn't been seen in some time.
+
+gg. be well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321416
+base-commit: b429742f1c2ae3bfe0eb3b9ad93605fc56a12cf6

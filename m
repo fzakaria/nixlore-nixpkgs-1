@@ -1,15 +1,15 @@
 From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/frr: staticd config not working at first startup after boot
-Date: Fri, 21 Jun 2024 16:54:38 +0000
-Message-ID: <316163.c2183106827@nixpkgs.nixlore.dev>
-In-Reply-To: <316163@nixpkgs.nixlore.dev>
-References: <316163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frr: warn user about mgmtd managed config
+Date: Fri, 21 Jun 2024 16:55:44 +0000
+Message-ID: <316203.c2183108266@nixpkgs.nixlore.dev>
+In-Reply-To: <316203@nixpkgs.nixlore.dev>
+References: <316203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316163#issuecomment-2183106827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316203#issuecomment-2183108266
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After investigating I don't think this is the case anymore. After reloading zebra the static routed get activated even if configured in static.config. So I think the startup procedure has to be fixed/reworked, or alternatively reworked to use integrated config.
+It seems rather to be a startup timing/dependency issue.

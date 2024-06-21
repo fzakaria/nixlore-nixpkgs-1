@@ -1,17 +1,26 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmenu: allow config file argument
-Date: Fri, 21 Jun 2024 15:19:17 +0000
-Message-ID: <321234.r2132894018@nixpkgs.nixlore.dev>
-In-Reply-To: <321234@nixpkgs.nixlore.dev>
-References: <321234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.correctionlib: 2.5.0 -> 2.6.0
+Date: Fri, 21 Jun 2024 15:19:54 +0000
+Message-ID: <321537.c2182955328@nixpkgs.nixlore.dev>
+In-Reply-To: <321537@nixpkgs.nixlore.dev>
+References: <321537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321234#pullrequestreview-2132894018
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321537#issuecomment-2182955328
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 321537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Qusic <Qusic@users.noreply.github.com>
+  8 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist

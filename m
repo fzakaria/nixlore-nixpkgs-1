@@ -1,15 +1,17 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Thu, 20 Jun 2024 01:20:01 +0000
-Message-ID: <287923.r2129212261@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libadwaita: Fully move demo files to devdoc output
+Date: Fri, 21 Jun 2024 01:49:11 +0000
+Message-ID: <287903.c2181834477@nixpkgs.nixlore.dev>
+In-Reply-To: <287903@nixpkgs.nixlore.dev>
+References: <287903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#pullrequestreview-2129212261
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287903#issuecomment-2181834477
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4125

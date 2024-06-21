@@ -1,124 +1,82 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] hll2390dw-cups: Drop unmaintained package
-Date: Fri, 21 Jun 2024 05:55:26 +0000
-Message-ID: <321436.patch.c7882d9a4d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] input-utils: Drop unmaintained package
+Date: Fri, 21 Jun 2024 05:55:27 +0000
+Message-ID: <321436.patch.b93fea815d29@nixpkgs.nixlore.dev>
 In-Reply-To: <321436@nixpkgs.nixlore.dev>
 References: <321436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/c7882d9a4d34a594fd5c40cbb6f736e15f8564e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/b93fea815d2942822286cf28d21d2d05aac529df
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cups/drivers/hll2390dw-cups/default.nix   | 72 -------------------
+ .../os-specific/linux/input-utils/default.nix | 30 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 74 deletions(-)
- delete mode 100644 pkgs/misc/cups/drivers/hll2390dw-cups/default.nix
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/input-utils/default.nix
 
-diff --git a/pkgs/misc/cups/drivers/hll2390dw-cups/default.nix b/pkgs/misc/cups/drivers/hll2390dw-cups/default.nix
+diff --git a/pkgs/os-specific/linux/input-utils/default.nix b/pkgs/os-specific/linux/input-utils/default.nix
 deleted file mode 100644
-index bd9974d5b644..000000000000
---- a/pkgs/misc/cups/drivers/hll2390dw-cups/default.nix
+index 36a203a47c76..000000000000
+--- a/pkgs/os-specific/linux/input-utils/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
--{ lib, stdenv, fetchurl, makeWrapper
--, cups
--, dpkg
--, a2ps, ghostscript, gnugrep, gnused, coreutils, file, perl, which
--}:
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchurl, linuxHeaders }:
 -
 -stdenv.mkDerivation rec {
--  pname = "hll2390dw-cups";
--  version = "4.0.0-1";
+-  pname = "input-utils";
+-  version = "1.3";
 -
 -  src = fetchurl {
--    # The i386 part is a lie. There are x86, x86_64 and armv7l drivers.
--    # Though this builds only supports x86_64 for now.
--    url = "https://download.brother.com/welcome/dlf103579/hll2390dwpdrv-${version}.i386.deb";
--    sha256 = "0w8rxh1sa5amxr87qmzs4m2p06b1b36wn2q127mg427sbkh1rwni";
+-    url = "https://www.kraxel.org/releases/input/input-${version}.tar.gz";
+-    sha256 = "11w0pp20knx6qpgzmawdbk1nj2z3fzp8yd6nag6s8bcga16w6hli";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ cups ghostscript dpkg a2ps ];
+-  prePatch = ''
+-    # Use proper include path for kernel include files.
+-    substituteInPlace ./name.sh --replace "/usr/include/linux/" "${linuxHeaders}/include/linux/"
+-    substituteInPlace ./lirc.sh --replace "/usr/include/linux/" "${linuxHeaders}/include/linux/"
+-  '';
 -
--  dontUnpack = true;
--
--  installPhase = ''
--    dpkg-deb -x $src $out
--
--    substituteInPlace $out/opt/brother/Printers/HLL2390DW/lpd/lpdfilter \
--      --replace /opt "$out/opt" \
--      --replace /usr/bin/perl ${perl}/bin/perl \
--      --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$out\"; #" \
--      --replace "PRINTER =~" "PRINTER = \"HLL2390DW\"; #"
--
--    # FIXME : Allow i686 and armv7l variations to be setup instead.
--    _PLAT=x86_64
--    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--      $out/opt/brother/Printers/HLL2390DW/lpd/$_PLAT/brprintconflsr3
--    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--      $out/opt/brother/Printers/HLL2390DW/lpd/$_PLAT/rawtobr3
--    ln -s $out/opt/brother/Printers/HLL2390DW/lpd/$_PLAT/brprintconflsr3 $out/opt/brother/Printers/HLL2390DW/lpd/brprintconflsr3
--    ln -s $out/opt/brother/Printers/HLL2390DW/lpd/$_PLAT/rawtobr3 $out/opt/brother/Printers/HLL2390DW/lpd/rawtobr3
--
--    for f in \
--      $out/opt/brother/Printers/HLL2390DW/cupswrapper/lpdwrapper \
--      $out/opt/brother/Printers/HLL2390DW/cupswrapper/paperconfigml2 \
--    ; do
--      #substituteInPlace $f \
--      wrapProgram $f \
--        --prefix PATH : ${lib.makeBinPath [
--          coreutils ghostscript gnugrep gnused
--        ]}
--    done
--
--    mkdir -p $out/lib/cups/filter/
--    ln -s $out/opt/brother/Printers/HLL2390DW/lpd/lpdfilter $out/lib/cups/filter/brother_lpdwrapper_HLL2390DW
--
--    mkdir -p $out/share/cups/model
--    ln -s $out/opt/brother/Printers/HLL2390DW/cupswrapper/brother-HLL2390DW-cups-en.ppd $out/share/cups/model/
--
--    wrapProgram $out/opt/brother/Printers/HLL2390DW/lpd/lpdfilter \
--      --prefix PATH ":" ${ lib.makeBinPath [ ghostscript a2ps file gnused gnugrep coreutils which ] }
--    '';
+-  makeFlags = [
+-    "prefix=$(out)"
+-    "STRIP="
+-  ];
 -
 -  meta = with lib; {
--    homepage = "http://www.brother.com/";
--    description = "Brother HL-L2390DW combined print driver";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--    downloadPage = "http://support.brother.com/g/b/downloadlist.aspx?c=us_ot&lang=en&prod=hll2390dw_us&os=128";
--    maintainers = [ maintainers.samueldr ];
+-    description = "Input layer utilities, includes lsinput";
+-    homepage    = "https://www.kraxel.org/blog/linux/input/";
+-    license     = licenses.gpl2;
+-    maintainers = with maintainers; [ samueldr ];
+-    platforms   = platforms.linux;
 -  };
 -}
--
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 05fa4995abd1..4361c58e4437 100644
+index 4361c58e4437..4c9b67d31afc 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -561,6 +561,7 @@ mapAliases ({
-   hip-amd = throw "'hip-amd' has been removed in favor of 'rocmPackages.clr'"; # Added 2023-10-08
-   hip-common = throw "'hip-common' has been replaced with 'rocmPackages.hip-common'"; # Added 2023-10-08
-   hip-nvidia = throw "'hip-nvidia' has been removed in favor of 'rocmPackages.clr'"; # Added 2023-10-08
-+  hll2390dw-cups = throw "The hll2390dw-cups package was dropped since it was unmaintained."; # Added 2024-06-21
-   ht-rust = xh; # Added 2021-02-13
-   hydra-unstable = hydra_unstable; # added 2022-05-10
-   hyper-haskell = throw "'hyper-haskell' has been removed. reason: has been broken for a long time and depends on an insecure electron version"; # Added 2024-03-14
+@@ -580,6 +580,7 @@ mapAliases ({
+   imlib = throw "imlib has been dropped due to the lack of maintenance from upstream since 2004"; # Added 2023-01-04
+   indiepass-desktop = throw "indiepass-desktop has been dropped because it does not work with recent Electron versions"; # Added 2024-03-14
+   indigenous-desktop = throw "'indigenous-desktop' has been renamed to/replaced by 'indiepass-desktop'"; # Added 2023-11-08
++  input-utils = throw "The input-utils package was dropped since it was unmaintained."; # Added 2024-06-21
+   instead-launcher = throw "instead-launcher has been removed, because it depended on qt4"; # Added 2023-07-26
+   insync-v3 = throw "insync-v3 has been merged into the insync package; use insync instead"; #Added 2023-05-13
+   index-fm = libsForQt5.mauiPackages.index; # added 2022-05-17
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 717b793fcc15..0902a31d9712 100644
+index 0902a31d9712..4f819c253c2a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39869,8 +39869,6 @@ with pkgs;
+@@ -9124,8 +9124,6 @@ with pkgs;
  
-   canon-cups-ufr2 = callPackage ../misc/cups/drivers/canon { };
+   input-remapper = python3Packages.callPackage ../tools/inputmethods/input-remapper { };
  
--  hll2390dw-cups = callPackage ../misc/cups/drivers/hll2390dw-cups { };
+-  input-utils = callPackage ../os-specific/linux/input-utils { };
 -
-   mfc465cncupswrapper = callPackage ../misc/cups/drivers/brother/mfc465cncupswrapper { };
-   mfc465cnlpr = callPackage ../misc/cups/drivers/brother/mfc465cnlpr { };
+   inql = callPackage ../tools/security/inql { };
  
+   intel-media-sdk = callPackage ../development/libraries/intel-media-sdk { };

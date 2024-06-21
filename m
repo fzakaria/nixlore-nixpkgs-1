@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zerotierone: fix darwin build
-Date: Fri, 21 Jun 2024 13:22:12 +0000
-Message-ID: <321509.rc1648958874@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 13:22:52 +0000
+Message-ID: <321509.rc1648959667@nixpkgs.nixlore.dev>
 In-Reply-To: <321509.rc1648958174@nixpkgs.nixlore.dev>
 References: <321509@nixpkgs.nixlore.dev> <321509.rc1648958174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321509#discussion_r1648958874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321509#discussion_r1648959667
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-	CFLAGS+=$(ARCH_FLAGS) -Wall -flto -fPIE -mmacosx-version-min=$(MACOS_VERSION_MIN) -DNDEBUG -Wno-unused-private-field $(INCLUDES) $(DEFS)
 > ++	CFLAGS+=$(ARCH_FLAGS) -Wall -fPIE -mmacosx-version-min=$(MACOS_VERSION_MIN) -DNDEBUG -Wno-unused-private-field $(INCLUDES) $(DEFS)
 
-I am open to other suggestions, but it wouldn't be the end of the world either.
+The effect is that most object files are in bitcode format but some are not and the linker doesn't like that.

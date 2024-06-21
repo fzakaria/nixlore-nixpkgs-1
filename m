@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/nix: convert buildMachines to an attrset to allow overriding
-Date: Fri, 21 Jun 2024 16:24:16 +0000
-Message-ID: <321305.c2183060836@nixpkgs.nixlore.dev>
-In-Reply-To: <321305@nixpkgs.nixlore.dev>
-References: <321305@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gruvbox-material-gtk-theme
+Date: Fri, 21 Jun 2024 16:24:20 +0000
+Message-ID: <321553.c2183060926@nixpkgs.nixlore.dev>
+In-Reply-To: <321553@nixpkgs.nixlore.dev>
+References: <321553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321305#issuecomment-2183060836
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321553#issuecomment-2183060926
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, it's just sad to have to copy all the options into my own config and keep them in sync.
-
-I agree, but it's a bit of an obscure usecase, and requiring everyone to update their builder config just for this is a hard sell.
+How does this compare to [`gruvbox-gtk-theme`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix#L33)? Looks like a duplicate.

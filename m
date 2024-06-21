@@ -1,15 +1,21 @@
-From: "danielgafni" <danielgafni@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jetbrains-jdk: 17.0.11 -> 21.0.3
-Date: Fri, 21 Jun 2024 12:04:28 +0000
-Message-ID: <318036.c2182622850@nixpkgs.nixlore.dev>
-In-Reply-To: <318036@nixpkgs.nixlore.dev>
-References: <318036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
+Date: Fri, 21 Jun 2024 12:21:24 +0000
+Message-ID: <317737.c2182648374@nixpkgs.nixlore.dev>
+In-Reply-To: <317737@nixpkgs.nixlore.dev>
+References: <317737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318036#issuecomment-2182622850
-X-GitHub-Login: danielgafni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#issuecomment-2182648374
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, it worked!
+> @jtojnar @lilyinstarlight I updated the PR to isolate the absolute path patch to `souploader.diff`. Please let me know if I missed anything else or need to make any other changes.
+
+Looks good to me! We should probably open MRs for upstream review the glib and soup loader patches and at least (assuming they aren't outright accepted) link their discussions in a comment in the package
+
+But I'm not interested in blocking this PR over that
+
+Thank you for your work on this!

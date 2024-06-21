@@ -1,16 +1,16 @@
-From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: darwin support, add maintainer
-Date: Fri, 21 Jun 2024 15:25:48 +0000
-Message-ID: <321539.r2132902244@nixpkgs.nixlore.dev>
-In-Reply-To: <321539@nixpkgs.nixlore.dev>
-References: <321539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-21
+Date: Fri, 21 Jun 2024 15:25:53 +0000
+Message-ID: <321534.c2182965782@nixpkgs.nixlore.dev>
+In-Reply-To: <321534@nixpkgs.nixlore.dev>
+References: <321534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321539#pullrequestreview-2132902244
-X-GitHub-Login: d4ilyrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321534#issuecomment-2182965782
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot test it myself but I'll trust you and the CI 😄 
-LGTM
+Successfully created backport PR for `release-24.05`:
+- #321548

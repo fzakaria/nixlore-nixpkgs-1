@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: big opengl cleanups
-Date: Fri, 21 Jun 2024 16:47:43 +0000
-Message-ID: <320228.c2183096438@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 16:48:47 +0000
+Message-ID: <320228.c2183097843@nixpkgs.nixlore.dev>
 In-Reply-To: <320228@nixpkgs.nixlore.dev>
 References: <320228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320228#issuecomment-2183096438
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320228#issuecomment-2183097843
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Definitely not.
-
-Is there a reason not to? Due to nixos-hardware not being versioned, about time we get bug reports from stable users.
+It's an API break. We don't do those on stable releases. nixos-hardware should just use the old options for now, and remove the removed ones.

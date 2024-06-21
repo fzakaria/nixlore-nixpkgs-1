@@ -1,49 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretix: pin django-oauth-toolkit at 2.3.0
-Date: Fri, 21 Jun 2024 14:12:23 +0000
-Message-ID: <321527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretix: pin django-oauth-toolkit at 2.3.0
+Date: Fri, 21 Jun 2024 14:12:24 +0000
+Message-ID: <321527.patch.e8e8b8e4d934@nixpkgs.nixlore.dev>
+In-Reply-To: <321527@nixpkgs.nixlore.dev>
+References: <321527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321527/commits/e8e8b8e4d9345ff8c1747400855a55ec48c37cd2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretix is not yet compatible with newer releases.
+Pretix is not yet compatible with newer releases, and it shows when
+visiting `/control/settings/history`, which ends in a trace with a db
+field that was introduced in 2.4.0:
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+> django.db.utils.ProgrammingError: column pretixapi_oauthapplication.hash_client_secret does not exist
 ---
+ pkgs/by-name/pr/pretix/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321527
-base-commit: be0e854c1beabba9c8b8bc2271fad3178c779a25
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 8234f49fcf13..f4e744af6748 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -14,6 +14,15 @@ let
+     packageOverrides = self: super: {
+       django = super.django_4;
+ 
++      django-oauth-toolkit = super.django-oauth-toolkit.overridePythonAttrs (oldAttrs: {
++        version = "2.3.0";
++        src = fetchFromGitHub {
++          inherit (oldAttrs.src) owner repo;
++          rev = "refs/tags/v${version}";
++          hash = "sha256-oGg5MD9p4PSUVkt5pGLwjAF4SHHf4Aqr+/3FsuFaybY=";
++        };
++      });
++
+       stripe = super.stripe.overridePythonAttrs rec {
+         version = "7.9.0";
+ 
+@@ -81,7 +90,6 @@ python.pkgs.buildPythonApplication rec {
+       --replace-fail psycopg2-binary psycopg2 \
+       --replace-fail vat_moss_forked==2020.3.20.0.11.0 vat-moss \
+       --replace-fail "bleach==5.0.*" bleach \
+-      --replace-fail "django-oauth-toolkit==2.3.*" django-oauth-toolkit \
+       --replace-fail "djangorestframework==3.15.*" djangorestframework \
+       --replace-fail "dnspython==2.6.*" dnspython \
+       --replace-fail "importlib_metadata==7.*" importlib_metadata \

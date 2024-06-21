@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdk: 5.0-20230201 -> 5.0-20240619
-Date: Fri, 21 Jun 2024 17:14:17 +0000
-Message-ID: <321460.c2183135588@nixpkgs.nixlore.dev>
-In-Reply-To: <321460@nixpkgs.nixlore.dev>
-References: <321460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] plexamp: 4.8.3 -> 4.10.1
+Date: Fri, 21 Jun 2024 17:18:20 +0000
+Message-ID: <321141.merged.1718990300@nixpkgs.nixlore.dev>
+In-Reply-To: <321141@nixpkgs.nixlore.dev>
+References: <321141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321460#issuecomment-2183135588
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321141
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Merged into release-24.05 as 01c9e42e1b5d06305bde4a98710d975761a9b4e5.

@@ -1,24 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RytikulaMoff" <RytikulaMoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-21
-Date: Fri, 21 Jun 2024 15:36:13 +0000
-Message-ID: <321534.c2182983388@nixpkgs.nixlore.dev>
-In-Reply-To: <321534@nixpkgs.nixlore.dev>
-References: <321534@nixpkgs.nixlore.dev>
+Subject: Package request: gruvbox-material-gtk-theme
+Date: Fri, 21 Jun 2024 15:37:49 +0000
+Message-ID: <321553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321534#issuecomment-2182983388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321553
+X-GitHub-Login: RytikulaMoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+**Project description**
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-321534-to-release-24.05 origin/release-24.05
-cd .worktree/backport-321534-to-release-24.05
-git switch --create backport-321534-to-release-24.05
-git cherry-pick -x 5dcee0f6ab3eeb7a25fc35a9f3c92f1de09f5846 4a420e9272bfd23a7f02cd3330318c09dd8ab323 3b0d3ed27c32ea7273dbe86a7d9e3dc3a4e2011a 038b4962f38d0b5a4add0201dc6a37f23d8e1cde 9c3e3d6f27fc3ac3647d8a740aa56c1abe2b5034 4e4c6dfd94c0481f08d0c590a9620c044f4a81f3
-```
+A GTK theme based on the Gruvbox colour palette. 
+
+**Metadata**
+
+* homepage URL: https://www.pling.com/p/1681313/
+* source URL: https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme
+* license: GPL-3.0
+* platforms: Linux
+
+
+---
+![Gruvbox-GTK-Theme Showcase](https://github.com/NixOS/nixpkgs/assets/128254101/8a363b1b-f1d4-41b4-9357-309e789d9ef7)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321553

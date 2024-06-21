@@ -1,25 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymc: fix hash
-Date: Fri, 21 Jun 2024 17:11:15 +0000
-Message-ID: <321568.c2183131355@nixpkgs.nixlore.dev>
-In-Reply-To: <321568@nixpkgs.nixlore.dev>
-References: <321568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udiskie: 2.5.2 -> 2.5.3
+Date: Fri, 21 Jun 2024 17:11:33 +0000
+Message-ID: <321561.r2133101391@nixpkgs.nixlore.dev>
+In-Reply-To: <321561@nixpkgs.nixlore.dev>
+References: <321561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321568#issuecomment-2183131355
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321561#pullrequestreview-2133101391
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321568` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  2 packages built:
-
-- python311Packages.pymc
-- python311Packages.pymc.dist
+According to recent why-not-banned-yet, dark-magic splicing incidents, change all references from `python3.pkgs` to `python3Packages`.

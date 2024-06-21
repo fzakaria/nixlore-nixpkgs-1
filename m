@@ -1,22 +1,17 @@
-From: "leon-erd" <leon-erd@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teamviewer: add qtgraphicaleffects
-Date: Thu, 20 Jun 2024 19:54:53 +0000
-Message-ID: <300959.c2181422744@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 08:08:52 +0000
+Message-ID: <300959.c2182232370@nixpkgs.nixlore.dev>
 In-Reply-To: <300959@nixpkgs.nixlore.dev>
 References: <300959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300959#issuecomment-2181422744
-X-GitHub-Login: leon-erd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300959#issuecomment-2182232370
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does **not** fix the issue.
-> 
-> I tried Gnome and Qt (KDE) and both still have the same issue described in #300937
-> 
-> I don't get any Qt or QML warnings with this PR anymore, but the underlying issue is not resolved. No suspicious log entries were found on my end either..
+@drupol and @wegank I don't know why you merged/approved this PR, as it did not solve the issue..
 
-Can confirm it does not fix the issue. Dont know why the issue got closed.
-I opened a new issue here https://github.com/NixOS/nixpkgs/issues/321333
+I'd be happy if you could have a look at https://github.com/NixOS/nixpkgs/pull/321463 which (for me and my VM test) solved the issue.

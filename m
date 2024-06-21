@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RytikulaMoff" <RytikulaMoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: use vendored colloid-gtk-theme
-Date: Fri, 21 Jun 2024 17:37:39 +0000
-Message-ID: <321293.c2183168699@nixpkgs.nixlore.dev>
-In-Reply-To: <321293@nixpkgs.nixlore.dev>
-References: <321293@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gruvbox-material-gtk-theme
+Date: Fri, 21 Jun 2024 17:43:17 +0000
+Message-ID: <321553.closed.1718991797@nixpkgs.nixlore.dev>
+In-Reply-To: <321553@nixpkgs.nixlore.dev>
+References: <321553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321293#issuecomment-2183168699
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321553
+X-GitHub-Login: RytikulaMoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gtk-settings-suddenly-not-applying/47381/5
+Closed.

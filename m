@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bluemap: fix defaults issue with `services.bluemap.host`
-Date: Fri, 21 Jun 2024 04:10:44 +0000
-Message-ID: <320836.c2181965336@nixpkgs.nixlore.dev>
-In-Reply-To: <320836@nixpkgs.nixlore.dev>
-References: <320836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmc: 5.95.1 -> 6.0.0
+Date: Fri, 21 Jun 2024 04:21:12 +0000
+Message-ID: <320775.c2181972988@nixpkgs.nixlore.dev>
+In-Reply-To: <320775@nixpkgs.nixlore.dev>
+References: <320775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320836#issuecomment-2181965336
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320775#issuecomment-2181972988
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it's a super-simple change. Thanks for the feedback; I learned a lot about how defaults (or lack thereof) work in the module system. It's nice that a variable which is used but not defined blows up with a good error.
+Result of `nixpkgs-review pr 320775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cbmc

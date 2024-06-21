@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bloat: 0-unstable-2024-02-12 -> 0-unstable-2024-06-17
-Date: Fri, 21 Jun 2024 21:54:41 +0000
-Message-ID: <321610.patch.96cd090e4178@nixpkgs.nixlore.dev>
-In-Reply-To: <321610@nixpkgs.nixlore.dev>
-References: <321610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphw00f: 1.1.16 -> 1.1.17
+Date: Fri, 21 Jun 2024 21:54:46 +0000
+Message-ID: <321566.merged.1719006886@nixpkgs.nixlore.dev>
+In-Reply-To: <321566@nixpkgs.nixlore.dev>
+References: <321566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321610/commits/96cd090e417876d61b7876e1d2e1628728124f37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321566
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/bloat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
-index d6063961f844..84004ef16e2d 100644
---- a/pkgs/servers/bloat/default.nix
-+++ b/pkgs/servers/bloat/default.nix
-@@ -6,12 +6,12 @@
- 
- buildGoModule {
-   pname = "bloat";
--  version = "0-unstable-2024-02-12";
-+  version = "0-unstable-2024-06-17";
- 
-   src = fetchgit {
-     url = "git://git.freesoftwareextremist.com/bloat";
--    rev = "6ddec8db3ee73d3abdc85b6a2101020cf2455bce";
--    hash = "sha256-NWi8vL1zyKgPlZo73qpR232r65foaYcjUKkVwyJ/C7c=";
-+    rev = "51d6ff26fe224444b921b5b1f367f15782cf84d3";
-+    hash = "sha256-g5CbX134o9aeFggsVYnPfbZ4bsRQUUNnAe1KhTlONuU=";
-   };
- 
-   vendorHash = null;
+Merged into master as 0a8f38d8bb67c37775d468d5ed612e912d46394f.

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
-Date: Fri, 21 Jun 2024 14:10:20 +0000
-Message-ID: <314668.c2182831898@nixpkgs.nixlore.dev>
-In-Reply-To: <314668@nixpkgs.nixlore.dev>
-References: <314668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/os-specific: remove licenses.gpl2
+Date: Fri, 21 Jun 2024 15:57:49 +0000
+Message-ID: <314833.r2132968183@nixpkgs.nixlore.dev>
+In-Reply-To: <314833@nixpkgs.nixlore.dev>
+References: <314833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2182831898
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314833#pullrequestreview-2132968183
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/147
+LGTM, appreciate it!
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

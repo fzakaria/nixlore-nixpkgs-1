@@ -1,31 +1,30 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] uboot*: Drop samueldr as maintainer
-Date: Fri, 21 Jun 2024 05:55:20 +0000
-Message-ID: <321436.patch.caf402f789c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] raspberrypi-armstubs: Drop samueldr as maintainer
+Date: Fri, 21 Jun 2024 05:55:21 +0000
+Message-ID: <321436.patch.c9d484b7b84d@nixpkgs.nixlore.dev>
 In-Reply-To: <321436@nixpkgs.nixlore.dev>
 References: <321436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/caf402f789c7e4c5677d297b67efc64f9636da2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/c9d484b7b84d211e3d4222837c67cd5a3783c23f
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/uboot/default.nix | 2 +-
+ pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 837070e65614..95fadc40da5f 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -133,7 +133,7 @@ let
-       homepage = "https://www.denx.de/wiki/U-Boot/";
-       description = "Boot loader for embedded systems";
-       license = licenses.gpl2;
--      maintainers = with maintainers; [ bartsch dezgeg samueldr lopsided98 ];
-+      maintainers = with maintainers; [ bartsch dezgeg lopsided98 ];
-     } // extraMeta;
-   } // removeAttrs args [ "extraMeta" "pythonScriptsToInstall" ]));
- in {
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+index 72c6f6235548..4ff7bf48b920 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+@@ -48,6 +48,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/raspberrypi/tools";
+     license = licenses.bsd3;
+     platforms = [ "armv6l-linux" "armv7l-linux" "aarch64-linux" ];
+-    maintainers = with maintainers; [ samueldr ];
++    maintainers = with maintainers; [ ];
+   };
+ }

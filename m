@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pladypus" <pladypus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions.sdras.night-owl: init 2.0.1
-Date: Fri, 21 Jun 2024 23:32:12 +0000
-Message-ID: <320649.rc1649496551@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 23:33:09 +0000
+Message-ID: <320649.rc1649496843@nixpkgs.nixlore.dev>
 In-Reply-To: <320649.rc1649495477@nixpkgs.nixlore.dev>
 References: <320649@nixpkgs.nixlore.dev> <320649.rc1649495477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320649#discussion_r1649496551
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320649#discussion_r1649496843
+X-GitHub-Login: pladypus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +      sdras.night-owl = buildVscodeMarketplaceExtension {
 
-You need to fix this. ^
+I've added the `rec` tag

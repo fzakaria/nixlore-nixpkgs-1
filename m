@@ -1,27 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml-sort: init at 0.23.1
-Date: Fri, 21 Jun 2024 19:18:18 +0000
-Message-ID: <319793.rc1649346842@nixpkgs.nixlore.dev>
-In-Reply-To: <319793.rc1649340380@nixpkgs.nixlore.dev>
-References: <319793@nixpkgs.nixlore.dev> <319793.rc1649340380@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: sec-pkgs.makeSetupHook-usage-example unclear
+Date: Fri, 21 Jun 2024 21:10:42 +0000
+Message-ID: <320047.closed.1719004242@nixpkgs.nixlore.dev>
+In-Reply-To: <320047@nixpkgs.nixlore.dev>
+References: <320047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319793#discussion_r1649346842
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320047
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toml-sort/package.nix b/pkgs/by-name/to/toml-sort/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    substituteInPlace "tests/test_cli.py" \
-> +      --replace-fail "toml-sort" "$out/bin/toml-sort"
-> +  '';
-> +
-> +  meta = {
-> +    mainProgram = "toml-sort";
-> +    homepage = "https://github.com/pappasam/toml-sort";
-> +    description = "A command line utility to sort and format your toml files";
-
-....... okay lol
+Closed.

@@ -1,53 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.aemet-opendata: 0.5.1 -> 0.5.2
-Date: Fri, 21 Jun 2024 20:54:56 +0000
-Message-ID: <321594.patch.509fdc87e164@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.aioimaplib: 1.0.1 -> 1.1.0
+Date: Fri, 21 Jun 2024 20:54:57 +0000
+Message-ID: <321594.patch.f7c624cb7e6c@nixpkgs.nixlore.dev>
 In-Reply-To: <321594@nixpkgs.nixlore.dev>
 References: <321594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321594/commits/509fdc87e1640820d88141f8a86a9657033a3f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321594/commits/f7c624cb7e6cbbc2e2b91cb1e42afe2c96ca06cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Noltari/AEMET-OpenData/releases/tag/0.5.2
+https://github.com/bamthomas/aioimaplib/compare/refs/tags/1.0.1...1.1.0
 ---
- .../python-modules/aemet-opendata/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/aioimaplib/default.nix            | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aemet-opendata/default.nix b/pkgs/development/python-modules/aemet-opendata/default.nix
-index 03a71385fce1..46942738c93a 100644
---- a/pkgs/development/python-modules/aemet-opendata/default.nix
-+++ b/pkgs/development/python-modules/aemet-opendata/default.nix
-@@ -13,8 +13,8 @@
+diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
+index 0aad363183e3..737a0a3d8e97 100644
+--- a/pkgs/development/python-modules/aioimaplib/default.nix
++++ b/pkgs/development/python-modules/aioimaplib/default.nix
+@@ -8,7 +8,6 @@
+   mock,
+   pyopenssl,
+   pytestCheckHook,
+-  pythonAtLeast,
+   pythonOlder,
+   pytz,
+   setuptools,
+@@ -17,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "aemet-opendata";
--  version = "0.5.1";
--  format = "pyproject";
-+  version = "0.5.2";
-+  pyproject = true;
+   pname = "aioimaplib";
+-  version = "1.0.1";
++  version = "1.1.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.11";
- 
-@@ -22,15 +22,15 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = "AEMET-OpenData";
+   disabled = pythonOlder "3.7";
+@@ -26,7 +25,7 @@ buildPythonPackage rec {
+     owner = "bamthomas";
+     repo = "aioimaplib";
      rev = "refs/tags/${version}";
--    hash = "sha256-qj1rXM3yHYDQhtOkHfKEGS2ICjN7B2olD4og3uISjcw=";
-+    hash = "sha256-cUvm8WJs2eW/KHIaLhQq/DYj7VIuTqxjhcwHprYIxAo=";
+-    hash = "sha256-7Ta0BhtQSm228vvUa5z+pzM3UC7+BskgBNjxsbEb9P0=";
++    hash = "sha256-TjCPGZGsSb+04kQNzHU3kWBo2vY34ujEqh1GIMIehJc=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     wheel
-   ];
+   build-system = [ setuptools ];
+@@ -45,13 +44,6 @@ buildPythonPackage rec {
+   # https://github.com/bamthomas/aioimaplib/issues/54
+   doCheck = pythonOlder "3.11";
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     geopy
-     requests
+-  disabledTests = [
+-    # https://github.com/bamthomas/aioimaplib/issues/77
+-    "test_get_quotaroot"
+-    # asyncio.exceptions.TimeoutError
+-    "test_idle"
+-  ];
+-
+   pythonImportsCheck = [ "aioimaplib" ];
+ 
+   meta = with lib; {

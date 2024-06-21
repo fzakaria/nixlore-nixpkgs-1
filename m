@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2023.08.06-00.28.06 -> 2024.04.22-11.50.26
-Date: Fri, 21 Jun 2024 13:24:42 +0000
-Message-ID: <310027.r2132655259@nixpkgs.nixlore.dev>
-In-Reply-To: <310027@nixpkgs.nixlore.dev>
-References: <310027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.10.11 -> 0.10.12
+Date: Fri, 21 Jun 2024 13:41:05 +0000
+Message-ID: <309690.merged.1718977265@nixpkgs.nixlore.dev>
+In-Reply-To: <309690@nixpkgs.nixlore.dev>
+References: <309690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310027#pullrequestreview-2132655259
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 4bebab5e980e572ca8e93f64f8e81bc88e92684c.

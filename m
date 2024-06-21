@@ -1,18 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Clean up cross bootstrapping
-Date: Fri, 21 Jun 2024 05:46:09 +0000
-Message-ID: <320852.c2182043344@nixpkgs.nixlore.dev>
-In-Reply-To: <320852@nixpkgs.nixlore.dev>
-References: <320852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.7.0-unstable-2024-05-09 -> 1.9.2
+Date: Fri, 21 Jun 2024 06:32:40 +0000
+Message-ID: <321055.c2182096777@nixpkgs.nixlore.dev>
+In-Reply-To: <321055@nixpkgs.nixlore.dev>
+References: <321055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320852#issuecomment-2182043344
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321055#issuecomment-2182096777
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-51f1ecaa59a3 Clean up cross bootstrapping
-```
-This one rebuilds both *-darwin stdenvs.  Let me revert the PR; you can redo it later.
+simple and multi both fail. Huh, it's stuck at writing the hardware-configuration.nix file? => This is fixed by adding `modprobe bcachefs` in `createPartitions`/`installer.succeed()`.
+
+But then it failed for me locally at a later stage verifying the nix store. Not sure about that yet.
+
+I have been using the flake from upstream as an overlay on my system for a bit and can still boot at least.
+btw, I think you can also delete the patch file, since it's no longer used?

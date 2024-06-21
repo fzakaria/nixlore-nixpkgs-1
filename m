@@ -1,87 +1,52 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caligula: mark darwin as no longer broken
-Date: Fri, 21 Jun 2024 09:47:59 +0000
-Message-ID: <321426.c2182410122@nixpkgs.nixlore.dev>
-In-Reply-To: <321426@nixpkgs.nixlore.dev>
-References: <321426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.terminaltexteffects: 0.10.1 -> 0.11.0
+Date: Fri, 21 Jun 2024 09:51:17 +0000
+Message-ID: <321471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321426#issuecomment-2182410122
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321471
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error Log (`nix-build -A caligula`):
+## Description of changes
+1. update terminaltexteffects: 0.10.1 -> 0.11.0
+Changelog: https://github.com/ChrisBuilds/terminaltexteffects/releases/tag/release-0.11.0
+Diff: https://github.com/ChrisBuilds/terminaltexteffects/compare/release-0.10.1...release-0.11.0
 
-```console
-The following warnings were emitted during compilation:
+2. fetch source  from Github
 
-warning: caligula@0.4.7: native/darwin/REDiskList.m:30:13: warning: 'NSArray' may not respond to 'sortUsingSelector:'
-warning: caligula@0.4.7:     [_disks sortUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-warning: caligula@0.4.7:      ~~~~~~ ^
-warning: caligula@0.4.7: 1 warning generated.
+## Things done
 
-error: failed to run custom build command for `caligula v0.4.7 (/private/tmp/nix-build-caligula-0.4.7.drv-0/source)`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Caused by:
-  process didn't exit successfully: `/private/tmp/nix-build-caligula-0.4.7.drv-0/source/target/release/build/caligula-9e3751de27258196/build-script-build` (exit status: 101)
-  --- stdout
-  cargo:rerun-if-changed=native/darwin/enumdisk.h
-  cargo:rerun-if-changed=native/darwin/enumdisk.m
-  cargo:rustc-link-search=native/darwin
-  cargo:rustc-link-lib=caliguladarwin
-  cargo:rustc-link-lib=framework=Cocoa
-  cargo:rustc-link-lib=framework=IOKit
-  cargo:rustc-link-lib=framework=Foundation
-  cargo:rustc-link-lib=framework=DiskArbitration
-  TARGET = Some("aarch64-apple-darwin")
-  OPT_LEVEL = Some("2")
-  HOST = Some("aarch64-apple-darwin")
-  cargo:rerun-if-env-changed=CC_aarch64-apple-darwin
-  CC_aarch64-apple-darwin = None
-  cargo:rerun-if-env-changed=CC_aarch64_apple_darwin
-  CC_aarch64_apple_darwin = None
-  cargo:rerun-if-env-changed=HOST_CC
-  HOST_CC = Some("/nix/store/c1ib07kj7baid3s3wf5m98hcpbvgs8mk-clang-wrapper-16.0.6/bin/cc")
-  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
-  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
-  CRATE_CC_NO_DEFAULTS = None
-  DEBUG = Some("false")
-  cargo:rerun-if-env-changed=CFLAGS_aarch64-apple-darwin
-  CFLAGS_aarch64-apple-darwin = None
-  cargo:rerun-if-env-changed=CFLAGS_aarch64_apple_darwin
-  CFLAGS_aarch64_apple_darwin = None
-  cargo:rerun-if-env-changed=HOST_CFLAGS
-  HOST_CFLAGS = None
-  cargo:rerun-if-env-changed=CFLAGS
-  CFLAGS = None
-  cargo:warning=native/darwin/REDiskList.m:30:13: warning: 'NSArray' may not respond to 'sortUsingSelector:'
-  cargo:warning=    [_disks sortUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-  cargo:warning=     ~~~~~~ ^
-  cargo:warning=1 warning generated.
-  cargo:rerun-if-env-changed=AR_aarch64-apple-darwin
-  AR_aarch64-apple-darwin = None
-  cargo:rerun-if-env-changed=AR_aarch64_apple_darwin
-  AR_aarch64_apple_darwin = None
-  cargo:rerun-if-env-changed=HOST_AR
-  HOST_AR = None
-  cargo:rerun-if-env-changed=AR
-  AR = Some("ar")
-  cargo:rerun-if-env-changed=ARFLAGS_aarch64-apple-darwin
-  ARFLAGS_aarch64-apple-darwin = None
-  cargo:rerun-if-env-changed=ARFLAGS_aarch64_apple_darwin
-  ARFLAGS_aarch64_apple_darwin = None
-  cargo:rerun-if-env-changed=HOST_ARFLAGS
-  HOST_ARFLAGS = None
-  cargo:rerun-if-env-changed=ARFLAGS
-  ARFLAGS = None
-  cargo:rustc-link-lib=static=caliguladarwin
-  cargo:rustc-link-search=native=/private/tmp/nix-build-caligula-0.4.7.drv-0/source/target/aarch64-apple-darwin/release/build/caligula-57495cc3b485df2d/out
+---
 
-  --- stderr
-  thread 'main' panicked at /private/tmp/nix-build-caligula-0.4.7.drv-0/caligula-0.4.7-vendor.tar.gz/bindgen/./lib.rs:2393:31:
-  Unable to find libclang: "couldn't find any valid shared libraries matching: ['libclang.dylib'], set the `LIBCLANG_PATH` environment variable to a path where one of these files can be found (invalid: [])"
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321471
+base-commit: 3d8596e188e2c95330f12a667d1bbfe6414e9ae6

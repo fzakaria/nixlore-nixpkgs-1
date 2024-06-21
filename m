@@ -1,27 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
-Date: Fri, 21 Jun 2024 15:35:52 +0000
-Message-ID: <321359.rc1649126108@nixpkgs.nixlore.dev>
-In-Reply-To: <321359.patch.ab4247be8c8d@nixpkgs.nixlore.dev>
-References: <321359@nixpkgs.nixlore.dev> <321359.patch.ab4247be8c8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-21
+Date: Fri, 21 Jun 2024 15:35:58 +0000
+Message-ID: <321534.c2182982986@nixpkgs.nixlore.dev>
+In-Reply-To: <321534@nixpkgs.nixlore.dev>
+References: <321534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649126108
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321534#issuecomment-2182982986
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "krun";
-> +  version = "0.0.0-unstable-2024-06-18";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "slp";
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-https://github.com/slp/krunvm seems to be outdated (last commit on `main` 2 years ago), while forked off https://github.com/containers/krunvm, which was last touched two weeks ago (by `slp`). Are you sure the upstream is correct?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-321534-to-release-23.11 origin/release-23.11
+cd .worktree/backport-321534-to-release-23.11
+git switch --create backport-321534-to-release-23.11
+git cherry-pick -x 5dcee0f6ab3eeb7a25fc35a9f3c92f1de09f5846 4a420e9272bfd23a7f02cd3330318c09dd8ab323 3b0d3ed27c32ea7273dbe86a7d9e3dc3a4e2011a 038b4962f38d0b5a4add0201dc6a37f23d8e1cde 9c3e3d6f27fc3ac3647d8a740aa56c1abe2b5034 4e4c6dfd94c0481f08d0c590a9620c044f4a81f3
+```

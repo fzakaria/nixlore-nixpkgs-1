@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] haskellPackages: build with RTS -A64M options
-Date: Fri, 21 Jun 2024 16:02:30 +0000
-Message-ID: <321256.merged.1718985750@nixpkgs.nixlore.dev>
-In-Reply-To: <321256@nixpkgs.nixlore.dev>
-References: <321256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.8.9 -> 1.9.0
+Date: Fri, 21 Jun 2024 16:03:35 +0000
+Message-ID: <321526.r2132978143@nixpkgs.nixlore.dev>
+In-Reply-To: <321526@nixpkgs.nixlore.dev>
+References: <321526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321256
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321526#pullrequestreview-2132978143
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as cb4571f0217adb598ebecfa26a9918e526214416.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

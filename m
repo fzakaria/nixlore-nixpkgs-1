@@ -1,13 +1,13 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Strum355" <Strum355@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vlc: a huge refactor
-Date: Fri, 21 Jun 2024 17:33:16 +0000
-Message-ID: <299600.rc1649256213@nixpkgs.nixlore.dev>
-In-Reply-To: <299600.patch.125be154a176@nixpkgs.nixlore.dev>
-References: <299600@nixpkgs.nixlore.dev> <299600.patch.125be154a176@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 18:29:13 +0000
+Message-ID: <299600.rc1649305841@nixpkgs.nixlore.dev>
+In-Reply-To: <299600.rc1649256213@nixpkgs.nixlore.dev>
+References: <299600@nixpkgs.nixlore.dev> <299600.rc1649256213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299600#discussion_r1649256213
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299600#discussion_r1649305841
+X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  enableSystemd ? true,
 > +  enableVdpau ? true,
 
-I guess this is a workaround for https://github.com/NixOS/nixpkgs/issues/299174 ? I can't test this because I don't have an NVIDIA GPU, but if something is broken and cannot be fixed (which is obviously the preferred option), then disable it unconditionally or at least by default.
+Do you have an AMD GPU perhaps? I have this issue on that too

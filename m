@@ -1,34 +1,59 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "pastly" <pastly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode: use robotframework v6.1 as required by new versions
-Date: Fri, 21 Jun 2024 21:32:12 +0000
-Message-ID: <321600.patch.be80aaffb33c@nixpkgs.nixlore.dev>
-In-Reply-To: <321600@nixpkgs.nixlore.dev>
-References: <321600@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Re-add grab-site with updates to dependencies for python 3.12
+Date: Fri, 21 Jun 2024 21:32:51 +0000
+Message-ID: <321601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321600/commits/be80aaffb33cf9c64d6695da87c29de5f63606f1
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601
+X-GitHub-Login: pastly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/by-name/re/renode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-index c296d7c85967..561dfca37aa5 100644
---- a/pkgs/by-name/re/renode/package.nix
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -23,8 +23,8 @@ let
-       src = fetchFromGitHub {
-         owner = "robotframework";
-         repo = "robotframework";
--        rev = "v6.0.2";
--        hash = "sha256-c7pPcDgqyqWQtiMbLQbQd0nAgx4TIFUFHrlBVDNdr8M=";
-+        rev = "v6.1";
-+        hash = "sha256-l1VupBKi52UWqJMisT2CVnXph3fGxB63mBVvYdM1NWE=";
-       };
-     }))
-   ];
+Re-adds and bumps the version of ludios_wpull as necessary for grab-site to work with python 3.12. Consequently bumps tornado to 6.4 and adds `packaging` as a dependency to yapsy (like it's supposed to be!).
+
+The ludios_wpull version update sounds huge, but it's just one real bump. No changelog in the project, but [see release notes](https://github.com/ArchiveTeam/ludios_wpull/releases).
+
+Tornado [release notes page](https://www.tornadoweb.org/en/stable/releases.html). It's only a bump of two versions. I stopped at 6.4.0 instead of going to 6.4.1 so that the nix mitmproxy tests wouldn't barf at a tornado version greater than 6.4 (I was running `nix-build -A pkgs.python3Packages.tornado.passthru.tests` as docs suggested`)
+
+I'm running the above `passthru.tests` command now ... but it's seemingly going to take a long time since tornado is a popular library.
+
+Do I need to run it myself? Do I need to run it for more versions of python?
+
+Thanks
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true` (it's Linux)
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321601
+base-commit: bd47fbaf9b34b9dcc79b65023980b932c79707ac

@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] maintainers: Drop samueldr
-Date: Fri, 21 Jun 2024 07:33:02 +0000
-Message-ID: <321436.c2182176098@nixpkgs.nixlore.dev>
-In-Reply-To: <321436@nixpkgs.nixlore.dev>
-References: <321436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] llvmPackages_{12,13,14,15,16,17,18,git}: Allow overriding dependencies
+Date: Fri, 21 Jun 2024 07:33:35 +0000
+Message-ID: <321144.merged.1718955215@nixpkgs.nixlore.dev>
+In-Reply-To: <321144@nixpkgs.nixlore.dev>
+References: <321144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436#issuecomment-2182176098
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321144
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you (or anyone else) need it, feel free to package it!
+Merged into release-24.05 as 201ed88e66f7f34d5c74e46d2e4399cc4bea1501.

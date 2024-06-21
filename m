@@ -1,53 +1,139 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
-Date: Fri, 21 Jun 2024 18:15:56 +0000
-Message-ID: <321575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hyprlandPlugins.hy3: move to separate file
+Date: Fri, 21 Jun 2024 18:15:57 +0000
+Message-ID: <321575.patch.8e6784a241cb@nixpkgs.nixlore.dev>
+In-Reply-To: <321575@nixpkgs.nixlore.dev>
+References: <321575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321575/commits/8e6784a241cb784bab30abbc387232b082db926b
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins). Should greatly simplify using plugins on versioned Hyprland, as this eliminates inconsistencies between Nixpkgs/compiler/headers.
-
-The plugins are simple, thus I've made a helper function to generate a derivation for each of them.
-
-These plugins will have to be updated with Hyprland. Hopefully I can get vaxry to create tags for future releases.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Format with nixfmt-rfc-style.
 ---
+ .../hyprwm/hyprland-plugins/default.nix       | 70 +++++++------------
+ .../hyprwm/hyprland-plugins/hy3.nix           | 30 ++++++++
+ 2 files changed, 57 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321575
-base-commit: 9693852a2070b398ee123a329e68f0dab5526681
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+index 859ddf6dcecc..b5cf42a8148a 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+@@ -1,50 +1,34 @@
+-{ lib
+-, callPackage
+-, pkg-config
+-, stdenv
+-, hyprland
++{
++  lib,
++  callPackage,
++  pkg-config,
++  stdenv,
++  hyprland,
+ }:
+ let
+-  mkHyprlandPlugin = hyprland:
++  mkHyprlandPlugin =
++    hyprland:
+     args@{ pluginName, ... }:
+-    stdenv.mkDerivation (args // {
+-      pname = "${pluginName}";
+-      nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
+-      buildInputs = [ hyprland ]
+-        ++ hyprland.buildInputs
+-        ++ (args.buildInputs or [ ]);
+-      meta = args.meta // {
+-        description = args.meta.description or "";
+-        longDescription = (args.meta.longDescription or "") +
+-          "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
+-      };
+-    });
+-
+-  plugins = {
+-    hy3 = { fetchFromGitHub, cmake, hyprland }:
+-      mkHyprlandPlugin hyprland rec {
+-        pluginName = "hy3";
+-        version = "0.41.0";
+-
+-        src = fetchFromGitHub {
+-          owner = "outfoxxed";
+-          repo = "hy3";
+-          rev = "hl${version}";
+-          hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
++    stdenv.mkDerivation (
++      args
++      // {
++        pname = "${pluginName}";
++        nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
++        buildInputs = [ hyprland ] ++ hyprland.buildInputs ++ (args.buildInputs or [ ]);
++        meta = args.meta // {
++          description = args.meta.description or "";
++          longDescription =
++            (args.meta.longDescription or "")
++            + "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
+         };
++      }
++    );
+ 
+-        nativeBuildInputs = [ cmake ];
+-
+-        dontStrip = true;
+-
+-        meta = {
+-          homepage = "https://github.com/outfoxxed/hy3";
+-          description = "Hyprland plugin for an i3 / sway like manual tiling layout";
+-          license = lib.licenses.gpl3;
+-          platforms = lib.platforms.linux;
+-          maintainers = with lib.maintainers; [ aacebedo ];
+-        };
+-      };
++  plugins = {
++    hy3 = import ./hy3.nix;
+   };
+ in
+-(lib.mapAttrs (name: plugin: callPackage plugin { }) plugins) // { inherit mkHyprlandPlugin; }
++(lib.mapAttrs (name: plugin: callPackage plugin { inherit mkHyprlandPlugin; }) plugins)
++// {
++  inherit mkHyprlandPlugin;
++}
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
+new file mode 100644
+index 000000000000..88bf78b6f667
+--- /dev/null
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  hyprland,
++  mkHyprlandPlugin,
++}:
++mkHyprlandPlugin hyprland rec {
++  pluginName = "hy3";
++  version = "0.41.0";
++
++  src = fetchFromGitHub {
++    owner = "outfoxxed";
++    repo = "hy3";
++    rev = "hl${version}";
++    hash = "sha256-gEEWWlQRvejSR2RRg78Lubz6siIgknqj6CslveyyIP4=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  dontStrip = true;
++
++  meta = {
++    homepage = "https://github.com/outfoxxed/hy3";
++    description = "Hyprland plugin for an i3 / sway like manual tiling layout";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ aacebedo ];
++  };
++}

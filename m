@@ -1,46 +1,84 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "mangoiv" <contact@mangoiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] awscli2: 2.16.4 -> 2.17.0
+Subject: [PATCH 1/1] neovimUtils.grammarToPlugin: also move the queries
 Date: Fri, 21 Jun 2024 15:27:12 +0000
-Message-ID: <321549.patch.47eb5bf3f6df@nixpkgs.nixlore.dev>
-In-Reply-To: <321549@nixpkgs.nixlore.dev>
-References: <321549@nixpkgs.nixlore.dev>
+Message-ID: <321550.patch.6a386d7de007@nixpkgs.nixlore.dev>
+In-Reply-To: <321550@nixpkgs.nixlore.dev>
+References: <321550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321549/commits/47eb5bf3f6df74fe7faa68f81a5f04ec0a23830f
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321550/commits/6a386d7de007bd5fb83559fefe2b24a220ef5ea5
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aws/aws-cli/compare/2.16.4...2.17.0
 ---
- pkgs/tools/admin/awscli2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/neovim/utils.nix | 30 +++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 8708325cc465..c3b741f0adca 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -59,19 +59,19 @@ let
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 8f9a5b880032..438c9904829c 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -7,7 +7,6 @@
+ , ruby
+ , lua
+ , python3Packages
+-, writeText
+ , wrapNeovimUnstable
+ , runCommand
+ }:
+@@ -78,7 +77,7 @@ let
+         ++ (extraPython3Packages ps)
+         ++ (lib.concatMap (f: f ps) pluginPython3Packages));
+ 
+-      luaEnv = neovim-unwrapped.lua.withPackages(extraLuaPackages);
++      luaEnv = neovim-unwrapped.lua.withPackages extraLuaPackages;
+ 
+       # as expected by packdir
+       packpathDirs.myNeovimPackages = myVimPackage;
+@@ -101,13 +100,13 @@ let
+           "--prefix" "LUA_CPATH" ";" (neovim-unwrapped.lua.pkgs.luaLib.genLuaCPathAbsStr luaEnv)
+         ];
+ 
+-      manifestRc = vimUtils.vimrcContent ({ customRC = ""; }) ;
++      manifestRc = vimUtils.vimrcContent { customRC = ""; };
+       # we call vimrcContent without 'packages' to avoid the init.vim generation
+-      neovimRcContent = vimUtils.vimrcContent ({
++      neovimRcContent = vimUtils.vimrcContent {
+         beforePlugins = "";
+         customRC = lib.concatStringsSep "\n" (pluginRC ++ [customRC]);
+         packages = null;
+-      });
++      };
+     in
+ 
+     builtins.removeAttrs args ["plugins"] // {
+@@ -225,8 +224,25 @@ let
+         } // grammar.meta;
+       }
+       ''
+-        mkdir -p $out/parser
+-        ln -s ${grammar}/parser $out/parser/${name}.so
++        mkdir -p "$out/parser"
++        ln -s "${grammar}/parser" "$out/parser/${name}.so"
++
++        mkdir -p "$out/queries/${name}"
++        if [ -d "${grammar}/queries/${name}" ]; then
++          echo "moving queries from neovim queries dir"
++          for file in "${grammar}/queries/${name}"*; do
++            ln -s "$file" "$out/queries/${name}/$(basename "$file")"
++          done
++        else
++          if [ -d "${grammar}/queries" ]; then
++            echo "moving queries from standard queries dir"
++            for file in "${grammar}/queries/"*; do
++              ln -s "$file" "$out/queries/${name}/$(basename "$file")"
++            done
++          else
++            echo "missing queries for ${name}"
++          fi
++        fi
+       '');
+ 
  in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.16.4"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.17.0"; # N.B: if you change this, check if overrides are still up-to-date
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-l+AbacIs/1cJ78BACb3f5KuN9jM55WBT1SHD/lcAbcA=";
-+    hash = "sha256-7XBdS33aoU3utAkKR0WSD2PXpx+2awd4hnFZhzRVdh8=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail 'awscrt>=0.19.18,<=0.19.19' 'awscrt>=0.19.18' \
-+      --replace-fail 'awscrt>=0.19.18,<=0.20.11' 'awscrt>=0.19.18' \
-       --replace-fail 'cryptography>=3.3.2,<40.0.2' 'cryptography>=3.3.2' \
-       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
-       --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \

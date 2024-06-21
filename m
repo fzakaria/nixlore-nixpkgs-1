@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uclibc: 1.0.48 -> 1.0.49
-Date: Fri, 21 Jun 2024 05:36:54 +0000
-Message-ID: <321307.c2182035095@nixpkgs.nixlore.dev>
-In-Reply-To: <321307@nixpkgs.nixlore.dev>
-References: <321307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: use vendored colloid-gtk-theme
+Date: Fri, 21 Jun 2024 05:37:23 +0000
+Message-ID: <321293.c2182035531@nixpkgs.nixlore.dev>
+In-Reply-To: <321293@nixpkgs.nixlore.dev>
+References: <321293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321307#issuecomment-2182035095
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321293#issuecomment-2182035531
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+> Is collooid a proper replacement though? I don't think you can pick a a variant and flavor there, e.g. macchiato + maroon
+
+Doesn't seem so, only thing I could find is comment in issue asking for Catppuccin in the first place that it wasn't available and asking for it but no issue or anything tracking it directly

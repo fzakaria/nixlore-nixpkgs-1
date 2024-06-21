@@ -1,33 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.5.1 -> 4.6.0
-Date: Fri, 21 Jun 2024 07:50:00 +0000
-Message-ID: <321459.c2182201642@nixpkgs.nixlore.dev>
-In-Reply-To: <321459@nixpkgs.nixlore.dev>
-References: <321459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.11.26 -> 0.11.27
+Date: Fri, 21 Jun 2024 07:50:34 +0000
+Message-ID: <321461.r2132020960@nixpkgs.nixlore.dev>
+In-Reply-To: <321461@nixpkgs.nixlore.dev>
+References: <321461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321459#issuecomment-2182201642
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321461#pullrequestreview-2132020960
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321459` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.apache-beam
-- python311Packages.apache-beam.dist
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-
-  8 packages built:
-
-- python311Packages.aio-pika
-- python311Packages.aio-pika.dist
-- python311Packages.testcontainers
-- python311Packages.testcontainers.dist
-- python312Packages.aio-pika
-- python312Packages.aio-pika.dist
-- python312Packages.testcontainers
-- python312Packages.testcontainers.dist
+Reviewed-by: drupol <drupol@users.noreply.github.com>

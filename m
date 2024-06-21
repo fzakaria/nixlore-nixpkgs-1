@@ -1,15 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "mrshmllow" <mrshmllow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains.plugins: add AsciiDoc, StringManipulation, AceJump, Mermaid and AWS toolkit
-Date: Wed, 19 Jun 2024 20:45:07 +0000
-Message-ID: <285605.c2179435932@nixpkgs.nixlore.dev>
-In-Reply-To: <285605@nixpkgs.nixlore.dev>
-References: <285605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itm: replace itm-tools
+Date: Fri, 21 Jun 2024 06:34:18 +0000
+Message-ID: <285957.c2182098479@nixpkgs.nixlore.dev>
+In-Reply-To: <285957@nixpkgs.nixlore.dev>
+References: <285957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285605#issuecomment-2179435932
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285957#issuecomment-2182098479
+X-GitHub-Login: mrshmllow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out this is unrelated to the PR. I also get this when updating to the latest nixpkgs-unstable. It looks like building idea-community is currently broken on unstable.
+Closing what little contribution I have because of https://discourse.nixos.org/t/should-jonringer-get-his-commit-bit-back/47267

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: darwin support, add maintainer
-Date: Fri, 21 Jun 2024 17:51:57 +0000
-Message-ID: <320122.c2183187741@nixpkgs.nixlore.dev>
-In-Reply-To: <320122@nixpkgs.nixlore.dev>
-References: <320122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi-skyvideoitalia: init at 1.0.4
+Date: Fri, 21 Jun 2024 18:06:27 +0000
+Message-ID: <320343.c2183207744@nixpkgs.nixlore.dev>
+In-Reply-To: <320343@nixpkgs.nixlore.dev>
+References: <320343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320122#issuecomment-2183187741
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320343#issuecomment-2183207744
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+can you please resolve merge conflict and then we're good to merge
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4127
+thanks!

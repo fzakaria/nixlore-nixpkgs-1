@@ -1,27 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
-Date: Fri, 21 Jun 2024 15:40:10 +0000
-Message-ID: <321359.rc1649132731@nixpkgs.nixlore.dev>
-In-Reply-To: <321359.rc1649126108@nixpkgs.nixlore.dev>
-References: <321359@nixpkgs.nixlore.dev> <321359.rc1649126108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: darwin support, add maintainer
+Date: Fri, 21 Jun 2024 15:40:22 +0000
+Message-ID: <321539.r2132936053@nixpkgs.nixlore.dev>
+In-Reply-To: <321539@nixpkgs.nixlore.dev>
+References: <321539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649132731
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321539#pullrequestreview-2132936053
+X-GitHub-Login: d4ilyrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "krun";
-> +  version = "0.0.0-unstable-2024-06-18";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "slp";
+Approved.
 
-Ref: https://github.com/containers/krunvm/issues/62#issuecomment-2135123678
+Reviewed-by: d4ilyrun <d4ilyrun@users.noreply.github.com>

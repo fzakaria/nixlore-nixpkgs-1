@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript: 5.4.5 -> 5.5.2
-Date: Fri, 21 Jun 2024 04:02:46 +0000
-Message-ID: <321415.patch.86ebb22231d4@nixpkgs.nixlore.dev>
-In-Reply-To: <321415@nixpkgs.nixlore.dev>
-References: <321415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nexusmods-app: use `enableUnfree` in name + description
+Date: Fri, 21 Jun 2024 04:05:47 +0000
+Message-ID: <321405.c2181961688@nixpkgs.nixlore.dev>
+In-Reply-To: <321405@nixpkgs.nixlore.dev>
+References: <321405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321415/commits/86ebb22231d4628b660da49f67fc9d3ff1c3ae54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321405#issuecomment-2181961688
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/typescript/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I considered adding the package to the [check-nixfmt workflow](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/check-nix-format.yml?rgh-link-date=2024-06-21T03%3A33%3A18Z), however that'd mean we'd have to format deps.nix too.
 
-diff --git a/pkgs/development/compilers/typescript/default.nix b/pkgs/development/compilers/typescript/default.nix
-index 39ccc78ff3b5..4eca8e576c2c 100644
---- a/pkgs/development/compilers/typescript/default.nix
-+++ b/pkgs/development/compilers/typescript/default.nix
-@@ -2,20 +2,20 @@
- 
- buildNpmPackage rec {
-   pname = "typescript";
--  version = "5.4.5";
-+  version = "5.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "TypeScript";
-     rev = "v${version}";
--    hash = "sha256-W2ulYb06K4VSlFTYOmXTBHrjWXnQdDGzkwBxvl+QJWo=";
-+    hash = "sha256-2BgMzOW9DIIncujAVJ/C8L9aMwDkNaj47cV2JSxCPrw=";
-   };
- 
-   patches = [
-     ./disable-dprint-dstBundler.patch
-   ];
- 
--  npmDepsHash = "sha256-T0WfJaSVzwbNbTL1AiuzMUW/3MKMOZo14v4Ut9Iqxas=";
-+  npmDepsHash = "sha256-/WQgSoklW1szgJ/5iN0Dg+L7BMByvyc+KcvYiQNjGEw=";
- 
-   passthru.tests = {
-     version = testers.testVersion {
+I'd be in favour of adding it, even if we have to reformat deps.nix. Making all the code (including generated code) easier to read will help.

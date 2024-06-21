@@ -1,50 +1,82 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnomeExtensions.systemd-manager: package manually
-Date: Fri, 21 Jun 2024 09:02:43 +0000
-Message-ID: <321469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnomeExtensions.systemd-manager: package manually
+Date: Fri, 21 Jun 2024 09:02:44 +0000
+Message-ID: <321469.patch.e3945f250786@nixpkgs.nixlore.dev>
+In-Reply-To: <321469@nixpkgs.nixlore.dev>
+References: <321469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321469/commits/e3945f2507862d0b1d3346e5a0ad177c2e3c223c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/279638
-https://github.com/hardpixel/systemd-manager/issues/19
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As per https://extensions.gnome.org/extension/4174/systemd-manager/ this
+is no longer uploaded to e.g.o
 ---
+ .../gnome/extensions/manuallyPackaged.nix     |  1 +
+ .../extensions/systemd-manager/default.nix    | 42 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/extensions/systemd-manager/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321469
-base-commit: 560737213b77b03824594fa4cc73c6f3fbcdd16e
+diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+index 376a4a09bad8..fa5d72cb1c49 100644
+--- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
++++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+@@ -11,6 +11,7 @@
+   "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
+   "pop-shell@system76.com" = callPackage ./pop-shell { };
+   "sound-output-device-chooser@kgshank.net" = callPackage ./sound-output-device-chooser { };
++  "systemd-manager@hardpixel.eu" = callPackage ./systemd-manager { };
+   "taskwhisperer-extension@infinicode.de" = callPackage ./taskwhisperer { };
+   "tilingnome@rliang.github.com" = callPackage ./tilingnome { };
+   "TopIcons@phocean.net" = callPackage ./topicons-plus { };
+diff --git a/pkgs/desktops/gnome/extensions/systemd-manager/default.nix b/pkgs/desktops/gnome/extensions/systemd-manager/default.nix
+new file mode 100644
+index 000000000000..148df22805cc
+--- /dev/null
++++ b/pkgs/desktops/gnome/extensions/systemd-manager/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  glib,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "gnome-shell-extension-systemd-manager";
++  version = "16";
++
++  # Upstream doesn't post new versions in extensions.gnome.org anymore, see also:
++  # https://github.com/hardpixel/systemd-manager/issues/19
++  src = fetchFromGitHub {
++    owner = "hardpixel";
++    repo = "systemd-manager";
++    rev = "v${version}";
++    hash = "sha256-JecSIRj582jJWdrCQYBWFRkIhosxRhD3BxSAy8/0nVw=";
++  };
++
++  nativeBuildInputs = [ glib ];
++
++  postInstall = ''
++    rm systemd-manager@hardpixel.eu/schemas/gschemas.compiled
++    glib-compile-schemas systemd-manager@hardpixel.eu/schemas
++
++    mkdir -p $out/share/gnome-shell/extensions
++    mv systemd-manager@hardpixel.eu $out/share/gnome-shell/extensions
++  '';
++
++  passthru = {
++    extensionUuid = "systemd-manager@hardpixel.eu";
++    extensionPortalSlug = "systemd-manager";
++  };
++
++  meta = with lib; {
++    description = "GNOME Shell extension to manage systemd services";
++    homepage = "https://github.com/hardpixel/systemd-manager";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ linsui ];
++  };
++}

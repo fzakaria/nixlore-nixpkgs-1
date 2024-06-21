@@ -1,92 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.9 -> 0.4.10
-Date: Fri, 21 Jun 2024 07:09:37 +0000
-Message-ID: <321336.c2182143059@nixpkgs.nixlore.dev>
-In-Reply-To: <321336@nixpkgs.nixlore.dev>
-References: <321336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.130 -> 1.34.131, python312Packages.botocore-stubs: 1.34.130 -> 1.34.131
+Date: Fri, 21 Jun 2024 07:09:57 +0000
+Message-ID: <321443.c2182143517@nixpkgs.nixlore.dev>
+In-Reply-To: <321443@nixpkgs.nixlore.dev>
+References: <321443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321336#issuecomment-2182143059
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321443#issuecomment-2182143517
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321336` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 321443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  14 packages built:
 
-- khoj
-- khoj.dist
-
-  54 packages failed to build:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- sasview
-- sasview.dist
-- shell-gpt
-- shell-gpt.dist
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vunnel
-- vunnel.dist
-
-  12 packages built:
-
-- emacsPackages.lsp-bridge
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

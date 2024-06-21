@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.eigenpy: 3.6.0 -> 3.7.0
-Date: Fri, 21 Jun 2024 08:06:14 +0000
-Message-ID: <321392.closed.1718957174@nixpkgs.nixlore.dev>
-In-Reply-To: <321392@nixpkgs.nixlore.dev>
-References: <321392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.nlua 0.1.0-1 -> 0.2.0-1
+Date: Fri, 21 Jun 2024 08:07:15 +0000
+Message-ID: <321345.c2182229573@nixpkgs.nixlore.dev>
+In-Reply-To: <321345@nixpkgs.nixlore.dev>
+References: <321345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321392
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321345#issuecomment-2182229573
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just to let you know that neotest tests are flaky. I've seen it fail on various PRs but for instance I was able to build it from this PR contrary to what nixpkgs-review reports. Mergin

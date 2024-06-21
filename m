@@ -1,15 +1,19 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] firefly-iii: 6.1.17 -> 6.1.18
-Date: Fri, 21 Jun 2024 05:05:21 +0000
-Message-ID: <321344.c2182007392@nixpkgs.nixlore.dev>
-In-Reply-To: <321344@nixpkgs.nixlore.dev>
-References: <321344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.1.3 -> 5.1.4
+Date: Fri, 21 Jun 2024 05:10:01 +0000
+Message-ID: <321353.r2131791435@nixpkgs.nixlore.dev>
+In-Reply-To: <321353@nixpkgs.nixlore.dev>
+References: <321353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321344#issuecomment-2182007392
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321353#pullrequestreview-2131791435
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/advisories/GHSA-4gm4-c4mh-4p7w
+Approved.
+
+Builds fine on x86_64-linux
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

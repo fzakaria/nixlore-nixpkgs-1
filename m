@@ -1,29 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: darwin support, add maintainer
-Date: Fri, 21 Jun 2024 15:37:54 +0000
-Message-ID: <321539.rc1649128292@nixpkgs.nixlore.dev>
-In-Reply-To: <321539.rc1649111305@nixpkgs.nixlore.dev>
-References: <321539@nixpkgs.nixlore.dev> <321539.rc1649111305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
+Date: Fri, 21 Jun 2024 15:37:58 +0000
+Message-ID: <321359.rc1649128345@nixpkgs.nixlore.dev>
+In-Reply-To: <321359.rc1649126108@nixpkgs.nixlore.dev>
+References: <321359@nixpkgs.nixlore.dev> <321359.rc1649126108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321539#discussion_r1649128292
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649128345
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
-> @@ -1,39 +1,22 @@
+> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
+> @@ -0,0 +1,82 @@
 > [...]
-> +    maintainers = with maintainers; [
-> +      d4ilyrun
-> +      matteopacini
-> +    ];
->      mainProgram = "miru";
->  
-> -    platforms = [ "x86_64-linux" ];
-> +    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "krun";
+> +  version = "0.0.0-unstable-2024-06-18";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "slp";
 
-It does, it's an universal app bundle, i.e.:
-
-![image](https://github.com/NixOS/nixpkgs/assets/3139724/a01f10ad-e55b-49f5-8986-6400643b3210)
+krun != krunvm

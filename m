@@ -1,60 +1,77 @@
-From: "mogeko" <mogeko@users.noreply.github.com>
+From: "Mogeko" <zhengjunyi@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rke2: add killall script
-Date: Fri, 21 Jun 2024 03:37:30 +0000
-Message-ID: <321410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rke2: include killall script in the bin
+Date: Fri, 21 Jun 2024 03:37:31 +0000
+Message-ID: <321410.patch.aaac31c8a45a@nixpkgs.nixlore.dev>
+In-Reply-To: <321410@nixpkgs.nixlore.dev>
+References: <321410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321410/commits/aaac31c8a45accc0b3bd6a632a92afebbadafcce
 X-GitHub-Login: mogeko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR add the killall script in derivation.
-
-At the same time, I modified the file name of the systemd unit of rke2 to `rke2-server.service` or `rke2-agent.service`. Make it the same as the upstream. This will allow us to use the killall script directly without patching.
-
-Here I excerpted the part of the killall script:
-```bash
-# ...
-
-systemctl stop rke2-server.service || true
-systemctl stop rke2-agent.service || true
-
-# ...
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add `fix-systemd-unit-name.patch` to patch the killall script
 ---
+ .../networking/cluster/rke2/builder.nix            | 11 +++++++++++
+ .../cluster/rke2/fix-systemd-unit-name.patch       | 14 ++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/rke2/fix-systemd-unit-name.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321410
-base-commit: 3ed0e6824c1a677493e86904a9f7472fcef5b46a
+diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
+index 285108834c1e..190251cfd716 100644
+--- a/pkgs/applications/networking/cluster/rke2/builder.nix
++++ b/pkgs/applications/networking/cluster/rke2/builder.nix
+@@ -7,6 +7,9 @@ lib: { rke2Version, rke2RepoSha256, rke2VendorHash, updateScript
+ # Runtime dependencies
+ , procps, coreutils, util-linux, ethtool, socat, iptables, bridge-utils, iproute2, kmod, lvm2
+ 
++# Killall Script dependencies
++, systemd, gnugrep, gnused
++
+ # Testing dependencies
+ , nixosTests, testers, rke2
+ }:
+@@ -41,6 +44,9 @@ buildGoModule rec {
+     lvm2 # dmsetup
+   ];
+ 
++  # Patch the systemd unit name to be `rke2.service`.
++  patches = [ ./fix-systemd-unit-name.patch ];
++
+   # See: https://github.com/rancher/rke2/blob/e7f87c6dd56fdd76a7dab58900aeea8946b2c008/scripts/build-binary#L27-L38
+   ldflags = [
+     "-w"
+@@ -72,6 +78,11 @@ buildGoModule rec {
+     install -D $GOPATH/bin/rke2 $out/bin/rke2
+     wrapProgram $out/bin/rke2 \
+       --prefix PATH : ${lib.makeBinPath buildInputs}
++
++    install -D ./bundle/bin/rke2-killall.sh $out/bin/rke2-killall.sh
++    wrapProgram $out/bin/rke2-killall.sh \
++      --prefix PATH : ${lib.makeBinPath [ systemd gnugrep gnused ]} \
++      --prefix PATH : ${lib.makeBinPath buildInputs}
+   '';
+ 
+   doCheck = false;
+diff --git a/pkgs/applications/networking/cluster/rke2/fix-systemd-unit-name.patch b/pkgs/applications/networking/cluster/rke2/fix-systemd-unit-name.patch
+new file mode 100644
+index 000000000000..c7b5c4490873
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/rke2/fix-systemd-unit-name.patch
+@@ -0,0 +1,14 @@
++diff --git a/bundle/bin/rke2-killall.sh b/bundle/bin/rke2-killall.sh
++index 1099ad90..db8a7ea9 100755
++--- a/bundle/bin/rke2-killall.sh
+++++ b/bundle/bin/rke2-killall.sh
++@@ -54,8 +54,7 @@ export PATH=$PATH:/var/lib/rancher/rke2/bin
++ 
++ set -x
++ 
++-systemctl stop rke2-server.service || true
++-systemctl stop rke2-agent.service || true
+++systemctl stop rke2.service || true
++ 
++ killtree $({ set +x; } 2>/dev/null; getshims; set -x)
++ 

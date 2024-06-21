@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.uiprotect: 1.7.2 -> 4.1.0
-Date: Fri, 21 Jun 2024 02:36:45 +0000
-Message-ID: <321400.patch.7126da5cf22c@nixpkgs.nixlore.dev>
-In-Reply-To: <321400@nixpkgs.nixlore.dev>
-References: <321400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batman-adv: 2024.1 -> 2024.2
+Date: Fri, 21 Jun 2024 02:45:47 +0000
+Message-ID: <321313.r2131688266@nixpkgs.nixlore.dev>
+In-Reply-To: <321313@nixpkgs.nixlore.dev>
+References: <321313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321400/commits/7126da5cf22c074eb5501bcf9f451ba1e9decc9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321313#pullrequestreview-2131688266
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index 77a4f48428d2..bc7b7e2a349a 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -35,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "uiprotect";
--  version = "1.7.2";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gr+P7V0vsmWha/Di3BGORjssCLz0lsufawzMZKOMYt0=";
-+    hash = "sha256-6V1sucwJSL9hCzQHOTEAqxl2cV6wjQ4o76UPhergYG0=";
-   };
- 
-   postPatch = ''
+Result of `nixpkgs-review pr 321313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- alfred
+- batctl
+- linuxKernel.packages.linux_4_19.batman_adv
+- linuxPackages_4_19_hardened.batman_adv (linuxKernel.packages.linux_4_19_hardened.batman_adv)
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxPackages_5_10_hardened.batman_adv (linuxKernel.packages.linux_5_10_hardened.batman_adv)
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxPackages_5_15_hardened.batman_adv (linuxKernel.packages.linux_5_15_hardened.batman_adv)
+- linuxKernel.packages.linux_5_4.batman_adv
+- linuxPackages_5_4_hardened.batman_adv (linuxKernel.packages.linux_5_4_hardened.batman_adv)
+- linuxKernel.packages.linux_6_1.batman_adv
+- linuxPackages_6_1_hardened.batman_adv (linuxKernel.packages.linux_6_1_hardened.batman_adv)
+- linuxPackages.batman_adv (linuxKernel.packages.linux_6_6.batman_adv)
+- linuxPackages_hardened.batman_adv (linuxPackages_6_6_hardened.batman_adv)
+- linuxKernel.packages.linux_6_8.batman_adv
+- linuxPackages_6_8_hardened.batman_adv (linuxKernel.packages.linux_6_8_hardened.batman_adv)
+- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_6_9.batman_adv)
+- linuxPackages_6_9_hardened.batman_adv (linuxKernel.packages.linux_6_9_hardened.batman_adv)
+- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
+- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)
+- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
+- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
+- linuxPackages_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv ,linuxPackages_xanmod_stable.batman_adv)
+- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
+
+Thank you @herbetom!
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

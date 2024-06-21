@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux/common-config: enable IPsec over TCP
-Date: Fri, 21 Jun 2024 06:36:37 +0000
-Message-ID: <321320.c2182101200@nixpkgs.nixlore.dev>
-In-Reply-To: <321320@nixpkgs.nixlore.dev>
-References: <321320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.78.1 -> 3.78.2
+Date: Fri, 21 Jun 2024 06:37:35 +0000
+Message-ID: <321413.r2131891228@nixpkgs.nixlore.dev>
+In-Reply-To: <321413@nixpkgs.nixlore.dev>
+References: <321413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321320#issuecomment-2182101200
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321413#pullrequestreview-2131891228
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Sorry for the earlier mass-ping mess)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

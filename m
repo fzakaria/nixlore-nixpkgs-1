@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.46.0-50665 -> 1.47.1-50893
-Date: Fri, 21 Jun 2024 13:07:03 +0000
-Message-ID: <321506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.46.0-50665 -> 1.47.1-50893
+Date: Fri, 21 Jun 2024 13:07:04 +0000
+Message-ID: <321488.c2182721133@nixpkgs.nixlore.dev>
+In-Reply-To: <321488@nixpkgs.nixlore.dev>
+References: <321488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321488#issuecomment-2182721133
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #321488.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321506
-base-commit: 5eeda0e15f7fa8413c676b00a7805c7ff4246857
+Successfully created backport PR for `release-24.05`:
+- #321506

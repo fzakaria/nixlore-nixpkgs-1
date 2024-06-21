@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.137.6 -> 0.141.2
-Date: Fri, 21 Jun 2024 14:36:53 +0000
-Message-ID: <317564.c2182878944@nixpkgs.nixlore.dev>
-In-Reply-To: <317564@nixpkgs.nixlore.dev>
-References: <317564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandboxfs: remove
+Date: Fri, 21 Jun 2024 15:02:59 +0000
+Message-ID: <317681.merged.1718982179@nixpkgs.nixlore.dev>
+In-Reply-To: <317681@nixpkgs.nixlore.dev>
+References: <317681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317564#issuecomment-2182878944
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317681
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, right. Upstream changed the cargo config for linux to use the `mold` linker recently. I guess that has already made its way to the 0.140.5 release that this PR refers to now?
-
-Should I then add `ld` to `nativeBuildInputs` ?
+Merged into master as 91cbda452bf025950674ff923b5d3784ff290a5d.

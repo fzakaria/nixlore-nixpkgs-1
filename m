@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rtkit: Add option for rtkit-daemon command-line args
-Date: Fri, 21 Jun 2024 01:49:11 +0000
-Message-ID: <299696.c2181834464@nixpkgs.nixlore.dev>
-In-Reply-To: <299696@nixpkgs.nixlore.dev>
-References: <299696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: a huge refactor
+Date: Fri, 21 Jun 2024 04:04:27 +0000
+Message-ID: <299600.c2181960733@nixpkgs.nixlore.dev>
+In-Reply-To: <299600@nixpkgs.nixlore.dev>
+References: <299600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299696#issuecomment-2181834464
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299600#issuecomment-2181960733
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4125
+@alois31 PING

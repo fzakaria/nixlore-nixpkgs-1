@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-21
-Date: Fri, 21 Jun 2024 15:35:58 +0000
-Message-ID: <321534.c2182982986@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 15:36:01 +0000
+Message-ID: <321534.c2182983071@nixpkgs.nixlore.dev>
 In-Reply-To: <321534@nixpkgs.nixlore.dev>
 References: <321534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321534#issuecomment-2182982986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321534#issuecomment-2182983071
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

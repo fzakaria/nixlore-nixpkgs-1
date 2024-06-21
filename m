@@ -1,15 +1,17 @@
-From: "zyhe16" <zyhe16@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: miru (version 5.1.3)
-Date: Fri, 21 Jun 2024 16:54:58 +0000
-Message-ID: <321347.closed.1718988898@nixpkgs.nixlore.dev>
-In-Reply-To: <321347@nixpkgs.nixlore.dev>
-References: <321347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.8.9 -> 1.9.0
+Date: Fri, 21 Jun 2024 16:57:02 +0000
+Message-ID: <321526.r2133074701@nixpkgs.nixlore.dev>
+In-Reply-To: <321526@nixpkgs.nixlore.dev>
+References: <321526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321347
-X-GitHub-Login: zyhe16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321526#pullrequestreview-2133074701
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

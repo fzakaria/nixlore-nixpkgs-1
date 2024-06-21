@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.26 -> 0.11.27
-Date: Fri, 21 Jun 2024 08:09:19 +0000
-Message-ID: <321461.merged.1718957359@nixpkgs.nixlore.dev>
-In-Reply-To: <321461@nixpkgs.nixlore.dev>
-References: <321461@nixpkgs.nixlore.dev>
+Subject: Re: TeamViewer 15.49.2: Window for remote connection does not appear
+Date: Fri, 21 Jun 2024 08:09:23 +0000
+Message-ID: <321333.c2182233350@nixpkgs.nixlore.dev>
+In-Reply-To: <321333@nixpkgs.nixlore.dev>
+References: <321333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321461
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321333#issuecomment-2182233350
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe44ba772c23ba83ba0058f325f6678e89f588ab.
+@leon-erd please try the linked PR and report back if this solved your issue. Thanks

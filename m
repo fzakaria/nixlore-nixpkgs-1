@@ -1,49 +1,35 @@
-From: "Panky-codes" <Panky-codes@users.noreply.github.com>
+From: "Pankaj Raghav" <p.raghav@samsung.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
-Date: Fri, 21 Jun 2024 14:03:20 +0000
-Message-ID: <321521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add panky
+Date: Fri, 21 Jun 2024 14:03:21 +0000
+Message-ID: <321521.patch.c00d8cb2a83e@nixpkgs.nixlore.dev>
+In-Reply-To: <321521@nixpkgs.nixlore.dev>
+References: <321521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521/commits/c00d8cb2a83e683437b0fa0f0f386597dc838031
 X-GitHub-Login: Panky-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Vmctl is a command line tool focused on NVMe testing in QEMU. vmctl provides easy config options to test different NVMe configurations easily in QEMU.
-
-Github: https://github.com/SamsungDS/vmctl
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321521
-base-commit: 11f187974fe5e97ad50c9d5e2cd1a760875ebf2b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 516ef1a8da7d..666a9dd5dce4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15207,6 +15207,12 @@
+     githubId = 79252025;
+     name = "Nicolas Benes";
+   };
++  panky = {
++    email = "dev@pankajraghav.com";
++    github = "Panky-codes";
++    githubId = 33182938;
++    name = "Pankaj";
++  };
+   paperdigits = {
+     email = "mica@silentumbrella.com";
+     github = "paperdigits";

@@ -1,50 +1,74 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perforce: upgrade packages
-Date: Fri, 21 Jun 2024 16:39:58 +0000
-Message-ID: <321564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] p4: 2022.2.2407422 -> 2024.1/2596294
+Date: Fri, 21 Jun 2024 16:39:59 +0000
+Message-ID: <321564.patch.d542d77c58c9@nixpkgs.nixlore.dev>
+In-Reply-To: <321564@nixpkgs.nixlore.dev>
+References: <321564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321564/commits/d542d77c58c975784e850e253a484e2a0fa2933f
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-p4: 2022.2 -> 2024.1
-p4v: 2022.2 -> 2024.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/p4/default.nix         | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321564
-base-commit: 18bfe447b3918ce978f8267d4f2c74426be46edf
+diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
+index 695e596e8c85..7fb7f3c8f3ac 100644
+--- a/pkgs/applications/version-management/p4/default.nix
++++ b/pkgs/applications/version-management/p4/default.nix
+@@ -10,6 +10,7 @@
+ , CoreServices
+ , Foundation
+ , Security
++, testers
+ }:
+ 
+ let
+@@ -31,14 +32,14 @@ let
+       { name = "contrib"; path = "${src}/contrib"; }
+     ];
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "p4";
+-  version = "2022.2.2407422";
++  version = "2024.1/2596294";
+ 
+   src = fetchurl {
+     # Upstream replaces minor versions, so use archived URL.
+-    url = "https://web.archive.org/web/20230512173806id_/https://ftp.perforce.com/perforce/r22.2/bin.tools/p4source.tgz";
+-    sha256 = "4355375def3f3d2256d4a92ac1b9960173e7aa97404346c0c74caf23a0905e1b";
++    url = "https://web.archive.org/web/20240526153453id_/https://ftp.perforce.com/perforce/r24.1/bin.tools/p4source.tgz";
++    sha256 = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
+   };
+ 
+   nativeBuildInputs = [ jam ];
+@@ -92,11 +93,16 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $bin/bin $dev $out
+     cp bin.unix/p4 $bin/bin
+-    cp -r bin.unix/p4api-${version}/include $dev
+-    cp -r bin.unix/p4api-${version}/lib $out
++    cp -r bin.unix/p4api-*/include $dev
++    cp -r bin.unix/p4api-*/lib $out
+     runHook postInstall
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    command = "p4 -V";
++  };
++
+   meta = with lib; {
+     description = "Perforce Helix Core command-line client and APIs";
+     homepage = "https://www.perforce.com";
+@@ -105,4 +111,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ corngood impl ];
+   };
+-}
++})

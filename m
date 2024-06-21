@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.4.9 -> 0.4.10
-Date: Fri, 21 Jun 2024 07:07:00 +0000
-Message-ID: <321336.c2182139321@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 07:09:37 +0000
+Message-ID: <321336.c2182143059@nixpkgs.nixlore.dev>
 In-Reply-To: <321336@nixpkgs.nixlore.dev>
 References: <321336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321336#issuecomment-2182139321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321336#issuecomment-2182143059
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

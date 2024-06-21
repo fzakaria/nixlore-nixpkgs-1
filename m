@@ -1,80 +1,17 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monophony: 2.9.0 -> 2.11.0
-Date: Fri, 21 Jun 2024 13:36:39 +0000
-Message-ID: <321511.patch.e88343609710@nixpkgs.nixlore.dev>
-In-Reply-To: <321511@nixpkgs.nixlore.dev>
-References: <321511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] doc/release-notes: fix mention of ankisyncd
+Date: Fri, 21 Jun 2024 13:38:17 +0000
+Message-ID: <321466.r2132684552@nixpkgs.nixlore.dev>
+In-Reply-To: <321466@nixpkgs.nixlore.dev>
+References: <321466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321511/commits/e88343609710caa504ee5ea98e87b2444bc8f86a
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321466#pullrequestreview-2132684552
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/zehkira/monophony/-/releases/v2.11.0
+Approved.
 
-dropped nuitka, requires pip to build
----
- pkgs/by-name/mo/monophony/package.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
-index bf048768b5e8..c32943ff76cf 100644
---- a/pkgs/by-name/mo/monophony/package.nix
-+++ b/pkgs/by-name/mo/monophony/package.nix
-@@ -11,15 +11,15 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "monophony";
--  version = "2.9.0";
--  format = "other";
-+  version = "2.11.0";
-+  pyproject = false;
- 
-   sourceRoot = "${src.name}/source";
-   src = fetchFromGitLab {
-     owner = "zehkira";
-     repo = "monophony";
-     rev = "v${version}";
--    hash = "sha256-fZ+EQqcHJGOLBwyHZJvML6+SkfFpnt6hb8xHedJ7VSU=";
-+    hash = "sha256-OGUj1NNJNerYx/nBtg4g9xMbz6u4YSqKO6HeMNeYpE8=";
-   };
- 
-   pythonPath = with python3Packages; [
-@@ -28,8 +28,13 @@ python3Packages.buildPythonApplication rec {
-     ytmusicapi
-   ];
- 
-+  build-system = with python3Packages; [
-+    pip
-+    setuptools
-+    wheel
-+  ];
-+
-   nativeBuildInputs = [
--    python3Packages.nuitka
-     gobject-introspection
-     wrapGAppsHook4
-   ];
-@@ -44,13 +49,17 @@ python3Packages.buildPythonApplication rec {
-     gstreamer
-   ]);
- 
-+  # Makefile only contains `install`
-+  dontBuild = true;
-+
-   installFlags = [ "prefix=$(out)" ];
- 
-+  dontWrapGApps = true;
-+
-   preFixup = ''
--    buildPythonPath "$pythonPath"
--    gappsWrapperArgs+=(
--      --prefix PYTHONPATH : "$program_PYTHONPATH"
-+    makeWrapperArgs+=(
-       --prefix PATH : "${lib.makeBinPath [yt-dlp]}"
-+      "''${gappsWrapperArgs[@]}"
-     )
-   '';
- 
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

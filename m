@@ -1,50 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ray: 2.24.0 -> 2.30.0
-Date: Fri, 21 Jun 2024 07:14:28 +0000
-Message-ID: <321456.patch.a3295c697a92@nixpkgs.nixlore.dev>
-In-Reply-To: <321456@nixpkgs.nixlore.dev>
-References: <321456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.todo-comments-nvim: add plenary dependency
+Date: Fri, 21 Jun 2024 07:15:14 +0000
+Message-ID: <321455.c2182150701@nixpkgs.nixlore.dev>
+In-Reply-To: <321455@nixpkgs.nixlore.dev>
+References: <321455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321456/commits/a3295c697a9243a8d585516843ee91f74646483c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321455#issuecomment-2182150701
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ray-project/ray/compare/ray-2.24.0...ray-2.30.0
+Result of `nixpkgs-review pr 321455` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.30.0
----
- pkgs/development/python-modules/ray/binary-hashes.nix | 4 ++--
- pkgs/development/python-modules/ray/default.nix       | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/ray/binary-hashes.nix b/pkgs/development/python-modules/ray/binary-hashes.nix
-index 45e06d9caff8..cf243178e17b 100644
---- a/pkgs/development/python-modules/ray/binary-hashes.nix
-+++ b/pkgs/development/python-modules/ray/binary-hashes.nix
-@@ -1,8 +1,8 @@
- {
-   cp310 = {
--    hash = "sha256-e0B3uGc5Yp4BC8bQAaiQCaouH+qUxAjA7jB2f8DA6m0=";
-+    hash = "sha256-m8SBwbXXKU1ocvrBROAOoTlLfhMPtBJJ0WcNtJQVbYE=";
-   };
-   cp311 = {
--    hash = "sha256-cZX0rjCgfyGqAM99lFZI7WlotjyksCpb3H/DCFP0lBA=";
-+    hash = "sha256-4gO1dWWgCPKsn54ekpIW4NfXdvU0FEzMePZsEFI09wE=";
-   };
- }
-diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
-index f6c09b8afae0..f32bd388d577 100644
---- a/pkgs/development/python-modules/ray/default.nix
-+++ b/pkgs/development/python-modules/ray/default.nix
-@@ -53,7 +53,7 @@
- 
- let
-   pname = "ray";
--  version = "2.24.0";
-+  version = "2.30.0";
- in
- buildPythonPackage rec {
-   inherit pname version;
+- vimPlugins.todo-comments-nvim

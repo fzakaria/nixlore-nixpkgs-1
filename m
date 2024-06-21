@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: add some key reverse-dependencies to passthru.tests
-Date: Thu, 20 Jun 2024 20:43:29 +0000
-Message-ID: <294766.merged.1718916209@nixpkgs.nixlore.dev>
-In-Reply-To: <294766@nixpkgs.nixlore.dev>
-References: <294766@nixpkgs.nixlore.dev>
+Subject: Re: `runNixOSTest` fails on Darwin (` tests.testers.runNixOSTest-example` fails to build)
+Date: Fri, 21 Jun 2024 13:12:18 +0000
+Message-ID: <294725.c2182729584@nixpkgs.nixlore.dev>
+In-Reply-To: <294725@nixpkgs.nixlore.dev>
+References: <294725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294766
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294725#issuecomment-2182729584
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46f645b796b8a27ead01dd355c932c29e1134b86.
+> So I'm thinking about adding a `config.disableDarwinNixOSTests` to nixpkgs to make
+
+Any progress on that @lilyinstarlight ?

@@ -1,29 +1,27 @@
-From: "erri120" <erri120@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.4.1 -> 0.5.2
-Date: Fri, 21 Jun 2024 14:10:43 +0000
-Message-ID: <318647.c2182832559@nixpkgs.nixlore.dev>
-In-Reply-To: <318647@nixpkgs.nixlore.dev>
-References: <318647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: 2024_05_23.765eb0b -> 2024_06_24.1ee2eca
+Date: Fri, 21 Jun 2024 14:13:57 +0000
+Message-ID: <318598.c2182838338@nixpkgs.nixlore.dev>
+In-Reply-To: <318598@nixpkgs.nixlore.dev>
+References: <318598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318647#issuecomment-2182832559
-X-GitHub-Login: erri120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318598#issuecomment-2182838338
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good to know. Based on Nexus-Mods/NexusMods.App#1669, Nexus-Mods/NexusMods.App#1668 and similar issues, upstream seem keen to streamline the packaging process. I wonder if they'd be willing to move desktop files into the "main" build process?
+Result of `nixpkgs-review pr 318598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What would be the easiest for you? I was thinking about having a `nexusmods-app.desktop` and `nexusmods-app-nxm.desktop` file inside the repo itself, containing everything except the `Path` value. Example:
+  9 packages built:
 
-```
-[Desktop Entry]
-Name=NexusMods.App NXM Handler
-Terminal=false
-Type=Application
-Exec=NexusMods.App protocol-invoke --url %u
-NoDisplay=true
-MimeType=x-scheme-handler/nxm
-```
-
-`Exec` and either be a full path or just the file name. We can't use a static full path, and if you just have a file name, then the executable has to be inside `$PATH`, as detailed by the [specs](https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html#exec-variables).
+- apx
+- apx-gui
+- buildah
+- buildah.man
+- krunvm
+- out-of-tree
+- passt
+- podman
+- podman.man

@@ -1,17 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licensure: enable darwin builds
-Date: Fri, 21 Jun 2024 15:08:44 +0000
-Message-ID: <321530.r2132873654@nixpkgs.nixlore.dev>
-In-Reply-To: <321530@nixpkgs.nixlore.dev>
-References: <321530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tpnote_1.24.2_=E2=86=92_1.24.3?=
+Date: Fri, 21 Jun 2024 15:08:53 +0000
+Message-ID: <321337.c2182934953@nixpkgs.nixlore.dev>
+In-Reply-To: <321337@nixpkgs.nixlore.dev>
+References: <321337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321530#pullrequestreview-2132873654
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321337#issuecomment-2182934953
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+@Frontear Could you check again?

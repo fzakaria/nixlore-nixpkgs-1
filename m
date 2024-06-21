@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
-Date: Fri, 21 Jun 2024 18:35:14 +0000
-Message-ID: <321359.rc1649311012@nixpkgs.nixlore.dev>
-In-Reply-To: <321359.rc1649174981@nixpkgs.nixlore.dev>
-References: <321359@nixpkgs.nixlore.dev> <321359.rc1649174981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: add jonringer as maintainer
+Date: Fri, 21 Jun 2024 18:35:45 +0000
+Message-ID: <321372.c2183266458@nixpkgs.nixlore.dev>
+In-Reply-To: <321372@nixpkgs.nixlore.dev>
+References: <321372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#discussion_r1649311012
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321372#issuecomment-2183266458
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krun/package.nix b/pkgs/by-name/kr/krun/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-efJvEpmSBTrShOc9fwmn2TqC1zYx5WO4LH/6JQtIErA=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    rustPlatform.cargoSetupHook
-
-Alright, I'll change it
+Jon asked me to close this issue since he is banned (again).

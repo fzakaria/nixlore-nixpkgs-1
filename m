@@ -1,15 +1,19 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapper: add snapper opts
-Date: Fri, 21 Jun 2024 08:13:26 +0000
-Message-ID: <321237.c2182240157@nixpkgs.nixlore.dev>
-In-Reply-To: <321237@nixpkgs.nixlore.dev>
-References: <321237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.11.26 -> 0.11.27
+Date: Fri, 21 Jun 2024 08:13:30 +0000
+Message-ID: <321461.c2182240254@nixpkgs.nixlore.dev>
+In-Reply-To: <321461@nixpkgs.nixlore.dev>
+References: <321461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321237#issuecomment-2182240157
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321461#issuecomment-2182240254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @superherointj for all the hints !
+Result of `nixpkgs-review pr 321461` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- typstyle

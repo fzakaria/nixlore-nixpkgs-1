@@ -1,50 +1,61 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materialgram: init at 5.4.1.1
-Date: Fri, 21 Jun 2024 14:22:31 +0000
-Message-ID: <321531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materialgram: init at 5.4.1.1
+Date: Fri, 21 Jun 2024 14:22:32 +0000
+Message-ID: <321531.patch.9e2357e0dfc4@nixpkgs.nixlore.dev>
+In-Reply-To: <321531@nixpkgs.nixlore.dev>
+References: <321531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321531/commits/9e2357e0dfc40f560375632875955fa9db4deb71
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add https://github.com/kukuruzka165/materialgram
-
-![image](https://github.com/NixOS/nixpkgs/assets/35628088/8bc8dee8-2f04-4870-b002-80ffc993b4db)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: duvetfall <gh@myxa.me>
+Co-authored-by: Kamilla 'ova <me@kamillaova.dev>
 ---
+ pkgs/by-name/ma/materialgram/package.nix | 34 ++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ma/materialgram/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321531
-base-commit: 0db241a2912390c856a32ac80ce434778f33d602
+diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+new file mode 100644
+index 000000000000..8ecbc725601f
+--- /dev/null
++++ b/pkgs/by-name/ma/materialgram/package.nix
+@@ -0,0 +1,34 @@
++{
++  telegram-desktop,
++  lib,
++  fetchFromGitHub,
++}:
++telegram-desktop.overrideAttrs (
++  finalAttrs: previousAttrs: {
++    pname = "materialgram";
++    version = "5.4.1.1";
++
++    src = fetchFromGitHub {
++      owner = "kukuruzka165";
++      repo = "materialgram";
++      rev = "refs/tags/v${finalAttrs.version}";
++      fetchSubmodules = true;
++      hash = "sha256-enA/8mIXcRTPGyZFgZ5Wg4fWq4fD4rtjH7bm/32FZaE";
++    };
++
++    meta = previousAttrs.meta // {
++      description = "Telegram Desktop fork with material icons and some improvements";
++      longDescription = ''
++        Telegram Desktop fork with Material Design and other improvements,
++        which is based on the Telegram API and the MTProto secure protocol.
++      '';
++      homepage = "https://kukuruzka165.github.io/materialgram/";
++      changelog = "https://github.com/kukuruzka165/materialgram/releases/tag/v${finalAttrs.version}";
++      maintainers = with lib.maintainers; [
++        oluceps
++        aleksana
++      ];
++      mainProgram = "materialgram";
++    };
++  }
++)

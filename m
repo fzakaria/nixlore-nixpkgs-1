@@ -1,57 +1,119 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] *bsdCross: Remove these package sets
-Date: Fri, 21 Jun 2024 15:02:45 +0000
-Message-ID: <321538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] windows.mingw_w64*: Fetch common attrs from the headers package
+Date: Fri, 21 Jun 2024 15:02:46 +0000
+Message-ID: <321538.patch.9abf384c54e1@nixpkgs.nixlore.dev>
+In-Reply-To: <321538@nixpkgs.nixlore.dev>
+References: <321538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321538/commits/9abf384c54e1db517e8fa394a75da29213029099
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This is the most upstream one, and so to avoid infinite recursion we
+should get the things from it. This isn't needed per-se now, but will be
+after the next commit.
 
-I realized what @rhelmot did in 61202561d92cf1cd74532fcbd8b9d6662c5bc57b (specify what packages just need `stdenvNoLibc`) is definitely the right approach for this, and adjusted NetBSD and OpenBSD to likewise use it. With that change, we don't need these confusing and ugly `*bsdCross` package sets at all!
-
-We can get rid of a lot more libc-related `*Cross`, and I will do so soon, but this is the first step.
-
-(adapted from commit 51f1ecaa59a3b7c182b24e71a3176c83d6cd601e)
-
-Part of take 2 of https://github.com/NixOS/nixpkgs/pull/320852, without the infra changes. This, unlike the other, is safer to backport.
-
-(They are still kept as deprecated aliases.)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4bd76beac0eee70381663d2ef0e84aa2ae2ac29d)
 ---
+ pkgs/os-specific/windows/mingw-w64/default.nix | 16 +++-------------
+ pkgs/os-specific/windows/mingw-w64/headers.nix | 18 +++++++++++++-----
+ .../os-specific/windows/mingw-w64/pthreads.nix |  6 +++---
+ pkgs/top-level/all-packages.nix                |  2 +-
+ 4 files changed, 20 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321538
-base-commit: 90338afd6177fc683a04d934199d693708c85a3b
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 706186c8e2f1..ba2b243a9408 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -3,18 +3,12 @@
+ , windows
+ , fetchurl
+ , autoreconfHook
++, mingw_w64_headers
+ }:
+ 
+-let
+-  version = "11.0.1";
+-in stdenv.mkDerivation {
++stdenv.mkDerivation {
+   pname = "mingw-w64";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
+-    hash = "sha256-P2a84Gnui+10OaGhPafLkaXmfqYXDyExesf1eUYl7hA=";
+-  };
++  inherit (mingw_w64_headers) version src meta;
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -30,8 +24,4 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ windows.mingw_w64_headers ];
+   hardeningDisable = [ "stackprotector" "fortify" ];
+-
+-  meta = {
+-    platforms = lib.platforms.windows;
+-  };
+ }
+diff --git a/pkgs/os-specific/windows/mingw-w64/headers.nix b/pkgs/os-specific/windows/mingw-w64/headers.nix
+index 1fd27a8c4573..d5edaeaa2bd1 100644
+--- a/pkgs/os-specific/windows/mingw-w64/headers.nix
++++ b/pkgs/os-specific/windows/mingw-w64/headers.nix
+@@ -1,11 +1,19 @@
+-{ stdenvNoCC, mingw_w64 }:
++{ lib, stdenvNoCC, fetchurl }:
+ 
+-stdenvNoCC.mkDerivation {
+-  name = "${mingw_w64.name}-headers";
+-  inherit (mingw_w64) src meta;
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "mingw_w64-headers";
++  version = "11.0.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/mingw-w64/mingw-w64-v${finalAttrs.version}.tar.bz2";
++    hash = "sha256-P2a84Gnui+10OaGhPafLkaXmfqYXDyExesf1eUYl7hA=";
++  };
+ 
+   preConfigure = ''
+     cd mingw-w64-headers
+   '';
+ 
+-}
++  meta = {
++    platforms = lib.platforms.windows;
++  };
++})
+diff --git a/pkgs/os-specific/windows/mingw-w64/pthreads.nix b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
+index 3b143efed1d7..3c5fab4fa708 100644
+--- a/pkgs/os-specific/windows/mingw-w64/pthreads.nix
++++ b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, mingw_w64 }:
++{ stdenv, mingw_w64_headers }:
+ 
+ stdenv.mkDerivation {
+-  name = "${mingw_w64.name}-pthreads";
+-  inherit (mingw_w64) src meta;
++  pname = "mingw_w64-pthreads";
++  inherit (mingw_w64_headers) version src meta;
+ 
+   configureFlags = [
+     # Rustc require 'libpthread.a' when targeting 'x86_64-pc-windows-gnu'.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c08e8f4c4802..0e3e7f2e055c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15457,7 +15457,7 @@ with pkgs;
+     dontStrip = true;
+   }));
+ 
+-  gccCrossLibcStdenv = overrideCC stdenv buildPackages.gccWithoutTargetLibc;
++  gccCrossLibcStdenv = overrideCC stdenvNoCC buildPackages.gccWithoutTargetLibc;
+ 
+   crossLibcStdenv =
+     if stdenv.hostPlatform.useLLVM or false || stdenv.hostPlatform.isDarwin

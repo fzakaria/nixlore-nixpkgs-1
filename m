@@ -1,49 +1,70 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ipa: Make ipa_hostname configurable
-Date: Fri, 21 Jun 2024 19:42:05 +0000
-Message-ID: <321588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ipa: Make ipa_hostname configurable
+Date: Fri, 21 Jun 2024 19:42:06 +0000
+Message-ID: <321588.patch.399bb3a08ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <321588@nixpkgs.nixlore.dev>
+References: <321588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321588/commits/399bb3a08ad5d55226f311d8f410ffee7bed8338
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Some sites put hosts in domains outside of the IPA server's default domain, so this needs to be user-configurable.  The default is to use the system's FQDN if it is configured, otherwise fallback to the previous default behaviour of assuming the IPA's server's domain.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Some sites put hosts in domains outside of the IPA server's default
+domain, so this needs to be user-configurable.  The default is to use
+the system's FQDN if it is configured, otherwise fallback to the
+previous default behaviour of assuming the IPA's server's domain.
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md |  4 ++++
+ nixos/modules/security/ipa.nix                    | 14 +++++++++++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321588
-base-commit: 124ae37067e998cc9286daccf1f222d651c6bef5
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index dce64715eb52..21b9d036ee85 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -40,6 +40,10 @@
+ - `openssh` and `openssh_hpn` are now compiled without Kerberos 5 / GSSAPI support in an effort to reduce the attack surface of the components for the majority of users. Users needing this support can
+   use the new `opensshWithKerberos` and `openssh_hpnWithKerberos` flavors (e.g. `programs.ssh.package = pkgs.openssh_gssapi`).
+ 
++- `security.ipa.ipaHostname` now defaults to the value of `networking.fqdn` if
++  it is set, instead of the previous hardcoded default of
++  `${networking.hostName}.${security.ipa.domain}`.
++
+ - `nvimpager` was updated to version 0.13.0, which changes the order of user and
+   nvimpager settings: user commands in `-c` and `--cmd` now override the
+   respective default settings because they are executed later.
+diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
+index 543b1abfa672..b160d0bc23ef 100644
+--- a/nixos/modules/security/ipa.nix
++++ b/nixos/modules/security/ipa.nix
+@@ -85,6 +85,18 @@ in {
+         description = "Whether to cache credentials.";
+       };
+ 
++      ipaHostname = mkOption {
++        type = types.str;
++        example = "myworkstation.example.com";
++        default = if config.networking.domain != null then config.networking.fqdn
++                  else "${config.networking.hostName}.${cfg.domain}";
++        defaultText = literalExpression ''
++          if config.networking.domain != null then config.networking.fqdn
++          else "''${networking.hostName}.''${security.ipa.domain}"
++        '';
++        description = "Fully-qualified hostname used to identify this host in the IPA domain.";
++      };
++
+       ifpAllowedUids = mkOption {
+         type = types.listOf types.str;
+         default = ["root"];
+@@ -218,7 +230,7 @@ in {
+ 
+       ipa_domain = ${cfg.domain}
+       ipa_server = _srv_, ${cfg.server}
+-      ipa_hostname = ${config.networking.hostName}.${cfg.domain}
++      ipa_hostname = ${cfg.ipaHostname}
+ 
+       cache_credentials = ${pyBool cfg.cacheCredentials}
+       krb5_store_password_if_offline = ${pyBool cfg.offlinePasswords}

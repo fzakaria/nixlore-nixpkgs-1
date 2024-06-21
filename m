@@ -1,28 +1,22 @@
-From: "zmberber" <zmberber@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloudPackages: add oidc_login
-Date: Fri, 21 Jun 2024 11:05:15 +0000
-Message-ID: <316928.rc1648818063@nixpkgs.nixlore.dev>
-In-Reply-To: <316928.rc1647465553@nixpkgs.nixlore.dev>
-References: <316928@nixpkgs.nixlore.dev> <316928.rc1647465553@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 11:17:23 +0000
+Message-ID: <316928.rc1648829287@nixpkgs.nixlore.dev>
+In-Reply-To: <316928.rc1648763233@nixpkgs.nixlore.dev>
+References: <316928@nixpkgs.nixlore.dev> <316928.rc1648763233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928#discussion_r1648818063
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316928#discussion_r1648829287
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-> @@ -130,8 +130,8 @@
->      ]
->    },
->    "maps": {
-> -    "sha256": "1gqms3rrdpjmpb1h5d72b4lwbvsl8p10zwnkhgnsmvfcf93h3r1c",
-> -    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0/maps-1.4.0.tar.gz",
-> +    "sha256": "18gln06hgljgnr90ki95nl7b8986ivf3cymr6hajilszlr77hk22",
-> +    "url": "https://github.com/nextcloud/maps/releases/download/v1.4.0-1-nightly/maps-1.4.0-1-nightly.tar.gz",
->      "version": "1.4.0",
+> diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+> @@ -20,6 +20,7 @@
+>  , "news": "agpl3Plus"
+>  , "notes": "agpl3Plus"
+>  , "notify_push": "agpl3Plus"
+> +, "oidc_login": "agpl30only"
 
-I added this note in this pull request.  but this note only refers to the recommended practice that the commit for adding the new package should not contain any other updates.  in my pull request, i first updated all other packages (which also contains the maps update), which is one commit, and then there is another commit for `oidc_login`.
-
-what i was referring to before in my response to your comment is actually checking what the updater.sh does and looking for things such as having unnecessary nightly builds etc.
+I'd just fix the error and squash afterwards

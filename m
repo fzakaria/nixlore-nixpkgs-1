@@ -1,59 +1,51 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: fix build
-Date: Fri, 21 Jun 2024 22:41:23 +0000
-Message-ID: <321616.c2183550312@nixpkgs.nixlore.dev>
-In-Reply-To: <321616@nixpkgs.nixlore.dev>
-References: <321616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-netlogd: init at 1.4.2
+Date: Fri, 21 Jun 2024 22:41:49 +0000
+Message-ID: <321618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321616#issuecomment-2183550312
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321618
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is the best fix, given https://github.com/NixOS/nixpkgs/pull/319766
-And a developer on `gamescope`:
-> Packagers have GOT to stop applying random patches/defines where they change the version of submodules to use system packages [...]
+## Description of changes
 
-I manually added a `patchShebangs` like this:
+fixes #313537
 
-```diff
-diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index 4a07becaedc0..e49719d3fa66 100644
---- a/pkgs/by-name/ga/gamescope/package.nix
-+++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -3,6 +3,8 @@
- , meson
- , pkg-config
- , ninja
-+, python3
-+, edid-decode
- , xorg
- , libdrm
- , libei
-@@ -60,8 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # We can't substitute the patch itself because substituteAll is itself a derivation,
-   # so `placeholder "out"` ends up pointing to the wrong place
-+  #
-+  # We need to patch the shebangs like in the main `libdisplay-info` build
-   postPatch = ''
-     substituteInPlace src/reshade_effect_manager.cpp --replace "@out@" "$out"
-+    patchShebangs subprojects/libdisplay-info/tool/gen-search-table.py
-   '';
- 
-   mesonFlags = [
-@@ -82,6 +87,11 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     pkg-config
-     ninja
-+
-+    # For `libdisplay-info`
-+    python3
-+    hwdata
-+    edid-decode
-   ] ++ lib.optionals enableExecutable [
-     makeBinaryWrapper
-     glslang
-```
+cc @BrainWart for testing
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321618
+base-commit: 53bbf1aae9d370819f28c356049ca28337da04b7

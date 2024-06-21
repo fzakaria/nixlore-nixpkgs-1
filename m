@@ -1,53 +1,35 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_16.libunwind: fix aarch64-android build
-Date: Fri, 21 Jun 2024 19:23:58 +0000
-Message-ID: <321586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_16.compiler-rt: fix aarch64-android build
+Date: Fri, 21 Jun 2024 19:23:59 +0000
+Message-ID: <321586.patch.f0491eb519d5@nixpkgs.nixlore.dev>
+In-Reply-To: <321586@nixpkgs.nixlore.dev>
+References: <321586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321586/commits/f0491eb519d529236606048b52d67c8ce216b1cf
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-@axelkar @reckenrode
-
-Ran into some failures when trying to build `pkgsCross.aarch64-android.hello` or anything really.
-I don't know the repercussions of any of this, mostly took things from comments in https://github.com/NixOS/nixpkgs/issues/269077
-
-Should this target staging or so even being android specific?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/compilers/llvm/common/compiler-rt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321586
-base-commit: 124ae37067e998cc9286daccf1f222d651c6bef5
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 23a966ce238f..33009a512911 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -154,10 +154,10 @@ stdenv.mkDerivation ({
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+-  '' + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
++  '' + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid) ''
+     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
+     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
+-    # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:
++    # Note the history of crt{begin,end}S in previous versions of llvm in nixpkgs:
+     # The presence of crtbegin_shared has been added and removed; it's possible
+     # people have added/removed it to get it working on their platforms.
+     # Try each in turn for now.

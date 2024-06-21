@@ -1,45 +1,51 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "hummeltech" <hummeltech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nexusmods-app: use `enableUnfree` in name + description
-Date: Fri, 21 Jun 2024 03:08:56 +0000
-Message-ID: <321405.patch.7071c2050c64@nixpkgs.nixlore.dev>
-In-Reply-To: <321405@nixpkgs.nixlore.dev>
-References: <321405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.7.1 -> 0.7.2
+Date: Fri, 21 Jun 2024 03:09:43 +0000
+Message-ID: <321406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321405/commits/7071c2050c64bf7b58bfe42378fd85ec58b0be59
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321406
+X-GitHub-Login: hummeltech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Append `-unfree` to package name
-- Append whether or not RAR format mods are supported to the description
----
- pkgs/by-name/ne/nexusmods-app/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index ea3bcc45e777..63de56b4e14f 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -18,7 +18,7 @@ let
-   _7zzWithOptionalUnfreeRarSupport = _7zz.override { inherit enableUnfree; };
- in
- buildDotnetModule rec {
--  pname = "nexusmods-app";
-+  pname = "nexusmods-app" + lib.strings.optionalString enableUnfree "-unfree";
- 
-   version = "0.4.1";
- 
-@@ -103,7 +103,10 @@ buildDotnetModule rec {
-   };
- 
-   meta = {
--    description = "Game mod installer, creator and manager";
-+    description =
-+      "Game mod manager, "
-+      + (if enableUnfree then "includes" else "use the unfree version if you need")
-+      + " support for mods packaged in RAR files";
-     mainProgram = "NexusMods.App";
-     homepage = "https://github.com/Nexus-Mods/NexusMods.App";
-     changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/${src.rev}";
+https://github.com/openstreetmap/mod_tile/releases/tag/v0.7.2
+
+No longer need the patch for supporting `Mapnik >= v4.0.0-rc2`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321406
+base-commit: a4f437f0f5db62e6bcd7979c10eab177dd0fa188

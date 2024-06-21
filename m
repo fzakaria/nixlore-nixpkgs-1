@@ -1,49 +1,50 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "Simon Menke" <simon.menke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubectl-validate: 0.0.3 -> 0.0.4
-Date: Fri, 21 Jun 2024 14:17:52 +0000
-Message-ID: <321529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubectl-validate: 0.0.3 -> 0.0.4
+Date: Fri, 21 Jun 2024 14:17:53 +0000
+Message-ID: <321529.patch.f8bb2bbe2d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <321529@nixpkgs.nixlore.dev>
+References: <321529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321529/commits/f8bb2bbe2d0d38c99324759a8fa0c86e9a751ac0
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `kubectl-validate` to [`v0.0.4`](https://github.com/kubernetes-sigs/kubectl-validate/releases/tag/v0.0.4)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ku/kubectl-validate/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321529
-base-commit: be0e854c1beabba9c8b8bc2271fad3178c779a25
+diff --git a/pkgs/by-name/ku/kubectl-validate/package.nix b/pkgs/by-name/ku/kubectl-validate/package.nix
+index a37ecbdf9216..5d18e567edd9 100644
+--- a/pkgs/by-name/ku/kubectl-validate/package.nix
++++ b/pkgs/by-name/ku/kubectl-validate/package.nix
+@@ -4,7 +4,7 @@
+ , nix-update-script
+ }:
+ let
+-  version = "0.0.3";
++  version = "0.0.4";
+ in
+ buildGoModule {
+   inherit version;
+@@ -14,7 +14,7 @@ buildGoModule {
+     owner = "kubernetes-sigs";
+     repo = "kubectl-validate";
+     rev = "v${version}";
+-    hash = "sha256-k2+2QIPjNw6C/Do1WhPN39VZhZX4PZ6ZsKDKGJ9E5QA=";
++    hash = "sha256-0r3ffrZSRtSe5CgvocRhoJz0zqUsx9vtABP2h1o9vCw=";
+   };
+ 
+   vendorHash = null;
+@@ -24,6 +24,9 @@ buildGoModule {
+   preBuild = ''
+     mv cmd/download-builtin-schemas/main.go cmd/download-builtin-schemas/_main.go
+     mv pkg/openapiclient/github_builtins_test.go pkg/openapiclient/_github_builtins_test.go
++
++    # https://github.com/kubernetes-sigs/kubectl-validate/issues/134
++    mv pkg/openapiclient/hardcoded_builtins_test.go pkg/openapiclient/_hardcoded_builtins_test.go
+   '';
+ 
+   passthru.updateScript = nix-update-script { };

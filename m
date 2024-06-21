@@ -1,83 +1,105 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] uefi-firmware-parser: Drop unmaintained package
-Date: Fri, 21 Jun 2024 05:55:29 +0000
-Message-ID: <321436.patch.7b201d94f403@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] nix-top: Drop unmaintained package
+Date: Fri, 21 Jun 2024 05:55:30 +0000
+Message-ID: <321436.patch.329081dc4b72@nixpkgs.nixlore.dev>
 In-Reply-To: <321436@nixpkgs.nixlore.dev>
 References: <321436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/7b201d94f40370de8df1e14d80fdd15d4bbf9b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321436/commits/329081dc4b72a2b177e034b67fd14484eddf150c
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../analysis/uefi-firmware-parser/default.nix | 31 -------------------
+ .../package-management/nix-top/default.nix    | 53 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/tools/analysis/uefi-firmware-parser/default.nix
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix-top/default.nix
 
-diff --git a/pkgs/development/tools/analysis/uefi-firmware-parser/default.nix b/pkgs/development/tools/analysis/uefi-firmware-parser/default.nix
+diff --git a/pkgs/tools/package-management/nix-top/default.nix b/pkgs/tools/package-management/nix-top/default.nix
 deleted file mode 100644
-index 9981ac8b0388..000000000000
---- a/pkgs/development/tools/analysis/uefi-firmware-parser/default.nix
+index d9dcc2d64ec6..000000000000
+--- a/pkgs/tools/package-management/nix-top/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, python3, fetchFromGitHub }:
+@@ -1,53 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, ruby
+-, makeWrapper
+-, getent               # /etc/passwd
+-, ncurses              # tput
+-, binutils-unwrapped   # strings
+-, coreutils
+-, findutils
+-}:
 -
--with python3.pkgs;
+-# No gems used, so mkDerivation is fine.
+-let
+-  additionalPath = lib.makeBinPath [ getent ncurses binutils-unwrapped coreutils findutils ];
+-in
+-stdenv.mkDerivation rec {
+-  pname = "nix-top";
+-  version = "0.3.0";
 -
--buildPythonApplication rec {
--  pname = "uefi-firmware-parser";
--  version = "1.8";
--
--  # Version 1.8 is not published on pypi
 -  src = fetchFromGitHub {
--    owner = "theopolis";
--    repo = "uefi-firmware-parser";
+-    owner = "samueldr";
+-    repo = "nix-top";
 -    rev = "v${version}";
--    sha256 = "1yn9vi91j1yxkn0icdnjhgl0qrqqkzyhccj39af4f19q1gdw995l";
+-    sha256 = "sha256-w/TKzbZmMt4CX2KnLwPvR1ydp5NNlp9nNx78jJvhp54=";
 -  };
 -
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    ruby
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/libexec/nix-top
+-    install -D -m755 ./nix-top $out/bin/nix-top
+-    wrapProgram $out/bin/nix-top \
+-      --prefix PATH : "$out/libexec/nix-top:${additionalPath}"
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    ln -s /bin/stty $out/libexec/nix-top
+-  '';
+-
 -  meta = with lib; {
--    homepage = "https://github.com/theopolis/uefi-firmware-parser/";
--    description = "Parse BIOS/Intel ME/UEFI firmware related structures: Volumes, FileSystems, Files, etc";
--    mainProgram = "uefi-firmware-parser";
--    # MIT + license headers in some files
--    license = with licenses; [
--      mit
--      zlib         # uefi_firmware/me.py
--      bsd2         # uefi_firmware/compression/Tiano/**/*
--      publicDomain # uefi_firmware/compression/LZMA/SDK/C/*
--    ];
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
--    maintainers = [ maintainers.samueldr ];
+-    description = "Tracks what nix is building";
+-    homepage = "https://github.com/samueldr/nix-top";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ samueldr ];
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.freebsd;
+-    mainProgram = "nix-top";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 908fc5c467fc..9beb1b24b4db 100644
+index 9beb1b24b4db..d7c46988e2b1 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1333,6 +1333,7 @@ mapAliases ({
-   uberwriter = apostrophe; # Added 2020-04-23
-   ubootBeagleboneBlack = ubootAmx335xEVM; # Added 2020-01-21
-   ue4 = throw "ue4 has been removed, because the package was broken for years"; # Added 2023-11-22
-+  uefi-firmware-parser = throw "The uefi-firmware-parser package was dropped since it was unmaintained."; # Added 2024-06-21
-   uhd3_5 = throw "uhd3_5 has been removed, because it was no longer needed"; # Added 2023-10-07
-   uhhyou.lv2 = throw "'uhhyou.lv2' has been removed, upstream gone"; # Added 2023-06-21
-   unicorn-emu = unicorn; # Added 2020-10-29
+@@ -915,6 +915,7 @@ mapAliases ({
+   );
+   nix-review = throw "'nix-review' has been renamed to/replaced by 'nixpkgs-review'"; # Converted to throw 2023-09-10
+   nix-template-rpm = throw "'nix-template-rpm' has been removed as it is broken and unmaintained"; # Added 2023-11-20
++  nix-top = throw "The nix-top package was dropped since it was unmaintained."; # Added 2024-06-21
+   nixFlakes = nixVersions.stable; # Added 2021-05-21
+   nixStable = nixVersions.stable; # Added 2022-01-24
+   nixUnstable = nixVersions.unstable; # Added 2022-01-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4efa9bc53b0d..75858ac50512 100644
+index 75858ac50512..13d4f72afeb6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19728,8 +19728,6 @@ with pkgs;
+@@ -39598,8 +39598,6 @@ with pkgs;
  
-   udis86 = callPackage  ../development/tools/udis86 { };
+   nix-script = callPackage ../tools/nix/nix-script { };
  
--  uefi-firmware-parser = callPackage ../development/tools/analysis/uefi-firmware-parser { };
+-  nix-top = callPackage ../tools/package-management/nix-top { };
 -
-   uhd = callPackage ../applications/radio/uhd { };
-   uhdMinimal = uhd.override {
-     enableUtils = false;
+   nix-tree = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-tree);
+ 
+   nix-universal-prefetch = callPackage ../tools/package-management/nix-universal-prefetch { };

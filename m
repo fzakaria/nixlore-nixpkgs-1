@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: 0-unstable-2024-06-11 -> 0-unstable-2024-06-21
-Date: Fri, 21 Jun 2024 19:48:12 +0000
-Message-ID: <321589.patch.e9aff92bf468@nixpkgs.nixlore.dev>
-In-Reply-To: <321589@nixpkgs.nixlore.dev>
-References: <321589@nixpkgs.nixlore.dev>
+Subject: switcherooctl fails with "ImportError: cannot import name Gio, introspection typelib not found"
+Date: Fri, 21 Jun 2024 19:49:53 +0000
+Message-ID: <321590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321589/commits/e9aff92bf468f950becee018ae99367387c0eff2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321590
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+```none
+$ switcherooctl
+Traceback (most recent call last):
+  File "/nix/store/33kxplyhyjw512pp47h1zaw7sjm58qq7-switcheroo-control-2.6/bin/.switcherooctl-wrapped", line 4, in <module>
+    from gi.repository import Gio, GLib
+  File "/nix/store/ak80bykk8halwf1klflhvpncq9lw2f8s-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/importer.py", line 133, in create_module
+    raise ImportError('cannot import name %s, '
+ImportError: cannot import name Gio, introspection typelib not found
+```
+### Additional context
+Hardware: Framework Laptop 16
+Using nixos-hardware
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 92bf643dc421..12d84cb6d424 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "0-unstable-2024-06-11";
-+  version = "0-unstable-2024-06-21";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "7360c07d2ef1e32661a0efa04323e799d400a58e";
--    hash = "sha256-lN3IgLOAeMexWG5zQB9RxRld7Snl3aqNJt3fZV5hdnM=";
-+    rev = "57a24220c5be33b2974c885bbe2f680c3799f3ce";
-+    hash = "sha256-0KmJujGcsElzsVU0tsXtXLzh3oL8wBwai8gtxUu02H0=";
-   };
- 
-   nativeBuildInputs = [
+### Notify maintainers
+`pkgs.switcheroo-control.meta.maintainers = [ ]`
+
+### Metadata
+- system: `"x86_64-linux"`
+- host os: `Linux 6.9.5, NixOS, 24.11 (Vicuna), 24.11.20240620.d603719`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.18.2`
+- nixpkgs: `/nix/store/xfpiyfgf6y30fxk5ngv0cjn474qfr3sj-source`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321590

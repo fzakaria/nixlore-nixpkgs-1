@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wled: 0.18.0 -> 0.19.0
-Date: Fri, 21 Jun 2024 10:39:43 +0000
-Message-ID: <321454.c2182496549@nixpkgs.nixlore.dev>
-In-Reply-To: <321454@nixpkgs.nixlore.dev>
-References: <321454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Remove maintainer mohe2015
+Date: Fri, 21 Jun 2024 10:43:59 +0000
+Message-ID: <321477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321454#issuecomment-2182496549
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321477
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.wled
-
-  4 packages built:
-
-- python311Packages.wled
-- python311Packages.wled.dist
-- python312Packages.wled
-- python312Packages.wled.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321477
+base-commit: a8e2e8774c4a3eae829d2b4c780f9b7d59aa3259

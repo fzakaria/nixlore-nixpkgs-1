@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: 0.10.11 -> 0.10.12
-Date: Fri, 21 Jun 2024 13:41:05 +0000
-Message-ID: <309690.merged.1718977265@nixpkgs.nixlore.dev>
-In-Reply-To: <309690@nixpkgs.nixlore.dev>
-References: <309690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure-lsp: 2023.08.06-00.28.06 -> 2024.04.22-11.50.26
+Date: Fri, 21 Jun 2024 17:32:54 +0000
+Message-ID: <310027.c2183162548@nixpkgs.nixlore.dev>
+In-Reply-To: <310027@nixpkgs.nixlore.dev>
+References: <310027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309690
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310027#issuecomment-2183162548
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bebab5e980e572ca8e93f64f8e81bc88e92684c.
+Result of `nixpkgs-review pr 310027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- clojure-lsp
+- vscode-extensions.betterthantomorrow.calva

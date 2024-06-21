@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnomeExtensions.systemd-manager: package manually
-Date: Fri, 21 Jun 2024 09:10:51 +0000
-Message-ID: <321469.rc1648662856@nixpkgs.nixlore.dev>
-In-Reply-To: <321469.patch.679224d7c76a@nixpkgs.nixlore.dev>
-References: <321469@nixpkgs.nixlore.dev> <321469.patch.679224d7c76a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.5.1 -> 4.6.0
+Date: Fri, 21 Jun 2024 09:11:34 +0000
+Message-ID: <321459.c2182347825@nixpkgs.nixlore.dev>
+In-Reply-To: <321459@nixpkgs.nixlore.dev>
+References: <321459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321469#discussion_r1648662856
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321459#issuecomment-2182347825
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/systemd-manager/default.nix b/pkgs/desktops/gnome/extensions/systemd-manager/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    owner = "hardpixel";
-> +    repo = "systemd-manager";
-> +    rev = "v${version}";
-> +    hash = "sha256-JecSIRj582jJWdrCQYBWFRkIhosxRhD3BxSAy8/0nVw=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/gnome-shell/extensions/
+Result of `nixpkgs-review pr 321459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-When overriding `installPhase`, you should also provide `runHook preInstall` and `runHook postInstall`. Though, in this case, it is better to rely on the default `installPhase`. See <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md> for more info.
+  8 packages marked as broken and skipped:
+
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+
+  8 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.testcontainers
+- python311Packages.testcontainers.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist

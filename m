@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.0412 -> 9.1.0509
-Date: Fri, 21 Jun 2024 17:22:24 +0000
-Message-ID: <321467.r2133118355@nixpkgs.nixlore.dev>
-In-Reply-To: <321467@nixpkgs.nixlore.dev>
-References: <321467@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gruvbox-material-gtk-theme
+Date: Fri, 21 Jun 2024 17:30:16 +0000
+Message-ID: <321553.c2183159214@nixpkgs.nixlore.dev>
+In-Reply-To: <321553@nixpkgs.nixlore.dev>
+References: <321553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321467#pullrequestreview-2133118355
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321553#issuecomment-2183159214
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, works great, let's check it in.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+We have 2 gruvbox gtk themes in nixpkgs: `gruvbox-dark-gtk` and `gruvbox-gtk-theme`. The latter was recently updated in https://github.com/NixOS/nixpkgs/pull/319517

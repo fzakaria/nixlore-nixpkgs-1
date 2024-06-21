@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssql_jdbc: 12.6.2 -> 12.6.3
-Date: Fri, 21 Jun 2024 21:31:18 +0000
-Message-ID: <321387.merged.1719005478@nixpkgs.nixlore.dev>
-In-Reply-To: <321387@nixpkgs.nixlore.dev>
-References: <321387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-vkcapture: install 32bit wrapper
+Date: Fri, 21 Jun 2024 21:31:38 +0000
+Message-ID: <321493.c2183489811@nixpkgs.nixlore.dev>
+In-Reply-To: <321493@nixpkgs.nixlore.dev>
+References: <321493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321387
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321493#issuecomment-2183489811
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb8468bda12b5aeec7e0eac2d502c1560fac906.
+@PedroHLC odd, glcapture32 shouldn't be working for 32bit here, only gamecapture32. Are you sure it's 32bit?

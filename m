@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib60870: enable tls support
-Date: Fri, 21 Jun 2024 00:37:47 +0000
-Message-ID: <319805.merged.1718930267@nixpkgs.nixlore.dev>
-In-Reply-To: <319805@nixpkgs.nixlore.dev>
-References: <319805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno: patch out giflib dependency, format
+Date: Fri, 21 Jun 2024 01:02:51 +0000
+Message-ID: <319759.r2131617690@nixpkgs.nixlore.dev>
+In-Reply-To: <319759@nixpkgs.nixlore.dev>
+References: <319759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319805
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319759#pullrequestreview-2131617690
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08a7c4d5e4ae142612c1bade11ff9ae4277244d.
+Approved.
+
+Brillant! I tested on `x86_64-darwin` both with and without `giflib` installed via Homebrew and it worked either way.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

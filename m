@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dae: add missing subcommand `trace`
-Date: Fri, 21 Jun 2024 16:54:46 +0000
-Message-ID: <320321.merged.1718988886@nixpkgs.nixlore.dev>
-In-Reply-To: <320321@nixpkgs.nixlore.dev>
-References: <320321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: darwin support, add maintainer
+Date: Fri, 21 Jun 2024 17:51:57 +0000
+Message-ID: <320122.c2183187741@nixpkgs.nixlore.dev>
+In-Reply-To: <320122@nixpkgs.nixlore.dev>
+References: <320122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320321
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320122#issuecomment-2183187741
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb0184d788fbf9d06bb5bc51dc649ad154d27266.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4127

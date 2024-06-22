@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: make it compatible with Linux 6.8
-Date: Fri, 21 Jun 2024 14:05:13 +0000
-Message-ID: <305588.closed.1718978713@nixpkgs.nixlore.dev>
-In-Reply-To: <305588@nixpkgs.nixlore.dev>
-References: <305588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] insync 3.8.7.50516 -> 3.9.1.60010 | insync-emblem-icons: init at 3.8.7.50516 | insync-nautilus: fixes
+Date: Sat, 22 Jun 2024 14:07:00 +0000
+Message-ID: <305780.c2184047822@nixpkgs.nixlore.dev>
+In-Reply-To: <305780@nixpkgs.nixlore.dev>
+References: <305780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305588
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305780#issuecomment-2184047822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/150

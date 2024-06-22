@@ -1,8 +1,8 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: Nextcloud with parameter "dbtableprefix"
-Date: Sat, 22 Jun 2024 16:54:42 +0000
-Message-ID: <320381.closed.1719075282@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 16:54:43 +0000
+Message-ID: <320381.closed.1719075283@nixpkgs.nixlore.dev>
 In-Reply-To: <320381@nixpkgs.nixlore.dev>
 References: <320381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

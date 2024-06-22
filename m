@@ -1,42 +1,37 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] SDL_compat: fix build on Darwin
-Date: Sat, 22 Jun 2024 17:12:56 +0000
-Message-ID: <321800.patch.95bd48a0762c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] mar1d: 0.3.1 -> unstable-2023-02-02
+Date: Sat, 22 Jun 2024 17:12:57 +0000
+Message-ID: <321800.patch.db82f16668c6@nixpkgs.nixlore.dev>
 In-Reply-To: <321800@nixpkgs.nixlore.dev>
 References: <321800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321800/commits/95bd48a0762ce6d55502c861a959dfac09d41117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321800/commits/db82f16668c666fcdc6218d593d20256bc294387
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin, libGL is the same as libGLU now, and the build system
-doesn’t like having the same path passed twice for whatever
-reason. Since libGLU always propagates libGL, just specify the former.
 ---
- pkgs/development/libraries/SDL_compat/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/games/mar1d/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL_compat/default.nix b/pkgs/development/libraries/SDL_compat/default.nix
-index 3c3df10f9167..8b0cd67f79c4 100644
---- a/pkgs/development/libraries/SDL_compat/default.nix
-+++ b/pkgs/development/libraries/SDL_compat/default.nix
-@@ -9,7 +9,6 @@
- , autoSignDarwinBinariesHook
- , libGLSupported ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
- , openglSupport ? libGLSupported
--, libGL
- , libGLU
- }:
+diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
+index b069e3fecc46..f5ef27766926 100644
+--- a/pkgs/games/mar1d/default.nix
++++ b/pkgs/games/mar1d/default.nix
+@@ -12,11 +12,11 @@
  
-@@ -33,7 +32,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "MAR1D";
+-  version = "0.3.1";
++  version = "unstable-2023-02-02";
  
-   propagatedBuildInputs = [ SDL2 ]
-     ++ optionals stdenv.hostPlatform.isDarwin [ libiconv Cocoa ]
--    ++ optionals openglSupport [ libGL libGLU ];
-+    ++ optionals openglSupport [ libGLU ];
- 
-   enableParallelBuilding = true;
- 
+   src = fetchFromGitHub {
+-    sha256 = "sha256-c48azBGdnzhEQGUeRJWlNLJhtrYjnpiORuWvowcQK5Y=";
+-    rev = "v${version}";
++    hash = "sha256-kZERhwnTpBhjx6MLdf1bYCWMjtTiId/5a69kRt+/6oY=";
++    rev = "fa5dc36e1819a15539ced339ad01672e5a498c5c";
+     repo = "MAR1D";
+     owner = "Radvendii";
+   };

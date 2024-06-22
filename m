@@ -1,49 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mitm6: refactor
-Date: Sat, 22 Jun 2024 13:45:10 +0000
-Message-ID: <321769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mitm6: refactor
+Date: Sat, 22 Jun 2024 13:45:11 +0000
+Message-ID: <321769.patch.42b430a343c0@nixpkgs.nixlore.dev>
+In-Reply-To: <321769@nixpkgs.nixlore.dev>
+References: <321769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321769/commits/42b430a343c097a57a612173d14194010ed6e6e6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 - add myself as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/mitm6/default.nix | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321769
-base-commit: e0507fb9f1240bf3af0731fa1a82a26bb62a36fb
+diff --git a/pkgs/tools/security/mitm6/default.nix b/pkgs/tools/security/mitm6/default.nix
+index 518b61fd8d4b..980bc703f4ab 100644
+--- a/pkgs/tools/security/mitm6/default.nix
++++ b/pkgs/tools/security/mitm6/default.nix
+@@ -1,37 +1,38 @@
+-{ lib
+-, fetchPypi
+-, python3
++{
++  lib,
++  fetchPypi,
++  python3,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "mitm6";
+   version = "0.3.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-g+eFcJdgP7CQ6ntN17guJa4LdkGIb91mr/NKRPIukP8=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    scapy
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
+     future
+-    twisted
+     netifaces
++    scapy
++    twisted
+   ];
+ 
+   # No tests exist for mitm6.
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "mitm6"
+-  ];
++  pythonImportsCheck = [ "mitm6" ];
+ 
+   meta = {
+     description = "DHCPv6 network spoofing application";
+-    mainProgram = "mitm6";
+     homepage = "https://github.com/dirkjanm/mitm6";
+     license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "mitm6";
+   };
+ }

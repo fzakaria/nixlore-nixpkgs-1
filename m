@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioairzone: 0.7.6 -> 0.7.7
-Date: Sat, 22 Jun 2024 11:17:19 +0000
-Message-ID: <321734.c2183984261@nixpkgs.nixlore.dev>
-In-Reply-To: <321734@nixpkgs.nixlore.dev>
-References: <321734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: fix service reload to restart
+Date: Sat, 22 Jun 2024 11:17:22 +0000
+Message-ID: <321673.r2133699378@nixpkgs.nixlore.dev>
+In-Reply-To: <321673@nixpkgs.nixlore.dev>
+References: <321673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321734#issuecomment-2183984261
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321673#pullrequestreview-2133699378
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+LGTM
 
-- home-assistant-component-tests.airzone
-- home-assistant-component-tests.airzone_cloud
-- python311Packages.aioairzone
-- python311Packages.aioairzone.dist
-- python312Packages.aioairzone
-- python312Packages.aioairzone.dist
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,54 +1,309 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] protoc-gen-tonic: 0.3.0 -> 0.4.0, protoc-gen-prost: 0.2.3 -> 0.3.1, protoc-gen-prost-serde: 0.2.3 -> 0.3.0, protoc-gen-prost-crate: 0.3.1 -> 0.4.0
-Date: Sat, 22 Jun 2024 13:09:56 +0000
-Message-ID: <321761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] protoc-gen-{tonic,prost{,-serde,-crate}}: migrate to pkgs/by-name
+Date: Sat, 22 Jun 2024 13:09:57 +0000
+Message-ID: <321761.patch.0e8924bdd4c5@nixpkgs.nixlore.dev>
+In-Reply-To: <321761@nixpkgs.nixlore.dev>
+References: <321761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321761/commits/0e8924bdd4c55c9ff83c3bf6ffb62efd3b6aefa4
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates to `protoc-gen-{tonic,prost{,-crate,-serde}}`:
-- migrate packages to `pkgs/by-name`
-- add update scripts
-- update packages to latest versions
-
-Supersedes #296892
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pr/protoc-gen-prost-crate/package.nix     | 26 +++++++++++++++++++
+ .../pr/protoc-gen-prost-serde/package.nix     | 26 +++++++++++++++++++
+ pkgs/by-name/pr/protoc-gen-prost/package.nix  | 26 +++++++++++++++++++
+ pkgs/by-name/pr/protoc-gen-tonic/package.nix  | 26 +++++++++++++++++++
+ .../tools/protoc-gen-prost-crate/default.nix  | 26 -------------------
+ .../tools/protoc-gen-prost-serde/default.nix  | 26 -------------------
+ .../tools/protoc-gen-prost/default.nix        | 26 -------------------
+ .../tools/protoc-gen-tonic/default.nix        | 26 -------------------
+ pkgs/top-level/all-packages.nix               |  8 ------
+ 9 files changed, 104 insertions(+), 112 deletions(-)
+ create mode 100644 pkgs/by-name/pr/protoc-gen-prost-crate/package.nix
+ create mode 100644 pkgs/by-name/pr/protoc-gen-prost-serde/package.nix
+ create mode 100644 pkgs/by-name/pr/protoc-gen-prost/package.nix
+ create mode 100644 pkgs/by-name/pr/protoc-gen-tonic/package.nix
+ delete mode 100644 pkgs/development/tools/protoc-gen-prost-crate/default.nix
+ delete mode 100644 pkgs/development/tools/protoc-gen-prost-serde/default.nix
+ delete mode 100644 pkgs/development/tools/protoc-gen-prost/default.nix
+ delete mode 100644 pkgs/development/tools/protoc-gen-tonic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321761
-base-commit: 2cf0557e9c5246fd943b9eef6afc89af76e1f7da
+diff --git a/pkgs/by-name/pr/protoc-gen-prost-crate/package.nix b/pkgs/by-name/pr/protoc-gen-prost-crate/package.nix
+new file mode 100644
+index 000000000000..ed278646ee47
+--- /dev/null
++++ b/pkgs/by-name/pr/protoc-gen-prost-crate/package.nix
+@@ -0,0 +1,26 @@
++{ fetchCrate
++, lib
++, rustPlatform
++, protobuf
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protoc-gen-prost-crate";
++  version = "0.3.1";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-MtGeU2PnVYPXb3nly2UaryjmjMz1lxcvYDjFiwf58FA=";
++  };
++
++  cargoSha256 = "sha256-dcKJRX/iHIWEmBD2nTMyQozxld8b7dhxxB85quPUysg=";
++
++  meta = with lib; {
++    description = "Protoc plugin that generates Cargo crates and include files for `protoc-gen-prost`";
++    mainProgram = "protoc-gen-prost-crate";
++    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
++    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ felschr sitaaax ];
++  };
++}
+diff --git a/pkgs/by-name/pr/protoc-gen-prost-serde/package.nix b/pkgs/by-name/pr/protoc-gen-prost-serde/package.nix
+new file mode 100644
+index 000000000000..e1595e0a2b86
+--- /dev/null
++++ b/pkgs/by-name/pr/protoc-gen-prost-serde/package.nix
+@@ -0,0 +1,26 @@
++{ fetchCrate
++, lib
++, rustPlatform
++, protobuf
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protoc-gen-prost-serde";
++  version = "0.2.3";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-V2Z6m9y/bBwrr1mgKXKZjVg+LqTe+GalN/AeaICyE64=";
++  };
++
++  cargoSha256 = "sha256-l27+Rs4TYIJXZVLj7Tjw8M5+7ivWEY0TXbLtbuzwxLw=";
++
++  meta = with lib; {
++    description = "Protoc plugin that generates serde serialization implementations for `protoc-gen-prost`";
++    mainProgram = "protoc-gen-prost-serde";
++    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
++    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ felschr sitaaax ];
++  };
++}
+diff --git a/pkgs/by-name/pr/protoc-gen-prost/package.nix b/pkgs/by-name/pr/protoc-gen-prost/package.nix
+new file mode 100644
+index 000000000000..6012af0acf3c
+--- /dev/null
++++ b/pkgs/by-name/pr/protoc-gen-prost/package.nix
+@@ -0,0 +1,26 @@
++{ fetchCrate
++, lib
++, rustPlatform
++, protobuf
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protoc-gen-prost";
++  version = "0.2.3";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-QTt5mSUe41r2fxrgWj1l6fHC/utMVIgMi2ySsdGyl/Y=";
++  };
++
++  cargoSha256 = "sha256-ghXcyxG9zqUOFKGvUza29OgC3XiEtesqsAsfI/lFT08=";
++
++  meta = with lib; {
++    description = "Protocol Buffers compiler plugin powered by Prost";
++    mainProgram = "protoc-gen-prost";
++    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
++    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ felschr sitaaax ];
++  };
++}
+diff --git a/pkgs/by-name/pr/protoc-gen-tonic/package.nix b/pkgs/by-name/pr/protoc-gen-tonic/package.nix
+new file mode 100644
+index 000000000000..6855285341e5
+--- /dev/null
++++ b/pkgs/by-name/pr/protoc-gen-tonic/package.nix
+@@ -0,0 +1,26 @@
++{ fetchCrate
++, lib
++, rustPlatform
++, protobuf
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protoc-gen-tonic";
++  version = "0.3.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-jgU1XvUxIrZ72dLNPqDGHCONMlHsjW4k4vkO626iqxs=";
++  };
++
++  cargoSha256 = "sha256-FrkvL/uJitMkSyOytVSmlwr26yMVM12S2n+EaSw11CE=";
++
++  meta = with lib; {
++    description = "Protoc plugin that generates Tonic gRPC server and client code using the Prost code generation engine";
++    mainProgram = "protoc-gen-tonic";
++    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
++    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ felschr sitaaax ];
++  };
++}
+diff --git a/pkgs/development/tools/protoc-gen-prost-crate/default.nix b/pkgs/development/tools/protoc-gen-prost-crate/default.nix
+deleted file mode 100644
+index ed278646ee47..000000000000
+--- a/pkgs/development/tools/protoc-gen-prost-crate/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ fetchCrate
+-, lib
+-, rustPlatform
+-, protobuf
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "protoc-gen-prost-crate";
+-  version = "0.3.1";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-MtGeU2PnVYPXb3nly2UaryjmjMz1lxcvYDjFiwf58FA=";
+-  };
+-
+-  cargoSha256 = "sha256-dcKJRX/iHIWEmBD2nTMyQozxld8b7dhxxB85quPUysg=";
+-
+-  meta = with lib; {
+-    description = "Protoc plugin that generates Cargo crates and include files for `protoc-gen-prost`";
+-    mainProgram = "protoc-gen-prost-crate";
+-    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
+-    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ felschr sitaaax ];
+-  };
+-}
+diff --git a/pkgs/development/tools/protoc-gen-prost-serde/default.nix b/pkgs/development/tools/protoc-gen-prost-serde/default.nix
+deleted file mode 100644
+index e1595e0a2b86..000000000000
+--- a/pkgs/development/tools/protoc-gen-prost-serde/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ fetchCrate
+-, lib
+-, rustPlatform
+-, protobuf
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "protoc-gen-prost-serde";
+-  version = "0.2.3";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-V2Z6m9y/bBwrr1mgKXKZjVg+LqTe+GalN/AeaICyE64=";
+-  };
+-
+-  cargoSha256 = "sha256-l27+Rs4TYIJXZVLj7Tjw8M5+7ivWEY0TXbLtbuzwxLw=";
+-
+-  meta = with lib; {
+-    description = "Protoc plugin that generates serde serialization implementations for `protoc-gen-prost`";
+-    mainProgram = "protoc-gen-prost-serde";
+-    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
+-    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ felschr sitaaax ];
+-  };
+-}
+diff --git a/pkgs/development/tools/protoc-gen-prost/default.nix b/pkgs/development/tools/protoc-gen-prost/default.nix
+deleted file mode 100644
+index 6012af0acf3c..000000000000
+--- a/pkgs/development/tools/protoc-gen-prost/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ fetchCrate
+-, lib
+-, rustPlatform
+-, protobuf
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "protoc-gen-prost";
+-  version = "0.2.3";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-QTt5mSUe41r2fxrgWj1l6fHC/utMVIgMi2ySsdGyl/Y=";
+-  };
+-
+-  cargoSha256 = "sha256-ghXcyxG9zqUOFKGvUza29OgC3XiEtesqsAsfI/lFT08=";
+-
+-  meta = with lib; {
+-    description = "Protocol Buffers compiler plugin powered by Prost";
+-    mainProgram = "protoc-gen-prost";
+-    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
+-    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ felschr sitaaax ];
+-  };
+-}
+diff --git a/pkgs/development/tools/protoc-gen-tonic/default.nix b/pkgs/development/tools/protoc-gen-tonic/default.nix
+deleted file mode 100644
+index 6855285341e5..000000000000
+--- a/pkgs/development/tools/protoc-gen-tonic/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ fetchCrate
+-, lib
+-, rustPlatform
+-, protobuf
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "protoc-gen-tonic";
+-  version = "0.3.0";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-jgU1XvUxIrZ72dLNPqDGHCONMlHsjW4k4vkO626iqxs=";
+-  };
+-
+-  cargoSha256 = "sha256-FrkvL/uJitMkSyOytVSmlwr26yMVM12S2n+EaSw11CE=";
+-
+-  meta = with lib; {
+-    description = "Protoc plugin that generates Tonic gRPC server and client code using the Prost code generation engine";
+-    mainProgram = "protoc-gen-tonic";
+-    homepage = "https://github.com/neoeinstein/protoc-gen-prost";
+-    changelog = "https://github.com/neoeinstein/protoc-gen-prost/blob/main/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ felschr sitaaax ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e0db78d9023..8e87bc83b635 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -740,14 +740,6 @@ with pkgs;
+ 
+   protoc-gen-connect-go = callPackage ../development/tools/protoc-gen-connect-go { };
+ 
+-  protoc-gen-prost = callPackage ../development/tools/protoc-gen-prost { };
+-
+-  protoc-gen-prost-crate = callPackage ../development/tools/protoc-gen-prost-crate { };
+-
+-  protoc-gen-prost-serde = callPackage ../development/tools/protoc-gen-prost-serde { };
+-
+-  protoc-gen-tonic = callPackage ../development/tools/protoc-gen-tonic { };
+-
+   protoc-gen-twirp = callPackage ../development/tools/protoc-gen-twirp { };
+ 
+   protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php { };

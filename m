@@ -1,15 +1,15 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "ivan770" <ivan770@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: add webrtc support on wayland
-Date: Sat, 22 Jun 2024 16:43:44 +0000
-Message-ID: <321710.c2184094527@nixpkgs.nixlore.dev>
-In-Reply-To: <321710@nixpkgs.nixlore.dev>
-References: <321710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/etc: support direct symlinks with etc overlay
+Date: Sat, 22 Jun 2024 16:44:02 +0000
+Message-ID: <321794.c2184094597@nixpkgs.nixlore.dev>
+In-Reply-To: <321794@nixpkgs.nixlore.dev>
+References: <321794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321710#issuecomment-2184094527
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321794#issuecomment-2184094597
+X-GitHub-Login: ivan770
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On wayland this is necessary or screen share will not work. As mentioned above the vesktop flatpak also enables this on ozone. I have changed the commit message to better explain this.
+Closes #321280.

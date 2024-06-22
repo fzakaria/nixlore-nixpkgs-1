@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mathutils: init at 3.3.0
-Date: Sat, 22 Jun 2024 06:50:56 +0000
-Message-ID: <320946.merged.1719039056@nixpkgs.nixlore.dev>
-In-Reply-To: <320946@nixpkgs.nixlore.dev>
-References: <320946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python311Packages.aioesphomeapi: 24.5.0 -> 24.6.1
+Date: Sat, 22 Jun 2024 07:06:07 +0000
+Message-ID: <320556.c2183876394@nixpkgs.nixlore.dev>
+In-Reply-To: <320556@nixpkgs.nixlore.dev>
+References: <320556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320946
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320556#issuecomment-2183876394
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2d0bc1ebc0448daa20ff0ea173be912b617fdf4.
+If this drafting is about the python 3.12.4 failure, that should be gone with 5e49730c7417d9aa412c8b1e2d135d2b96c7d598

@@ -1,146 +1,112 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netbsd: let-bind `buildNetbsd`
-Date: Sat, 22 Jun 2024 20:51:11 +0000
-Message-ID: <321831.patch.08a6ed8c6cd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] netbsd.libpthread{,-headers}: Inline `base.nix`
+Date: Sat, 22 Jun 2024 20:51:12 +0000
+Message-ID: <321831.patch.26180c2d93a2@nixpkgs.nixlore.dev>
 In-Reply-To: <321831@nixpkgs.nixlore.dev>
 References: <321831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321831/commits/08a6ed8c6cd7af408761e12b230fbcccebca15c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321831/commits/26180c2d93a2f64e52a9998077d5acfd905eaa7a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way there is less "knowing our own name".
+It is just one line and thus not worth factoring out.
 
-(cherry picked from commit 0281c72ed31f2457ff01ba463cdf57cf56bc8120)
+(cherry picked from commit c08bf286c5dcb7463a7db310523456e24ee70b3b)
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 35 ++++++++++++++-----------
- 1 file changed, 19 insertions(+), 16 deletions(-)
+ .../bsd/netbsd/pkgs/libpthread/base.nix       |  1 -
+ .../bsd/netbsd/pkgs/libpthread/headers.nix    | 18 ++++----
+ .../bsd/netbsd/pkgs/libpthread/package.nix    | 42 +++++++++----------
+ 3 files changed, 28 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/os-specific/bsd/netbsd/pkgs/libpthread/base.nix
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index f314ba5806f7..eeccd0fa07ea 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -8,8 +8,13 @@
-   fetchcvs,
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/base.nix b/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/base.nix
+deleted file mode 100644
+index 08c298c0fe5d..000000000000
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/base.nix
++++ /dev/null
+@@ -1 +0,0 @@
+-{ path = "lib/libpthread"; }
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/headers.nix b/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/headers.nix
+index c3cc899017ee..41a447e2b408 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/headers.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/headers.nix
+@@ -1,12 +1,10 @@
+ { lib, mkDerivation }:
+ 
+-mkDerivation (
+-  import ./base.nix
+-  // {
+-    pname = "libpthread-headers";
+-    installPhase = "includesPhase";
+-    dontBuild = true;
+-    noCC = true;
+-    meta.platforms = lib.platforms.netbsd;
+-  }
+-)
++mkDerivation {
++  path = "lib/libpthread";
++  pname = "libpthread-headers";
++  installPhase = "includesPhase";
++  dontBuild = true;
++  noCC = true;
++  meta.platforms = lib.platforms.netbsd;
++}
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/package.nix b/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/package.nix
+index 2aa5a8f54066..8e0ef5fd1b74 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/package.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/libpthread/package.nix
+@@ -7,31 +7,29 @@
+   librt,
  }:
  
--makeScopeWithSplicing' {
-+let
-   otherSplices = generateSplicesForMkScope "netbsd";
-+  buildNetbsd = otherSplices.selfBuildHost;
-+in
-+
-+makeScopeWithSplicing' {
-+  inherit otherSplices;
-   f = (
-     self:
-     lib.packagesFromDirectoryRecursive {
-@@ -50,18 +55,18 @@ makeScopeWithSplicing' {
-       compat = self.callPackage ./pkgs/compat/package.nix {
-         inherit (buildPackages) coreutils;
-         inherit (buildPackages.darwin) cctools-port;
--        inherit (buildPackages.netbsd) makeMinimal;
-+        inherit (buildNetbsd) makeMinimal;
-         inherit (self) install;
-       };
+-mkDerivation (
+-  import ./base.nix
+-  // {
++mkDerivation {
++  path = "lib/libpthread";
  
-       config = self.callPackage ./pkgs/config.nix {
--        inherit (buildPackages.netbsd) makeMinimal install;
-+        inherit (buildNetbsd) makeMinimal install;
-         inherit (self) cksum;
-       };
+-    libcMinimal = true;
++  libcMinimal = true;
  
-       csu = self.callPackage ./pkgs/csu.nix {
-         inherit (self) headers sys-headers ld_elf_so;
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           netbsdSetupHook
-           makeMinimal
-           install
-@@ -74,7 +79,7 @@ makeScopeWithSplicing' {
-       };
+-    outputs = [
+-      "out"
+-      "dev"
+-      "man"
+-    ];
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
  
-       include = self.callPackage ./pkgs/include.nix {
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           makeMinimal
-           install
-           nbperf
-@@ -90,12 +95,12 @@ makeScopeWithSplicing' {
-           make
-           compatIfNeeded
-           ;
--        inherit (buildPackages.netbsd) makeMinimal;
-+        inherit (buildNetbsd) makeMinimal;
-       };
+-    SHLIBINSTALLDIR = "$(out)/lib";
++  SHLIBINSTALLDIR = "$(out)/lib";
  
-       libcMinimal = self.callPackage ./pkgs/libcMinimal.nix {
-         inherit (self) headers csu;
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           netbsdSetupHook
-           makeMinimal
-           install
-@@ -111,7 +116,7 @@ makeScopeWithSplicing' {
-       libpthread-headers = self.callPackage ./pkgs/libpthread/headers.nix { };
+-    # Hack around GCC's limits.h missing the include_next we want See
+-    # https://gcc.gnu.org/legacy-ml/gcc/2003-10/msg01278.html
+-    NIX_CFLAGS_COMPILE_BEFORE = "-isystem ${stdenvLibcMinimal.cc.libc.dev}/include";
++  # Hack around GCC's limits.h missing the include_next we want See
++  # https://gcc.gnu.org/legacy-ml/gcc/2003-10/msg01278.html
++  NIX_CFLAGS_COMPILE_BEFORE = "-isystem ${stdenvLibcMinimal.cc.libc.dev}/include";
  
-       librpcsvc = self.callPackage ./pkgs/librpcsvc.nix {
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           netbsdSetupHook
-           makeMinimal
-           install
-@@ -123,7 +128,7 @@ makeScopeWithSplicing' {
-       };
+-    extraPaths = [
+-      "common"
+-      libcMinimal.path
+-      librt.path
+-      "sys"
+-    ];
++  extraPaths = [
++    "common"
++    libcMinimal.path
++    librt.path
++    "sys"
++  ];
  
-       libutil = self.callPackage ./pkgs/libutil.nix {
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           netbsdSetupHook
-           makeMinimal
-           install
-@@ -133,12 +138,12 @@ makeScopeWithSplicing' {
-           ;
-       };
- 
--      lorder = self.callPackage ./pkgs/lorder.nix { inherit (buildPackages.netbsd) makeMinimal install; };
-+      lorder = self.callPackage ./pkgs/lorder.nix { inherit (buildNetbsd) makeMinimal install; };
- 
-       mtree = self.callPackage ./pkgs/mtree.nix { inherit (self) mknod; };
- 
-       mkDerivation = self.callPackage ./pkgs/mkDerivation.nix {
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           netbsdSetupHook
-           makeMinimal
-           install
-@@ -152,15 +157,13 @@ makeScopeWithSplicing' {
-       makeMinimal = self.callPackage ./pkgs/makeMinimal.nix { inherit (self) make; };
- 
-       # See note in pkgs/stat/package.nix
--      stat = self.callPackage ./pkgs/stat/package.nix {
--        inherit (buildPackages.netbsd) makeMinimal install;
--      };
-+      stat = self.callPackage ./pkgs/stat/package.nix { inherit (buildNetbsd) makeMinimal install; };
- 
-       # See note in pkgs/stat/hook.nix
-       statHook = self.callPackage ./pkgs/stat/hook.nix { inherit (self) stat; };
- 
-       sys-headers = self.callPackage ./pkgs/sys/headers.nix {
--        inherit (buildPackages.netbsd)
-+        inherit (buildNetbsd)
-           makeMinimal
-           install
-           tsort
-@@ -172,7 +175,7 @@ makeScopeWithSplicing' {
-           ;
-       };
- 
--      tsort = self.callPackage ./pkgs/tsort.nix { inherit (buildPackages.netbsd) makeMinimal install; };
-+      tsort = self.callPackage ./pkgs/tsort.nix { inherit (buildNetbsd) makeMinimal install; };
-     }
-   );
- }
+-    meta.platforms = lib.platforms.netbsd;
+-  }
+-)
++  meta.platforms = lib.platforms.netbsd;
++}

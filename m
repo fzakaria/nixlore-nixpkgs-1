@@ -1,41 +1,58 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] prismlauncher: add updateScript
-Date: Sat, 22 Jun 2024 23:04:42 +0000
-Message-ID: <321851.patch.ea1cf5da523b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] prismlauncher: improve assertions
+Date: Sat, 22 Jun 2024 23:04:43 +0000
+Message-ID: <321851.patch.3b2969b1a569@nixpkgs.nixlore.dev>
 In-Reply-To: <321851@nixpkgs.nixlore.dev>
 References: <321851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321851/commits/ea1cf5da523b1febfa5078a2c5db09fd056ffe92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321851/commits/3b2969b1a569e1f95ad0e51b8fdb05f76efdf1cc
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+controllerSupport and textToSpeechSupport have no effect outside of
+linux and have no reason to be set; both of these work out of the box on
+darwin without any intervention from us
 ---
- pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pr/prismlauncher-unwrapped/package.nix |  2 +-
+ pkgs/by-name/pr/prismlauncher/package.nix           | 10 +++++++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-index bc8b9b236d3c..c51d285068bf 100644
+index c51d285068bf..2e8b7efef878 100644
 --- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
 +++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-@@ -11,6 +11,7 @@
-   jdk17,
-   kdePackages,
-   ninja,
-+  nix-update-script,
-   stripJavaArchivesHook,
-   tomlplusplus,
-   zlib,
-@@ -89,6 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -31,7 +31,7 @@ in
  
-   dontWrapQtApps = true;
+ assert lib.assertMsg (
+   gamemodeSupport -> stdenv.isLinux
+-) "gamemodeSupport is only available on Linux!";
++) "gamemodeSupport is only available on Linux.";
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prismlauncher-unwrapped";
+diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
+index c7e299b2a8e1..c6ff6894389d 100644
+--- a/pkgs/by-name/pr/prismlauncher/package.nix
++++ b/pkgs/by-name/pr/prismlauncher/package.nix
+@@ -45,9 +45,17 @@
+   withWaylandGLFW ? false,
+ }:
+ 
++assert lib.assertMsg (
++  controllerSupport -> stdenv.isLinux
++) "controllerSupport only has an effect on Linux.";
 +
-   meta = {
-     description = "Free, open source launcher for Minecraft";
-     longDescription = ''
++assert lib.assertMsg (
++  textToSpeechSupport -> stdenv.isLinux
++) "textToSpeechSupport only has an effect on Linux.";
++
+ assert lib.assertMsg (
+   withWaylandGLFW -> stdenv.isLinux
+-) "withWaylandGLFW is only available on Linux!";
++) "withWaylandGLFW is only available on Linux.";
+ 
+ let
+   prismlauncher' = prismlauncher-unwrapped.override { inherit msaClientID gamemodeSupport; };

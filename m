@@ -1,25 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixOS KDE plasma emojis missing in notifications
-Date: Sat, 22 Jun 2024 20:57:27 +0000
-Message-ID: <321826.c2184187928@nixpkgs.nixlore.dev>
-In-Reply-To: <321826@nixpkgs.nixlore.dev>
-References: <321826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: add webrtc support on wayland
+Date: Sat, 22 Jun 2024 21:01:41 +0000
+Message-ID: <321710.c2184188944@nixpkgs.nixlore.dev>
+In-Reply-To: <321710@nixpkgs.nixlore.dev>
+References: <321710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321826#issuecomment-2184187928
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321710#issuecomment-2184188944
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you try display 👋 or 👋🏽?
-
-It's also working.
-
-![image](https://github.com/NixOS/nixpkgs/assets/14816024/5fb37ea1-17c0-47ec-abb4-e8425040defc)
-
-> according to [here](https://superuser.com/a/1800211) its a [Qt bug](https://bugreports.qt.io/browse/QTBUG-80434)
-
-That explains why it's monochrome instead of colorful ones. But it seems your issue is that they do not render at all, which seems to be a font selection issue.
-
-Could you try also explicitly specifying a default emoji font by `fontconfig.defaultFonts.emoji = [ "Noto Color Emoji" ];` ?
+I've been streaming things with Vesktop on Plasma 6 Wayland and it's always worked fine. Can you share more info on what you mean by WebRTC & screensharing not working?

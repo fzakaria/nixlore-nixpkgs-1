@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyfugue: darwin support
-Date: Sat, 22 Jun 2024 11:15:21 +0000
-Message-ID: <321724.c2183983766@nixpkgs.nixlore.dev>
-In-Reply-To: <321724@nixpkgs.nixlore.dev>
-References: <321724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud: darwin support
+Date: Sat, 22 Jun 2024 11:15:22 +0000
+Message-ID: <321727.c2183983769@nixpkgs.nixlore.dev>
+In-Reply-To: <321727@nixpkgs.nixlore.dev>
+References: <321727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321724#issuecomment-2183983766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321727#issuecomment-2183983769
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

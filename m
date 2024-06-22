@@ -1,26 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 13.0.16 -> 13.5
-Date: Sat, 22 Jun 2024 20:24:08 +0000
-Message-ID: <321087.r2133926796@nixpkgs.nixlore.dev>
-In-Reply-To: <321087@nixpkgs.nixlore.dev>
-References: <321087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_20: 20.14.0 -> 20.15.0
+Date: Sat, 22 Jun 2024 21:07:20 +0000
+Message-ID: <321292.rc1649794047@nixpkgs.nixlore.dev>
+In-Reply-To: <321292.patch.c1a9808e31ab@nixpkgs.nixlore.dev>
+References: <321292@nixpkgs.nixlore.dev> <321292.patch.c1a9808e31ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321087#pullrequestreview-2133926796
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321292#discussion_r1649794047
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+> @@ -8,8 +8,8 @@ let
+>  in
+>  buildNodejs {
+>    inherit enableNpm;
+> -  version = "20.14.0";
+> -  sha256 = "sha256-CGVQKPDYQ26IFj+RhgRNY10/Nqhe5Sjza9BbbF5Gwbs=";
+> +  version = "20.15.0";
+> +  hash = "sha256-D0p6BRw12V65BejLKqQ8XUArExIDkI/mM+s8+gUO+Qc=";
 
-Result of `nixpkgs-review pr 321087 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- mullvad-browser
-- tor-browser
-
-Tested normal browsing, video and audio playback worked in both browsers.
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+```suggestion
+  sha256 = "sha256-D0p6BRw12V65BejLKqQ8XUArExIDkI/mM+s8+gUO+Qc=";
+```

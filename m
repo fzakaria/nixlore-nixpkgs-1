@@ -1,15 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libslirp: 4.7.0 -> 4.8.0
-Date: Fri, 21 Jun 2024 16:42:13 +0000
-Message-ID: <310591.c2183088538@nixpkgs.nixlore.dev>
-In-Reply-To: <310591@nixpkgs.nixlore.dev>
-References: <310591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipa: Lower default sssd debug_level
+Date: Sat, 22 Jun 2024 07:37:59 +0000
+Message-ID: <310662.r2133652614@nixpkgs.nixlore.dev>
+In-Reply-To: <310662@nixpkgs.nixlore.dev>
+References: <310662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310591#issuecomment-2183088538
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310662#pullrequestreview-2133652614
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

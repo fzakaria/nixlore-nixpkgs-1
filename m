@@ -1,15 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Sat, 22 Jun 2024 02:25:17 +0000
-Message-ID: <316975.c2183704926@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glrnvim: init at 1.4.0
+Date: Sat, 22 Jun 2024 14:31:40 +0000
+Message-ID: <317006.c2184054700@nixpkgs.nixlore.dev>
+In-Reply-To: <317006@nixpkgs.nixlore.dev>
+References: <317006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2183704926
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#issuecomment-2184054700
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that works. Thanks!
+@SuperSandro2000 can you merge this if the modifications are correct?

@@ -1,18 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mikescher" <Mikescher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nautilus-image-converter
-Date: Tue, 18 Jun 2024 07:20:26 +0000
-Message-ID: <312638.c2175366126@nixpkgs.nixlore.dev>
-In-Reply-To: <312638@nixpkgs.nixlore.dev>
-References: <312638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-sync-client: init at 1.7.0
+Date: Sat, 22 Jun 2024 17:44:41 +0000
+Message-ID: <312588.c2184125995@nixpkgs.nixlore.dev>
+In-Reply-To: <312588@nixpkgs.nixlore.dev>
+References: <312588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312638#issuecomment-2175366126
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312588#issuecomment-2184125995
+X-GitHub-Login: Mikescher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also suitable for nix-init, there are two FHS paths we would need to patch:
+> Ideally logging in would be possible with the version we are offering to all users.
 
-- https://gitlab.gnome.org/coreyberla/nautilus-image-converter/-/blob/e643b6328fb14605db0c298b937d6bf583fbaa55/src/nautilus-image-rotator.c#L275
-- https://gitlab.gnome.org/coreyberla/nautilus-image-converter/-/blob/e643b6328fb14605db0c298b937d6bf583fbaa55/meson.build#L278
+fyi: I fixed the login flow in the latest version ([v1.7](https://github.com/Mikescher/firefox-sync-client/releases/tag/v1.7.0))

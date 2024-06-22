@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardugotools: 0.5.1 -> 0.5.2
-Date: Sat, 22 Jun 2024 14:11:32 +0000
-Message-ID: <321627.merged.1719065492@nixpkgs.nixlore.dev>
-In-Reply-To: <321627@nixpkgs.nixlore.dev>
-References: <321627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libimobiledevice: pull `gcc-14` fix pending upstream inclusion
+Date: Sat, 22 Jun 2024 14:12:09 +0000
+Message-ID: <321723.r2133819385@nixpkgs.nixlore.dev>
+In-Reply-To: <321723@nixpkgs.nixlore.dev>
+References: <321723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321627
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321723#pullrequestreview-2133819385
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d264360ea0e9e94296917613f1e057bef684532.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

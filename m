@@ -1,51 +1,71 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "Vladimir Pouzanov" <farcaller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cq: init at 2024.06.24-12.10
-Date: Sat, 22 Jun 2024 19:18:29 +0000
-Message-ID: <321821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cq: init at 2024.06.24-12.10
+Date: Sat, 22 Jun 2024 19:18:30 +0000
+Message-ID: <321821.patch.a677b148fb7e@nixpkgs.nixlore.dev>
+In-Reply-To: <321821@nixpkgs.nixlore.dev>
+References: <321821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321821/commits/a677b148fb7e64982b5a34faa5c0110b4bdd0eec
 X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add cq:
-
-> Clojure Query: A Command-line Data Processor for JSON, YAML, EDN, XML and more.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cq/cq/package.nix | 46 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/cq/cq/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321821
-base-commit: fc37099c05138ee0481554497afde3305ccd6708
+diff --git a/pkgs/by-name/cq/cq/package.nix b/pkgs/by-name/cq/cq/package.nix
+new file mode 100644
+index 000000000000..82fc31a7bbdd
+--- /dev/null
++++ b/pkgs/by-name/cq/cq/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, fetchFromGitHub
++, fetchurl
++, buildGraalvmNativeImage
++, graalvmCEPackages
++}:
++
++buildGraalvmNativeImage rec {
++  pname = "cq";
++  version = "2024.06.24-12.10";
++
++  # we need both src (the prebuild jar)
++  src = fetchurl {
++    url = "https://github.com/markus-wa/cq/releases/download/${version}/cq.jar";
++    hash = "sha256-iULV+j/AuGVYPYhbOTQTKd3n+VZhWQYBRE6cRiaa1/M=";
++  };
++
++  # and build-src (for the native-image build process)
++  build-src = fetchFromGitHub {
++    owner = "markus-wa";
++    repo = "cq";
++    rev = version;
++    hash = "sha256-yjAC2obipdmh+JlHzVUTMtTXN2VKe4WKkyJyu2Q93c8=";
++  };
++
++  graalvmDrv = graalvmCEPackages.graalvm-ce;
++
++  executable = "cq";
++
++  # copied verbatim from the upstream build script https://github.com/markus-wa/cq/blob/main/package/build-native.sh#L5
++  extraNativeImageBuildArgs = [
++    "--report-unsupported-elements-at-runtime"
++    "--initialize-at-build-time"
++    "--no-server"
++    "-H:ReflectionConfigurationFiles=${build-src}/package/reflection-config.json"
++  ];
++
++  meta = with lib; {
++    description = "Clojure Query: A Command-line Data Processor for JSON, YAML, EDN, XML and more";
++    homepage = "https://github.com/markus-wa/cq";
++    changelog = "https://github.com/markus-wa/cq/releases/releases/tag/${version}";
++    license = licenses.epl20;
++    maintainers = with maintainers; [ farcaller ];
++    platforms = platforms.unix;
++  };
++}

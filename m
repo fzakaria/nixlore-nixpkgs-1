@@ -1,83 +1,61 @@
-From: "Yeshey" <Yeshey@users.noreply.github.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixOS KDE plasma emojis missing in notifications
-Date: Sat, 22 Jun 2024 20:06:02 +0000
-Message-ID: <321826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlformat_0_19_0 - 0_22_4: Require ocamlPackages_4_14
+Date: Sat, 22 Jun 2024 20:12:11 +0000
+Message-ID: <321827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321826
-X-GitHub-Login: Yeshey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321827
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-![Screenshot_20240622_204926](https://github.com/NixOS/nixpkgs/assets/41551785/2bc592ac-28ed-4a7f-8480-93241c65cd5f)
-It's not all emojis that are missing, it's the equivalent of [this issue](https://superuser.com/questions/1800068/notification-box-in-kde-plasma-does-not-display-all-emoji-as-coloured) in stack exchange.
+OCamlformat versions below 0.23.0 do not build with the default 'ocamlPackages'.
 
-### Steps To Reproduce
-Install plasma 6, in my case:
-```nix
-    services = {
-      xserver.enable = lib.mkOverride 1010 true; # Enable the X11 windowing system.
-      displayManager = {
-        autoLogin.enable = lib.mkOverride 1010 true;
-        autoLogin.user = lib.mkOverride 1010 "${config.mySystem.user}"; # TODO
-        sddm = {
-	        wayland.enable = true;
-          enable = lib.mkOverride 1010 true;
-        };
-        defaultSession = lib.mkOverride 1010 "plasma"; # "none+bspwm" or "plasma"
-      };
-      desktopManager.plasma6 = {
-        enable = lib.mkOverride 1010 true;
-        enableQt5Integration = true;
-        # supportDDC = true; # doesnt work with nvidia # to support changing brightness for external monitors (https://discourse.nixos.org/t/how-to-enable-ddc-brightness-control-i2c-permissions/20800)
-      };
-      # windowManager.bspwm.enable = true; # but doesn't work
-    };
-    environment.systemPackages = with pkgs; [
-      # FOR PLASMA DESKTOP
-      sddm-kcm # for sddm configuration in settings
-    ];
-```
-If needed, [here](https://github.com/Yeshey/nixOS-Config) is my config.
+This can be tested like this:
 
-### Expected behavior
-![Screenshot_20240622_204426](https://github.com/NixOS/nixpkgs/assets/41551785/8ab1c6bc-2f13-4bae-af86-a5ae2ed84149)
+    set -e
+    nix-build . -A ocamlformat_0_25_1
+    nix-build . -A ocamlformat_0_24_1
+    nix-build . -A ocamlformat_0_23_0
+    nix-build . -A ocamlformat_0_22_4
+    nix-build . -A ocamlformat_0_21_0
+    nix-build . -A ocamlformat_0_20_1
+    nix-build . -A ocamlformat_0_20_0
+    nix-build . -A ocamlformat_0_19_0
 
-### Workaround
-Following [this](https://groups.google.com/g/linux.debian.bugs.dist/c/YLgE4_-sCbQ?pli=1) thread, as a workaround we can use the file Kubuntu uses, putting the file `56-kubuntu-noto.conf` attached below in `~/.config/fontconfig/conf.d/`.
-FILE ATTACHED: [56-kubuntu-noto.txt](https://github.com/user-attachments/files/15938152/56-kubuntu-noto.txt), change the name to ``56-kubuntu-noto.conf``.
+## Description of changes
 
-Or use this home manager configuration:
-```nix
-home.file.".config/fontconfig/conf.d/56-kubuntu-noto.conf".source = ./56-kubuntu-noto.conf; # point to the file
-```
-### Additional context
-I don't know if nixOS is interested in delivering a custom desktop environment experience or just the default experience, if not, maybe a option could be provided? In either case having this issue might help someone that has a similar problem.
+## Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@K900 @oxalica @SuperSandro2000
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240606.9b5328b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-23.11, nixpkgs"`
- - channels(yeshey): `""`
- - nixpkgs: `/etc/nix/path/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321826
+GitHub: https://github.com/NixOS/nixpkgs/pull/321827
+base-commit: 6f92eb191972631d065864c96726394701e947f2

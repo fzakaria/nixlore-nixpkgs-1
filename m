@@ -1,69 +1,22 @@
-From: "jl1990" <jl1990@users.noreply.github.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nvidia-podman: contaminates PATH with a fake "docker" executable; breaks docker-compose
-Date: Sat, 22 Jun 2024 08:51:57 +0000
-Message-ID: <293857.c2183950286@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 13:06:10 +0000
+Message-ID: <293857.c2184026368@nixpkgs.nixlore.dev>
 In-Reply-To: <293857@nixpkgs.nixlore.dev>
 References: <293857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293857#issuecomment-2183950286
-X-GitHub-Login: jl1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293857#issuecomment-2184026368
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > When I try to run an nvidia docker with the following command:
-> 
-> Please note that it's `--device=nvidia.com/gpu=all` with CDI (or `0`, `1`...), not `--gpus`; this was the case with the old runtime wrappers. You should also remove the `--default-runtime` from `extraOptions`. With CDI runtime wrappers are no longer necessary for exposing GPU's or hardware on the containers -- that is what effectively allows us to clean up these wrappers at some point when we can get rid of Docker 24. --
-> 
-> Also, I recommend you to set `hardware.nvidia-container-toolkit.mount-nvidia-executables = true;` at least while you are figuring out if it works. With this, you can try `docker run --rm --device=nvidia.com/gpu=all ubuntu:latest nvidia-smi`.
-> 
-> Try to use the binary from Docker directly, not the wrapper that podman installs.
-> 
-> In any case, we should not install a `docker` binary that gets in the way of the user. I'll have a look at a fix that we can have while we figure out the Docker 24 -> Docker 25 and runtime wrapper removals.
-
-Unfortunately no luck yet:
-
-Config:
-
+@jl1990 I'm facing quite similar issue with quite similar config. What's your output of this?
 ```
-  hardware.nvidia-container-toolkit.enable = true;
-  hardware.nvidia-container-toolkit.mount-nvidia-executables = true;
-  virtualisation = {
-    docker = {
-      enable = true;
-      package = pkgs.docker_25;
-      enableOnBoot = true;
-      rootless = {
-        enable = true;
-        setSocketVariable = true;
-      };
-    };
-  };
+$ journalctl -b | grep nvidia
+Jun 22 14:47:56 barley nvidia-cdi-generator[958]: time="2024-06-22T14:47:56+02:00" level=info msg="Auto-detected mode as \"nvml\""
+Jun 22 14:47:56 barley nvidia-cdi-generator[958]: time="2024-06-22T14:47:56+02:00" level=error msg="failed to generate CDI spec: failed to create device CDI specs: failed to initialize NVML: ERROR_LIBRARY_NOT_FOUND"
+Jun 22 14:48:54 barley nvidia-powerd[5421]: nvidia-powerd version:1.0(build 1)
+Jun 22 14:48:54 barley nvidia-powerd[5421]: Error open pid file 13
 ```
-
-With nvidia-container-toolkit:
-
-```
-➜  mysystem git:(main) ✗ docker run --device=nvidia.com/gpu=all --rm ubuntu:latest nvidia-smi
-No help topic for 'run'
-```
-
-```
-mysystem git:(main) ✗ /nix/store/5r352v296svf9phfad6ga6qxn7m5kbmg-docker-25.0.5/bin/docker run --device=nvidia.com/gpu=all --rm ubuntu:latest nvidia-smi
-docker: Error response from daemon: could not select device driver "cdi" with capabilities: [].
-```
-
-Without nvidia-container-toolkit:
-
-```
-➜  mysystem git:(main) ✗ docker run --device=nvidia.com/gpu=all --rm ubuntu:latest nvidia-smi
-docker: Error response from daemon: could not select device driver "cdi" with capabilities: [].
-```
-
-```
-➜  mysystem git:(main) ✗ /nix/store/5r352v296svf9phfad6ga6qxn7m5kbmg-docker-25.0.5/bin/docker run --device=nvidia.com/gpu=all --rm ubuntu:latest nvidia-smi
-docker: Error response from daemon: could not select device driver "cdi" with capabilities: [].
-```
-
-Not sure what can be the issue...

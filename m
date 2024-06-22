@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vndr: migrate to buildGoModule
-Date: Sat, 22 Jun 2024 12:45:13 +0000
-Message-ID: <318798.merged.1719060313@nixpkgs.nixlore.dev>
-In-Reply-To: <318798@nixpkgs.nixlore.dev>
-References: <318798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add extraConfigPre option to prepend settings in PulseAudio module
+Date: Sat, 22 Jun 2024 13:24:00 +0000
+Message-ID: <318771.c2184031047@nixpkgs.nixlore.dev>
+In-Reply-To: <318771@nixpkgs.nixlore.dev>
+References: <318771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318798
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318771#issuecomment-2184031047
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbee4ed9f375691b6b3d75de98a8e287245a7534.
+cc @Yarny0 @Luflosi @wegank @lucasew @pennae

@@ -1,15 +1,21 @@
-From: "Nemo157" <Nemo157@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
-Date: Sat, 22 Jun 2024 22:42:21 +0000
-Message-ID: <321121.c2184221797@nixpkgs.nixlore.dev>
-In-Reply-To: <321121@nixpkgs.nixlore.dev>
-References: <321121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.16.4 -> 2.17.0
+Date: Sat, 22 Jun 2024 22:57:52 +0000
+Message-ID: <321549.c2184229550@nixpkgs.nixlore.dev>
+In-Reply-To: <321549@nixpkgs.nixlore.dev>
+References: <321549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2184221797
-X-GitHub-Login: Nemo157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321549#issuecomment-2184229550
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime it would be useful to expose config for the `static-source` in the module so we can manually set it and keep using services dependent on geoclue.
+Result of `nixpkgs-review pr 321549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- awscli2
+- awscli2.dist
+- liquidsoap

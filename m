@@ -1,17 +1,52 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpnote: 1.24.2 -> 1.24.4
-Date: Sat, 22 Jun 2024 14:07:51 +0000
-Message-ID: <321647.r2133818774@nixpkgs.nixlore.dev>
-In-Reply-To: <321647@nixpkgs.nixlore.dev>
-References: <321647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Backport cargo-* tools updates
+Date: Sat, 22 Jun 2024 14:08:08 +0000
+Message-ID: <321762.c2184048147@nixpkgs.nixlore.dev>
+In-Reply-To: <321762@nixpkgs.nixlore.dev>
+References: <321762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321647#pullrequestreview-2133818774
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321762#issuecomment-2184048147
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 321762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+  1 package failed to build:
+
+- insulator2
+
+  30 packages built:
+
+- cargo-about
+- cargo-binstall
+- cargo-bolero
+- cargo-chef
+- cargo-component
+- cargo-deb
+- cargo-deny
+- cargo-dist
+- cargo-generate
+- cargo-llvm-cov
+- cargo-nextest
+- cargo-public-api
+- cargo-semver-checks
+- cargo-show-asm
+- cargo-shuttle
+- cargo-tauri
+- cargo-temp
+- castor
+- cinny-desktop
+- egglog
+- eureka-ideas
+- kiwitalk
+- modrinth-app
+- modrinth-app-unwrapped
+- pot
+- python-launcher
+- surrealist
+- the-way
+- tracexec
+- treedome

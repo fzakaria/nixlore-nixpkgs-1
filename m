@@ -1,66 +1,64 @@
-From: "leon-erd" <leon-erd@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spotify cannot add source for local files
-Date: Sat, 22 Jun 2024 23:52:37 +0000
-Message-ID: <321857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] convmv: add Darwin support, reformat & migrate to pkgs/by-name
+Date: Sat, 22 Jun 2024 23:58:26 +0000
+Message-ID: <321858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321857
-X-GitHub-Login: leon-erd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When adding a local directory to spotify client, it always fails due to missing gsettings schema(s) and spotify crashes.
-This issue is the same as the one from 2021 https://github.com/NixOS/nixpkgs/issues/120070.
-Works as expected on arch based distros indicating that this an issue with nixpkgs
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run spotify
-2. open Settings
-3. turn on Show Local Files
-4. click ADD A SOURCE button
+Add support for Darwin to convmv. This required disabling the tests as [APFS requires filenames to be valid UTF-8][1]. This will also affect Linux if a filesystem that enforces valid UTF-8 is used (such as ZFS with `utf8only=on`).
 
-### Expected behavior
-Open a file chooser to select which directory to be added.
+While we're here, make some changes to clean up the derivation:
 
-### Additional context
-```
-/home/leon/.nix-profile/bin/spotify: /nix/store/pqlfvq6nm4vq3cpd0f3wdl43wdvj958f-curl-8.8.0/lib/libcurl-gnutls.so.4: no version information available (required by /home/leon/.nix-profile/bin/spotify)
-/nix/store/902fsnn62xgj3ljh092i9f9zb7k3j5jv-spicetify-Dribbblish/share/spotify/.spotify-wrapped: /nix/store/pqlfvq6nm4vq3cpd0f3wdl43wdvj958f-curl-8.8.0/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/902fsnn62xgj3ljh092i9f9zb7k3j5jv-spicetify-Dribbblish/share/spotify/.spotify-wrapped)
-/nix/store/902fsnn62xgj3ljh092i9f9zb7k3j5jv-spicetify-Dribbblish/share/spotify/.spotify-wrapped: /nix/store/pqlfvq6nm4vq3cpd0f3wdl43wdvj958f-curl-8.8.0/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/902fsnn62xgj3ljh092i9f9zb7k3j5jv-spicetify-Dribbblish/share/spotify/.spotify-wrapped)
+- Replace use of `rec` with `finalAttrs` pattern
+- Replace `fetchurl` with `fetchzip`
+- Added separate `man` output
+- Replace `preBuild` hook with explicit `makeFlags` initialization
+- Replace explicit `patchPhase` override with `prePatch` hook
+- Enable `strictDeps`
+- Disable redundant `patchShebangs` call (already done in `prePatch` hook)
+- Address lints from `nixpkgs-hammer`
+- Reformat with `nixfmt-rfc-style`
+- Migrate to pkgs/by-name
 
-(spotify:132796): Gtk-WARNING **: 01:33:24.189: Could not load a pixbuf from icon theme.
-This may indicate that pixbuf loaders or the mime database could not be found.
+[1]: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html
 
-(spotify:132796): GLib-GIO-CRITICAL **: 01:33:24.223: g_settings_schema_source_lookup: assertion 'source != NULL' failed
-/proc/self/exe: /nix/store/pqlfvq6nm4vq3cpd0f3wdl43wdvj958f-curl-8.8.0/lib/libcurl-gnutls.so.4: no version information available (required by /proc/self/exe)
+## Things done
 
-(spotify:132796): GLib-GIO-ERROR **: 01:33:54.117: No GSettings schemas are installed on the system
-[1]    132796 trace trap (core dumped)  spotify
-```
-### Notify maintainers
-@eelco @ftrvxmtrx @sheenobu @mudri @timokau @Ma27 @jtojnar @freyacodes @BlankParticle @Gerg-L @mjoerg @Artturin
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.5, NixOS, 24.11 (Vicuna), 24.11.20240618.c00d587`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/pfqbxdicyksnqda6h5xv285sx7vamwzd-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321857
+GitHub: https://github.com/NixOS/nixpkgs/pull/321858
+base-commit: 37835a7b15876ea8a848772436668d25b31d620c

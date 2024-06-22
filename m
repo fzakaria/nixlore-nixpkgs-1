@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lisp-modules: update imported packages to October 2023 Quicklisp release
-Date: Sat, 22 Jun 2024 10:18:04 +0000
-Message-ID: <321363.c2183970771@nixpkgs.nixlore.dev>
-In-Reply-To: <321363@nixpkgs.nixlore.dev>
-References: <321363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: darwin support, add maintainer
+Date: Sat, 22 Jun 2024 10:27:37 +0000
+Message-ID: <321539.c2183972966@nixpkgs.nixlore.dev>
+In-Reply-To: <321539@nixpkgs.nixlore.dev>
+References: <321539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321363#issuecomment-2183970771
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321539#issuecomment-2183972966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sbcl.pkgs.dissect
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1768

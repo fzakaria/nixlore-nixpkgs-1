@@ -1,17 +1,16 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add python undetected chromedriver
-Date: Sat, 22 Jun 2024 17:00:29 +0000
-Message-ID: <316536.c2184109105@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 18:00:04 +0000
+Message-ID: <316536.c2184132215@nixpkgs.nixlore.dev>
 In-Reply-To: <316536@nixpkgs.nixlore.dev>
 References: <316536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2184109105
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2184132215
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @ToasterUwU, hmmm that is odd, when I tested this before submitting PR all was working fine. I have seen that 127 error before when the chromedriver and chrome/chromium instance have a version mismatch, so possibly related to that ?? I will do some testing and see if I can fix it.
-
-Thanks for all the very in depth reviews, appreciate your time and effort !!
+@liam-murphy14 I just double checked. I suspected the same at first, but now i made sure.
+Both the chromedriver coming with this package and the chromium install i have are on version 126, so even tho it seems like a version mismatch, it is not.

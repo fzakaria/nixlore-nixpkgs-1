@@ -1,51 +1,103 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aiomealie: init at 0.4.0
-Date: Sat, 22 Jun 2024 12:58:10 +0000
-Message-ID: <321758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aiomealie: init at 0.4.0
+Date: Sat, 22 Jun 2024 12:58:11 +0000
+Message-ID: <321758.patch.45990956dae4@nixpkgs.nixlore.dev>
+In-Reply-To: <321758@nixpkgs.nixlore.dev>
+References: <321758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321758/commits/45990956dae45e752b28888386bb00b89ae4cd09
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Module to interact with Mealie
 
 https://github.com/joostlek/python-mealie
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aiomealie/default.nix      | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiomealie/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321758
-base-commit: 8c86a4678076e22d8e83186545a604d74f221dd1
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+new file mode 100644
+index 000000000000..046ed8c04ec5
+--- /dev/null
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  mashumaro,
++  orjson,
++  poetry-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  syrupy,
++  yarl,
++}:
++
++buildPythonPackage rec {
++  pname = "aiomealie";
++  version = "0.4.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "joostlek";
++    repo = "python-mealie";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-I1CA/YD2pNvBijSQgF/R8v5DfR/xyh0t/HGGiVE5UbY=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "--cov" ""
++  '';
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiohttp
++    mashumaro
++    orjson
++    yarl
++  ];
++
++  nativeCheckInputs = [
++    aioresponses
++    pytest-asyncio
++    pytestCheckHook
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "aiomealie" ];
++
++  meta = with lib; {
++    description = "Module to interact with Mealie";
++    homepage = "https://github.com/joostlek/python-mealie";
++    changelog = "https://github.com/joostlek/python-mealie/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 076e5131f1b8..8cbaf6842b0e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -313,6 +313,8 @@ self: super: with self; {
+ 
+   aiomcache = callPackage ../development/python-modules/aiomcache { };
+ 
++  aiomealie = callPackage ../development/python-modules/aiomealie { };
++
+   aiomisc = callPackage ../development/python-modules/aiomisc { };
+ 
+   aiomisc-pytest = callPackage ../development/python-modules/aiomisc-pytest { };

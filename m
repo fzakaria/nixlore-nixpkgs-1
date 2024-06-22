@@ -1,15 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
-Date: Sat, 22 Jun 2024 20:15:27 +0000
-Message-ID: <320347.c2184176775@nixpkgs.nixlore.dev>
-In-Reply-To: <320347@nixpkgs.nixlore.dev>
-References: <320347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papers: 45.0-unstable-2024-03-27 -> 46.2
+Date: Sat, 22 Jun 2024 20:15:54 +0000
+Message-ID: <320100.rc1649784608@nixpkgs.nixlore.dev>
+In-Reply-To: <320100.rc1649778317@nixpkgs.nixlore.dev>
+References: <320100@nixpkgs.nixlore.dev> <320100.rc1649778317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347#issuecomment-2184176775
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320100#discussion_r1649784608
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have removed the blockers please cherry-pick #321575.
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+> @@ -99,14 +97,17 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    mesonFlags = [
+> -    "-Dnautilus=false"
+
+Fixed

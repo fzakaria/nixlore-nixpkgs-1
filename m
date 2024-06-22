@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tparse: 0.13.3 -> 0.14.0
-Date: Sat, 22 Jun 2024 03:13:32 +0000
-Message-ID: <321652.patch.49674e5b272d@nixpkgs.nixlore.dev>
-In-Reply-To: <321652@nixpkgs.nixlore.dev>
-References: <321652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickemu: 4.9.4 -> 4.9.4-unstable-2024-05-28
+Date: Sat, 22 Jun 2024 03:21:00 +0000
+Message-ID: <321653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321652/commits/49674e5b272dccb6ae5bbcb5a914b5d17553ccab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321653
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tparse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/tp/tparse/package.nix b/pkgs/by-name/tp/tparse/package.nix
-index 981f536a16c6..cdef5f385800 100644
---- a/pkgs/by-name/tp/tparse/package.nix
-+++ b/pkgs/by-name/tp/tparse/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "tparse";
--  version = "0.13.3";
-+  version = "0.14.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,7 +14,7 @@ buildGoModule {
-     owner = "mfridman";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MTaxEWRNAXem/DIirrd53YEHA/A5S4wNX4osuMV3gtc=";
-+    hash = "sha256-siw9GihPo6f+OWKvSx0kqC919BuL/YoUI2dUBwTF19U=";
-   };
- 
-   vendorHash = "sha256-j+1B2zWONjFEGoyesX0EW964kD33Jy3O1aB1WEwlESA=";
+As per a bug described here (https://github.com/quickemu-project/quickemu/issues/1287), I've bumped quickemu temporarily to a revision.
+
+I've also removed the patch added by @eclairevoyant as its part of the changes in the current revision.
+
+I pushed revision rather than writing a patch because I could not easily determine if the fixes occurred in a single commit or multiple (almost 200 commits since 4.9.4). If patches are preferred to a revision change I can re-check and appropriately rebase.
+
+No regressions or other issues noted, testing with the following VM configurations
+
+- `quickget windows 11`
+- `quickget android 9.0 x86_64`
+- `quickget macos sonoma`
+
+Closes https://github.com/NixOS/nixpkgs/issues/321384
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321653
+base-commit: 4f279552c62c1c54ed48a089fb5e310bb519810c

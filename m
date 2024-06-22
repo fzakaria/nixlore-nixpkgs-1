@@ -1,19 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsview: 1.3.1 -> 1.3.2
-Date: Sat, 22 Jun 2024 09:34:20 +0000
-Message-ID: <319641.c2183960408@nixpkgs.nixlore.dev>
-In-Reply-To: <319641@nixpkgs.nixlore.dev>
-References: <319641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpftrace: fix regressions with 0.20.4
+Date: Sat, 22 Jun 2024 10:28:54 +0000
+Message-ID: <319836.r2133693461@nixpkgs.nixlore.dev>
+In-Reply-To: <319836@nixpkgs.nixlore.dev>
+References: <319836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319641#issuecomment-2183960408
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319836#pullrequestreview-2133693461
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 319641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+I can confirm that this PR fixes the kernel headers issue. Maybe clean up the patch filenames a bit. Nice work.
 
-- dsview
+Reviewed-by: rvl <rvl@users.noreply.github.com>

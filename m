@@ -1,61 +1,68 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickemu: 4.9.4 -> 4.9.4-unstable-2024-05-28
-Date: Sat, 22 Jun 2024 03:21:00 +0000
-Message-ID: <321653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickemu: 4.9.4 -> 4.9.4-unstable-2024-05-28
+Date: Sat, 22 Jun 2024 03:21:01 +0000
+Message-ID: <321653.patch.27749da4f773@nixpkgs.nixlore.dev>
+In-Reply-To: <321653@nixpkgs.nixlore.dev>
+References: <321653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321653/commits/27749da4f773605758eedd11c0bcb471fa601470
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As per a bug described here (https://github.com/quickemu-project/quickemu/issues/1287), I've bumped quickemu temporarily to a revision.
-
-I've also removed the patch added by @eclairevoyant as its part of the changes in the current revision.
-
-I pushed revision rather than writing a patch because I could not easily determine if the fixes occurred in a single commit or multiple (almost 200 commits since 4.9.4). If patches are preferred to a revision change I can re-check and appropriately rebase.
-
-No regressions or other issues noted, testing with the following VM configurations
-
-- `quickget windows 11`
-- `quickget android 9.0 x86_64`
-- `quickget macos sonoma`
-
-Closes https://github.com/NixOS/nixpkgs/issues/321384
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qu/quickemu/package.nix | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321653
-base-commit: 4f279552c62c1c54ed48a089fb5e310bb519810c
+diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
+index b650ef91f88e..5349581aab11 100644
+--- a/pkgs/by-name/qu/quickemu/package.nix
++++ b/pkgs/by-name/qu/quickemu/package.nix
+@@ -56,13 +56,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quickemu";
+-  version = "4.9.4";
++  version = "4.9.4-unstable-2024-05-28";
+ 
+   src = fetchFromGitHub {
+     owner = "quickemu-project";
+     repo = "quickemu";
+-    rev = finalAttrs.version;
+-    hash = "sha256-fjbXgze6klvbRgkJtPIUh9kEkP/As7dAj+cazpzelBY=";
++    rev = "d78255b097b599e8ab3713cb61c4085cc45f5a95"; # TODO: return to version on next release
++    hash = "sha256-fF306CdGqKM+779OLm0NNyqPBtm7TuU7UN/NanT12y8=";
+   };
+ 
+   postPatch = ''
+@@ -74,16 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
+       quickemu
+   '';
+ 
+-  patches = [
+-    # reduces windows vm ram requirements to 4G, to match microsoft recommendations
+-    # TODO: remove on next release
+-    (fetchpatch2 {
+-      name = "decrease-windows-ram-requirements.patch";
+-      url = "https://github.com/quickemu-project/quickemu/commit/f51697593a4650c5486661292e2febe1d16f8c71.patch";
+-      hash = "sha256-J5hIvQGtkufOcjk2FZN65iox/W2zkLlg+Veg9TF11Fs=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     makeWrapper
+     installShellFiles
+@@ -106,7 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = testers.testVersion { package = quickemu; };
++  passthru.tests = testers.testVersion {
++    version = "4.9.5"; # required for passing tests, TODO: remove when release bump
++    package = quickemu;
++  };
+ 
+   meta = {
+     description = "Quickly create and run optimised Windows, macOS and Linux virtual machines";

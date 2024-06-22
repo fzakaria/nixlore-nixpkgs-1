@@ -1,15 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: 3.4.36.6 -> 3.4.36.9
-Date: Sat, 22 Jun 2024 11:09:37 +0000
-Message-ID: <320334.c2183982586@nixpkgs.nixlore.dev>
-In-Reply-To: <320334@nixpkgs.nixlore.dev>
-References: <320334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: darwin support, add maintainer
+Date: Sat, 22 Jun 2024 11:15:19 +0000
+Message-ID: <320122.c2183983754@nixpkgs.nixlore.dev>
+In-Reply-To: <320122@nixpkgs.nixlore.dev>
+References: <320122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320334#issuecomment-2183982586
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320122#issuecomment-2183983754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4132

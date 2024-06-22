@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.sdras.night-owl: init 2.0.1
-Date: Fri, 21 Jun 2024 23:53:45 +0000
-Message-ID: <320649.r2133524448@nixpkgs.nixlore.dev>
-In-Reply-To: <320649@nixpkgs.nixlore.dev>
-References: <320649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testrail-api: 1.13.0 -> 1.13.1
+Date: Sat, 22 Jun 2024 00:03:42 +0000
+Message-ID: <320582.c2183594782@nixpkgs.nixlore.dev>
+In-Reply-To: <320582@nixpkgs.nixlore.dev>
+References: <320582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320649#pullrequestreview-2133524448
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320582#issuecomment-2183594782
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+@NickCao are you managing this PR?

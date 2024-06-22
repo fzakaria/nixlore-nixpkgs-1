@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runtime failure: reuse
-Date: Sat, 22 Jun 2024 21:07:52 +0000
-Message-ID: <321476.c2184190584@nixpkgs.nixlore.dev>
-In-Reply-To: <321476@nixpkgs.nixlore.dev>
-References: <321476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.49.2 -> 15.54.3
+Date: Sat, 22 Jun 2024 21:10:39 +0000
+Message-ID: <321463.merged.1719090639@nixpkgs.nixlore.dev>
+In-Reply-To: <321463@nixpkgs.nixlore.dev>
+References: <321463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321476#issuecomment-2184190584
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321463
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't repro via running `nix run github:NixOS/nixpkgs/nixpkgs-unstable#reuse` 🤷🏼‍♀️
+Merged into master as 9b5e43cb2f21a0f43b7181af17baad5fbf20497c.

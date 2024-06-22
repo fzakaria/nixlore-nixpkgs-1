@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rwese" <rwese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.2.0 -> 9.2.1
-Date: Sat, 22 Jun 2024 08:37:53 +0000
-Message-ID: <321700.c2183917933@nixpkgs.nixlore.dev>
-In-Reply-To: <321700@nixpkgs.nixlore.dev>
-References: <321700@nixpkgs.nixlore.dev>
+Subject: Re: metasploit: does not build on aarch64-darwin, x86_64-darwin
+Date: Sat, 22 Jun 2024 08:40:33 +0000
+Message-ID: <321687.c2183927863@nixpkgs.nixlore.dev>
+In-Reply-To: <321687@nixpkgs.nixlore.dev>
+References: <321687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321700#issuecomment-2183917933
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321687#issuecomment-2183927863
+X-GitHub-Login: rwese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- authentik
-- home-assistant-component-tests.twilio
-- python311Packages.twilio
-- python311Packages.twilio.dist
-- python312Packages.twilio
-- python312Packages.twilio.dist
+I will try to fix it, but am not yet to versed in the nix build process.

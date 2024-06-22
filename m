@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-excalidraw: add update script
-Date: Sat, 22 Jun 2024 15:19:13 +0000
-Message-ID: <320817.merged.1719069553@nixpkgs.nixlore.dev>
-In-Reply-To: <320817@nixpkgs.nixlore.dev>
-References: <320817@nixpkgs.nixlore.dev>
+Subject: Re: deja-dup unable to open webbrowser
+Date: Sat, 22 Jun 2024 16:05:57 +0000
+Message-ID: <321041.c2184084355@nixpkgs.nixlore.dev>
+In-Reply-To: <321041@nixpkgs.nixlore.dev>
+References: <321041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320817
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321041#issuecomment-2184084355
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac08a037c7018dbfc0f8a6ae6549500fc0a1723.
+What desktop environment do you use? Perhaps https://discourse.nixos.org/t/nautilus-not-working-properly-due-to-missing-path-in-dbus/38824

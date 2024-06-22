@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.1.15 -> 1.1.16
-Date: Sat, 22 Jun 2024 22:36:21 +0000
-Message-ID: <321763.merged.1719095781@nixpkgs.nixlore.dev>
-In-Reply-To: <321763@nixpkgs.nixlore.dev>
-References: <321763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jaxlib: fix bazel hash
+Date: Sat, 22 Jun 2024 22:38:20 +0000
+Message-ID: <321559.c2184220123@nixpkgs.nixlore.dev>
+In-Reply-To: <321559@nixpkgs.nixlore.dev>
+References: <321559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321763
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321559#issuecomment-2184220123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b37ed3f2a167515b33b4ea654c0137cdcb6f14e9.
+Should we merge this fix at least ?

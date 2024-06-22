@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: Documentation Updates
-Date: Fri, 21 Jun 2024 08:44:46 +0000
-Message-ID: <313252.closed.1718959486@nixpkgs.nixlore.dev>
-In-Reply-To: <313252@nixpkgs.nixlore.dev>
-References: <313252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.5.7 -> 0.5.8
+Date: Sat, 22 Jun 2024 08:29:10 +0000
+Message-ID: <313384.c2183915863@nixpkgs.nixlore.dev>
+In-Reply-To: <313384@nixpkgs.nixlore.dev>
+References: <313384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313252
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313384#issuecomment-2183915863
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #321703

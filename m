@@ -1,71 +1,51 @@
-From: "rwese" <rwese@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: metasploit: does not build on aarch64-darwin, x86_64-darwin
-Date: Sat, 22 Jun 2024 07:17:51 +0000
-Message-ID: <321687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.hdate: 0.10.9 -> 0.10.11
+Date: Sat, 22 Jun 2024 07:19:32 +0000
+Message-ID: <321688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321687
-X-GitHub-Login: rwese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321688
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/py-libhdate/py-libhdate/compare/refs/tags/v0.10.9...v0.10.11
 
-Steps to reproduce the behavior:
-1. on aarch64-darwin, build *metasploit* `nix --extra-experimental-features ca-derivations --option experimental-features 'nix-command flakes fetch-closure' build --impure --no-link 'github:NixOS/nixpkgs/a3ed7406349a9335cb4c2a71369b697cecd9d351#metasploit'`
+Changelog: https://github.com/py-libhdate/py-libhdate/releases/tag/v0.10.11
 
-### Build log
+## Description of changes
 
-Last Metasploit version bump build: https://github.com/NixOS/nixpkgs/pull/321442/checks?check_run_id=26541367218
-Buildlogs on ofborg
+## Things done
 
-- aarch64 https://logs.ofborg.org/?key=nixos/nixpkgs.321442&attempt_id=394daaf9-7a0e-453f-ac60-b6524930d6e0
-- x86 https://logs.ofborg.org/?key=nixos/nixpkgs.321442&attempt_id=4f665c11-ad51-46b1-9232-19e7afaf16c4
-
-Local build on aarch64
-```
-       last 10 log lines:
-       > /nix/store/79bxm06zjx3g4wvn876pvxblgjc91vl3-libxml2-2.12.5-dev/include/libxml2/libxml/xmlerror.h:898:29: note: passing argument to parameter 'handler' here
-       >                                  xmlStructuredErrorFunc handler);
-       >                                                         ^
-       > 2 errors generated.
-       > make: *** [Makefile:247: html4_document.o] Error 1
-       >
-       > make failed, exit code 2
-       >
-       > Gem files will remain installed in /nix/store/7h3lp3xbcddhcnlc2whb02hag0y3fiai-ruby3.1-nokogiri-1.14.5/lib/ruby/gems/3.1.0/gems/nokogiri-1.14.5 for inspection.
-       > Results logged to /nix/store/7h3lp3xbcddhcnlc2whb02hag0y3fiai-ruby3.1-nokogiri-1.14.5/lib/ruby/gems/3.1.0/extensions/arm64-darwin-22/3.1.0/nokogiri-1.14.5/gem_make.out
-```
-
-### Notify maintainers
-
-@fabaff  @makefu 
-
-### Metadata
-
-```console
- nix-shell -p nix-info --run "nix-info -m"
-these 2 paths will be fetched (0.01 MiB download, 0.11 MiB unpacked):
-  /nix/store/hiw03p9ijvqkj8qrh5ghh4fmjs6i1m90-DarwinTools-1
-  /nix/store/51812lyfvpzqg4fq95mmbsaqzkm6hqhq-nix-info
-copying path '/nix/store/hiw03p9ijvqkj8qrh5ghh4fmjs6i1m90-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/51812lyfvpzqg4fq95mmbsaqzkm6hqhq-nix-info' from 'https://cache.nixos.org'...
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.5.0, macOS 14.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321687
+GitHub: https://github.com/NixOS/nixpkgs/pull/321688
+base-commit: b2d0bc1ebc0448daa20ff0ea173be912b617fdf4

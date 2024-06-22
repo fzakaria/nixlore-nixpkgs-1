@@ -1,18 +1,21 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] convmv: add Darwin support, reformat & migrate to pkgs/by-name
-Date: Sat, 22 Jun 2024 23:58:26 +0000
-Message-ID: <321858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] convmv: add Darwin support, reformat & migrate to pkgs/by-name
+Date: Sat, 22 Jun 2024 23:58:27 +0000
+Message-ID: <321858.patch.9f51e9102db8@nixpkgs.nixlore.dev>
+In-Reply-To: <321858@nixpkgs.nixlore.dev>
+References: <321858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858/commits/9f51e9102db8af97b0d7cb030000df35db52be62
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add support for Darwin to convmv. This required disabling the tests as [APFS requires filenames to be valid UTF-8][1]. This will also affect Linux if a filesystem that enforces valid UTF-8 is used (such as ZFS with `utf8only=on`).
+Add support for Darwin to convmv. This required disabling the tests as
+APFS requires filenames to be valid UTF-8[^1]. This will also affect
+Linux if a filesystem that enforces valid UTF-8 is used (such as ZFS
+with `utf8only=on`).
 
 While we're here, make some changes to clean up the derivation:
 
@@ -22,43 +25,136 @@ While we're here, make some changes to clean up the derivation:
 - Replace `preBuild` hook with explicit `makeFlags` initialization
 - Replace explicit `patchPhase` override with `prePatch` hook
 - Enable `strictDeps`
-- Disable redundant `patchShebangs` call (already done in `prePatch` hook)
+- Disable redundant `patchShebangs` call (already done in `prePatch`
+  hook)
 - Address lints from `nixpkgs-hammer`
 - Reformat with `nixfmt-rfc-style`
 - Migrate to pkgs/by-name
 
-[1]: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[^1]: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html
 ---
+ pkgs/by-name/co/convmv/package.nix | 60 ++++++++++++++++++++++++++++++
+ pkgs/tools/misc/convmv/default.nix | 33 ----------------
+ pkgs/top-level/all-packages.nix    |  2 -
+ 3 files changed, 60 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/co/convmv/package.nix
+ delete mode 100644 pkgs/tools/misc/convmv/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321858
-base-commit: 37835a7b15876ea8a848772436668d25b31d620c
+diff --git a/pkgs/by-name/co/convmv/package.nix b/pkgs/by-name/co/convmv/package.nix
+new file mode 100644
+index 000000000000..b82edc118c77
+--- /dev/null
++++ b/pkgs/by-name/co/convmv/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  perl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "convmv";
++  version = "2.05";
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  src = fetchzip {
++    url = "https://www.j3e.de/linux/convmv/convmv-${finalAttrs.version}.tar.gz";
++    hash = "sha256-ts9xAPRGUoS0XBRTmpb+BlGW1hmGyUs+rQLyUEgiZ54=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ perl ];
++
++  buildInputs = [ perl ];
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "MANDIR=${placeholder "man"}/share/man"
++  ];
++
++  checkTarget = "test";
++
++  # testsuite.tar contains filenames that aren't valid UTF-8. Extraction of
++  # testsuite.tar will fail as APFS enforces that filenames are valid UTF-8.
++  doCheck = !stdenv.isDarwin;
++
++  prePatch =
++    lib.optionalString finalAttrs.doCheck ''
++      tar -xf testsuite.tar
++    ''
++    + ''
++      patchShebangs --host .
++    '';
++
++  dontPatchShebangs = true;
++
++  meta = with lib; {
++    description = "Converts filenames from one encoding to another";
++    downloadPage = "https://www.j3e.de/linux/convmv/";
++    license = with licenses; [
++      gpl2Only
++      gpl3Only
++    ];
++    maintainers = with maintainers; [ ];
++    mainProgram = "convmv";
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/tools/misc/convmv/default.nix b/pkgs/tools/misc/convmv/default.nix
+deleted file mode 100644
+index 8d392f78f47f..000000000000
+--- a/pkgs/tools/misc/convmv/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, stdenv, fetchurl, perl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "convmv";
+-  version = "2.05";
+-
+-  src = fetchurl {
+-    url = "https://www.j3e.de/linux/convmv/convmv-${version}.tar.gz";
+-    sha256 = "19hwv197p7c23f43vvav5bs19z9b72jzca2npkjsxgprwj5ardjk";
+-  };
+-
+-  preBuild=''
+-    makeFlags="PREFIX=$out"
+-  '';
+-
+-  patchPhase=''
+-    tar -xf testsuite.tar
+-    patchShebangs .
+-  '';
+-
+-  doCheck = true;
+-  checkTarget = "test";
+-
+-  buildInputs = [ perl ];
+-
+-  meta = with lib; {
+-    description = "Converts filenames from one encoding to another";
+-    platforms = platforms.linux ++ platforms.freebsd ++ platforms.cygwin;
+-    maintainers = [ ];
+-    license = licenses.gpl2Plus;
+-    mainProgram = "convmv";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 28f987a534bc..44a7ab0b03ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6988,8 +6988,6 @@ with pkgs;
+ 
+   convfont = callPackage ../tools/misc/convfont { };
+ 
+-  convmv = callPackage ../tools/misc/convmv { };
+-
+   cpcfs = callPackage ../tools/filesystems/cpcfs { };
+ 
+   coreutils =  callPackage ../tools/misc/coreutils { };

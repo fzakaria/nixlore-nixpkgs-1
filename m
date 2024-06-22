@@ -1,51 +1,189 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] catppuccin-cursors: 0.2.0 -> 0.3.0
-Date: Sat, 22 Jun 2024 12:59:13 +0000
-Message-ID: <321759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] catppuccin-cursors: 0.2.0 -> 0.2.1
+Date: Sat, 22 Jun 2024 12:59:14 +0000
+Message-ID: <321759.patch.34aac1e8a3d9@nixpkgs.nixlore.dev>
+In-Reply-To: <321759@nixpkgs.nixlore.dev>
+References: <321759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321759/commits/34aac1e8a3d9e03f1ad11ae9ced288d4ed9c0ca4
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-backport of #315310 & #317447
-
-cc @isabelroses
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 914a9ca2c8a0d2cc934bc8a63589346828cd2c75)
 ---
+ .../by-name/ca/catppuccin-cursors/package.nix | 76 +++++++++++++++++++
+ .../data/icons/catppuccin-cursors/default.nix | 65 ----------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 76 insertions(+), 67 deletions(-)
+ create mode 100644 pkgs/by-name/ca/catppuccin-cursors/package.nix
+ delete mode 100644 pkgs/data/icons/catppuccin-cursors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321759
-base-commit: 4e6d12181cf684671670c60d90bb898a7b04ffd0
+diff --git a/pkgs/by-name/ca/catppuccin-cursors/package.nix b/pkgs/by-name/ca/catppuccin-cursors/package.nix
+new file mode 100644
+index 000000000000..d43c1e411660
+--- /dev/null
++++ b/pkgs/by-name/ca/catppuccin-cursors/package.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, inkscape
++, just
++, xcursorgen
++}:
++
++let
++  dimensions = {
++    palette = [ "frappe" "latte" "macchiato" "mocha" ];
++    color = [ "Blue" "Dark" "Flamingo" "Green" "Lavender" "Light" "Maroon" "Mauve" "Peach" "Pink" "Red" "Rosewater" "Sapphire" "Sky" "Teal" "Yellow" ];
++  };
++  variantName = { palette, color }: palette + color;
++  variants = lib.mapCartesianProduct variantName dimensions;
++  version = "0.2.1";
++in
++stdenvNoCC.mkDerivation {
++  pname = "catppuccin-cursors";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "catppuccin";
++    repo = "cursors";
++    rev = "v${version}";
++    hash = "sha256-aQfbziN5z62LlgVq4CNMXVMmTrzChFgWUMAmO/2/z3Y=";
++  };
++
++  nativeBuildInputs = [ just inkscape xcursorgen ];
++
++  outputs = variants ++ [ "out" ]; # dummy "out" output to prevent breakage
++
++  outputsToInstall = [];
++
++  buildPhase = ''
++    runHook preBuild
++
++    patchShebangs .
++
++    just all
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    for output in $(getAllOutputNames); do
++      if [ "$output" != "out" ]; then
++        local outputDir="''${!output}"
++        local iconsDir="$outputDir"/share/icons
++
++        mkdir -p "$iconsDir"
++
++        # Convert to kebab case with the first letter of each word capitalized
++        local variant=$(sed 's/\([A-Z]\)/-\1/g' <<< "$output")
++        local variant=''${variant,,}
++
++        mv "dist/catppuccin-$variant-cursors" "$iconsDir"
++      fi
++    done
++
++    # Needed to prevent breakage
++    mkdir -p "$out"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Catppuccin cursor theme based on Volantes";
++    homepage = "https://github.com/catppuccin/cursors";
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ dixslyf ];
++  };
++}
+diff --git a/pkgs/data/icons/catppuccin-cursors/default.nix b/pkgs/data/icons/catppuccin-cursors/default.nix
+deleted file mode 100644
+index eeb9dd3227f0..000000000000
+--- a/pkgs/data/icons/catppuccin-cursors/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, unzip
+-}:
+-
+-let
+-  dimensions = {
+-    palette = [ "Frappe" "Latte" "Macchiato" "Mocha" ];
+-    color = [ "Blue" "Dark" "Flamingo" "Green" "Lavender" "Light" "Maroon" "Mauve" "Peach" "Pink" "Red" "Rosewater" "Sapphire" "Sky" "Teal" "Yellow" ];
+-  };
+-  variantName = { palette, color }: (lib.strings.toLower palette) + color;
+-  variants = lib.mapCartesianProduct variantName dimensions;
+-in
+-stdenvNoCC.mkDerivation rec {
+-  pname = "catppuccin-cursors";
+-  version = "0.2.0";
+-  dontBuild = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "catppuccin";
+-    repo = "cursors";
+-    rev = "v${version}";
+-    sha256 = "sha256-TgV5f8+YWR+h61m6WiBMg3aBFnhqShocZBdzZHSyU2c=";
+-    sparseCheckout = [ "cursors" ];
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  outputs = variants ++ [ "out" ]; # dummy "out" output to prevent breakage
+-
+-  outputsToInstall = [];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    for output in $(getAllOutputNames); do
+-      if [ "$output" != "out" ]; then
+-        local outputDir="''${!output}"
+-        local iconsDir="$outputDir"/share/icons
+-
+-        mkdir -p "$iconsDir"
+-
+-        # Convert to kebab case with the first letter of each word capitalized
+-        local variant=$(sed 's/\([A-Z]\)/-\1/g' <<< "$output")
+-        local variant=''${variant^}
+-
+-        unzip "cursors/Catppuccin-$variant-Cursors.zip" -d "$iconsDir"
+-      fi
+-    done
+-
+-    # Needed to prevent breakage
+-    mkdir -p "$out"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Catppuccin cursor theme based on Volantes";
+-    homepage = "https://github.com/catppuccin/cursors";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ dixslyf ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f977e0b8ddce..f55ce50646af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28327,8 +28327,6 @@ with pkgs;
+ 
+   cascadia-code = callPackage ../data/fonts/cascadia-code { };
+ 
+-  catppuccin-cursors = callPackage ../data/icons/catppuccin-cursors { };
+-
+   ccsymbols = callPackage ../data/fonts/ccsymbols { };
+ 
+   charis-sil = callPackage ../data/fonts/charis-sil { };

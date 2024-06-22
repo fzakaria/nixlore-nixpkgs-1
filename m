@@ -1,49 +1,123 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/keycloak: add themeDevMode feature
-Date: Sat, 22 Jun 2024 21:36:39 +0000
-Message-ID: <321835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/keycloak: add themeDevMode feature
+Date: Sat, 22 Jun 2024 21:36:40 +0000
+Message-ID: <321835.patch.2a63d4200ce1@nixpkgs.nixlore.dev>
+In-Reply-To: <321835@nixpkgs.nixlore.dev>
+References: <321835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321835/commits/2a63d4200ce1de28925a963f9e23bcc5c081cceb
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add an option to support fast theme development. Currently this is quite hard.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/keycloak.nix | 45 +++++++++++++++-----
+ 1 file changed, 35 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321835
-base-commit: 218df711d1483de75afc158342f39ee58a150934
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index 36bae2575974..7ffe28881f0f 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -6,6 +6,7 @@ let
+ 
+   inherit (lib)
+     types
++    mkEnableOption
+     mkMerge
+     mkOption
+     mkChangedOptionModule
+@@ -95,15 +96,7 @@ in
+         else value;
+     in
+     {
+-      enable = mkOption {
+-        type = bool;
+-        default = false;
+-        example = true;
+-        description = ''
+-          Whether to enable the Keycloak identity and access management
+-          server.
+-        '';
+-      };
++      enable = mkEnableOption "the Keycloak identity and access management server";
+ 
+       sslCertificate = mkOption {
+         type = nullOr path;
+@@ -272,6 +265,25 @@ in
+         '';
+       };
+ 
++      themeDevMode = {
++        enable = mkEnableOption ''
++          the theme devleopment mode. This is a quite huge performance deficit as caching of themes is disabled.
++
++          This requires `services.keycloak.themeDevMode.themeDirPath` to be set.
++          `service.keycloak.themes` is ignored when this option is true
++        '';
++
++        themesDirPath = mkOption {
++          type = str;
++          default = "";
++          description = ''
++            The path to the themes directory if the theme development mode is activated.
++
++            This directory should have the format <theme name>/<area>.
++          '';
++        };
++      };
++
+       settings = mkOption {
+         type = lib.types.submodule {
+           freeformType = attrsOf (nullOr (oneOf [ str int bool (attrsOf path) ]));
+@@ -445,6 +457,8 @@ in
+         ${concatStringsSep "\n" (mapAttrsToList (name: theme: "linkTheme ${theme} ${escapeShellArg name}") cfg.themes)}
+       '';
+ 
++      themesPath = if cfg.themeDevMode.enable then cfg.themeDevMode.themesDirPath else themesBundle;
++
+       keycloakConfig = lib.generators.toKeyValue {
+         mkKeyValue = lib.flip lib.generators.mkKeyValueDefault "=" {
+           mkValueString = v:
+@@ -468,6 +482,8 @@ in
+     in
+     mkIf cfg.enable
+       {
++        warnings = optionals (cfg.themeDevMode.enable && cfg.themes != {}) [ "`services.keycloak.themes` is ignored when `services.keycloak.themeDevMode.enable` is true." ];
++
+         assertions = [
+           {
+             assertion = (cfg.database.useSSL && cfg.database.type == "postgresql") -> (cfg.database.caCert != null);
+@@ -493,6 +509,10 @@ in
+               See [New Hostname options](https://www.keycloak.org/docs/25.0.0/upgrading/#new-hostname-options) for details.
+             '';
+           }
++          {
++            assertion = cfg.themeDevMode.enable -> (cfg.themeDevMode.themesDirPath != "");
++            message = "`services.keycloak.themeDevMode.enable` requires `services.keycloak.themeDevMode.themesDirPath` to be set";
++          }
+         ];
+ 
+         environment.systemPackages = [ keycloakBuild ];
+@@ -534,6 +554,11 @@ in
+               https-certificate-file = "/run/keycloak/ssl/ssl_cert";
+               https-certificate-key-file = "/run/keycloak/ssl/ssl_key";
+             })
++            (mkIf cfg.themeDevMode.enable {
++              spi-theme-static-max-age = -1;
++              spi-theme-cache-themes = false;
++              spi-theme-cache-templates = false;
++            })
+           ];
+ 
+         systemd.services.keycloakPostgreSQLInit = mkIf createLocalPostgreSQL {
+@@ -652,7 +677,7 @@ in
+ 
+               umask u=rwx,g=,o=
+ 
+-              ln -s ${themesBundle} /run/keycloak/themes
++              ln -s ${themesPath} /run/keycloak/themes
+               ln -s ${keycloakBuild}/providers /run/keycloak/
+ 
+               install -D -m 0600 ${confFile} /run/keycloak/conf/keycloak.conf

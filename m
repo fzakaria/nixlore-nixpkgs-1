@@ -1,24 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Sat, 22 Jun 2024 20:09:11 +0000
-Message-ID: <320432.c2184175147@nixpkgs.nixlore.dev>
-In-Reply-To: <320432@nixpkgs.nixlore.dev>
-References: <320432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
+Date: Sat, 22 Jun 2024 20:15:27 +0000
+Message-ID: <320347.c2184176775@nixpkgs.nixlore.dev>
+In-Reply-To: <320347@nixpkgs.nixlore.dev>
+References: <320347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2184175147
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347#issuecomment-2184176775
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On x86_64-linux I'm getting:
-
-```
-       >   = note: /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lstdc++: No such file or directory
-       >           clang: error: linker command failed with exit code 1 (use -v to see invocation)
-       >           
-       >
-       > error: could not compile `rustix` (build script) due to 1 previous error
-       > error: linking with `/nix/store/pyhikk3r5zr1h5mg06k94j9bsl2lgyqv-x86_64-unknown-linux-gnu-clang-wrapper-17.0.6/bin/x86_64-unknown-linux-gnu-clang` failed: exit status: 1
-```
+I have removed the blockers please cherry-pick #321575.

@@ -1,24 +1,17 @@
-From: "Hobr" <Hobr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
-Date: Sat, 22 Jun 2024 00:13:01 +0000
-Message-ID: <304476.rc1649507816@nixpkgs.nixlore.dev>
-In-Reply-To: <304476.rc1620708042@nixpkgs.nixlore.dev>
-References: <304476@nixpkgs.nixlore.dev> <304476.rc1620708042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yubico-piv-tool: add meta.pkgConfigModules, passthru.tests.pkg-config
+Date: Sat, 22 Jun 2024 10:44:52 +0000
+Message-ID: <304303.r2133695726@nixpkgs.nixlore.dev>
+In-Reply-To: <304303@nixpkgs.nixlore.dev>
+References: <304303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1649507816
-X-GitHub-Login: Hobr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304303#pullrequestreview-2133695726
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-> @@ -63,11 +60,23 @@ let
->      CoreText
->      IOKit
->      OpenAL
-> -    QuartzCore;
-> +    QuartzCore
-> +    # wxWidgets
+Approved.
 
-Yes:)
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

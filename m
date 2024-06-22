@@ -1,34 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] papers: 45.0-unstable-2024-03-27 -> 46.2
-Date: Sat, 22 Jun 2024 19:39:59 +0000
-Message-ID: <320100.rc1649778459@nixpkgs.nixlore.dev>
-In-Reply-To: <320100.patch.56fba1e91daa@nixpkgs.nixlore.dev>
-References: <320100@nixpkgs.nixlore.dev> <320100.patch.56fba1e91daa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix building with llvm
+Date: Sat, 22 Jun 2024 20:09:11 +0000
+Message-ID: <320432.c2184175147@nixpkgs.nixlore.dev>
+In-Reply-To: <320432@nixpkgs.nixlore.dev>
+References: <320432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320100#discussion_r1649778459
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2184175147
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
-> @@ -99,14 +97,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  env.NIX_CFLAGS_COMPILE = lib.optionalString (
-> +    stdenv.cc.isClang && lib.versionAtLeast stdenv.cc.version "16"
-> +  ) "-Wno-error=incompatible-function-pointer-types";
-> +
->    preFixup = ''
-> -    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
-> +    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share" --prefix PATH : "$out/bin")
+On x86_64-linux I'm getting:
 
-```suggestion
-    gappsWrapperArgs+=(
-      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-      # Required to open multiple files.
-      # https://gitlab.gnome.org/GNOME/Incubator/papers/-/issues/176
-      --prefix PATH : "$out/bin"
-    )
+```
+       >   = note: /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lstdc++: No such file or directory
+       >           clang: error: linker command failed with exit code 1 (use -v to see invocation)
+       >           
+       >
+       > error: could not compile `rustix` (build script) due to 1 previous error
+       > error: linking with `/nix/store/pyhikk3r5zr1h5mg06k94j9bsl2lgyqv-x86_64-unknown-linux-gnu-clang-wrapper-17.0.6/bin/x86_64-unknown-linux-gnu-clang` failed: exit status: 1
 ```

@@ -1,51 +1,31 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "sodiboo" <git@sodi.boo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wootility: implement `NIXOS_OZONE_WL` and add `.desktop` file
-Date: Sat, 22 Jun 2024 03:47:43 +0000
-Message-ID: <321659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wootility: add sodiboo as maintainer
+Date: Sat, 22 Jun 2024 03:47:44 +0000
+Message-ID: <321659.patch.3eb83599aef7@nixpkgs.nixlore.dev>
+In-Reply-To: <321659@nixpkgs.nixlore.dev>
+References: <321659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321659/commits/3eb83599aef7e39b4e60f3f1bf2f5b30f133762b
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Now, the icon and `.desktop` file for wootility are copied to the output. Additionally, we wrap the main executable with a `makeWraper` that adds ozone platform hints.
-
-With this change, i can both open wootility from my fuzzel (rather than the terminal) and it works fine on wayland without passing flags manually. I've tested this on my own system and it works great.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/wootility/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321659
-base-commit: 4f688b635b83b14c13cc0bafec97928e5fa618c4
+diff --git a/pkgs/tools/misc/wootility/default.nix b/pkgs/tools/misc/wootility/default.nix
+index 0a376aaf782d..41734276dbeb 100644
+--- a/pkgs/tools/misc/wootility/default.nix
++++ b/pkgs/tools/misc/wootility/default.nix
+@@ -32,7 +32,7 @@ appimageTools.wrapType2 rec {
+     description = "Customization and management software for Wooting keyboards";
+     platforms = [ "x86_64-linux" ];
+     license = "unknown";
+-    maintainers = with maintainers; [ davidtwco ];
++    maintainers = with maintainers; [ davidtwco sodiboo ];
+     mainProgram = "wootility";
+   };
+ }

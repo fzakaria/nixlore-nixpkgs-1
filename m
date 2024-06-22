@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Nextcloud with parameter "dbtableprefix"
-Date: Sat, 22 Jun 2024 16:54:43 +0000
-Message-ID: <320381.closed.1719075283@nixpkgs.nixlore.dev>
-In-Reply-To: <320381@nixpkgs.nixlore.dev>
-References: <320381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papers: 45.0-unstable-2024-03-27 -> 46.2
+Date: Sat, 22 Jun 2024 16:55:33 +0000
+Message-ID: <320100.rc1649744896@nixpkgs.nixlore.dev>
+In-Reply-To: <320100.rc1649622125@nixpkgs.nixlore.dev>
+References: <320100@nixpkgs.nixlore.dev> <320100.rc1649622125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320381
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320100#discussion_r1649744896
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+
+Added!

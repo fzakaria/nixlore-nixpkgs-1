@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aliyun-python-sdk-config: 2.2.12 -> 2.2.13
-Date: Sat, 22 Jun 2024 11:20:36 +0000
-Message-ID: <321691.merged.1719055236@nixpkgs.nixlore.dev>
-In-Reply-To: <321691@nixpkgs.nixlore.dev>
-References: <321691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-06-13 -> 0-unstable-2024-06-22
+Date: Sat, 22 Jun 2024 11:20:41 +0000
+Message-ID: <321720.c2183985194@nixpkgs.nixlore.dev>
+In-Reply-To: <321720@nixpkgs.nixlore.dev>
+References: <321720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321691
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321720#issuecomment-2183985194
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81d47b2becd271cde7cea9b9e0b1b0f671724c89.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,17 +1,24 @@
-From: "rwese" <rwese@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: metasploit: does not build on aarch64-darwin, x86_64-darwin
-Date: Sat, 22 Jun 2024 07:45:02 +0000
-Message-ID: <321687.c2183903782@nixpkgs.nixlore.dev>
-In-Reply-To: <321687@nixpkgs.nixlore.dev>
-References: <321687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add option for `HSA_OVERRIDE_GFX_VERSION`
+Date: Sat, 22 Jun 2024 07:46:10 +0000
+Message-ID: <321664.rc1649595801@nixpkgs.nixlore.dev>
+In-Reply-To: <321664.rc1649594224@nixpkgs.nixlore.dev>
+References: <321664@nixpkgs.nixlore.dev> <321664.rc1649594224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321687#issuecomment-2183903782
-X-GitHub-Login: rwese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321664#discussion_r1649595801
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-forgot to ping @fabaff @makefu
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -185,7 +185,8 @@ goBuild ((lib.optionalAttrs enableRocm {
+>      mv "$out/bin/ollama" "$out/bin/.ollama-unwrapped"
+>      makeWrapper "$out/bin/.ollama-unwrapped" "$out/bin/ollama" ${
+>        lib.optionalString enableRocm
+> -        ''--set-default HIP_PATH '${rocmPath}' ''} \
+> +        ''--set-default HIP_PATH '${rocmPath}' \
+> +          --set-default HSA_OVERRIDE_GFX_VERSION 0 ''} \
 
-The maintainer info in `default.nix` points to `@fab` maybe this should be corrected.
+Ho good catch !

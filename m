@@ -1,15 +1,15 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cargo-binstall_1.6.9_=E2=86=92_1.7.1?=
-Date: Sat, 22 Jun 2024 10:13:34 +0000
-Message-ID: <320938.closed.1719051214@nixpkgs.nixlore.dev>
-In-Reply-To: <320938@nixpkgs.nixlore.dev>
-References: <320938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: use buildPackages.protobuf
+Date: Sat, 22 Jun 2024 10:36:08 +0000
+Message-ID: <320823.merged.1719052568@nixpkgs.nixlore.dev>
+In-Reply-To: <320823@nixpkgs.nixlore.dev>
+References: <320823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320938
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320823
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9c5859d61b6e5cfa21aac3c5093286803cc7bf0f.

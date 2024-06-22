@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.langsmith: 0.1.77 -> 0.1.81
-Date: Sat, 22 Jun 2024 01:29:24 +0000
-Message-ID: <321635.patch.7097199a18bb@nixpkgs.nixlore.dev>
-In-Reply-To: <321635@nixpkgs.nixlore.dev>
-References: <321635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] linuxKernel.kernels.linux_zen: 6.9.5-zen1 -> 6.9.6-zen1
+Date: Sat, 22 Jun 2024 01:29:30 +0000
+Message-ID: <321636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321635/commits/7097199a18bba8e13000f10dbe6308469efb8359
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321636
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langsmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #321621.
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index d86c96eb87ad..6606734516d9 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.1.77";
-+  version = "0.1.81";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Tkqo0BbBqFMsEDtEo0sVgSQOoa/J+ECw/7T7yALnL84=";
-+    hash = "sha256-wepbkd0DUyV/DvYgYZ+VY5SFaofm0LZT9YPHaKHoeOQ=";
-   };
- 
-   sourceRoot = "${src.name}/python";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321636
+base-commit: 0f620ca71fa69abb411a6c78739a9b171a0a95a6

@@ -1,48 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-runner: 17.0.0 -> 17.1.0
-Date: Sat, 22 Jun 2024 15:08:18 +0000
-Message-ID: <321783.patch.d5d754a8d7ef@nixpkgs.nixlore.dev>
-In-Reply-To: <321783@nixpkgs.nixlore.dev>
-References: <321783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.awtrix: init at unstable-2024-05-26
+Date: Sat, 22 Jun 2024 15:21:08 +0000
+Message-ID: <321779.c2184072117@nixpkgs.nixlore.dev>
+In-Reply-To: <321779@nixpkgs.nixlore.dev>
+References: <321779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321783/commits/d5d754a8d7efa71c82ff9a5d44897159e572e765
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321779#issuecomment-2184072117
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 234181f73713ba3373a22d19982935bbe5e69966)
----
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> How did you build test this package?
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index fbce84a67912..6f6a8fd68259 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, bash }:
- 
- let
--  version = "17.0.0";
-+  version = "17.1.0";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
- 
--  vendorHash = "sha256-ms93Ea2Un/F9TDmNttSxi/CtZGsOnmptCf/hjtgCMB0=";
-+  vendorHash = "sha256-Rk5/h8wqVwGzovtAjjNkvexG71Dj36mFxU8OsLJzpUo=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-u9yA9v2UojBTDElfZhi8k9D1of0vIj3c14ZFmwa+yj4=";
-+    sha256 = "sha256-mRL62PIAkPK0aLA7uYpGlUvaJfbD354RDOD4P8MLzx8=";
-   };
- 
-   patches = [
+I tested the build with:
+```
+nix-build -A home-assistant-custom-components.awtrix   
+```
+
+And tested the functionality by  adding this to my own home-assistant config:
+```nix
+    services.home-assistant = {
+      enable = true;
+
+      customComponents =
+        let
+          awtrix = pkgs.buildHomeAssistantComponent
+            rec {
+              owner = "10der";
+              domain = "awtrix";
+              version = "unstable-2024-05-26";
+
+              src = pkgs.fetchFromGitHub {
+                inherit owner;
+                repo = "homeassistant-custom_components-awtrix";
+                rev = "329d8eec28478574b9f34778f96b5768f30be2ab";
+                hash = "sha256-ucSaQWMS6ZwXHnw5Ct/STxpl1JjBRua3edrLvBAsdyw=";
+              };
+
+              propagatedBuildInputs = [
+                pkgs.home-assistant.python.pkgs.requests
+              ];
+
+              meta = with lib; {
+                description = "Home-assistant integration for awtrix";
+                homepage = "https://github.com/10der/homeassistant-custom_components-awtrix";
+                maintainers = with maintainers; [ pinpox ];
+                license = licenses.mit;
+              };
+            };
+
+        in
+
+        with pkgs.home-assistant-custom-components;
+        [
+          awtrix
+        ];
+        #...
+ }
+
+```

@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] ffado: reformat and fixup installation locations
-Date: Fri, 21 Jun 2024 23:06:38 +0000
-Message-ID: <318999.merged.1719011198@nixpkgs.nixlore.dev>
-In-Reply-To: <318999@nixpkgs.nixlore.dev>
-References: <318999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.12 -> 1.0.2+matrix.1
+Date: Sat, 22 Jun 2024 00:02:25 +0000
+Message-ID: <318669.c2183594011@nixpkgs.nixlore.dev>
+In-Reply-To: <318669@nixpkgs.nixlore.dev>
+References: <318669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318999
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318669#issuecomment-2183594011
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b28b8072c851fb116375c5039cf9ff57b7fbb0b8.
+hmmm... so how does the `netflix` addon for `kodi` work in `nixpkgs`? i believe this requires `widevine` as well... provided by `inputstream-adaptive`, right? what is the difference between this addon and `netflix`?

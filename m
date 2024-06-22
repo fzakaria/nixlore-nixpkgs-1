@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.9.0 -> 2.11.4
-Date: Sat, 22 Jun 2024 09:14:05 +0000
-Message-ID: <320484.c2183955951@nixpkgs.nixlore.dev>
-In-Reply-To: <320484@nixpkgs.nixlore.dev>
-References: <320484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papers: 45.0-unstable-2024-03-27 -> 46.2
+Date: Sat, 22 Jun 2024 09:15:59 +0000
+Message-ID: <320100.rc1649616713@nixpkgs.nixlore.dev>
+In-Reply-To: <320100.patch.56fba1e91daa@nixpkgs.nixlore.dev>
+References: <320100@nixpkgs.nixlore.dev> <320100.patch.56fba1e91daa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320484#issuecomment-2183955951
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320100#discussion_r1649616713
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
 
-  1 package built:
-
-- google-cloud-sql-proxy
+Nautilus plug-in should work according to NEWS.

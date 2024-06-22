@@ -1,61 +1,77 @@
 From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] calibre: remove `removeReferencesTo` since it makes no difference for calibre now
-Date: Sat, 22 Jun 2024 03:50:52 +0000
-Message-ID: <321661.patch.12021c783696@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] calibre: add `popplerSupport` and `speechSupport` args
+Date: Sat, 22 Jun 2024 03:50:53 +0000
+Message-ID: <321661.patch.53e0568ae8f4@nixpkgs.nixlore.dev>
 In-Reply-To: <321661@nixpkgs.nixlore.dev>
 References: <321661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321661/commits/12021c78369619667aa76ce6d767e4015e2aa548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321661/commits/53e0568ae8f4182ae24130c43cace4782b9ae21f
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/calibre/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/applications/misc/calibre/default.nix | 27 +++++++++++++---------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 0e19d1597365..0001bdabe9b1 100644
+index 0001bdabe9b1..0126b0fc2517 100644
 --- a/pkgs/applications/misc/calibre/default.nix
 +++ b/pkgs/applications/misc/calibre/default.nix
-@@ -21,7 +21,6 @@
- , qmake
- , qtbase
- , qtwayland
--, removeReferencesTo
- , speechd
- , sqlite
+@@ -26,6 +26,8 @@
  , wrapQtAppsHook
-@@ -69,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     qmake
--    removeReferencesTo
-     wrapGAppsHook3
-     wrapQtAppsHook
-   ];
-@@ -173,13 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+ , xdg-utils
+ , wrapGAppsHook3
++, popplerSupport ? true
++, speechSupport ? true
+ , unrarSupport ? false
+ }:
+ 
+@@ -117,7 +119,6 @@ stdenv.mkDerivation (finalAttrs: {
+       regex
+       sip
+       setuptools
+-      speechd
+       zeroconf
+       jeepney
+       pycryptodome
+@@ -130,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
+       # does not support by simply omitting qtwebengine.
+       pyqt6-webengine
+     ] ++ lib.optional (unrarSupport) unrardll
+-  );
++  ) ++ lib.optional (speechSupport) speechd;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -171,15 +172,19 @@ stdenv.mkDerivation (finalAttrs: {
    dontWrapQtApps = true;
    dontWrapGApps = true;
  
--  # Remove some references to shrink the closure size. This reference (as of
--  # 2018-11-06) was a single string like the following:
--  #   /nix/store/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-podofo-0.9.6-dev/include/podofo/base/PdfVariant.h
-   preFixup = ''
--    remove-references-to -t ${podofo.dev} \
--      $out/lib/calibre/calibre/plugins/podofo.so
--
-     for program in $out/bin/*; do
-       wrapProgram $program \
-         ''${qtWrapperArgs[@]} \
-@@ -189,8 +181,6 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '';
+-  preFixup = ''
+-    for program in $out/bin/*; do
+-      wrapProgram $program \
+-        ''${qtWrapperArgs[@]} \
+-        ''${gappsWrapperArgs[@]} \
+-        --prefix PYTHONPATH : $PYTHONPATH \
+-        --prefix PATH : ${poppler_utils.out}/bin
+-    done
+-  '';
++  preFixup =
++    let
++      popplerArgs = "--prefix PATH : ${poppler_utils.out}/bin";
++    in
++    ''
++      for program in $out/bin/*; do
++        wrapProgram $program \
++          ''${qtWrapperArgs[@]} \
++          ''${gappsWrapperArgs[@]} \
++          --prefix PYTHONPATH : $PYTHONPATH \
++          ${if popplerSupport then popplerArgs else ""}
++      done
++    '';
  
--  disallowedReferences = [ podofo.dev ];
--
    meta = {
      homepage = "https://calibre-ebook.com";
-     description = "Comprehensive e-book software";

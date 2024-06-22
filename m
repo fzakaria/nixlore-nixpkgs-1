@@ -1,22 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Sat, 22 Jun 2024 20:58:34 +0000
-Message-ID: <320432.c2184188194@nixpkgs.nixlore.dev>
-In-Reply-To: <320432@nixpkgs.nixlore.dev>
-References: <320432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] freebsd: various new packages to support a NixBSD system
+Date: Sat, 22 Jun 2024 21:12:43 +0000
+Message-ID: <320475.rc1649794651@nixpkgs.nixlore.dev>
+In-Reply-To: <320475.rc1643456931@nixpkgs.nixlore.dev>
+References: <320475@nixpkgs.nixlore.dev> <320475.rc1643456931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2184188194
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320475#discussion_r1649794651
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On x86_64-linux I'm getting:
-> 
-> ```
->        >   = note: /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lstdc++: No such file or directory
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/getty.nix b/pkgs/os-specific/bsd/freebsd/pkgs/getty.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +mkDerivation {
+> +  path = "libexec/getty";
+> +
+> +  postPatch = ''
+> +    sed -E -i -e "s|/usr/bin/login|${
+> +      if useWrappedLogin then "/run/wrappers/bin/login" else "${login}/bin/login"
+> +    }|g" $BSDSRCDIR/libexec/getty/*.h
+> +  '';
 
-perhaps we should be compiling the pkgsLLVM clang so that it translates the `-lstdc++` to `-lc++` by default. this is the behavior for systems where the default c++ library is `-lc++`. there is somewhat of a discussion about this translation as it relates to darwin: https://github.com/NixOS/nixpkgs/pull/273016#discussion_r1627127989
-
-alternatively, adding the flag [-stdlib=libc++](https://libcxx.llvm.org/UsingLibcxx.html#using-libc-when-it-is-not-the-system-default) should also work
+I just meant that `/run/wrappers` isn't a Nixpkgs thing, so it's arguably a minor layer violation I think?

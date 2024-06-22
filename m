@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-rpc-server: init at 1.136.3
-Date: Sat, 22 Jun 2024 11:26:44 +0000
-Message-ID: <299844.c2183988316@nixpkgs.nixlore.dev>
-In-Reply-To: <299844@nixpkgs.nixlore.dev>
-References: <299844@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mp3splt-gtk
+Date: Sat, 22 Jun 2024 14:17:07 +0000
+Message-ID: <299558.c2184050714@nixpkgs.nixlore.dev>
+In-Reply-To: <299558@nixpkgs.nixlore.dev>
+References: <299558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299844#issuecomment-2183988316
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299558#issuecomment-2184050714
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #321741
+It's way too old 🥲

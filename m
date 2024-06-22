@@ -1,41 +1,31 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Mikilio" <official.mikilio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/29] lib.isString: inherit from lib.strings
+Subject: [PATCH 1/1] vesktop: add webrtc support on wayland
 Date: Sat, 22 Jun 2024 08:57:16 +0000
-Message-ID: <321709.patch.3a1221a0f79a@nixpkgs.nixlore.dev>
-In-Reply-To: <321709@nixpkgs.nixlore.dev>
-References: <321709@nixpkgs.nixlore.dev>
+Message-ID: <321710.patch.dd11508412c5@nixpkgs.nixlore.dev>
+In-Reply-To: <321710@nixpkgs.nixlore.dev>
+References: <321710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321709/commits/3a1221a0f79a663a1db8b4fc1fc4031299497fbd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321710/commits/dd11508412c5f420643c412edac434e0735113e2
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94a863973a82c16357d6680d361b008a8de608b4)
 ---
- lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ve/vesktop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index a6b7b596871b..6228935965b0 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -66,7 +66,7 @@ let
- 
-     inherit (builtins) addErrorContext
-       genericClosure getAttr
--      isPath isString
-+      isPath
-       pathExists readFile replaceStrings
-       trace;
-     inherit (self.trivial) id const pipe concat or and xor bitAnd bitOr bitXor
-@@ -96,7 +96,7 @@ let
-       subtractLists mutuallyExclusive groupBy groupBy' concatLists genList
-       length head tail elem elemAt isList;
-     inherit (self.strings) concatStrings concatMapStrings concatImapStrings
--      stringLength substring
-+      stringLength substring isString
-       intersperse concatStringsSep concatMapStringsSep
-       concatImapStringsSep concatLines makeSearchPath makeSearchPathOutput
-       makeLibraryPath makeIncludePath makeBinPath optionalString
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 2c60537b0cb4..8bf52d4e0da2 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -134,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+       makeWrapper ${electron}/bin/electron $out/bin/vesktop \
+         --add-flags $out/opt/Vesktop/resources/app.asar \
+         ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime}}"
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime}}"
+     ''
+     + lib.optionalString stdenv.isDarwin ''
+       makeWrapper $out/Applications/Vesktop.app/Contents/MacOS/Vesktop $out/bin/vesktop

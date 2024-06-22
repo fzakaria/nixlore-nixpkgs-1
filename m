@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lisp-modules: update imported packages to October 2023 Quicklisp release
-Date: Sat, 22 Jun 2024 08:09:42 +0000
-Message-ID: <321363.c2183911111@nixpkgs.nixlore.dev>
-In-Reply-To: <321363@nixpkgs.nixlore.dev>
-References: <321363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: clean up wrapper, add options and format
+Date: Sat, 22 Jun 2024 08:14:09 +0000
+Message-ID: <321076.c2183912335@nixpkgs.nixlore.dev>
+In-Reply-To: <321076@nixpkgs.nixlore.dev>
+References: <321076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321363#issuecomment-2183911111
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321076#issuecomment-2183912335
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nyxt
+Does it make sense to add `extraPackages` or `optionalDeps` to the yazi module or should the package just be overwritten?
+
+Also, are these changes considered a breaking API change and thus can't be backported to the stable branch?

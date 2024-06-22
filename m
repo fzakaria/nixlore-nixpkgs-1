@@ -1,56 +1,19 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot emulate appimages via binfmt
-Date: Sat, 22 Jun 2024 03:21:26 +0000
-Message-ID: <321654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 4.9.4 -> 4.9.4-unstable-2024-05-28
+Date: Sat, 22 Jun 2024 03:27:20 +0000
+Message-ID: <321653.c2183739821@nixpkgs.nixlore.dev>
+In-Reply-To: <321653@nixpkgs.nixlore.dev>
+References: <321653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321653#issuecomment-2183739821
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running an appimage, packaged in nixpkgs, via `binfmt` results in:
-```
-bwrap: Creating new namespace failed, likely because the kernel does not support user namespaces.  bwrap must be installed setuid on such systems.
-```
-### Steps To Reproduce
-1. Add this to the NixOS config:
-```nix
-boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-```
-2. Run `nix build --impure --expr 'with (import ./. { system = "aarch64-linux"; }); beekeeper-studio'` (on an `x86_64-linux` machine)
-3. Run `result/bin/beekeeper-studio`
-3. Get error
+The version should be updated per guidelines:
 
-### Expected behavior
-It works
+https://github.com/NixOS/nixpkgs/blob/44e3ac88c64ddf112af9b46136cc6fad58148d21/pkgs/README.md?plain=1#L352-L354
 
-### Screenshots
-n/a
-
-### Additional context
-n/a
-
-### Notify maintainers
-
-@tpwrules @SuperSamus @pbsds
-based on history of `pkgs/build-support/build-fhsenv-bubblewrap/`
-though I'm not sure if this is due to the nature of the FHS env packaging or the binfmt module itself?
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/321654
+Then the commit message and PR title as well

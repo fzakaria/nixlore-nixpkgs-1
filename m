@@ -1,46 +1,53 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] mar1d: add patch for Darwin
-Date: Sat, 22 Jun 2024 17:12:58 +0000
-Message-ID: <321800.patch.760eabadbbb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] bicgl: replace mesa_glu with libGLU
+Date: Sat, 22 Jun 2024 17:12:59 +0000
+Message-ID: <321800.patch.8504c286914d@nixpkgs.nixlore.dev>
 In-Reply-To: <321800@nixpkgs.nixlore.dev>
 References: <321800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321800/commits/760eabadbbb40c2b4df3d27b24c6c431524d3408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321800/commits/8504c286914df8e4b45bc381692561171af8c32c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/mar1d/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../development/libraries/science/biology/bicgl/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
-index f5ef27766926..0bd6026e32d6 100644
---- a/pkgs/games/mar1d/default.nix
-+++ b/pkgs/games/mar1d/default.nix
-@@ -8,6 +8,7 @@
- , ninja
- , pkg-config
- , fetchFromGitHub
-+, fetchpatch
- }:
+diff --git a/pkgs/development/libraries/science/biology/bicgl/default.nix b/pkgs/development/libraries/science/biology/bicgl/default.nix
+index afa1299ab9f3..89f4220f92f4 100644
+--- a/pkgs/development/libraries/science/biology/bicgl/default.nix
++++ b/pkgs/development/libraries/science/biology/bicgl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libminc, bicpl, libglut, mesa_glu, GLUT }:
++{ lib, stdenv, fetchFromGitHub, cmake, libminc, bicpl, libGLU, libglut }:
  
  stdenv.mkDerivation rec {
-@@ -30,6 +31,15 @@ stdenv.mkDerivation rec {
-     libGLU
-   ];
+   pname = "bicgl";
+@@ -14,9 +14,7 @@ stdenv.mkDerivation rec {
+   };
  
-+  patches = [
-+    # Fix the build on Darwin.
-+    # https://github.com/Radvendii/MAR1D/pull/4
-+    (fetchpatch {
-+      url = "https://github.com/Radvendii/MAR1D/commit/baf3269e90eca69f154a43c4c1ef14677a6300fd.patch";
-+      hash = "sha256-ybdLA2sO8e0J7w4roSdMWn72OkttD3y+cJ3ScuGiHCI=";
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "First person Super Mario Bros";
-     mainProgram = "MAR1D";
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libminc bicpl mesa_glu ]
+-    ++ lib.optionals stdenv.isDarwin [ GLUT ]
+-    ++ lib.optionals stdenv.isLinux [ libglut ];
++  buildInputs = [ libminc bicpl libGLU libglut ];
+ 
+   cmakeFlags = [
+     "-DLIBMINC_DIR=${libminc}/lib/cmake"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fda60d96297..046dc8943c68 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20080,7 +20080,7 @@ with pkgs;
+ 
+   bicpl = callPackage ../development/libraries/science/biology/bicpl { };
+ 
+-  bicgl = callPackage ../development/libraries/science/biology/bicgl { inherit (darwin.apple_sdk.frameworks) GLUT; };
++  bicgl = callPackage ../development/libraries/science/biology/bicgl { };
+ 
+   # TODO(@Ericson2314): Build bionic libc from source
+   bionic = if stdenv.hostPlatform.useAndroidPrebuilt

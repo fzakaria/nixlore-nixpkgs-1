@@ -1,110 +1,105 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] deltachat-desktop: 1.44.1 -> 1.46.1
-Date: Sat, 22 Jun 2024 23:41:48 +0000
-Message-ID: <321855.patch.b7fd868c2e8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.deltachat2: init at 0.6.2
+Date: Sat, 22 Jun 2024 23:41:49 +0000
+Message-ID: <321855.patch.f38018a09b89@nixpkgs.nixlore.dev>
 In-Reply-To: <321855@nixpkgs.nixlore.dev>
 References: <321855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321855/commits/b7fd868c2e8e5d23fde0b65631b7d54dcb7be689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321855/commits/f38018a09b8972b1905fccdc9832f6b8313c23bf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.44.1...v1.46.1
-
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.46.1/CHANGELOG.md
-(cherry picked from commit 4ee62639cdfa344a02c90108fc8a106bcd76f757)
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Co-authored-by: Robert Schütz <nix@dotlambda.de>
+(cherry picked from commit 935eb15442967e297e439f022af091c2b9fbdb61)
 ---
- .../deltachat-desktop/default.nix              | 18 ++++++++++++------
- pkgs/top-level/all-packages.nix                |  1 +
- 2 files changed, 13 insertions(+), 6 deletions(-)
+ .../python-modules/deltachat2/default.nix     | 42 +++++++++++++++++++
+ .../python-modules/deltachat2/paths.patch     | 13 ++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deltachat2/default.nix
+ create mode 100644 pkgs/development/python-modules/deltachat2/paths.patch
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index d53b122068a9..43a18d775f9e 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -1,11 +1,12 @@
- { lib
- , buildNpmPackage
- , copyDesktopItems
--, electron_28
-+, electron
- , buildGoModule
- , esbuild
- , fetchFromGitHub
- , jq
+diff --git a/pkgs/development/python-modules/deltachat2/default.nix b/pkgs/development/python-modules/deltachat2/default.nix
+new file mode 100644
+index 000000000000..78d10679a307
+--- /dev/null
++++ b/pkgs/development/python-modules/deltachat2/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
 +, deltachat-rpc-server
- , libdeltachat
- , makeDesktopItem
- , makeWrapper
-@@ -36,16 +37,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.44.1";
-+  version = "1.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     rev = "v${version}";
--    hash = "sha256-fL+9oPQ5dAgvQREZ7A+hKo2MnZKeVvadQDvDPsDNbnQ=";
-+    hash = "sha256-90/Wmh0h75i3kvqj3Wo+A3KlKW8LLDWfPza2gDrDY6E=";
-   };
- 
--  npmDepsHash = "sha256-rUxJLDsAfp+brecTThYTdHIVIfVkKwZ/W5sHV0hHHIk=";
-+  npmDepsHash = "sha256-UzWxMd+DYH5A8Zo1rzi8oIsoKbmzsVbGpr3uWtc02rY=";
- 
-   postPatch = ''
-     test \
-@@ -64,6 +65,7 @@ buildNpmPackage rec {
-   ];
- 
-   buildInputs = [
-+    deltachat-rpc-server
-     libdeltachat
-   ] ++ lib.optionals stdenv.isDarwin [
-     CoreServices
-@@ -77,7 +79,8 @@ buildNpmPackage rec {
-   };
- 
-   preBuild = ''
--    rm -r node_modules/deltachat-node/node/prebuilds
-+    rm node_modules/@deltachat/stdio-rpc-server-*/deltachat-rpc-server
-+    ln -s ${lib.getExe deltachat-rpc-server} node_modules/@deltachat/stdio-rpc-server-linux-*
-   '';
- 
-   npmBuildScript = "build4production";
-@@ -93,6 +96,9 @@ buildNpmPackage rec {
-     awk '!/^#/ && NF' build/packageignore_list \
-       | xargs -I {} sh -c "rm -rf $out/lib/node_modules/deltachat-desktop/{}" || true
- 
-+    # required for electron to import index.js as a module
-+    cp package.json $out/lib/node_modules/deltachat-desktop
++, libdeltachat
++, setuptools-scm
++, substituteAll
++}:
 +
-     install -D build/icon.png \
-       $out/share/icons/hicolor/scalable/apps/deltachat.png
++buildPythonPackage rec {
++  pname = "deltachat2";
++  version = "0.6.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "adbenitez";
++    repo = "deltachat2";
++    rev = "refs/tags/${version}";
++    hash = "sha256-bp4bi+EeMaWP8zOaPp0eaPKn71F055QgMOOSDzIJUH4=";
++  };
++
++  patches = [
++    (substituteAll {
++      src = ./paths.patch;
++      deltachatrpcserver = lib.getExe deltachat-rpc-server;
++    })
++  ];
++
++  build-system = [
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [ "deltachat2" ];
++
++  meta = {
++    description = "Client library for Delta Chat core JSON-RPC interface";
++    homepage = "https://github.com/adbenitez/deltachat2";
++    license = lib.licenses.mpl20;
++    mainProgram = "deltachat2";
++    inherit (libdeltachat.meta) maintainers;
++  };
++}
+diff --git a/pkgs/development/python-modules/deltachat2/paths.patch b/pkgs/development/python-modules/deltachat2/paths.patch
+new file mode 100644
+index 000000000000..92cfe11fc6f0
+--- /dev/null
++++ b/pkgs/development/python-modules/deltachat2/paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/deltachat2/transport.py b/deltachat2/transport.py
++index a93dc7e..251947b 100644
++--- a/deltachat2/transport.py
+++++ b/deltachat2/transport.py
++@@ -71,7 +71,7 @@ class IOTransport:
++             # `process_group` is not supported before Python 3.11.
++             kwargs = {"preexec_fn": os.setpgrp, **self._kwargs}  # noqa: PLW1509
++         self.process = subprocess.Popen(  # noqa: R1732
++-            "deltachat-rpc-server",
+++            "@deltachatrpcserver@",
++             stdin=subprocess.PIPE,
++             stdout=subprocess.PIPE,
++             **kwargs,
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a49ed81cfa7a..64f900c38f0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2924,6 +2924,8 @@ self: super: with self; {
  
-@@ -103,7 +109,7 @@ buildNpmPackage rec {
-         $out/lib/node_modules/deltachat-desktop/html-dist/fonts
-     done
+   deltachat = callPackage ../development/python-modules/deltachat { };
  
--    makeWrapper ${lib.getExe electron_28} $out/bin/deltachat \
-+    makeWrapper ${lib.getExe electron} $out/bin/deltachat \
-       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher${stdenv.hostPlatform.extensions.sharedLibrary} \
-       --add-flags $out/lib/node_modules/deltachat-desktop
++  deltachat2 = callPackage ../development/python-modules/deltachat2 { };
++
+   deluge-client = callPackage ../development/python-modules/deluge-client { };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f977e0b8ddce..39170ab79b5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3647,6 +3647,7 @@ with pkgs;
-   dell-command-configure = callPackage ../tools/system/dell-command-configure { };
- 
-   deltachat-desktop = callPackage ../applications/networking/instant-messengers/deltachat-desktop {
-+    electron = electron_30;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
+   demes = callPackage ../development/python-modules/demes { };

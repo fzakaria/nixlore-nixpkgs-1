@@ -1,54 +1,73 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remind: refactor and fix darwin build
-Date: Sat, 22 Jun 2024 21:34:37 +0000
-Message-ID: <321834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remind: refactor
+Date: Sat, 22 Jun 2024 21:34:38 +0000
+Message-ID: <321834.patch.438fbfa8b99d@nixpkgs.nixlore.dev>
+In-Reply-To: <321834@nixpkgs.nixlore.dev>
+References: <321834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321834/commits/438fbfa8b99dee65864fedaaae5190e160304837
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add `meta.mainProgram`
-- Remove failing `substituteInPlace` from `postPatch` phase
-- Fix `tkremind` by substituting in place the correct path to remind binaries
-- Inline `tkremindPatch` to `postPatch`
-- Inline `tclLibraries` to `propagatedBuildInputs`
-- Fix darwin build by disabling clang link time optimizations and setting defines for un/setenv.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/remind/default.nix | 28 ++++++++++++----------------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321834
-base-commit: b37ed3f2a167515b33b4ea654c0137cdcb6f14e9
+diff --git a/pkgs/tools/misc/remind/default.nix b/pkgs/tools/misc/remind/default.nix
+index 467981bb0a29..a1f63cc08ddf 100644
+--- a/pkgs/tools/misc/remind/default.nix
++++ b/pkgs/tools/misc/remind/default.nix
+@@ -6,31 +6,26 @@
+ , tkremind ? true
+ }:
+ 
+-let
+-  inherit (lib) optionals optionalString;
+-  tclLibraries = optionals tkremind [ tcllib tk ];
+-  tkremindPatch = optionalString tkremind ''
+-    substituteInPlace scripts/tkremind --replace "exec wish" "exec ${tk}/bin/wish"
+-  '';
+-in
+ tcl.mkTclDerivation rec {
+   pname = "remind";
+   version = "05.00.01";
+ 
+   src = fetchurl {
+     url = "https://dianne.skoll.ca/projects/remind/download/remind-${version}.tar.gz";
+-    sha256 = "sha256-tj36/lLn67/hkNMrRVGXRLqQ9Sx6oDKZHeajiSYn97c=";
++    hash = "sha256-tj36/lLn67/hkNMrRVGXRLqQ9Sx6oDKZHeajiSYn97c=";
+   };
+ 
+-  propagatedBuildInputs = tclLibraries;
++  propagatedBuildInputs = lib.optionals tkremind [ tcllib tk ];
+ 
+-  postPatch = ''
+-    substituteInPlace ./configure \
+-      --replace "sleep 1" "true"
+-    substituteInPlace ./src/init.c \
+-      --replace "rkrphgvba(0);" "" \
+-      --replace "rkrphgvba(1);" ""
+-    ${tkremindPatch}
++  postPatch = lib.optionalString tkremind ''
++    # NOTA BENE: The path to rem2pdf is replaced in tkremind for future use
++    # as rem2pdf is currently not build since it requires the JSON::MaybeXS,
++    # Pango and Cairo Perl modules.
++    substituteInPlace scripts/tkremind \
++      --replace-fail "exec wish" "exec ${lib.getBin tk}/bin/wish" \
++      --replace-fail 'set Remind "remind"' "set Remind \"$out/bin/remind\"" \
++      --replace-fail 'set Rem2PS "rem2ps"' "set Rem2PS \"$out/bin/rem2ps\"" \
++      --replace-fail 'set Rem2PDF "rem2pdf"' "set Rem2PDF \"$out/bin/rem2pdf\""
+   '';
+ 
+   meta = with lib; {
+@@ -38,6 +33,7 @@ tcl.mkTclDerivation rec {
+     description = "Sophisticated calendar and alarm program for the console";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ raskin kovirobi ];
++    mainProgram = "remind";
+     platforms = platforms.unix;
+   };
+ }

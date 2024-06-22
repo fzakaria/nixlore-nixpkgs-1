@@ -1,15 +1,24 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hatch-odoo: init at 0.1
-Date: Thu, 20 Jun 2024 14:27:45 +0000
-Message-ID: <304235.merged.1718893665@nixpkgs.nixlore.dev>
-In-Reply-To: <304235@nixpkgs.nixlore.dev>
-References: <304235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
+Date: Sat, 22 Jun 2024 00:02:20 +0000
+Message-ID: <304476.rc1649504545@nixpkgs.nixlore.dev>
+In-Reply-To: <304476.rc1620708042@nixpkgs.nixlore.dev>
+References: <304476@nixpkgs.nixlore.dev> <304476.rc1620708042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304235
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1649504545
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcffa32b8f48003fc2b61b8116fb72ea21ba66b1.
+> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+> @@ -63,11 +60,23 @@ let
+>      CoreText
+>      IOKit
+>      OpenAL
+> -    QuartzCore;
+> +    QuartzCore
+> +    # wxWidgets
+
+Then this line is just a malformed comment?

@@ -1,54 +1,33 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stalwart-mail: include pre-defined spam-filter
-Date: Sat, 22 Jun 2024 20:20:32 +0000
-Message-ID: <321828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stalwart-mail: include spam-filter config
+Date: Sat, 22 Jun 2024 20:20:33 +0000
+Message-ID: <321828.patch.6eea6943bc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <321828@nixpkgs.nixlore.dev>
+References: <321828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321828/commits/6eea6943bc2c0bce4fbb13d22817adfdcea12d5d
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #314820 partly (for the other part i am currently looking how to build that from source).
-
-Stalwart repo does contain a default configuration for the spam filter. That can also be loaded and updated via the webadmin interface (that we currently do not ship yet), so i thought an option to not set it would be great in case someone wants to load it imperative.
-
-Edit:
-Maybe we can discuss if we want to add options on top of the `settings.*` at all, but atm I think that setting links to random patches in packages is a horrible UX, that's why I think we should add a proxy option for those and possibly other complex(er) option combinations.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stalwart-mail/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321828
-base-commit: e0ba5d6aaf27ed0deb1ad168bd151a6fd23634f1
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index a2594799be07..14df24b62ef8 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -74,6 +74,10 @@ rustPlatform.buildRustPackage {
+   };
+ 
+   postInstall = ''
++    mkdir -p $out/etc/stalwart
++    cp resources/config/spamfilter.toml $out/etc/stalwart/spamfilter.toml
++    cp -r resources/config/spamfilter $out/etc/stalwart/
++
+     mkdir -p $out/lib/systemd/system
+ 
+     substitute resources/systemd/stalwart-mail.service $out/lib/systemd/system/stalwart-mail.service \

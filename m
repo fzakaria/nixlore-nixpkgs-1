@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Brasero
-Date: Sat, 22 Jun 2024 11:39:39 +0000
-Message-ID: <321717.closed.1719056379@nixpkgs.nixlore.dev>
-In-Reply-To: <321717@nixpkgs.nixlore.dev>
-References: <321717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.vk: add vulkan-loader dependency
+Date: Sat, 22 Jun 2024 11:45:05 +0000
+Message-ID: <321669.merged.1719056705@nixpkgs.nixlore.dev>
+In-Reply-To: <321669@nixpkgs.nixlore.dev>
+References: <321669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321717
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321669
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0a548fc62eba3e2e3cd207c03c419ae94b034c46.

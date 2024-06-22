@@ -1,15 +1,15 @@
-From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
+From: "lVentus" <lVentus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stash: 0.25.1 -> 0.26.1; add updateScript
-Date: Sat, 22 Jun 2024 20:28:59 +0000
-Message-ID: <318908.closed.1719088139@nixpkgs.nixlore.dev>
-In-Reply-To: <318908@nixpkgs.nixlore.dev>
-References: <318908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.materialyoucolor: init at 2.0.9
+Date: Sat, 22 Jun 2024 22:06:34 +0000
+Message-ID: <318929.c2184205379@nixpkgs.nixlore.dev>
+In-Reply-To: <318929@nixpkgs.nixlore.dev>
+References: <318929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318908
-X-GitHub-Login: DrakeTDL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318929#issuecomment-2184205379
+X-GitHub-Login: lVentus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+when can we merge it?

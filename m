@@ -1,41 +1,38 @@
-From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
+From: "goatastronaut0212" <goatastronaut0212@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.bamboo: 0.8.4-rc3 -> 0.8.4-rc6
-Date: Sat, 22 Jun 2024 06:31:09 +0000
-Message-ID: <321680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.bamboo: 0.8.4-rc3 -> 0.8.4-rc6
+Date: Sat, 22 Jun 2024 06:31:10 +0000
+Message-ID: <321680.patch.d949aea659e4@nixpkgs.nixlore.dev>
+In-Reply-To: <321680@nixpkgs.nixlore.dev>
+References: <321680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321680/commits/d949aea659e4e753c50cf02be13b301bc0a38fd8
 X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Newer version will fix bug so that can choose some options on NixOS. There will be a bug that `ibus-bamboo` can't create config file but if there is already an exists config file it will work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321680
-base-commit: 355ac5326da617d8b9f4aa86723e63d8dee2b932
+ pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+index d3a6a08761b7..52bf588a3ce6 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus-bamboo";
+-  version = "0.8.4-rc3";
++  version = "0.8.4-rc6";
+ 
+   src = fetchFromGitHub {
+     owner = "BambooEngine";
+     repo = pname;
+     rev = "v" + lib.toUpper version;
+-    sha256 = "sha256-P09gXuxbD4RJcXvgnRyFgSxt6NEXfpXJDPzl50ZtAxM=";
++    sha256 = "sha256-8eBrgUlzrfQkgzr0/Nz/0FQ98UBdV0GQcZhJVbmyOg0=";
+   };
+ 
+   nativeBuildInputs = [

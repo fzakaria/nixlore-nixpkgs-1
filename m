@@ -1,15 +1,23 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant-web-ui: 0.1.28 -> 0.1.29
-Date: Sat, 22 Jun 2024 14:06:28 +0000
-Message-ID: <321648.merged.1719065188@nixpkgs.nixlore.dev>
-In-Reply-To: <321648@nixpkgs.nixlore.dev>
-References: <321648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.genie-partner-sdk: 1.0.3 -> 1.0.4
+Date: Sat, 22 Jun 2024 14:06:45 +0000
+Message-ID: <321560.c2184047774@nixpkgs.nixlore.dev>
+In-Reply-To: <321560@nixpkgs.nixlore.dev>
+References: <321560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321560#issuecomment-2184047774
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35a50fcdee0a3da414f32d65857e41325343019.
+Result of `nixpkgs-review pr 321560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.aladdin_connect
+- python311Packages.genie-partner-sdk
+- python311Packages.genie-partner-sdk.dist
+- python312Packages.genie-partner-sdk
+- python312Packages.genie-partner-sdk.dist

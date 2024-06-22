@@ -1,23 +1,20 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: fix service reload to restart
-Date: Sat, 22 Jun 2024 11:26:26 +0000
-Message-ID: <321673.r2133719796@nixpkgs.nixlore.dev>
-In-Reply-To: <321673@nixpkgs.nixlore.dev>
-References: <321673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] deltachat-rpc-server: init at 1.136.3
+Date: Sat, 22 Jun 2024 11:26:30 +0000
+Message-ID: <321740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321673#pullrequestreview-2133719796
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.11`, triggered by a label in #299844.
 
-You are right. It's a problem that you can't signal to these components that they need to reload their certificates, and tbh I think that should be fixed upstream. However; just restarting causes disruption to running clusters. Without coordination, the k8s api becomes momentarily unavailable - so this is a somewhat breaking change, imo.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-You _could_ implement a signal interceptor at the apiserver and controllermanager service and restart the service when it receives SIGHUP, if that's what you really want in your setup?
-
-That said; I guess I'm kinda ok with this change, since the easyCerts module was never designed to support HA control-planes. But I would like at least a rel note on it, so that noone gets a grim surprise.
-
-One day, someone else might design a true HA NixOS-Kubernetes-module. :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321740
+base-commit: bc77c5a9572aeba01d2949f02a0b85c71f35bbd3

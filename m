@@ -1,8 +1,8 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/29] [Backport release-24.05] `lib`: Inherit exported builtins from the respective sub-library
-Date: Sat, 22 Jun 2024 10:21:38 +0000
-Message-ID: <321709.closed.1719051698@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 10:21:40 +0000
+Message-ID: <321709.reopened.1719051700@nixpkgs.nixlore.dev>
 In-Reply-To: <321709@nixpkgs.nixlore.dev>
 References: <321709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

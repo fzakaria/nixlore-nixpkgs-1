@@ -1,52 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/common-config: fix version conditionals
-Date: Sat, 22 Jun 2024 06:15:51 +0000
-Message-ID: <321675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/common-config: fix version conditionals
+Date: Sat, 22 Jun 2024 06:15:52 +0000
+Message-ID: <321675.patch.4e53a53767f5@nixpkgs.nixlore.dev>
+In-Reply-To: <321675@nixpkgs.nixlore.dev>
+References: <321675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321675/commits/4e53a53767f558c5b1f260616d545371a77dd9a9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 - VMWGFX_FBCON removal was backported to 6.1
 - NFSD_{V2_ACL,V3} removal was backported to 5.15
-
-Checked all the kconfigs actually build this time, on all three branches. Sorry :(
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321675
-base-commit: 89f89134b7be23d9304a1834b036605bf019fbfd
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index fbbcbdd77930..551d4cffbb92 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -439,7 +439,7 @@ let
+       DRM_GMA500             = whenAtLeast "5.12" module;
+       DRM_GMA600             = whenOlder "5.13" yes;
+       DRM_GMA3600            = whenOlder "5.12" yes;
+-      DRM_VMWGFX_FBCON       = whenOlder "6.2" yes;
++      DRM_VMWGFX_FBCON       = whenOlder "6.1" yes;
+       # (experimental) amdgpu support for verde and newer chipsets
+       DRM_AMDGPU_SI = yes;
+       # (stable) amdgpu support for bonaire and newer chipsets
+@@ -621,8 +621,8 @@ let
+       F2FS_FS_COMPRESSION = whenAtLeast "5.6" yes;
+       UDF_FS              = module;
+ 
+-      NFSD_V2_ACL            = whenOlder "5.15" yes;
+-      NFSD_V3                = whenOlder "5.15" yes;
++      NFSD_V2_ACL            = whenOlder "5.10" yes;
++      NFSD_V3                = whenOlder "5.10" yes;
+       NFSD_V3_ACL            = yes;
+       NFSD_V4                = yes;
+       NFSD_V4_SECURITY_LABEL = yes;

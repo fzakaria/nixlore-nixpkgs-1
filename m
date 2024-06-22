@@ -1,27 +1,15 @@
-From: "Yeshey" <Yeshey@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixOS KDE plasma emojis missing in notifications
-Date: Sat, 22 Jun 2024 20:47:35 +0000
-Message-ID: <321826.c2184185502@nixpkgs.nixlore.dev>
-In-Reply-To: <321826@nixpkgs.nixlore.dev>
-References: <321826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbsd: A few small cleanups
+Date: Sat, 22 Jun 2024 20:47:51 +0000
+Message-ID: <321622.merged.1719089271@nixpkgs.nixlore.dev>
+In-Reply-To: <321622@nixpkgs.nixlore.dev>
+References: <321622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321826#issuecomment-2184185502
-X-GitHub-Login: Yeshey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321622
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica, using:
-```nix
-    environment.systemPackages = with pkgs; [
-      noto-fonts-color-emoji
-    ];
-
-    fonts.packages = with pkgs; [
-      noto-fonts-color-emoji
-    ];
-```
-didn't help
-
-according to [here](https://superuser.com/a/1800211) its a [Qt bug](https://bugreports.qt.io/browse/QTBUG-80434), so either nixOS waits for that to get fixed or patches it in the meantime, I believe
+Merged into master as 37e233ba003b9e0d2a0a55a5610efe9e026a95b8.

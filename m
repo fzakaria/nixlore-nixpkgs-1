@@ -1,24 +1,28 @@
-From: "DDrozdzz-1066" <DDrozdzz-1066@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Brasero
-Date: Sat, 22 Jun 2024 09:08:39 +0000
-Message-ID: <321717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysigma-backend-elasticsearch: 1.1.0 -> 1.1.1
+Date: Sat, 22 Jun 2024 09:09:54 +0000
+Message-ID: <321716.c2183954974@nixpkgs.nixlore.dev>
+In-Reply-To: <321716@nixpkgs.nixlore.dev>
+References: <321716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321717
-X-GitHub-Login: DDrozdzz-1066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321716#issuecomment-2183954974
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A free and open-source disc-burning program for Unix-like operating systems
+Result of `nixpkgs-review pr 321716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  10 packages built:
 
-* homepage URL: https://wiki.gnome.org/Apps/Brasero
-* source URL: https://gitlab.gnome.org/GNOME/brasero
-* license: GNU General Public License
-* platforms: unix, linux,
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/321717
+- python311Packages.pysigma-backend-elasticsearch
+- python311Packages.pysigma-backend-elasticsearch.dist
+- python311Packages.pysigma-backend-opensearch
+- python311Packages.pysigma-backend-opensearch.dist
+- python312Packages.pysigma-backend-elasticsearch
+- python312Packages.pysigma-backend-elasticsearch.dist
+- python312Packages.pysigma-backend-opensearch
+- python312Packages.pysigma-backend-opensearch.dist
+- sigma-cli
+- sigma-cli.dist

@@ -1,16 +1,19 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlformat_0_19_0 - 0_22_4: Require ocamlPackages_4_14
-Date: Sat, 22 Jun 2024 20:12:11 +0000
-Message-ID: <321827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlformat_0_19_0 - 0_22_4: Require ocamlPackages_4_14
+Date: Sat, 22 Jun 2024 20:12:12 +0000
+Message-ID: <321827.patch.6eaa340cabd2@nixpkgs.nixlore.dev>
+In-Reply-To: <321827@nixpkgs.nixlore.dev>
+References: <321827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321827/commits/6eaa340cabd2d0322df8879f56a5d1550f6c8239
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCamlformat versions below 0.23.0 do not build with the default 'ocamlPackages'.
+OCamlformat versions below 0.23.0 do not build with the default
+'ocamlPackages'.
 
 This can be tested like this:
 
@@ -23,39 +26,29 @@ This can be tested like this:
     nix-build . -A ocamlformat_0_20_1
     nix-build . -A ocamlformat_0_20_0
     nix-build . -A ocamlformat_0_19_0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321827
-base-commit: 6f92eb191972631d065864c96726394701e947f2
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f52160e15aea..182a4d6539c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16401,11 +16401,14 @@ with pkgs;
+ 
+   ocaml-crunch = ocamlPackages.crunch.bin;
+ 
++  inherit (ocaml-ng.ocamlPackages_4_14)
++    ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1 ocamlformat_0_21_0
++    ocamlformat_0_22_4;
++
+   inherit (ocamlPackages)
+     ocamlformat # latest version
+-    ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1 ocamlformat_0_21_0
+-    ocamlformat_0_22_4 ocamlformat_0_23_0 ocamlformat_0_24_1 ocamlformat_0_25_1
+-    ocamlformat_0_26_0 ocamlformat_0_26_1 ocamlformat_0_26_2;
++    ocamlformat_0_23_0 ocamlformat_0_24_1 ocamlformat_0_25_1 ocamlformat_0_26_0
++    ocamlformat_0_26_1 ocamlformat_0_26_2;
+ 
+   inherit (ocamlPackages) odig;
+ 

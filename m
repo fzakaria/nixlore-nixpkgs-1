@@ -1,15 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runtime failure: reuse
-Date: Sat, 22 Jun 2024 08:15:09 +0000
-Message-ID: <321476.c2183912579@nixpkgs.nixlore.dev>
-In-Reply-To: <321476@nixpkgs.nixlore.dev>
-References: <321476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monophony: 2.9.0 -> 2.11.0
+Date: Sat, 22 Jun 2024 08:17:14 +0000
+Message-ID: <321511.c2183913178@nixpkgs.nixlore.dev>
+In-Reply-To: <321511@nixpkgs.nixlore.dev>
+References: <321511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321476#issuecomment-2183912579
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321511#issuecomment-2183913178
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oddly, doing `nix run github:nixos/nixpkgs#reuse` breaks on one of my machines, but not all of them. This may be an issue on my end actually, I'll see if I can debug it >_>
+![image](https://github.com/NixOS/nixpkgs/assets/42209822/646a7a90-6673-49e7-a8f5-393f401308a7)
+
+I don't seem to get it working...

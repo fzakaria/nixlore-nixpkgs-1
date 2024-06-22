@@ -1,20 +1,74 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "link2xt" <link2xt@testrun.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] deltachat-rpc-server: init at 1.136.3
-Date: Sat, 22 Jun 2024 11:26:43 +0000
-Message-ID: <321741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-rpc-server: init at 1.136.3
+Date: Sat, 22 Jun 2024 11:26:44 +0000
+Message-ID: <321741.patch.eb0811c25890@nixpkgs.nixlore.dev>
+In-Reply-To: <321741@nixpkgs.nixlore.dev>
+References: <321741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321741/commits/eb0811c258909db35b4bd167f630f4d705af66cd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #299844.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e9a83b6e25e874b5a497d94401f91b0b7820c890)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321741
-base-commit: 71df49d146c03ed43ec0f2254e442c0c5e389a34
+ .../de/deltachat-rpc-server/package.nix       | 26 +++++++++++++++++++
+ .../libraries/libdeltachat/default.nix        |  3 ++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/de/deltachat-rpc-server/package.nix
+
+diff --git a/pkgs/by-name/de/deltachat-rpc-server/package.nix b/pkgs/by-name/de/deltachat-rpc-server/package.nix
+new file mode 100644
+index 000000000000..6c57548cf9e8
+--- /dev/null
++++ b/pkgs/by-name/de/deltachat-rpc-server/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, libdeltachat
++, perl
++, pkg-config
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "deltachat-rpc-server";
++
++  inherit (libdeltachat) version src cargoLock buildInputs;
++
++  nativeBuildInputs = [
++    perl
++    pkg-config
++  ];
++
++  cargoBuildFlags = [ "--package" "deltachat-rpc-server" ];
++
++  doCheck = false;
++
++  meta = libdeltachat.meta // {
++    description = "Delta Chat RPC server exposing JSON-RPC core API over standard I/O";
++    mainProgram = "deltachat-rpc-server";
++  };
++}
+diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+index 75ba9ab621b2..e11f18907055 100644
+--- a/pkgs/development/libraries/libdeltachat/default.nix
++++ b/pkgs/development/libraries/libdeltachat/default.nix
+@@ -5,6 +5,7 @@
+ , cmake
+ , deltachat-desktop
+ , deltachat-repl
++, deltachat-rpc-server
+ , openssl
+ , perl
+ , pkg-config
+@@ -81,7 +82,7 @@ in stdenv.mkDerivation rec {
+   passthru = {
+     inherit cargoLock;
+     tests = {
+-      inherit deltachat-desktop deltachat-repl;
++      inherit deltachat-desktop deltachat-repl deltachat-rpc-server;
+       python = python3.pkgs.deltachat;
+     };
+   };

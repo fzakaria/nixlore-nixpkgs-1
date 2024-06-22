@@ -1,51 +1,62 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sso-cli: 1.15.1 -> 1.16.1
-Date: Sat, 22 Jun 2024 18:49:04 +0000
-Message-ID: <321816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sso-cli: 1.15.1 -> 1.16.1
+Date: Sat, 22 Jun 2024 18:49:05 +0000
+Message-ID: <321816.patch.0c1205d42b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <321816@nixpkgs.nixlore.dev>
+References: <321816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321816/commits/0c1205d42b6bce2c993279796b6dacc22ac6f9d7
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/synfinatic/aws-sso-cli/compare/v1.15.1...v1.16.1
-- add `getent` to `nativeCheckInputs` needed for new upstream test
-- skip `TestDetectShellBash` on Darwin (requires `dscl`)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/aws-sso-cli/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321816
-base-commit: ef510f80ed5264449122bd6a41be6e6b6aeeae78
+diff --git a/pkgs/tools/admin/aws-sso-cli/default.nix b/pkgs/tools/admin/aws-sso-cli/default.nix
+index dc2dd143c570..8d2b7d54c4dd 100644
+--- a/pkgs/tools/admin/aws-sso-cli/default.nix
++++ b/pkgs/tools/admin/aws-sso-cli/default.nix
+@@ -1,20 +1,22 @@
+ { buildGoModule
+ , fetchFromGitHub
++, getent
+ , lib
+ , makeWrapper
++, stdenv
+ , xdg-utils
+ }:
+ buildGoModule rec {
+   pname = "aws-sso-cli";
+-  version = "1.15.1";
++  version = "1.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "synfinatic";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-MwmSGI3yRIlafRLx9hZzMLBg09mXGBeMaZJLpk+Fy5Y=";
++    hash = "sha256-jFeF/nxJMUO0tH8kgLgV6DIvN9KbcTy19LEvu4Paq8M=";
+   };
+-  vendorHash = "sha256-3jW/8WvZHm66Hf9KLhj/LycCnJupF/zEU/2OcQKt1yg=";
++  vendorHash = "sha256-0ji2i2MSEqd3xxos96FHn9srDOtpvX3mFlaNoiTEa/U=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -28,10 +30,11 @@ buildGoModule rec {
+       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+   '';
+ 
++  nativeCheckInputs = [ getent ];
++
+   checkFlags = [
+-    # requires network access
+     "-skip=TestAWSConsoleUrl|TestAWSFederatedUrl"
+-  ];
++  ] ++ lib.optionals stdenv.isDarwin [ "--skip=TestDetectShellBash" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/synfinatic/aws-sso-cli";

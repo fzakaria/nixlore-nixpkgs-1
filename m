@@ -1,64 +1,20 @@
-From: "Matteo Pacini" <matteo@codecraft.it>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapraid: fix for SMART cmd error
-Date: Sat, 22 Jun 2024 23:40:52 +0000
-Message-ID: <321854.patch.060f49bc44a4@nixpkgs.nixlore.dev>
-In-Reply-To: <321854@nixpkgs.nixlore.dev>
-References: <321854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] deltachat-desktop: 1.44.1 -> 1.46.1
+Date: Sat, 22 Jun 2024 23:41:46 +0000
+Message-ID: <321855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321854/commits/060f49bc44a4ba86417c3551a692645ee4aacab1
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321855
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/snapraid/default.nix | 23 ++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #321047.
 
-diff --git a/pkgs/tools/filesystems/snapraid/default.nix b/pkgs/tools/filesystems/snapraid/default.nix
-index 48a029dd1b06..83353394e009 100644
---- a/pkgs/tools/filesystems/snapraid/default.nix
-+++ b/pkgs/tools/filesystems/snapraid/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  smartmontools,
-+  makeWrapper,
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "snapraid";
-@@ -8,16 +15,26 @@ stdenv.mkDerivation rec {
-     owner = "amadvance";
-     repo = "snapraid";
-     rev = "v${version}";
--    sha256 = "sha256-pkLooA3JZV/rPlE5+JeJN1QW2xAdNu7c/iFFtT4M4vc=";
-+    hash = "sha256-pkLooA3JZV/rPlE5+JeJN1QW2xAdNu7c/iFFtT4M4vc=";
-   };
- 
-   VERSION = version;
- 
-   doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
- 
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    makeWrapper
-+  ];
-+
-   buildInputs = [ ];
- 
-+  # SMART is only supported on Linux and requires the smartmontools package
-+  postInstall = lib.optionalString stdenv.isLinux ''
-+    wrapProgram $out/bin/snapraid \
-+     --prefix PATH : ${lib.makeBinPath [ smartmontools ]}
-+  '';
-+
-   meta = {
-     homepage = "http://www.snapraid.it/";
-     description = "Backup program for disk arrays";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321855
+base-commit: dd868b7bd4d1407d607da0d1d9c5eca89132e2f7

@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bleak: 0.22.1 -> 0.22.2
-Date: Sat, 22 Jun 2024 09:06:37 +0000
-Message-ID: <319779.r2133684320@nixpkgs.nixlore.dev>
-In-Reply-To: <319779@nixpkgs.nixlore.dev>
-References: <319779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: ensure newline in --files-from
+Date: Sat, 22 Jun 2024 09:23:52 +0000
+Message-ID: <319807.c2183958101@nixpkgs.nixlore.dev>
+In-Reply-To: <319807@nixpkgs.nixlore.dev>
+References: <319807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319779#pullrequestreview-2133684320
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319807#issuecomment-2183958101
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Please amend the test in nixos/tests/restic.nix so that it checks that the backup produced by `remote-from-file-backup` has correct contents: we actually have a test that exercises `paths` and `dynamicFilesFrom` at the same time, but that one didn't check backup's contents.
 
-Hi, could you rebase this to staging since this causes like 1000ish rebuilds?
+Other than that, this change seems fine.

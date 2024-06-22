@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "raylas" <raylas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.16.0 -> 2.17.1
-Date: Sat, 22 Jun 2024 16:08:52 +0000
-Message-ID: <321699.merged.1719072532@nixpkgs.nixlore.dev>
-In-Reply-To: <321699@nixpkgs.nixlore.dev>
-References: <321699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 0.37.5 -> 0.38.1
+Date: Sat, 22 Jun 2024 16:09:48 +0000
+Message-ID: <321712.r2133848935@nixpkgs.nixlore.dev>
+In-Reply-To: <321712@nixpkgs.nixlore.dev>
+References: <321712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321699
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321712#pullrequestreview-2133848935
+X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2a622770573866e4e07b95bfead56acac37a4b5.
+Approved.
+
+Reviewed-by: raylas <raylas@users.noreply.github.com>

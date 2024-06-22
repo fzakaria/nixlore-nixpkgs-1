@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioopenexchangerates: 0.4.12 -> 0.4.13
-Date: Sat, 22 Jun 2024 07:20:12 +0000
-Message-ID: <321692.patch.858da48acede@nixpkgs.nixlore.dev>
-In-Reply-To: <321692@nixpkgs.nixlore.dev>
-References: <321692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.phpstan: 1.11.4 -> 1.11.5
+Date: Sat, 22 Jun 2024 07:22:23 +0000
+Message-ID: <321631.merged.1719040943@nixpkgs.nixlore.dev>
+In-Reply-To: <321631@nixpkgs.nixlore.dev>
+References: <321631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321692/commits/858da48acede3d228e457ebbdccbcea46c06e31c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321631
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aioopenexchangerates/compare/refs/tags/v0.4.12...v0.4.13
-
-Changelog: https://github.com/MartinHjelmare/aioopenexchangerates/blob/v0.4.13/CHANGELOG.md
----
- .../python-modules/aioopenexchangerates/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioopenexchangerates/default.nix b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-index 8f098bb091a8..b68120fee83e 100644
---- a/pkgs/development/python-modules/aioopenexchangerates/default.nix
-+++ b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioopenexchangerates";
--  version = "0.4.12";
-+  version = "0.4.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aioopenexchangerates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-A9d7nAqVwiIsS6f+A4PCGbONdhZb55JSmNuAFG990Ek=";
-+    hash = "sha256-xVEyBE33gncw1h0/T7UJap8jd2KELBHSIlNE13YfIZA=";
-   };
- 
-   postPatch = ''
+Merged into master as f914aa48a81007d15a9d5a1854955c21f3cd596c.

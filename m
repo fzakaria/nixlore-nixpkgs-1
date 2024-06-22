@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgnome-keyring: Unify
-Date: Sat, 22 Jun 2024 17:33:40 +0000
-Message-ID: <321785.r2133862329@nixpkgs.nixlore.dev>
-In-Reply-To: <321785@nixpkgs.nixlore.dev>
-References: <321785@nixpkgs.nixlore.dev>
+Subject: Re: `flutter323` does not actually provide the beta version
+Date: Sat, 22 Jun 2024 17:35:23 +0000
+Message-ID: <321798.c2184123618@nixpkgs.nixlore.dev>
+In-Reply-To: <321798@nixpkgs.nixlore.dev>
+References: <321798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321785#pullrequestreview-2133862329
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321798#issuecomment-2184123618
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall.
+Using both versions in the same dev shell?

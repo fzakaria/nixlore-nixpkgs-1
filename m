@@ -1,17 +1,17 @@
-From: "raylas" <raylas@users.noreply.github.com>
+From: "Dokkae6949" <Dokkae6949@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnictl: 0.37.5 -> 0.38.1
-Date: Sat, 22 Jun 2024 16:09:48 +0000
-Message-ID: <321712.r2133848935@nixpkgs.nixlore.dev>
-In-Reply-To: <321712@nixpkgs.nixlore.dev>
-References: <321712@nixpkgs.nixlore.dev>
+Subject: Re: catppuccin-cursors incorrect symlinks with home-manager
+Date: Sat, 22 Jun 2024 16:22:45 +0000
+Message-ID: <321781.c2184088669@nixpkgs.nixlore.dev>
+In-Reply-To: <321781@nixpkgs.nixlore.dev>
+References: <321781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321712#pullrequestreview-2133848935
-X-GitHub-Login: raylas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321781#issuecomment-2184088669
+X-GitHub-Login: Dokkae6949
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Whoops that might make sense >.>
 
-Reviewed-by: raylas <raylas@users.noreply.github.com>
+Tho it did work at one point. I suppose there was a breaking change that just changed the name from upper to lower case

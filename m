@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: init at 2.24.11.85
-Date: Sat, 22 Jun 2024 10:06:49 +0000
-Message-ID: <321464.r2133691050@nixpkgs.nixlore.dev>
-In-Reply-To: <321464@nixpkgs.nixlore.dev>
-References: <321464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop lheckemann
+Date: Sat, 22 Jun 2024 10:07:26 +0000
+Message-ID: <321519.c2183968019@nixpkgs.nixlore.dev>
+In-Reply-To: <321519@nixpkgs.nixlore.dev>
+References: <321519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321464#pullrequestreview-2133691050
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321519#issuecomment-2183968019
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I am very sorry to see you leaving Linus . Thanks for everything.

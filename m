@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sbclPackages.cl-autowrap: compile cl-autowrap/libffi
-Date: Sat, 22 Jun 2024 09:49:55 +0000
-Message-ID: <278663.r2133689300@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 10:15:32 +0000
+Message-ID: <278663.c2183970159@nixpkgs.nixlore.dev>
 In-Reply-To: <278663@nixpkgs.nixlore.dev>
 References: <278663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278663#pullrequestreview-2133689300
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278663#issuecomment-2183970159
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+@ofborg build sbcl.pkgs.cl-autowrap

@@ -1,49 +1,54 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP: bambu-studio, orca-sclicer: update
-Date: Sat, 22 Jun 2024 07:04:04 +0000
-Message-ID: <321685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bambu-studio: 01.09.00.70 -> 01.09.03.50
+Date: Sat, 22 Jun 2024 07:04:05 +0000
+Message-ID: <321685.patch.2e1a33acc54b@nixpkgs.nixlore.dev>
+In-Reply-To: <321685@nixpkgs.nixlore.dev>
+References: <321685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321685/commits/2e1a33acc54bbe65d931491045a971929214e26d
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #321679
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bambu-studio/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321685
-base-commit: d46ea5f4ed39a3d7c6381f806aa9afb91b8874df
+diff --git a/pkgs/applications/misc/bambu-studio/default.nix b/pkgs/applications/misc/bambu-studio/default.nix
+index 70812441d348..1c2be45b6602 100644
+--- a/pkgs/applications/misc/bambu-studio/default.nix
++++ b/pkgs/applications/misc/bambu-studio/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   openexr,
++  opencv,
+   jemalloc,
+   c-blosc,
+   binutils,
+@@ -65,13 +66,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bambu-studio";
+-  version = "01.09.00.70";
++  version = "01.09.03.50";
+ 
+   src = fetchFromGitHub {
+     owner = "bambulab";
+     repo = "BambuStudio";
+     rev = "v${version}";
+-    hash = "sha256-RBctBhKo7mjxsP7OJhGfoU1eIiGVuMiAqwwSU+gsMds=";
++    hash = "sha256-B8p2FNe5vuDNo6Uw3bjYyPykXe0mUOLvWkTBYmRBKUo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -107,6 +108,7 @@ stdenv.mkDerivation rec {
+     mpfr
+     nlopt
+     opencascade-occt
++    opencv
+     openvdb_tbb_2021_8
+     pcre
+     tbb_2021_11

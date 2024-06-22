@@ -1,25 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cavalcade
-Date: Sat, 22 Jun 2024 13:31:24 +0000
-Message-ID: <321764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud: darwin support
+Date: Sat, 22 Jun 2024 13:31:45 +0000
+Message-ID: <321727.r2133811815@nixpkgs.nixlore.dev>
+In-Reply-To: <321727@nixpkgs.nixlore.dev>
+References: <321727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321764
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321727#pullrequestreview-2133811815
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Python wrapper for [C.A.V.A.](https://github.com/karlstav/cava) utility with his own drawing window, gui settings and basic audio player functions. ([Video demo](https://www.youtube.com/watch?v=wAZ6MnVueNY))
+The diff looks reasonable to me (though I lack a darwin system to test with), thank you.
 
-**Metadata**
-
-* homepage URL: https://github.com/worron/cavalcade
-* source URL: https://github.com/worron/cavalcade
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/321764
+Reviewed-by: cpu <cpu@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: add qtgraphicaleffects
-Date: Fri, 21 Jun 2024 10:45:43 +0000
-Message-ID: <300959.c2182505278@nixpkgs.nixlore.dev>
-In-Reply-To: <300959@nixpkgs.nixlore.dev>
-References: <300959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monado: install monado-vulkan-layers
+Date: Sat, 22 Jun 2024 02:25:44 +0000
+Message-ID: <301044.c2183705026@nixpkgs.nixlore.dev>
+In-Reply-To: <301044@nixpkgs.nixlore.dev>
+References: <301044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300959#issuecomment-2182505278
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044#issuecomment-2183705026
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+> Theoretically at least. I have no way to test it right now.
+
+Can confirm that it does work :)

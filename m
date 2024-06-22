@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] devenv: init at 1.0.1
-Date: Tue, 18 Jun 2024 10:15:27 +0000
-Message-ID: <297952.closed.1718705727@nixpkgs.nixlore.dev>
-In-Reply-To: <297952@nixpkgs.nixlore.dev>
-References: <297952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix venv creation in Python environments
+Date: Sat, 22 Jun 2024 15:39:51 +0000
+Message-ID: <297628.c2184076857@nixpkgs.nixlore.dev>
+In-Reply-To: <297628@nixpkgs.nixlore.dev>
+References: <297628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297952
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297628#issuecomment-2184076857
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-build-python-virtualenv-with-packages-provided-by-python3-withpackages/24766/16

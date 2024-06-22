@@ -1,47 +1,72 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] amdgpu: add kernelModule.patches option
-Date: Sat, 22 Jun 2024 04:08:01 +0000
-Message-ID: <321663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/amdgpu: rename initrd option
+Date: Sat, 22 Jun 2024 04:08:02 +0000
+Message-ID: <321663.patch.12b50956d1b8@nixpkgs.nixlore.dev>
+In-Reply-To: <321663@nixpkgs.nixlore.dev>
+References: <321663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321663/commits/12b50956d1b848cbbef8fa268908bed072c54a81
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/amdgpu.nix | 25 ++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321663
-base-commit: 7a2c2ffb6b059f4800aca8d97b846103808fb635
+diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
+index 4aff9cdd077d..1da97d3b7754 100644
+--- a/nixos/modules/services/hardware/amdgpu.nix
++++ b/nixos/modules/services/hardware/amdgpu.nix
+@@ -17,11 +17,6 @@ in
+       which is only available in the `radeon` driver
+     '';
+ 
+-    initrd.enable = lib.mkEnableOption ''
+-      loading `amdgpu` kernelModule in stage 1.
+-      Can fix lower resolution in boot screen during initramfs phase
+-    '';
+-
+     overdrive = {
+       enable = lib.mkEnableOption ''`amdgpu` overdrive mode for overclocking'';
+ 
+@@ -39,10 +34,28 @@ in
+       };
+     };
+ 
++    kernelModule = {
++      inInitrd = lib.mkEnableOption ''
++        installing the `amdgpu` kernelModule into the initrd; making it
++        available in stage 1 of the boot process.
++
++        This allows for an earlier modeset to apply the preferred resolution in
++        the beginning of the initramfs phase rather than after it.
++      '';
++    };
++
+     opencl.enable = lib.mkEnableOption ''OpenCL support using ROCM runtime library'';
+     # cfg.amdvlk option is defined in ./amdvlk.nix module
+   };
+ 
++  imports = [
++    # This can be removed post 24.11; it was only ever in unstable
++    (lib.mkRenamedOptionModule
++      [ "hardware" "amdgpu" "initrd" "enable" ]
++      [ "hardware" "amdgpu" "kernelModule" "inInitrd" ]
++    )
++  ];
++
+   config = {
+     boot.kernelParams =
+       lib.optionals cfg.legacySupport.enable [
+@@ -55,7 +68,7 @@ in
+         "amdgpu.ppfeaturemask=${cfg.overdrive.ppfeaturemask}"
+       ];
+ 
+-    boot.initrd.kernelModules = lib.optionals cfg.initrd.enable [ "amdgpu" ];
++    boot.initrd.kernelModules = lib.optionals cfg.kernelModule.inInitrd [ "amdgpu" ];
+ 
+     hardware.graphics = lib.mkIf cfg.opencl.enable {
+       enable = lib.mkDefault true;

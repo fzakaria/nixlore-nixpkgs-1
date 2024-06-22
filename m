@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conkeyscan: init at 1.0.0
-Date: Sat, 22 Jun 2024 14:15:27 +0000
-Message-ID: <320784.c2184050092@nixpkgs.nixlore.dev>
-In-Reply-To: <320784@nixpkgs.nixlore.dev>
-References: <320784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyseerr: fix update script
+Date: Sat, 22 Jun 2024 14:51:07 +0000
+Message-ID: <320886.r2133835097@nixpkgs.nixlore.dev>
+In-Reply-To: <320886@nixpkgs.nixlore.dev>
+References: <320886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320784#issuecomment-2184050092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320886#pullrequestreview-2133835097
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 320784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+LGTM
 
-- conkeyscan
-- conkeyscan.dist
-- python311Packages.random-user-agent
-- python311Packages.random-user-agent.dist
-- python312Packages.random-user-agent
-- python312Packages.random-user-agent.dist
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

@@ -1,76 +1,49 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsLLVM.linux
-Date: Sat, 22 Jun 2024 05:07:14 +0000
-Message-ID: <321667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] supermariowar: init at 2.0-unstable-2024-06-22
+Date: Sat, 22 Jun 2024 05:07:48 +0000
+Message-ID: <321668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321667
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321668
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+Add the package supermariowar.
+A fan-made multiplayer Super Mario Bros. style deathmatch game
 
-Steps to reproduce the behavior:
-1. build `pkgsLLVM.linux`
+## Things done
 
-### Build log
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-*Note*: error message is not present and could not be found even with scrolling for several hundred lines.
-```
-linux>   BTF [M] net/vmw_vsock/vmw_vsock_virtio_transport.ko
-linux>   LD [M]  net/vmw_vsock/vsock_loopback.ko
-linux>   BTF [M] net/vmw_vsock/vmw_vsock_virtio_transport_common.ko
-linux>   BTF [M] net/vmw_vsock/hv_sock.ko
-linux>   LD [M]  net/nsh/nsh.ko
-linux>   LD [M]  net/hsr/hsr.ko
-linux>   BTF [M] net/vmw_vsock/vsock_loopback.ko
-linux>   LD [M]  net/qrtr/qrtr.ko
-linux>   LD [M]  net/qrtr/qrtr-smd.ko
-linux>   LD [M]  net/qrtr/qrtr-tun.ko
-linux>   LD [M]  net/qrtr/qrtr-mhi.ko
-linux>   BTF [M] net/nsh/nsh.ko
-linux>   LD [M]  virt/lib/irqbypass.ko
-linux>   BTF [M] net/hsr/hsr.ko
-linux>   BTF [M] net/qrtr/qrtr.ko
-linux>   BTF [M] net/qrtr/qrtr-smd.ko
-linux>   BTF [M] net/qrtr/qrtr-tun.ko
-linux>   BTF [M] net/qrtr/qrtr-mhi.ko
-linux>   BTF [M] virt/lib/irqbypass.ko
-linux> make: *** [../Makefile:234: __sub-make] Error 2
-```
-### Additional context
-
-Builds on aarch6-linux, x86_64-linux fails.
-
-### Notify maintainers
-
-@TredwellGit
-@Ma27
-@NeQuissimus
-@alyssais
-@thoughtpolice
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.31, NixOS, 24.05 (Uakari), 24.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"expidus, nixos-22.11"`
- - channels(ross): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321667
+GitHub: https://github.com/NixOS/nixpkgs/pull/321668
+base-commit: 736555406c2a59499046a31827a1470b6c29402d

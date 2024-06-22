@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioairzone-cloud: 0.5.2 -> 0.5.3
-Date: Sat, 22 Jun 2024 02:23:27 +0000
-Message-ID: <321646.patch.e502a1643941@nixpkgs.nixlore.dev>
-In-Reply-To: <321646@nixpkgs.nixlore.dev>
-References: <321646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abcl: fix visibility of CLASSPATH
+Date: Sat, 22 Jun 2024 02:46:54 +0000
+Message-ID: <321645.rc1649537135@nixpkgs.nixlore.dev>
+In-Reply-To: <321645.patch.993ce594b52b@nixpkgs.nixlore.dev>
+References: <321645@nixpkgs.nixlore.dev> <321645.patch.993ce594b52b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321646/commits/e502a16439413c7f53be0bf78cd35b57207eb22e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321645#discussion_r1649537135
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioairzone-cloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+> @@ -36,31 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    makeWrapper ${jre}/bin/java $out/bin/abcl \
+> -      --add-flags "-classpath $out/lib/abcl/\*" \
+> -      ${lib.optionalString (lib.versionAtLeast jre.version "17")
+> -        # Fix for https://github.com/armedbear/abcl/issues/484
+> -        "--add-flags --add-opens=java.base/java.util.jar=ALL-UNNAMED \\"
+> -      }
+> -      --add-flags org.armedbear.lisp.Main
+> +    cp abcl $out/bin
 
-diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-index f3304a4b617c..21957343c838 100644
---- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
-+++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioairzone-cloud";
--  version = "0.5.2";
-+  version = "0.5.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = "aioairzone-cloud";
-     rev = "refs/tags/${version}";
--    hash = "sha256-06r6Q+MdEirLiPrx71NDp8oeRJzqgDg8FtXt46vHutE=";
-+    hash = "sha256-HI6ZSplKS8V+lfkyx1H8wcSPbNxJNF7h5qn7s75qCtI=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+    install -Dm444 abcl -t $out/bin
+```
+and then you won't need to change the `mkdir` line

@@ -1,295 +1,52 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <galkowskikasper@gmail.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sbclPackages.nyxt: remove
-Date: Sat, 22 Jun 2024 22:28:03 +0000
-Message-ID: <321845.patch.0875a51bda41@nixpkgs.nixlore.dev>
-In-Reply-To: <321845@nixpkgs.nixlore.dev>
-References: <321845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] llvm-ez80: init at 0-unstable-2023-12-13
+Date: Sat, 22 Jun 2024 22:33:53 +0000
+Message-ID: <321846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845/commits/0875a51bda41592cd560792c8c34a4260a65def1
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321846
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's now built from release tarball with make. It's been removed from upstream quicklisp, too.
----
- pkgs/development/lisp-modules/packages.nix | 265 ---------------------
- 1 file changed, 265 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 87103e5ff3f5..cf7eeb44ca3b 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -206,271 +206,6 @@ let
-     lispLibs = super.mathkit.lispLibs ++ [ super.sb-cga ];
-   };
- 
--  cl-colors2_0_5_4 = build-asdf-system {
--    inherit (super.cl-colors2) pname systems lispLibs;
--    version = "0.5.4";
--
--    src = pkgs.fetchgit {
--      url = "https://codeberg.org/cage/cl-colors2";
--      rev = "v0.5.4";
--      sha256 = "sha256-JbT1BKjaXDwdlzHLPjX1eg0RMIOT86R17SPgbe2h+tA=";
--    };
--  };
--
--  prompter = build-asdf-system rec {
--    pname = "prompter";
--    version = "20240108-git";
--
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "prompter";
--      rev = "7890ed5d02e70aba01ceb964c6ee4f40776e7dc0";
--      hash = "sha256-rRKtpSKAqfzvnlC3NQ4840RrlbBUpI4V6uX6p5hRJWQ=";
--    };
--
--    lispLibs = [
--      self.cl-containers
--      self.nclasses
--      self.alexandria
--      self.calispel
--      self.closer-mop
--      self.lparallel
--      self.moptilities
--      self.serapeum
--      self.str
--      self.trivial-package-local-nicknames
--    ];
--
--  };
--
--  njson = build-asdf-system rec {
--    pname = "njson";
--    version = "1.2.2";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "njson";
--      rev = version;
--      sha256 = "sha256-kw5DD0GJp/TeCiYATBY8GL8UKqYS6Q4j0a0eQsdcZRc=";
--    };
--    lispLibs = [ self.cl-json self.com_dot_inuoe_dot_jzon];
--    systems = [ "njson" "njson/cl-json" "njson/jzon"];
--  };
--
--  nsymbols = build-asdf-system rec {
--    pname = "nsymbols";
--    version = "0.3.2";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "nsymbols";
--      rev = version;
--      sha256 = "sha256-psk29WEA7Hxgp29oUniBNvI+lyZfMkdpa5A7okc6kKs=";
--    };
--    lispLibs = [ self.closer-mop ];
--    systems = [ "nsymbols" "nsymbols/star" ];
--
--  };
--
--  nclasses = build-asdf-system rec {
--    pname = "nclasses";
--    version = "0.6.1";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "nclasses";
--      rev = version;
--      sha256 = "sha256-foXmaLxMYMFieB2Yd2iPsU4EX5kLXq7kyElqGZ47OgI=";
--    };
--    lispLibs = [ self.moptilities ];
--  };
--
--  nfiles = build-asdf-system rec {
--    pname = "nfiles";
--    version = "1.1.4";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "nfiles";
--      rev = version;
--      sha256 = "sha256-4rhpBErQgZHcwZRblxgiYaUmKalvllSbJjnRteDVH6k=";
--    };
--    lispLibs = [
--      self.nclasses
--      self.quri
--      self.alexandria
--      self.iolib
--      self.serapeum
--      self.trivial-garbage
--      self.trivial-package-local-nicknames
--      self.trivial-types
--    ];
--  };
--
--  nhooks = build-asdf-system rec {
--    pname = "nhooks";
--    version = "1.2.2";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "nhooks";
--      rev = version;
--      hash = "sha256-6A3fsemsv2KbTmdGMQeL9iHFUBHc4kK6CRNVyc91LdU=";
--    };
--    lispLibs = with self; [ bordeaux-threads closer-mop serapeum ];
--  };
--
--  nkeymaps = build-asdf-system rec {
--    pname = "nkeymaps";
--    version = "1.1.1";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "nkeymaps";
--      rev = version;
--      hash = "sha256-/t85Yh4EvnSyIM6xeDBLmfVz3wddmavInXzeYafNMJ0=";
--    };
--    lispLibs = with self; [ alexandria fset trivial-package-local-nicknames
--                            str ];
--  };
--
--
--  history-tree = build-asdf-system rec {
--    pname = "history-tree";
--    version = "0.1.2";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "history-tree";
--      rev = version;
--      hash = "sha256-wpVONvShNnvrPOlbNoX/t9sYiwxnIKnnJaJyALEyeNg=";
--    };
--    lispLibs = with self; [
--      alexandria
--      cl-custom-hash-table
--      local-time
--      nclasses
--      trivial-package-local-nicknames
--    ];
--  };
--
--  nyxt-gtk = build-asdf-system {
--    pname = "nyxt";
--    version = "3.11.6";
--
--    lispLibs = (with self; [
--      alexandria
--      bordeaux-threads
--      calispel
--      cl-base64
--      cl-gopher
--      cl-html-diff
--      cl-json
--      cl-ppcre
--      cl-ppcre-unicode
--      cl-prevalence
--      cl-qrencode
--      cl-tld
--      closer-mop
--      dissect
--      moptilities
--      dexador
--      enchant
--      flexi-streams
--      idna
--      iolib
--      lass
--      local-time
--      lparallel
--      log4cl
--      montezuma
--      ndebug
--      osicat
--      parenscript
--      py-configparser
--      serapeum
--      str
--      phos
--      plump
--      clss
--      spinneret
--      trivia
--      trivial-features
--      trivial-garbage
--      trivial-package-local-nicknames
--      trivial-types
--      unix-opts
--      cluffer
--      cl-cffi-gtk
--      quri
--      sqlite
--      trivial-clipboard
--      cl-gobject-introspection
--      cl-webkit2
--      slynk
--      iterate
--      symbol-munger
--      history-tree
--      nhooks
--      nkeymaps
--      prompter
--      cl-colors2_0_5_4
--      njson
--      nsymbols
--      nclasses
--      nfiles
--      cl-containers
--      swank
--    ]);
--
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "nyxt";
--      rev = "3.11.6";
--      hash = "sha256-o+4LnSNyhdz5YAjNQJuE2ERtt48PckjKfts9QVRw82A=";
--    };
--
--    nativeBuildInputs = [ pkgs.makeWrapper ];
--
--    buildInputs = [
--      # needed for GSETTINGS_SCHEMAS_PATH
--      pkgs.gsettings-desktop-schemas pkgs.glib pkgs.gtk3
--
--      # needed for XDG_ICON_DIRS
--      pkgs.adwaita-icon-theme
--    ];
--
--    # This patch removes the :build-operation component from the nyxt/gi-gtk-application system.
--    # This is done because if asdf:operate is used and the operation matches the system's :build-operation
--    # then output translations are ignored, causing the result of the operation to be placed where
--    # the .asd is located, which in this case is the nix store.
--    # see: https://gitlab.common-lisp.net/asdf/asdf/-/blob/master/doc/asdf.texinfo#L2582
--    patches = [ ./patches/nyxt-remove-build-operation.patch ];
--
--    NASDF_USE_LOGICAL_PATHS = true;
--
--    buildScript = pkgs.writeText "build-nyxt.lisp" ''
--      (load "${super.alexandria.asdfFasl}/asdf.${super.alexandria.faslExt}")
--      (require :uiop)
--      (let ((pwd (uiop:ensure-directory-pathname (uiop/os:getcwd))))
--        (asdf:load-asd (uiop:merge-pathnames* "libraries/nasdf/nasdf.asd" pwd))
--        (asdf:load-asd (uiop:merge-pathnames* "nyxt.asd" pwd)))
--      ;; There's a weird error while copy/pasting in Nyxt that manifests with sb-ext:save-lisp-and-die, so we use asdf:operare :program-op instead
--      (asdf:operate :program-op :nyxt/gi-gtk-application)
--    '';
--
--    # TODO(kasper): use wrapGAppsHook3
--    installPhase = ''
--      mkdir -pv $out
--      cp -r * $out
--      rm -fv $out/nyxt
--      mkdir -p $out/bin
--      cp -v nyxt $out/bin
--      wrapProgram $out/bin/nyxt \
--        --prefix LD_LIBRARY_PATH : $LD_LIBRARY_PATH \
--        --prefix XDG_DATA_DIRS : $XDG_ICON_DIRS \
--        --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
--        --prefix GI_TYPELIB_PATH : $GI_TYPELIB_PATH \
--        --prefix GIO_EXTRA_MODULES ":" ${pkgs.dconf.lib}/lib/gio/modules/ \
--        --prefix GIO_EXTRA_MODULES ":" ${pkgs.glib-networking}/lib/gio/modules/
--    '';
--  };
--
--  nyxt = self.nyxt-gtk;
--
-   stumpwm = super.stumpwm.overrideLispAttrs (o: rec {
-     version = "22.11";
-     src = pkgs.fetchFromGitHub {
+llvm-ez80 is a fork of the LLVM compiler by @jacobly0 that supports compiling for the (e)Z80 targets. It is primarily meant for the TI-84 Plus CE, but is also used by the Agon Light community. it can be found [on jacobly's profile](https://github.com/jacobly0/llvm-project).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+    - Built on a previous version which had a merged config and build stage
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - The package has not been run or tested as it would be better to test when the TI-84 Plus CE C Toolchain gets added to nixpkgs.
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - See the note above. I did run the executables with no arguments, and they didn't crash.
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321846
+base-commit: 2104a4ee5fd7ce9a661ba118ab0b457a0398b929

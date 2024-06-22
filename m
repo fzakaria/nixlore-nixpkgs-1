@@ -1,21 +1,28 @@
-From: "DSeeLP" <DSeeLP@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] finamp: init at 0.9.8-beta
-Date: Sat, 22 Jun 2024 14:36:40 +0000
-Message-ID: <315139.c2184055943@nixpkgs.nixlore.dev>
-In-Reply-To: <315139@nixpkgs.nixlore.dev>
-References: <315139@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 17:46:14 +0000
+Message-ID: <315139.rc1649753804@nixpkgs.nixlore.dev>
+In-Reply-To: <315139.rc1649579015@nixpkgs.nixlore.dev>
+References: <315139@nixpkgs.nixlore.dev> <315139.rc1649579015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#issuecomment-2184055943
-X-GitHub-Login: DSeeLP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#discussion_r1649753804
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    repo = "finamp";
+> +    rev = version;
+> +    hash = "sha256-lvjhA+hdCXgDsrNhNw4Tiq6ZgkYlPuMeHha8OJNF1TI=";
+> +  };
+> +  pubspecLock = lib.importJSON ./pubspec.lock.json;
+> +
+> +  nativeBuildInputs = [ patchelf ];
+> +  buildInputs = [ mpv xdg-user-dirs ];
 
-  3 packages built:
-
-- finamp
-- finamp.debug
-- finamp.pubcache
+Ok great. Works perfectly now @DSeeLP 
+Good work!

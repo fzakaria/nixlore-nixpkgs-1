@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.requests-cache: 1.2.0 -> 1.2.1
-Date: Sat, 22 Jun 2024 11:29:52 +0000
-Message-ID: <320952.merged.1719055792@nixpkgs.nixlore.dev>
-In-Reply-To: <320952@nixpkgs.nixlore.dev>
-References: <320952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] major updates, python 3.12 as default - 2024-06-19
+Date: Sat, 22 Jun 2024 11:38:59 +0000
+Message-ID: <320924.c2183997602@nixpkgs.nixlore.dev>
+In-Reply-To: <320924@nixpkgs.nixlore.dev>
+References: <320924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320952
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320924#issuecomment-2183997602
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb8d115578097c6555fb21cad176afd6c72f184.
+https://shells.darmstadt.ccc.de/~hexa/284.html

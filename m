@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiomealie: init at 0.4.0
-Date: Sat, 22 Jun 2024 18:18:00 +0000
-Message-ID: <321758.merged.1719080280@nixpkgs.nixlore.dev>
-In-Reply-To: <321758@nixpkgs.nixlore.dev>
-References: <321758@nixpkgs.nixlore.dev>
+Subject: Re: catppuccin-cursors incorrect symlinks with home-manager
+Date: Sat, 22 Jun 2024 18:21:33 +0000
+Message-ID: <321781.c2184139169@nixpkgs.nixlore.dev>
+In-Reply-To: <321781@nixpkgs.nixlore.dev>
+References: <321781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321758
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321781#issuecomment-2184139169
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d8dda4f86d6328a713575310ff7883547412c0.
+Same thing happened [with catppuccin-gtk](https://github.com/NixOS/nixpkgs/issues/298926#issuecomment-2018201465). As I mentioned there, sure we could standardise case/naming/etc within nixpkgs, but it'd be even more confusing for a new user to read the upstream code/docs and find that nixpkgs is doing something completely different. Hence I'd suggest we (continue to) follow upstream.

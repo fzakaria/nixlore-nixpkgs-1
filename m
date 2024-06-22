@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-compressor: 4.4 -> 4.5
-Date: Sat, 22 Jun 2024 10:32:51 +0000
-Message-ID: <321730.patch.b15911a247b6@nixpkgs.nixlore.dev>
-In-Reply-To: <321730@nixpkgs.nixlore.dev>
-References: <321730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: add webrtc support on wayland
+Date: Sat, 22 Jun 2024 10:48:58 +0000
+Message-ID: <321710.r2133696261@nixpkgs.nixlore.dev>
+In-Reply-To: <321710@nixpkgs.nixlore.dev>
+References: <321710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321730/commits/b15911a247b6abeb4defb9d324956d1caa4b76e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321710#pullrequestreview-2133696261
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-compressor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/django-compressor/default.nix b/pkgs/development/python-modules/django-compressor/default.nix
-index 086987f4dabc..cf818ce7581e 100644
---- a/pkgs/development/python-modules/django-compressor/default.nix
-+++ b/pkgs/development/python-modules/django-compressor/default.nix
-@@ -26,13 +26,13 @@
- 
- buildPythonPackage rec {
-   pname = "django-compressor";
--  version = "4.4";
-+  version = "4.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "django_compressor";
-     inherit version;
--    hash = "sha256-GwrMnPup9pvDjnxB2psNcKILyVWHtkP/75YJz0YGT2c=";
-+    hash = "sha256-nZjJBbdBvmywmtgowdIqn/kkTdCII+KSavjd0YccPGU=";
-   };
- 
-   build-system = [
+i'm a bit confused here. what exactly does this flag solve? from my testing, both audio and video sharing work perfectly fine without this - as intended through venmic. is this not the case for you?
+
+in any case, the commit message should also be changed. this does not "add webrtc support". webrtc is already enabled by default for this build of electron, and this flag doesn't enable it

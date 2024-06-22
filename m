@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux/common-config: fix version conditionals
-Date: Sat, 22 Jun 2024 06:46:24 +0000
-Message-ID: <321675.c2183860052@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 06:46:26 +0000
+Message-ID: <321675.c2183860060@nixpkgs.nixlore.dev>
 In-Reply-To: <321675@nixpkgs.nixlore.dev>
 References: <321675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321675#issuecomment-2183860052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321675#issuecomment-2183860060
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

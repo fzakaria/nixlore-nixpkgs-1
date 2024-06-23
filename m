@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awatcher: init at 0.3.0
-Date: Fri, 21 Jun 2024 20:06:14 +0000
-Message-ID: <287858.c2183382371@nixpkgs.nixlore.dev>
-In-Reply-To: <287858@nixpkgs.nixlore.dev>
-References: <287858@nixpkgs.nixlore.dev>
+Subject: Re: k3s: GPU Passthrough for Nvidia / AMD / Intel
+Date: Sun, 23 Jun 2024 11:41:28 +0000
+Message-ID: <288037.c2184954946@nixpkgs.nixlore.dev>
+In-Reply-To: <288037@nixpkgs.nixlore.dev>
+References: <288037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287858#issuecomment-2183382371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288037#issuecomment-2184954946
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@OlfillasOdikno thanks, I use your plugin as well for now. I had problems that some containers didn't see libnvml.so.1, nor the generated CDIs.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4129
+> GPU pass through is:
+
+Question regarding scope: does this issue inlcude shared GPU use? I'm not sure how involved it is.

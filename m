@@ -1,31 +1,27 @@
-From: "Lewis Arias" <lewisgarias@outlook.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldtk: install desktop icon in correct directory
-Date: Sun, 23 Jun 2024 22:11:50 +0000
-Message-ID: <322050.patch.38ca339cfb1e@nixpkgs.nixlore.dev>
-In-Reply-To: <322050@nixpkgs.nixlore.dev>
-References: <322050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs and org: backport a security fix
+Date: Sun, 23 Jun 2024 22:12:55 +0000
+Message-ID: <321871.rc1650195473@nixpkgs.nixlore.dev>
+In-Reply-To: <321871.rc1649985896@nixpkgs.nixlore.dev>
+References: <321871@nixpkgs.nixlore.dev> <321871.rc1649985896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322050/commits/38ca339cfb1ecc0b18fc4e4b2bc1a918cc8425ce
-X-GitHub-Login: ArtixBTW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#discussion_r1650195473
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ldtk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+> @@ -64,6 +64,25 @@ self: let
+> [...]
+> +          (pkgs.fetchpatch {
+> +            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
+> +            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
+> +            stripLen = 1;
+> +          })
+> +        ];
+> +        postPatch = old.postPatch or "" + "\n" + ''
+> +          cd ..
 
-diff --git a/pkgs/applications/editors/ldtk/default.nix b/pkgs/applications/editors/ldtk/default.nix
-index f93e0c62e385..4e05fc2b3911 100644
---- a/pkgs/applications/editors/ldtk/default.nix
-+++ b/pkgs/applications/editors/ldtk/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm644 'LDtk ${finalAttrs.version} installer.AppImage' $out/share/ldtk.AppImage
-     makeWrapper ${appimage-run}/bin/appimage-run $out/bin/ldtk \
-       --add-flags $out/share/ldtk.AppImage
--    install -Dm644 src/ldtk.png $out/share/icons/hicolor/1024x1024/apps/ldtk.png
-+    install -Dm644 src/ldtk.png $out/share/icons/hicolor/512x512/apps/ldtk.png
- 
-     runHook postInstall
-   '';
+Pushed the `pushd`/`popd` version which has its own side effects.

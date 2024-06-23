@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio5: 5.18 -> 5.19
-Date: Sun, 23 Jun 2024 14:12:47 +0000
-Message-ID: <321780.rc1650085293@nixpkgs.nixlore.dev>
-In-Reply-To: <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
-References: <321780@nixpkgs.nixlore.dev> <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydantic-core: fix cargoDeps hash
+Date: Sun, 23 Jun 2024 14:14:31 +0000
+Message-ID: <321960.c2185007205@nixpkgs.nixlore.dev>
+In-Reply-To: <321960@nixpkgs.nixlore.dev>
+References: <321960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321780#discussion_r1650085293
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321960#issuecomment-2185007205
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-> @@ -27,11 +27,12 @@
-> [...]
->    pname = "bitwig-studio";
-> -  version = "5.1.8";
-> +  version = "5.1.9";
->  
->    src = fetchurl {
-> -    url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
-> -    sha256 = "sha256-KxNLae/uTYL1m/X+/7wr7hhKfw31NpB9Mw9RzfrTuus=";
-> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
-
-How about using the canonical `https://downloads-secure.bitwig.com/5.1.9/bitwig-studio-5.1.9.deb` ?
+Can't reproduce after picking the latest pydantic-core update on top of master. What platform are you on?

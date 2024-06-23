@@ -1,28 +1,24 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] finamp: init at 0.9.8-beta
-Date: Sat, 22 Jun 2024 17:46:14 +0000
-Message-ID: <315139.rc1649753804@nixpkgs.nixlore.dev>
-In-Reply-To: <315139.rc1649579015@nixpkgs.nixlore.dev>
-References: <315139@nixpkgs.nixlore.dev> <315139.rc1649579015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
+Date: Sun, 23 Jun 2024 01:05:46 +0000
+Message-ID: <315143.c2184282304@nixpkgs.nixlore.dev>
+In-Reply-To: <315143@nixpkgs.nixlore.dev>
+References: <315143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#discussion_r1649753804
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#issuecomment-2184282304
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    repo = "finamp";
-> +    rev = version;
-> +    hash = "sha256-lvjhA+hdCXgDsrNhNw4Tiq6ZgkYlPuMeHha8OJNF1TI=";
-> +  };
-> +  pubspecLock = lib.importJSON ./pubspec.lock.json;
-> +
-> +  nativeBuildInputs = [ patchelf ];
-> +  buildInputs = [ mpv xdg-user-dirs ];
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Ok great. Works perfectly now @DSeeLP 
-Good work!
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-315143-to-release-24.05 origin/release-24.05
+cd .worktree/backport-315143-to-release-24.05
+git switch --create backport-315143-to-release-24.05
+git cherry-pick -x f91c4d43eaad88736dd27c3fe2c69cb6e43a5d92
+```

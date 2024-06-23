@@ -1,47 +1,33 @@
-From: "Benjamin Staffin" <benley@zoiks.net>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] _389-ds-base: add fix-32bit patch
-Date: Sun, 23 Jun 2024 14:39:23 +0000
-Message-ID: <321977.patch.0617728eca69@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] _389-ds-base: remove broken=true
+Date: Sun, 23 Jun 2024 14:39:24 +0000
+Message-ID: <321977.patch.6cd2e19a75a4@nixpkgs.nixlore.dev>
 In-Reply-To: <321977@nixpkgs.nixlore.dev>
 References: <321977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321977/commits/0617728eca6907fe44eacdf63c710c4a214f16ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321977/commits/6cd2e19a75a4c199c7aeb92aed65455fcd66f3dd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Scott <github@humanleg.org.uk>
-(cherry picked from commit ac7eb3979d8d87b0787734056adae70ca4407076)
+(cherry picked from commit 17d94493a054faef15bc7f45a7dc42c917361d3d)
 ---
- pkgs/servers/ldap/389/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/ldap/389/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
-index fc70ace48a36..d3c1643ebb83 100644
+index d3c1643ebb83..c49f606c8fd7 100644
 --- a/pkgs/servers/ldap/389/default.nix
 +++ b/pkgs/servers/ldap/389/default.nix
-@@ -31,6 +31,7 @@
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
- , zlib
- , rsync
-+, fetchpatch
- , withCockpit ? true
- , withAsan ? false
- }:
-@@ -46,6 +47,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-12JCd2R00L0T5EPUNO/Aw2HRID+z2krNQ09RSX9Qkj8=";
+@@ -150,9 +150,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.ners ];
+-    # https://hydra.nixos.org/build/249763145, doesn't build since glibc 2.39.
+-    # Potential fix is documented in https://github.com/389ds/389-ds-base/issues/5332,
+-    # but it doesn't apply here.
+-    broken = true;
    };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-32bit.patch";
-+      url = "https://github.com/389ds/389-ds-base/commit/1fe029c495cc9f069c989cfbb09d449a078c56e2.patch";
-+      hash = "sha256-b0HSaDjuEUKERIXKg8np+lZDdZNmrCTAXybJzF+0hq0=";
-+    })
-+  ];
-+
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${src.name}/src";
+ }

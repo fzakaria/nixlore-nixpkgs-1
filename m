@@ -1,15 +1,17 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pywalfox-native: `pywalfox install` fails
-Date: Sat, 22 Jun 2024 12:03:26 +0000
-Message-ID: <281377.c2184007469@nixpkgs.nixlore.dev>
-In-Reply-To: <281377@nixpkgs.nixlore.dev>
-References: <281377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adds glibcLocales to pycharm-community
+Date: Sun, 23 Jun 2024 00:42:44 +0000
+Message-ID: <281238.c2184273383@nixpkgs.nixlore.dev>
+In-Reply-To: <281238@nixpkgs.nixlore.dev>
+References: <281238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281377#issuecomment-2184007469
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281238#issuecomment-2184273383
+X-GitHub-Login: PedroRegisPOAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be resolved, let me know if any issues persist.
+Sorry for the massive ping. It was by mistake. 
+
+It was a `git push --force` 🤦‍♂️

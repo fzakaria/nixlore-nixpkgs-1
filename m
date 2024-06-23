@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.network: add ipv6 parser
-Date: Sun, 23 Jun 2024 17:37:27 +0000
-Message-ID: <318712.rc1650146165@nixpkgs.nixlore.dev>
-In-Reply-To: <318712.rc1644982870@nixpkgs.nixlore.dev>
-References: <318712@nixpkgs.nixlore.dev> <318712.rc1644982870@nixpkgs.nixlore.dev>
+Subject: Re: Locked Screen with the plasma desktop (Intel/AMD) ISO cant get unlocked
+Date: Sun, 23 Jun 2024 18:16:51 +0000
+Message-ID: <318782.closed.1719166611@nixpkgs.nixlore.dev>
+In-Reply-To: <318782@nixpkgs.nixlore.dev>
+References: <318782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712#discussion_r1650146165
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318782
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/network/default.nix b/lib/network/default.nix
-> @@ -0,0 +1,107 @@
-> +{ lib }:
-> +{
-> +  ipv6 = {
-
-I agree, proper lingo everywhere is what we should aim for.
+Closed.

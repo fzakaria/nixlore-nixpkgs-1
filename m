@@ -1,31 +1,17 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wyrd: add darwin platform
-Date: Sun, 23 Jun 2024 20:58:52 +0000
-Message-ID: <322036.patch.50ca22287a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <322036@nixpkgs.nixlore.dev>
-References: <322036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio5: 5.18 -> 5.19
+Date: Sun, 23 Jun 2024 21:01:09 +0000
+Message-ID: <321780.r2134408447@nixpkgs.nixlore.dev>
+In-Reply-To: <321780@nixpkgs.nixlore.dev>
+References: <321780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322036/commits/50ca22287a1b88c6f6d0cff4e840f3aa712729ac
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321780#pullrequestreview-2134408447
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wyrd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
-index 8f5ad8268e69..18647cae1a23 100644
---- a/pkgs/tools/misc/wyrd/default.nix
-+++ b/pkgs/tools/misc/wyrd/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     downloadPage = "http://pessimization.com/software/wyrd/";
-     license = licenses.gpl2Only;
-     maintainers = [ maintainers.prikhi ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     mainProgram = "wyrd";
-   };
- }
+Reviewed-by: kkoniuszy <kkoniuszy@users.noreply.github.com>

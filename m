@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] android-ndks: add 25, 26 ndks, update default ndk and sdk
-Date: Sat, 22 Jun 2024 21:19:27 +0000
-Message-ID: <319139.r2133940178@nixpkgs.nixlore.dev>
-In-Reply-To: <319139@nixpkgs.nixlore.dev>
-References: <319139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipath-tools: 0.9.8 -> 0.9.9
+Date: Sun, 23 Jun 2024 01:04:45 +0000
+Message-ID: <319554.closed.1719104685@nixpkgs.nixlore.dev>
+In-Reply-To: <319554@nixpkgs.nixlore.dev>
+References: <319554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319139#pullrequestreview-2133940178
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319554
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Closed without merging.

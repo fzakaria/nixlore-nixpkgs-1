@@ -1,17 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: patch out giflib dependency, format
-Date: Sun, 23 Jun 2024 15:47:07 +0000
-Message-ID: <319759.c2185070941@nixpkgs.nixlore.dev>
-In-Reply-To: <319759@nixpkgs.nixlore.dev>
-References: <319759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: ensure newline in --files-from
+Date: Sun, 23 Jun 2024 17:15:53 +0000
+Message-ID: <319807.rc1650133845@nixpkgs.nixlore.dev>
+In-Reply-To: <319807.patch.e4a4da8794d0@nixpkgs.nixlore.dev>
+References: <319807@nixpkgs.nixlore.dev> <319807.patch.e4a4da8794d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319759#issuecomment-2185070941
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319807#discussion_r1650133845
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like it may not backport cleanly if it builds on another PR that wasn't backported but admittedly I've never paid much attention to how the backporting works. Also maybe that's no big deal and the backport PR just needs to be tweaked when a conflict occurs.
+> diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
+> @@ -137,6 +141,7 @@ import ./make-test-python.nix (
+>            # test that remote-from-file-backup produces a snapshot
+>            "systemctl start restic-backups-remote-from-file-backup.service",
+>            'restic-remote-from-file-backup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
+> +          'restic-remote-from-file-backup snapshots --json | ${pkgs.jq}/bin/jq -r ".[0].paths[]" | grep "/opt/a_dir/a_file_2"',
 
-Yes, automatic backport will fail and a backport PR with #319938 and #319759 (and possibly other version bumps?) needs to be manually created.
+Why not replicate the `diff` invocation as seen in line 139?

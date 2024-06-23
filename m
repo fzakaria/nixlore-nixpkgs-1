@@ -1,57 +1,84 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lz4: patch cmake to generate unified target
-Date: Sun, 23 Jun 2024 18:54:28 +0000
-Message-ID: <322021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lz4: patch cmake to generate unified target
+Date: Sun, 23 Jun 2024 18:54:29 +0000
+Message-ID: <322021.patch.682ebc001bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <322021@nixpkgs.nixlore.dev>
+References: <322021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322021/commits/682ebc001bdfaecbfea0372f6ee9d91a7cc34faa
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #322003.
-
-## Description of changes
-
-Integrated changes from:
-* https://github.com/lz4/lz4/pull/1372
-* https://github.com/lz4/lz4/pull/1413
-
-Dropped a patch for the `make` based build that is not used any more.
-
-Added myself as a maintainer of the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes building `arrow-cpp`.
 ---
+ .../0001-Create-a-unified-lz4-target.patch    | 34 +++++++++++++++++++
+ pkgs/tools/compression/lz4/default.nix        |  8 ++---
+ 2 files changed, 36 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322021
-base-commit: a67b6cd4fdc7814ad4841a1aa52615ddc181c678
+diff --git a/pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch b/pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch
+new file mode 100644
+index 000000000000..4092d232a0a3
+--- /dev/null
++++ b/pkgs/tools/compression/lz4/0001-Create-a-unified-lz4-target.patch
+@@ -0,0 +1,34 @@
++From 14fca2e93bd783c0ad2362af6d69801c2073765d Mon Sep 17 00:00:00 2001
++From: Tobias Mayer <tobim@fastmail.fm>
++Date: Sun, 23 Jun 2024 20:16:00 +0200
++Subject: [PATCH] Create a unified lz4 target
++
++Includes changes from
++* https://github.com/lz4/lz4/pull/1372
++* https://github.com/lz4/lz4/pull/1413
++---
++ build/cmake/CMakeLists.txt | 8 ++++++++
++ 1 file changed, 8 insertions(+)
++
++diff --git a/build/cmake/CMakeLists.txt b/build/cmake/CMakeLists.txt
++index eb7007b..07ddd2b 100644
++--- a/build/cmake/CMakeLists.txt
+++++ b/build/cmake/CMakeLists.txt
++@@ -130,6 +130,14 @@ if(BUILD_STATIC_LIBS)
++     POSITION_INDEPENDENT_CODE ${LZ4_POSITION_INDEPENDENT_LIB})
++   list(APPEND LZ4_LIBRARIES_BUILT lz4_static)
++ endif()
+++# Add unified target.
+++add_library(lz4 INTERFACE)
+++list(APPEND LZ4_LIBRARIES_BUILT lz4)
+++if(BUILD_SHARED_LIBS)
+++  target_link_libraries(lz4 INTERFACE lz4_shared)
+++else()
+++  target_link_libraries(lz4 INTERFACE lz4_static)
+++endif()
++ 
++ if(BUILD_STATIC_LIBS)
++   set(LZ4_LINK_LIBRARY lz4_static)
++-- 
++2.45.1
++
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index a2069c4fb64f..49927a9ffbc0 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake
++{ lib, stdenv, fetchFromGitHub, cmake
+ , valgrind, testers
+ }:
+ 
+@@ -24,11 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "dev" "lib" "man" "out" ];
+ 
+   patches = [
+-    (fetchpatch { # https://github.com/lz4/lz4/pull/1162
+-      name = "build-shared-no.patch";
+-      url = "https://github.com/lz4/lz4/commit/851ef4b23c7cbf4ceb2ba1099666a8b5ec4fa195.patch";
+-      hash = "sha256-P+/uz3m7EAmHgXF/1Vncc0uKKxNVq6HNIsElx0rGxpw=";
+-    })
++    ./0001-Create-a-unified-lz4-target.patch
+   ];
+ 
+   cmakeDir = "../build/cmake";

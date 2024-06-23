@@ -1,13 +1,13 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] router: 1.30.1 -> 1.49.1
-Date: Sun, 23 Jun 2024 15:40:58 +0000
-Message-ID: <308415.rc1650105662@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 16:34:37 +0000
+Message-ID: <308415.rc1650124880@nixpkgs.nixlore.dev>
 In-Reply-To: <308415.rc1650083086@nixpkgs.nixlore.dev>
 References: <308415@nixpkgs.nixlore.dev> <308415.rc1650083086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308415#discussion_r1650105662
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308415#discussion_r1650124880
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "1.30.1";
 > +  version = "1.45.1";
 
-I made a quick a test with 1.49.1 with your current changes, it seems to build correctly?
+Maybe the problem was only on my side. I'll try the latest and see if CI is fine with it.

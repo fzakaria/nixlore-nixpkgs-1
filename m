@@ -1,17 +1,24 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd NSS module not working (nscd, nsncd, libnss, libc)
-Date: Sun, 23 Jun 2024 21:37:58 +0000
-Message-ID: <322022.c2185330721@nixpkgs.nixlore.dev>
-In-Reply-To: <322022@nixpkgs.nixlore.dev>
-References: <322022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hatch-regex-commit: init at 0.0.3, python312Packages.pyloadapi: init at 1.2.0
+Date: Sun, 23 Jun 2024 21:39:52 +0000
+Message-ID: <322044.c2185331135@nixpkgs.nixlore.dev>
+In-Reply-To: <322044@nixpkgs.nixlore.dev>
+References: <322044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322022#issuecomment-2185330721
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322044#issuecomment-2185331135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. FWIW, it works for me on `nixos-unstable` (I use it with `enableGuest` regularly) but it's likely that I've done it wrong and it's only working by accident on my machines. I did modify [the libvirt NixOS test](https://github.com/NixOS/nixpkgs/blob/412543ddd83f4ee235ee32772afc19483aaf83ab/nixos/tests/libvirtd.nix) to make use of the NSS module as well, to help ensure it does not accidentally break.
+Result of `nixpkgs-review pr 322044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder how this can be reliably reproduced.
+  6 packages built:
+
+- python311Packages.hatch-regex-commit
+- python311Packages.hatch-regex-commit.dist
+- python312Packages.hatch-regex-commit
+- python312Packages.hatch-regex-commit.dist
+- python312Packages.pyloadapi
+- python312Packages.pyloadapi.dist

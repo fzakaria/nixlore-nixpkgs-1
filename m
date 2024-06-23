@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panvimdoc: init at 4.0.1
-Date: Sun, 23 Jun 2024 01:57:04 +0000
-Message-ID: <321839.r2133986987@nixpkgs.nixlore.dev>
-In-Reply-To: <321839@nixpkgs.nixlore.dev>
-References: <321839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/etc: support direct symlinks with etc overlay
+Date: Sun, 23 Jun 2024 01:59:00 +0000
+Message-ID: <321794.c2184340724@nixpkgs.nixlore.dev>
+In-Reply-To: <321794@nixpkgs.nixlore.dev>
+References: <321794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321839#pullrequestreview-2133986987
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321794#issuecomment-2184340724
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg test activation-etc-overlay-immutable activation-etc-overlay-mutable

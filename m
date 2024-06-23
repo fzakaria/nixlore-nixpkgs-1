@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] doc: Improve the `makeSetupHook` example
-Date: Sun, 23 Jun 2024 20:58:27 +0000
-Message-ID: <322031.merged.1719176307@nixpkgs.nixlore.dev>
-In-Reply-To: <322031@nixpkgs.nixlore.dev>
-References: <322031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio5: 5.18 -> 5.19
+Date: Sun, 23 Jun 2024 20:58:32 +0000
+Message-ID: <321780.rc1650185054@nixpkgs.nixlore.dev>
+In-Reply-To: <321780.rc1650155979@nixpkgs.nixlore.dev>
+References: <321780@nixpkgs.nixlore.dev> <321780.rc1650155979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322031
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321780#discussion_r1650185054
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 5defcb4b0d6c286e8b4b2869cf38efb4cdeb5bf4.
+> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+> @@ -27,11 +27,12 @@
+> [...]
+> -  version = "5.1.8";
+> +  version = "5.1.9";
+>  
+>    src = fetchurl {
+> -    url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+> -    sha256 = "sha256-KxNLae/uTYL1m/X+/7wr7hhKfw31NpB9Mw9RzfrTuus=";
+> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
+> +    curlOpts = "--location";
+
+Removed - thanks!

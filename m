@@ -1,53 +1,27 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME cartridges: games not appearing in search
-Date: Sun, 23 Jun 2024 18:05:49 +0000
-Message-ID: <322013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio5: 5.18 -> 5.19
+Date: Sun, 23 Jun 2024 18:09:16 +0000
+Message-ID: <321780.rc1650155979@nixpkgs.nixlore.dev>
+In-Reply-To: <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
+References: <321780@nixpkgs.nixlore.dev> <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322013
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321780#discussion_r1650155979
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As of Cartridges v2.6 it should be possible to have games listed in GNOME Cartridges appear in search
+> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+> @@ -27,11 +27,12 @@
+> [...]
+> -  version = "5.1.8";
+> +  version = "5.1.9";
+>  
+>    src = fetchurl {
+> -    url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+> -    sha256 = "sha256-KxNLae/uTYL1m/X+/7wr7hhKfw31NpB9Mw9RzfrTuus=";
+> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
+> +    curlOpts = "--location";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install GNOME + Cartridges
-2. Add a game to Cartridges
-3. Search for that game in GNOME's search
-
-### Expected behavior
-The game should be listed in the search results
-
-### Additional context
-I have enabled Cartridge's search provider in GNOME settings
-
-### Notify maintainers
-@getchoo 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.5, NixOS, 24.11 (Vicuna), 24.11.20240620.d603719`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - channels(lunik1): `""`
- - nixpkgs: `/nix/store/xfpiyfgf6y30fxk5ngv0cjn474qfr3sj-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322013
+You don't need to add `--location` to `curlOpts`. `fetchurl` uses it by default anyway: https://github.com/NixOS/nixpkgs/blob/e0ba5d6aaf27ed0deb1ad168bd151a6fd23634f1/pkgs/build-support/fetchurl/builder.sh#L12-L14

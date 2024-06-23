@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loopwm: init at 1.0.0
-Date: Sun, 23 Jun 2024 16:44:25 +0000
-Message-ID: <321219.c2185148892@nixpkgs.nixlore.dev>
-In-Reply-To: <321219@nixpkgs.nixlore.dev>
-References: <321219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: Write config.toml not config
+Date: Sun, 23 Jun 2024 16:47:09 +0000
+Message-ID: <321095.c2185149646@nixpkgs.nixlore.dev>
+In-Reply-To: <321095@nixpkgs.nixlore.dev>
+References: <321095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321219#issuecomment-2185148892
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321095#issuecomment-2185149646
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh I think it's SIP flagging the app, as Nix sets all file dates to 1 second after Epoch. 
-
-Happens to me with all pre-compiled apps, and the only way to fix it is to navigate to Settings -> Privacy and Security, scroll down the list, find the app rejection, and tap on "Open Anyway". You will get again a warning prompt, but this time you should have an option to actually open the app.
-
-EDIT: This steps I do work on `aarch64-darwin`,  macOS Sonoma.
+We can provide a jobset on hydra.nixos.org for the `fetchCargoTarball` change, if breaking changes to it are okay, given potential out of tree usage. But that also means, someone who have to carry that change further and update all hashes treewide.

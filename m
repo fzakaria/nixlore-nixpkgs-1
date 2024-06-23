@@ -1,48 +1,30 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codespell: 2.2.6 -> 2.3.0
-Date: Sun, 23 Jun 2024 12:41:44 +0000
-Message-ID: <321955.c2184974158@nixpkgs.nixlore.dev>
-In-Reply-To: <321955@nixpkgs.nixlore.dev>
-References: <321955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: reformat, 11.0.3 -> 11.1.1
+Date: Sun, 23 Jun 2024 12:51:41 +0000
+Message-ID: <321670.rc1650069076@nixpkgs.nixlore.dev>
+In-Reply-To: <321670.rc1650062234@nixpkgs.nixlore.dev>
+References: <321670@nixpkgs.nixlore.dev> <321670.rc1650062234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321955#issuecomment-2184974158
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321670#discussion_r1650069076
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 : It does somehow not built yet: 
+> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+> @@ -1,33 +1,35 @@
+> -{ stdenv
+> -, fetchFromGitHub
+> -, lib
+> -, callPackage
+> -, gradle_7
+> -, perl
+> -, makeBinaryWrapper
+> -, openjdk17
 
-```shell
-Executing pytestCheckPhase
-============================= test session starts ==============================
-platform linux -- Python 3.11.9, pytest-8.1.1, pluggy-1.4.0
-rootdir: /build/source
-configfile: pyproject.toml
-plugins: dependency-0.6.0
-collecting ... ^Mcollected 113 items / 8 deselected / 105 selected             >
+If we're tracking upstream recommendations closely I think we want to wait until 11.2/11.1.2. 11.1.1 still only recommends JDK17 and Gradle 7:
 
-codespell_lib/tests/test_basic.py ...................................... [ 36%]
-...................F                                                     [ 55%]
-codespell_lib/tests/test_dictionary.py ................................. [ 86%]
-..............                                                           [100%]
+https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_11.1.1_build/README.md?plain=1#L49
 
-=================================== FAILURES ===================================
-__________________________________ test_stdin __________________________________
-codespell_lib/tests/test_basic.py:1367: in test_stdin
-    assert run_codespell_stdin(
-codespell_lib/tests/test_basic.py:1342: in run_codespell_stdin
-    proc = subprocess.run(
-/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11/subpr>
-    with Popen(*popenargs, **kwargs) as process:
-/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11/subpr>
-    self._execute_child(args, executable, preexec_fn, close_fds,
-/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11/subpr>
-    raise child_exception_type(errno_num, err_msg, err_filename)
-E   FileNotFoundError: [Errno 2] No such file or directory: 'codespell'
-------------- generated xml file: /build/source/junit-results.xml --------------
-================= 1 failed, 104 passed, 8 deselected in 16.15s =================
-```
-
-It does not find `codespell` is kind of weird?
+I think 11.1.1 still complains about the Gradle files being incompatible with 8 though I could be misremembering.

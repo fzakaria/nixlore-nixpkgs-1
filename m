@@ -1,17 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.plugins.addPlugins doesn't seem to work with IntelliJ Idea Ultimate 2024.1
-Date: Thu, 20 Jun 2024 12:45:24 +0000
-Message-ID: <304951.c2180580951@nixpkgs.nixlore.dev>
-In-Reply-To: <304951@nixpkgs.nixlore.dev>
-References: <304951@nixpkgs.nixlore.dev>
+Subject: Re: mongodb build requires a lot more memory than before
+Date: Sun, 23 Jun 2024 02:29:38 +0000
+Message-ID: <305015.c2184371087@nixpkgs.nixlore.dev>
+In-Reply-To: <305015@nixpkgs.nixlore.dev>
+References: <305015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304951#issuecomment-2180580951
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305015#issuecomment-2184371087
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is all I do, and it works for me again:
-
-https://github.com/NixOS/nixpkgs/issues/304951#issuecomment-2116895627
+I noticed this also and saw that it seemed to be keeping the large linked object in the build directory which I believe is new behaviour.

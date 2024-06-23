@@ -1,47 +1,54 @@
-From: "K900" <me@0upti.me>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 24.1.1 -> 24.1.2
-Date: Sun, 23 Jun 2024 09:14:02 +0000
-Message-ID: <321927.patch.10293296b0cd@nixpkgs.nixlore.dev>
-In-Reply-To: <321927@nixpkgs.nixlore.dev>
-References: <321927@nixpkgs.nixlore.dev>
+Subject: gpt4all-cuda: No cuda acceleration
+Date: Sun, 23 Jun 2024 09:33:22 +0000
+Message-ID: <321928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321927/commits/10293296b0cd91d992e872dfc714684e68b51c28
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321928
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/common.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+### Describe the bug
+Greetings.
+I'm trying to run gpt4all in cuda acceleration, but there is no option for CUDA acceleration in app.
+Launching from terminal give me this error:failed to initialize CUDA: CUDA driver is a stub library
 
-diff --git a/pkgs/development/libraries/mesa/common.nix b/pkgs/development/libraries/mesa/common.nix
-index daabdb0c27c3..b42403d10aee 100644
---- a/pkgs/development/libraries/mesa/common.nix
-+++ b/pkgs/development/libraries/mesa/common.nix
-@@ -1,14 +1,14 @@
- { lib, fetchurl }:
- rec {
-   pname = "mesa";
--  version = "24.1.1";
-+  version = "24.1.2";
- 
-   src = fetchurl {
-     urls = [
-       "https://archive.mesa3d.org/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    hash = "sha256-ADiCbG9+iNkLTOb3GRkvpYyn3t9O3KoRdM972SDvieo=";
-+    hash = "sha256-osWEyNV9O9i6EXkKbprjcT+IId+WwFm3ivsp3Zdcn0U=";
-   };
- 
-   meta = {
-@@ -26,7 +26,6 @@ rec {
-     changelog = "https://www.mesa3d.org/relnotes/${version}.html";
-     license = with lib.licenses; [ mit ]; # X11 variant, in most files
-     platforms = lib.platforms.mesaPlatforms;
--    badPlatforms = []; # Load bearing for libGL meta on Darwin.
-     maintainers = with lib.maintainers; [ primeos vcunat ]; # Help is welcome :)
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install gpt4all-cuda
+2. Settings -> Applictiation->Device
+3. In device section, there is only CPU and Auto
+
+### Expected behavior
+Cuda device should be detectable.
+
+### Additional context
+Exporting `LD_LIBRARY_PATH="/run/opengl-driver/lib"` resolve this issue and gpt4all detect cuda device.
+
+### Notify maintainers
+@drupol
+@Polygon
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.5-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240620.d603719`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix Super) 2.22.0pre20240422_5ecd820`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/xfpiyfgf6y30fxk5ngv0cjn474qfr3sj-source
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321928

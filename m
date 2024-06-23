@@ -1,49 +1,50 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <gabriel.nuetzi@sdsc.ethz.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codespell: 2.2.6 -> 2.3.0
-Date: Sun, 23 Jun 2024 12:39:45 +0000
-Message-ID: <321955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codespell: 2.2.6 -> 2.3.0
+Date: Sun, 23 Jun 2024 12:39:46 +0000
+Message-ID: <321955.patch.9593fc49a20b@nixpkgs.nixlore.dev>
+In-Reply-To: <321955@nixpkgs.nixlore.dev>
+References: <321955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321955/commits/9593fc49a20bc6a0d109302a1754d0926dcb6310
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update codespell python tool.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/codespell/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321955
-base-commit: 084f8df2f3ff80cdec6f515931036f63c5d2f36c
+diff --git a/pkgs/development/tools/codespell/default.nix b/pkgs/development/tools/codespell/default.nix
+index e76a980f7427..84eb2cdfa205 100644
+--- a/pkgs/development/tools/codespell/default.nix
++++ b/pkgs/development/tools/codespell/default.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "codespell";
+-  version = "2.2.6";
++  version = "2.3.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "codespell-project";
+     repo = "codespell";
+     rev = "v${version}";
+-    sha256 = "sha256-esewCJw4o4SfSst5ALZ90X3XgOuOAsaxytpotvFeHB0=";
++    sha256 = "sha256-X3Pueu0E7Q57sbKSXqCZki4/PUb1WyWk/Zmj+lhVTM8=";
+   };
+ 
+   postPatch = ''
+@@ -39,9 +39,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   disabledTests = [
+     # tries to run not fully installed script
+-    "test_command"
+-    # error 'dateset' should not be in aspell dictionaries (en, en_GB, en_US, en_CA, en_AU) for dictionary /build/source/codespell_lib/tests/../data/dictionary.txt
+-    "test_dictionary_formatting"
++    "test_basic"
+   ];
+ 
+   pythonImportsCheck = [ "codespell_lib" ];

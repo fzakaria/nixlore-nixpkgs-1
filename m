@@ -1,52 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?swaybg_fails_to_render_webp:_Couldn=E2=80=99t_recognize_the_ima?= =?utf-8?q?ge_file_format?=
-Date: Sun, 23 Jun 2024 15:05:01 +0000
-Message-ID: <321983@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_swaybg_fails_to_render_webp:_Couldn=E2=80=99t_recognize_the?= =?utf-8?q?_image_file_format?=
+Date: Sun, 23 Jun 2024 15:14:33 +0000
+Message-ID: <321983.c2185036606@nixpkgs.nixlore.dev>
+In-Reply-To: <321983@nixpkgs.nixlore.dev>
+References: <321983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321983
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321983#issuecomment-2185036606
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-as per https://github.com/swaywm/swaybg/issues/76, webp images seem rejected by `swaybg` under NixOS.
+Programs generally do not load stuff from `/run/current-system/sw/lib` – otherwise, we could return to just using `/usr/lib`. In this case, you need to add `webp-pixbuf-loader` to `swaybg` package [using a wrapper](https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-wrapgappsnoguihook) that sets `GDK_PIXBUF_MODULE_FILE` environment variable. See eog for an example:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install `swaybg` and `webp-pixbuf-loader`
-1. swaybg -i img.webp
-1. find error: `[background-image.c:30] Failed to load background image (Couldn’t recognize the image file format for file “img.webp”).`
+https://github.com/NixOS/nixpkgs/blob/2b14afdba35b51a1a9f841d695d2254f5f1eadca/pkgs/desktops/gnome/core/eog/default.nix#L84-L95
 
-### Expected behavior
-any image formats supported by `swaybg` work
-
-### Additional context
-
-this may be about `gdk-pixbuf` detecting `webp-pixbuf-loader`, tho its package [does do stuff](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/webp-pixbuf-loader/default.nix) about this (and confirmed on my end, `libpixbufloader-webp.so` is present in `/run/current-system/sw/lib/gdk-pixbuf-2.0/2.10.0/loaders/` and `/etc/profiles/per-user/kiara/lib/gdk-pixbuf-2.0/2.10.0/loaders/`).
-
-c.f. #221017 similarly mentions webp issues in `gdk-pixbuf`, tho using `librsvg`
-
-### Notify maintainers
-
-@primeos
-@bobby285271
-@hedning
-@jtojnar
-@dasj19
-@cwyc
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.2-zen1, NixOS, 24.11 (Vicuña), 24.11.20240525.47e03a6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0-beta.1-lixpre20240506-b6799ab`
- - nixpkgs: `/run/current-system/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/321983
+Also please always open an issue downstream (in Nixpkgs) before going upstream, unless you are sure it is an upstream issue.

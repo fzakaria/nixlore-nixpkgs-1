@@ -1,29 +1,31 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_dwarfs:_0.7.5_=E2=86=92_0.9.10?=
-Date: Sun, 23 Jun 2024 19:28:05 +0000
-Message-ID: <321996.rc1650168097@nixpkgs.nixlore.dev>
-In-Reply-To: <321996.patch.9bb686f06421@nixpkgs.nixlore.dev>
-References: <321996@nixpkgs.nixlore.dev> <321996.patch.9bb686f06421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cyclonedds-python: init at 0.10.5
+Date: Sun, 23 Jun 2024 19:28:21 +0000
+Message-ID: <322015.rc1650168132@nixpkgs.nixlore.dev>
+In-Reply-To: <322015.patch.fc2d3db3d52c@nixpkgs.nixlore.dev>
+References: <322015@nixpkgs.nixlore.dev> <322015.patch.fc2d3db3d52c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321996#discussion_r1650168097
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322015#discussion_r1650168132
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dwarfs/default.nix b/pkgs/tools/filesystems/dwarfs/default.nix
-> @@ -9,69 +9,70 @@
+> diff --git a/pkgs/development/python-modules/cyclonedds-python/default.nix b/pkgs/development/python-modules/cyclonedds-python/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
->    nativeBuildInputs = [
->      bison
->      cmake
-> +    howard-hinnant-date # uses only the header-only parts
->      pkg-config
-> +    range-v3 # header-only library
->      ronn
-> +    (python3.withPackages (ps: [ ps.mistletoe ])) # fror man pages
+> +    python3 -m pytest tests
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Python binding for Eclipse Cyclone DDS";
+> +    homepage = "https://github.com/eclipse-cyclonedds/cyclonedds-python";
+> +    license = licenses.epl20;
+> +    maintainers = with maintainers; [ kvik ] ++ teams.python.members;
 
 ```suggestion
-    (python3.withPackages (ps: [ ps.mistletoe ])) # for man pages
+    maintainers = with maintainers; [ kvik ];
 ```
+
+Please maintain the package yourself as good as possible.

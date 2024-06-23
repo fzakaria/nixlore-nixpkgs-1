@@ -1,15 +1,15 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `linux-zen` VP9 VAAPI decoding stutters heavily on RX 6000 series GPUs
-Date: Sat, 22 Jun 2024 22:55:17 +0000
-Message-ID: <269016.closed.1719096917@nixpkgs.nixlore.dev>
-In-Reply-To: <269016@nixpkgs.nixlore.dev>
-References: <269016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gb-studio: init at 3.1.0
+Date: Sun, 23 Jun 2024 17:20:12 +0000
+Message-ID: <268959.c2185173013@nixpkgs.nixlore.dev>
+In-Reply-To: <268959@nixpkgs.nixlore.dev>
+References: <268959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269016
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268959#issuecomment-2185173013
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Try the copyDesktopItems hook

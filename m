@@ -1,110 +1,49 @@
-From: =?utf-8?q?Francis_Gagn=C3=A9?= <fragag1@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sladeUnstable: 3.2.4-unstable-2023-09-30 -> 3.2.6-unstable-2024-11-26
-Date: Sun, 23 Jun 2024 23:42:41 +0000
-Message-ID: <322061.patch.c7dd09e34294@nixpkgs.nixlore.dev>
-In-Reply-To: <322061@nixpkgs.nixlore.dev>
-References: <322061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] emacs and org: backport a security fix
+Date: Sun, 23 Jun 2024 23:57:52 +0000
+Message-ID: <322062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322061/commits/c7dd09e34294f6a7479c116ff1b12b9ec6fbaaec
-X-GitHub-Login: FraGag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322062
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally:
+## Description of changes
 
-- Remove obsolete postPatch.
-- Add wrapGAppsHook3 to nativeBuildInputs. This is taken from the slade
-  package. This fixes the application crashing with "No GSettings
-  schemas are installed on the system" when using File > Open or File >
-  Open Directory.
+We manually backport https://github.com/NixOS/nixpkgs/pull/321871 to release-24.05 to resolve conflicts.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/games/doom-ports/slade/git.nix | 22 +++++++++++++---------
- pkgs/top-level/all-packages.nix     | 11 +----------
- 2 files changed, 14 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/games/doom-ports/slade/git.nix b/pkgs/games/doom-ports/slade/git.nix
-index db85d405f8c5..c5abf8a04bb2 100644
---- a/pkgs/games/doom-ports/slade/git.nix
-+++ b/pkgs/games/doom-ports/slade/git.nix
-@@ -15,29 +15,27 @@
- , glew
- , lua
- , mpg123
-+, wrapGAppsHook3
- , unstableGitUpdater
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "slade";
--  version = "3.2.4-unstable-2023-09-30";
-+  version = "3.2.6-unstable-2024-11-26";
- 
-   src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
--    rev = "d05af4bd3a9a655dfe17d02760bab3542cc0b909";
--    sha256 = "sha256-lzTSE0WH+4fOad9E/pL3LDc4L151W0hFEmD0zsS0gpQ=";
-+    rev = "f8ca52edf98e649c6455f6cc32f7aa361e41babe";
-+    hash = "sha256-h43kYVLDxr1Z3vKJ+IZaDmvkerUdGJFLzJrPj0b2VUI=";
-   };
- 
--  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86) ''
--    sed -i '/-msse/d' src/CMakeLists.txt
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     which
-     zip
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
-@@ -59,6 +57,12 @@ stdenv.mkDerivation rec {
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
- 
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix GDK_BACKEND : x11
-+    )
-+  '';
-+
-   passthru.updateScript = unstableGitUpdater {
-     url = "https://github.com/sirjuddington/SLADE.git";
-   };
-@@ -66,7 +70,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Doom editor";
-     homepage = "http://slade.mancubus.net/";
--    license = licenses.gpl2Plus;
-+    license = licenses.gpl2Only; # https://github.com/sirjuddington/SLADE/issues/1754
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ ertes ];
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 450c314d2115..1e9988a4fd57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16524,16 +16524,7 @@ with pkgs;
-   };
- 
-   sladeUnstable = callPackage ../games/doom-ports/slade/git.nix {
--    wxGTK = (wxGTK32.overrideAttrs {
--      patches = [
--       (fetchpatch { # required to run sladeUnstable unstable-2023-09-30 on wxGTK 3.2.4, see PR #266945
--         url = "https://github.com/wxWidgets/wxWidgets/commit/425d9455e8307c1267a79d47d77e3dafeb4d86de.patch";
--         excludes = [ "docs/changes.txt" ];
--         revert = true;
--         hash = "sha256-6LOYLDLtVCHxNdHAWv3zhlCsljIpi//RJb9XVLGD5hM=";
--       })
--     ];
--    }).override {
-+    wxGTK = wxGTK32.override {
-       withWebKit = true;
-     };
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322062
+base-commit: 5defcb4b0d6c286e8b4b2869cf38efb4cdeb5bf4

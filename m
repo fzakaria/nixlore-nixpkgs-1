@@ -1,15 +1,15 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Merge pull request #323273 from mpscholten/fix-th-desugar
-Date: Sun, 23 Jun 2024 11:48:55 +0000
-Message-ID: <321948.patch.75bb5191a75b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Merge pull request #323912 from peterbecich/fix-tomland
+Date: Sun, 23 Jun 2024 11:48:56 +0000
+Message-ID: <321948.patch.a34c7eb4a16d@nixpkgs.nixlore.dev>
 In-Reply-To: <321948@nixpkgs.nixlore.dev>
 References: <321948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/75bb5191a75bdb27a4eaf9dc14a33b7f1a059780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/a34c7eb4a16d9036978cb2453c950f4e0bc70d52
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 75bb5191a75bdb27a4eaf9dc14a33b7f1a059780 is a merge and has no patch of its own.]
+[nixlore: commit a34c7eb4a16d9036978cb2453c950f4e0bc70d52 is a merge and has no patch of its own.]

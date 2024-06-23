@@ -1,29 +1,24 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Sun, 23 Jun 2024 13:52:34 +0000
-Message-ID: <321607.rc1650081307@nixpkgs.nixlore.dev>
-In-Reply-To: <321607.patch.8cd0099261fc@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev> <321607.patch.8cd0099261fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e16: fix e_gen_menu script for NixOS
+Date: Sun, 23 Jun 2024 13:52:41 +0000
+Message-ID: <321919.rc1650081354@nixpkgs.nixlore.dev>
+In-Reply-To: <321919.patch.69074b67a36d@nixpkgs.nixlore.dev>
+References: <321919@nixpkgs.nixlore.dev> <321919.patch.69074b67a36d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#discussion_r1650081307
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321919#discussion_r1650081354
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protoc-gen-swift/package.nix b/pkgs/by-name/pr/protoc-gen-swift/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    swiftpm
-> +  ];
-> +
-> +  buildInputs = [ Foundation ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
+> diff --git a/pkgs/applications/window-managers/e16/default.nix b/pkgs/applications/window-managers/e16/default.nix
+> @@ -51,6 +51,9 @@ stdenv.mkDerivation rec {
+>  
+>    postPatch = ''
+>      substituteInPlace scripts/e_gen_menu --replace "/usr/local:" "/run/current-system/sw:/usr/local:"
+> +    substituteInPlace scripts/e_gen_menu --replace "/usr/bin/python3" "/run/current-system/sw/bin/env python3"
 
-❓ Isn't the `-D` option passed to `install` on the next line creating all necessary directories?
 ```suggestion
 ```
+Just add `python3` to `buildInputs`

@@ -1,27 +1,30 @@
-From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio5: 5.18 -> 5.19
-Date: Sun, 23 Jun 2024 18:09:16 +0000
-Message-ID: <321780.rc1650155979@nixpkgs.nixlore.dev>
-In-Reply-To: <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
-References: <321780@nixpkgs.nixlore.dev> <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
+Subject: Re: Running `dbt init` in nix shell fails due to file permissions.
+Date: Sun, 23 Jun 2024 18:11:25 +0000
+Message-ID: <321808.c2185258275@nixpkgs.nixlore.dev>
+In-Reply-To: <321808@nixpkgs.nixlore.dev>
+References: <321808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321780#discussion_r1650155979
-X-GitHub-Login: kkoniuszy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321808#issuecomment-2185258275
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-> @@ -27,11 +27,12 @@
-> [...]
-> -  version = "5.1.8";
-> +  version = "5.1.9";
->  
->    src = fetchurl {
-> -    url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
-> -    sha256 = "sha256-KxNLae/uTYL1m/X+/7wr7hhKfw31NpB9Mw9RzfrTuus=";
-> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
-> +    curlOpts = "--location";
+It is most likely because this:
+https://github.com/dbt-labs/dbt-core/blob/2bae05b8ed5c4e02c0575fc0a99e52ca6e4a8234/core/dbt/task/init.py#L53-L62
+takes this directory (shipped inside package):
+https://github.com/dbt-labs/dbt-core/tree/2bae05b8ed5c4e02c0575fc0a99e52ca6e4a8234/core/dbt/include/starter_project
+and copies it over to where you run `dbt init`.
+After that it tries to write something to `dbt_project.yml` inside that copy:
+https://github.com/dbt-labs/dbt-core/blob/2bae05b8ed5c4e02c0575fc0a99e52ca6e4a8234/core/dbt/task/init.py#L287-L288
 
-You don't need to add `--location` to `curlOpts`. `fetchurl` uses it by default anyway: https://github.com/NixOS/nixpkgs/blob/e0ba5d6aaf27ed0deb1ad168bd151a6fd23634f1/pkgs/build-support/fetchurl/builder.sh#L12-L14
+With `nix` source of that directory is inside `/nix/store` with no write permissions, so it is copied that way:
+```text
+ll /nix/store/7dkdnl4hbh9nbf88i999lllqcb6i0rdx-python3.11-dbt-core-1.7.14/lib/python3.11/site-packages/dbt/include/
+dr-xr-xr-x    - root  1 Jan  1970 global_project/
+dr-xr-xr-x    - root  1 Jan  1970 starter_project/
+.r--r--r-- 1.5M root  1 Jan  1970 index.html
+.r--r--r-- 4.8k root  1 Jan  1970 README.md
+```

@@ -1,47 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monado: Enable FEATURE_TRACING
-Date: Sun, 23 Jun 2024 18:29:06 +0000
-Message-ID: <322016.patch.29709f87d735@nixpkgs.nixlore.dev>
-In-Reply-To: <322016@nixpkgs.nixlore.dev>
-References: <322016@nixpkgs.nixlore.dev>
+Subject: Re: wireguard service does not have an option for a config file
+Date: Sun, 23 Jun 2024 18:32:29 +0000
+Message-ID: <321950.c2185263913@nixpkgs.nixlore.dev>
+In-Reply-To: <321950@nixpkgs.nixlore.dev>
+References: <321950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322016/commits/29709f87d73517bdb3068c91cebf2ff363a43c7d
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321950#issuecomment-2185263913
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/monado/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> the last people that touched the wireguard module though
 
-diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
-index a79b11278050..fa386c9744f6 100644
---- a/pkgs/applications/graphics/monado/default.nix
-+++ b/pkgs/applications/graphics/monado/default.nix
-@@ -41,6 +41,7 @@
- , python3
- , SDL2
- , shaderc
-+, tracy
- , udev
- , vulkan-headers
- , vulkan-loader
-@@ -80,6 +81,8 @@ stdenv.mkDerivation {
-   cmakeFlags = [
-     "-DXRT_FEATURE_SERVICE=${if serviceSupport then "ON" else "OFF"}"
-     "-DXRT_OPENXR_INSTALL_ABSOLUTE_RUNTIME_PATH=ON"
-+    "-DXRT_HAVE_TRACY=ON"
-+    "-DXRT_FEATURE_TRACING=ON"
-   ];
- 
-   buildInputs = [
-@@ -117,6 +120,7 @@ stdenv.mkDerivation {
-     pcre2
-     SDL2
-     shaderc
-+    tracy
-     udev
-     vulkan-headers
-     vulkan-loader
+ah, i think i see the confusion: we are, but only on the [release-24.05](https://github.com/NixOS/nixpkgs/blob/release-24.05/nixos/modules/services/networking/wireguard.nix) branch, while on [master](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/wireguard.nix) there's newer commits.
+
+anyways, if you need `wg-quick` features: have you looked at the [`networking.wg-quick`](https://search.nixos.org/options?channel=unstable&query=networking.wg-quick) options?

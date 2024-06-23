@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lmcloud: 1.1.11 -> .1.1.13
-Date: Sun, 23 Jun 2024 19:53:45 +0000
-Message-ID: <320971.closed.1719172425@nixpkgs.nixlore.dev>
-In-Reply-To: <320971@nixpkgs.nixlore.dev>
-References: <320971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc-toolkit: 0.3.0 -> 0.4.0
+Date: Sun, 23 Jun 2024 19:58:04 +0000
+Message-ID: <320870.c2185307111@nixpkgs.nixlore.dev>
+In-Reply-To: <320870@nixpkgs.nixlore.dev>
+References: <320870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320971
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320870#issuecomment-2185307111
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Hi, I think this version bump caused a regression: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/4070
+
+Do you want me to revert this? Or a fix downstream is doable?

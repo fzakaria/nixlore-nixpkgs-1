@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/monado: install monado-vulkan-layers
-Date: Sat, 22 Jun 2024 22:59:11 +0000
-Message-ID: <301044.c2184229830@nixpkgs.nixlore.dev>
-In-Reply-To: <301044@nixpkgs.nixlore.dev>
-References: <301044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
+Date: Sun, 23 Jun 2024 04:40:54 +0000
+Message-ID: <301010.c2184527246@nixpkgs.nixlore.dev>
+In-Reply-To: <301010@nixpkgs.nixlore.dev>
+References: <301010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044#issuecomment-2184229830
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#issuecomment-2184527246
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 301010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1771
+  1 package built:
+
+- smtp4dev

@@ -1,15 +1,25 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vmagent: build from victoriametrics derivation
-Date: Sat, 22 Jun 2024 12:34:04 +0000
-Message-ID: <308271.c2184016557@nixpkgs.nixlore.dev>
-In-Reply-To: <308271@nixpkgs.nixlore.dev>
-References: <308271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] router: 1.30.1 -> 1.49.1
+Date: Sun, 23 Jun 2024 14:02:16 +0000
+Message-ID: <308415.rc1650083086@nixpkgs.nixlore.dev>
+In-Reply-To: <308415.patch.248925b8c86c@nixpkgs.nixlore.dev>
+References: <308415@nixpkgs.nixlore.dev> <308415.patch.248925b8c86c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308271#issuecomment-2184016557
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308415#discussion_r1650083086
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I think the same (see previous comments) that it's a quite normal use case that a monitoring system also monitors itself I would flit the default in the next days unless @leona-ya reports a strong opinion against it.
+> diff --git a/pkgs/servers/http/router/default.nix b/pkgs/servers/http/router/default.nix
+> @@ -10,16 +10,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "router";
+> -  version = "1.30.1";
+> +  version = "1.45.1";
+
+Is it possible to bump to 1.49.1?
+
+https://github.com/apollographql/router/releases/tag/v1.49.1

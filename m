@@ -1,23 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydantic-core: fix cargoDeps hash
-Date: Sun, 23 Jun 2024 13:18:51 +0000
-Message-ID: <321960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydantic-core: fix cargoDeps hash
+Date: Sun, 23 Jun 2024 13:18:52 +0000
+Message-ID: <321960.patch.7f8742bb5129@nixpkgs.nixlore.dev>
+In-Reply-To: <321960@nixpkgs.nixlore.dev>
+References: <321960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321960/commits/7f8742bb5129473a80c59f8dbe4eec22f23ace9d
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.pydantic-core: fix hash
-
-![image](https://github.com/NixOS/nixpkgs/assets/5861043/e4c1f005-bd20-49dd-991e-be4ea632d9ff)
-
-Found this problem at [libimobiledevice build](https://github.com/NixOS/nixpkgs/pull/321723#issuecomment-2184693488).
-
-I don't know yet why hash changed. But this fixes builds for other packages.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/321960
-base-commit: 217c4b94ef57edc9ebc6d3e1c5e75365c52245ca
+ pkgs/development/python-modules/pydantic-core/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index b0a84ed3fbdb..92d4e9f67362 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -33,7 +33,7 @@ let
+     cargoDeps = rustPlatform.fetchCargoTarball {
+       inherit src;
+       name = "${pname}-${version}";
+-      hash = "sha256-m0xP4fIFgInkUeAy4HqfTKHEiqmWpYO8CgKzxg+WXiU=";
++      hash = "sha256-g+vqjR6objN1LwqBJ0BAiCFlgPLrJH+aKoLMD9e89zw=";
+     };
+ 
+     nativeBuildInputs = [

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.78.0 -> 1.79.0
-Date: Sun, 23 Jun 2024 17:00:57 +0000
-Message-ID: <320250.c2185154632@nixpkgs.nixlore.dev>
-In-Reply-To: <320250@nixpkgs.nixlore.dev>
-References: <320250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: darwin support, add maintainer
+Date: Sun, 23 Jun 2024 17:02:21 +0000
+Message-ID: <320122.c2185155459@nixpkgs.nixlore.dev>
+In-Reply-To: <320122@nixpkgs.nixlore.dev>
+References: <320122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320250#issuecomment-2185154632
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320122#issuecomment-2185155459
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> That's a good point - my gut tells me this should only be declared as a `x86_64-darwin` derivation, and then `aarch64-darwin` can download this anyway by using Nix config / extra platforms.
 
-https://discourse.nixos.org/t/failed-to-package-zola-0-19-0-dependencies-require-newer-rustc-version/47528/2
+I agree. There’s nothing about this app that is `aarch64-darwin` (currently); it just so happens that all `aarch64-darwin` machines support software that lets them run `x86_64-darwin` software.

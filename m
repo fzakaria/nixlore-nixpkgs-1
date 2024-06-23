@@ -1,12 +1,12 @@
 From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.ansitable: init at 0.10.0
-Date: Sun, 23 Jun 2024 05:54:39 +0000
-Message-ID: <321912.patch.a50463dbcb14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.spatialmath-python: init at 1.1.10
+Date: Sun, 23 Jun 2024 05:54:40 +0000
+Message-ID: <321912.patch.e584952d8488@nixpkgs.nixlore.dev>
 In-Reply-To: <321912@nixpkgs.nixlore.dev>
 References: <321912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321912/commits/a50463dbcb14ed23c21bbb84b02082111c5d8c48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321912/commits/e584952d8488dfdfd12a6a1e6b8fd492937e105d
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,86 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Anthony Camarillo <anthony.camarillo.96@gmail.com>
 ---
- .../python-modules/ansitable/default.nix      | 44 +++++++++++++++++++
+ .../spatialmath-python/default.nix            | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/ansitable/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spatialmath-python/default.nix
 
-diff --git a/pkgs/development/python-modules/ansitable/default.nix b/pkgs/development/python-modules/ansitable/default.nix
+diff --git a/pkgs/development/python-modules/spatialmath-python/default.nix b/pkgs/development/python-modules/spatialmath-python/default.nix
 new file mode 100644
-index 000000000000..3f0ecc839a9b
+index 000000000000..3613763f3105
 --- /dev/null
-+++ b/pkgs/development/python-modules/ansitable/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/spatialmath-python/default.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  pythonOlder,
++  oldest-supported-numpy,
 +  setuptools,
-+  colored,
-+  pytestCheckHook,
++  ansitable,
++  matplotlib,
 +  numpy,
++  scipy,
++  typing-extensions,
++  coverage,
++  flake8,
++  pytest,
++  pytest-timeout,
++  pytest-xvfb,
++  sympy,
++  pytestCheckHook,
++  pythonRelaxDepsHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ansitable";
-+  version = "0.10.0";
++  pname = "spatialmath-python";
++  version = "1.1.10";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ehPPpZ9C/Nrly9WoJJfZtv2YfZ9MEcQsKtuxNpcJe7U=";
++    pname = "spatialmath_python";
++    inherit version;
++    hash = "sha256-7h29RHCrxdexpabtxMQx/7RahQmCDGHhdJ1WETvtfYg=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [ colored ];
-+
-+  pythonImportsCheck = [ "ansitable" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    numpy
++  nativeBuildInputs = [
++    oldest-supported-numpy
++    setuptools
++    pythonRelaxDepsHook
 +  ];
 +
++  pythonRemoveDeps = [ "pre-commit" ];
++
++  propagatedBuildInputs = [
++    ansitable
++    matplotlib
++    numpy
++    scipy
++    typing-extensions
++  ];
++
++  passthru.optional-dependencies = {
++    dev = [
++      coverage
++      flake8
++      pytest
++      pytest-timeout
++      pytest-xvfb
++      sympy
++    ];
++  };
++
++  pythonImportsCheck = [ "spatialmath" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
 +  meta = with lib; {
-+    description = "Quick and easy display of tabular data and matrices with optional ANSI color and borders";
-+    homepage = "https://pypi.org/project/ansitable/";
++    description = "Provides spatial maths capability for Python";
++    homepage = "https://pypi.org/project/spatialmath-python/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [
 +      djacu
@@ -70,15 +102,15 @@ index 000000000000..3f0ecc839a9b
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7dd618be0fc..1361dd429e4c 100644
+index 1361dd429e4c..667be2eb683a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -621,6 +621,8 @@ self: super: with self; {
+@@ -14336,6 +14336,8 @@ self: super: with self; {
  
-   ansimarkup = callPackage ../development/python-modules/ansimarkup { };
+   spatial-image = callPackage ../development/python-modules/spatial-image { };
  
-+  ansitable = callPackage ../development/python-modules/ansitable { };
++  spatialmath-python = callPackage ../development/python-modules/spatialmath-python { };
 +
-   ansiwrap = callPackage ../development/python-modules/ansiwrap { };
+   spdx = callPackage ../development/python-modules/spdx { };
  
-   anthemav = callPackage ../development/python-modules/anthemav { };
+   spdx-lookup = callPackage ../development/python-modules/spdx-lookup { };

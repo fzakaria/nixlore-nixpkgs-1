@@ -1,15 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallust: 2.10.0 -> 3.0.0-alpha
-Date: Sun, 23 Jun 2024 04:56:23 +0000
-Message-ID: <288779.c2184532631@nixpkgs.nixlore.dev>
-In-Reply-To: <288779@nixpkgs.nixlore.dev>
-References: <288779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akku: Add akkuPackages, introduce deps.toml
+Date: Sun, 23 Jun 2024 23:25:12 +0000
+Message-ID: <288691.c2185357261@nixpkgs.nixlore.dev>
+In-Reply-To: <288691@nixpkgs.nixlore.dev>
+References: <288691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288779#issuecomment-2184532631
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288691#issuecomment-2185357261
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an open PR #318687, which is why I haven't updated this one.
+@wegank I think we're ready to merge

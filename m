@@ -1,19 +1,20 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] displaylink: 5.8.0-63.33 -> 6.0.0-24
-Date: Sun, 23 Jun 2024 12:16:57 +0000
-Message-ID: <317292.r2134265614@nixpkgs.nixlore.dev>
-In-Reply-To: <317292@nixpkgs.nixlore.dev>
-References: <317292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uvicorn: 0.29.0 -> 0.30.1
+Date: Sun, 23 Jun 2024 16:40:14 +0000
+Message-ID: <317304.c2185147867@nixpkgs.nixlore.dev>
+In-Reply-To: <317304@nixpkgs.nixlore.dev>
+References: <317304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317292#pullrequestreview-2134265614
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317304#issuecomment-2185147867
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+pkgs/by-name/me/mealie/package.nix
+93:      ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
+```
 
-This builds & runs for me, but we should be wary that `evdi` current isn’t compatible with `linux_testing` @ v6.10.0-rc* https://github.com/DisplayLink/evdi/issues/469
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Test that mealie still works, because `uvicorn.workers` is now deprecated.

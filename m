@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mimoza" <Mimoza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Improve the `makeSetupHook` example
-Date: Sun, 23 Jun 2024 20:15:51 +0000
-Message-ID: <320107.c2185312164@nixpkgs.nixlore.dev>
-In-Reply-To: <320107@nixpkgs.nixlore.dev>
-References: <320107@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Nextcloud with parameter "dbtableprefix"
+Date: Sun, 23 Jun 2024 22:11:37 +0000
+Message-ID: <320381.c2185338884@nixpkgs.nixlore.dev>
+In-Reply-To: <320381@nixpkgs.nixlore.dev>
+References: <320381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320107#issuecomment-2185312164
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320381#issuecomment-2185338884
+X-GitHub-Login: Mimoza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322031
+Thanks for the quick correction.
+I have one last question. I want to migrate an existing Nextcloud instance that has this prefix. So if this option disappears from the NixOs options, what do I do?

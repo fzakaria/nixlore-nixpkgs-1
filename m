@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: 4.4.0 -> 4.4.1
-Date: Sun, 23 Jun 2024 01:49:55 +0000
-Message-ID: <320920.merged.1719107395@nixpkgs.nixlore.dev>
-In-Reply-To: <320920@nixpkgs.nixlore.dev>
-References: <320920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] jellyfin: fix makeWrapperArgs after #313005
+Date: Sun, 23 Jun 2024 04:24:20 +0000
+Message-ID: <321013.c2184501559@nixpkgs.nixlore.dev>
+In-Reply-To: <321013@nixpkgs.nixlore.dev>
+References: <321013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320920
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321013#issuecomment-2184501559
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0069cacc45352ad3f6846e002d20b58c04d6034f.
+Result of `nixpkgs-review pr 321013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jellyfin

@@ -1,36 +1,49 @@
-From: "dupdrop" <dupdrop@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: License of `ibmcloud-cli`
-Date: Sun, 23 Jun 2024 16:03:53 +0000
-Message-ID: <321992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickjs: fix cross-compilation
+Date: Sun, 23 Jun 2024 16:04:29 +0000
+Message-ID: <321993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321992
-X-GitHub-Login: dupdrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321993
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(posted originally on the [discourse][10], copied my message here because it should probably be an issue)
+## Description of changes
 
+I think this fixes cross-compilation. I'm not sure why it wants both the host cc and the target cc, seems odd.
 
-Hello,
+## Things done
 
-The package `ibmcloud-cli` is marked with the license `Apache License 2.0`, which is at face value true according to [their release page on github][1]. However like you can see, this is only a release page that provides binaries, and there is no source code to be found. See [issue 162][2], [issue 156][3], [issue 104][4].
-
-To my understanding, since there is no source provided, it is the binaries themselves that are licensed under Apache 2, and not the source.
-
-I doubt that personally I would consider this "free software", but at the very least, it is different from what my expectation would be for software licensed as Apache 2, since it is clearly not open source.
-
-I suggest it would be marked somehow differently with regards to the license. Probably marked unfree as well, though it's not absolutely clear to me if it is indeed so.
-
-
-[1]: https://github.com/IBM-Cloud/ibm-cloud-cli-release
-[2]: https://github.com/IBM-Cloud/ibm-cloud-cli-release/issues/162
-[3]: https://github.com/IBM-Cloud/ibm-cloud-cli-release/issues/156
-[4]: https://github.com/IBM-Cloud/ibm-cloud-cli-release/issues/104
-
-
-[10]: https://discourse.nixos.org/t/about-the-license-of-ibmcloud-cli/47489
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321992
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321993
+base-commit: 885f855730bdb8c267105b1f90aabfafb92f6ddd

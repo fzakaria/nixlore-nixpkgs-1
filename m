@@ -1,44 +1,27 @@
-From: "Rayne" <rayne@digitalrayne.net>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e16: fix e_gen_menu script for NixOS
-Date: Sun, 23 Jun 2024 07:08:50 +0000
-Message-ID: <321919.patch.69074b67a36d@nixpkgs.nixlore.dev>
-In-Reply-To: <321919@nixpkgs.nixlore.dev>
-References: <321919@nixpkgs.nixlore.dev>
+Subject: The cause of reproducibility problem of bazel build in jaxlib
+Date: Sun, 23 Jun 2024 07:19:12 +0000
+Message-ID: <321920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321919/commits/69074b67a36d30a8eef6e76343246441c2c13730
-X-GitHub-Login: digitalrane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321920
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/e16/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+A discussion issue for reproducibility issue with bazel that causes build failures in jaxlib package.
 
-diff --git a/pkgs/applications/window-managers/e16/default.nix b/pkgs/applications/window-managers/e16/default.nix
-index d47b63dda4d0..7a2aa724d353 100644
---- a/pkgs/applications/window-managers/e16/default.nix
-+++ b/pkgs/applications/window-managers/e16/default.nix
-@@ -16,6 +16,7 @@
- , libsndfile
- , pango
- , perl
-+, python3
- , gitUpdater
- }:
- 
-@@ -47,10 +48,13 @@ stdenv.mkDerivation rec {
-     libsndfile
-     pango
-     perl
-+    python3
-   ];
- 
-   postPatch = ''
-     substituteInPlace scripts/e_gen_menu --replace "/usr/local:" "/run/current-system/sw:/usr/local:"
-+    substituteInPlace scripts/e_gen_menu --replace "'/opt'" "'/opt', '/run/current-system/sw'"
-+    substituteInPlace scripts/e_gen_menu --replace "'/.local'" "'/.nix-profile', '/.local'"
-   '';
- 
-   passthru.updateScript = gitUpdater {
+I created #296737 when I first noticed this problem. After it was fixed (by #291705), another person opened it again because the issue occurred again. As per https://github.com/NixOS/nixpkgs/pull/321559#pullrequestreview-2134078491, I am opening a new issue for discussing what are possible causes of this. Hopefully the original issue or a similar issue won't need to be opened again.
+
+CC: @ndl @samuela @natsukium @GaetanLepage 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321920

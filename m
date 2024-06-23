@@ -1,15 +1,15 @@
-From: "rwese" <rwese@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.nokogiri: mark as broken for old libxml2
-Date: Sun, 23 Jun 2024 16:59:25 +0000
-Message-ID: <321431.c2185153687@nixpkgs.nixlore.dev>
-In-Reply-To: <321431@nixpkgs.nixlore.dev>
-References: <321431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loopwm: init at 1.0.0
+Date: Sun, 23 Jun 2024 17:06:05 +0000
+Message-ID: <321219.c2185157951@nixpkgs.nixlore.dev>
+In-Reply-To: <321219@nixpkgs.nixlore.dev>
+References: <321219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321431#issuecomment-2185153687
-X-GitHub-Login: rwese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321219#issuecomment-2185157951
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will #319982 fix this?
+@afh I'm all-in for good-practices, thanks for the feedback, ready for re-review 🙏🏻

@@ -1,35 +1,29 @@
-From: "Nico Pulido-Mateo" <13149442+npulidomateo@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 1.8.10 -> 1.9.3
-Date: Sun, 23 Jun 2024 18:40:36 +0000
-Message-ID: <322018.patch.08c2d1865d07@nixpkgs.nixlore.dev>
-In-Reply-To: <322018@nixpkgs.nixlore.dev>
-References: <322018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] prismlauncher: 8.3 -> 8.4; refactor
+Date: Sun, 23 Jun 2024 18:41:03 +0000
+Message-ID: <321851.rc1650161004@nixpkgs.nixlore.dev>
+In-Reply-To: <321851.rc1649877064@nixpkgs.nixlore.dev>
+References: <321851@nixpkgs.nixlore.dev> <321851.rc1649877064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322018/commits/08c2d1865d07ec19817f7c6fe24729a60b991eb8
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321851#discussion_r1650161004
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/typora/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+> @@ -4,12 +4,11 @@
+> [...]
+> -, Cocoa
+> +, darwin
+>  , ninja
+>  , jdk17
+>  , zlib
+> -, qtbase
+> -, quazip
+> +, kdePackages
 
-diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
-index 9445f422def4..30600de859b5 100644
---- a/pkgs/applications/editors/typora/default.nix
-+++ b/pkgs/applications/editors/typora/default.nix
-@@ -22,10 +22,10 @@
- 
- let
-   pname = "typora";
--  version = "1.8.10";
-+  version = "1.9.3";
-   src = fetchurl {
-     url = "https://download.typora.io/linux/typora_${version}_amd64.deb";
--    hash = "sha256-5ZLSzDUcF0OZUuWVX/iG+4ccTlCPdYxy7zl0wDHlxNQ=";
-+    hash = "sha256-3rR/CvFFjRPkz27mm1Wt5hwgRUnLL7lpLFKA2moILx8=";
-   };
- 
-   typoraBase = stdenv.mkDerivation {
+it can be, but shouldn't. we're currently in the process of deprecating distribution of builds against qt 5 in distros where possible (and reasonable ofc) upstream, up until it's eventual removal
+
+if users *really* want to use qt 5 still for whatever reason, i think using the standard override interface here would suffice

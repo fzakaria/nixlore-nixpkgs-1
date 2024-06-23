@@ -1,30 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cyclonedds-python: init at 0.10.5
-Date: Sun, 23 Jun 2024 19:43:20 +0000
-Message-ID: <322015.rc1650170603@nixpkgs.nixlore.dev>
-In-Reply-To: <322015.patch.fc2d3db3d52c@nixpkgs.nixlore.dev>
-References: <322015@nixpkgs.nixlore.dev> <322015.patch.fc2d3db3d52c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: expose services.xserver.displayManager.importedVariables
+Date: Sun, 23 Jun 2024 19:44:01 +0000
+Message-ID: <322000.c2185284749@nixpkgs.nixlore.dev>
+In-Reply-To: <322000@nixpkgs.nixlore.dev>
+References: <322000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322015#discussion_r1650170603
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322000#issuecomment-2185284749
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cyclonedds-python/default.nix b/pkgs/development/python-modules/cyclonedds-python/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  pipInstallFlags = [ "--no-binary" ];
-> +
-> +  checkPhase = ''
-> +    python3 -m pytest tests
-> +  '';
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = with lib; {
-    changelog = "https://github.com/eclipse-cyclonedds/cyclonedds-python/releases/tag/${version";
-```
+Can we implement something like this for Wayland, by running the same commands when starting a Wayland session? Genuinely asking.

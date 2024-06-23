@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant-custom-components.spook: init at 3.0.1
-Date: Sun, 23 Jun 2024 20:10:47 +0000
-Message-ID: <322011.c2185310956@nixpkgs.nixlore.dev>
-In-Reply-To: <322011@nixpkgs.nixlore.dev>
-References: <322011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.13.0 -> 0.14.0
+Date: Sun, 23 Jun 2024 20:13:23 +0000
+Message-ID: <322014.c2185311595@nixpkgs.nixlore.dev>
+In-Reply-To: <322014@nixpkgs.nixlore.dev>
+References: <322014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322011#issuecomment-2185310956
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322014#issuecomment-2185311595
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test home-assistant
+Result of `nixpkgs-review pr 322014` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- csharp-ls

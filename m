@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_2.52.0_=E2=86=92_2.53.0?=
-Date: Sun, 23 Jun 2024 21:06:05 +0000
-Message-ID: <321003.merged.1719176765@nixpkgs.nixlore.dev>
-In-Reply-To: <321003@nixpkgs.nixlore.dev>
-References: <321003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: convert makeWrapperArgs to an array
+Date: Sun, 23 Jun 2024 23:24:53 +0000
+Message-ID: <320851.r2134432770@nixpkgs.nixlore.dev>
+In-Reply-To: <320851@nixpkgs.nixlore.dev>
+References: <320851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321003
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320851#pullrequestreview-2134432770
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 740ca7b11c07fccc83835e3d0e1ded4cbcb562fe.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

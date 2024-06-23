@@ -1,21 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "roc-toolkit: 0.3.0 -> 0.4.0"
-Date: Sun, 23 Jun 2024 19:59:12 +0000
-Message-ID: <322029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant-custom-components.spook: init at 3.0.1
+Date: Sun, 23 Jun 2024 19:59:13 +0000
+Message-ID: <322011.rc1650176263@nixpkgs.nixlore.dev>
+In-Reply-To: <322011.patch.ca39b726c755@nixpkgs.nixlore.dev>
+References: <322011@nixpkgs.nixlore.dev> <322011.patch.ca39b726c755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322029
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322011#discussion_r1650176263
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert "roc-toolkit: 0.3.0 -> 0.4.0"
+> diff --git a/pkgs/servers/home-assistant/custom-components/spook/default.nix b/pkgs/servers/home-assistant/custom-components/spook/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    sqlalchemy
+> +  ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/frenck/spook/releases/tag/v${version}";
+> +    description = "Toolbox for Home Assistant";
+> +    homepage = "https://spook.boo/";
+> +    license = "MIT";
 
-Reverts NixOS/nixpkgs#320870
-
-Broke pipewire.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322029
-base-commit: e0ba5d6aaf27ed0deb1ad168bd151a6fd23634f1
+```suggestion
+    license = lib.licenses.mit
+```

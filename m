@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: allow logging in via fingerprint
-Date: Sun, 23 Jun 2024 20:23:01 +0000
-Message-ID: <321591.r2134404163@nixpkgs.nixlore.dev>
-In-Reply-To: <321591@nixpkgs.nixlore.dev>
-References: <321591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "roc-toolkit: 0.3.0 -> 0.4.0"
+Date: Sun, 23 Jun 2024 20:23:02 +0000
+Message-ID: <322029.closed.1719174182@nixpkgs.nixlore.dev>
+In-Reply-To: <322029@nixpkgs.nixlore.dev>
+References: <322029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321591#pullrequestreview-2134404163
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322029
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM. Have not tested myself.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Closed without merging.

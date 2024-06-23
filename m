@@ -1,22 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Re-add grab-site with updates to dependencies for python 3.12
-Date: Sun, 23 Jun 2024 21:44:40 +0000
-Message-ID: <321601.rc1650191214@nixpkgs.nixlore.dev>
-In-Reply-To: <321601.patch.d147bd7923df@nixpkgs.nixlore.dev>
-References: <321601@nixpkgs.nixlore.dev> <321601.patch.d147bd7923df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs and org: backport a security fix
+Date: Sun, 23 Jun 2024 21:53:13 +0000
+Message-ID: <321871.rc1650192530@nixpkgs.nixlore.dev>
+In-Reply-To: <321871.rc1649985896@nixpkgs.nixlore.dev>
+References: <321871@nixpkgs.nixlore.dev> <321871.rc1649985896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601#discussion_r1650191214
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#discussion_r1650192530
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grab-site/package.nix b/pkgs/by-name/gr/grab-site/package.nix
-> @@ -0,0 +1,47 @@
-> +{ lib
-> +, python312
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+> @@ -64,6 +64,25 @@ self: let
+> [...]
+> +          (pkgs.fetchpatch {
+> +            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
+> +            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
+> +            stripLen = 1;
+> +          })
+> +        ];
+> +        postPatch = old.postPatch or "" + "\n" + ''
+> +          cd ..
 
-this should be set in all-packages.nix
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults
+Don't we change the build dir for all other phases here? How is that supposed to work?

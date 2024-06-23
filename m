@@ -1,15 +1,17 @@
-From: "happyalu" <happyalu@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.mattermost.plugins doesn't install the plugins?
-Date: Sun, 23 Jun 2024 10:45:50 +0000
-Message-ID: <321536.c2184939977@nixpkgs.nixlore.dev>
-In-Reply-To: <321536@nixpkgs.nixlore.dev>
-References: <321536@nixpkgs.nixlore.dev>
+Subject: Re: electron update script broken
+Date: Sun, 23 Jun 2024 11:04:07 +0000
+Message-ID: <321490.c2184944908@nixpkgs.nixlore.dev>
+In-Reply-To: <321490@nixpkgs.nixlore.dev>
+References: <321490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321536#issuecomment-2184939977
-X-GitHub-Login: happyalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321490#issuecomment-2184944908
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. I'm using s3 as the filestore, that probably might explain why the local data/plugins isn't being used
+https://github.com/Marcus-Arcadius/nix-universal-prefetch has an up-to-date (v0.4) fork.
+
+I've raised https://github.com/orgs/nix-community/discussions/1321 to discuss nix-community ownership of this.

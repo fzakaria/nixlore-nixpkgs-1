@@ -1,31 +1,49 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: include pre-defined spam-filter
-Date: Sun, 23 Jun 2024 22:38:25 +0000
-Message-ID: <321828.c2185345044@nixpkgs.nixlore.dev>
-In-Reply-To: <321828@nixpkgs.nixlore.dev>
-References: <321828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.fasttext-predict: unbreak on darwin
+Date: Sun, 23 Jun 2024 22:43:41 +0000
+Message-ID: <322054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321828#issuecomment-2185345044
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322054
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So i found the issue. Since we migrated to the upstream systemd unit we run the preStart as root (actually not sure why) , we have `User` and `Group` set to the correct user via upstream unit and our `StateDirectory` also has the right permission.
-> > What we could do (nextcloud module does similar) is creating the folders via tmpfiles.d, that fixes the test for me. Any opinions about that?
-> 
-> The permission issue that you are noticing is solved since PR #321806, as suggested in my previous comment. Please see the description of the linked PR for the explanation.
-> 
-> > edit: Okay still failing, but not due to this PR, as nixos-unstable fails on the same reason.
-> > https://hydra.nixos.org/build/263945225/nixlog/2
-> 
-> The fix still hasn't made it to the nixos-unstable channel at the time of writing. See https://nixpk.gs/pr-tracker.html?pr=321806.
-> 
-> The NixOS test for stalwart-mail is actually passsing on master and for the current PR after your rebase, looking at the ofborg checks: https://github.com/NixOS/nixpkgs/pull/321828/checks?check_run_id=26574144981
+## Description of changes
 
-Yeah okay that could be the problem, I thought I rebased my local test to master, but possibly just as reflex to nixos-unstable, as I was on a laptop and tried to avoid bigger rebuilds or something else totally stupid...
+Closes #321329.
 
-Honestly I also hadn't looked what the PR did fix..., that would have helped...🤦 
+## Things done
 
-Edit: undrafted
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322054
+base-commit: c14a7da448d5713d42ed6c89a0b7cbe29c15a7d0

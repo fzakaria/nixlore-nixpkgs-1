@@ -1,15 +1,26 @@
-From: "freyacodes" <freyacodes@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify cannot add source for local files
-Date: Sun, 23 Jun 2024 08:28:35 +0000
-Message-ID: <321857.c2184888838@nixpkgs.nixlore.dev>
-In-Reply-To: <321857@nixpkgs.nixlore.dev>
-References: <321857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Remove --preserve-env in sudo
+Date: Sun, 23 Jun 2024 08:29:48 +0000
+Message-ID: <321771.c2184892498@nixpkgs.nixlore.dev>
+In-Reply-To: <321771@nixpkgs.nixlore.dev>
+References: <321771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321857#issuecomment-2184888838
-X-GitHub-Login: freyacodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321771#issuecomment-2184892498
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also cannot reproduce the issue. However, I have never actually had local files appear after I have added their directories (without crashing).
+It seems to break the `nextcloud-occ` when being run as nextcloud user
+
+```log
+[nextcloud@tank:~]$ nextcloud-occ
+/run/current-system/sw/bin/nextcloud-occ: line 8: /nix/store/266vrngrbyyc2hnn8j7lak2y4nm70sa2-nextcloud-29.0.2-with-apps/NEXTCLOUD_CONFIG_DIR=/persist/var/lib/nextcloud/config: No such file or directory
+
+[nextcloud@tank:~]$
+```
+
+It also broke on system activation after cherry-picking the PR into my nixpkgs fork.
+
+I try to take a deeper look later when I am at a desktop machine

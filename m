@@ -1,17 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.16.4 -> 2.17.0
-Date: Sat, 22 Jun 2024 22:57:54 +0000
-Message-ID: <321549.r2133954990@nixpkgs.nixlore.dev>
-In-Reply-To: <321549@nixpkgs.nixlore.dev>
-References: <321549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: darwin support, add maintainer
+Date: Sun, 23 Jun 2024 00:27:55 +0000
+Message-ID: <321539.c2184268040@nixpkgs.nixlore.dev>
+In-Reply-To: <321539@nixpkgs.nixlore.dev>
+References: <321539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321549#pullrequestreview-2133954990
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321539#issuecomment-2184268040
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 321539` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+  1 package built:
+
+- miru

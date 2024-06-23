@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs and org: backport a security fix
-Date: Sun, 23 Jun 2024 21:53:13 +0000
-Message-ID: <321871.rc1650192530@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 21:56:42 +0000
+Message-ID: <321871.rc1650193106@nixpkgs.nixlore.dev>
 In-Reply-To: <321871.rc1649985896@nixpkgs.nixlore.dev>
 References: <321871@nixpkgs.nixlore.dev> <321871.rc1649985896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#discussion_r1650192530
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#discussion_r1650193106
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        postPatch = old.postPatch or "" + "\n" + ''
 > +          cd ..
 
-Don't we change the build dir for all other phases here? How is that supposed to work?
+> How is that supposed to work?
+
+It actually works, which is verified by the CI.
+
+> Don't we change the build dir for all other phases here?
+
+For `elpaBuild`, working directory has no effect.  It just need a right `src` environment variable pointing to a "good" tarball.

@@ -1,49 +1,49 @@
 From: "woojiq" <yurii.shymon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib.network: ipv6 first and last addresses in a subnet
-Date: Sun, 23 Jun 2024 17:11:08 +0000
-Message-ID: <322004.patch.3715b170c606@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib.network: ipv6 next address
+Date: Sun, 23 Jun 2024 17:11:09 +0000
+Message-ID: <322004.patch.ac56c456ebe4@nixpkgs.nixlore.dev>
 In-Reply-To: <322004@nixpkgs.nixlore.dev>
 References: <322004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322004/commits/3715b170c6064e2b2704ff04ae2aae8c2cd442bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322004/commits/ac56c456ebe4901c561d3ebf1c98fbd970aea753
 X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add functions to calculate first and last addresses.
+Add a functions to calculate the next address from the specified or null.
 Add unit tests.
 ---
- lib/network/default.nix  | 62 ++++++++++++++++++++++++++++++
- lib/network/internal.nix | 81 ++++++++++++++++++++++++++++++++++++++++
- lib/tests/network.sh     | 18 +++++++++
- 3 files changed, 161 insertions(+)
+ lib/network/default.nix  | 31 +++++++++++++++++
+ lib/network/internal.nix | 75 +++++++++++++++++++++++++++++++++++++++-
+ lib/tests/network.sh     | 16 +++++++++
+ 3 files changed, 121 insertions(+), 1 deletion(-)
 
 diff --git a/lib/network/default.nix b/lib/network/default.nix
-index 1614a63fe128..28201de9094c 100644
+index 28201de9094c..bdeebbba2b2d 100644
 --- a/lib/network/default.nix
 +++ b/lib/network/default.nix
-@@ -92,5 +92,67 @@ in
-         isValid = (builtins.tryEval (builtins.deepSeq parsed parsed)).success;
+@@ -154,5 +154,36 @@ in
+         address = _ipv6.calculateLastAddress addrV6._address addrV6.prefixLength;
        in
-       isValid;
+       _ipv6.makeIpv6Type address addrV6.prefixLength;
 +
 +    /**
-+      Calculates the first address in an IPv6 subnet.
++      Calculates the next address in an IPv6 subnet. If this is the last address, null is returned.
 +
 +      # Type
 +
 +      ```
-+      firstAddress :: ipv6AddrAttrs -> ipv6AddrAttrs
++      nextAddress :: ipv6AddrAttrs -> (ipv6AddrAttrs | null)
 +      ```
 +
 +      # Examples
 +
 +      ```nix
-+      firstAddress (fromString "2001:DB8::ffff/64")
++      nextAddress (fromString "2001:DB8::ffff/64")
 +      => {
-+        address = "2001:db8:0:0:0:0:0:0";
++        address = "2001:db8:0:0:0:0:1:0";
 +        ...
 +      }
 +      ```
@@ -53,175 +53,145 @@ index 1614a63fe128..28201de9094c 100644
 +      addrV6
 +      : IPv6 type produced by a parser like `ipv6.fromString`.
 +    */
-+    firstAddress =
++    nextAddress =
 +      addrV6:
 +      let
-+        address = _ipv6.calculateFirstAddress addrV6._address addrV6.prefixLength;
++        address = _ipv6.calculateNextAddress addrV6._address addrV6.prefixLength;
 +      in
-+      _ipv6.makeIpv6Type address addrV6.prefixLength;
-+
-+    /**
-+      Calculates the last address in an IPv6 subnet.
-+
-+      # Type
-+
-+      ```
-+      lastAddress :: ipv6AddrAttrs -> ipv6AddrAttrs
-+      ```
-+
-+      # Examples
-+
-+      ```nix
-+      lastAddress (fromString "2001:DB8::ffff/64")
-+      => {
-+        address = "2001:db8:0:0:ffff:ffff:ffff:ffff";
-+        ...
-+      }
-+      ```
-+
-+      # Arguments
-+
-+      addrV6
-+      : IPv6 type produced by a parser like `ipv6.fromString`.
-+    */
-+    lastAddress =
-+      addrV6:
-+      let
-+        address = _ipv6.calculateLastAddress addrV6._address addrV6.prefixLength;
-+      in
-+      _ipv6.makeIpv6Type address addrV6.prefixLength;
++      if address == null then null else _ipv6.makeIpv6Type address addrV6.prefixLength;
    };
  }
 diff --git a/lib/network/internal.nix b/lib/network/internal.nix
-index d2961d0f31c0..3f945e39d6dc 100644
+index 3f945e39d6dc..04dc99e5412f 100644
 --- a/lib/network/internal.nix
 +++ b/lib/network/internal.nix
-@@ -155,6 +155,85 @@ let
-       length pieces == ipv6Pieces
-     ) "toStringFromExpandedIp: expected a list with ${ipv6Pieces}";
-     (strings.concatMapStringsSep ":" (piece: strings.toLower (trivial.toHexString piece)) pieces);
+@@ -118,6 +118,49 @@ let
+           throw "0x${hex} is not a valid u16 integer";
+     in
+     map (piece: u16FromHexStr piece) addr;
 +
 +  /**
-+    Raises `base` to the power of `exponent`.
++    Returns a new list where each element is taken modulo `mod`. The algorithm
++    starts with the last element, the last element becomes the remainder of `mod`
++    and adds an quotient part to the previous element.
 +
-+    # Type: int -> int -> int
++    # Type: int -> [ int ] -> [ int ]
++
++    # Example:
 +
 +    ```nix
-+    pow 2 3
-+    => 8
++    modList 10 [9 10]
++    => [1 0 0]
++    modList 3 [1 2 10]
++    => [2 2 1]
 +    ```
 +  */
-+  pow =
-+    base: exponent:
-+    if exponent < 0 then
-+      throw "lib.network.pow: Exponent cannot be negative."
-+    else if exponent == 0 then
-+      1
++  modList =
++    mod: list:
++    assert lib.assertMsg (mod > 0) "modList: module must be positive integer";
++    let
++      modListRec =
++        add: mod: list:
++        let
++          listLen = length list;
++        in
++        if listLen == 0 then
++          if add == 0 then [ ] else [ add ]
++        else
++          # Create a new list. The last element is the remainder and add the
++          # quotient to the previous element.
++          let
++            newValue = lists.last list + add;
++            newList = lists.take (listLen - 1) list;
++          in
++          let
++            quot = newValue / mod;
++            rem = trivial.mod newValue mod;
++            prefix = modListRec quot mod newList;
++          in
++          prefix ++ [ rem ];
++    in
++    modListRec 0 mod list;
+ in
+ let
+   /**
+@@ -234,8 +277,38 @@ let
+       lastAddress = lists.zipListsWith (l: r: trivial.bitOr l r) addr suffixMask;
+     in
+     lastAddress;
++
++  /**
++    Calculates the next address. Returns null if the passed address is the
++    last one.
++
++    # Type: ipv6IR -> int -> ipv6IR
++
++    # Example:
++
++    ```nix
++    calculateNextAddress [8193 3512 0 0 0 0 0 65535]
++    => [8193 3512 0 0 0 0 1 0]
++    ```
++  */
++  calculateNextAddress =
++    addr: prefixLength:
++    if addr == calculateLastAddress addr prefixLength then
++      null
 +    else
-+      lists.foldl' (acc: _: acc * base) 1 (lists.range 1 exponent);
-+in
-+let
-+  /**
-+    Calculates the first address in a subnet.
-+
-+    # Type: ipv6IR -> int -> ipv6IR
-+
-+    ```nix
-+    calculateFirstAddress [8193 3512 0 0 0 0 0 65535] 16
-+    => [8193 0 0 0 0 0 0 0]
-+    ```
-+  */
-+  calculateFirstAddress =
-+    addr: prefixLength:
-+    let
-+      prefixMask = lists.imap0 (
-+        idx: piece:
-+        # Generate a decimal number, which in binary format will have the format "1111111100000000", where the number of ones is equal to `bits'.
-+        let
-+          bits = trivial.min (trivial.max (prefixLength - ipv6PieceBits * idx) 0) ipv6PieceBits;
-+          # 2^n - 2^(n-k) to pad k bits with ones on the left.
-+          maskForPiece = (pow 2 ipv6PieceBits) - (pow 2 (ipv6PieceBits - bits));
-+        in
-+        maskForPiece
-+      ) addr;
-+
-+      firstAddress = lists.zipListsWith (l: r: trivial.bitAnd l r) addr prefixMask;
-+    in
-+    firstAddress;
-+
-+  /**
-+    Calculates the last address in a subnet.
-+
-+    # Type: ipv6IR -> int -> ipv6IR
-+
-+    ```nix
-+    calculateLastAddress [8193 3512 0 0 0 0 0 65535] 16
-+    => [8193 65535 65535 65535 65535 65535 65535 65535]
-+    ```
-+  */
-+  calculateLastAddress =
-+    addr: prefixLength:
-+    let
-+      suffixLength = ipv6Bits - prefixLength;
-+      suffixMask = lists.imap0 (
-+        idx: piece:
-+        # Generate a decimal number, which in binary format will have the format "0000000011111111", where the number of ones is equal to `bits'.
-+        let
-+          bits = trivial.min (trivial.max (
-+            suffixLength - ipv6PieceBits * (ipv6Pieces - idx - 1)
-+          ) 0) ipv6PieceBits;
-+          # 2^n - 1 to pad k bits with ones on the right.
-+          maskForPiece = (pow 2 bits) - 1;
-+        in
-+        maskForPiece
-+      ) addr;
-+
-+      lastAddress = lists.zipListsWith (l: r: trivial.bitOr l r) addr suffixMask;
-+    in
-+    lastAddress;
++      let
++        # Add one to the last piece of the address, then take the modulus - if
++        # it's greater than 65535, make it 0 and add one to the penultimate piece.
++        newAddr = (lists.take (length addr - 1) addr) ++ [ (lists.last addr + 1) ];
++        nextAddr = modList (ipv6PieceMaxValue + 1) newAddr;
++      in
++      nextAddr;
  in
  {
++  _common = {
++    inherit modList;
++  };
++
    /*
-@@ -164,6 +243,8 @@ in
+     Internally, an IPv6 address is stored as a list of 16-bit integers with
+     8 elements. Wherever you see `ipv6IR` (ipv6 internal representation) in
+@@ -243,7 +316,7 @@ in
      one of the internal parsers, such as `parseIpv6FromString`
    */
    _ipv6 = {
-+    inherit calculateFirstAddress calculateLastAddress;
-+
+-    inherit calculateFirstAddress calculateLastAddress;
++    inherit calculateFirstAddress calculateLastAddress calculateNextAddress;
+ 
      /*
        Creates ipv6AddrAttrs. The returned attr set contains most of the basic
-       fields that a user wants to get from an address, such as the URL-formatted
 diff --git a/lib/tests/network.sh b/lib/tests/network.sh
-index 558599045f15..7be386638aa9 100755
+index 7be386638aa9..811a954a8b37 100755
 --- a/lib/tests/network.sh
 +++ b/lib/tests/network.sh
-@@ -111,6 +111,16 @@ expectFailure '(internal._ipv6.split "::/0").prefixLength'   "IPv6 subnet should
- expectFailure '(internal._ipv6.split "::/129").prefixLength' "IPv6 subnet should be in range \[1;128\], got 129"
- expectFailure '(internal._ipv6.split "/::/").prefixLength'   "is not a valid IPv6 address in CIDR notation"
+@@ -121,6 +121,18 @@ expectSuccess '(internal._ipv6.calculateLastAddress [0 0 0 0 0 0 0 0] 1)'
+ expectSuccess '(internal._ipv6.calculateLastAddress [0 0 0 0 0 0 0 0] 64)'      '[0,0,0,0,65535,65535,65535,65535]'
+ expectSuccess '(internal._ipv6.calculateLastAddress [0 0 1 0 0 0 0 65535] 127)' '[0,0,1,0,0,0,0,65535]'
  
-+expectSuccess '(internal._ipv6.calculateFirstAddress [65535 65535 65535 65535 65535 65535 65535 65535] 1)'   '[32768,0,0,0,0,0,0,0]'
-+expectSuccess '(internal._ipv6.calculateFirstAddress [65535 65535 65535 65535 65535 65535 65535 65535] 16)'  '[65535,0,0,0,0,0,0,0]'
-+expectSuccess '(internal._ipv6.calculateFirstAddress [65535 65535 65535 65535 65535 65535 65535 65535] 17)'  '[65535,32768,0,0,0,0,0,0]'
-+expectSuccess '(internal._ipv6.calculateFirstAddress [65535 65535 65535 65535 65535 65535 65535 65535] 128)' '[65535,65535,65535,65535,65535,65535,65535,65535]'
-+expectSuccess '(internal._ipv6.calculateFirstAddress [0 0 0 0 65535 65535 65535 65535] 64)'                  '[0,0,0,0,0,0,0,0]'
++expectSuccess '(internal._ipv6.calculateNextAddress [0 0 0 0 0 0 0 0]) 64'                                 '[0,0,0,0,0,0,0,1]'
++expectSuccess '(internal._ipv6.calculateNextAddress [0 0 0 0 0 0 0 65535]) 64'                             '[0,0,0,0,0,0,1,0]'
++expectSuccess '(internal._ipv6.calculateNextAddress [0 0 0 0 0 0 0 65535]) 112'                            'null'
 +
-+expectSuccess '(internal._ipv6.calculateLastAddress [0 0 0 0 0 0 0 0] 1)'       '[32767,65535,65535,65535,65535,65535,65535,65535]'
-+expectSuccess '(internal._ipv6.calculateLastAddress [0 0 0 0 0 0 0 0] 64)'      '[0,0,0,0,65535,65535,65535,65535]'
-+expectSuccess '(internal._ipv6.calculateLastAddress [0 0 1 0 0 0 0 65535] 127)' '[0,0,1,0,0,0,0,65535]'
++expectSuccess '(internal._common.modList 10 [0 0])' '[0,0]'
++expectSuccess '(internal._common.modList 10 [0 100])' '[1,0,0]'
++expectSuccess '(internal._common.modList 10 [9 9 9 10])' '[1,0,0,0,0]'
++expectSuccess '(internal._common.modList 10 [10 0 0 10])' '[1,0,0,1,0]'
++expectSuccess '(internal._common.modList 10 [])' '[]'
++
++expectFailure '(internal._common.modList (-1) [])' 'module must be positive integer'
 +
  # Library API
  expectSuccess 'ipv6.isValidIpStr "2001:DB8::ffff/64"' 'true'
  expectSuccess 'ipv6.isValidIpStr ":::ffff/64"'        'false'
-@@ -121,4 +131,12 @@ expectSuccess '(ipv6.fromString "2001:DB8::ffff").addressCidr'    '"2001:db8:0:0
- expectSuccess '(ipv6.fromString "2001:DB8::ffff").url'    '"[2001:db8:0:0:0:0:0:ffff]"'
- expectSuccess '(ipv6.fromString "2001:DB8::ffff").urlWithPort 80'    '"[2001:db8:0:0:0:0:0:ffff]:80"'
+@@ -139,4 +151,8 @@ expectSuccess '(ipv6.lastAddress (ipv6.fromString "2001:DB8::ffff/64")).addressC
+ expectSuccess '(ipv6.lastAddress (ipv6.fromString "1234:5678:90ab:cdef:fedc:ba09:8765:4321/44")).addressCidr' '"1234:5678:90af:ffff:ffff:ffff:ffff:ffff/44"'
+ expectSuccess '(ipv6.lastAddress (ipv6.fromString "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff")).addressCidr'    '"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128"'
  
-+expectSuccess '(ipv6.firstAddress (ipv6.fromString "2001:DB8::ffff/64")).addressCidr'                          '"2001:db8:0:0:0:0:0:0/64"'
-+expectSuccess '(ipv6.firstAddress (ipv6.fromString "1234:5678:90ab:cdef:fedc:ba09:8765:4321/44")).addressCidr' '"1234:5678:90a0:0:0:0:0:0/44"'
-+expectSuccess '(ipv6.firstAddress (ipv6.fromString "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff")).addressCidr'    '"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128"'
-+
-+expectSuccess '(ipv6.lastAddress (ipv6.fromString "2001:DB8::ffff/64")).addressCidr'                          '"2001:db8:0:0:ffff:ffff:ffff:ffff/64"'
-+expectSuccess '(ipv6.lastAddress (ipv6.fromString "1234:5678:90ab:cdef:fedc:ba09:8765:4321/44")).addressCidr' '"1234:5678:90af:ffff:ffff:ffff:ffff:ffff/44"'
-+expectSuccess '(ipv6.lastAddress (ipv6.fromString "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff")).addressCidr'    '"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128"'
++expectSuccess '(ipv6.nextAddress (ipv6.fromString "2001:DB8::ffff/64")).addressCidr'                          '"2001:db8:0:0:0:0:1:0/64"'
++expectSuccess '(ipv6.nextAddress (ipv6.fromString "1234:5678:90ab:cdef:fedc:ba09:8765:4321/44")).addressCidr' '"1234:5678:90ab:cdef:fedc:ba09:8765:4322/44"'
++expectSuccess '(ipv6.nextAddress (ipv6.fromString "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/1"))'              'null'
 +
  echo >&2 tests ok

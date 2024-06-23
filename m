@@ -1,63 +1,238 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] go: remove unused bootstraps
-Date: Sun, 23 Jun 2024 06:48:54 +0000
-Message-ID: <321916.patch.04abadc73cd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] go_1_23: init at 1.23rc1
+Date: Sun, 23 Jun 2024 06:48:55 +0000
+Message-ID: <321916.patch.fb948d5f5058@nixpkgs.nixlore.dev>
 In-Reply-To: <321916@nixpkgs.nixlore.dev>
 References: <321916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321916/commits/04abadc73cd8039f17fa4d3b9a3d7530ff2688e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321916/commits/fb948d5f5058c831dc7ccbe9d327f80b5a73dd6f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/bootstrap116.nix | 15 ---------------
- pkgs/development/compilers/go/bootstrap117.nix | 15 ---------------
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/development/compilers/go/bootstrap116.nix
- delete mode 100644 pkgs/development/compilers/go/bootstrap117.nix
+ pkgs/development/compilers/go/1.23.nix | 190 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  11 ++
+ 2 files changed, 201 insertions(+)
+ create mode 100644 pkgs/development/compilers/go/1.23.nix
 
-diff --git a/pkgs/development/compilers/go/bootstrap116.nix b/pkgs/development/compilers/go/bootstrap116.nix
-deleted file mode 100644
-index 71573b0bdd22..000000000000
---- a/pkgs/development/compilers/go/bootstrap116.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ callPackage }:
--callPackage ./binary.nix {
--  version = "1.16";
--  hashes = {
--    # Use `print-hashes.sh ${version}` to generate the list below
--    darwin-amd64 = "6000a9522975d116bf76044967d7e69e04e982e9625330d9a539a8b45395f9a8";
--    darwin-arm64 = "4dac57c00168d30bbd02d95131d5de9ca88e04f2c5a29a404576f30ae9b54810";
--    linux-386 = "ea435a1ac6d497b03e367fdfb74b33e961d813883468080f6e239b3b03bea6aa";
--    linux-amd64 = "013a489ebb3e24ef3d915abe5b94c3286c070dfe0818d5bca8108f1d6e8440d2";
--    linux-arm64 = "3770f7eb22d05e25fbee8fb53c2a4e897da043eb83c69b9a14f8d98562cd8098";
--    linux-armv6l = "d1d9404b1dbd77afa2bdc70934e10fbfcf7d785c372efc29462bb7d83d0a32fd";
--    linux-ppc64le = "27a1aaa988e930b7932ce459c8a63ad5b3333b3a06b016d87ff289f2a11aacd6";
--    linux-s390x = "be4c9e4e2cf058efc4e3eb013a760cb989ddc4362f111950c990d1c63b27ccbe";
--  };
--}
-diff --git a/pkgs/development/compilers/go/bootstrap117.nix b/pkgs/development/compilers/go/bootstrap117.nix
-deleted file mode 100644
-index 3afa2ba9a10f..000000000000
---- a/pkgs/development/compilers/go/bootstrap117.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ callPackage }:
--callPackage ./binary.nix {
--  version = "1.17.13";
--  hashes = {
--    # Use `print-hashes.sh ${version}` to generate the list below
--    darwin-amd64 = "c101beaa232e0f448fab692dc036cd6b4677091ff89c4889cc8754b1b29c6608";
--    darwin-arm64 = "e4ccc9c082d91eaa0b866078b591fc97d24b91495f12deb3dd2d8eda4e55a6ea";
--    linux-386 = "5e02f35aecc6b89679f631e0edf12c49922dd31c8140cf8dd725c5797a9f2425";
--    linux-amd64 = "4cdd2bc664724dc7db94ad51b503512c5ae7220951cac568120f64f8e94399fc";
--    linux-arm64 = "914daad3f011cc2014dea799bb7490442677e4ad6de0b2ac3ded6cee7e3f493d";
--    linux-armv6l = "260431d7deeb8893c21e71fcbbb1fde3258616d8eba584c8d72060228ab42c86";
--    linux-ppc64le = "bd0763fb130f8412672ffe1e4a8e65888ebe2419e5caa9a67ac21e8c298aa254";
--    linux-s390x = "08f6074e1e106cbe5d78622357db71a93648c7a4c4e4b02e3b5f2a1828914c76";
--  };
--}
+diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
+new file mode 100644
+index 000000000000..5660710f049f
+--- /dev/null
++++ b/pkgs/development/compilers/go/1.23.nix
+@@ -0,0 +1,190 @@
++{ lib
++, stdenv
++, fetchurl
++, tzdata
++, substituteAll
++, iana-etc
++, Security
++, Foundation
++, xcbuild
++, mailcap
++, buildPackages
++, pkgsBuildTarget
++, threadsCross
++, testers
++, skopeo
++, buildGo123Module
++}:
++
++let
++  useGccGoBootstrap = stdenv.buildPlatform.isMusl;
++  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap121.nix { };
++
++  skopeoTest = skopeo.override { buildGoModule = buildGo123Module; };
++
++  goarch = platform: {
++    "aarch64" = "arm64";
++    "arm" = "arm";
++    "armv5tel" = "arm";
++    "armv6l" = "arm";
++    "armv7l" = "arm";
++    "i686" = "386";
++    "mips" = "mips";
++    "mips64el" = "mips64le";
++    "mipsel" = "mipsle";
++    "powerpc64" = "ppc64";
++    "powerpc64le" = "ppc64le";
++    "riscv64" = "riscv64";
++    "s390x" = "s390x";
++    "x86_64" = "amd64";
++    "wasm32" = "wasm";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
++
++  # We need a target compiler which is still runnable at build time,
++  # to handle the cross-building case where build != host == target
++  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
++
++  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "go";
++  version = "1.23rc1";
++
++  src = fetchurl {
++    url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
++    hash = "sha256-bpxHZYcoCGY8zwuTflY3x99nFGlD+m6JCagaDRKcgEU=";
++  };
++
++  strictDeps = true;
++  buildInputs = [ ]
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++
++  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ Foundation Security xcbuild ];
++
++  depsBuildTarget = lib.optional isCross targetCC;
++
++  depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross.package;
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  patches = [
++    (substituteAll {
++      src = ./iana-etc-1.17.patch;
++      iana = iana-etc;
++    })
++    # Patch the mimetype database location which is missing on NixOS.
++    # but also allow static binaries built with NixOS to run outside nix
++    (substituteAll {
++      src = ./mailcap-1.17.patch;
++      inherit mailcap;
++    })
++    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
++    # that run outside a nix server
++    (substituteAll {
++      src = ./tzdata-1.19.patch;
++      inherit tzdata;
++    })
++    ./remove-tools-1.11.patch
++    ./go_no_vendor_checks-1.22.patch
++  ];
++
++  GOOS = if stdenv.targetPlatform.isWasi then "wasip1" else stdenv.targetPlatform.parsed.kernel.name;
++  GOARCH = goarch stdenv.targetPlatform;
++  # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
++  # Go will nevertheless build a for host system that we will copy over in
++  # the install phase.
++  GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
++  GOHOSTARCH = goarch stdenv.buildPlatform;
++
++  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
++  # to be different from CC/CXX
++  CC_FOR_TARGET =
++    if isCross then
++      "${targetCC}/bin/${targetCC.targetPrefix}cc"
++    else
++      null;
++  CXX_FOR_TARGET =
++    if isCross then
++      "${targetCC}/bin/${targetCC.targetPrefix}c++"
++    else
++      null;
++
++  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
++  GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
++  # Wasi does not support CGO
++  CGO_ENABLED = if stdenv.targetPlatform.isWasi then 0 else 1;
++
++  GOROOT_BOOTSTRAP = if useGccGoBootstrap then goBootstrap else "${goBootstrap}/share/go";
++
++  buildPhase = ''
++    runHook preBuild
++    export GOCACHE=$TMPDIR/go-cache
++
++    export PATH=$(pwd)/bin:$PATH
++
++    ${lib.optionalString isCross ''
++    # Independent from host/target, CC should produce code for the building system.
++    # We only set it when cross-compiling.
++    export CC=${buildPackages.stdenv.cc}/bin/cc
++    ''}
++    ulimit -a
++
++    pushd src
++    ./make.bash
++    popd
++    runHook postBuild
++  '';
++
++  preInstall = ''
++    # Contains the wrong perl shebang when cross compiling,
++    # since it is not used for anything we can deleted as well.
++    rm src/regexp/syntax/make_perl_groups.pl
++  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
++    mv bin/*_*/* bin
++    rmdir bin/*_*
++    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
++      rm -rf pkg/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH} pkg/tool/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH}
++    ''}
++  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
++    rm -rf bin/*_*
++    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
++      rm -rf pkg/${finalAttrs.GOOS}_${finalAttrs.GOARCH} pkg/tool/${finalAttrs.GOOS}_${finalAttrs.GOARCH}
++    ''}
++  '');
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/go
++    cp -a bin pkg src lib misc api doc go.env $out/share/go
++    mkdir -p $out/bin
++    ln -s $out/share/go/bin/* $out/bin
++    runHook postInstall
++  '';
++
++  disallowedReferences = [ goBootstrap ];
++
++  passthru = {
++    inherit goBootstrap skopeoTest;
++    tests = {
++      skopeo = testers.testVersion { package = skopeoTest; };
++      version = testers.testVersion {
++        package = finalAttrs.finalPackage;
++        command = "go version";
++        version = "go${finalAttrs.version}";
++      };
++    };
++  };
++
++  meta = with lib; {
++    changelog = "https://go.dev/doc/devel/release#go${lib.versions.majorMinor finalAttrs.version}";
++    description = "Go Programming language";
++    homepage = "https://go.dev/";
++    license = licenses.bsd3;
++    maintainers = teams.golang.members;
++    platforms = platforms.darwin ++ platforms.linux ++ platforms.wasi;
++    mainProgram = "go";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d63363da0ea..e5b4832f0a1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25075,6 +25075,17 @@ with pkgs;
+     go = buildPackages.go_1_22;
+   };
+ 
++  # requires a newer Apple SDK
++  go_1_23 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.23.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;
++  };
++  buildGo123Module = darwin.apple_sdk_11_0.callPackage ../build-support/go/module.nix {
++    go = buildPackages.go_1_23;
++  };
++  buildGo123Package = darwin.apple_sdk_11_0.callPackage ../build-support/go/package.nix {
++    go = buildPackages.go_1_23;
++  };
++
+   leaps = callPackage ../development/tools/leaps { };
+ 
+   ### DEVELOPMENT / HARE

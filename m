@@ -1,13 +1,13 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell-updates fixes: hevm
-Date: Sun, 23 Jun 2024 17:11:13 +0000
-Message-ID: <303658.rc1650132634@nixpkgs.nixlore.dev>
-In-Reply-To: <303658.patch.cccf2b33fe3b@nixpkgs.nixlore.dev>
-References: <303658@nixpkgs.nixlore.dev> <303658.patch.cccf2b33fe3b@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 17:41:21 +0000
+Message-ID: <303658.rc1650147470@nixpkgs.nixlore.dev>
+In-Reply-To: <303658.rc1650132634@nixpkgs.nixlore.dev>
+References: <303658@nixpkgs.nixlore.dev> <303658.rc1650132634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303658#discussion_r1650132634
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303658#discussion_r1650147470
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (overrideCabal (old: {
 > +      postPatch = old.pstPatch or "" + ''
 
-```suggestion
-      postPatch = old.postPatch or "" + ''
-```
+fixed

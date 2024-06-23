@@ -1,83 +1,57 @@
-From: "Finn Landweber" <finn@landweber.xyz>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-hookshot: 5.3.0 -> 5.4.1
-Date: Sun, 23 Jun 2024 16:00:04 +0000
-Message-ID: <321989.patch.4116344dc909@nixpkgs.nixlore.dev>
-In-Reply-To: <321989@nixpkgs.nixlore.dev>
-References: <321989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _389-ds-base: apply patches for CVE-2024-2199 and CVE-2024-3657
+Date: Sun, 23 Jun 2024 16:01:22 +0000
+Message-ID: <321990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321989/commits/4116344dc909925f4305b2d3a177d9b38d4af8ca
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321990
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-hookshot/releases/tag/5.4.0
-https://github.com/matrix-org/matrix-hookshot/releases/tag/5.4.1
----
- .../matrix-synapse/matrix-hookshot/package.json       | 11 +++++++----
- pkgs/servers/matrix-synapse/matrix-hookshot/pin.json  |  8 ++++----
- 2 files changed, 11 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-index 0fe78286dc5e..80739890d253 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "matrix-hookshot",
--  "version": "5.3.0",
-+  "version": "5.4.1",
-   "description": "A bridge between Matrix and multiple project management services, such as GitHub, GitLab and JIRA.",
-   "main": "lib/app.js",
-   "repository": "https://github.com/matrix-org/matrix-hookshot",
-@@ -48,8 +48,8 @@
-     "@octokit/rest": "^20.0.2",
-     "@octokit/webhooks": "^12.0.10",
-     "@sentry/node": "^7.52.1",
--    "@vector-im/compound-design-tokens": "^0.1.0",
--    "@vector-im/compound-web": "^0.9.4",
-+    "@vector-im/compound-design-tokens": "^1.3.0",
-+    "@vector-im/compound-web": "^4.8.0",
-     "ajv": "^8.11.0",
-     "axios": "^1.6.3",
-     "cors": "^2.8.5",
-@@ -86,6 +86,7 @@
-     "@rollup/plugin-alias": "^5.1.0",
-     "@tsconfig/node18": "^18.2.2",
-     "@types/ajv": "^1.0.0",
-+    "@types/busboy": "^1.5.4",
-     "@types/chai": "^4.2.22",
-     "@types/cors": "^2.8.12",
-     "@types/express": "^4.17.14",
-@@ -100,6 +101,7 @@
-     "@typescript-eslint/eslint-plugin": "^6.17.0",
-     "@typescript-eslint/parser": "^6.17.0",
-     "@uiw/react-codemirror": "^4.12.3",
-+    "busboy": "^1.6.0",
-     "chai": "^4.3.4",
-     "eslint": "^8.49.0",
-     "eslint-config-preact": "^1.3.0",
-@@ -116,5 +118,6 @@
-     "ts-node": "^10.9.1",
-     "typescript": "^5.3.3",
-     "vite": "^5.0.13"
--  }
-+  },
-+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
- }
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-index 5ab03440fc91..d6480bcc7a49 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "5.3.0",
--  "srcHash": "sha256-saniKtauX+9lZxPZOtGLlk4//ht0njgWfnOIJsdQlOQ=",
--  "yarnHash": "1a52j61mb5hq62wd681zqpw7fkjhabqicdyvmam4jdd2qz2vh0w1",
--  "cargoHash": "sha256-ffjAsYOML+mDBToaVVuxjLUUEpGmBzWB0nN4jzOO098="
-+  "version": "5.4.1",
-+  "srcHash": "sha256-SZRMPnX4B7CHIp3aH3hh4NFgkOitpDB2w4jZLtLf4nY=",
-+  "yarnHash": "1rscx9w63hpypwyj5ccnb49iwn581971ajzhfsyz1kmaf87f7hm9",
-+  "cargoHash": "sha256-slH/EcFvJ3gcCsRX3rkelQDlt0elpbXOT/0/oiXN6qg="
- }
+https://nvd.nist.gov/vuln/detail/CVE-2024-2199
+https://nvd.nist.gov/vuln/detail/CVE-2024-3657
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- _389-ds-base
+- freeipa
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321990
+base-commit: 7a5204667c33dc54b723df7dd8ff24ef802b2b3d

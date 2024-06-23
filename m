@@ -1,49 +1,77 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/smartd: add systembus-notify notifications
-Date: Sun, 23 Jun 2024 15:00:12 +0000
-Message-ID: <321981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/smartd: add systembus-notify notifications
+Date: Sun, 23 Jun 2024 15:00:13 +0000
+Message-ID: <321981.patch.20a73ab51d86@nixpkgs.nixlore.dev>
+In-Reply-To: <321981@nixpkgs.nixlore.dev>
+References: <321981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321981/commits/20a73ab51d8652b7c5c2ea3683baf981d94e501d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds desktop notifications that work on any desktop that runs a notification daemon.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/smartd.nix | 27 ++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321981
-base-commit: 75f5060a183803066ef34b0c29d85bb0379d573d
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index 2c05eaad25ac..6fd3b5707ab6 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -10,6 +10,7 @@ let
+   opt = options.services.smartd;
+ 
+   nm = cfg.notifications.mail;
++  ns = cfg.notifications.systembus-notify;
+   nw = cfg.notifications.wall;
+   nx = cfg.notifications.x11;
+ 
+@@ -28,6 +29,12 @@ let
+       ${pkgs.smartmontools}/sbin/smartctl -a -d "$SMARTD_DEVICETYPE" "$SMARTD_DEVICE"
+       } | ${nm.mailer} -i "${nm.recipient}"
+     ''}
++    ${optionalString ns.enable ''
++      ${pkgs.dbus}/bin/dbus-send --system \
++        / net.nuetzlich.SystemNotifications.Notify \
++        "string:Problem detected with disk: $SMARTD_DEVICESTRING" \
++        "string:Warning message from smartd is: $SMARTD_MESSAGE"
++    ''}
+     ${optionalString nw.enable ''
+       {
+       ${pkgs.coreutils}/bin/cat << EOF
+@@ -159,6 +166,24 @@ in
+           };
+         };
+ 
++        systembus-notify = {
++          enable = mkOption {
++            default = false;
++            type = types.bool;
++            description = ''
++              Whenever to send systembus-notify notifications.
++
++              WARNING: enabling this option (while convenient) should *not* be done on a
++              machine where you do not trust the other users as it allows any other
++              local user to DoS your session by spamming notifications.
++
++              To actually see the notifications in your GUI session, you need to have
++              `systembus-notify` running as your user, which this
++              option handles by enabling {option}`services.systembus-notify`.
++            '';
++          };
++        };
++
+         wall = {
+           enable = mkOption {
+             default = true;
+@@ -247,6 +272,8 @@ in
+       serviceConfig.ExecStart = "${pkgs.smartmontools}/sbin/smartd ${lib.concatStringsSep " " cfg.extraOptions} --no-fork --configfile=${smartdConf}";
+     };
+ 
++    services.systembus-notify.enable = mkDefault ns.enable;
++
+   };
+ 
+ }

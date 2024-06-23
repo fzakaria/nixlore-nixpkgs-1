@@ -1,55 +1,49 @@
 From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Menu generation is broken in e16 package
-Date: Sun, 23 Jun 2024 07:01:33 +0000
-Message-ID: <321918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e16: fix e_gen_menu script for NixOS
+Date: Sun, 23 Jun 2024 07:08:49 +0000
+Message-ID: <321919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321919
 X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-In the e16 (enlightenment) window manager, menus are not generated dynamically, but rather via a script called `e_gen_menus`. The version build by current nixpkgs has the following issues on NixOS:
- - The script fails to run from the menu, as it hard-codes the interpreter path as `/usr/bin/python3`
- - The script does not find `.desktop` files for most Nix-installed applications, as it does not search in `/run/current-system/sw/share/applications`, so even if the script is manually run with `python3` the menu is quite empty
+Fixes #321918 by adding Nix `env` to the shebang for `e_gen_menu` allowing NixOS/Nix `python3` to be found, and adding Nix paths for `.desktop` files to the search path used by `e_gen_menu`
 
-I'll be submitting an MR to address this problem, as I already have a locally-tested fix.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `e16`
-2. Launch an X session with `e16` as the window manager
-3. Note error on launch that menus could not be generated
-
-### Expected behavior
-
-The correct behaviour is that `e_gen_menus` should run without error, and pick up any `.desktop` files for applications installed via Nix. The generated menu file should then populate the menu list with installed applications.
-
-### Notify maintainers
-
-@romildo 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.34, NixOS, 24.05 (Uakari), 24.05.1695.dd456de7e08c
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/321918
+GitHub: https://github.com/NixOS/nixpkgs/pull/321919
+base-commit: 803a229f08cd86630c3bf782412efe44c7cf109f

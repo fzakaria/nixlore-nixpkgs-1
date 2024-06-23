@@ -1,33 +1,37 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] haskellPackages.lzma: fix build
-Date: Sun, 23 Jun 2024 11:49:09 +0000
-Message-ID: <321948.patch.942e0062aa93@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] haskellPackages.cabal_3_12_0_0: fix build
+Date: Sun, 23 Jun 2024 11:49:10 +0000
+Message-ID: <321948.patch.cbf9f5268dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <321948@nixpkgs.nixlore.dev>
 References: <321948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/942e0062aa9309545be5e3aa7ef4bc257b9931c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/cbf9f5268dfd5c7c531fd4a80092ed30307bea48
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+closes: https://github.com/NixOS/nixpkgs/issues/324425
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 08494b4d701a..3b0b885ccab4 100644
+index a3a337417940..1e6cd5e321e5 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3066,6 +3066,10 @@ self: super: {
-     tasty-quickcheck = super.tasty-quickcheck_0_11;
-   });
+@@ -27,6 +27,13 @@ self: super: {
+     process = self.process_1_6_20_0;
+   }));
  
-+  lzma = doJailbreak (super.lzma.overrideScope (self: super: {
-+    tasty = super.tasty_1_5_1;
++  Cabal_3_12_0_0 = doDistribute (super.Cabal_3_12_0_0.override ({
++    Cabal-syntax = self.Cabal-syntax_3_12_0_0;
++  } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
++    # Use process core package when possible
++    process = self.process_1_6_20_0;
 +  }));
 +
-   # Fixes build on some platforms: https://github.com/obsidiansystems/commutative-semigroups/pull/18
-   commutative-semigroups = appendPatch (fetchpatch {
-     url = "https://github.com/obsidiansystems/commutative-semigroups/commit/e031495dd24ae73ffb808eca34e993f5df8e8d76.patch";
+   # cabal-install needs most recent versions of Cabal and Cabal-syntax,
+   # so we need to put some extra work for non-latest GHCs
+   inherit (

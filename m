@@ -1,27 +1,28 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice-cn-365: init at 12.8.2.16969
-Date: Sun, 23 Jun 2024 16:51:46 +0000
-Message-ID: <318537.rc1650127880@nixpkgs.nixlore.dev>
-In-Reply-To: <318537.patch.45dd77ed59a1@nixpkgs.nixlore.dev>
-References: <318537@nixpkgs.nixlore.dev> <318537.patch.45dd77ed59a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: unstable-2024-01-02 -> 24.0.0
+Date: Sun, 23 Jun 2024 18:03:14 +0000
+Message-ID: <318203.rc1650154875@nixpkgs.nixlore.dev>
+In-Reply-To: <318203.patch.66a06e286183@nixpkgs.nixlore.dev>
+References: <318203@nixpkgs.nixlore.dev> <318203.patch.66a06e286183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318537#discussion_r1650127880
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203#discussion_r1650154875
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
-> @@ -100,6 +145,11 @@ stdenv.mkDerivation rec {
->      "libQtCore.so.4"
->      "libQtNetwork.so.4"
->      "libQtXml.so.4"
-> +    # WPS 365 specific: file manager integration. Not needed
-> +    "libnautilus-extension.so.1"
-> +    "libcaja-extension.so.1"
-> +    # WPS 365 specific: ukylin specific lib. Not needed on NixOS
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5840,7 +5840,7 @@ with pkgs;
+>  
+>    monetdb = callPackage ../servers/sql/monetdb { };
+>  
+> -  monado = callPackage ../applications/graphics/monado {
+> +  monado = callPackage ../by-name/mo/monado/package.nix {
+>      inherit (gst_all_1) gstreamer gst-plugins-base;
+>    };
 
 ```suggestion
 ```
-peony is also a file manager like nautilus
+
+Packages in `by-name` are automatically called.

@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-blosc2: 2.14.3 -> 2.15.0
-Date: Sun, 23 Jun 2024 13:58:51 +0000
-Message-ID: <303762.merged.1719151131@nixpkgs.nixlore.dev>
-In-Reply-To: <303762@nixpkgs.nixlore.dev>
-References: <303762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-updates fixes: hevm
+Date: Sun, 23 Jun 2024 15:05:55 +0000
+Message-ID: <303658.c2185033795@nixpkgs.nixlore.dev>
+In-Reply-To: <303658@nixpkgs.nixlore.dev>
+References: <303658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303762
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303658#issuecomment-2185033795
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f5c867a535db4929ad37205c5afa983ad3b267.
+> We prefer not to merge the base branch into pull requests, our git history is long enough as it is.
+
+okay, I just rebased instead.

@@ -1,15 +1,23 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo5: remove unsupported qemu flag in test
-Date: Sun, 23 Jun 2024 21:14:55 +0000
-Message-ID: <321975.merged.1719177295@nixpkgs.nixlore.dev>
-In-Reply-To: <321975@nixpkgs.nixlore.dev>
-References: <321975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yalexs: 6.4.0 -> 6.4.1
+Date: Sun, 23 Jun 2024 21:22:18 +0000
+Message-ID: <322040.c2185327104@nixpkgs.nixlore.dev>
+In-Reply-To: <322040@nixpkgs.nixlore.dev>
+References: <322040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321975
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322040#issuecomment-2185327104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02bb1e0d3df3658c136499b509b985b93bcc5f5c.
+Result of `nixpkgs-review pr 322040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.august
+- python311Packages.yalexs
+- python311Packages.yalexs.dist
+- python312Packages.yalexs
+- python312Packages.yalexs.dist

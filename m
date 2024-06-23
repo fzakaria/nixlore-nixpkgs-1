@@ -1,34 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etc.overlay: fix cross-build
-Date: Sun, 23 Jun 2024 16:02:12 +0000
-Message-ID: <321991.patch.04efc006a4eb@nixpkgs.nixlore.dev>
-In-Reply-To: <321991@nixpkgs.nixlore.dev>
-References: <321991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydantic-core: fix cargoDeps hash
+Date: Sun, 23 Jun 2024 16:03:33 +0000
+Message-ID: <321960.merged.1719158613@nixpkgs.nixlore.dev>
+In-Reply-To: <321960@nixpkgs.nixlore.dev>
+References: <321960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321991/commits/04efc006a4ebb9641952976667edbe43dc3e6bbf
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321960
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/etc/etc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index 80ca69e495e9..0411faee6ebb 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -64,9 +64,9 @@ let
- 
-   etcHardlinks = filter (f: f.mode != "symlink" && f.mode != "direct-symlink") etc';
- 
--  build-composefs-dump = pkgs.runCommand "build-composefs-dump.py"
-+  build-composefs-dump = pkgs.buildPackages.runCommand "build-composefs-dump.py"
-     {
--      buildInputs = [ pkgs.python3 ];
-+      buildInputs = [ pkgs.buildPackages.python3 ];
-     } ''
-     install ${./build-composefs-dump.py} $out
-     patchShebangs --host $out
+Merged into python-updates as 51f3a810f19df59b34d558f32b6170a9bb372994.

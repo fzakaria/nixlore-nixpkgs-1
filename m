@@ -1,100 +1,49 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mealie failing to launch with `PermissionError: [Errno 13] Permission denied: '/run/secrets'` after updating to 1.9.0
-Date: Sun, 23 Jun 2024 00:17:24 +0000
-Message-ID: <321623.c2184261144@nixpkgs.nixlore.dev>
-In-Reply-To: <321623@nixpkgs.nixlore.dev>
-References: <321623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsboat: 2.35 -> 2.36
+Date: Sun, 23 Jun 2024 00:20:30 +0000
+Message-ID: <321861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321623#issuecomment-2184261144
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321861
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still doesn't work after doing that.
+## Description of changes
 
-I wonder if it's some state getting left over that screws something up, because it's weird it would still not work after removing everything but `enable = true`. 
+Release notes: https://github.com/newsboat/newsboat/releases/tag/r2.36
 
-I deleted `/var/lib/mealie` though, and it's still happening, and it also still works if I role back to 1.7.0. 
+## Things done
 
-Although, I am using PostgreSQL so maybe it's something in there? Note that it's happening in `init_db`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Here's my updated Nix file:
+---
 
-```nix
-{ config, lib, ... }:
+Add a :+1: [reaction] to [pull requests you find important].
 
-let
-    cfg = config.services.mealie;
-in
-{
-    services = {
-        mealie = {
-            enable = true;
-            credentialsFile = config.sops.templates.mealie-secrets.path;
-            settings = {
-                ALLOW_SIGNUP = false;
-                MAX_WORKERS = 1;
-                WEB_CONCURRENCY = 1;
-                BASE_URL = "https://food.haddock.cc";
-                # Database
-                DB_ENGINE = "postgres";
-                # https://github.com/mealie-recipes/mealie/issues/3573
-                POSTGRES_URL_OVERRIDE = "postgresql://mealie:@localhost/mealie?host=/run/postgresql";
-                # OpenID Connect
-                OIDC_AUTH_ENABLED = true;
-                OIDC_SIGNUP_ENABLED = true;
-                OIDC_CONFIGURATION_URL = "https://auth.haddock.cc/.well-known/openid-configuration";
-                OIDC_AUTO_REDIRECT = true;
-                OIDC_ADMIN_GROUP = "lldap_admin";
-            };
-        };
-        caddy.virtualHosts."food.haddock.cc".extraConfig = ''
-            import auth
-            reverse_proxy :${builtins.toString cfg.port}
-        '';
-    };
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-    systemd.services.mealie = {
-        unitConfig = {
-            After = [ "authelia-haddock.service" ];
-            Requires = [ "authelia-haddock.service" ];
-        };
-        # DynamicUser messes with sops-nix
-        serviceConfig.DynamicUser = lib.mkForce false;
-    };
-
-    # Setup a user and group for Mealie
-    users = {
-        users.mealie = {
-            group = "mealie";
-            isSystemUser = true;
-        };
-        groups.mealie = {};
-    };
-
-
-    sops = {
-        templates.mealie-secrets = {
-            content = ''
-                OIDC_CLIENT_ID=${config.sops.placeholder.mealie-oidc-client-id_mealie}
-            '';
-            owner = "mealie";
-            group = "mealie";
-        };
-        secrets = {
-            mealie-oidc-client-id_mealie = {
-                key = "haddock/mealie/oidc_client_id";
-                owner = "mealie";
-                group = "mealie";
-            };
-            mealie-oidc-client-id_authelia = {
-                key = "haddock/mealie/oidc_client_id";
-                owner = "authelia-haddock";
-                group = "mealie";
-            };
-        };
-    };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321861
+base-commit: cdaac4a5096f5146b743f0af5c4d008f1308bbc2

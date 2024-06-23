@@ -1,19 +1,52 @@
-From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant-custom-components.spook: init at 3.0.1
-Date: Sun, 23 Jun 2024 19:45:08 +0000
-Message-ID: <322011.c2185285414@nixpkgs.nixlore.dev>
-In-Reply-To: <322011@nixpkgs.nixlore.dev>
-References: <322011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: remove unnecessary store references
+Date: Sun, 23 Jun 2024 19:51:10 +0000
+Message-ID: <322025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322011#issuecomment-2185285414
-X-GitHub-Login: kkoniuszy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322025
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the repo contains two components, can we expose them as two dedicated component packages, sharing the same src?
+## Description of changes
 
-@mweinelt They aren't supposed to be installed separately, in HACS there's just a single Spook package. `spook_inverse` is [a helper](https://spook.boo/inverse) that's meant to be a part of `spook`. The separate manifest.json is just a hack that makes it possible to provide a helper – it wouldn't be possible otherwise, as the `integration_type: "hub"` in the core manifest does not let the component provide helpers.
+This change removes Nix store references from the recorded pg_config build configuration.
 
-It's just kind of messy. The HACS version does this weird thing where it symlinks `spook_inverse` to `custom_components` then restarts hass, which I patched out here. Separating it into two packages is not the intended use, but it's technically possible as the child component doesn't really depend on any code from the parent. Should I try to do that or keep it reasonably close to upstream?
+**Parent PR:**
+- #314920
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322025
+base-commit: c1d6d547af0681d59459d7c81b8fe20cbc363c7f

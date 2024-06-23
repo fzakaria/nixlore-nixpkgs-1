@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: include pre-defined spam-filter
-Date: Sun, 23 Jun 2024 00:35:50 +0000
-Message-ID: <321828.c2184269828@nixpkgs.nixlore.dev>
-In-Reply-To: <321828@nixpkgs.nixlore.dev>
-References: <321828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.dynamic-crop: 0-unstable-2023-12-22 -> 0-unstable-2024-06-22
+Date: Sun, 23 Jun 2024 00:40:25 +0000
+Message-ID: <321842.r2133974402@nixpkgs.nixlore.dev>
+In-Reply-To: <321842@nixpkgs.nixlore.dev>
+References: <321842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321828#issuecomment-2184269828
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321842#pullrequestreview-2133974402
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me, where you looking for additional feedback before taking this out of draft ?
+Approved.
+
+Reviewed-by: iynaix <iynaix@users.noreply.github.com>

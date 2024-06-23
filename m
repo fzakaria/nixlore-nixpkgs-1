@@ -1,17 +1,27 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.22.13 -> 0.22.14
-Date: Sun, 23 Jun 2024 14:06:54 +0000
-Message-ID: <321964.r2134288513@nixpkgs.nixlore.dev>
-In-Reply-To: <321964@nixpkgs.nixlore.dev>
-References: <321964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio5: 5.18 -> 5.19
+Date: Sun, 23 Jun 2024 14:12:47 +0000
+Message-ID: <321780.rc1650085293@nixpkgs.nixlore.dev>
+In-Reply-To: <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
+References: <321780@nixpkgs.nixlore.dev> <321780.patch.4154834be5af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321964#pullrequestreview-2134288513
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321780#discussion_r1650085293
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+> @@ -27,11 +27,12 @@
+> [...]
+>    pname = "bitwig-studio";
+> -  version = "5.1.8";
+> +  version = "5.1.9";
+>  
+>    src = fetchurl {
+> -    url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+> -    sha256 = "sha256-KxNLae/uTYL1m/X+/7wr7hhKfw31NpB9Mw9RzfrTuus=";
+> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
 
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+How about using the canonical `https://downloads-secure.bitwig.com/5.1.9/bitwig-studio-5.1.9.deb` ?

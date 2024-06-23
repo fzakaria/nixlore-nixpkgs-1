@@ -1,15 +1,15 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_galaxy-buds-client_4.5.4_=E2=86=92_5.1.0?=
-Date: Sat, 22 Jun 2024 19:12:06 +0000
-Message-ID: <306670.c2184159576@nixpkgs.nixlore.dev>
-In-Reply-To: <306670@nixpkgs.nixlore.dev>
-References: <306670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] indi-full: Indi 3rdparty refactor
+Date: Sun, 23 Jun 2024 04:42:27 +0000
+Message-ID: <306650.r2134069291@nixpkgs.nixlore.dev>
+In-Reply-To: <306650@nixpkgs.nixlore.dev>
+References: <306650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306670#issuecomment-2184159576
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306650#pullrequestreview-2134069291
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a semi complete commit in nh forked branch, but it fails at i18n due to it being imported twice. Haven't had the time to tinker with it tbh, but perhaps someone could expand on that PR?
+Hi, could you rebase this? and this seems to fail on aarch64-linux?

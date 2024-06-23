@@ -1,13 +1,13 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pixinsight: 1.8.9-2-20230920 -> 1.8.9-3-20240619
-Date: Sun, 23 Jun 2024 12:20:07 +0000
-Message-ID: <262323.rc1650063031@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 12:20:42 +0000
+Message-ID: <262323.rc1650063124@nixpkgs.nixlore.dev>
 In-Reply-To: <262323.rc1649878986@nixpkgs.nixlore.dev>
 References: <262323@nixpkgs.nixlore.dev> <262323.rc1649878986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262323#discussion_r1650063031
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262323#discussion_r1650063124
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    hydraPlatforms = [];
 > +    hydraPlatforms = [ ];
 
-Has been added some time ago by someone to avoid Hydra attempts of building this package and subsequently fail. This is what `lib.meta.dontDistribute` does and is correct for this package.
-https://github.com/NixOS/nixpkgs/blob/938aa157bbd6e3c6fd7dcb77998b1f92c2ad1631/lib/meta.nix#L26
+Hydra won't even try to build `unfree` packages, FYI. 
+
+EDIT: sure.

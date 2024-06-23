@@ -1,19 +1,17 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add python undetected chromedriver
-Date: Sun, 23 Jun 2024 20:15:36 +0000
-Message-ID: <316536.c2185312096@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 23:33:56 +0000
+Message-ID: <316536.c2185359710@nixpkgs.nixlore.dev>
 In-Reply-To: <316536@nixpkgs.nixlore.dev>
 References: <316536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2185312096
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2185359710
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @ToasterUwU, I just tried it on my Linux laptop and getting the same error :( I will take a look either later today or tomorrow and try to fix it. 
+@liam-murphy14 Maybe it patches the binary differently on Linux compared to Darwin? And because of that it looks for the Linux patches and cant find them, so it assumes its unpatched? Just spitballing here, but at least in theory this might be an explanation.
 
-It appears that on Linux, uc is not recognizing the pre patched binary as patched, and is trying to patch it again. That is why we are seeing the permissions issue, since it's read only after build time. I will do some debugging and see if the patch call during build time is failing or something like that. 
-
-Thanks for taking a look !
+If that was the case, the only solution i can think of is to prepatch two binaries and hand out the correct one for the system in question. I cant test it sadly, since im not an Apple User at all, only thing i have from them is some ancient earpods in a drawer somewhere.

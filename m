@@ -1,19 +1,17 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 12.1 -> 12.2.1
-Date: Sun, 23 Jun 2024 13:12:24 +0000
-Message-ID: <321954.c2184983925@nixpkgs.nixlore.dev>
-In-Reply-To: <321954@nixpkgs.nixlore.dev>
-References: <321954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcp: 0.20.4 -> 0.21.0
+Date: Sun, 23 Jun 2024 13:17:59 +0000
+Message-ID: <321792.r2134277996@nixpkgs.nixlore.dev>
+In-Reply-To: <321792@nixpkgs.nixlore.dev>
+References: <321792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321954#issuecomment-2184983925
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321792#pullrequestreview-2134277996
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- technitium-dns-server
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

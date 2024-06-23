@@ -1,18 +1,19 @@
-From: "rwese" <rwese@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: metasploit: does not build on aarch64-darwin, x86_64-darwin
-Date: Sun, 23 Jun 2024 16:58:44 +0000
-Message-ID: <321687.c2185153270@nixpkgs.nixlore.dev>
-In-Reply-To: <321687@nixpkgs.nixlore.dev>
-References: <321687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libe57format: 2.2.0 -> 3.1.1
+Date: Sun, 23 Jun 2024 16:59:19 +0000
+Message-ID: <321966.r2134342519@nixpkgs.nixlore.dev>
+In-Reply-To: <321966@nixpkgs.nixlore.dev>
+References: <321966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321687#issuecomment-2185153270
-X-GitHub-Login: rwese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321966#pullrequestreview-2134342519
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [sparklemotion/nokogiri#3071 (comment)](https://github.com/sparklemotion/nokogiri/
-> It might start working again after #319982 is in.
+Approved.
 
-It seems also to be here: #321431 where it will be marked as broken.
+Diff looks good, nixpkgs-review result is all good. Thanks for your work !
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>

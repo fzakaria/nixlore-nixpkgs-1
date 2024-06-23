@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] palemoon-bin: 33.1.1 -> 33.2.0
-Date: Sun, 23 Jun 2024 16:30:47 +0000
-Message-ID: <321968.merged.1719160247@nixpkgs.nixlore.dev>
-In-Reply-To: <321968@nixpkgs.nixlore.dev>
-References: <321968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiremock: 3.6.0 -> 3.7.0
+Date: Sun, 23 Jun 2024 16:31:18 +0000
+Message-ID: <321967.r2134336964@nixpkgs.nixlore.dev>
+In-Reply-To: <321967@nixpkgs.nixlore.dev>
+References: <321967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321968
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321967#pullrequestreview-2134336964
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 74b529ef56db2bc5ac41b40dca2e57e222964e3a.
+Approved.
+
+I was able to use this version as well :+1:
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.oci: 2.128.1 -> 2.128.2
-Date: Sun, 23 Jun 2024 13:23:48 +0000
-Message-ID: <321837.r2134280106@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 13:24:05 +0000
+Message-ID: <321837.merged.1719149045@nixpkgs.nixlore.dev>
 In-Reply-To: <321837@nixpkgs.nixlore.dev>
 References: <321837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321837#pullrequestreview-2134280106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321837
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 93518f97339dfb5d206d125adc1784d31b408382.

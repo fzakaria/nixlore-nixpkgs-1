@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] Merge master into haskell-updates
-Date: Sun, 23 Jun 2024 11:48:17 +0000
-Message-ID: <321948.patch.1f8d492bb563@nixpkgs.nixlore.dev>
-In-Reply-To: <321948@nixpkgs.nixlore.dev>
-References: <321948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: add webrtc support on wayland
+Date: Sun, 23 Jun 2024 11:48:18 +0000
+Message-ID: <321710.closed.1719143298@nixpkgs.nixlore.dev>
+In-Reply-To: <321710@nixpkgs.nixlore.dev>
+References: <321710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/1f8d492bb563c2bc9fb5deeb3d0e36bb103c2c27
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321710
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f8d492bb563c2bc9fb5deeb3d0e36bb103c2c27 is a merge and has no patch of its own.]
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "Hentioe" <Hentioe@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: 8.1.2 -> 8.12.5
-Date: Sat, 22 Jun 2024 16:39:04 +0000
-Message-ID: <315946.closed.1719074344@nixpkgs.nixlore.dev>
-In-Reply-To: <315946@nixpkgs.nixlore.dev>
-References: <315946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: add patch to find boost via pkg-config
+Date: Sun, 23 Jun 2024 15:24:16 +0000
+Message-ID: <315998.c2185041500@nixpkgs.nixlore.dev>
+In-Reply-To: <315998@nixpkgs.nixlore.dev>
+References: <315998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315946
-X-GitHub-Login: Hentioe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315998#issuecomment-2185041500
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The upstream PR was merged.

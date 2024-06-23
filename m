@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-05 -> 0.41.1; hyprwayland-scanner: 0.3.4 -> 0.3.10; hyprlandPlugins.hy3: 0.40.0 -> 0.41.0; hyprutils: init at 0.1.2; hyprlandPlugins: init upstream hyprland-plugins at 0.41.1, hy3: 0.41.0 -> 0.41.1
-Date: Sun, 23 Jun 2024 04:07:26 +0000
-Message-ID: <320347.merged.1719115646@nixpkgs.nixlore.dev>
-In-Reply-To: <320347@nixpkgs.nixlore.dev>
-References: <320347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix building with llvm
+Date: Sun, 23 Jun 2024 04:07:58 +0000
+Message-ID: <320432.c2184497511@nixpkgs.nixlore.dev>
+In-Reply-To: <320432@nixpkgs.nixlore.dev>
+References: <320432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320347
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2184497511
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 347402c6bf15b0b698d36cd05ff4e758c59eed64.
+i guess rustc_driver-a6b5571fae8e1338 needs to be linking with libLLVM ?

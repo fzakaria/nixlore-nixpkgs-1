@@ -1,37 +1,46 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] haskellPackages.haskell-gi: Drop obsolete patch
-Date: Sun, 23 Jun 2024 11:48:51 +0000
-Message-ID: <321948.patch.4456a4eff9ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] haskellPackages.gi-vte: Drop obsolete patch
+Date: Sun, 23 Jun 2024 11:48:52 +0000
+Message-ID: <321948.patch.88898d9b8e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <321948@nixpkgs.nixlore.dev>
 References: <321948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/4456a4eff9ce6f171d9213535cad7310248b24be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/88898d9b8e1cb15fff3e6d235eca771f46197860
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was released in haskell-gi-0.26.9.
+The patch was released in gi-vte-2.91.33.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../haskell-modules/configuration-common.nix     | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a3a337417940..4e7dcce9d027 100644
+index 4e7dcce9d027..779c21e40e9c 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2280,13 +2280,6 @@ self: super: {
-   # https://github.com/merijn/paramtree/issues/4
-   paramtree = dontCheck super.paramtree;
+@@ -2300,22 +2300,6 @@ self: super: {
+     gi-gtk = self.gi-gtk_4;
+   };
  
--  # https://github.com/haskell-gi/haskell-gi/issues/431
--  haskell-gi = appendPatch (fetchpatch {
--      url = "https://github.com/haskell-gi/haskell-gi/pull/430/commits/9ee545ad5028e5de8e1e1d96bbba2b9dbab47480.diff";
--      hash = "sha256-kh32mZ7EdlOsg7HQILB7Y/EkHIqG/mozbnd/kbP+WDk=";
--    })
--    super.haskell-gi;
+-  # Missing dependency on gi-cairo
+-  # https://github.com/haskell-gi/haskell-gi/pull/420
+-  gi-vte =
+-    overrideCabal
+-      (oldAttrs: {
+-        # This is implemented as a sed expression instead of pulling a patch
+-        # from upstream because the gi-vte repo doesn't actually contain a
+-        # gi-vte.cabal file.  The gi-vte.cabal file is generated from metadata
+-        # in the repo.
+-        postPatch = (oldAttrs.postPatch or "") + ''
+-          sed -i 's/\(gi-gtk == .*\),/\1, gi-cairo == 1.0.*,/' ./gi-vte.cabal
+-        '';
+-        buildDepends = (oldAttrs.buildDepends or []) ++ [self.gi-cairo];
+-      })
+-      super.gi-vte;
 -
-   # Too strict version bounds on haskell-gi
-   # https://github.com/owickstrom/gi-gtk-declarative/issues/100
-   gi-gtk-declarative = doJailbreak super.gi-gtk-declarative;
+   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
+   # 2023-07-03: allow lattices-2.2, waiting on https://github.com/haskell-CI/haskell-ci/pull/664
+   # 2024-03-21: pins specific version of ShellCheck

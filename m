@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add twolame option
-Date: Sun, 23 Jun 2024 20:06:01 +0000
-Message-ID: <321832.merged.1719173161@nixpkgs.nixlore.dev>
-In-Reply-To: <321832@nixpkgs.nixlore.dev>
-References: <321832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "roc-toolkit: 0.3.0 -> 0.4.0"
+Date: Sun, 23 Jun 2024 20:07:12 +0000
+Message-ID: <322029.c2185309951@nixpkgs.nixlore.dev>
+In-Reply-To: <322029@nixpkgs.nixlore.dev>
+References: <322029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321832
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322029#issuecomment-2185309951
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ad14fad09372ea79dc6290df394c88d718e761b.
+In that case, I'd rather see the upstream fix cherry-picked into staging, instead of forcing yet another mass rebuild on master for a generally uncommon use case.

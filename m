@@ -1,19 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 13.0.2 -> 14.0.0
-Date: Sun, 23 Jun 2024 16:17:52 +0000
-Message-ID: <321209.c2185104712@nixpkgs.nixlore.dev>
-In-Reply-To: <321209@nixpkgs.nixlore.dev>
-References: <321209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: Write config.toml not config
+Date: Sun, 23 Jun 2024 16:29:38 +0000
+Message-ID: <321095.c2185134473@nixpkgs.nixlore.dev>
+In-Reply-To: <321095@nixpkgs.nixlore.dev>
+References: <321095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321209#issuecomment-2185104712
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321095#issuecomment-2185134473
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packages in github are not officially supported, for official packages should check out https://download.qt.io/official_releases/qtcreator
-
-qt creator 14 is a beta released,should wait the final release 
-https://www.qt.io/blog/qt-creator-14-beta-released
-https://wiki.qt.io/Qt_Creator_Releases
+It feels like this change caused cargoDeps hashes to be invalidated. Why was this merged without a review from a codeowner?

@@ -1,49 +1,106 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: remove Mesa from more closures by replacing full xorgserver with xvfb
-Date: Sun, 23 Jun 2024 11:00:15 +0000
-Message-ID: <321942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xvfb: promote to proper package
+Date: Sun, 23 Jun 2024 11:00:16 +0000
+Message-ID: <321942.patch.43ebb05c5752@nixpkgs.nixlore.dev>
+In-Reply-To: <321942@nixpkgs.nixlore.dev>
+References: <321942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321942/commits/43ebb05c575221362b44d7cc9a0f0cd1b5d3a53d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Should save us some more rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This can (and should!) be used by more than just xvfb-run.
 ---
+ pkgs/servers/x11/xorg/overrides.nix  | 27 +++++++++++++++++++++++++++
+ pkgs/tools/misc/xvfb-run/default.nix |  4 ++--
+ pkgs/top-level/all-packages.nix      | 14 --------------
+ 3 files changed, 29 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321942
-base-commit: 1cafa142d351e28cbf61ef8b48b9b467ae55c609
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7bf46d945251..2b103727108e 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -905,6 +905,33 @@ self: super:
+         };
+       }));
+ 
++  # xvfb is used by a bunch of things to run tests
++  # and doesn't support hardware accelerated rendering
++  # so remove it from the rebuild heavy path for mesa
++  xvfb = super.xorgserver.overrideAttrs(old: {
++    configureFlags = [
++      "--enable-xvfb"
++      "--disable-xorg"
++      "--disable-xquartz"
++      "--disable-xwayland"
++      "--disable-glamor"
++      "--disable-glx"
++      "--disable-dri"
++      "--disable-dri2"
++      "--disable-dri3"
++      "--with-xkb-bin-directory=${xorg.xkbcomp}/bin"
++      "--with-xkb-path=${xorg.xkeyboardconfig}/share/X11/xkb"
++      "--with-xkb-output=$out/share/X11/xkb/compiled"
++    ];
++
++    buildInputs = old.buildInputs ++ (with xorg; [
++      pixman
++      libXfont2
++      xtrans
++      libxcvt
++    ]);
++  });
++
+   lndir = super.lndir.overrideAttrs (attrs: {
+     buildInputs = [];
+     nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
+diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
+index 038cae8f39e6..f168c2826898 100644
+--- a/pkgs/tools/misc/xvfb-run/default.nix
++++ b/pkgs/tools/misc/xvfb-run/default.nix
+@@ -2,7 +2,7 @@
+ , stdenvNoCC
+ , fetchFromGitHub
+ , makeWrapper
+-, xorgserver
++, xorg
+ , getopt
+ , xauth
+ , util-linux
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation rec {
+     patchShebangs $out/bin/xvfb-run
+     wrapProgram $out/bin/xvfb-run \
+       --set-default FONTCONFIG_FILE "${fontsConf}" \
+-      --prefix PATH : ${lib.makeBinPath [ getopt xorgserver xauth which util-linux gawk coreutils ]}
++      --prefix PATH : ${lib.makeBinPath [ getopt xorg.xvfb xauth which util-linux gawk coreutils ]}
+   '';
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 046dc8943c68..876e1dc971b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14659,20 +14659,6 @@ with pkgs;
+ 
+   xvfb-run = callPackage ../tools/misc/xvfb-run {
+     inherit (texFunctions) fontsConf;
+-
+-    # xvfb-run is used by a bunch of things to run tests
+-    # and doesn't support hardware accelerated rendering
+-    # so remove it from the rebuild heavy path for mesa
+-    xorgserver = xorg.xorgserver.overrideAttrs(old: {
+-      buildInputs = lib.filter (pkg: lib.getName pkg != "mesa") old.buildInputs;
+-      configureFlags = old.configureFlags ++ [
+-        "--disable-glamor"
+-        "--disable-glx"
+-        "--disable-dri"
+-        "--disable-dri2"
+-        "--disable-dri3"
+-      ];
+-    });
+   };
+ 
+   xvkbd = callPackage ../tools/X11/xvkbd { };

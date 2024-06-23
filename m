@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-good: restore support for dlopen libsoup on Darwin
-Date: Sat, 22 Jun 2024 22:21:06 +0000
-Message-ID: <317737.c2184213563@nixpkgs.nixlore.dev>
-In-Reply-To: <317737@nixpkgs.nixlore.dev>
-References: <317737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.2.x -> 6.3
+Date: Sun, 23 Jun 2024 18:17:17 +0000
+Message-ID: <318031.c2185259983@nixpkgs.nixlore.dev>
+In-Reply-To: <318031@nixpkgs.nixlore.dev>
+References: <318031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317737#issuecomment-2184213563
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318031#issuecomment-2185259983
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+I'm not very familiar with this part of nixpkgs but I have a feeling something is getting left behind-- pkgs/development/libraries/kde-frameworks/srcs.nix is still on 5.116 and running the suggested update script doesn't advance it. This leaves e.g. extra-cmake-modules on 5.116.0, which is quite a bit behind.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-317737-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-317737-to-staging-24.05
-git switch --create backport-317737-to-staging-24.05
-git cherry-pick -x bdc870b17ac2f548120194415a67acebc4390441 f806d30ae28a1df7708f2b21ad186255d94d52ff
-```
+Do you know why this could be happening?

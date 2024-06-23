@@ -1,23 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.7.2 -> 0.8.1
-Date: Sun, 23 Jun 2024 06:49:11 +0000
-Message-ID: <321736.rc1649958762@nixpkgs.nixlore.dev>
-In-Reply-To: <321736.rc1649903182@nixpkgs.nixlore.dev>
-References: <321736@nixpkgs.nixlore.dev> <321736.rc1649903182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.36.2 -> 0.37.1
+Date: Sun, 23 Jun 2024 06:50:14 +0000
+Message-ID: <321672.c2184705955@nixpkgs.nixlore.dev>
+In-Reply-To: <321672@nixpkgs.nixlore.dev>
+References: <321672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321736#discussion_r1649958762
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321672#issuecomment-2184705955
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
-> @@ -23,17 +23,20 @@
->  , libspelling
->  , icu
->  , gst_all_1
-> +, clapper
-> +, clapperSupport? true
+Result of `nixpkgs-review pr 321672` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh sorry, I was testing it, so it's true, but I forgot
+  1 package built:
+
+- proto

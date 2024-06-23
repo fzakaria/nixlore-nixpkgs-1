@@ -1,34 +1,21 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "dupdrop" <dupdrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Remove --preserve-env in sudo
-Date: Sun, 23 Jun 2024 18:04:06 +0000
-Message-ID: <321771.c2185256117@nixpkgs.nixlore.dev>
-In-Reply-To: <321771@nixpkgs.nixlore.dev>
-References: <321771@nixpkgs.nixlore.dev>
+Subject: Re: License of `ibmcloud-cli`
+Date: Sun, 23 Jun 2024 18:05:06 +0000
+Message-ID: <321992.c2185256353@nixpkgs.nixlore.dev>
+In-Reply-To: <321992@nixpkgs.nixlore.dev>
+References: <321992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321771#issuecomment-2185256117
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321992#issuecomment-2185256353
+X-GitHub-Login: dupdrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From my side all good 😊, I am also the option that it's a nice idea to keep compatible with sudo-rs if possible, so I wanted to test it out.
-> 
-> Wrapper invocation for non nextcloud users work fine.
+> Please use the [bug report template](https://github.com/NixOS/nixpkgs/issues/new?assignees=&labels=0.kind%3A+bug&projects=&template=bug_report.md&title=) next time, which would've included pinging the actual maintainer of this package for them to look at this and voice their opinion (CC @emilytrau). As it stands, this is just shouting into the void.
 
-To make it compatible with the `exec` command we have either to do 
+Gotcha, my bad.
 
-```
-$sudo env NEXTCLOUD_CONFIG_DIR="${datadir}/config"   OC_PASS="$OC_PASS"
-```
+Even with `sourceProvenance = with sourceTypes; [ binaryNativeCode ];`, a reasonable user would assume that Apache 2 implies that the source code is available somewhere, but unfortunately it isn't.
 
-or 
-
-```
-NEXTCLOUD_CONFIG_DIR="${datadir}/config"   OC_PASS="$OC_PASS" $sudo
-```
-
-Tho in case we keep OC_PASS , we should not expose it.
-
-OC_PASS is used for `--password-from-env` (like @Ma27 already mentioned) --> https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/occ_command.html
-That could be a nice thing for creating users declarative (in case we want to do that at some point as we could also query the available users and create it from a password file if not existing or so [just wild guessing for what we could use it in our context]).
+I don't consider a "free to use binary blob" to be free software, but in light of the license information in the tarball it's a moot point, because of that "Prohibited Uses" clause.

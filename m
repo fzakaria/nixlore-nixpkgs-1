@@ -1,35 +1,25 @@
-From: "James Szalay" <jamestszalay@gmail.com>
+From: "GeopJr" <GeopJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add jtszalay to maintainer-list.nix
-Date: Sun, 23 Jun 2024 02:29:21 +0000
-Message-ID: <321883.patch.37e96f779ca1@nixpkgs.nixlore.dev>
-In-Reply-To: <321883@nixpkgs.nixlore.dev>
-References: <321883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuba: 0.7.2 -> 0.8.1
+Date: Sun, 23 Jun 2024 02:38:32 +0000
+Message-ID: <321736.rc1649852501@nixpkgs.nixlore.dev>
+In-Reply-To: <321736.patch.0506fb140b8b@nixpkgs.nixlore.dev>
+References: <321736@nixpkgs.nixlore.dev> <321736.patch.0506fb140b8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321883/commits/37e96f779ca16efcf0cdac1ca05eda74d3570157
-X-GitHub-Login: jtszalay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321736#discussion_r1649852501
+X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
+> @@ -67,20 +70,26 @@ stdenv.mkDerivation rec {
+>      gst-plugins-base
+>      (gst-plugins-good.override { gtkSupport = true; })
+>      gst-plugins-bad
+> -  ]);
+> +  ]) ++ lib.optionals clapperSupport [
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fae32c930536..6568e3a61e3a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9983,6 +9983,12 @@
-     githubId = 5802758;
-     name = "Joshua Trees";
-   };
-+  jtszalay = {
-+    email = "jamestszalay@gmail.com";
-+    github = "jtszalay";
-+    githubId = 589502;
-+    name = "James Szalay";
-+  };
-   juancmuller = {
-     email = "nix@juancmuller.com";
-     githubId = 208500;
+If possible, please add a warning that some stuff might be broken. I worked with Rafostar on this and some bug fixes have not made it into a Clapper release yet
+
+Most critical being this one: https://github.com/GeopJr/Tuba/pull/931#issuecomment-2170028583 which will leave Tuba frozen when closing a video.

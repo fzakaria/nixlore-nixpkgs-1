@@ -1,17 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: big opengl cleanups
-Date: Sun, 23 Jun 2024 18:27:20 +0000
-Message-ID: <320228.c2185262541@nixpkgs.nixlore.dev>
-In-Reply-To: <320228@nixpkgs.nixlore.dev>
-References: <320228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk22: 22-ga -> 22.0.1-ga
+Date: Sun, 23 Jun 2024 19:26:14 +0000
+Message-ID: <320439.r2134393073@nixpkgs.nixlore.dev>
+In-Reply-To: <320439@nixpkgs.nixlore.dev>
+References: <320439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320228#issuecomment-2185262541
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320439#pullrequestreview-2134393073
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, not sure how I missed this. This is great and indeed long overdue, thank you @K900!
+Approved.
 
-Regarding the naming, I think `hardware.graphics` isn't much different from `hardware.opengl` and about as misleading. As you say it's not "just gpus", and it's not "just graphics". I still like `hardware.drivers` (personal preference: [`hardware.impure-drivers`](https://github.com/NixOS/nixpkgs/pull/276558)) as the most precise so far. I am not concerned with how much or little information this name conveys to an uninformed reader on the first encounter. NixOS is in the process of establishing essentially a new concept here: separating pure dependencies/services from those that must be kept impure. As long as the new name (whatever it be) makes sense, is reasonably documented and pointed at with `mkRenamedOptionModule`, it's perfectly reasonable to introduce a new term once in a while.
+Result of `nixpkgs-review pr 320439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- jdk22 (openjdk22)
+- jdk22.debug (openjdk22.debug)
+- jdk22_headless (openjdk22_headless)
+- jdk22_headless.debug (openjdk22_headless.debug)
+- jextract
+- moneydance
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

@@ -1,49 +1,46 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickjs: fix cross-compilation
-Date: Sun, 23 Jun 2024 16:04:29 +0000
-Message-ID: <321993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickjs: fix cross-compilation
+Date: Sun, 23 Jun 2024 16:04:30 +0000
+Message-ID: <321993.patch.3b70da0f64d0@nixpkgs.nixlore.dev>
+In-Reply-To: <321993@nixpkgs.nixlore.dev>
+References: <321993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321993/commits/3b70da0f64d0c675334b0373f6a98c2791f916e1
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I think this fixes cross-compilation. I'm not sure why it wants both the host cc and the target cc, seems odd.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/quickjs/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/321993
-base-commit: 885f855730bdb8c267105b1f90aabfafb92f6ddd
+diff --git a/pkgs/development/interpreters/quickjs/default.nix b/pkgs/development/interpreters/quickjs/default.nix
+index 447f486a0914..c6925a8be97b 100644
+--- a/pkgs/development/interpreters/quickjs/default.nix
++++ b/pkgs/development/interpreters/quickjs/default.nix
+@@ -2,8 +2,11 @@
+ , stdenv
+ , fetchurl
+ , texinfo
++, buildPackages
+ }:
+-
++let
++  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++in
+ stdenv.mkDerivation rec {
+   pname = "quickjs";
+   version = "2024-01-13";
+@@ -17,7 +20,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile --replace "CONFIG_LTO=y" ""
+   '';
+ 
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++  depsBuildBuild = lib.optional isCross buildPackages.stdenv.cc;
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ] ++ lib.optional isCross "CROSS_PREFIX=${stdenv.cc.targetPrefix}";
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [

@@ -1,12 +1,12 @@
 From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.pgraph-python: init at 0.6.2
-Date: Sun, 23 Jun 2024 05:54:41 +0000
-Message-ID: <321912.patch.25ce010675cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.bdsim: init at 1.1.1
+Date: Sun, 23 Jun 2024 05:54:42 +0000
+Message-ID: <321912.patch.f446ca6c6496@nixpkgs.nixlore.dev>
 In-Reply-To: <321912@nixpkgs.nixlore.dev>
 References: <321912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321912/commits/25ce010675cff879c570a1970fa624a154b6187e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321912/commits/f446ca6c6496ebe230c58532ee40ea067c1589cc
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,94 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Anthony Camarillo <anthony.camarillo.96@gmail.com>
 ---
- .../python-modules/pgraph-python/default.nix  | 57 +++++++++++++++++++
+ .../python-modules/bdsim/default.nix          | 84 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/pgraph-python/default.nix
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bdsim/default.nix
 
-diff --git a/pkgs/development/python-modules/pgraph-python/default.nix b/pkgs/development/python-modules/pgraph-python/default.nix
+diff --git a/pkgs/development/python-modules/bdsim/default.nix b/pkgs/development/python-modules/bdsim/default.nix
 new file mode 100644
-index 000000000000..fee65e02d8fd
+index 000000000000..57cf89d4cc09
 --- /dev/null
-+++ b/pkgs/development/python-modules/pgraph-python/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/bdsim/default.nix
+@@ -0,0 +1,84 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  pythonOlder,
++  oldest-supported-numpy,
 +  setuptools,
 +  ansitable,
 +  matplotlib,
 +  numpy,
++  progress,
++  scipy,
 +  spatialmath-python,
++  coverage,
++  flake8,
 +  pytest,
-+  pytest-cov,
++  pytest-timeout,
++  pytest-xvfb,
++  sympy,
++  pillow,
++  pyqt5,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pgraph-python";
-+  version = "0.6.2";
++  pname = "bdsim";
++  version = "1.1.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-SrrX3tkGd+TR/IMX3imMcGiUL4sonsmli/PTbWZucM8=";
++    hash = "sha256-BK1lzCwSu9NZZmTaSNyDWPm47bepaQmD0MrbaajDw1g=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    oldest-supported-numpy
++    setuptools
++  ];
 +
 +  propagatedBuildInputs = [
 +    ansitable
 +    matplotlib
 +    numpy
++    progress
++    scipy
 +    spatialmath-python
 +  ];
 +
 +  passthru.optional-dependencies = {
 +    dev = [
++      coverage
++      flake8
 +      pytest
-+      pytest-cov
++      pytest-timeout
++      pytest-xvfb
++      sympy
++    ];
++    edit = [
++      pillow
++      pyqt5
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "pgraph" ];
++  pythonImportsCheck = [ "bdsim" ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
++  disabledTests = [
++    # examples not packaged in pypi
++    "test_bdrun"
++  ];
++
 +  meta = with lib; {
-+    description = "Mathematical graphs for Python";
-+    homepage = "https://pypi.org/project/pgraph-python/";
++    description = "Simulate dynamic systems expressed in block diagram form using Python";
++    homepage = "https://pypi.org/project/bdsim/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [
 +      djacu
@@ -83,15 +110,15 @@ index 000000000000..fee65e02d8fd
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 667be2eb683a..a82d9ef27025 100644
+index a82d9ef27025..cf5890d05d5e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9852,6 +9852,8 @@ self: super: with self; {
+@@ -1470,6 +1470,8 @@ self: super: with self; {
  
-   pypsrp = callPackage ../development/python-modules/pypsrp { };
+   bdffont = callPackage ../development/python-modules/bdffont { };
  
-+  pgraph-python = callPackage ../development/python-modules/pgraph-python { };
++  bdsim = callPackage ../development/python-modules/bdsim { };
 +
-   phpserialize = callPackage ../development/python-modules/phpserialize { };
+   beaker = callPackage ../development/python-modules/beaker { };
  
-   phunspell = callPackage ../development/python-modules/phunspell { };
+   before-after = callPackage ../development/python-modules/before-after { };

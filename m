@@ -1,23 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.7.2 -> 0.8.1
-Date: Sun, 23 Jun 2024 15:40:40 +0000
-Message-ID: <321736.r2134318123@nixpkgs.nixlore.dev>
-In-Reply-To: <321736@nixpkgs.nixlore.dev>
-References: <321736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 8.0.0 -> 9.0.0
+Date: Sun, 23 Jun 2024 15:42:20 +0000
+Message-ID: <321755.merged.1719157340@nixpkgs.nixlore.dev>
+In-Reply-To: <321755@nixpkgs.nixlore.dev>
+References: <321755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321736#pullrequestreview-2134318123
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321755
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 321736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tuba
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Merged into master as c18b1ebb7901808ea37c3afaa1e15965811b3db4.

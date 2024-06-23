@@ -1,51 +1,64 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckstation: 0.1-6658 -> 0.1-6759
-Date: Sun, 23 Jun 2024 23:37:20 +0000
-Message-ID: <322058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckstation: 0.1-6658 -> 0.1-6759
+Date: Sun, 23 Jun 2024 23:37:21 +0000
+Message-ID: <322058.patch.1c30f15fac4a@nixpkgs.nixlore.dev>
+In-Reply-To: <322058@nixpkgs.nixlore.dev>
+References: <322058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322058/commits/1c30f15fac4a8cd1ad4007b1745c0ee09e219bf4
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog https://github.com/stenzek/duckstation/compare/v0.1-6658...v0.1-6759
-
-Versions after this tag require a newer shaderc, and the updated duckstation-shaderc didn't compile when I tested with 2024.1 locally. So here's the latest that currently builds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/duckstation/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322058
-base-commit: 2ae0ffc65d3399a4db539f6ca48f45787d60f55b
+diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
+index 37d2d01534b1..df6e393af329 100644
+--- a/pkgs/by-name/du/duckstation/package.nix
++++ b/pkgs/by-name/du/duckstation/package.nix
+@@ -31,13 +31,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "duckstation";
+-  version = "0.1-6658";
++  version = "0.1-6759";
+ 
+   src = fetchFromGitHub {
+     owner = "stenzek";
+     repo = "duckstation";
+-    rev = "4e0c417add264226b3db065c1466791f0591a1b5";
+-    hash = "sha256-fN0bcjqjMmK3qVLlrYmR2VgjK0BjdK4nUj8vNYdFC3I=";
++    rev = "0a63bec65ca0346c89f82469a8a9c9cba401faa1";
++    hash = "sha256-TGaNOFY2kl5yhP/KKcJAjR0ZqxrzWlwOxnSCKvvCgAE=";
+   };
+ 
+   patches = [
+@@ -48,14 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
+       src = ./002-hardcode-vars.diff;
+       gitHash = finalAttrs.src.rev;
+       gitBranch = "master";
+-      gitTag = "${finalAttrs.version}-g4e0c417a";
+-      gitDate = "2024-04-16T12:49:54+10:00";
++      gitTag = "${finalAttrs.version}-g0a63bec65";
++      gitDate = "2024-05-09T16:39:17+10:00";
+     })
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+-    extra-cmake-modules
+     ninja
+     pkg-config
+     qttools
+@@ -65,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
+     curl
++    extra-cmake-modules
+     libXrandr
+     libbacktrace
+     libwebp

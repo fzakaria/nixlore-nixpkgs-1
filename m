@@ -1,25 +1,15 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM not localized when using Plasma 6
-Date: Sun, 23 Jun 2024 10:37:00 +0000
-Message-ID: <321520.c2184937842@nixpkgs.nixlore.dev>
-In-Reply-To: <321520@nixpkgs.nixlore.dev>
-References: <321520@nixpkgs.nixlore.dev>
+Subject: Re: services.mattermost.plugins doesn't install the plugins?
+Date: Sun, 23 Jun 2024 10:37:37 +0000
+Message-ID: <321536.c2184937979@nixpkgs.nixlore.dev>
+In-Reply-To: <321536@nixpkgs.nixlore.dev>
+References: <321536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321520#issuecomment-2184937842
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321536#issuecomment-2184937979
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how did you configure/install sddm?
-
-Very minimally, and similar to Daviteusz:
-
-```nix
-services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-};
-services.desktopManager.plasma6.enable = true;
-```
+Ok, good to know. I'll try debugging this in a vm (maybe my existing config.json is interfering with something). But looking at the derivation, I still am not sure what  takes the archives from [data/plugins](https://github.com/NixOS/nixpkgs/blob/dd457de7e08c6d06789b1f5b88fc9327f4d96309/nixos/modules/services/web-apps/mattermost.nix#L293) and unpacks them into [plugins/server](https://github.com/NixOS/nixpkgs/blob/dd457de7e08c6d06789b1f5b88fc9327f4d96309/nixos/modules/services/web-apps/mattermost.nix#L81). Is that a default path in mattermost? I can't find a reference to `data/plugins` in my config anywhere, and mattermost system console doesn't seem to find any info about the plugins present in that directory.

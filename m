@@ -1,30 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
-Date: Sun, 23 Jun 2024 04:50:04 +0000
-Message-ID: <301010.rc1649903659@nixpkgs.nixlore.dev>
-In-Reply-To: <301010.patch.eacaf543eabf@nixpkgs.nixlore.dev>
-References: <301010@nixpkgs.nixlore.dev> <301010.patch.eacaf543eabf@nixpkgs.nixlore.dev>
+Subject: Re: Package request: readsb
+Date: Sun, 23 Jun 2024 10:18:19 +0000
+Message-ID: <300833.c2184933162@nixpkgs.nixlore.dev>
+In-Reply-To: <300833@nixpkgs.nixlore.dev>
+References: <300833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#discussion_r1649903659
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300833#issuecomment-2184933162
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  inherit version src npmRoot;
-> +  pname = "smtp4dev";
-> +
-> +  nativeBuildInputs = [
-> +    nodejs
-> +    nodejs.python
-> +    npmHooks.npmConfigHook
-> +    gcc
-
-Seems to be working with `clang` and `stdenv.cc`
-```suggestion
-    stdenv.cc # c compiler is needed for compiling npm-deps
-```
+@iakat thank you for the hint, adjusted the package to linux only in the metadata. I also update the PR to the newest version and removed the use of `rec`. Let's hope this gets merged sometime soon :)

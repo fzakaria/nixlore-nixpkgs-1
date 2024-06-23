@@ -1,18 +1,24 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "IzumiRaine" <IzumiRaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpt4all-cuda: No cuda acceleration
-Date: Sun, 23 Jun 2024 09:52:49 +0000
-Message-ID: <321928.c2184924513@nixpkgs.nixlore.dev>
-In-Reply-To: <321928@nixpkgs.nixlore.dev>
-References: <321928@nixpkgs.nixlore.dev>
+Subject: Re: nixOS KDE plasma emojis missing in notifications
+Date: Sun, 23 Jun 2024 09:53:09 +0000
+Message-ID: <321826.c2184924578@nixpkgs.nixlore.dev>
+In-Reply-To: <321826@nixpkgs.nixlore.dev>
+References: <321826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321928#issuecomment-2184924513
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321826#issuecomment-2184924578
+X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry I won't be able to help since I don't particularly use it anymore and I don't have any NVidia devices.
+I had the same problem since upgrading to 24.05, and it seems the underlying issue for me was that there was no emoji fallback font in `fontconfig.defaultFonts.sansSerif` etc.
 
-Understandable.  
-Maybe @NixOS/cuda-maintainers can take are look here then, because not only this app affected by this bug as far as i can see.
+With settings like this it works now (similar for `.serif` and `.monospace`):
+```
+fontconfig.defaultFonts.sansSerif = [
+        "Noto Sans"
+        "Noto Color Emoji"
+        "Noto Color Emoji"
+];
+```

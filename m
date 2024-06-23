@@ -1,17 +1,15 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove soupglasses
-Date: Sun, 23 Jun 2024 08:14:42 +0000
-Message-ID: <321843.c2184844086@nixpkgs.nixlore.dev>
-In-Reply-To: <321843@nixpkgs.nixlore.dev>
-References: <321843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] catppuccin-gtk: 0.7.5 -> 1.0.3, use vendored colloid-gtk-theme
+Date: Sun, 23 Jun 2024 08:17:31 +0000
+Message-ID: <321867.merged.1719130651@nixpkgs.nixlore.dev>
+In-Reply-To: <321867@nixpkgs.nixlore.dev>
+References: <321867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321843#issuecomment-2184844086
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321867
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the nature of this PR being made under the idea that a person was both banned in the community and not banned in the GitHub org being incorrect, and it instead being bad communication of the recommendation of a permanent ban also being the announcement of the ban, I think I will close this PR for now.
-
-While I'm still disappointed, I feel going away on a misunderstanding is wrong.
+Merged into release-24.05 as ec96bdc3485416cd3a7d813c43f8be00250df0dd.

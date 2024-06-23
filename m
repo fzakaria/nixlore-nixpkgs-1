@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs and org: backport a security fix
-Date: Sun, 23 Jun 2024 22:31:43 +0000
-Message-ID: <321871.c2185343481@nixpkgs.nixlore.dev>
-In-Reply-To: <321871@nixpkgs.nixlore.dev>
-References: <321871@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 22:34:28 +0000
+Message-ID: <321871.rc1650198906@nixpkgs.nixlore.dev>
+In-Reply-To: <321871.rc1649985896@nixpkgs.nixlore.dev>
+References: <321871@nixpkgs.nixlore.dev> <321871.rc1649985896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#issuecomment-2185343481
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#discussion_r1650198906
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think ofborg remembers what it needs to `build`.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+> @@ -64,6 +64,25 @@ self: let
+> [...]
+> +          (pkgs.fetchpatch {
+> +            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
+> +            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
+> +            stripLen = 1;
+> +          })
+> +        ];
+> +        postPatch = old.postPatch or "" + "\n" + ''
+> +          cd ..
+
+I see, I was missing this context. Feel free to revert to the previous version.

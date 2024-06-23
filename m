@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Sun, 23 Jun 2024 17:33:08 +0000
-Message-ID: <321607.c2185215791@nixpkgs.nixlore.dev>
-In-Reply-To: <321607@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_18: 2.18.2 -> 2.18.3
+Date: Sun, 23 Jun 2024 17:36:31 +0000
+Message-ID: <321711.merged.1719164191@nixpkgs.nixlore.dev>
+In-Reply-To: <321711@nixpkgs.nixlore.dev>
+References: <321711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#issuecomment-2185215791
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321711
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh thanks for the feedback, ready for re-review 👍🏻
+Merged into master as f575ce82ff5692ac203de75a006af4d4e2f49dd8.

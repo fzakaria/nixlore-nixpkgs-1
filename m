@@ -1,19 +1,20 @@
-From: "cody-dot-js" <cody-dot-js@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add jtszalay to maintainer-list.nix
-Date: Sun, 23 Jun 2024 04:22:33 +0000
-Message-ID: <321883.r2134062549@nixpkgs.nixlore.dev>
-In-Reply-To: <321883@nixpkgs.nixlore.dev>
-References: <321883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.16 -> 13.5
+Date: Sun, 23 Jun 2024 04:23:45 +0000
+Message-ID: <321891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321883#pullrequestreview-2134062549
-X-GitHub-Login: cody-dot-js
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #321087.
 
-🦐
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: cody-dot-js <cody-dot-js@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/321891
+base-commit: 5e8e3b89adbd0be63192f6e645e0a54080004924

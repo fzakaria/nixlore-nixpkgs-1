@@ -1,91 +1,31 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/rtorrent: add NixOS tests
-Date: Sun, 23 Jun 2024 15:31:51 +0000
-Message-ID: <321987.patch.b8cd02c34f1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/rtorrent: make RuntimeDirectory not world readable
+Date: Sun, 23 Jun 2024 15:31:52 +0000
+Message-ID: <321987.patch.406ebf3ad6bc@nixpkgs.nixlore.dev>
 In-Reply-To: <321987@nixpkgs.nixlore.dev>
 References: <321987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987/commits/b8cd02c34f1f64660c7a5a5f22fb2825574f0c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987/commits/406ebf3ad6bce74453e5fb6b66521ee64a15b391
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/rtorrent.nix                      | 25 +++++++++++++++++++
- .../p2p/rakshasa-rtorrent/default.nix         |  7 +++++-
- 3 files changed, 32 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/rtorrent.nix
+ nixos/modules/services/torrent/rtorrent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1db9f702e241..d9551c33d8f6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -824,6 +824,7 @@ in {
-   rstudio-server = handleTest ./rstudio-server.nix {};
-   rsyncd = handleTest ./rsyncd.nix {};
-   rsyslogd = handleTest ./rsyslogd.nix {};
-+  rtorrent = handleTest ./rtorrent.nix {};
-   rxe = handleTest ./rxe.nix {};
-   sabnzbd = handleTest ./sabnzbd.nix {};
-   samba = handleTest ./samba.nix {};
-diff --git a/nixos/tests/rtorrent.nix b/nixos/tests/rtorrent.nix
-new file mode 100644
-index 000000000000..77e78b549a96
---- /dev/null
-+++ b/nixos/tests/rtorrent.nix
-@@ -0,0 +1,25 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+let
-+  port = 50001;
-+in
-+{
-+  name = "rtorrent";
-+  meta = {
-+    maintainers = with pkgs.lib.maintainers; [ thiagokokada ];
-+  };
-+
-+  nodes.machine = { pkgs, ... }: {
-+    services.rtorrent = {
-+      inherit port;
-+      enable = true;
-+    };
-+  };
-+
-+  testScript = /* python */ ''
-+    machine.start()
-+    machine.wait_for_unit("rtorrent.service")
-+    machine.wait_for_open_port(${toString port})
-+
-+    machine.succeed("nc -z localhost ${toString port}")
-+  '';
-+})
-diff --git a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
-index bc3989f1ee67..52ef3f735001 100644
---- a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
-@@ -13,9 +13,10 @@
- , pkg-config
- , xmlrpc_c
- , zlib
-+, nixosTests
- }:
+diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
+index b2fa6c30c4e0..e0ce33d13462 100644
+--- a/nixos/modules/services/torrent/rtorrent.nix
++++ b/nixos/modules/services/torrent/rtorrent.nix
+@@ -204,7 +204,7 @@ in {
+             ExecStartPre=''${pkgs.bash}/bin/bash -c "if test -e ${cfg.dataDir}/session/rtorrent.lock && test -z $(${pkgs.procps}/bin/pidof rtorrent); then rm -f ${cfg.dataDir}/session/rtorrent.lock; fi"'';
+             ExecStart="${cfg.package}/bin/rtorrent -n -o system.daemon.set=true -o import=${rtorrentConfigFile}";
+             RuntimeDirectory = "rtorrent";
+-            RuntimeDirectoryMode = 755;
++            RuntimeDirectoryMode = 750;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "rakshasa-rtorrent";
-   version = "0.9.8+date=2022-06-20";
- 
-@@ -53,6 +54,10 @@ stdenv.mkDerivation rec {
-     "--with-posix-fallocate"
-   ];
- 
-+  passthru.tests = {
-+    inherit (nixosTests) rtorrent;
-+  };
-+
-   enableParallelBuilding = true;
- 
-   postInstall = ''
+             CapabilityBoundingSet = [ "" ];
+             LockPersonality = true;

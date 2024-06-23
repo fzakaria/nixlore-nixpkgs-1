@@ -1,15 +1,15 @@
-From: "lVentus" <lVentus@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.materialyoucolor: init at 2.0.9
-Date: Sat, 22 Jun 2024 22:06:34 +0000
-Message-ID: <318929.c2184205379@nixpkgs.nixlore.dev>
-In-Reply-To: <318929@nixpkgs.nixlore.dev>
-References: <318929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wallust: 2.10.0 -> 3.0.0-beta
+Date: Sun, 23 Jun 2024 06:23:47 +0000
+Message-ID: <318687.c2184666279@nixpkgs.nixlore.dev>
+In-Reply-To: <318687@nixpkgs.nixlore.dev>
+References: <318687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318929#issuecomment-2184205379
-X-GitHub-Login: lVentus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318687#issuecomment-2184666279
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when can we merge it?
+Hello @mewoocat, thanks for your contribution! Could you update the commit message using `git commit --amend` and then force push the changes?

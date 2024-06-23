@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansitable: init at 0.10.0
-Date: Sun, 23 Jun 2024 06:32:26 +0000
-Message-ID: <321907.c2184678495@nixpkgs.nixlore.dev>
-In-Reply-To: <321907@nixpkgs.nixlore.dev>
-References: <321907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: accept fixed-point function argument
+Date: Sun, 23 Jun 2024 06:32:40 +0000
+Message-ID: <321791.r2134127453@nixpkgs.nixlore.dev>
+In-Reply-To: <321791@nixpkgs.nixlore.dev>
+References: <321791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321907#issuecomment-2184678495
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321791#pullrequestreview-2134127453
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4134
+> Please split formatting to another commit.

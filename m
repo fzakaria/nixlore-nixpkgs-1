@@ -1,15 +1,27 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard service does not have an option for a config file
-Date: Sun, 23 Jun 2024 13:32:21 +0000
-Message-ID: <321950.c2184991254@nixpkgs.nixlore.dev>
-In-Reply-To: <321950@nixpkgs.nixlore.dev>
-References: <321950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: add themeDevMode feature
+Date: Sun, 23 Jun 2024 13:32:32 +0000
+Message-ID: <321835.rc1650077056@nixpkgs.nixlore.dev>
+In-Reply-To: <321835.patch.2a63d4200ce1@nixpkgs.nixlore.dev>
+References: <321835@nixpkgs.nixlore.dev> <321835.patch.2a63d4200ce1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321950#issuecomment-2184991254
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321835#discussion_r1650077056
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! unfortunately I can't really help you with this, since I don't actually do anything related to wireguard in nixpkgs, nor have i ever done so. I'm actually somewhat curious how you decided on pinging me & jonringer? (usually when i get pinged like this, it's because one of my treewide-change commits happened to be the last commit that touched a file, but that's not the case for the wireguard module; and I can't find anything by jonringer touching it at all — incidentally, jonringer was recently permanently banned from nixpkgs, so pinging him is also unlikely to get any result)
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -272,6 +265,25 @@ in
+> [...]
+> +        enable = mkEnableOption ''
+> +          the theme devleopment mode. This is a quite huge performance deficit as caching of themes is disabled.
+> +
+> +          This requires `services.keycloak.themeDevMode.themeDirPath` to be set.
+> +          `service.keycloak.themes` is ignored when this option is true
+> +        '';
+> +
+> +        themesDirPath = mkOption {
+
+Another option: just add a so called: "out of store symlink" to `themes`, without having to change the module.

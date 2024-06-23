@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lpairs2: 2.3 -> 2.3.1
-Date: Sun, 23 Jun 2024 00:34:07 +0000
-Message-ID: <321852.closed.1719102847@nixpkgs.nixlore.dev>
-In-Reply-To: <321852@nixpkgs.nixlore.dev>
-References: <321852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: include pre-defined spam-filter
+Date: Sun, 23 Jun 2024 00:35:50 +0000
+Message-ID: <321828.c2184269828@nixpkgs.nixlore.dev>
+In-Reply-To: <321828@nixpkgs.nixlore.dev>
+References: <321828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321852
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321828#issuecomment-2184269828
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This looks good to me, where you looking for additional feedback before taking this out of draft ?

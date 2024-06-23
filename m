@@ -1,50 +1,27 @@
-From: "ChaosAttractor" <lostattractor@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: add libbpf support
-Date: Sun, 23 Jun 2024 13:25:35 +0000
-Message-ID: <321962.patch.b87367d6cea7@nixpkgs.nixlore.dev>
-In-Reply-To: <321962@nixpkgs.nixlore.dev>
-References: <321962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: add themeDevMode feature
+Date: Sun, 23 Jun 2024 13:26:07 +0000
+Message-ID: <321835.rc1650075841@nixpkgs.nixlore.dev>
+In-Reply-To: <321835.patch.2a63d4200ce1@nixpkgs.nixlore.dev>
+References: <321835@nixpkgs.nixlore.dev> <321835.patch.2a63d4200ce1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321962/commits/b87367d6cea7958c14ec4e959af5d17629806503
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321835#discussion_r1650075841
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- pkgs/os-specific/linux/iproute/default.nix        | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -95,15 +96,7 @@ in
+> [...]
+> -        default = false;
+> -        example = true;
+> -        description = ''
+> -          Whether to enable the Keycloak identity and access management
+> -          server.
+> -        '';
+> -      };
+> +      enable = mkEnableOption "the Keycloak identity and access management server";
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 436ec7b18825..78315e969b94 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -157,3 +157,5 @@
-   should be changed to using *runner authentication tokens* by configuring
-   {option}`services.gitlab-runner.services.<name>.authenticationTokenConfigFile` instead of the former
-   {option}`services.gitlab-runner.services.<name>.registrationConfigFile` option.
-+
-+- `iproute2` now has libbpf support.
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 15b8987b8cc0..0c00eea0e275 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl
- , buildPackages, bison, flex, pkg-config
--, db, iptables, elfutils, libmnl
-+, db, iptables, elfutils, libmnl ,libbpf
- , gitUpdater
- }:
- 
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]; # netem requires $HOSTCC
-   nativeBuildInputs = [ bison flex pkg-config ];
--  buildInputs = [ db iptables libmnl ]
-+  buildInputs = [ db iptables libmnl libbpf ]
-     # needed to uploaded bpf programs
-     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ elfutils ];
- 
+Please split unrelated changes to its own commit.

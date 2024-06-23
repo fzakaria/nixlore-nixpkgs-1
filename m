@@ -1,47 +1,19 @@
-From: "bahmrockk" <bahmrockk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Settings/layout is re-ordered when building which causes the frontend to behave different than expected.
-Date: Sun, 23 Jun 2024 07:23:32 +0000
-Message-ID: <321803.c2184770600@nixpkgs.nixlore.dev>
-In-Reply-To: <321803@nixpkgs.nixlore.dev>
-References: <321803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.80.2 -> 2.80.3
+Date: Sun, 23 Jun 2024 07:24:01 +0000
+Message-ID: <321913.r2134157410@nixpkgs.nixlore.dev>
+In-Reply-To: <321913@nixpkgs.nixlore.dev>
+References: <321913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321803#issuecomment-2184770600
-X-GitHub-Login: bahmrockk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321913#pullrequestreview-2134157410
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a bit more trial and error I realized that Homepage accepts lists instead of mappings as well.
+Approved.
 
-For anyone stumbling across this. This is the formatting for lists: 
-```layout = 
-      [
-        {  Media = {}; }
-      ....
-     ]
-```
+Changes look okay, thanks.
 
-re/ this report: I suggest to simply expand the options documentation for settings by adding an example, analogue to the one in services.
-
-To have a working suggestion in the room:
-Example:
-```
-{
-   theme = "dark";
-  layout = [
-    { 
-       Section B = { }; 
-     }
-     { 
-        Section A = 
-          {
-            header = "false";
-          };
-     }
-   }; 
-  ] ;
-}
-```
-
-I hope this example conveys my suggestion well enough!
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

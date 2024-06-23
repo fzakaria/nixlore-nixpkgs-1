@@ -1,15 +1,15 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan not working on switchable nvidia graphics on System76 Gazelle
-Date: Sun, 23 Jun 2024 19:02:35 +0000
-Message-ID: <321995.c2185271521@nixpkgs.nixlore.dev>
-In-Reply-To: <321995@nixpkgs.nixlore.dev>
-References: <321995@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_swaybg_fails_to_render_webp:_Couldn=E2=80=99t_recognize_the?= =?utf-8?q?_image_file_format?=
+Date: Sun, 23 Jun 2024 19:03:45 +0000
+Message-ID: <321983.c2185271806@nixpkgs.nixlore.dev>
+In-Reply-To: <321983@nixpkgs.nixlore.dev>
+References: <321983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321995#issuecomment-2185271521
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321983#issuecomment-2185271806
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `VK_DRIVER_FILES="/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json"` and then run vkcube-wayland
+That's just one part. You also need the wrapper.

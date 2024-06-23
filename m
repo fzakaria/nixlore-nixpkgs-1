@@ -1,49 +1,108 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] emacs and org: backport a security fix
-Date: Sun, 23 Jun 2024 23:57:52 +0000
-Message-ID: <322062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs.pkgs.org: backport a security fix from 9.7.5
+Date: Sun, 23 Jun 2024 23:57:53 +0000
+Message-ID: <322062.patch.27da23fa0431@nixpkgs.nixlore.dev>
+In-Reply-To: <322062@nixpkgs.nixlore.dev>
+References: <322062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322062/commits/27da23fa04314bc97adb0abb1a84c7cd611e7739
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+https://list.orgmode.org/87sex5gdqc.fsf@localhost/T/
 
-We manually backport https://github.com/NixOS/nixpkgs/pull/321871 to release-24.05 to resolve conflicts.
+We have to bump emacs.elpaDevelPackages.org because the old source is
+not available any more.
 
-## Things done
+(cherry picked from commit aa45c7e67ddb4fc1a8f033cbfe30bb8f1b5adfee)
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We manually cherry pick it to resolve conflicts.
 ---
+ .../elisp-packages/elpa-devel-generated.nix   |  6 +++---
+ .../elisp-packages/elpa-devel-packages.nix    | 20 +++++++++++++++++++
+ .../emacs/elisp-packages/elpa-packages.nix    | 20 +++++++++++++++++++
+ 3 files changed, 43 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322062
-base-commit: 5defcb4b0d6c286e8b4b2869cf38efb4cdeb5bf4
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
+index fd0ec451ec93..f838d2bd11e9 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
+@@ -4393,10 +4393,10 @@
+       elpaBuild {
+         pname = "org";
+         ename = "org";
+-        version = "9.7pre0.20240426.150943";
++        version = "9.7pre0.20240530.133120";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/devel/org-9.7pre0.20240426.150943.tar";
+-          sha256 = "0n7d6zrwvrism7blfdri19mvrhcc71cga7qwbvpnq0a9mamv1ypy";
++          url = "https://elpa.gnu.org/devel/org-9.7pre0.20240530.133120.tar";
++          sha256 = "sha256-DuuLDBJKI2LwC0PH9PtujcPvaqaKLWYij+KzP1U7o9M=";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+index 00f50233d50f..9550969adbbe 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+@@ -64,6 +64,26 @@ self: let
+         '';
+       });
+ 
++      org = super.org.overrideAttrs (old: {
++        dontUnpack = false;
++        patches = old.patches or [ ] ++ [
++          # security fix backported from 9.7.5
++          (pkgs.fetchpatch {
++            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
++            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
++            stripLen = 1;
++          })
++        ];
++        postPatch = old.postPatch or "" + "\n" + ''
++          pushd ..
++          local content_directory=${old.ename}-${old.version}
++          src=$PWD/$content_directory.tar
++          tar --create --verbose --file=$src $content_directory
++          popd
++        '';
++        dontBuild = true;
++      });
++
+       pq = super.pq.overrideAttrs (old: {
+         buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.postgresql ];
+       });
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index 18a0a36fc06c..a3d729b636ee 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -141,6 +141,26 @@ self: let
+         };
+       });
+ 
++      org = super.org.overrideAttrs (old: {
++        dontUnpack = false;
++        patches = old.patches or [ ] ++ [
++          # security fix backported from 9.7.5
++          (pkgs.fetchpatch {
++            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
++            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
++            stripLen = 1;
++          })
++        ];
++        postPatch = old.postPatch or "" + "\n" + ''
++          pushd ..
++          local content_directory=${old.ename}-${old.version}
++          src=$PWD/$content_directory.tar
++          tar --create --verbose --file=$src $content_directory
++          popd
++        '';
++        dontBuild = true;
++      });
++
+       plz = super.plz.overrideAttrs (
+         old: {
+           dontUnpack = false;

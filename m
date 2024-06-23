@@ -1,20 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi-unwrapped: build new yazi-cli tool
-Date: Sun, 23 Jun 2024 10:24:47 +0000
-Message-ID: <321937.c2184934795@nixpkgs.nixlore.dev>
-In-Reply-To: <321937@nixpkgs.nixlore.dev>
-References: <321937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.68 -> 1.11.69
+Date: Sun, 23 Jun 2024 10:30:19 +0000
+Message-ID: <321925.merged.1719138619@nixpkgs.nixlore.dev>
+In-Reply-To: <321925@nixpkgs.nixlore.dev>
+References: <321925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321937#issuecomment-2184934795
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321925
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- yazi
-- yazi-unwrapped
+Merged into release-24.05 as 95288b227d0801f50b8cb67531645eeda8bd89cd.

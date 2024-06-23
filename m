@@ -1,30 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Sun, 23 Jun 2024 13:49:02 +0000
-Message-ID: <321607.rc1650080740@nixpkgs.nixlore.dev>
-In-Reply-To: <321607.patch.8cd0099261fc@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev> <321607.patch.8cd0099261fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.timezonefinder: 6.5.1 -> 6.5.2
+Date: Sun, 23 Jun 2024 13:49:03 +0000
+Message-ID: <321946.r2134284841@nixpkgs.nixlore.dev>
+In-Reply-To: <321946@nixpkgs.nixlore.dev>
+References: <321946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#discussion_r1650080740
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321946#pullrequestreview-2134284841
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protoc-gen-swift/package.nix b/pkgs/by-name/pr/protoc-gen-swift/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    description = "Protobuf plugin for generating Swift code";
-> +    homepage = "https://github.com/apple/swift-protobuf";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ matteopacini ];
-> +    mainProgram = "protoc-gen-swift";
-> +    platforms = platforms.darwin;
-> +  };
-> +}
+Approved.
 
-Closing the parentheses opened for `finalAttrs` (see above)
-```suggestion
-})
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

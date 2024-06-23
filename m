@@ -1,73 +1,148 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] haskell.compiler.ghc8107: don't use libffi 3.3 on aarch64-darwin
-Date: Sun, 23 Jun 2024 11:49:47 +0000
-Message-ID: <321948.patch.e7c9cf24a80a@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] haskellPackages.llvm-tf: Remove broken flag
+Date: Sun, 23 Jun 2024 11:49:48 +0000
+Message-ID: <321948.patch.f55d58cfa1c8@nixpkgs.nixlore.dev>
 In-Reply-To: <321948@nixpkgs.nixlore.dev>
 References: <321948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/e7c9cf24a80a83c9bcf28f3470b8e5901e6e9e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321948/commits/f55d58cfa1c8cb42c7e78c2f1efa09e1579b284e
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml     | 8 --------
+ pkgs/development/haskell-modules/hackage-packages.nix    | 9 ---------
+ 3 files changed, 18 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index 7b873d903eee..a0ba35619a47 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -11,7 +11,9 @@
- , # GHC can be built with system libffi or a bundled one.
-   # we explicitly use libffi-3.3 here because 3.4 removes a flag that causes
-   # problems for ghc-8.10.7's RTS. See #324384.
--  libffi_3_3 ? null
-+  # Save for aarch_darwin since libffi-3.3 is broken there but the issue isn't present anyway
-+  libffi ? null
-+, libffi_3_3 ? null
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 00407c5fc378..82254967cda3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3550,7 +3550,6 @@ broken-packages:
+   - llvm-ht # failure in job https://hydra.nixos.org/build/233203770 at 2023-09-02
+   - llvm-party # failure in job https://hydra.nixos.org/build/233221113 at 2023-09-02
+   - llvm-pretty # failure in job https://hydra.nixos.org/build/233206445 at 2023-09-02
+-  - llvm-tf # failure in job https://hydra.nixos.org/build/233211770 at 2023-09-02
+   - lmdb-high-level # failure in job https://hydra.nixos.org/build/233238988 at 2023-09-02
+   - lmdb-simple # failure in job https://hydra.nixos.org/build/233206781 at 2023-09-02
+   - lmonad # failure in job https://hydra.nixos.org/build/233246737 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index e6f8a8681410..7c7e004f6cf9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -844,7 +844,6 @@ dont-distribute-packages:
+  - clash-verilog
+  - clash-vhdl
+  - clashilator
+- - classify-frog
+  - classy-effects
+  - classy-effects-th
+  - classy-miso
+@@ -2457,8 +2456,6 @@ dont-distribute-packages:
+  - kit
+  - kmeans-par
+  - kmeans-vector
+- - knead
+- - knead-arithmetic
+  - knit-haskell
+  - koji-install
+  - koji-tool
+@@ -2592,9 +2589,6 @@ dont-distribute-packages:
+  - llvm-base-types
+  - llvm-base-util
+  - llvm-data-interop
+- - llvm-dsl
+- - llvm-extension
+- - llvm-extra
+  - llvm-general
+  - llvm-general-quote
+  - llvm-hs-pretty
+@@ -3020,7 +3014,6 @@ dont-distribute-packages:
+  - partage
+  - partial-semigroup-test
+  - passman-cli
+- - patch-image
+  - pathfindingcore
+  - patterns
+  - paypal-rest-client
+@@ -3841,7 +3834,6 @@ dont-distribute-packages:
+  - syntax-pretty
+  - syntax-printer
+  - syntaxnet-haskell
+- - synthesizer-llvm
+  - sys-process
+  - syslog
+  - systemd-api
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 7f9245818228..bc67f135a866 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -66413,7 +66413,6 @@ self: {
+        ];
+        description = "Classify sounds produced by Xenopus laevis";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "classify-frog";
+      }) {};
  
- , useLLVM ? !(stdenv.targetPlatform.isx86
-               || stdenv.targetPlatform.isPower
-@@ -58,7 +60,7 @@
- , # Whether to disable the large address space allocator
-   # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
-   disableLargeAddressSpace ? stdenv.targetPlatform.isiOS
--}:
-+}@args:
+@@ -184084,7 +184083,6 @@ self: {
+        ];
+        description = "Repa-like array processing using LLVM JIT";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
- assert !enableIntegerSimple -> gmp != null;
+   "knead-arithmetic" = callPackage
+@@ -184098,7 +184096,6 @@ self: {
+        ];
+        description = "Linear algebra and interpolation using LLVM JIT";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
-@@ -67,6 +69,7 @@ assert !enableIntegerSimple -> gmp != null;
- assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+   "knit" = callPackage
+@@ -194564,7 +194561,6 @@ self: {
+        ];
+        description = "Support for writing an EDSL with LLVM-JIT as target";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
- let
-+  libffi_name = if stdenv.isDarwin && stdenv.isAarch64 then "libffi" else "libffi_3_3";
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+   "llvm-extension" = callPackage
+@@ -194583,7 +194579,6 @@ self: {
+        ];
+        description = "Processor specific intrinsics for the llvm interface";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
-   inherit (bootPkgs) ghc;
-@@ -121,7 +124,7 @@ let
+   "llvm-extra" = callPackage
+@@ -194610,7 +194605,6 @@ self: {
+        doHaddock = false;
+        description = "Utility functions for the llvm interface";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
-   # Splicer will pull out correct variations
-   libDeps = platform: lib.optional enableTerminfo ncurses
--    ++ [libffi_3_3]
-+    ++ [args.${libffi_name}]
-     ++ lib.optional (!enableIntegerSimple) gmp
-     ++ lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
+   "llvm-ffi" = callPackage
+@@ -194934,8 +194928,6 @@ self: {
+        doHaddock = false;
+        description = "Bindings to the LLVM compiler toolkit using type families";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
-@@ -336,10 +339,10 @@ stdenv.mkDerivation (rec {
-   configureFlags = [
-     "--datadir=$doc/share/doc/ghc"
-     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
--  ] ++ lib.optionals (libffi_3_3 != null) [
-+  ] ++ lib.optionals (args.${libffi_name} != null) [
-     "--with-system-libffi"
--    "--with-ffi-includes=${targetPackages.libffi_3_3.dev}/include"
--    "--with-ffi-libraries=${targetPackages.libffi_3_3.out}/lib"
-+    "--with-ffi-includes=${targetPackages.${libffi_name}.dev}/include"
-+    "--with-ffi-libraries=${targetPackages.${libffi_name}.out}/lib"
-   ] ++ lib.optionals (targetPlatform == hostPlatform && !enableIntegerSimple) [
-     "--with-gmp-includes=${targetPackages.gmp.dev}/include"
-     "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
+   "llvm-tools" = callPackage
+@@ -297194,7 +297186,6 @@ self: {
+        doHaddock = false;
+        description = "Efficient signal processing using runtime compilation";
+        license = lib.licenses.gpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "synthesizer-midi" = callPackage

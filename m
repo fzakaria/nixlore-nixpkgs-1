@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.mattermost.plugins doesn't install the plugins?
-Date: Sun, 23 Jun 2024 01:11:05 +0000
-Message-ID: <321536.c2184284116@nixpkgs.nixlore.dev>
-In-Reply-To: <321536@nixpkgs.nixlore.dev>
-References: <321536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: add withGLES flag
+Date: Sun, 23 Jun 2024 01:41:38 +0000
+Message-ID: <321516.r2133986540@nixpkgs.nixlore.dev>
+In-Reply-To: <321516@nixpkgs.nixlore.dev>
+References: <321516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321536#issuecomment-2184284116
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321516#pullrequestreview-2133986540
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/208181/files#diff-fc1d668ec69d281b8651a551c3da1427024102e0ae309bbed67aab750d6ab4d8R42
+Approved.
 
-Check out this test in this (currently stalled) PR for an example.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

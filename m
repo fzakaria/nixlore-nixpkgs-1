@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hiawatha: 11.5 -> 11.6
-Date: Sun, 23 Jun 2024 07:01:13 +0000
-Message-ID: <321917.patch.9515b3c5b903@nixpkgs.nixlore.dev>
-In-Reply-To: <321917@nixpkgs.nixlore.dev>
-References: <321917@nixpkgs.nixlore.dev>
+Subject: Menu generation is broken in e16 package
+Date: Sun, 23 Jun 2024 07:01:33 +0000
+Message-ID: <321918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321917/commits/9515b3c5b903546ed7e6afd8686b63b9c2539a1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321918
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/hiawatha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-index f4a9277a332f..adf60cdf32e4 100644
---- a/pkgs/servers/http/hiawatha/default.nix
-+++ b/pkgs/servers/http/hiawatha/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hiawatha";
--  version = "11.5";
-+  version = "11.6";
- 
-   src = fetchFromGitLab {
-     owner = "hsleisink";
-     repo = "hiawatha";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kswVBVL/QUQmCwH74qWwSwLz4uwDymuHIr8NokrrgEM=";
-+    hash = "sha256-YsZdVqanVNibA4KnAknLh61hVo7x5uu67lb+RX2N7c8=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+In the e16 (enlightenment) window manager, menus are not generated dynamically, but rather via a script called `e_gen_menus`. The version build by current nixpkgs has the following issues on NixOS:
+ - The script fails to run from the menu, as it hard-codes the interpreter path as `/usr/bin/python3`
+ - The script does not find `.desktop` files for most Nix-installed applications, as it does not search in `/run/current-system/sw/share/applications`, so even if the script is manually run with `python3` the menu is quite empty
+
+I'll be submitting an MR to address this problem, as I already have a locally-tested fix.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `e16`
+2. Launch an X session with `e16` as the window manager
+3. Note error on launch that menus could not be generated
+
+### Expected behavior
+
+The correct behaviour is that `e_gen_menus` should run without error, and pick up any `.desktop` files for applications installed via Nix. The generated menu file should then populate the menu list with installed applications.
+
+### Notify maintainers
+
+@romildo 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.34, NixOS, 24.05 (Uakari), 24.05.1695.dd456de7e08c
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/321918

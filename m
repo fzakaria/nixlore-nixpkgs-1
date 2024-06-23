@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctoc: init at 2.2.0
-Date: Sun, 23 Jun 2024 05:05:25 +0000
-Message-ID: <321704.merged.1719119125@nixpkgs.nixlore.dev>
-In-Reply-To: <321704@nixpkgs.nixlore.dev>
-References: <321704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmesh: init at 11.0.0
+Date: Sun, 23 Jun 2024 05:05:37 +0000
+Message-ID: <321893.rc1649905840@nixpkgs.nixlore.dev>
+In-Reply-To: <321893.patch.fa77462ae9f9@nixpkgs.nixlore.dev>
+References: <321893@nixpkgs.nixlore.dev> <321893.patch.fa77462ae9f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321704
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321893#discussion_r1649905840
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b8240e99bb1f6d66544c8931a88e9ab77205fc8.
+> diff --git a/pkgs/by-name/op/openmesh/package.nix b/pkgs/by-name/op/openmesh/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitLab,
+> +  cmake,
+> +  ...
+
+Please remove the `...`

@@ -1,17 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] prismlauncher: 8.3 -> 8.4; refactor
-Date: Sun, 23 Jun 2024 02:45:31 +0000
-Message-ID: <321851.c2184402474@nixpkgs.nixlore.dev>
-In-Reply-To: <321851@nixpkgs.nixlore.dev>
-References: <321851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 4.6.1 -> 4.8.0
+Date: Sun, 23 Jun 2024 02:48:49 +0000
+Message-ID: <321614.c2184403168@nixpkgs.nixlore.dev>
+In-Reply-To: <321614@nixpkgs.nixlore.dev>
+References: <321614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321851#issuecomment-2184402474
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321614#issuecomment-2184403168
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rhis should be improved in the future, but for now this isn't a false positive, see also https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#limitations :)
+@freyacodes there have been a lot of changes in the last two version to openCL and thumbnail generation. 
 
-tysm for the clarification. guess i missed that :p
+If you suspect something with library.db, you can try and do a few things with sqlite like vacuum. 
+
+You can also blow away the cached thumbnails and let the regenerate, same for the openCL kernels. 
+
+Finally you can diff you nonworking darktablerc vs a fresh one and see what's changed between the two.

@@ -1,62 +1,91 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/rtorrent: add systemd hardening configuration
-Date: Sun, 23 Jun 2024 15:31:50 +0000
-Message-ID: <321987.patch.33f1e2ece386@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/rtorrent: add NixOS tests
+Date: Sun, 23 Jun 2024 15:31:51 +0000
+Message-ID: <321987.patch.b8cd02c34f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <321987@nixpkgs.nixlore.dev>
 References: <321987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987/commits/33f1e2ece3861c0bdd032d370e6d0b841728c372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987/commits/b8cd02c34f1f64660c7a5a5f22fb2825574f0c23
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/torrent/rtorrent.nix | 26 +++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/rtorrent.nix                      | 25 +++++++++++++++++++
+ .../p2p/rakshasa-rtorrent/default.nix         |  7 +++++-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/rtorrent.nix
 
-diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-index 009c2ffe0a5b..b2fa6c30c4e0 100644
---- a/nixos/modules/services/torrent/rtorrent.nix
-+++ b/nixos/modules/services/torrent/rtorrent.nix
-@@ -8,6 +8,8 @@ let
-   opt = options.services.rtorrent;
- 
- in {
-+  meta.maintainers = with lib.maintainers; [ thiagokokada ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1db9f702e241..d9551c33d8f6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -824,6 +824,7 @@ in {
+   rstudio-server = handleTest ./rstudio-server.nix {};
+   rsyncd = handleTest ./rsyncd.nix {};
+   rsyslogd = handleTest ./rsyslogd.nix {};
++  rtorrent = handleTest ./rtorrent.nix {};
+   rxe = handleTest ./rxe.nix {};
+   sabnzbd = handleTest ./sabnzbd.nix {};
+   samba = handleTest ./samba.nix {};
+diff --git a/nixos/tests/rtorrent.nix b/nixos/tests/rtorrent.nix
+new file mode 100644
+index 000000000000..77e78b549a96
+--- /dev/null
++++ b/nixos/tests/rtorrent.nix
+@@ -0,0 +1,25 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++let
++  port = 50001;
++in
++{
++  name = "rtorrent";
++  meta = {
++    maintainers = with pkgs.lib.maintainers; [ thiagokokada ];
++  };
 +
-   options.services.rtorrent = {
-     enable = mkEnableOption "rtorrent";
- 
-@@ -203,6 +205,30 @@ in {
-             ExecStart="${cfg.package}/bin/rtorrent -n -o system.daemon.set=true -o import=${rtorrentConfigFile}";
-             RuntimeDirectory = "rtorrent";
-             RuntimeDirectoryMode = 755;
++  nodes.machine = { pkgs, ... }: {
++    services.rtorrent = {
++      inherit port;
++      enable = true;
++    };
++  };
 +
-+            CapabilityBoundingSet = [ "" ];
-+            LockPersonality = true;
-+            NoNewPrivileges = true;
-+            PrivateDevices = true;
-+            PrivateTmp = true;
-+            ProtectClock = true;
-+            ProtectControlGroups = true;
-+            # If the default user is changed, there is a good chance that they
-+            # want to store data in e.g.: $HOME directory
-+            # Relax hardening in this case
-+            ProtectHome = lib.mkIf (cfg.user == "rtorrent") true;
-+            ProtectHostname = true;
-+            ProtectKernelLogs = true;
-+            ProtectKernelModules = true;
-+            ProtectKernelTunables = true;
-+            ProtectProc = "invisible";
-+            ProtectSystem = "full";
-+            RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-+            RestrictNamespaces = true;
-+            RestrictRealtime = true;
-+            RestrictSUIDSGID = true;
-+            SystemCallArchitectures = "native";
-+            SystemCallFilter = [ "@system-service" "~@privileged" ];
-           };
-         };
-       };
++  testScript = /* python */ ''
++    machine.start()
++    machine.wait_for_unit("rtorrent.service")
++    machine.wait_for_open_port(${toString port})
++
++    machine.succeed("nc -z localhost ${toString port}")
++  '';
++})
+diff --git a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
+index bc3989f1ee67..52ef3f735001 100644
+--- a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
++++ b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
+@@ -13,9 +13,10 @@
+ , pkg-config
+ , xmlrpc_c
+ , zlib
++, nixosTests
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "rakshasa-rtorrent";
+   version = "0.9.8+date=2022-06-20";
+ 
+@@ -53,6 +54,10 @@ stdenv.mkDerivation rec {
+     "--with-posix-fallocate"
+   ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) rtorrent;
++  };
++
+   enableParallelBuilding = true;
+ 
+   postInstall = ''

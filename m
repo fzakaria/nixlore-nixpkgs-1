@@ -1,15 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-podman: contaminates PATH with a fake "docker" executable; breaks docker-compose
-Date: Sun, 23 Jun 2024 06:00:18 +0000
-Message-ID: <293857.c2184617872@nixpkgs.nixlore.dev>
-In-Reply-To: <293857@nixpkgs.nixlore.dev>
-References: <293857@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 SDDM prompts for password despite the user not having one (NixOS ISO)
+Date: Sun, 23 Jun 2024 11:02:53 +0000
+Message-ID: <293964.c2184944476@nixpkgs.nixlore.dev>
+In-Reply-To: <293964@nixpkgs.nixlore.dev>
+References: <293964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293857#issuecomment-2184617872
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293964#issuecomment-2184944476
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jl1990 we are mixing different problems here, please open a new issue or as @SomeoneSerge mentioned use Discourse or Matrix. Thank you!
+Please test https://github.com/NixOS/nixpkgs/pull/321944

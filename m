@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs and org: backport a security fix
-Date: Sun, 23 Jun 2024 07:33:27 +0000
-Message-ID: <321871.rc1649985896@nixpkgs.nixlore.dev>
-In-Reply-To: <321871.patch.aa45c7e67ddb@nixpkgs.nixlore.dev>
-References: <321871@nixpkgs.nixlore.dev> <321871.patch.aa45c7e67ddb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitm6: refactor
+Date: Sun, 23 Jun 2024 07:33:29 +0000
+Message-ID: <321769.merged.1719128009@nixpkgs.nixlore.dev>
+In-Reply-To: <321769@nixpkgs.nixlore.dev>
+References: <321769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321871#discussion_r1649985896
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321769
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-> @@ -64,6 +64,25 @@ self: let
-> [...]
-> +          (pkgs.fetchpatch {
-> +            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
-> +            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
-> +            stripLen = 1;
-> +          })
-> +        ];
-> +        postPatch = old.postPatch or "" + "\n" + ''
-> +          cd ..
-
-Doesn't this break the build?
+Merged into master as 66bf601c326df5dd69a54378e93f9d83cca3e325.

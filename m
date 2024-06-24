@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: remove dasj from multiple locations
-Date: Mon, 24 Jun 2024 17:36:03 +0000
-Message-ID: <322162.c2187079637@nixpkgs.nixlore.dev>
-In-Reply-To: <322162@nixpkgs.nixlore.dev>
-References: <322162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] ncurses: Build standard terminfo dirs into static ncurses
+Date: Mon, 24 Jun 2024 17:37:07 +0000
+Message-ID: <322169.merged.1719250627@nixpkgs.nixlore.dev>
+In-Reply-To: <322169@nixpkgs.nixlore.dev>
+References: <322169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322162#issuecomment-2187079637
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322169
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diff looks completely fine, but it's kinda hard to understand what the commit is about just from reading the message or PR title. It sounds like you're changing something to reduce notifications for everyone. Do you think you could reword it to make it more obvious that you are removing yourself as codeowner from a bunch of places? `CODEOWNERS: remove dasj from multiple locations`, or something of the sort?
+Merged into staging-24.05 as 0c04457fa194b5457059c95a283e8c4831e0839b.

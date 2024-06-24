@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Panky-codes" <Panky-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
-Date: Mon, 24 Jun 2024 08:08:36 +0000
-Message-ID: <321521.rc1650539848@nixpkgs.nixlore.dev>
-In-Reply-To: <321521.rc1650484253@nixpkgs.nixlore.dev>
-References: <321521@nixpkgs.nixlore.dev> <321521.rc1650484253@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 08:09:39 +0000
+Message-ID: <321521.rc1650541386@nixpkgs.nixlore.dev>
+In-Reply-To: <321521.rc1650488073@nixpkgs.nixlore.dev>
+References: <321521@nixpkgs.nixlore.dev> <321521.rc1650488073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650539848
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650541386
+X-GitHub-Login: Panky-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,18 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vm/vmctl/package.nix b/pkgs/by-name/vm/vmctl/package.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +    repo = "vmctl";
-> +    rev = "5b6b7084b8cba06b474c0e020df965237f2c832c";
-> +    sha256 = "sha256-yDgaY2RJXBjWkMSQb4JaJzMGLFzowfOGixSRzzv2iIk=";
-> +  };
 > +
-> +  nativeBuildInputs = [
-> +    bash
-> +    shellcheck
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp vmctl $out/bin
+> +    cp -r cmd $out/bin
+> +    cp -r common $out/bin
+> +    cp -r contrib $out/bin
+> +    cp -r lib $out/bin
 
-Maybe the `buildPhase` isn't even needed? It's not like the makefile is doing anything else than running shellcheck. Maybe you could specify these?
-
-```nix
-dontBuild = true;
-doCheck = true;
-```
+Hmm, at the moment everything id done relative to `BASEDIR`, and that is why I put it all in the bin folder. So you think we can patch "${BASEDIR}" with something like `${nixpath-vmctl}/lib` in the scripts?

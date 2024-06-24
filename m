@@ -1,17 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfwbar: 1.0_beta14 -> 1.0_beta15
-Date: Mon, 24 Jun 2024 17:17:16 +0000
-Message-ID: <322134.c2187047486@nixpkgs.nixlore.dev>
-In-Reply-To: <322134@nixpkgs.nixlore.dev>
-References: <322134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azurite: init at 3.31.0
+Date: Mon, 24 Jun 2024 17:21:55 +0000
+Message-ID: <322187.rc1651376012@nixpkgs.nixlore.dev>
+In-Reply-To: <322187.rc1651335876@nixpkgs.nixlore.dev>
+References: <322187@nixpkgs.nixlore.dev> <322187.rc1651335876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322134#issuecomment-2187047486
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322187#discussion_r1651376012
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh well. 
+> diff --git a/pkgs/by-name/az/azurite.nix b/pkgs/by-name/az/azurite.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-WT1eprN6SBnsfITCopybEHCuxrHvKEhdmVs7xL3cUi0=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-+ptjsz2MDIB/aqu4UxkBLCcehtamFdmswNUsHs23LuE=";
+> +
+> +  nativeBuildInputs = [ pkg-config python3 ];
+> +  buildInputs = [ libsecret ];
 
-I've tested build and the functionality, all seems good. This can be merged.
+Cool, thanks!

@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.22.13 -> 0.22.14
-Date: Mon, 24 Jun 2024 12:58:55 +0000
-Message-ID: <321964.merged.1719233935@nixpkgs.nixlore.dev>
-In-Reply-To: <321964@nixpkgs.nixlore.dev>
-References: <321964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: remove unnecessary store references
+Date: Mon, 24 Jun 2024 12:58:59 +0000
+Message-ID: <322025.c2186524588@nixpkgs.nixlore.dev>
+In-Reply-To: <322025@nixpkgs.nixlore.dev>
+References: <322025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321964
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322025#issuecomment-2186524588
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e33ec60b884a7dd7d1fbdcf4cf9a86e1dacf6458.
+> These dev references are leaking via CONFIGURE_ARGS that this PR sets to the output of nuke-refs.
+
+Hm. I'll need to look into that again. I remember I had something in place to avoid those CONFIGURE_ARGS, but apparently this didn't make the finish line.

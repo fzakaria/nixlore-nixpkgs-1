@@ -1,17 +1,17 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-responses: init at 0.5.1
-Date: Mon, 24 Jun 2024 03:27:02 +0000
-Message-ID: <321862.r2134552239@nixpkgs.nixlore.dev>
-In-Reply-To: <321862@nixpkgs.nixlore.dev>
-References: <321862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-06-28
+Date: Mon, 24 Jun 2024 03:37:06 +0000
+Message-ID: <322030.r2134558321@nixpkgs.nixlore.dev>
+In-Reply-To: <322030@nixpkgs.nixlore.dev>
+References: <322030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321862#pullrequestreview-2134552239
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322030#pullrequestreview-2134558321
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Much better! Don't forget to squash your commits. :)
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

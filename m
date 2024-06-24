@@ -1,43 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pydrawise: 2024.6.4 -> 2024.6.5
-Date: Mon, 24 Jun 2024 19:37:20 +0000
-Message-ID: <322238.patch.5c8de2d1e44c@nixpkgs.nixlore.dev>
-In-Reply-To: <322238@nixpkgs.nixlore.dev>
-References: <322238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pybalboa: 1.0.1 -> 1.0.2
+Date: Mon, 24 Jun 2024 19:37:34 +0000
+Message-ID: <322239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322238/commits/5c8de2d1e44c7b8b4bce899baf9ce741c37da665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322239
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dknowles2/pydrawise/compare/refs/tags/2024.6.4...2024.6.5
+Diff: https://github.com/garbled1/pybalboa/compare/refs/tags/1.0.1...1.0.2
 
-Changelog: https://github.com/dknowles2/pydrawise/releases/tag/2024.6.5
+Changelog: https://github.com/garbled1/pybalboa/releases/tag/1.0.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pydrawise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydrawise/default.nix b/pkgs/development/python-modules/pydrawise/default.nix
-index 1aad1ae6668c..9648fd9d206f 100644
---- a/pkgs/development/python-modules/pydrawise/default.nix
-+++ b/pkgs/development/python-modules/pydrawise/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydrawise";
--  version = "2024.6.4";
-+  version = "2024.6.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "dknowles2";
-     repo = "pydrawise";
-     rev = "refs/tags/${version}";
--    hash = "sha256-I1VS9uNKybokbkKh6QVjsf5cLV3vg19EnblOheAyxn8=";
-+    hash = "sha256-ug9gADM6ig6i2mu3GhQ+vsbNf3vEfR4L7OQ5Ixuh5so=";
-   };
- 
-   build-system = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322239
+base-commit: 2893f56de08021cffd9b6b6dfc70fd9ccd51eb60

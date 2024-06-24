@@ -1,66 +1,47 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serpl: init at 0.1.26
-Date: Mon, 24 Jun 2024 21:35:17 +0000
-Message-ID: <322273.patch.dc1f289d07fc@nixpkgs.nixlore.dev>
-In-Reply-To: <322273@nixpkgs.nixlore.dev>
-References: <322273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] luaPackages: update on 2024-06-24
+Date: Mon, 24 Jun 2024 21:36:57 +0000
+Message-ID: <322274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322273/commits/dc1f289d07fcd55c620aa164e20f7be3d9e89352
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322274
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serpl/package.nix | 41 +++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/se/serpl/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/se/serpl/package.nix b/pkgs/by-name/se/serpl/package.nix
-new file mode 100644
-index 000000000000..15d6b6f7caa6
---- /dev/null
-+++ b/pkgs/by-name/se/serpl/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  makeWrapper,
-+  ripgrep,
-+}:
-+let
-+  pname = "serpl";
-+  version = "0.1.26";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
-+  src = fetchFromGitHub {
-+    owner = "yassinebridi";
-+    repo = "serpl";
-+    rev = version;
-+    hash = "sha256-ppF74VI0ceB4G/RLTa1phEy+tQ34r4hOMxqlK7YeLo0=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  cargoHash = "sha256-/TnuRRzeCPp8pqa/soGV0b3ZYp0cCbt3un6SjatSGp0=";
-+
-+  postFixup = ''
-+    # Serpl needs ripgrep to function properly.
-+    wrapProgram $out/bin/serpl \
-+      --prefix PATH : "${lib.strings.makeBinPath [ ripgrep ]}"
-+  '';
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "Simple terminal UI for search and replace, ala VS Code";
-+    homepage = "https://github.com/yassinebridi/serpl.git";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ NotAShelf ];
-+    mainProgram = "serpl";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322274
+base-commit: 64d6d4b985078fb86de939f9673d1b0b0d618738

@@ -1,55 +1,43 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Remove myself from maintainers of some packages
-Date: Mon, 24 Jun 2024 07:14:34 +0000
-Message-ID: <322118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/private-gpt: remove `drupol` from maintainers
+Date: Mon, 24 Jun 2024 07:14:35 +0000
+Message-ID: <322118.patch.f95c186eb933@nixpkgs.nixlore.dev>
+In-Reply-To: <322118@nixpkgs.nixlore.dev>
+References: <322118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322118/commits/f95c186eb933644012dffbb6035be0897c99dce4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya!
-
-I want to remove myself from some packages for the following reasons:
-
-- I don't use them anymore
-- I don't agree with some political decisions
-- I would like to slowly take some distance from the project
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/private-gpt.nix | 2 +-
+ nixos/tests/private-gpt.nix                 | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322118
-base-commit: 8211850d9e70836ad961a0ebb0aa9498c67464d6
+diff --git a/nixos/modules/services/misc/private-gpt.nix b/nixos/modules/services/misc/private-gpt.nix
+index 9a3e5317cdb1..ad9b6f5ffa80 100644
+--- a/nixos/modules/services/misc/private-gpt.nix
++++ b/nixos/modules/services/misc/private-gpt.nix
+@@ -117,5 +117,5 @@ in
+     };
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ drupol ];
++  meta.maintainers = with lib.maintainers; [ ];
+ }
+diff --git a/nixos/tests/private-gpt.nix b/nixos/tests/private-gpt.nix
+index d19e167cc303..1c90101d2957 100644
+--- a/nixos/tests/private-gpt.nix
++++ b/nixos/tests/private-gpt.nix
+@@ -5,7 +5,7 @@ in
+ {
+   name = "private-gpt";
+   meta = with lib.maintainers; {
+-    maintainers = [ drupol ];
++    maintainers = [ ];
+   };
+ 
+   nodes = {

@@ -1,82 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rfc8785: init at 0.1.3
-Date: Mon, 24 Jun 2024 10:39:15 +0000
-Message-ID: <322147.patch.4a78856aad91@nixpkgs.nixlore.dev>
-In-Reply-To: <322147@nixpkgs.nixlore.dev>
-References: <322147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.coffea: 2024.6.0 -> 2024.6.1
+Date: Mon, 24 Jun 2024 10:39:53 +0000
+Message-ID: <322140.c2186240582@nixpkgs.nixlore.dev>
+In-Reply-To: <322140@nixpkgs.nixlore.dev>
+References: <322140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322147/commits/4a78856aad91bad2fbffa61d099c6ce5a93db75c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322140#issuecomment-2186240582
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for RFC8785 (JSON Canonicalization Scheme)
+Result of `nixpkgs-review pr 322140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/trailofbits/rfc8785.py
----
- .../python-modules/rfc8785/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/rfc8785/default.nix
+  4 packages built:
 
-diff --git a/pkgs/development/python-modules/rfc8785/default.nix b/pkgs/development/python-modules/rfc8785/default.nix
-new file mode 100644
-index 000000000000..c3505ebc460e
---- /dev/null
-+++ b/pkgs/development/python-modules/rfc8785/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, flit-core
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rfc8785";
-+  version = "0.1.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "trailofbits";
-+    repo = "rfc8785.py";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-hMH//DpxgNoNLZJ8XL8SikcTfj0w0FvlBMfnPCkqzZ4=";
-+  };
-+
-+  build-system = [
-+    flit-core
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "rfc8785" ];
-+
-+  meta = with lib; {
-+    description = "Module for RFC8785 (JSON Canonicalization Scheme)";
-+    homepage = "https://github.com/trailofbits/rfc8785.py";
-+    changelog = "https://github.com/trailofbits/rfc8785.py/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 340825d1867a..a1d726515961 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13403,6 +13403,8 @@ self: super: with self; {
- 
-   rfc7464 = callPackage ../development/python-modules/rfc7464 { };
- 
-+  rfc8785 = callPackage ../development/python-modules/rfc8785 { };
-+
-   rfcat = callPackage ../development/python-modules/rfcat { };
- 
-   rflink = callPackage ../development/python-modules/rflink { };
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

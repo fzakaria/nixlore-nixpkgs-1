@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
-Date: Mon, 24 Jun 2024 07:31:20 +0000
-Message-ID: <321521.rc1650489074@nixpkgs.nixlore.dev>
-In-Reply-To: <321521.patch.afd9d6012029@nixpkgs.nixlore.dev>
-References: <321521@nixpkgs.nixlore.dev> <321521.patch.afd9d6012029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gunicorn: 21.2.0 -> 22.0.0
+Date: Mon, 24 Jun 2024 07:32:02 +0000
+Message-ID: <321120.merged.1719214322@nixpkgs.nixlore.dev>
+In-Reply-To: <321120@nixpkgs.nixlore.dev>
+References: <321120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650489074
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321120
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmctl/package.nix b/pkgs/by-name/vm/vmctl/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  bash,
-> +  shellcheck,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "vmctl";
-> +  version = "1";
-
-Is there an actual release for this anywhere? I only see tag `v0.99`
+Merged into staging as 6788fa2efb195b64e9f51537a24102fd450b2944.

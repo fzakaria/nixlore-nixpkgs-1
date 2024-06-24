@@ -1,17 +1,15 @@
-From: "nickgerace" <nickgerace@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reindeer: 2024.06.10.00 -> 2024.06.17.00
-Date: Mon, 24 Jun 2024 16:10:41 +0000
-Message-ID: <322020.r2136227479@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 16:14:31 +0000
+Message-ID: <322020.merged.1719245671@nixpkgs.nixlore.dev>
 In-Reply-To: <322020@nixpkgs.nixlore.dev>
 References: <322020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322020#pullrequestreview-2136227479
-X-GitHub-Login: nickgerace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322020
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nickgerace <nickgerace@users.noreply.github.com>
+Merged into master as 0645ee4c273ddb5640cc0561c3be2e3cc74ba2f3.

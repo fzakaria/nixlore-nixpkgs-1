@@ -1,19 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rtorrent: add systemd hardening configuration
-Date: Mon, 24 Jun 2024 22:09:04 +0000
-Message-ID: <321987.r2136871117@nixpkgs.nixlore.dev>
-In-Reply-To: <321987@nixpkgs.nixlore.dev>
-References: <321987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm-community: adds glibcLocales to pycharm-community
+Date: Mon, 24 Jun 2024 22:09:52 +0000
+Message-ID: <322026.r2136871905@nixpkgs.nixlore.dev>
+In-Reply-To: <322026@nixpkgs.nixlore.dev>
+References: <322026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987#pullrequestreview-2136871117
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322026#pullrequestreview-2136871905
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine to me!
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

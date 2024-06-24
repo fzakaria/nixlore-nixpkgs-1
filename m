@@ -1,81 +1,27 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.argon2: fix build
-Date: Mon, 24 Jun 2024 21:33:09 +0000
-Message-ID: <322272.patch.5f1eda14639d@nixpkgs.nixlore.dev>
-In-Reply-To: <322272@nixpkgs.nixlore.dev>
-References: <322272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.argon2: fix build
+Date: Mon, 24 Jun 2024 21:35:02 +0000
+Message-ID: <322272.rc1651669199@nixpkgs.nixlore.dev>
+In-Reply-To: <322272.patch.5f1eda14639d@nixpkgs.nixlore.dev>
+References: <322272@nixpkgs.nixlore.dev> <322272.patch.5f1eda14639d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322272/commits/5f1eda14639d88c78c2eb9ff304d2ed463fd0bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322272#discussion_r1651669199
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
- .../configuration-hackage2nix/transitive-broken.yaml        | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix       | 3 ---
- 4 files changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3140,4 +3140,10 @@ self: super: {
+>      hash = "sha256-tFOWpjGmZANC7H82QapZ36raaNWuZ6F3BgjxnfTXpMs=";
+>    }) super.proto3-wire;
+>  
+> +  argon2 = appendPatch (fetchpatch {
+> +    # https://github.com/haskell-hvr/argon2/pull/20
+> +    url = "https://github.com/haskell-hvr/argon2/commit/f7cc92f18e233e6b1dabf1798dd099e17b6a81a1.patch";
+> +    hash = "sha256-JxraFWzErJT4EhELa3PWBGHaLT9OLgEPNSnxwpdpHd0=";
+> +  }) (doJailbreak super.argon2); # Unmaintained
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 743accb77f31..603bba311adf 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3140,4 +3140,10 @@ self: super: {
-     hash = "sha256-tFOWpjGmZANC7H82QapZ36raaNWuZ6F3BgjxnfTXpMs=";
-   }) super.proto3-wire;
- 
-+  argon2 = appendPatch (fetchpatch {
-+    # https://github.com/haskell-hvr/argon2/pull/20
-+    url = "https://github.com/haskell-hvr/argon2/commit/f7cc92f18e233e6b1dabf1798dd099e17b6a81a1.patch";
-+    hash = "sha256-JxraFWzErJT4EhELa3PWBGHaLT9OLgEPNSnxwpdpHd0=";
-+  }) (doJailbreak super.argon2); # Unmaintained
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 096c5151739d..fa1f7c70aff5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -224,7 +224,6 @@ broken-packages:
-   - archnews # failure in job https://hydra.nixos.org/build/233192480 at 2023-09-02
-   - arena # failure in job https://hydra.nixos.org/build/233252500 at 2023-09-02
-   - argo # failure in job https://hydra.nixos.org/build/233216252 at 2023-09-02
--  - argon2 # failure in job https://hydra.nixos.org/build/233207704 at 2023-09-02
-   - argparser # failure in job https://hydra.nixos.org/build/233222416 at 2023-09-02
-   - arguedit # failure in job https://hydra.nixos.org/build/233211367 at 2023-09-02
-   - arion # failure in job https://hydra.nixos.org/build/233254120 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 8b3a4a46f548..578da2a5b2b3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -2466,7 +2466,6 @@ dont-distribute-packages:
-  - kevin
-  - key-vault
-  - keyring
-- - keysafe
-  - keystore
-  - keyvaluehash
-  - keyword-args
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 5aef784d8ab5..fff6431ea04d 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -39746,8 +39746,6 @@ self: {
-        ];
-        description = "Memory-hard password hash and proof-of-work function";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "argparser" = callPackage
-@@ -183520,7 +183518,6 @@ self: {
-        ];
-        description = "back up a secret key securely to the cloud";
-        license = lib.licenses.agpl3Only;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "keysafe";
-      }) {};
- 
+There's a PR up that bumps the bounds, but it conflicts with revisions.
+Last commit on master is 5 years old, so we're stuck with 4+ revisions not under source control

@@ -1,25 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monado: unstable-2024-01-02 -> 24.0.0
-Date: Mon, 24 Jun 2024 12:03:49 +0000
-Message-ID: <318203.rc1650915997@nixpkgs.nixlore.dev>
-In-Reply-To: <318203.rc1650154875@nixpkgs.nixlore.dev>
-References: <318203@nixpkgs.nixlore.dev> <318203.rc1650154875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages{,_5}.clr: patch ICD vendor path
+Date: Mon, 24 Jun 2024 12:53:14 +0000
+Message-ID: <318374.r2135724277@nixpkgs.nixlore.dev>
+In-Reply-To: <318374@nixpkgs.nixlore.dev>
+References: <318374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203#discussion_r1650915997
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318374#pullrequestreview-2135724277
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5840,7 +5840,7 @@ with pkgs;
->  
->    monetdb = callPackage ../servers/sql/monetdb { };
->  
-> -  monado = callPackage ../applications/graphics/monado {
-> +  monado = callPackage ../by-name/mo/monado/package.nix {
->      inherit (gst_all_1) gstreamer gst-plugins-base;
->    };
+Approved.
 
-You can use `gst_all_1` as the argument name.
+Looks good to me, sorry for the long wait
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

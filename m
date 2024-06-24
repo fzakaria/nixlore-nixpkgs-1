@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1173 -> 3.0.1174
-Date: Mon, 24 Jun 2024 20:43:57 +0000
-Message-ID: <322113.merged.1719261837@nixpkgs.nixlore.dev>
-In-Reply-To: <322113@nixpkgs.nixlore.dev>
-References: <322113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.22 -> 0.2.23
+Date: Mon, 24 Jun 2024 20:44:16 +0000
+Message-ID: <322112.r2136711981@nixpkgs.nixlore.dev>
+In-Reply-To: <322112@nixpkgs.nixlore.dev>
+References: <322112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322112#pullrequestreview-2136711981
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 930467fcf7fd975d39488d7f1a1544e7082ea471.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

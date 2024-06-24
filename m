@@ -1,36 +1,49 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Zaffarano?= <sebas@zaffarano.com.ar>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_bluez:_5.75_=E2=86=92_5.76?=
-Date: Mon, 24 Jun 2024 08:09:01 +0000
-Message-ID: <322127.patch.2d53d43c1cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bluez: fix hid devices
+Date: Mon, 24 Jun 2024 08:09:02 +0000
+Message-ID: <322127.patch.d0eebe82f63b@nixpkgs.nixlore.dev>
 In-Reply-To: <322127@nixpkgs.nixlore.dev>
 References: <322127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322127/commits/2d53d43c1cf3da318c15caa14290f6cb04352063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322127/commits/d0eebe82f63b05fd6fb4061d0d51720cd427936d
 X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/bluez/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bl/bluez/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-index 454d677d907f..09e36c8dd027 100644
+index 09e36c8dd027..1a459bba189b 100644
 --- a/pkgs/by-name/bl/bluez/package.nix
 +++ b/pkgs/by-name/bl/bluez/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bluez";
--  version = "5.75";
-+  version = "5.76";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/bluez-${finalAttrs.version}.tar.xz";
--    hash = "sha256-mIyzxFUfbjpmdwilePXKn5P8iWUI+Y8IcJvk+KsDPC8=";
-+    hash = "sha256-VeLGRZCa2C2DPELOhewgQ04O8AcJQbHqtz+s3SQLvWM=";
+@@ -5,6 +5,7 @@
+ , docutils
+ , ell
+ , enableExperimental ? false
++, fetchpatch
+ , fetchurl
+ , glib
+ , json_c
+@@ -25,10 +26,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-VeLGRZCa2C2DPELOhewgQ04O8AcJQbHqtz+s3SQLvWM=";
    };
  
-   patches =
+-  patches =
++  patches = [
++    # hog-lib: Fix passing wrong parameters to bt_uhid_get_report_reply
++    (fetchpatch {
++      url = "https://github.com/bluez/bluez/commit/5ebaeab4164f80539904b9a520d9b7a8307e06e2.patch";
++      hash = "sha256-f1A8DmRPfm+zid4XMj1zsfcLZ0WTEax3YPbydKZF9RE=";
++    })
++  ]
+     # Disable one failing test with musl libc, also seen by alpine
+     # https://github.com/bluez/bluez/issues/726
+-    lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
++    ++ lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
+       (fetchurl {
+         url = "https://git.alpinelinux.org/aports/plain/main/bluez/disable_aics_unit_testcases.patch?id=8e96f7faf01a45f0ad8449c1cd825db63a8dfd48";
+         hash = "sha256-1PJkipqBO3qxxOqRFQKfpWlne1kzTCgtnTFYI1cFQt4=";

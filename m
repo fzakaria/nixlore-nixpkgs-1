@@ -1,26 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Update note under `buildDotnetModule` to reflect actual behaviour
-Date: Mon, 24 Jun 2024 18:48:05 +0000
-Message-ID: <322184.rc1651476434@nixpkgs.nixlore.dev>
-In-Reply-To: <322184.patch.5c3f56c32a4c@nixpkgs.nixlore.dev>
-References: <322184@nixpkgs.nixlore.dev> <322184.patch.5c3f56c32a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/clevis: add support for parent encrypted zfs datasets
+Date: Mon, 24 Jun 2024 18:48:27 +0000
+Message-ID: <322230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322184#discussion_r1651476434
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322230
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -143,7 +143,7 @@ in buildDotnetModule rec {
->  
->    projectFile = "src/project.sln";
->    # File generated with `nix-build -A package.passthru.fetch-deps`.
-> -  # To run fetch-deps when this file does not yet exist, set nugetDeps to null
-> +  # To run fetch-deps when this file does not yet exist, set nugetDeps to `""` (the empty string)
+Bot-based backport to `release-24.05`, triggered by a label in #319359.
 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```suggestion
-  # To run fetch-deps when this file does not yet exist, set nugetDeps to "" (the empty string)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322230
+base-commit: fc07dc3bdf2956ddd64f24612ea7fc894933eb2e

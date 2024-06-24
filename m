@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
-Date: Sat, 22 Jun 2024 19:58:08 +0000
-Message-ID: <306447.c2184170511@nixpkgs.nixlore.dev>
-In-Reply-To: <306447@nixpkgs.nixlore.dev>
-References: <306447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Merge_request:_vmagent_=E2=86=92_victoriametrics?=
+Date: Mon, 24 Jun 2024 02:55:17 +0000
+Message-ID: <306253.closed.1719197717@nixpkgs.nixlore.dev>
+In-Reply-To: <306253@nixpkgs.nixlore.dev>
+References: <306253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447#issuecomment-2184170511
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306253
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @pyrox0 could you resolve the raised concerns?
+Closed.

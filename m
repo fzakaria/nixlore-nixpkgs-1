@@ -1,10 +1,12 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanovna-saver: Add qt6.qtwayland on Linux
-Date: Mon, 24 Jun 2024 00:32:12 +0000
-Message-ID: <322067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanovna-saver: Add qt6.qtwayland on Linux
+Date: Mon, 24 Jun 2024 00:32:13 +0000
+Message-ID: <322067.patch.796f86d23dfe@nixpkgs.nixlore.dev>
+In-Reply-To: <322067@nixpkgs.nixlore.dev>
+References: <322067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322067/commits/796f86d23dfe22aa6270e4534095d31eca6a1fa3
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Add qtwayland to buildInputs on Linux as described in the manual[1].
 
-Qt using Wayland backend allows fractional scaling desktops to render the text and images crisply.
+Qt using Wayland backend allows fractional scaling desktops to render
+the text and images crisply.
 
 [1]: https://nixos.org/manual/nixpkgs/unstable/#qt-default-nix
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/electronics/nanovna-saver/default.nix            | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322067
-base-commit: 6fb77c9dcc61f224955a8628f3315f29371966ca
+diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+index dd58794ed182..9df1859495e8 100644
+--- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
++++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   python3,
+   fetchFromGitHub,
+   qt6,
+@@ -15,11 +16,13 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "sha256-lL6n3hcsIbLmrRKPi/ckWW2XUAtmBqvMSplkWOF4VKQ=";
+   };
+ 
+-   nativeBuildInputs = [
++  nativeBuildInputs = [
+     qt6.wrapQtAppsHook
+     qt6.qtbase
+   ];
+ 
++  buildInputs = lib.optional stdenv.isLinux qt6.qtwayland;
++
+   propagatedBuildInputs = with python3.pkgs; [
+     cython
+     scipy

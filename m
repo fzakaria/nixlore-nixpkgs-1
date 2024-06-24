@@ -1,22 +1,29 @@
-From: "wale" <wale@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.acpilight.enable only allows root to modify backlight brightness
-Date: Sat, 22 Jun 2024 12:05:39 +0000
-Message-ID: <292638.c2184008086@nixpkgs.nixlore.dev>
-In-Reply-To: <292638@nixpkgs.nixlore.dev>
-References: <292638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flask-simpleldap: init at 2.0.0
+Date: Mon, 24 Jun 2024 18:56:11 +0000
+Message-ID: <293002.rc1651485787@nixpkgs.nixlore.dev>
+In-Reply-To: <293002.patch.34d4a3a83efa@nixpkgs.nixlore.dev>
+References: <293002@nixpkgs.nixlore.dev> <293002.patch.34d4a3a83efa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292638#issuecomment-2184008086
-X-GitHub-Login: wale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293002#discussion_r1651485787
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A temporary workaround is manually adding `udev` rules for the given backlight:
-```nix
-# configuration.nix
-services.udev.extraRules = ''
-  ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="kbd_backlight", GROUP="video", MODE="0664"
-'';
+> diff --git a/pkgs/development/python-modules/flask-simpleldap/default.nix b/pkgs/development/python-modules/flask-simpleldap/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "alexferl";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-tFZ7eUHuhcmfN6QbC6J6wQ8cXBg2lSZSLzl3W68FjFw=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+
+```suggestion
+  dependencies = [
 ```
-Then switch the configuration again, and log-out/reboot.

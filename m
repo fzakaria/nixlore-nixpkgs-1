@@ -1,16 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.66.118 -> 1.67.116
-Date: Mon, 24 Jun 2024 19:52:19 +0000
-Message-ID: <320420.c2187294396@nixpkgs.nixlore.dev>
-In-Reply-To: <320420@nixpkgs.nixlore.dev>
-References: <320420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
+Date: Mon, 24 Jun 2024 19:55:01 +0000
+Message-ID: <320146.r2136636429@nixpkgs.nixlore.dev>
+In-Reply-To: <320146@nixpkgs.nixlore.dev>
+References: <320146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320420#issuecomment-2187294396
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#pullrequestreview-2136636429
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322247
+Approved.
+
+I have some doubts about using `xorg.`,  since the Xorg libraries can be called directly.
+
+Besides, LGTM
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Update note under `buildDotnetModule` to reflect actual behaviour
-Date: Mon, 24 Jun 2024 18:48:47 +0000
-Message-ID: <322184.c2187194940@nixpkgs.nixlore.dev>
-In-Reply-To: <322184@nixpkgs.nixlore.dev>
-References: <322184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azurite: init at 3.31.0
+Date: Mon, 24 Jun 2024 18:51:27 +0000
+Message-ID: <322187.c2187200474@nixpkgs.nixlore.dev>
+In-Reply-To: <322187@nixpkgs.nixlore.dev>
+References: <322187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322184#issuecomment-2187194940
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322187#issuecomment-2187200474
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know and I invite the maintainer to investigate it. Since it's just a placeholder for when you're initially setting up a package, I don't think it matters exactly what value is used.
+Seems like ofborg had a bad time building it on darwin. Would you like to mark it as broken for the time being, and continue with merge, or would you rather have a go at fixing it?

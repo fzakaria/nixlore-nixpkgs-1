@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] android-ndks: add 25, 26 ndks, update default ndk and sdk
-Date: Sun, 23 Jun 2024 17:39:28 +0000
-Message-ID: <319139.merged.1719164368@nixpkgs.nixlore.dev>
-In-Reply-To: <319139@nixpkgs.nixlore.dev>
-References: <319139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-cli: 2.0.6 -> 2.2.4
+Date: Mon, 24 Jun 2024 00:39:15 +0000
+Message-ID: <319148.c2185390307@nixpkgs.nixlore.dev>
+In-Reply-To: <319148@nixpkgs.nixlore.dev>
+References: <319148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319139
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319148#issuecomment-2185390307
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cfac74be5087401f1383c8d3018a08b7cd088cb.
+Result of `nixpkgs-review pr 319148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- immich-cli

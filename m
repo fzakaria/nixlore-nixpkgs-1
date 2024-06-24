@@ -1,26 +1,29 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.flask-simpleldap: init at 2.0.0
-Date: Mon, 24 Jun 2024 19:10:42 +0000
-Message-ID: <293002.r2136542988@nixpkgs.nixlore.dev>
-In-Reply-To: <293002@nixpkgs.nixlore.dev>
-References: <293002@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 20:17:20 +0000
+Message-ID: <293002.rc1651564810@nixpkgs.nixlore.dev>
+In-Reply-To: <293002.rc1651500304@nixpkgs.nixlore.dev>
+References: <293002@nixpkgs.nixlore.dev> <293002.rc1651500304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293002#pullrequestreview-2136542988
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293002#discussion_r1651564810
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/flask-simpleldap/default.nix b/pkgs/development/python-modules/flask-simpleldap/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, flask
+> +, python-ldap
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "flask-simpleldap";
+> +  version = "1.4.0";
+> +  format = "setuptools";
 
-##### Reviewed points
+v2 came out after I created the PR 🙈
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] source is fetched using the appropriate function
+I've fixed the code review comments (:

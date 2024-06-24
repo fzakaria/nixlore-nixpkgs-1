@@ -1,17 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add rocks-config.nvim plugin
-Date: Mon, 24 Jun 2024 15:48:54 +0000
-Message-ID: <322161.r2136181868@nixpkgs.nixlore.dev>
-In-Reply-To: <322161@nixpkgs.nixlore.dev>
-References: <322161@nixpkgs.nixlore.dev>
+Subject: Re: ladybird: add GPU support
+Date: Mon, 24 Jun 2024 15:51:18 +0000
+Message-ID: <322203.c2186892763@nixpkgs.nixlore.dev>
+In-Reply-To: <322203@nixpkgs.nixlore.dev>
+References: <322203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322161#pullrequestreview-2136181868
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322203#issuecomment-2186892763
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+I assume Sika needs to be included? Just a guess

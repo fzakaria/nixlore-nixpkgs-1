@@ -1,15 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rubyfmt
-Date: Mon, 24 Jun 2024 19:10:00 +0000
-Message-ID: <320722.c2187230357@nixpkgs.nixlore.dev>
-In-Reply-To: <320722@nixpkgs.nixlore.dev>
-References: <320722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages.integration_paperless: init
+Date: Mon, 24 Jun 2024 22:01:01 +0000
+Message-ID: <320875.r2136860733@nixpkgs.nixlore.dev>
+In-Reply-To: <320875@nixpkgs.nixlore.dev>
+References: <320875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320722#issuecomment-2187230357
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320875#pullrequestreview-2136860733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @GaetanLepage, could you give https://github.com/NixOS/nixpkgs/pull/322233 a try? I've made the package work for me by allowing build warnings (`unused variable` was what was causing errors).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

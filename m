@@ -1,49 +1,150 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] duckstation: 0.1.6658 -> 0.1.6759
-Date: Mon, 24 Jun 2024 03:34:13 +0000
-Message-ID: <322093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] duckstation: detach sources acquisition to sources.nix
+Date: Mon, 24 Jun 2024 03:34:14 +0000
+Message-ID: <322093.patch.19b42ca7b3f7@nixpkgs.nixlore.dev>
+In-Reply-To: <322093@nixpkgs.nixlore.dev>
+References: <322093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322093/commits/19b42ca7b3f799408ea78fccd7d5ca893a31d878
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The build scripts used by upstream require Git commands. Because of this, a
+`deepClone` is required by fetchFromGitHub.
 
-Triggered by https://github.com/NixOS/nixpkgs/pull/322058 and  https://github.com/NixOS/nixpkgs/pull/318574
+However, keeping `.git` directory around is detrimental to determinism.
 
-## Things done
+Because of this, we need to run the Git commands "manually", save their outputs
+and finally remove `.git`.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+In order to not pollute the `package.nix`, this peculiar source acquisition is
+detached to its own file and `callPackage`d.
 
+Before this Jesuitic hack, the aforementioned data were obtained and filled by
+human hands...
 ---
+ pkgs/by-name/du/duckstation/package.nix | 31 ++++++++-----------
+ pkgs/by-name/du/duckstation/sources.nix | 40 +++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/by-name/du/duckstation/sources.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322093
-base-commit: ed4091d363bdda69fa3b71159e1c80d01cf74017
+diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
+index 37d2d01534b1..f6347e427b36 100644
+--- a/pkgs/by-name/du/duckstation/package.nix
++++ b/pkgs/by-name/du/duckstation/package.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, fetchFromGitHub
+ , SDL2
+ , callPackage
+ , cmake
+@@ -14,12 +13,12 @@
+ , ninja
+ , pkg-config
+ , qt6
+-, substituteAll
+ , vulkan-loader
+ , wayland
+ }:
+ 
+ let
++  sources = callPackage ./sources.nix { };
+   shaderc-patched = callPackage ./shaderc-patched.nix { };
+   inherit (qt6)
+     qtbase
+@@ -30,27 +29,13 @@ let
+   ;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "duckstation";
+-  version = "0.1-6658";
+-
+-  src = fetchFromGitHub {
+-    owner = "stenzek";
+-    repo = "duckstation";
+-    rev = "4e0c417add264226b3db065c1466791f0591a1b5";
+-    hash = "sha256-fN0bcjqjMmK3qVLlrYmR2VgjK0BjdK4nUj8vNYdFC3I=";
+-  };
++  inherit (sources.duckstation) pname version src;
+ 
+   patches = [
+     # Tests are not built by default
+     ./001-fix-test-inclusion.diff
+-    # Patching yet another script that fills data based on git commands...
+-    (substituteAll {
+-      src = ./002-hardcode-vars.diff;
+-      gitHash = finalAttrs.src.rev;
+-      gitBranch = "master";
+-      gitTag = "${finalAttrs.version}-g4e0c417a";
+-      gitDate = "2024-04-16T12:49:54+10:00";
+-    })
++    # Patching yet another script that fills data based on git commands . . .
++    ./002-hardcode-vars.diff
+   ];
+ 
+   nativeBuildInputs = [
+@@ -82,6 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TESTS" true)
+   ];
+ 
++  postPatch = ''
++    gitHash=$(cat .nixpkgs-auxfiles/git_hash) \
++    gitBranch=$(cat .nixpkgs-auxfiles/git_branch) \
++    gitTag=$(cat .nixpkgs-auxfiles/git_tag) \
++    gitDate=$(cat .nixpkgs-auxfiles/git_date) \
++      substituteAllInPlace src/scmversion/gen_scmversion.sh
++  '';
++
+   doInstallCheck = true;
+ 
+   installCheckPhase = ''
+diff --git a/pkgs/by-name/du/duckstation/sources.nix b/pkgs/by-name/du/duckstation/sources.nix
+new file mode 100644
+index 000000000000..d72364c4e97c
+--- /dev/null
++++ b/pkgs/by-name/du/duckstation/sources.nix
+@@ -0,0 +1,40 @@
++{
++  fetchFromGitHub,
++}:
++
++{
++  duckstation = let
++    self = {
++      pname = "duckstation";
++      version = "0.1-6658";
++      src = fetchFromGitHub {
++        owner = "stenzek";
++        repo = "duckstation";
++        rev = "refs/tags/v${self.version}";
++        #
++        # Some files are filled by using Git commands; it requires deepClone.
++        # More info at `checkout_ref` function in nix-prefetch-git.
++        # However, `.git` is a bit nondeterministic (and Git itself makes no
++        # guarrantees whatsoever).
++        # Then, in order to enhance reproducibility, what we will do here is:
++        #
++        # - Execute the desired Git commands;
++        # - Save the obtained info into files;
++        # - Remove `.git` afterwards.
++        #
++        deepClone = true;
++        postFetch = ''
++          cd $out
++          mkdir -p .nixpkgs-auxfiles/
++          git rev-parse HEAD > .nixpkgs-auxfiles/git_hash
++          git rev-parse --abbrev-ref HEAD | tr -d '\r\n' > .nixpkgs-auxfiles/git_branch
++          git describe --dirty | tr -d '\r\n' > .nixpkgs-auxfiles/git_tag
++          git log -1 --date=iso8601-strict --format=%cd > .nixpkgs-auxfiles/git_date
++          find $out -name .git -print0 | xargs -0 rm -fr
++        '';
++        hash = "sha256-ZP9WYaz9e6x3x4UpuW2ep5sc+nUT2O+b0048bmkW0ac=";
++      };
++    };
++  in
++    self;
++}

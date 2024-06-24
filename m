@@ -1,35 +1,49 @@
-From: "bnlrnz" <bnlrnz@users.noreply.github.com>
+From: "Ben Lorenz" <bnlrnz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlr-layout-ui: 1.6.11 -> 1.6.14
-Date: Mon, 24 Jun 2024 20:30:17 +0000
-Message-ID: <322261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlr-layout-ui: 1.6.11 -> 1.6.14
+Date: Mon, 24 Jun 2024 20:30:18 +0000
+Message-ID: <322261.patch.6a1ada4d048f@nixpkgs.nixlore.dev>
+In-Reply-To: <322261@nixpkgs.nixlore.dev>
+References: <322261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322261/commits/6a1ada4d048fd67e17b2399591e50905d2fc74e9
 X-GitHub-Login: bnlrnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- 1.6.11 -> 1.6.14
-- removed patch since hyprland package got fixed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wl/wlr-layout-ui/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322261
-base-commit: 79378c3bd65bc033e4cd97ead5d3ba49a9ec972b
+diff --git a/pkgs/by-name/wl/wlr-layout-ui/package.nix b/pkgs/by-name/wl/wlr-layout-ui/package.nix
+index 3f7f3cae3003..2cf571540f68 100644
+--- a/pkgs/by-name/wl/wlr-layout-ui/package.nix
++++ b/pkgs/by-name/wl/wlr-layout-ui/package.nix
+@@ -5,24 +5,16 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "wlr-layout-ui";
+-  version = "1.6.11";
++  version = "1.6.14";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fdev31";
+     repo = "wlr-layout-ui";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-aM8KV3jzim14lBVvn/AqUsfoRWrnKtRJeFSX1Thrq3M=";
++    hash = "sha256-Qgg4fdxOVkADDOxmQgQFSF/wgrEQihoRNC9oXeQvaoI=";
+   };
+ 
+-  postPatch = ''
+-    # The hyprland default.nix patches the version.h of hyprland so that the
+-    # version info moves to the commit key.
+-    substituteInPlace src/wlr_layout_ui/screens.py \
+-      --replace 'json.loads(subprocess.getoutput("hyprctl -j version"))["tag"]'\
+-                'json.loads(subprocess.getoutput("hyprctl -j version"))["commit"]'
+-  '';
+-
+   nativeBuildInputs = [
+     python3.pkgs.poetry-core
+   ];

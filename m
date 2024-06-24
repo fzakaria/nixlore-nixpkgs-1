@@ -1,15 +1,19 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pythonPackages.cffi on x86_64-darwin
-Date: Mon, 24 Jun 2024 16:24:44 +0000
-Message-ID: <322191.c2186959039@nixpkgs.nixlore.dev>
-In-Reply-To: <322191@nixpkgs.nixlore.dev>
-References: <322191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvirt: 10.0.0 -> 10.4.0, nixos/libvirtd: add ssh proxy option
+Date: Mon, 24 Jun 2024 16:29:49 +0000
+Message-ID: <322211.r2136276040@nixpkgs.nixlore.dev>
+In-Reply-To: <322211@nixpkgs.nixlore.dev>
+References: <322211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322191#issuecomment-2186959039
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322211#pullrequestreview-2136276040
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to ping the maintainers. I don't seem to be able to ping a team, so I hope it's OK I ping @mweinelt, you updated it last.
+Approved.
+
+Tests are green. Changes LGTM.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

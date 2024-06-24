@@ -1,19 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blaze: darwin support
-Date: Mon, 24 Jun 2024 20:02:44 +0000
-Message-ID: <322251.c2187309805@nixpkgs.nixlore.dev>
-In-Reply-To: <322251@nixpkgs.nixlore.dev>
-References: <322251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vals: 0.37.2 -> 0.37.3
+Date: Mon, 24 Jun 2024 20:03:24 +0000
+Message-ID: <322200.r2136649240@nixpkgs.nixlore.dev>
+In-Reply-To: <322200@nixpkgs.nixlore.dev>
+References: <322200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322251#issuecomment-2187309805
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322200#pullrequestreview-2136649240
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322251` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- blaze
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Mon, 24 Jun 2024 19:13:21 +0000
-Message-ID: <316975.rc1651506247@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 21:22:20 +0000
+Message-ID: <316975.rc1651645354@nixpkgs.nixlore.dev>
 In-Reply-To: <316975.rc1651318734@nixpkgs.nixlore.dev>
 References: <316975@nixpkgs.nixlore.dev> <316975.rc1651318734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1651506247
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1651645354
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      services.wivrn = {
 > +        description = "WiVRn XR runtime service module";
 
-Nixpkgs packages try to minimally deviate from upstream. *NixOS* (i.e. Nixpkgs modules) doesn't, and systemd hardening options are actually explicitly called out as one of the things that are frequently adjusted: https://discourse.nixos.org/t/re-tensions-between-upstream-developers-and-package-maintainers/19556/6?u=pandapip1
-
-> Not to drag this too far off the original topic, but to provide a concrete example of when our software diverges from upstream please see any of our systemd services that include a ton of hardening that upstream does not. Many hardening options can significantly impact behavior of software and usually our testing includes one person saying “these hardening options worked for me :man_shrugging:”.
+How secure do we want the service to be? I did a bit of reading and got the security from like a 9.8 down to a 5 in systemd-analyze security, all while still being functional. I could get it even lower but is it that important?

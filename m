@@ -1,19 +1,17 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] concord: init at 2.2.1
-Date: Mon, 24 Jun 2024 01:44:14 +0000
-Message-ID: <321523.c2185434803@nixpkgs.nixlore.dev>
-In-Reply-To: <321523@nixpkgs.nixlore.dev>
-References: <321523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: clean up wrapper, add options and format
+Date: Mon, 24 Jun 2024 02:41:58 +0000
+Message-ID: <321076.r2134525961@nixpkgs.nixlore.dev>
+In-Reply-To: <321076@nixpkgs.nixlore.dev>
+References: <321076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321523#issuecomment-2185434803
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321076#pullrequestreview-2134525961
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- concord
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codespell: 2.2.6 -> 2.3.0
-Date: Mon, 24 Jun 2024 09:12:05 +0000
-Message-ID: <321955.merged.1719220325@nixpkgs.nixlore.dev>
-In-Reply-To: <321955@nixpkgs.nixlore.dev>
-References: <321955@nixpkgs.nixlore.dev>
+Subject: Re: Settings/layout is re-ordered when building which causes the frontend to behave different than expected.
+Date: Mon, 24 Jun 2024 09:15:47 +0000
+Message-ID: <321803.c2186010036@nixpkgs.nixlore.dev>
+In-Reply-To: <321803@nixpkgs.nixlore.dev>
+References: <321803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321803#issuecomment-2186010036
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 851f8cf1e735b9ee8bc2d8bd1dc56f9f0a6f348d.
+No problem, feel free to reach out if you need a hand!

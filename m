@@ -1,170 +1,35 @@
-From: "Martijn Bastiaan" <martijn@qbaylogic.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghdl-gcc: init at 4.1.0
-Date: Mon, 24 Jun 2024 20:23:17 +0000
-Message-ID: <322259.patch.8dbbabec08ce@nixpkgs.nixlore.dev>
-In-Reply-To: <322259@nixpkgs.nixlore.dev>
-References: <322259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asyncstdlib: 3.12.3 -> 3.12.4
+Date: Mon, 24 Jun 2024 20:27:40 +0000
+Message-ID: <322253.c2187347113@nixpkgs.nixlore.dev>
+In-Reply-To: <322253@nixpkgs.nixlore.dev>
+References: <322253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322259/commits/8dbbabec08cebae5be3ea6ab6c5b6725a00f270c
-X-GitHub-Login: martijnbastiaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322253#issuecomment-2187347113
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not truly a new package, but rather a new backend next to the existing
-`mcode` and `llvm` ones. Adding the GCC backend too, as it is the only
-one that supports code coverage report generation. For more info see:
-https://devsaurus.github.io/ghdl_gcov/ghdl_gcov.html.
+Result of `nixpkgs-review pr 322253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Co-authored-by: Rowan Goemans <goemansrowan@gmail.com>
----
- pkgs/by-name/gh/ghdl/package.nix     | 60 ++++++++++++++++++++++++++--
- pkgs/by-name/gh/ghdl/test-simple.nix |  6 +--
- pkgs/top-level/all-packages.nix      |  2 +
- 3 files changed, 62 insertions(+), 6 deletions(-)
+  17 packages built:
 
-diff --git a/pkgs/by-name/gh/ghdl/package.nix b/pkgs/by-name/gh/ghdl/package.nix
-index 3a28aa03c110..5125f463e6d9 100644
---- a/pkgs/by-name/gh/ghdl/package.nix
-+++ b/pkgs/by-name/gh/ghdl/package.nix
-@@ -5,10 +5,18 @@
- , zlib
- , llvm
- , lib
-+, gcc-unwrapped
-+, texinfo
-+, gmp
-+, mpfr
-+, libmpc
-+, gnutar
-+, glibc
-+, makeWrapper
- , backend ? "mcode"
- }:
- 
--assert backend == "mcode" || backend == "llvm";
-+assert backend == "mcode" || backend == "llvm" || backend == "gcc";
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghdl-${backend}";
-@@ -25,20 +33,29 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     gnat
-+  ] ++ lib.optionals (backend == "gcc") [
-+    texinfo
-+    makeWrapper
-   ];
-   buildInputs = [
-     zlib
-   ] ++ lib.optionals (backend == "llvm") [
-     llvm
-+  ] ++ lib.optionals (backend == "gcc") [
-+    gmp
-+    mpfr
-+    libmpc
-   ];
-   propagatedBuildInputs = [
--  ] ++ lib.optionals (backend == "llvm") [
-+  ] ++ lib.optionals (backend == "llvm" || backend == "gcc") [
-     zlib
-   ];
- 
-   preConfigure = ''
-     # If llvm 7.0 works, 7.x releases should work too.
-     sed -i 's/check_version  7.0/check_version  7/g' configure
-+  '' + lib.optionalString (backend == "gcc") ''
-+    ${gnutar}/bin/tar -xf ${gcc-unwrapped.src}
-   '';
- 
-   configureFlags = [
-@@ -47,14 +64,51 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-synth"
-   ] ++ lib.optionals (backend == "llvm") [
-     "--with-llvm-config=${llvm.dev}/bin/llvm-config"
-+  ] ++ lib.optionals (backend == "gcc") [
-+    "--with-gcc=gcc-${gcc-unwrapped.version}"
-+  ];
-+
-+  buildPhase = lib.optionalString (backend == "gcc") ''
-+    make copy-sources
-+    mkdir gcc-objs
-+    cd gcc-objs
-+    ../gcc-${gcc-unwrapped.version}/configure \
-+      --with-native-system-header-dir=/include \
-+      --with-build-sysroot=${lib.getDev glibc} \
-+      --prefix=$out \
-+      --enable-languages=c,vhdl \
-+      --disable-bootstrap \
-+      --disable-lto \
-+      --disable-multilib \
-+      --disable-libssp \
-+      --disable-libgomp \
-+      --disable-libquadmath
-+    make -j $NIX_BUILD_CORES
-+    make install
-+    cd ../
-+    make -j $NIX_BUILD_CORES ghdllib
-+  '';
-+
-+  postFixup = lib.optionalString (backend == "gcc") ''
-+    wrapProgram $out/bin/ghdl \
-+      --set LIBRARY_PATH ${lib.makeLibraryPath [
-+        glibc
-+      ]}
-+  '';
-+
-+  hardeningDisable = [
-+  ] ++ lib.optionals (backend == "gcc") [
-+    # GCC compilation fails with format errors
-+    "format"
-   ];
- 
-   enableParallelBuilding = true;
- 
-   passthru = {
--    # run with either of
-+    # run with:
-     # nix-build -A ghdl-mcode.passthru.tests
-     # nix-build -A ghdl-llvm.passthru.tests
-+    # nix-build -A ghdl-gcc.passthru.tests
-     tests = {
-       simple = callPackage ./test-simple.nix { inherit backend; };
-     };
-diff --git a/pkgs/by-name/gh/ghdl/test-simple.nix b/pkgs/by-name/gh/ghdl/test-simple.nix
-index 8d3c3d3095f2..ae265cfba82c 100644
---- a/pkgs/by-name/gh/ghdl/test-simple.nix
-+++ b/pkgs/by-name/gh/ghdl/test-simple.nix
-@@ -1,7 +1,7 @@
--{ stdenv, ghdl-llvm, ghdl-mcode, backend }:
-+{ stdenv, lib, ghdl-llvm, ghdl-mcode, ghdl-gcc, backend }:
- 
- let
--  ghdl = if backend == "llvm" then ghdl-llvm else ghdl-mcode;
-+  ghdl = if backend == "llvm" then ghdl-llvm else if backend == "gcc" then ghdl-gcc else ghdl-mcode;
- in
- stdenv.mkDerivation {
-   name = "ghdl-test-simple";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-     mkdir -p ghdlwork
-     ghdl -a --workdir=ghdlwork --ieee=synopsys simple.vhd simple-tb.vhd
-     ghdl -e --workdir=ghdlwork --ieee=synopsys -o sim-simple tb
--  '' + (if backend == "llvm" then ''
-+  '' + (if backend == "llvm" || backend == "gcc" then ''
-     ./sim-simple --assert-level=warning > output.txt
-   '' else ''
-     ghdl -r --workdir=ghdlwork --ieee=synopsys tb > output.txt
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 357366abdbbc..5ceea3f6fc3d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15676,6 +15676,8 @@ with pkgs;
- 
-   ghdl-mcode = callPackage ../by-name/gh/ghdl/package.nix { backend = "mcode"; };
- 
-+  ghdl-gcc = callPackage ../by-name/gh/ghdl/package.nix { backend = "gcc"; };
-+
-   ghdl-llvm = callPackage ../by-name/gh/ghdl/package.nix {
-     backend = "llvm";
-     inherit (llvmPackages_15) llvm;
+- home-assistant-component-tests.denonavr
+- python311Packages.asyncstdlib
+- python311Packages.asyncstdlib.dist
+- python311Packages.denonavr
+- python311Packages.denonavr.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python312Packages.asyncstdlib
+- python312Packages.asyncstdlib.dist
+- python312Packages.denonavr
+- python312Packages.denonavr.dist
+- python312Packages.icontract
+- python312Packages.icontract.dist
+- python312Packages.pylddwrap
+- python312Packages.pylddwrap.dist

@@ -1,17 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sev-snp-measure: 0.0.9 -> 0.0.11
-Date: Mon, 24 Jun 2024 05:24:51 +0000
-Message-ID: <322099.r2134667263@nixpkgs.nixlore.dev>
-In-Reply-To: <322099@nixpkgs.nixlore.dev>
-References: <322099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] path-of-building: add desktop item
+Date: Mon, 24 Jun 2024 05:32:33 +0000
+Message-ID: <322089.rc1650366135@nixpkgs.nixlore.dev>
+In-Reply-To: <322089.patch.30436ac0d7d4@nixpkgs.nixlore.dev>
+References: <322089@nixpkgs.nixlore.dev> <322089.patch.30436ac0d7d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322099#pullrequestreview-2134667263
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322089#discussion_r1650366135
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+> @@ -59,6 +85,31 @@ stdenv.mkDerivation {
+> [...]
+> +      desktopName = "Path of Building";
+> +      comment = "Offline build planner for Path of Exile";
+> +      exec = "pobfrontend %U";
+> +      terminal = false;
+> +      type = "Application";
+> +      icon = fetchurl {
+> +        name = "PathOfBuilding-logo.png";
+> +        url = "https://avatars.githubusercontent.com/u/60926656?s=200&v=4";
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+That's definitely not going to be stable long term.

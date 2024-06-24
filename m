@@ -1,45 +1,27 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.jeff-hykin.better-nix-syntax: init 1.1.5
-Date: Mon, 24 Jun 2024 16:44:56 +0000
-Message-ID: <322215.patch.54cfaae5b6e9@nixpkgs.nixlore.dev>
-In-Reply-To: <322215@nixpkgs.nixlore.dev>
-References: <322215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azurite: init at 3.31.0
+Date: Mon, 24 Jun 2024 16:46:38 +0000
+Message-ID: <322187.rc1651335876@nixpkgs.nixlore.dev>
+In-Reply-To: <322187.r2136295807@nixpkgs.nixlore.dev>
+References: <322187@nixpkgs.nixlore.dev> <322187.r2136295807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322215/commits/54cfaae5b6e986d48bd6de1edadbde1b567f8a18
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322187#discussion_r1651335876
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+> diff --git a/pkgs/by-name/az/azurite.nix b/pkgs/by-name/az/azurite.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-WT1eprN6SBnsfITCopybEHCuxrHvKEhdmVs7xL3cUi0=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-+ptjsz2MDIB/aqu4UxkBLCcehtamFdmswNUsHs23LuE=";
+> +
+> +  nativeBuildInputs = [ pkg-config python3 ];
+> +  buildInputs = [ libsecret ];
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 94d77cf65efd..bfa70c1e15af 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2516,6 +2516,22 @@ let
- 
-       jebbs.plantuml = callPackage ./jebbs.plantuml { };
- 
-+      jeff-hykin.better-nix-syntax = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          publisher = "jeff-hykin";
-+          name = "better-nix-syntax";
-+          version = "1.1.5";
-+          hash = "sha256-9V+ziWk9V4LyQiVNSC6DniJDun+EvcK30ykPjyNsvp0=";
-+        };
-+        meta = {
-+          description = "Visual Studio Code extension providing Nix Syntax highlighting";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=jeff-hykin.better-nix-syntax";
-+          homepage = "https://github.com/jeff-hykin/better-nix-syntax";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.superherointj ];
-+        };
-+      };
-+
-       jellyedwards.gitsweep = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "jellyedwards";
+Just curious, I can't find any reference to libsecret upstream. Do you happen to know whether this is strictly transitively dependeded on, and included by default in the ubuntu docker image?

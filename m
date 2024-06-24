@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psycopg: 3.1.17 -> 3.1.19
-Date: Sun, 23 Jun 2024 01:06:01 +0000
-Message-ID: <311009.closed.1719104761@nixpkgs.nixlore.dev>
-In-Reply-To: <311009@nixpkgs.nixlore.dev>
-References: <311009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] deepin desktop environment: update
+Date: Mon, 24 Jun 2024 09:38:40 +0000
+Message-ID: <310778.c2186056508@nixpkgs.nixlore.dev>
+In-Reply-To: <310778@nixpkgs.nixlore.dev>
+References: <310778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311009
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310778#issuecomment-2186056508
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test deepin

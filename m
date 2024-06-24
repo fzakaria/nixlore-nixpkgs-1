@@ -1,15 +1,16 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] linux-scripts: init at ${linuxHeaders.version}
-Date: Mon, 24 Jun 2024 13:53:24 +0000
-Message-ID: <319324.c2186639177@nixpkgs.nixlore.dev>
-In-Reply-To: <319324@nixpkgs.nixlore.dev>
-References: <319324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] paperless-ngx: skip newly failing test
+Date: Mon, 24 Jun 2024 14:47:21 +0000
+Message-ID: <319086.c2186759791@nixpkgs.nixlore.dev>
+In-Reply-To: <319086@nixpkgs.nixlore.dev>
+References: <319086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319324#issuecomment-2186639177
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319086#issuecomment-2186759791
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @alyssais :)
+Successfully created backport PR for `release-24.05`:
+- #322190

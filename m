@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Mon, 24 Jun 2024 09:32:01 +0000
-Message-ID: <299309.rc1650680440@nixpkgs.nixlore.dev>
-In-Reply-To: <299309.rc1649738400@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev> <299309.rc1649738400@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 09:39:24 +0000
+Message-ID: <299309.rc1650693162@nixpkgs.nixlore.dev>
+In-Reply-To: <299309.patch.4f81a570b282@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev> <299309.patch.4f81a570b282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1650680440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1650693162
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          {
 > +            assertion = !((instance.settings.server ? host) || (instance.settings.server ? port));
 
-Ah, ok, got it.
+So I'll again ask you to please downgrade the assertion to a warning.

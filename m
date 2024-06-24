@@ -1,13 +1,13 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Mon, 24 Jun 2024 16:53:27 +0000
-Message-ID: <316975.rc1651343558@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 18:08:36 +0000
+Message-ID: <316975.rc1651436375@nixpkgs.nixlore.dev>
 In-Reply-To: <316975.rc1651318734@nixpkgs.nixlore.dev>
 References: <316975@nixpkgs.nixlore.dev> <316975.rc1651318734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1651343558
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1651436375
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      services.wivrn = {
 > +        description = "WiVRn XR runtime service module";
 
-Personally I don't know. Xytovl can probably provide some input since they develop WiVRn, and maybe Scrumplex too since they know more about Monado than I do.
+It probably makes sense to set `ProtectSystem`, `InaccessiblePaths`, `ReadWritePaths`, and `ReadOnlyPaths`. For capabilities, use `CapabilityBoundingSet` and `AmbientCapabilities`.
+
+See https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html

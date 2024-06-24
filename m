@@ -1,40 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Cinnamon updates 2024-06-24
-Date: Mon, 24 Jun 2024 14:25:29 +0000
-Message-ID: <322186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] xdg-desktop-portal-xapp: 1.0.6 -> 1.0.7
+Date: Mon, 24 Jun 2024 14:25:30 +0000
+Message-ID: <322186.patch.5db43b9ea562@nixpkgs.nixlore.dev>
+In-Reply-To: <322186@nixpkgs.nixlore.dev>
+References: <322186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186/commits/5db43b9ea5621be35b8a59fffbe53de9b5998466
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Misc changes picked from 6.2 branch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.6...1.0.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/322186
-base-commit: 6c146dc71e11f07861a95a54742c784c32b8e176
+ .../development/libraries/xdg-desktop-portal-xapp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+index 6f5cac6983c3..8675bab269c0 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-xapp";
+-  version = "1.0.6";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xdg-desktop-portal-xapp";
+     rev = version;
+-    hash = "sha256-ujfXZfBXr3T4e8+bIfkvdvBnEQfW7oPByaiXg/SBwJY=";
++    hash = "sha256-1Q00aEWl/mk37NcBJPgg443V1IXmNaJcSlilzvAJ1QQ=";
+   };
+ 
+   nativeBuildInputs = [

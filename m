@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Panky-codes" <Panky-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
-Date: Mon, 24 Jun 2024 09:52:57 +0000
-Message-ID: <321521.rc1650722855@nixpkgs.nixlore.dev>
-In-Reply-To: <321521.patch.afd9d6012029@nixpkgs.nixlore.dev>
-References: <321521@nixpkgs.nixlore.dev> <321521.patch.afd9d6012029@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 09:54:08 +0000
+Message-ID: <321521.rc1650724934@nixpkgs.nixlore.dev>
+In-Reply-To: <321521.rc1650715510@nixpkgs.nixlore.dev>
+References: <321521@nixpkgs.nixlore.dev> <321521.rc1650715510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650722855
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650724934
+X-GitHub-Login: Panky-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vm/vmctl/package.nix b/pkgs/by-name/vm/vmctl/package.nix
 > @@ -0,0 +1,50 @@
 > [...]
+> +    sha256 = "sha256-yDgaY2RJXBjWkMSQb4JaJzMGLFzowfOGixSRzzv2iIk=";
+> +  };
+> +
+> +  dontBuild = true;
+> +  doCheck = true;
 > +
 > +  nativeCheckInputs = [ shellcheck ];
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp vmctl $out/bin
 
-These can be combined
-
-```suggestion
-    install -Dm555 vmctl -t "$out/bin"
-```
+or just remove `docheck = true;`

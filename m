@@ -1,15 +1,25 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "TGHx" <TGHx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should we run `.../node-packages/generate.sh` in batches instead of on every new package?
-Date: Mon, 24 Jun 2024 00:07:49 +0000
-Message-ID: <322064.c2185372464@nixpkgs.nixlore.dev>
-In-Reply-To: <322064@nixpkgs.nixlore.dev>
-References: <322064@nixpkgs.nixlore.dev>
+Subject: Package request: stremio-shell
+Date: Mon, 24 Jun 2024 00:08:37 +0000
+Message-ID: <322065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322064#issuecomment-2185372464
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322065
+X-GitHub-Login: TGHx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also modify `generate.sh` to support adding/updating specific attributes, but I'm not sure how difficult this would be to implement.
+**Project description**
+
+Stremio offers a secure, modern and seamless entertainment experience. With its easy-to-use interface and diverse content library, including 4K HDR support, users can enjoy their favorite movies and TV shows across all their devices. 
+
+**Metadata**
+
+* homepage URL: https://www.stremio.com/
+* source URL: https://github.com/Stremio/stremio-shell
+* license: gpl3+
+* platforms: Linux, Mac, Windows, Android
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322065

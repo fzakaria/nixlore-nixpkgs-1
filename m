@@ -1,21 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] abcl: fix visibility of CLASSPATH
-Date: Mon, 24 Jun 2024 23:54:12 +0000
-Message-ID: <321645.c2187649828@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 23:59:11 +0000
+Message-ID: <321645.c2187653587@nixpkgs.nixlore.dev>
 In-Reply-To: <321645@nixpkgs.nixlore.dev>
 References: <321645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321645#issuecomment-2187649828
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321645#issuecomment-2187653587
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw for future reference, if you're ever interested in upping ABCL's heap for packages like 3d-math you can use this env:
+thanks - applied
 
-```
-        _JAVA_OPTIONS="-Xmx4g";
-```
+oh cool. I didn't know about java_options.
 
-Not relevant here but useful to know as it'll probably come up at some point
+hmm - `--add-opens=java.base/java.lang=ALL-UNNAMED` also gets rid of that warning.

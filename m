@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] signal-desktop: 7.12.0 -> 7.13.0, signal-desktop-beta: 7.10.0-beta1 -> 7.14.0-beta2
-Date: Mon, 24 Jun 2024 15:45:40 +0000
-Message-ID: <321841.c2186881604@nixpkgs.nixlore.dev>
-In-Reply-To: <321841@nixpkgs.nixlore.dev>
-References: <321841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] freeipa: 4.11.1 -> 4.11.2
+Date: Mon, 24 Jun 2024 15:47:01 +0000
+Message-ID: <321973.merged.1719244021@nixpkgs.nixlore.dev>
+In-Reply-To: <321973@nixpkgs.nixlore.dev>
+References: <321973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321841#issuecomment-2186881604
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321973
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure on aarch64-linux is a long-standing issue and can be ignored. We only update x86_64-linux here.
+Merged into release-24.05 as 89d69bf4d498acc7482ebe7288858f3b7194e851.

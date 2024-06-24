@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-33 -> 7.1.1-34
-Date: Mon, 24 Jun 2024 04:34:19 +0000
-Message-ID: <322085.merged.1719203659@nixpkgs.nixlore.dev>
-In-Reply-To: <322085@nixpkgs.nixlore.dev>
-References: <322085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: add RossComputerGuy as maintainer
+Date: Mon, 24 Jun 2024 04:34:52 +0000
+Message-ID: <322092.merged.1719203692@nixpkgs.nixlore.dev>
+In-Reply-To: <322092@nixpkgs.nixlore.dev>
+References: <322092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322092
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f813e4879c210e14911edea80ee6d2eda42e0865.
+Merged into master as 00bbcd117d8154192ab58057fbffa2855524cf91.

@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Panky-codes" <Panky-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.11.1 -> 3.11.2
-Date: Mon, 24 Jun 2024 08:10:28 +0000
-Message-ID: <321084.merged.1719216628@nixpkgs.nixlore.dev>
-In-Reply-To: <321084@nixpkgs.nixlore.dev>
-References: <321084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
+Date: Mon, 24 Jun 2024 08:11:34 +0000
+Message-ID: <321521.rc1650544039@nixpkgs.nixlore.dev>
+In-Reply-To: <321521.rc1650484253@nixpkgs.nixlore.dev>
+References: <321521@nixpkgs.nixlore.dev> <321521.rc1650484253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321084
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650544039
+X-GitHub-Login: Panky-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e9b5d9d368a3d6f2c2b3dd22be8f2ab5f041678.
+> diff --git a/pkgs/by-name/vm/vmctl/package.nix b/pkgs/by-name/vm/vmctl/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "vmctl";
+> +    rev = "5b6b7084b8cba06b474c0e020df965237f2c832c";
+> +    sha256 = "sha256-yDgaY2RJXBjWkMSQb4JaJzMGLFzowfOGixSRzzv2iIk=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    bash
+> +    shellcheck
+
+Much better idea :D

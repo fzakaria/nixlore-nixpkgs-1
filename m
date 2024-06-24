@@ -1,100 +1,126 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pykakasi: 2.2.1 -> 2.3.0
-Date: Mon, 24 Jun 2024 19:37:59 +0000
-Message-ID: <322241.patch.82676f41b65c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] spotdl: fix build
+Date: Mon, 24 Jun 2024 19:38:00 +0000
+Message-ID: <322241.patch.8f88b1a07ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <322241@nixpkgs.nixlore.dev>
 References: <322241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322241/commits/82676f41b65c139f8ee491a04b33d0e93f6b8000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322241/commits/8f88b1a07ad5218cd17bfad676a36b0ca7bac66c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/miurahr/pykakasi/compare/refs/tags/v2.2.1...2.3.0
-
-Changelog: https://codeberg.org/miurahr/pykakasi/src/tag/v2.3.0/CHANGELOG.rst
 ---
- .../python-modules/pykakasi/default.nix       | 32 ++++++++-----------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ pkgs/tools/audio/spotdl/default.nix | 54 ++++++++++++++---------------
+ 1 file changed, 26 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pykakasi/default.nix b/pkgs/development/python-modules/pykakasi/default.nix
-index 30dcee778a9b..c2555281a6b0 100644
---- a/pkgs/development/python-modules/pykakasi/default.nix
-+++ b/pkgs/development/python-modules/pykakasi/default.nix
-@@ -2,43 +2,37 @@
-   lib,
-   buildPythonPackage,
-   deprecated,
--  fetchFromGitHub,
--  importlib-metadata,
-+  fetchFromGitea,
-+  importlib-resources,
-   jaconv,
-   py-cpuinfo,
-   pytest-benchmark,
-   pytestCheckHook,
-   pythonOlder,
--  setuptools,
-   setuptools-scm,
+diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
+index 84261b04a91c..3e252f2313b4 100644
+--- a/pkgs/tools/audio/spotdl/default.nix
++++ b/pkgs/tools/audio/spotdl/default.nix
+@@ -4,9 +4,7 @@
+ , ffmpeg
  }:
  
- buildPythonPackage rec {
-   pname = "pykakasi";
--  version = "2.2.1";
-+  version = "2.3.0";
+-let
+-  python = python3;
+-in python.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "spotdl";
+   version = "4.2.5";
    pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-     owner = "miurahr";
-     repo = "pykakasi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ivlenHPD00bxc0c9G368tfTEckOC3vqDB5kMQzHXbVM==";
-+    hash = "sha256-b2lYYdg1RW1xRD3hym7o1EnxzN/U5txVTWRifwZn3k0=";
+@@ -18,40 +16,40 @@ in python.pkgs.buildPythonApplication rec {
+     hash = "sha256-vxMhFs2mLbVQndlC2UpeDP+M4pwU9Y4cZHbZ8y3vWbI=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail ', "klepto"' ""
--  '';
--
-   build-system = [ setuptools-scm ];
+-  build-system = with python.pkgs; [
+-    poetry-core
+-    pythonRelaxDepsHook
+-  ];
++  build-system = with python3.pkgs; [ poetry-core ];
++
++  nativeBuildInputs = with python3.pkgs; [ pythonRelaxDepsHook ];
  
-   dependencies = [
-     jaconv
-     deprecated
--    setuptools
--  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
+   pythonRelaxDeps = true;
  
-   nativeCheckInputs = [
-     py-cpuinfo
-@@ -51,16 +45,18 @@ buildPythonPackage rec {
-     "test_benchmark"
-     "pytest_benchmark_update_machine_info"
-     "pytest_benchmark_update_json"
-+    # Assertion error
-+    "test_aozora"
+-  dependencies = with python.pkgs; [
+-    spotipy
+-    ytmusicapi
+-    pytube
+-    yt-dlp
+-    mutagen
+-    rich
++  dependencies = with python3.pkgs; [
++    bandcamp-api
+     beautifulsoup4
+-    requests
+-    rapidfuzz
+-    python-slugify
+-    uvicorn
+-    pydantic
+     fastapi
++    mutagen
+     platformdirs
++    pydantic
+     pykakasi
+-    syncedlyrics
++    python-slugify
++    pytube
++    rapidfuzz
++    requests
++    rich
++    setuptools
+     soundcloud-v2
+-    bandcamp-api
++    spotipy
++    syncedlyrics
++    uvicorn
++    yt-dlp
++    ytmusicapi
+   ] ++ python-slugify.optional-dependencies.unidecode;
+ 
+-  nativeCheckInputs = with python.pkgs; [
+-    pytestCheckHook
+-    pytest-mock
+-    pytest-vcr
++  nativeCheckInputs = with python3.pkgs; [
+     pyfakefs
++    pytest-mock
+     pytest-subprocess
++    pytest-vcr
++    pytestCheckHook
    ];
  
-   pythonImportsCheck = [ "pykakasi" ];
+   preCheck = ''
+@@ -59,7 +57,7 @@ in python.pkgs.buildPythonApplication rec {
+   '';
+ 
+   disabledTestPaths = [
+-    # require networking
++    # Tests require networking
+     "tests/test_init.py"
+     "tests/test_matching.py"
+     "tests/providers/lyrics"
+@@ -71,7 +69,7 @@ in python.pkgs.buildPythonApplication rec {
+   ];
+ 
+   disabledTests = [
+-    # require networking
++    # Test require networking
+     "test_convert"
+     "test_download_ffmpeg"
+     "test_download_song"
+@@ -88,10 +86,10 @@ in python.pkgs.buildPythonApplication rec {
  
    meta = with lib; {
-     description = "Python converter for Japanese Kana-kanji sentences into Kana-Roman";
--    mainProgram = "kakasi";
--    homepage = "https://github.com/miurahr/pykakasi";
--    changelog = "https://github.com/miurahr/pykakasi/releases/tag/v${version}";
--    license = licenses.mit;
-+    homepage = "https://codeberg.org/miurahr/pykakasi";
-+    changelog = "https://codeberg.org/miurahr/pykakasi/src/tag/v${version}/CHANGELOG.rst";
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "kakasi";
+     description = "Download your Spotify playlists and songs along with album art and metadata";
+-    mainProgram = "spotdl";
+     homepage = "https://github.com/spotDL/spotify-downloader";
+     changelog = "https://github.com/spotDL/spotify-downloader/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
++    mainProgram = "spotdl";
    };
  }

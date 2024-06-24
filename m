@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-updates fixes: hevm
-Date: Sun, 23 Jun 2024 18:42:04 +0000
-Message-ID: <303658.merged.1719168124@nixpkgs.nixlore.dev>
-In-Reply-To: <303658@nixpkgs.nixlore.dev>
-References: <303658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNeovimPlugin: apply luarocks -> plugin conversion to dependencies
+Date: Mon, 24 Jun 2024 16:23:13 +0000
+Message-ID: <303927.c2186956334@nixpkgs.nixlore.dev>
+In-Reply-To: <303927@nixpkgs.nixlore.dev>
+References: <303927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303658
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303927#issuecomment-2186956334
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as aa9666901a329e225fa1f396aeeaa1b91c2584b9.
+I dont think this will be necessary after https://github.com/NixOS/nixpkgs/pull/322145 but let's see. Is your orgmode attempt public ? I could give it a try

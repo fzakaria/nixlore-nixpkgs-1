@@ -1,13 +1,13 @@
-From: "xytovl" <xytovl@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Mon, 24 Jun 2024 18:43:44 +0000
-Message-ID: <316975.rc1651471938@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 19:13:21 +0000
+Message-ID: <316975.rc1651506247@nixpkgs.nixlore.dev>
 In-Reply-To: <316975.rc1651318734@nixpkgs.nixlore.dev>
 References: <316975@nixpkgs.nixlore.dev> <316975.rc1651318734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1651471938
-X-GitHub-Login: xytovl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1651506247
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      services.wivrn = {
 > +        description = "WiVRn XR runtime service module";
 
-The unit file is shipped upstream: https://github.com/Meumeu/WiVRn/blob/4c9f24499eb9bbea3c8949e026b6177e19e7c1a3/server/dist/wivrn.service.in
-There is no sandboxing yet, I suggest raising an issue on https://github.com/Meumeu/WiVRn if you want it.
+Nixpkgs packages try to minimally deviate from upstream. *NixOS* (i.e. Nixpkgs modules) doesn't, and systemd hardening options are actually explicitly called out as one of the things that are frequently adjusted: https://discourse.nixos.org/t/re-tensions-between-upstream-developers-and-package-maintainers/19556/6?u=pandapip1
+
+> Not to drag this too far off the original topic, but to provide a concrete example of when our software diverges from upstream please see any of our systemd services that include a ton of hardening that upstream does not. Many hardening options can significantly impact behavior of software and usually our testing includes one person saying “these hardening options worked for me :man_shrugging:”.

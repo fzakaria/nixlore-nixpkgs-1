@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.qdrant-client: 1.9.1 -> 1.9.2
-Date: Mon, 24 Jun 2024 16:06:00 +0000
-Message-ID: <322209.patch.284be69a1689@nixpkgs.nixlore.dev>
-In-Reply-To: <322209@nixpkgs.nixlore.dev>
-References: <322209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] spotify: 1.2.31.1205.g4d59ad7c -> 1.2.37.701.ge66eb7bc
+Date: Mon, 24 Jun 2024 16:06:05 +0000
+Message-ID: <322210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322209/commits/284be69a1689765290045e80ba48e225809d7f86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322210
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qdrant-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #321319.
 
-diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
-index 0a6a476979c1..f90c52359634 100644
---- a/pkgs/development/python-modules/qdrant-client/default.nix
-+++ b/pkgs/development/python-modules/qdrant-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "qdrant-client";
--  version = "1.9.1";
-+  version = "1.9.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "qdrant";
-     repo = "qdrant-client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1QYL2othFA/xTgdj549MA1aVDH6jjiuL+aN2Q/supp8=";
-+    hash = "sha256-F7H06SGKq6jSasY0TQVBmn1TYONVEZn6ArJXlRR4lCc=";
-   };
- 
-   build-system = [ poetry-core ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322210
+base-commit: 89d69bf4d498acc7482ebe7288858f3b7194e851

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva: 2.21.0 -> 2.22.0
-Date: Mon, 24 Jun 2024 09:26:22 +0000
-Message-ID: <322115.c2186030746@nixpkgs.nixlore.dev>
-In-Reply-To: <322115@nixpkgs.nixlore.dev>
-References: <322115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfwbar: 1.0_beta14 -> 1.0_beta15
+Date: Mon, 24 Jun 2024 09:26:37 +0000
+Message-ID: <322134.r2135190581@nixpkgs.nixlore.dev>
+In-Reply-To: <322134@nixpkgs.nixlore.dev>
+References: <322134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322115#issuecomment-2186030746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322134#pullrequestreview-2135190581
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libva
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

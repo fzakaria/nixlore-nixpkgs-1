@@ -1,15 +1,15 @@
-From: "mariaa144" <mariaa144@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mullvad-vpn "APP IS OUT OF SYNC" after 24.05 upgrade
-Date: Mon, 24 Jun 2024 15:40:08 +0000
-Message-ID: <321971.closed.1719243608@nixpkgs.nixlore.dev>
-In-Reply-To: <321971@nixpkgs.nixlore.dev>
-References: <321971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rtorrent: add systemd hardening configuration
+Date: Mon, 24 Jun 2024 15:45:23 +0000
+Message-ID: <321987.c2186881019@nixpkgs.nixlore.dev>
+In-Reply-To: <321987@nixpkgs.nixlore.dev>
+References: <321987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321971
-X-GitHub-Login: mariaa144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987#issuecomment-2186881019
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any other comment here @mweinelt?

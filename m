@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rtorrent: add systemd hardening configuration
-Date: Mon, 24 Jun 2024 02:12:58 +0000
-Message-ID: <321987.c2185459130@nixpkgs.nixlore.dev>
-In-Reply-To: <321987@nixpkgs.nixlore.dev>
-References: <321987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 1.10.0 -> 1.10.1
+Date: Mon, 24 Jun 2024 02:13:10 +0000
+Message-ID: <322017.r2134508347@nixpkgs.nixlore.dev>
+In-Reply-To: <322017@nixpkgs.nixlore.dev>
+References: <322017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987#issuecomment-2185459130
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322017#pullrequestreview-2134508347
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test rtorrent
+Approved.
+
+Reviewed-by: iynaix <iynaix@users.noreply.github.com>

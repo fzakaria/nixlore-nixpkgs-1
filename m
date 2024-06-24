@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.eigenpy: 3.6.0 -> 3.7.0, build with buildPythonPackage
-Date: Mon, 24 Jun 2024 12:04:03 +0000
-Message-ID: <320945.merged.1719230643@nixpkgs.nixlore.dev>
-In-Reply-To: <320945@nixpkgs.nixlore.dev>
-References: <320945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygame-gui: 0611 -> 0612
+Date: Mon, 24 Jun 2024 12:13:51 +0000
+Message-ID: <320753.c2186436986@nixpkgs.nixlore.dev>
+In-Reply-To: <320753@nixpkgs.nixlore.dev>
+References: <320753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320753#issuecomment-2186436986
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc37099c05138ee0481554497afde3305ccd6708.
+Result of `nixpkgs-review pr 320753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.pygame-gui
+- python311Packages.pygame-gui.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist

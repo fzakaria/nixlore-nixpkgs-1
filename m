@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 24.05.1 -> 24.05.2
-Date: Mon, 24 Jun 2024 09:50:39 +0000
-Message-ID: <322136.merged.1719222639@nixpkgs.nixlore.dev>
-In-Reply-To: <322136@nixpkgs.nixlore.dev>
-References: <322136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.coffea: 2024.6.0 -> 2024.6.1
+Date: Mon, 24 Jun 2024 10:05:29 +0000
+Message-ID: <322140.c2186153243@nixpkgs.nixlore.dev>
+In-Reply-To: <322140@nixpkgs.nixlore.dev>
+References: <322140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322140#issuecomment-2186153243
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d31cfa3426857178f0ae35af942b0fb2ba31bb0.
+Result of `nixpkgs-review pr 322140` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

@@ -1,13 +1,13 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Mon, 24 Jun 2024 07:54:04 +0000
-Message-ID: <294504.rc1650520635@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 08:00:30 +0000
+Message-ID: <294504.rc1650529246@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.rc1650520635@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.rc1650520635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1650520635
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1650529246
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
 > +    configureFlagsArray = lib.optionalString (stdenv'.isDarwin && atLeast "16") "LDFLAGS_EX_BE=-Wl,-export_dynamic";
 
-Shouldn’t that be an array, not a string? Is there any particular reason why it’s not part of the `configureFlags`?
+> Shouldn’t that be an array, not a string?
 
-```suggestion
-    configureFlagsArray = lib.optionals (stdenv'.isDarwin && atLeast "16") [ "LDFLAGS_EX_BE=-Wl,-export_dynamic" ];
-```
+Probably, right, yes.
+
+> Is there any particular reason why it’s not part of the configureFlags?
+
+IIRC, it wasn't passed properly via configureFlags. I will test this again, though.

@@ -1,19 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi-unwrapped: build new yazi-cli tool
-Date: Mon, 24 Jun 2024 08:16:31 +0000
-Message-ID: <321937.c2185889789@nixpkgs.nixlore.dev>
-In-Reply-To: <321937@nixpkgs.nixlore.dev>
-References: <321937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cq: init at 2024.06.24-12.10
+Date: Mon, 24 Jun 2024 08:17:09 +0000
+Message-ID: <321821.rc1650552129@nixpkgs.nixlore.dev>
+In-Reply-To: <321821.rc1650060918@nixpkgs.nixlore.dev>
+References: <321821@nixpkgs.nixlore.dev> <321821.rc1650060918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321937#issuecomment-2185889789
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321821#discussion_r1650552129
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yazi the wrapper also need to be changed to make `ya` available.
+> diff --git a/pkgs/by-name/cq/cq/package.nix b/pkgs/by-name/cq/cq/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    hash = "sha256-Ir4IrUucouKz3gPPrpCigyb+utE8t0I1Hzb/Rb88haM=";
+> +  };
+> +
+> +  graalvmDrv = graalvmCEPackages.graalvm-ce;
+> +
+> +  executable = "cq";
+> +
+> +  extraNativeImageBuildArgs = [
 
-Since the wrapper changed in [321076](https://github.com/NixOS/nixpkgs/pull/321076), I didn't want to modify it here until it was merged to avoid conflicts.
-
-Would it have been better if I opened this as a draft, perhaps?
+We don't have any helpers on nixpkgs to build a clojure application from source, for now the common approach for clojure (and many other jvm applications), is to use the prebuilt uberjar. 
+If you want to build cq without relaying on the prebuilt jar, you could use https://github.com/jlesquembre/clj-nix (I'm the author).

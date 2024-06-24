@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.coffea: 2024.6.0 -> 2024.6.1
-Date: Mon, 24 Jun 2024 10:28:07 +0000
-Message-ID: <322140.c2186216660@nixpkgs.nixlore.dev>
-In-Reply-To: <322140@nixpkgs.nixlore.dev>
-References: <322140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update CUDA
+Date: Mon, 24 Jun 2024 10:30:52 +0000
+Message-ID: <322075.rc1650778362@nixpkgs.nixlore.dev>
+In-Reply-To: <322075.patch.d88933934c1a@nixpkgs.nixlore.dev>
+References: <322075@nixpkgs.nixlore.dev> <322075.patch.d88933934c1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322140#issuecomment-2186216660
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322075#discussion_r1650778362
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322140` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
 
-  4 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
+Thank you @zxexz, the PR is very welcome. Heads up: we try to follow a convention for commit messages, https://github.com/NixOS/nixpkgs/blob/3b8a1a7a70b528c6dd31b160fd7ad3b32d983dbf/CONTRIBUTING.md#commit-conventions

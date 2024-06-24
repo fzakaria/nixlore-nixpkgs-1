@@ -1,52 +1,60 @@
-From: "martijnbastiaan" <martijnbastiaan@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghdl-gcc: init at 4.1.0
-Date: Mon, 24 Jun 2024 21:07:30 +0000
-Message-ID: <322259.c2187403969@nixpkgs.nixlore.dev>
-In-Reply-To: <322259@nixpkgs.nixlore.dev>
-References: <322259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: remove ivar
+Date: Mon, 24 Jun 2024 21:09:31 +0000
+Message-ID: <322266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322259#issuecomment-2187403969
-X-GitHub-Login: martijnbastiaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322266
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review pr 322259`:
+## Description of changes
 
-```
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/322259/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 7460, done.
-remote: Counting objects: 100% (4761/4761), done.
-remote: Compressing objects: 100% (599/599), done.
-remote: Total 7460 (delta 4356), reused 4416 (delta 4119), pack-reused 2699
-Receiving objects: 100% (7460/7460), 5.83 MiB | 24.28 MiB/s, done.
-Resolving deltas: 100% (5132/5132), completed with 1130 local objects.
-From https://github.com/NixOS/nixpkgs
- * [new branch]                master                -> refs/nixpkgs-review/0
- * [new ref]                   refs/pull/322259/head -> refs/nixpkgs-review/1
-$ git worktree add /home/martijn/.cache/nixpkgs-review/pr-322259/nixpkgs 525a63b1cd6d0ecc454ac49574b0a7bf4633eefb
-Preparing worktree (detached HEAD 525a63b1cd6d)
-Updating files: 100% (41803/41803), done.
-HEAD is now at 525a63b1cd6d Merge pull request #322175 from r-ryantm/auto-update/kitex
-$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f /home/martijn/.cache/nixpkgs-review/pr-322259/nixpkgs -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
-$ git merge --no-commit --no-ff dca53242136200003e6bb66c1ff2868843764ad3
-Auto-merging pkgs/top-level/all-packages.nix
-Automatic merge went well; stopped before committing as requested
-$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f /home/martijn/.cache/nixpkgs-review/pr-322259/nixpkgs -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta
-1 package added:
-ghdl-gcc (init at 4.1.0)
+CC @IvarWithoutBones if there's any objections.
 
-7 packages updated:
-ghdl-llvm ghdl-mcode python3.11-cocotb python3.11-myhdl-unstable python3.12-cocotb python3.12-myhdl-unstable yosys-ghdl
+I've noticed that Ivar has not participated in any reviews for over a year, and the following queries seem to agree.
+[PRs authored by Ivar](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aivarwithoutbones)
+[PRs reviewed by Ivar](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+reviewed-by%3Aivarwithoutbones)
 
-$ nix build --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/martijn/.cache/nixpkgs-review/pr-322259/build.nix
+In accordance with the guidelines here: https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-lose-maintainer-status
+I am creating this PR to remove Ivar from maintainership, pending any response from them within the next week.
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/322259
+This does unfortunately indicate that a fair number of packages have been abandoned.
 
-12 packages built:
-ghdl ghdl-gcc ghdl-llvm python311Packages.cocotb python311Packages.cocotb.dist python311Packages.myhdl python311Packages.myhdl.dist python312Packages.cocotb python312Packages.cocotb.dist python312Packages.myhdl python312Packages.myhdl.dist yosys-ghdl
+Overall retirement tracked under #290642
 
-$ /nix/store/bypzxxc6bzd4ymr3y36j9fwpfl3a16kd-nix-2.11.1/bin/nix-shell /home/martijn/.cache/nixpkgs-review/pr-322259/shell.nix
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322266
+base-commit: 3c2eabf5a1682f1ea721bc43e58faf652ec3112d

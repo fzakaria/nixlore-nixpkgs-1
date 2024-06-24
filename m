@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.plugwise: 0.37.4.1 -> 0.38.3
-Date: Mon, 24 Jun 2024 12:04:27 +0000
-Message-ID: <322159.patch.4be161f8c80e@nixpkgs.nixlore.dev>
-In-Reply-To: <322159@nixpkgs.nixlore.dev>
-References: <322159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: fix module-roc-sink explicity specifying sender packet encoding
+Date: Mon, 24 Jun 2024 12:08:52 +0000
+Message-ID: <322151.c2186427404@nixpkgs.nixlore.dev>
+In-Reply-To: <322151@nixpkgs.nixlore.dev>
+References: <322151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322159/commits/4be161f8c80e75edd65ef8708b2be93304b9f159
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322151#issuecomment-2186427404
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@mweinelt I'm trying to understand if this should target `staging-next`. It's a fix for hydra builds. You have [just re-targeted a PR from staging to staging-next](https://github.com/NixOS/nixpkgs/pull/322021#issuecomment-2186372509). So I wonder if this is the same case. It seemed so because this is fixing `pipewire` at master.
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index e40bea699f8b..75c281ae22b9 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.37.4.1";
-+  version = "0.38.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "plugwise";
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4B/rnwrkeridIgMD8gUVYXYVbrmQhQqDOa8Ot1ae/Ls=";
-+    hash = "sha256-DFHKycFWtR8moLyGaiDVqnrlg+ydgR8/UVgkUpzqAuY=";
-   };
- 
-   postPatch = ''
+Let me know if I should re-target this to `staging`.
+
+CC @K900

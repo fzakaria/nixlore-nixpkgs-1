@@ -1,32 +1,49 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2024-06-24
-Date: Mon, 24 Jun 2024 10:31:55 +0000
-Message-ID: <322145@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python311Packages.jellyfish: 1.0.0 -> 1.0.4
+Date: Mon, 24 Jun 2024 10:31:56 +0000
+Message-ID: <322145.patch.6ea3ed9c64d4@nixpkgs.nixlore.dev>
+In-Reply-To: <322145@nixpkgs.nixlore.dev>
+References: <322145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/6ea3ed9c64d46fb1c506e307934a9cff15eb8cbb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/316075
-##### Mass breakages
-- [x] binutils on darwin https://hydra.nixos.org/build/264347232
-  https://github.com/NixOS/nixpkgs/pull/322388
-- [x] glib on darwin
-  https://github.com/NixOS/nixpkgs/pull/322988
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/322145
-base-commit: 719302e0ecc0c43b445ecd11ae2525eb2d1e8290
+ pkgs/development/python-modules/jellyfish/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jellyfish/default.nix b/pkgs/development/python-modules/jellyfish/default.nix
+index 1bef7eeca9ed..4210f5499d28 100644
+--- a/pkgs/development/python-modules/jellyfish/default.nix
++++ b/pkgs/development/python-modules/jellyfish/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "jellyfish";
+-  version = "1.0.0";
++  version = "1.0.4";
+ 
+   disabled = !isPy3k;
+ 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-iBquNnGZm7B85QwnaW8pyn6ELz4SOswNtlJcmZmIG9Q=";
++    hash = "sha256-cqq7O+3VE83SBxIkL9URc7WZcsCxRregucbzLxZWKT8=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-rust-dependencies";
+-    hash = "sha256-Grk+n4VCPjirafcRWWI51jHw/IFUYkBtbXY739j0MFI=";
++    hash = "sha256-HtzgxTO6tbN/tohaiTm9B9jrFYGTt1Szo9qRzpcy8BA=";
+   };
+ 
+   nativeCheckInputs = [

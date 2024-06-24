@@ -1,23 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyrd: add darwin platform
-Date: Mon, 24 Jun 2024 09:27:02 +0000
-Message-ID: <322036.rc1650672208@nixpkgs.nixlore.dev>
-In-Reply-To: <322036.rc1650189516@nixpkgs.nixlore.dev>
-References: <322036@nixpkgs.nixlore.dev> <322036.rc1650189516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lscolors: 0.17.0 -> 0.18.0
+Date: Mon, 24 Jun 2024 09:28:17 +0000
+Message-ID: <321969.merged.1719221297@nixpkgs.nixlore.dev>
+In-Reply-To: <321969@nixpkgs.nixlore.dev>
+References: <321969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322036#discussion_r1650672208
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321969
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
-> @@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
->      downloadPage = "http://pessimization.com/software/wyrd/";
->      license = licenses.gpl2Only;
->      maintainers = [ maintainers.prikhi ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-Thanks for the suggestion, @DontEatOreo, I've made the change in the latest force-push to this PR branch.
+Merged into master as 9cce4445de5e28be32500e74d64280a3c1b3951f.

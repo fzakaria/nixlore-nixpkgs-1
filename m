@@ -1,17 +1,32 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update CUDA
-Date: Mon, 24 Jun 2024 10:30:52 +0000
-Message-ID: <322075.rc1650778362@nixpkgs.nixlore.dev>
-In-Reply-To: <322075.patch.d88933934c1a@nixpkgs.nixlore.dev>
-References: <322075@nixpkgs.nixlore.dev> <322075.patch.d88933934c1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2024-06-24
+Date: Mon, 24 Jun 2024 10:31:55 +0000
+Message-ID: <322145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322075#discussion_r1650778362
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+##### Helpful links
 
-Thank you @zxexz, the PR is very welcome. Heads up: we try to follow a convention for commit messages, https://github.com/NixOS/nixpkgs/blob/3b8a1a7a70b528c6dd31b160fd7ad3b32d983dbf/CONTRIBUTING.md#commit-conventions
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/316075
+##### Mass breakages
+- [x] binutils on darwin https://hydra.nixos.org/build/264347232
+  https://github.com/NixOS/nixpkgs/pull/322388
+- [x] glib on darwin
+  https://github.com/NixOS/nixpkgs/pull/322988
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322145
+base-commit: 719302e0ecc0c43b445ecd11ae2525eb2d1e8290

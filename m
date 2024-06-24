@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages{,_5}.clr: patch ICD vendor path
-Date: Mon, 24 Jun 2024 14:19:03 +0000
-Message-ID: <318374.merged.1719238743@nixpkgs.nixlore.dev>
-In-Reply-To: <318374@nixpkgs.nixlore.dev>
-References: <318374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
+Date: Mon, 24 Jun 2024 18:29:21 +0000
+Message-ID: <318552.c2187165668@nixpkgs.nixlore.dev>
+In-Reply-To: <318552@nixpkgs.nixlore.dev>
+References: <318552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318374
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2187165668
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7184d625d1a81fb1adbf7c84598cdb0b469016c.
+Awesome, thanks for all this effort. There's a lot for me to learn from this.

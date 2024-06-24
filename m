@@ -1,15 +1,17 @@
-From: "foxit64" <foxit64@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoutrrr: init at 0.8.0
-Date: Mon, 24 Jun 2024 14:04:55 +0000
-Message-ID: <315038.closed.1719237895@nixpkgs.nixlore.dev>
-In-Reply-To: <315038@nixpkgs.nixlore.dev>
-References: <315038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelpwnr: init at untable-2023-12-30, pixelpwner-server: init at 2024-03-13
+Date: Mon, 24 Jun 2024 15:02:01 +0000
+Message-ID: <314867.c2186791764@nixpkgs.nixlore.dev>
+In-Reply-To: <314867@nixpkgs.nixlore.dev>
+References: <314867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315038
-X-GitHub-Login: foxit64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314867#issuecomment-2186791764
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@zebreus Thanks for the detailed feedback. Much appreciated :)
+
+Gonna have a look at this when I get some time soon.

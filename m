@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wallust: 2.10.0 -> 3.0.0-beta
-Date: Mon, 24 Jun 2024 04:11:25 +0000
-Message-ID: <318687.r2134579541@nixpkgs.nixlore.dev>
-In-Reply-To: <318687@nixpkgs.nixlore.dev>
-References: <318687@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc on staging
+Date: Mon, 24 Jun 2024 07:34:34 +0000
+Message-ID: <318674.c2185811720@nixpkgs.nixlore.dev>
+In-Reply-To: <318674@nixpkgs.nixlore.dev>
+References: <318674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318687#pullrequestreview-2134579541
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2185811720
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also add shell completion like in #288779.
+> The "most correct" thing is probably to do something like point the build process at `pkgsCross.wasi32.stdenv.cc` for its wasm compiler
+
+It's generally @Ericson2314's and my intention that pkgsCross shouldn't really be used in this way, within a package.  It's intended to be a convenience for using Nixpkgs, not use in packages, where it causes performance and layering problems.

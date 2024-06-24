@@ -1,19 +1,25 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 11.2.1 -> 11.2.2
-Date: Mon, 24 Jun 2024 17:41:15 +0000
-Message-ID: <322213.r2136409512@nixpkgs.nixlore.dev>
-In-Reply-To: <322213@nixpkgs.nixlore.dev>
-References: <322213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avbroot: init at 3.4.1
+Date: Mon, 24 Jun 2024 17:42:57 +0000
+Message-ID: <322223.r2136415166@nixpkgs.nixlore.dev>
+In-Reply-To: <322223@nixpkgs.nixlore.dev>
+References: <322223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322213#pullrequestreview-2136409512
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322223#pullrequestreview-2136415166
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks good, confirm builds, confirm no other datasets were changed.
+LGTM
 
-Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
+Result of `nixpkgs-review pr 322223` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- avbroot
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

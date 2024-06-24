@@ -1,33 +1,45 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Minimal: ensure _scproxy is disabled on Darwin
-Date: Mon, 24 Jun 2024 10:33:03 +0000
-Message-ID: <322145.patch.da8f4fd6cbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.cffi: fix build with Darwin bootstrap clang
+Date: Mon, 24 Jun 2024 10:33:04 +0000
+Message-ID: <322145.patch.486fdf6f49b5@nixpkgs.nixlore.dev>
 In-Reply-To: <322145@nixpkgs.nixlore.dev>
 References: <322145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/da8f4fd6cbe3d17ce3768edff9dfc4a8c554e3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/486fdf6f49b55b4783f8e9ed5051662e842c4e2b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.12 attempts to build with the _scproxy enabled even when building python3Minimal. Override the configure check to make sure it is disabled. Otherwise, the Darwin stdenv bootstrap will fail.
+The bootstrap clang reports its version as “boot”, which results in unwanted test failures when the `-Wnull-pointer-subtraction` workaround is disabled.
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/cffi/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index ba97b030524a..ffd6373bb206 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -417,6 +417,9 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-     (enableFeature enableGIL "gil")
-   ] ++ optionals enableOptimizations [
-     "--enable-optimizations"
-+  ] ++ optionals (stdenv.isDarwin && configd == null) [
-+    # Make conditional on Darwin for now to avoid causing Linux rebuilds.
-+    "py_cv_module__scproxy=n/a"
-   ] ++ optionals (sqlite != null) [
-     "--enable-loadable-sqlite-extensions"
-   ] ++ optionals (libxcrypt != null) [
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index ba0e67c9bc7c..4f9cb3439726 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -13,6 +13,9 @@
+   pythonAtLeast,
+ }:
+ 
++let
++  ccVersion = lib.getVersion stdenv.cc;
++in
+ if isPyPy then
+   null
+ else
+@@ -53,9 +56,9 @@ else
+           hash = "sha256-H5rFgRRTr27l5S6REo8+7dmPDQW7WXhP4f4DGZjdi+s=";
+         })
+       ]
+-      ++ lib.optionals (stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc) "13") [
++      ++ lib.optionals (stdenv.cc.isClang && (ccVersion == "boot" || lib.versionAtLeast (lib.getVersion stdenv.cc) "13")) [
+         # -Wnull-pointer-subtraction is enabled with -Wextra. Suppress it to allow the following tests
+-        # to run and pass when cffi is built with newer versions of clang:
++        # to run and pass when cffi is built with newer versions of clang (including the bootstrap tools clang on Darwin):
+         # - testing/cffi1/test_verify1.py::test_enum_usage
+         # - testing/cffi1/test_verify1.py::test_named_pointer_as_argument
+         ./clang-pointer-substraction-warning.diff

@@ -1,19 +1,21 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyrd: add darwin platform
-Date: Mon, 24 Jun 2024 09:52:46 +0000
-Message-ID: <322036.r2135271896@nixpkgs.nixlore.dev>
-In-Reply-To: <322036@nixpkgs.nixlore.dev>
-References: <322036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ffcv: fix tests
+Date: Mon, 24 Jun 2024 10:20:19 +0000
+Message-ID: <322042.rc1650764484@nixpkgs.nixlore.dev>
+In-Reply-To: <322042.patch.968cbb1fb658@nixpkgs.nixlore.dev>
+References: <322042@nixpkgs.nixlore.dev> <322042.patch.968cbb1fb658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322036#pullrequestreview-2135271896
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322042#discussion_r1650764484
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
+> @@ -27,13 +36,9 @@ buildPythonPackage rec {
+>    # See https://github.com/libffcv/ffcv/issues/159.
+>    postPatch = ''
+>      substituteInPlace setup.py \
 
-LGTM!
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Since this already includes some refactoring, would `removePythonDeps` do the job?

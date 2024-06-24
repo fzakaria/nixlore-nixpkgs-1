@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgnome-keyring: Unify
-Date: Mon, 24 Jun 2024 09:07:25 +0000
-Message-ID: <321785.rc1650645515@nixpkgs.nixlore.dev>
-In-Reply-To: <321785.rc1649750209@nixpkgs.nixlore.dev>
-References: <321785@nixpkgs.nixlore.dev> <321785.rc1649750209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codespell: 2.2.6 -> 2.3.0
+Date: Mon, 24 Jun 2024 09:12:05 +0000
+Message-ID: <321955.merged.1719220325@nixpkgs.nixlore.dev>
+In-Reply-To: <321955@nixpkgs.nixlore.dev>
+References: <321955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321785#discussion_r1650645515
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22032,7 +22032,7 @@ with pkgs;
->  
->    libglibutil = callPackage ../development/libraries/libglibutil { };
->  
-> -  libgnome-keyring = callPackage ../development/libraries/libgnome-keyring { };
-> +  libgnome-keyring = gnome.libgnome-keyring;
-
-I do not think there is a consensus on `lib.warn` yet so I decided to go with status quo for `aliases.nix` and not add it here.
+Merged into master as 851f8cf1e735b9ee8bc2d8bd1dc56f9f0a6f348d.

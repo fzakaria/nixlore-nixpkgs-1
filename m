@@ -1,52 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] icu58: drop
-Date: Mon, 24 Jun 2024 22:00:07 +0000
-Message-ID: <322277.patch.4bfb0ba68f20@nixpkgs.nixlore.dev>
-In-Reply-To: <322277@nixpkgs.nixlore.dev>
-References: <322277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.amaranth: 0.4.5 -> 0.5.0
+Date: Mon, 24 Jun 2024 22:01:52 +0000
+Message-ID: <322278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322277/commits/4bfb0ba68f20d5649f6d5646662dbd1e2a08ac2b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322278
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/icu/default.nix | 12 ------------
- pkgs/top-level/all-packages.nix            |  1 -
- 2 files changed, 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/icu/default.nix b/pkgs/development/libraries/icu/default.nix
-index d084bb56d7e3..0e77aebd1486 100644
---- a/pkgs/development/libraries/icu/default.nix
-+++ b/pkgs/development/libraries/icu/default.nix
-@@ -58,16 +58,4 @@ in
-     version = "60.2";
-     hash = "sha256-8HPqjzW5JtcLsz5ld1CKpkKosxaoA/Eb4grzhIEdtBg=";
-   };
--  icu58 = make-icu {
--    version = "58.2";
--    hash = "sha256-KwpEEBU6myDeDiDH2LZgSacq7yRLU2g9DXUhNxaD2gw=";
--    patches = [
--      (fetchurl {
--        url = "http://bugs.icu-project.org/trac/changeset/39484?format=diff";
--        name = "icu-changeset-39484.diff";
--        sha256 = "0hxhpgydalyxacaaxlmaddc1sjwh65rsnpmg0j414mnblq74vmm8";
--      })
--    ];
--    patchFlags = [ "-p4" ];
--  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95050e6589f0..c445605d119f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21373,7 +21373,6 @@ with pkgs;
- 
-   icu-versions = callPackages ../development/libraries/icu { };
-   inherit (icu-versions)
--    icu58
-     icu60
-     icu63
-     icu64
+~~current failure: https://gist.github.com/pbsds/2d15e5c4ef55b8eaccdc9010e6b7ea45~~
+
+edit: conflicts with and closes https://github.com/NixOS/nixpkgs/pull/323333
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322278
+base-commit: 4166ce0a51082e3263e4d9c1448278d4feb50546

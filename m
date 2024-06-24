@@ -1,21 +1,27 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abcl: fix visibility of CLASSPATH
-Date: Mon, 24 Jun 2024 23:42:58 +0000
-Message-ID: <321645.c2187640856@nixpkgs.nixlore.dev>
-In-Reply-To: <321645@nixpkgs.nixlore.dev>
-References: <321645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ffcv: fix tests
+Date: Mon, 24 Jun 2024 23:45:55 +0000
+Message-ID: <322042.rc1651775591@nixpkgs.nixlore.dev>
+In-Reply-To: <322042.rc1650768755@nixpkgs.nixlore.dev>
+References: <322042@nixpkgs.nixlore.dev> <322042.rc1650768755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321645#issuecomment-2187640856
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322042#discussion_r1651775591
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an extra commit for you to cherry-pick into this if you're interested: https://github.com/hraban/nixpkgs/commit/6fcd4ba8f9d12890846fdb0de8526cd06ddd937c
+> diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
+> @@ -10,13 +11,21 @@
+> [...]
+> +  torchvision,
+> +  webdataset,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "ffcv";
+>    version = "1.0.0";
+>    format = "setuptools";
 
-It solves an unsightly error message on my end:
-
-```
-Failed to introspect virtual threading methods: java.lang.reflect.InaccessibleObjectException: Unable to make public java.lang.Thread java.lang.ThreadBuilders$VirtualThreadFactory.newThread(java.lang.Runnable) accessible: module java.base does not "opens java.lang" to unnamed module @13d4a554
-```
+Actually I think the new method is `pyproject = true/false` based on this: https://github.com/NixOS/nixpkgs/issues/253154#issuecomment-1712673789

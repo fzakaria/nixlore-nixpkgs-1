@@ -1,33 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.slack-sdk: 3.29.0 -> 3.30.0
-Date: Mon, 24 Jun 2024 19:31:34 +0000
-Message-ID: <322234.c2187263940@nixpkgs.nixlore.dev>
-In-Reply-To: <322234@nixpkgs.nixlore.dev>
-References: <322234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/localtimed: Allow configuring packages
+Date: Mon, 24 Jun 2024 19:33:42 +0000
+Message-ID: <322216.c2187267203@nixpkgs.nixlore.dev>
+In-Reply-To: <322216@nixpkgs.nixlore.dev>
+References: <322216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322234#issuecomment-2187263940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322216#issuecomment-2187267203
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- krr
-- krr.dist
-
-  10 packages built:
-
-- prowler
-- prowler.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python311Packages.slack-sdk
-- python311Packages.slack-sdk.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
+Not sure why that test is still failing. I've updated the branch.

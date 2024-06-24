@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: fix update.py and update documentation
-Date: Mon, 24 Jun 2024 11:06:38 +0000
-Message-ID: <321535.rc1650834241@nixpkgs.nixlore.dev>
-In-Reply-To: <321535.patch.36d402ec954c@nixpkgs.nixlore.dev>
-References: <321535@nixpkgs.nixlore.dev> <321535.patch.36d402ec954c@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 11:30:06 +0000
+Message-ID: <321535.rc1650872818@nixpkgs.nixlore.dev>
+In-Reply-To: <321535.rc1650834241@nixpkgs.nixlore.dev>
+References: <321535@nixpkgs.nixlore.dev> <321535.rc1650834241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321535#discussion_r1650834241
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321535#discussion_r1650872818
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -After running the updater, if nvim-treesitter received an update, also run [`nvim-treesitter/update.py`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/update.py) to update the tree sitter grammars for `nvim-treesitter`.
 > +After running the updater, if nvim-treesitter received an update, also run [`nvim-treesitter/update.py $(nix-build -A vimPlugins.nvim-treesitter)`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/update.py) to update the tree sitter grammars for `nvim-treesitter`.
 
-ty for the fix. If people are going to run the command like you did, let's put the full path anyway. I've rephrased the beginning hoping it is clearer that one shouldn't have to run the treesitter updater but feel free to ignore:
-`When the vim updater detects an nvim-treesitter update, it also runs [pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py $(nix-build -A vimPlugins.nvim-treesitter)`] ...`
+Is this what you mean?
+```suggestion
+When the vim updater detects an nvim-treesitter update, it also runs [`nvim-treesitter/update.py $(nix-build -A vimPlugins.nvim-treesitter)`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/update.py) to update the tree sitter grammars for `nvim-treesitter`.
+```

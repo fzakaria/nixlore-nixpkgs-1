@@ -1,49 +1,45 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] cinnamon.cinnamon-common: Use substituteInPlace --replace-fail
-Date: Mon, 24 Jun 2024 14:25:33 +0000
-Message-ID: <322186.patch.c5ec741eb435@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos/cinnamon: Don't ship apps that are not shipped in Mint 22
+Date: Mon, 24 Jun 2024 14:25:34 +0000
+Message-ID: <322186.patch.510d7c223906@nixpkgs.nixlore.dev>
 In-Reply-To: <322186@nixpkgs.nixlore.dev>
 References: <322186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186/commits/c5ec741eb435c1f1cd99401605378a5d1d954559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186/commits/510d7c22390628c5abc77c73322192aa0ecb8384
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is very tiring to maintain these substitutions.
----
- .../cinnamon/cinnamon-common/default.nix        | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+My reasons following Mint are:
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 35a7a2247f5a..a548b8a6503d 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -160,16 +160,17 @@ stdenv.mkDerivation rec {
-       {} +
+1. Geary signed https://stopthemingmy.app, per request we shouldn't pre-ship it under a themed desktop environment.
+   See also https://github.com/linuxmint/mint-y-icons/commit/b7937b45090f8b15f7718bd51ef7bee1eb0e263c
+
+2. Hexchat is still gtk2 and is not maintained anymore, Mint encourages switching to Matrix instead.
+   See also https://blog.linuxmint.com/?p=4675 ("Joining the Matrix")
+---
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 2e0eef67c0b3..fa67441e7ac4 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -229,7 +229,6 @@ in
+     })
  
-     pushd ./files/usr/share/cinnamon/cinnamon-settings
--      substituteInPlace ./bin/capi.py                     --replace '"/usr/lib"' '"${cinnamon-control-center}/lib"'
--      substituteInPlace ./bin/SettingsWidgets.py          --replace "/usr/share/sounds" "/run/current-system/sw/share/sounds"
--      substituteInPlace ./bin/Spices.py                   --replace "subprocess.run(['/usr/bin/" "subprocess.run(['" \
--                                                          --replace 'subprocess.run(["/usr/bin/' 'subprocess.run(["' \
--                                                          --replace "msgfmt" "${gettext}/bin/msgfmt"
--      substituteInPlace ./modules/cs_info.py              --replace "lspci" "${pciutils}/bin/lspci"
--      substituteInPlace ./modules/cs_themes.py            --replace "$out/share/cinnamon/styles.d" "/run/current-system/sw/share/cinnamon/styles.d"
-+      substituteInPlace ./bin/capi.py                     --replace-fail '"/usr/lib"' '"${cinnamon-control-center}/lib"'
-+      substituteInPlace ./bin/SettingsWidgets.py          --replace-fail "/usr/share/sounds" "/run/current-system/sw/share/sounds"
-+      substituteInPlace ./bin/Spices.py                   --replace-fail "subprocess.run(['/usr/bin/" "subprocess.run(['" \
-+                                                          --replace-fail 'subprocess.run(["/usr/bin/' 'subprocess.run(["' \
-+                                                          --replace-fail "msgfmt" "${gettext}/bin/msgfmt"
-+      substituteInPlace ./modules/cs_info.py              --replace-fail "lspci" "${pciutils}/bin/lspci"
-+      substituteInPlace ./modules/cs_themes.py            --replace-fail "$out/share/cinnamon/styles.d" "/run/current-system/sw/share/cinnamon/styles.d"
-     popd
+     (mkIf serviceCfg.apps.enable {
+-      programs.geary.enable = mkDefault (notExcluded pkgs.gnome.geary);
+       programs.gnome-disks.enable = mkDefault (notExcluded pkgs.gnome.gnome-disk-utility);
+       programs.gnome-terminal.enable = mkDefault (notExcluded pkgs.gnome.gnome-terminal);
+       programs.file-roller.enable = mkDefault (notExcluded pkgs.gnome.file-roller);
+@@ -247,7 +246,6 @@ in
+         pix
  
--    sed "s| cinnamon-session| ${cinnamon-session}/bin/cinnamon-session|g" -i ./files/usr/bin/cinnamon-session-{cinnamon,cinnamon2d}
-+    substituteInPlace ./files/usr/bin/cinnamon-session-{cinnamon,cinnamon2d} \
-+      --replace-fail "exec cinnamon-session" "exec ${cinnamon-session}/bin/cinnamon-session"
- 
-     patchShebangs src/data-to-c.pl
-   '';
+         # external apps shipped with linux-mint
+-        hexchat
+         gnome-calculator
+         gnome-calendar
+         gnome-screenshot

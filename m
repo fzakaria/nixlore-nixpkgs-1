@@ -1,19 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-6658 -> 0.1-6759
-Date: Mon, 24 Jun 2024 03:41:19 +0000
-Message-ID: <322058.c2185525508@nixpkgs.nixlore.dev>
-In-Reply-To: <322058@nixpkgs.nixlore.dev>
-References: <322058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binary: init at 0.3
+Date: Mon, 24 Jun 2024 03:48:15 +0000
+Message-ID: <322087.rc1650299406@nixpkgs.nixlore.dev>
+In-Reply-To: <322087.patch.07981399fa34@nixpkgs.nixlore.dev>
+References: <322087@nixpkgs.nixlore.dev> <322087.patch.07981399fa34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322058#issuecomment-2185525508
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322087#discussion_r1650299406
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! Triggered by your PR, I refactored and modified the code in order to not require manual updates.
+> diff --git a/pkgs/by-name/bi/binary/package.nix b/pkgs/by-name/bi/binary/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [ libadwaita ];
+> +
+> +  dependencies = with python3Packages; [ pygobject3 ];
+> +
+> +  dontWrapGApps = true;
+> +  makeWrapperArgs = [ ''''${gappsWrapperArgs[@]}'' ];
 
-Can you please test it?
-
-https://github.com/NixOS/nixpkgs/pull/322093
+double quotes are less tortured
+```suggestion
+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+```

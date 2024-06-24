@@ -1,25 +1,61 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-saver: Add qt6.qtwayland on Linux
-Date: Mon, 24 Jun 2024 00:35:21 +0000
-Message-ID: <322067.rc1650224051@nixpkgs.nixlore.dev>
-In-Reply-To: <322067.patch.796f86d23dfe@nixpkgs.nixlore.dev>
-References: <322067@nixpkgs.nixlore.dev> <322067.patch.796f86d23dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/top-level: stop permitting openssl 1.1
+Date: Mon, 24 Jun 2024 00:38:00 +0000
+Message-ID: <322068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322067#discussion_r1650224051
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-> @@ -15,11 +16,13 @@ python3.pkgs.buildPythonApplication rec {
->      sha256 = "sha256-lL6n3hcsIbLmrRKPi/ckWW2XUAtmBqvMSplkWOF4VKQ=";
->    };
->  
-> -   nativeBuildInputs = [
-> +  nativeBuildInputs = [
+A year has passed and a limited number of packages still rely on this, so it is probably safe to remove these.
 
-Indentation fix; no functional change to `nativeBuildInputs`.
+- pkgs/games/runescape-launcher/default.nix (@GRBurst)
+- pkgs/development/ruby-modules/gem-config/default.nix
+- pkgs/tools/security/pcsc-safenet/default.nix (@wldhx)
+- pkgs/tools/system/osquery/default.nix (@znewman01 @nlewo)
+- pkgs/by-name/aw/aws-workspaces/package.nix (@mausch @dylanmtaylor)
+- pkgs/top-level/php-packages.nix (php-spx)
+- pkgs/tools/archivers/quickbms/default.nix
+- pkgs/applications/networking/instant-messengers/viber/default.nix (@jagajaga)
+- pkgs/by-name/we/wechat-uos/package.nix (@pokon548
+- pkgs/development/python-modules/paddlepaddle/default.nix (@happysalada)
+- pkgs/applications/editors/sublime/4/common.nix (@jtojnar)
 
-It doesn't strictly belong to this commit but I opted for opportunistically fixing it as well.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322068
+base-commit: 6d455fee012f4bcd606eae0f17e95eb5d9446197

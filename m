@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lz4: patch cmake to generate unified target
-Date: Mon, 24 Jun 2024 12:04:29 +0000
-Message-ID: <322021.merged.1719230669@nixpkgs.nixlore.dev>
-In-Reply-To: <322021@nixpkgs.nixlore.dev>
-References: <322021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dbt-semantic-interfaces: 0.4.4 -> 0.6.1
+Date: Mon, 24 Jun 2024 12:04:48 +0000
+Message-ID: <322048.c2186418253@nixpkgs.nixlore.dev>
+In-Reply-To: <322048@nixpkgs.nixlore.dev>
+References: <322048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322021
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322048#issuecomment-2186418253
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a619546ecad2a21f1d0208f36f497eaf3582ff95.
+https://github.com/NixOS/nixpkgs/pull/295298#issuecomment-1992380693

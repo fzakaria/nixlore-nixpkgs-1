@@ -1,301 +1,161 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "michaelfranzl" <michaelfranzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.withPackages: relax dependency resolution
-Date: Mon, 24 Jun 2024 16:56:56 +0000
-Message-ID: <321750.c2187013995@nixpkgs.nixlore.dev>
-In-Reply-To: <321750@nixpkgs.nixlore.dev>
-References: <321750@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd NSS module not working (nscd, nsncd, libnss, libc)
+Date: Mon, 24 Jun 2024 17:04:17 +0000
+Message-ID: <322022.c2187026665@nixpkgs.nixlore.dev>
+In-Reply-To: <322022@nixpkgs.nixlore.dev>
+References: <322022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321750#issuecomment-2187013995
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322022#issuecomment-2187026665
+X-GitHub-Login: michaelfranzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@jchv The following flake declares a system that exhibits the issue:
+```nix
+# flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
+    nixos-generators = {
+      url = "github:nix-community/nixos-generators";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+  outputs = { self, nixpkgs, nixos-generators, ... }: {
+    packages.x86_64-linux = {
+      default = nixos-generators.nixosGenerate {
+        system = "x86_64-linux";
+        format = "qcow";
+        modules = [
+          ({ ... }: { nix.registry.nixpkgs.flake = nixpkgs; })
+          ({
+            lib,
+            pkgs,
+            ...
+          }: {
+            services.sshd.enable = true;
+            system.stateVersion = lib.version;
+            users.users.root.password = "root";
+            services.openssh.settings.PermitRootLogin = lib.mkOverride 999 "yes";
+            services.getty.autologinUser = lib.mkOverride 999 "root";
+            services.resolved.enable = true;
+            virtualisation = {
+              libvirtd = {
+                enable = true;
+                nss = {
+                  enable = true;
+                  enableGuest = true;
+                };
+              };
+            };
+          })
+        ];
+      };
+    };
+  };
+}
+```
+I can't attach `flake.lock`, so here quoted for full reproducibility:
+```json
+{
+  "nodes": {
+    "nixlib": {
+      "locked": {
+        "lastModified": 1712450863,
+        "narHash": "sha256-K6IkdtMtq9xktmYPj0uaYc8NsIqHuaAoRBaMgu9Fvrw=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "3c62b6a12571c9a7f65ab037173ee153d539905f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixos-generators": {
+      "inputs": {
+        "nixlib": "nixlib",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1718025593,
+        "narHash": "sha256-WZ1gdKq/9u1Ns/oXuNsDm+W0salonVA0VY1amw8urJ4=",
+        "owner": "nix-community",
+        "repo": "nixos-generators",
+        "rev": "35c20ba421dfa5059e20e0ef2343c875372bdcf3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixos-generators",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1719145550,
+        "narHash": "sha256-K0i/coxxTEl30tgt4oALaylQfxqbotTSNb1/+g+mKMQ=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "e4509b3a560c87a8d4cb6f9992b8915abf9e36d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-24.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixos-generators": "nixos-generators",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
+```
+On the host, build the image and start the VM:
+```sh
+nix build
+cp result/nixos.qcow2 .
+export LIBVIRT_DEFAULT_URI=qemu:///system
+virt-install --disk ./nixos.qcow2 --os-variant=debian11 --name nsstest --import --noautoconsole
+```
+In the VM:
+```sh
+# stub the VM IP address to resolve
+cat <<EOF > /var/lib/libvirt/dnsmasq/virbr0.macs
+[
+  {
+    "domain": "debian11",
+    "macs": [
+      "52:54:00:60:dc:fe"
+    ]
+  }
+]
+EOF
 
-  29 packages marked as broken and skipped:
+cat <<EOF > /var/lib/libvirt/dnsmasq/virbr0.status
+[
+  {
+    "ip-address": "192.168.122.8",
+    "mac-address": "52:54:00:60:dc:fe",
+    "hostname": "debian11",
+    "expiry-time": 1819155914
+  }
+]
+EOF
 
-- golden-cheetah-bin
-- python311Packages.torchWithRocm
-- python311Packages.torchWithRocm.cxxdev
-- python311Packages.torchWithRocm.dev
-- python311Packages.torchWithRocm.dist
-- python311Packages.torchWithRocm.lib
-- python312Packages.torchWithRocm
-- python312Packages.torchWithRocm.cxxdev
-- python312Packages.torchWithRocm.dev
-- python312Packages.torchWithRocm.dist
-- python312Packages.torchWithRocm.lib
-- rocmPackages.mivisionx
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-hip
-- rocmPackages.rdc
-- rocmPackages.rdc.doc
-- rocmPackages_5.mivisionx
-- rocmPackages_5.mivisionx-cpu
-- rocmPackages_5.mivisionx-hip
-- rocmPackages_5.mivisionx-opencl
-- rocmPackages_5.rdc
-- rocmPackages_5.rdc.doc
-- rocmPackages_6.mivisionx
-- rocmPackages_6.mivisionx-cpu
-- rocmPackages_6.mivisionx-hip
-- rocmPackages_6.rdc
-- rocmPackages_6.rdc.doc
-- spring
-- springLobby
-
-  15 packages failed to build:
-
-- open-webui
-- open-webui.dist
-- polymake
-- pynac
-- python311Packages.abjad
-- python311Packages.abjad.dist
-- python312Packages.abjad
-- python312Packages.abjad.dist
-- rocmPackages_5.migraphx
-- rocmPackages_5.miopen (rocmPackages_5.miopen-hip)
-- rocmPackages_5.miopen-opencl
-- rocmPackages_5.rocprofiler
-- singular
-- xyce-parallel
-- xyce-parallel.doc
-
-  233 packages built:
-
-- R
-- R.tex
-- advi
-- apostrophe
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- asymptote
-- asymptote.doc
-- asymptote.info
-- asymptote.man
-- asymptote.tex
-- auctex
-- auctex.tex
-- auto-multiple-choice
-- avrdude
-- avrdudess
-- blahtexml
-- blahtexml.doc
-- bluespec
-- bluespec.doc
-- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
-- catdvi
-- catdvi.dev
-- cddlib
-- clevis
-- clevis.man
-- dblatex
-- dblatexFull
-- denemo
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- digikam
-- disorderfs
-- dot2tex (python311Packages.dot2tex)
-- dot2tex.dist (python311Packages.dot2tex.dist)
-- eclib
-- enblend-enfuse
-- fastcap
-- fastcap.doc
-- frescobaldi
-- frescobaldi.dist
-- gap
-- gap-full
-- gap-minimal
-- gfan
-- giac
-- giac-with-xcas
-- giac.doc
-- gnu-cobol
-- gnu-cobol.bin
-- gnu-cobol.dev
-- gnu-cobol.lib
-- gp2c
-- herwig
-- hid-tools
-- hid-tools.dist
-- hugin
-- iotas
-- ipe
-- jasp-desktop
-- jetbrains.dataspell
-- rep (kakounePlugins.rep)
-- klipper-firmware
-- klipper-flash
-- labplot
-- latte-integrale
-- lcalc
-- lilypond
-- lilypond-unstable
-- lilypond-unstable-with-fonts
-- lilypond-with-fonts
-- luksmeta
-- manim (python311Packages.manim)
-- manim-slides
-- manim-slides.dist
-- manim.dist (python311Packages.manim.dist)
-- mitscheme
-- mitschemeX11
-- ne
-- nuweb
-- openmolcas
-- opentx
-- paperwork
-- paperwork.dist
-- pari
-- postgresql12JitPackages.plr
-- postgresql12Packages.plr
-- postgresql13JitPackages.plr
-- postgresql13Packages.plr
-- postgresql14JitPackages.plr
-- postgresql14Packages.plr
-- postgresqlJitPackages.plr (postgresql15JitPackages.plr)
-- postgresqlPackages.plr (postgresql15Packages.plr)
-- postgresql16JitPackages.plr
-- postgresql16Packages.plr
-- python311Packages.cnvkit
-- python311Packages.cnvkit.dist
-- python311Packages.cypari2
-- python311Packages.cypari2.dist
-- python311Packages.cysignals
-- python311Packages.cysignals.dist
-- python311Packages.fpylll
-- python311Packages.fpylll.dist
-- python311Packages.manim-slides
-- python311Packages.manim-slides.dist
-- python311Packages.pplpy
-- python311Packages.pplpy.dist
-- python311Packages.pplpy.doc
-- python311Packages.primecountpy
-- python311Packages.primecountpy.dist
-- python311Packages.pypandoc
-- python311Packages.pypandoc.dist
-- python311Packages.radian
-- python311Packages.radian.dist
-- python311Packages.rchitect
-- python311Packages.rchitect.dist
-- recoll (python311Packages.recoll)
-- rivet (python311Packages.rivet)
-- python311Packages.rpy2
-- python311Packages.rpy2.dist
-- python311Packages.sphinxcontrib-bayesnet
-- python311Packages.sphinxcontrib-bayesnet.dist
-- python311Packages.sphinxcontrib-tikz
-- python311Packages.sphinxcontrib-tikz.dist
-- python311Packages.unstructured
-- python311Packages.unstructured.dist
-- python312Packages.cnvkit
-- python312Packages.cnvkit.dist
-- python312Packages.cypari2
-- python312Packages.cypari2.dist
-- python312Packages.cysignals
-- python312Packages.cysignals.dist
-- python312Packages.dot2tex
-- python312Packages.dot2tex.dist
-- python312Packages.fpylll
-- python312Packages.fpylll.dist
-- python312Packages.manim
-- python312Packages.manim-slides
-- python312Packages.manim-slides.dist
-- python312Packages.manim.dist
-- python312Packages.pplpy
-- python312Packages.pplpy.dist
-- python312Packages.pplpy.doc
-- python312Packages.primecountpy
-- python312Packages.primecountpy.dist
-- python312Packages.pypandoc
-- python312Packages.pypandoc.dist
-- python312Packages.radian
-- python312Packages.radian.dist
-- python312Packages.rchitect
-- python312Packages.rchitect.dist
-- python312Packages.recoll
-- python312Packages.rivet
-- python312Packages.rpy2
-- python312Packages.rpy2.dist
-- python312Packages.sphinxcontrib-bayesnet
-- python312Packages.sphinxcontrib-bayesnet.dist
-- python312Packages.sphinxcontrib-tikz
-- python312Packages.sphinxcontrib-tikz.dist
-- python312Packages.unstructured
-- python312Packages.unstructured.dist
-- qmk
-- qmk.dist
-- quarto
-- recoll-nox
-- resorter
-- rocmPackages.rocdbgapi (rocmPackages_6.rocdbgapi)
-- rocmPackages.rocdbgapi.doc (rocmPackages_6.rocdbgapi.doc)
-- rocmPackages.rocgdb (rocmPackages_6.rocgdb)
-- rocmPackages.rocprofiler (rocmPackages_6.rocprofiler)
-- rocmPackages.rocr-debug-agent (rocmPackages_6.rocr-debug-agent)
-- rocmPackages_5.miopengemm
-- rocmPackages_5.miopengemm.doc
-- rocmPackages_5.rocdbgapi
-- rocmPackages_5.rocdbgapi.doc
-- rocmPackages_5.rocr-debug-agent
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- sage
-- sageWithDoc
-- sagetex.tex
-- sherpa
-- skribilo
-- solfege
-- spark (spark3 ,spark_3_5)
-- spark_3_4
-- sympow
-- tang
-- tang.man
-- tests.pkg-config.defaultPkgConfigPackages.libR
-- texliveBasic
-- texliveBasic.info
-- texliveBasic.man
-- texliveBookPub
-- texliveBookPub.info
-- texliveBookPub.man
-- texliveConTeXt
-- texliveConTeXt.info
-- texliveConTeXt.man
-- texliveFull
-- texliveFull.info
-- texliveFull.man
-- texliveGUST
-- texliveGUST.info
-- texliveGUST.man
-- texliveMedium
-- texliveMedium.info
-- texliveMedium.man
-- texliveMinimal
-- texliveMinimal.info
-- texliveMinimal.man
-- texliveSmall
-- texliveSmall.info
-- texliveSmall.man
-- texliveTeTeX
-- texliveTeTeX.info
-- texliveTeTeX.man
-- texmacs
-- thepeg
-- therion
-- tinygo
-- vscode-extensions.reditorsupport.r
-- wayback-machine-archiver
-- wayback-machine-archiver.dist
-- xyce
-- xyce.doc
-- yosys-bluespec
-- zettlr
+getent hosts debian11 # this should get the IP address out of the plain text file in /var/lib/libvirt/dnsmasq
+# no result, exit code 2
+```

@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rustc on staging
-Date: Mon, 24 Jun 2024 07:34:34 +0000
-Message-ID: <318674.c2185811720@nixpkgs.nixlore.dev>
-In-Reply-To: <318674@nixpkgs.nixlore.dev>
-References: <318674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] shaderc: 2024.0 -> 2024.1
+Date: Mon, 24 Jun 2024 09:25:09 +0000
+Message-ID: <318574.c2186028345@nixpkgs.nixlore.dev>
+In-Reply-To: <318574@nixpkgs.nixlore.dev>
+References: <318574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2185811720
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318574#issuecomment-2186028345
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The "most correct" thing is probably to do something like point the build process at `pkgsCross.wasi32.stdenv.cc` for its wasm compiler
+> please migrate it to Staging branch
 
-It's generally @Ericson2314's and my intention that pkgsCross shouldn't really be used in this way, within a package.  It's intended to be a convenience for using Nixpkgs, not use in packages, where it causes performance and layering problems.
+Do I push-force here, or do I make a new PR?

@@ -1,19 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supermariowar: init at 2.0-unstable-2024-06-22
-Date: Mon, 24 Jun 2024 17:13:55 +0000
-Message-ID: <321668.r2136357126@nixpkgs.nixlore.dev>
-In-Reply-To: <321668@nixpkgs.nixlore.dev>
-References: <321668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ffcv: fix tests
+Date: Mon, 24 Jun 2024 17:16:18 +0000
+Message-ID: <322042.rc1651369790@nixpkgs.nixlore.dev>
+In-Reply-To: <322042.patch.968cbb1fb658@nixpkgs.nixlore.dev>
+References: <322042@nixpkgs.nixlore.dev> <322042.patch.968cbb1fb658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321668#pullrequestreview-2136357126
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322042#discussion_r1651369790
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
+> @@ -49,14 +54,59 @@ buildPythonPackage rec {
+> [...]
+> +  # doCheck = false;
+> +
+> +  # C/C++ python modules are only in the installed output and not in the build
+> +  # directory. Since tests are run from the build directory python prefers to
+> +  # import the local module first which does not contain the C/C++ python
+> +  # modules and results in an import error. By changing the directory to
+> +  # 'tests' the build directory is no long available and python will import
+> +  # from the store which does contain the C/C++ python modules.
 
-LGTM!
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+what does "the store" refer to here?

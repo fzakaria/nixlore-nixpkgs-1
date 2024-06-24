@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: replace universal-prefetch-url with nix-prefetch-url
-Date: Mon, 24 Jun 2024 13:55:14 +0000
-Message-ID: <322179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: replace universal-prefetch-url with nix-prefetch-url
+Date: Mon, 24 Jun 2024 13:55:15 +0000
+Message-ID: <322179.patch.bc5c2dba6ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <322179@nixpkgs.nixlore.dev>
+References: <322179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322179/commits/bc5c2dba6ec1acfb0ac2eaffddde6426ee2119a5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 It's even less code...
 
-Fixes #321491
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Yaya <github@uwu.is>
 ---
+ .../version-management/gitlab/update.py            | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322179
-base-commit: 6c030876aad8c772f63608dfa49cb7970898c211
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+index 195fce350c28..bb46af27c690 100755
+--- a/pkgs/applications/version-management/gitlab/update.py
++++ b/pkgs/applications/version-management/gitlab/update.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -I nixpkgs=../../../.. -i python3 -p bundix bundler nix-update nix nix-universal-prefetch python3 python3Packages.requests python3Packages.click python3Packages.click-log python3Packages.packaging prefetch-yarn-deps git
++#! nix-shell -I nixpkgs=../../../.. -i python3 -p bundix bundler nix-update nix python3 python3Packages.requests python3Packages.click python3Packages.click-log python3Packages.packaging prefetch-yarn-deps git
+ 
+ import click
+ import click_log
+@@ -49,19 +49,13 @@ class GitLabRepo:
+             reverse=True,
+         )
+         return versions
+-
+     def get_git_hash(self, rev: str):
+         return (
+             subprocess.check_output(
+                 [
+-                    "nix-universal-prefetch",
+-                    "fetchFromGitLab",
+-                    "--owner",
+-                    self.owner,
+-                    "--repo",
+-                    self.repo,
+-                    "--rev",
+-                    rev,
++                    "nix-prefetch-url",
++                    "--unpack",
++                    f"https://gitlab.com/{self.owner}/{self.repo}/-/archive/{rev}/{self.repo}-{rev}.tar.gz",
+                 ]
+             )
+             .decode("utf-8")

@@ -1,43 +1,30 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/private-gpt: remove `drupol` from maintainers
-Date: Mon, 24 Jun 2024 07:14:35 +0000
-Message-ID: <322118.patch.f95c186eb933@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.private-gpt: remove `drupol` from maintainers
+Date: Mon, 24 Jun 2024 07:14:36 +0000
+Message-ID: <322118.patch.b4d41d3a4244@nixpkgs.nixlore.dev>
 In-Reply-To: <322118@nixpkgs.nixlore.dev>
 References: <322118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322118/commits/f95c186eb933644012dffbb6035be0897c99dce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322118/commits/b4d41d3a4244457efcececbf7862529e31e5d13b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/private-gpt.nix | 2 +-
- nixos/tests/private-gpt.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/private-gpt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/private-gpt.nix b/nixos/modules/services/misc/private-gpt.nix
-index 9a3e5317cdb1..ad9b6f5ffa80 100644
---- a/nixos/modules/services/misc/private-gpt.nix
-+++ b/nixos/modules/services/misc/private-gpt.nix
-@@ -117,5 +117,5 @@ in
-     };
+diff --git a/pkgs/development/python-modules/private-gpt/default.nix b/pkgs/development/python-modules/private-gpt/default.nix
+index 37747889b9e2..7012ff5cf5fc 100644
+--- a/pkgs/development/python-modules/private-gpt/default.nix
++++ b/pkgs/development/python-modules/private-gpt/default.nix
+@@ -91,6 +91,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/zylon-ai/private-gpt";
+     license = lib.licenses.asl20;
+     mainProgram = "private-gpt";
+-    maintainers = with lib.maintainers; [ drupol ];
++    maintainers = with lib.maintainers; [ ];
    };
- 
--  meta.maintainers = with lib.maintainers; [ drupol ];
-+  meta.maintainers = with lib.maintainers; [ ];
  }
-diff --git a/nixos/tests/private-gpt.nix b/nixos/tests/private-gpt.nix
-index d19e167cc303..1c90101d2957 100644
---- a/nixos/tests/private-gpt.nix
-+++ b/nixos/tests/private-gpt.nix
-@@ -5,7 +5,7 @@ in
- {
-   name = "private-gpt";
-   meta = with lib.maintainers; {
--    maintainers = [ drupol ];
-+    maintainers = [ ];
-   };
- 
-   nodes = {

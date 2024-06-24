@@ -1,41 +1,49 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] cinnamon.mint-l-theme: 1.9.6 -> 1.9.7
-Date: Mon, 24 Jun 2024 14:25:32 +0000
-Message-ID: <322186.patch.dbc2df7ab8c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] cinnamon.cinnamon-common: Use substituteInPlace --replace-fail
+Date: Mon, 24 Jun 2024 14:25:33 +0000
+Message-ID: <322186.patch.c5ec741eb435@nixpkgs.nixlore.dev>
 In-Reply-To: <322186@nixpkgs.nixlore.dev>
 References: <322186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186/commits/dbc2df7ab8c718baa70a560e2e350ca0a5e91184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186/commits/c5ec741eb435c1f1cd99401605378a5d1d954559
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-l-theme/compare/1444bacf3ff470db05b663b9c5c3a3419decba60...1.9.7
+It is very tiring to maintain these substitutions.
 ---
- pkgs/desktops/cinnamon/mint-l-theme/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../cinnamon/cinnamon-common/default.nix        | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-l-theme/default.nix b/pkgs/desktops/cinnamon/mint-l-theme/default.nix
-index 7d5b84dd8ca0..a9a8a5bd6850 100644
---- a/pkgs/desktops/cinnamon/mint-l-theme/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-l-theme/default.nix
-@@ -8,14 +8,13 @@
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 35a7a2247f5a..a548b8a6503d 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -160,16 +160,17 @@ stdenv.mkDerivation rec {
+       {} +
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-l-theme";
--  version = "1.9.6";
-+  version = "1.9.7";
+     pushd ./files/usr/share/cinnamon/cinnamon-settings
+-      substituteInPlace ./bin/capi.py                     --replace '"/usr/lib"' '"${cinnamon-control-center}/lib"'
+-      substituteInPlace ./bin/SettingsWidgets.py          --replace "/usr/share/sounds" "/run/current-system/sw/share/sounds"
+-      substituteInPlace ./bin/Spices.py                   --replace "subprocess.run(['/usr/bin/" "subprocess.run(['" \
+-                                                          --replace 'subprocess.run(["/usr/bin/' 'subprocess.run(["' \
+-                                                          --replace "msgfmt" "${gettext}/bin/msgfmt"
+-      substituteInPlace ./modules/cs_info.py              --replace "lspci" "${pciutils}/bin/lspci"
+-      substituteInPlace ./modules/cs_themes.py            --replace "$out/share/cinnamon/styles.d" "/run/current-system/sw/share/cinnamon/styles.d"
++      substituteInPlace ./bin/capi.py                     --replace-fail '"/usr/lib"' '"${cinnamon-control-center}/lib"'
++      substituteInPlace ./bin/SettingsWidgets.py          --replace-fail "/usr/share/sounds" "/run/current-system/sw/share/sounds"
++      substituteInPlace ./bin/Spices.py                   --replace-fail "subprocess.run(['/usr/bin/" "subprocess.run(['" \
++                                                          --replace-fail 'subprocess.run(["/usr/bin/' 'subprocess.run(["' \
++                                                          --replace-fail "msgfmt" "${gettext}/bin/msgfmt"
++      substituteInPlace ./modules/cs_info.py              --replace-fail "lspci" "${pciutils}/bin/lspci"
++      substituteInPlace ./modules/cs_themes.py            --replace-fail "$out/share/cinnamon/styles.d" "/run/current-system/sw/share/cinnamon/styles.d"
+     popd
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
--    # They don't really do tags, this is just a named commit.
--    rev = "1444bacf3ff470db05b663b9c5c3a3419decba60";
--    hash = "sha256-n+5PMfNUNJrVSvCXiFdiRQrq6A6WPINcT110J8OV6FQ=";
-+    rev = version;
-+    hash = "sha256-pgb1lkrBRDYgfrLx0/afEuTz+5gZt/IG1u+dn4V7Spo=";
-   };
+-    sed "s| cinnamon-session| ${cinnamon-session}/bin/cinnamon-session|g" -i ./files/usr/bin/cinnamon-session-{cinnamon,cinnamon2d}
++    substituteInPlace ./files/usr/bin/cinnamon-session-{cinnamon,cinnamon2d} \
++      --replace-fail "exec cinnamon-session" "exec ${cinnamon-session}/bin/cinnamon-session"
  
-   nativeBuildInputs = [
+     patchShebangs src/data-to-c.pl
+   '';

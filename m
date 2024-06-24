@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Plausible_2.0.0_=E2=86=92_2.1.0_or_newer?=
-Date: Mon, 24 Jun 2024 08:40:32 +0000
-Message-ID: <321814.closed.1719218432@nixpkgs.nixlore.dev>
-In-Reply-To: <321814@nixpkgs.nixlore.dev>
-References: <321814@nixpkgs.nixlore.dev>
+Subject: Re: Phantom display on Plasma 6.1 Wayland on Nvidia
+Date: Mon, 24 Jun 2024 08:43:33 +0000
+Message-ID: <321603.c2185942263@nixpkgs.nixlore.dev>
+In-Reply-To: <321603@nixpkgs.nixlore.dev>
+References: <321603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321814
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321603#issuecomment-2185942263
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+That's set via `hardware.nvidia.modesetting.enable = true;` and I just confirmed that `cat /sys/module/nvidia_drm/parameters/modeset` prints `Y`.

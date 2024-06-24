@@ -1,33 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Mon, 24 Jun 2024 08:00:30 +0000
-Message-ID: <294504.rc1650529246@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.rc1650520635@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.rc1650520635@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 08:11:28 +0000
+Message-ID: <294504.rc1650543884@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1650529246
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1650543884
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -78,25 +107,37 @@ let
+> @@ -125,70 +165,57 @@ let
 > [...]
-> +      + lib.optionalString stdenv'.isDarwin " -fuse-ld=lld"
-> +      # Makes cross-compiling work when xml2-config can't be executed on the host.
-> +      # Fixed upstream in https://github.com/postgres/postgres/commit/0bc8cebdb889368abdf224aeac8bc197fe4c9ae6
-> +      + lib.optionalString (olderThan "13") " -I${libxml2.dev}/include/libxml2";
-> +
-> +    # This could be removed once the upstream issue is resolved:
-> +    # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
-> +    configureFlagsArray = lib.optionalString (stdenv'.isDarwin && atLeast "16") "LDFLAGS_EX_BE=-Wl,-export_dynamic";
+> -        ${lib.optionalString (!stdenv'.isDarwin) ''
+> -          # Stop lib depending on the -dev output of llvm
+> -          rpath=$(patchelf --print-rpath $out/lib/llvmjit.so)
+> -          nuke-refs -e $out $out/lib/llvmjit.so
+> -          # Restore the correct rpath
+> -          patchelf $out/lib/llvmjit.so --set-rpath "$rpath"
+> -        ''}
+> +        remove-references-to -t "${stdenv'.cc}" $out/lib/llvmjit_types.bc $(find $out/lib/bitcode -type f)
 
-> Shouldn’t that be an array, not a string?
-
-Probably, right, yes.
-
-> Is there any particular reason why it’s not part of the configureFlags?
-
-IIRC, it wasn't passed properly via configureFlags. I will test this again, though.
+Is this intentionally ignoring an error from `find`? If not, I think this can be rewritten as two separate commands (assuming the `$out` is an absolute path).
+```suggestion
+        remove-references-to -t "$NIX_CC" "$out/lib/llvmjit_types.bc"
+        find "$out/lib/bitcode" -type f -exec remove-references-to -t "$NIX_CC" '{}' +
+```

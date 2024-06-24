@@ -1,32 +1,15 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vimPlugins.render-markdown-nvim
-Date: Mon, 24 Jun 2024 06:53:12 +0000
-Message-ID: <322117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: 1.7.35 -> 1.7.36
+Date: Mon, 24 Jun 2024 07:02:56 +0000
+Message-ID: <322116.c2185760350@nixpkgs.nixlore.dev>
+In-Reply-To: <322116@nixpkgs.nixlore.dev>
+References: <322116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322117
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322116#issuecomment-2185760350
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Plugin to improve viewing Markdown files in Neovim
-
-**Metadata**
-
-* homepage URL:
-* source URL: https://github.com/MeanderingProgrammer/markdown.nvim
-* license: mit
-* platforms: all
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322117
+LGTM (good bot!)

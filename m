@@ -1,50 +1,120 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] path-of-building: add desktop item
-Date: Mon, 24 Jun 2024 03:08:59 +0000
-Message-ID: <322089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] path-of-building: add desktop item
+Date: Mon, 24 Jun 2024 03:09:00 +0000
+Message-ID: <322089.patch.30436ac0d7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <322089@nixpkgs.nixlore.dev>
+References: <322089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322089/commits/30436ac0d7d483631ac7d61c7c81e308bfe0d697
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added a desktop item for pob so `pob://` urls on poe ninja etc can be opened directly.
-Also formatted with nixfmt-rfc-style.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/path-of-building/default.nix | 69 +++++++++++++++++++++++--
+ 1 file changed, 64 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322089
-base-commit: b20ba10e4c4a458a56811f9b1907246d1fb38a0a
+diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+index 1e2a2811769a..b3f5549c487c 100644
+--- a/pkgs/games/path-of-building/default.nix
++++ b/pkgs/games/path-of-building/default.nix
+@@ -1,6 +1,21 @@
+-{ stdenv, lib, fetchFromGitHub, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  unzip,
++  meson,
++  ninja,
++  pkg-config,
++  qtbase,
++  qttools,
++  wrapQtAppsHook,
++  icoutils,
++  copyDesktopItems,
++  makeDesktopItem,
++  luajit,
++}:
+ let
+-  data = stdenv.mkDerivation(finalAttrs: {
++  data = stdenv.mkDerivation (finalAttrs: {
+     pname = "path-of-building-data";
+     version = "2.42.0";
+ 
+@@ -42,12 +57,35 @@ stdenv.mkDerivation {
+     hash = "sha256-zhw2PZ6ZNMgZ2hG+a6AcYBkeg7kbBHNc2eSt4if17Wk=";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config qttools wrapQtAppsHook ];
+-  buildInputs = [ qtbase luajit luajit.pkgs.lua-curl ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    qttools
++    wrapQtAppsHook
++    icoutils
++  ] ++ lib.optional stdenv.isLinux copyDesktopItems;
++
++  buildInputs = [
++    qtbase
++    luajit
++    luajit.pkgs.lua-curl
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+     install -Dm555 pobfrontend $out/bin/pobfrontend
++
++    wrestool -x -t 14 ${data.src}/runtime/Path{space}of{space}Building.exe -o pathofbuilding.ico
++    icotool -x pathofbuilding.ico
++
++    for size in 16 32 48 256; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      install -Dm 644 pathofbuilding*"$size"x"$size"*.png \
++        $out/share/icons/hicolor/"$size"x"$size"/apps/pathofbuilding.png
++    done
++    rm pathofbuilding.ico
++
+     runHook postInstall
+   '';
+ 
+@@ -59,6 +97,27 @@ stdenv.mkDerivation {
+     )
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "path-of-building";
++      desktopName = "Path of Building";
++      comment = "Offline build planner for Path of Exile";
++      exec = "pobfrontend %U";
++      terminal = false;
++      type = "Application";
++      icon = "pathofbuilding";
++      categories = [ "Game" ];
++      keywords = [
++        "poe"
++        "pob"
++        "pobc"
++        "path"
++        "exile"
++      ];
++      mimeTypes = [ "x-scheme-handler/pob" ];
++    })
++  ];
++
+   passthru.data = data;
+ 
+   meta = {
+@@ -67,6 +126,6 @@ stdenv.mkDerivation {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.k900 ];
+     mainProgram = "pobfrontend";
+-    broken = stdenv.isDarwin;  # doesn't find uic6 for some reason
++    broken = stdenv.isDarwin; # doesn't find uic6 for some reason
+   };
+ }

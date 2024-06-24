@@ -1,27 +1,15 @@
-From: "danielalvsaaker" <danielalvsaaker@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azurite: init at 3.31.0
-Date: Mon, 24 Jun 2024 17:16:12 +0000
-Message-ID: <322187.rc1651369714@nixpkgs.nixlore.dev>
-In-Reply-To: <322187.rc1651335876@nixpkgs.nixlore.dev>
-References: <322187@nixpkgs.nixlore.dev> <322187.rc1651335876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfwbar: 1.0_beta14 -> 1.0_beta15
+Date: Mon, 24 Jun 2024 17:16:27 +0000
+Message-ID: <322134.c2187046030@nixpkgs.nixlore.dev>
+In-Reply-To: <322134@nixpkgs.nixlore.dev>
+References: <322134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322187#discussion_r1651369714
-X-GitHub-Login: danielalvsaaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322134#issuecomment-2187046030
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azurite.nix b/pkgs/by-name/az/azurite.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-WT1eprN6SBnsfITCopybEHCuxrHvKEhdmVs7xL3cUi0=";
-> +  };
-> +
-> +  npmDepsHash = "sha256-+ptjsz2MDIB/aqu4UxkBLCcehtamFdmswNUsHs23LuE=";
-> +
-> +  nativeBuildInputs = [ pkg-config python3 ];
-> +  buildInputs = [ libsecret ];
-
-And the reason for including it here is simply that the derivation fails to build without.
+@NixOS/nixpkgs-merge-bot merge

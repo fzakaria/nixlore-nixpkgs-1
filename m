@@ -1,37 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.47.1-50893 -> 1.48.2-51225
-Date: Mon, 24 Jun 2024 20:52:14 +0000
-Message-ID: <322263.patch.2c1c3398d2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <322263@nixpkgs.nixlore.dev>
-References: <322263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malwoverview: 5.4.4 -> 5.4.5
+Date: Mon, 24 Jun 2024 20:52:15 +0000
+Message-ID: <322150.r2136723501@nixpkgs.nixlore.dev>
+In-Reply-To: <322150@nixpkgs.nixlore.dev>
+References: <322150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322263/commits/2c1c3398d2fc8f280202f61aa60d9db29f29a644
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322150#pullrequestreview-2136723501
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/93294671-D097-4AD5-97EA-370F269583BE
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 65a323f684fd..84683435f4ee 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.47.1-50893";
-+  version = "1.48.2-51225";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-BiEJDs5cHXkmfT9omxG7uk/6zXdOa/69Zn/Y0HqclQc=";
-+    hash = "sha256-8VukOTt94nstaGRuTQg32HNPEaGBQtJGqRYgKLSD/TY=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "Panky-codes" <Panky-codes@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
-Date: Mon, 24 Jun 2024 08:07:38 +0000
-Message-ID: <321521.rc1650538718@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 08:08:36 +0000
+Message-ID: <321521.rc1650539848@nixpkgs.nixlore.dev>
 In-Reply-To: <321521.rc1650484253@nixpkgs.nixlore.dev>
 References: <321521@nixpkgs.nixlore.dev> <321521.rc1650484253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650538718
-X-GitHub-Login: Panky-codes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#discussion_r1650539848
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,22 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    bash
 > +    shellcheck
 
-Something like this:
-```
-diff --git a/Makefile b/Makefile
-index b06e6f4..184bd20 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1,5 +1,11 @@
- SHELLCHECK := $(shell command -v shellcheck 2>/dev/null)
- 
-+default: all
-+
-+all:
-+
-+.PHONY: all check
-+
- check:
- ifndef SHELLCHECK
-        $(error "cannot find shellcheck; install to run check")
+Maybe the `buildPhase` isn't even needed? It's not like the makefile is doing anything else than running shellcheck. Maybe you could specify these?
+
+```nix
+dontBuild = true;
+doCheck = true;
 ```

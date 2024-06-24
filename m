@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.3.190 -> 1.3.191
-Date: Mon, 24 Jun 2024 09:37:37 +0000
-Message-ID: <322027.merged.1719221857@nixpkgs.nixlore.dev>
-In-Reply-To: <322027@nixpkgs.nixlore.dev>
-References: <322027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxbuddy: 2.2.5 -> 2.2.8
+Date: Mon, 24 Jun 2024 09:44:41 +0000
+Message-ID: <321693.c2186071748@nixpkgs.nixlore.dev>
+In-Reply-To: <321693@nixpkgs.nixlore.dev>
+References: <321693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322027
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321693#issuecomment-2186071748
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc3e71e98767c6e2483875470a73bb556fdc399.
+Result of `nixpkgs-review pr 321693` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- boxbuddy

@@ -1,27 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azurite: init at 3.31.0
-Date: Mon, 24 Jun 2024 17:21:55 +0000
-Message-ID: <322187.rc1651376012@nixpkgs.nixlore.dev>
-In-Reply-To: <322187.rc1651335876@nixpkgs.nixlore.dev>
-References: <322187@nixpkgs.nixlore.dev> <322187.rc1651335876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realvnc-vnc-viewer: revert changes caused by captcha
+Date: Mon, 24 Jun 2024 17:22:54 +0000
+Message-ID: <322152.r2136373390@nixpkgs.nixlore.dev>
+In-Reply-To: <322152@nixpkgs.nixlore.dev>
+References: <322152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322187#discussion_r1651376012
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322152#pullrequestreview-2136373390
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azurite.nix b/pkgs/by-name/az/azurite.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-WT1eprN6SBnsfITCopybEHCuxrHvKEhdmVs7xL3cUi0=";
-> +  };
-> +
-> +  npmDepsHash = "sha256-+ptjsz2MDIB/aqu4UxkBLCcehtamFdmswNUsHs23LuE=";
-> +
-> +  nativeBuildInputs = [ pkg-config python3 ];
-> +  buildInputs = [ libsecret ];
+Approved.
 
-Cool, thanks!
+Result of `nixpkgs-review pr 322152` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- realvnc-vnc-viewer
+
+Works on `aarch64-darwin`.
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cq: init at 2024.06.24-12.10
-Date: Mon, 24 Jun 2024 10:41:53 +0000
-Message-ID: <321821.rc1650796632@nixpkgs.nixlore.dev>
-In-Reply-To: <321821.rc1650662718@nixpkgs.nixlore.dev>
-References: <321821@nixpkgs.nixlore.dev> <321821.rc1650662718@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 10:41:59 +0000
+Message-ID: <321821.rc1650796865@nixpkgs.nixlore.dev>
+In-Reply-To: <321821.rc1650667095@nixpkgs.nixlore.dev>
+References: <321821@nixpkgs.nixlore.dev> <321821.rc1650667095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321821#discussion_r1650796632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321821#discussion_r1650796865
 X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cq/cq/package.nix b/pkgs/by-name/cq/cq/package.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +    "--initialize-at-build-time"
-> +    "--no-server"
-> +    "-H:ReflectionConfigurationFiles=${build-src}/package/reflection-config.json"
-> +  ];
+> +buildGraalvmNativeImage rec {
+> +  pname = "cq";
+> +  version = "2024.02.13-23.14";
 > +
-> +  meta = with lib; {
-> +    description = "Clojure Query: A Command-line Data Processor for JSON, YAML, EDN, XML and more";
-> +    homepage = "https://github.com/markus-wa/cq";
+> +  # we need both src (the prebuild jar)
+> +  src = fetchurl {
+> +    url = "https://github.com/markus-wa/cq/releases/download/${version}/cq.jar";
+> +    sha256 = "sha256-JQp9fBR7jhenXcXSVMFsWosKUsjNxWVU+QnTz0X+dwk=";
 
-TIL, thanks
+Done

@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 24.6.2 -> 24.6.3
-Date: Mon, 24 Jun 2024 11:34:48 +0000
-Message-ID: <322046.merged.1719228888@nixpkgs.nixlore.dev>
-In-Reply-To: <322046@nixpkgs.nixlore.dev>
-References: <322046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: Use cmake flag instead of patch
+Date: Mon, 24 Jun 2024 11:37:43 +0000
+Message-ID: <322019.c2186370040@nixpkgs.nixlore.dev>
+In-Reply-To: <322019@nixpkgs.nixlore.dev>
+References: <322019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322046
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322019#issuecomment-2186370040
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2a5acc859f671f0b9690333d3f8105098674a24.
+Conflict resolved. The PR still has the same content as when it was approved (adds the cmake flag and removes hte patch).

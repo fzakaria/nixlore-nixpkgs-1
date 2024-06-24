@@ -1,15 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sogo: 5.9.1 -> 5.10.0
-Date: Mon, 24 Jun 2024 08:50:42 +0000
-Message-ID: <320644.merged.1719219042@nixpkgs.nixlore.dev>
-In-Reply-To: <320644@nixpkgs.nixlore.dev>
-References: <320644@nixpkgs.nixlore.dev>
+Subject: Re: gnome: many apps don't react at ctrl+backspace
+Date: Mon, 24 Jun 2024 08:50:45 +0000
+Message-ID: <320799.c2185956520@nixpkgs.nixlore.dev>
+In-Reply-To: <320799@nixpkgs.nixlore.dev>
+References: <320799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320644
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320799#issuecomment-2185956520
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e63cfefd1e743ff65b11d8ed00a638062822f5f4.
+Looks like it is this upstream issue: https://gitlab.gnome.org/GNOME/gtk/-/issues/570
+
+According the comments, a fix should be trivial so I opened a MR attempting it: https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/7378
+
+Will test it shortly. **Edit:** Appears to work.

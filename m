@@ -1,29 +1,30 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] selinux-sandbox: add myself as maintainer
-Date: Mon, 24 Jun 2024 03:31:47 +0000
-Message-ID: <322092.patch.cd915a951117@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] unzip: add myself as maintainer
+Date: Mon, 24 Jun 2024 03:31:48 +0000
+Message-ID: <322092.patch.7b8f8c84ee51@nixpkgs.nixlore.dev>
 In-Reply-To: <322092@nixpkgs.nixlore.dev>
 References: <322092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322092/commits/cd915a951117b38ea88ada7e5102717343010896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322092/commits/7b8f8c84ee51e7c92d82e6374c4a39f5533b25d9
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/selinux-sandbox/default.nix | 1 +
+ pkgs/tools/archivers/unzip/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/selinux-sandbox/default.nix b/pkgs/os-specific/linux/selinux-sandbox/default.nix
-index 7b033694ea26..0b4f0a203b81 100644
---- a/pkgs/os-specific/linux/selinux-sandbox/default.nix
-+++ b/pkgs/os-specific/linux/selinux-sandbox/default.nix
-@@ -56,5 +56,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
-     homepage = "https://selinuxproject.org";
-     platforms = platforms.linux;
+diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
+index d7533f0bf90f..ae9a129c766f 100644
+--- a/pkgs/tools/archivers/unzip/default.nix
++++ b/pkgs/tools/archivers/unzip/default.nix
+@@ -102,6 +102,7 @@ stdenv.mkDerivation rec {
+     description = "Extraction utility for archives compressed in .zip format";
+     license = lib.licenses.info-zip;
+     platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ RossComputerGuy ];
+     mainProgram = "unzip";
    };
  }

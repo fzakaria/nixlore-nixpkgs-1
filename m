@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.7.4 -> 0.7.6
-Date: Mon, 24 Jun 2024 06:03:43 +0000
-Message-ID: <322102.merged.1719209023@nixpkgs.nixlore.dev>
-In-Reply-To: <322102@nixpkgs.nixlore.dev>
-References: <322102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] path-of-building: add desktop item
+Date: Mon, 24 Jun 2024 06:04:27 +0000
+Message-ID: <322089.rc1650393144@nixpkgs.nixlore.dev>
+In-Reply-To: <322089.rc1650366135@nixpkgs.nixlore.dev>
+References: <322089@nixpkgs.nixlore.dev> <322089.rc1650366135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322102
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322089#discussion_r1650393144
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b397df943b96500af6e2f45e683190857f76d492.
+> diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+> @@ -59,6 +85,31 @@ stdenv.mkDerivation {
+> [...]
+> +      desktopName = "Path of Building";
+> +      comment = "Offline build planner for Path of Exile";
+> +      exec = "pobfrontend %U";
+> +      terminal = false;
+> +      type = "Application";
+> +      icon = fetchurl {
+> +        name = "PathOfBuilding-logo.png";
+> +        url = "https://avatars.githubusercontent.com/u/60926656?s=200&v=4";
+
+You can use imagemagick's convert to convert it to png.

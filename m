@@ -1,16 +1,15 @@
-From: "Mimoza" <Mimoza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Nextcloud with parameter "dbtableprefix"
-Date: Mon, 24 Jun 2024 08:57:36 +0000
-Message-ID: <320381.c2185971144@nixpkgs.nixlore.dev>
-In-Reply-To: <320381@nixpkgs.nixlore.dev>
-References: <320381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: 3.4.36.6 -> 3.4.36.9
+Date: Mon, 24 Jun 2024 09:05:58 +0000
+Message-ID: <320334.merged.1719219958@nixpkgs.nixlore.dev>
+In-Reply-To: <320334@nixpkgs.nixlore.dev>
+References: <320334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320381#issuecomment-2185971144
-X-GitHub-Login: Mimoza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a different prefix than the default ("nc_" VS "oc_"), so I'll test with `services.nextcloud.settings.dbtableprefix = "your_prefix_";`
-At worst, I'll export/import data of each app  through their interface, hoping it's possible and goes well.
+Merged into master as 0360d94ec3386befc146cc7e3986fa17fb9de3b8.

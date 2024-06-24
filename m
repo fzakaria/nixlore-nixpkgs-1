@@ -1,56 +1,43 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.amaranth: 0.4.5 -> 0.5.0
-Date: Mon, 24 Jun 2024 22:01:54 +0000
-Message-ID: <322278.patch.e280858c815f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.fx2: properly set version
+Date: Mon, 24 Jun 2024 22:01:55 +0000
+Message-ID: <322278.patch.dfb23dddb4d3@nixpkgs.nixlore.dev>
 In-Reply-To: <322278@nixpkgs.nixlore.dev>
 References: <322278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322278/commits/e280858c815faf2e28190b40785fc8d5cd244321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322278/commits/dfb23dddb4d3a31c8110ac3ad23647e2aa93cddc
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/amaranth-lang/amaranth/compare/refs/tags/v0.4.5...v0.5.0
+Needed for downstream use which constrains the version
 ---
- pkgs/development/python-modules/amaranth/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fx2/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
-index 1a096f01606f..0bf6d2515ef2 100644
---- a/pkgs/development/python-modules/amaranth/default.nix
-+++ b/pkgs/development/python-modules/amaranth/default.nix
-@@ -4,6 +4,7 @@
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/fx2/default.nix b/pkgs/development/python-modules/fx2/default.nix
+index 52711cead2d0..29809ebdfa5f 100644
+--- a/pkgs/development/python-modules/fx2/default.nix
++++ b/pkgs/development/python-modules/fx2/default.nix
+@@ -5,6 +5,7 @@
    fetchFromGitHub,
-   pdm-backend,
-+  jschon,
-   pyvcd,
-   jinja2,
-   importlib-resources,
-@@ -20,14 +21,14 @@
- buildPythonPackage rec {
-   pname = "amaranth";
-   format = "pyproject";
--  version = "0.4.5";
-+  version = "0.5.0";
-   disabled = pythonOlder "3.8";
+   sdcc,
+   libusb1,
++  setuptools-scm,
+   crcmod,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "amaranth-lang";
-     repo = "amaranth";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-g9dn6gUTdFHz9GMWHERsRLWHoI3E7vjuQDK0usbZO7g=";
-+    hash = "sha256-+EV2NgYSuCbYTQKeBUN+/D0attfrJ3cso7U6RjLEIbg=";
+@@ -20,7 +21,10 @@ buildPythonPackage rec {
+     hash = "sha256-PtWxjT+97+EeNMN36zOT1+ost/w3lRRkaON3Cl3dpp4=";
    };
  
-   nativeBuildInputs = [
-@@ -37,6 +38,7 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ sdcc ];
++  nativeBuildInputs = [
++    setuptools-scm
++    sdcc
++  ];
  
-   dependencies =
-     [
-+      jschon
-       jinja2
-       pyvcd
-     ]
+   propagatedBuildInputs = [
+     libusb1

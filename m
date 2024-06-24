@@ -1,41 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ca5ua1" <ca5ua1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipfs-cluster: 1.1.0 -> 1.1.1
-Date: Mon, 24 Jun 2024 02:31:48 +0000
-Message-ID: <322082.patch.4465c275aad6@nixpkgs.nixlore.dev>
-In-Reply-To: <322082@nixpkgs.nixlore.dev>
-References: <322082@nixpkgs.nixlore.dev>
+Subject: ZeroTier One: ERROR: unable to parse local.conf (root element is not a JSON object)
+Date: Mon, 24 Jun 2024 02:32:59 +0000
+Message-ID: <322083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322082/commits/4465c275aad68075a82e8009cdc570239f37ddf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322083
+X-GitHub-Login: ca5ua1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ipfs-cluster/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+ZeroTier systemd service fails with following error at nixos unstable:
+```
+zerotier-one[50525]: ERROR: unable to parse local.conf (root element is not a JSON object)
+systemd[1]: zerotierone.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: zerotierone.service: Failed with result 'exit-code'.
+systemd[1]: zerotierone.service: Scheduled restart job, restart counter is at 5.
+systemd[1]: zerotierone.service: Start request repeated too quickly.
+systemd[1]: zerotierone.service: Failed with result 'exit-code'.
+systemd[1]: Failed to start ZeroTierOne.
+```
+By checking that local.conf, we can see funny thing, it's literal 'null':
+```
+nixos ➤ sudo cat /var/lib/zerotier-one/local.conf  
+null
+```
+Here is quick fix:
+```
+services.zerotierone.localConf = { 
+  settings = { 
+    softwareUpdate = "disable";
+  };
+};
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Don't have any `services.zerotierone.localConf` options
+2. Start/restart zerotier service
 
-diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
-index 9a76be5704af..ebdb19ee5b77 100644
---- a/pkgs/applications/networking/ipfs-cluster/default.nix
-+++ b/pkgs/applications/networking/ipfs-cluster/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "ipfs-cluster";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
--  vendorHash = "sha256-U7zh0MmuDmKQWa4uyoFDctPUfq+52Im6t2TFyWIGXAs=";
-+  vendorHash = "sha256-pCp2ox08wWUdAnqBqoiMLy/qBQg1PsNnMl8nLCNifC8=";
- 
-   src = fetchFromGitHub {
-     owner = "ipfs-cluster";
-     repo = "ipfs-cluster";
-     rev = "v${version}";
--    hash = "sha256-z08LLJ/SI833wMpZJ25WDrc66Y4R5i2uGlE7Nc30Kk0=";
-+    hash = "sha256-FnofI7IpG0hA9/60cILbQ7xnGKJ2zdYk/pRZPTyOmzA=";
-   };
- 
-   meta = with lib; {
+### Notify maintainers
+
+@sjmackenzie
+@zimbatm
+@ehmry
+@obadz
+@danielfullmer
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.6-zen1, NixOS, 24.11 (Vicuna), 24.11.20240622.9693852`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(casual): `""`
+ - nixpkgs: `/home/casual/.nix-defexpr/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322083

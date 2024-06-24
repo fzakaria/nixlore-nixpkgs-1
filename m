@@ -1,20 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b4: 0.13.0 -> 0.14.0
-Date: Mon, 24 Jun 2024 12:37:31 +0000
-Message-ID: <322160.c2186481797@nixpkgs.nixlore.dev>
-In-Reply-To: <322160@nixpkgs.nixlore.dev>
-References: <322160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.crosvm: fix build
+Date: Mon, 24 Jun 2024 12:38:01 +0000
+Message-ID: <322149.merged.1719232681@nixpkgs.nixlore.dev>
+In-Reply-To: <322149@nixpkgs.nixlore.dev>
+References: <322149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322160#issuecomment-2186481797
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322149
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- b4
-- b4.dist
+Merged into master as d213fa697f0af06f504e1ebd37a7bca78bc0e868.

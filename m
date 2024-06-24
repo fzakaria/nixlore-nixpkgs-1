@@ -1,21 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "rdmolony" <rdmolony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmctl: init at v0.99-unstable-2024-05-14
-Date: Mon, 24 Jun 2024 16:17:27 +0000
-Message-ID: <321521.r2136250499@nixpkgs.nixlore.dev>
-In-Reply-To: <321521@nixpkgs.nixlore.dev>
-References: <321521@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 23.11 Pantheon Crashes with SegmentationFault
+Date: Mon, 24 Jun 2024 16:27:42 +0000
+Message-ID: <321554.c2186964276@nixpkgs.nixlore.dev>
+In-Reply-To: <321554@nixpkgs.nixlore.dev>
+References: <321554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321521#pullrequestreview-2136250499
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321554#issuecomment-2186964276
+X-GitHub-Login: rdmolony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks a lot @bobby285271 for your help. 
 
-- [x] verified github id: https://api.github.com/user/33182938
-
-Feel free to ping me for merge once ofborg is done with eval and 2 linux builds.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+I've updated NixOS & am closing this issue as it relates to a now deprecated NixOS version - my apologies

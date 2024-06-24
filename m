@@ -1,19 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome: many apps don't react at ctrl+backspace
-Date: Mon, 24 Jun 2024 08:50:45 +0000
-Message-ID: <320799.c2185956520@nixpkgs.nixlore.dev>
-In-Reply-To: <320799@nixpkgs.nixlore.dev>
-References: <320799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc-toolkit: 0.3.0 -> 0.4.0
+Date: Mon, 24 Jun 2024 08:54:54 +0000
+Message-ID: <320870.c2185964928@nixpkgs.nixlore.dev>
+In-Reply-To: <320870@nixpkgs.nixlore.dev>
+References: <320870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320799#issuecomment-2185956520
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320870#issuecomment-2185964928
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it is this upstream issue: https://gitlab.gnome.org/GNOME/gtk/-/issues/570
+> but it's a big rebuild so maybe I can tell you if it works in the morning.
 
-According the comments, a fix should be trivial so I opened a MR attempting it: https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/7378
+I have just discovered that I can use `system.replaceRuntimeDependencies` to test patches without rebuilding half the world, and can confirm that the patch fixes the issue for me.
 
-Will test it shortly. **Edit:** Appears to work.
+Tested with:
+
+```nix
+  system.replaceRuntimeDependencies = [
+    {
+      original = pkgs.pipewire;
+      replacement = pkgs.pipewire.overrideAttrs (old: {
+        patches = (old.patches or []) ++ [
+          (pkgs.fetchpatch {
+            url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/2048.patch";
+            hash = "sha256-UQTWnw2fJ8Sx+eMaUmbJEFopV3HPr63v4xVtk0z3/xM=";
+          })
+        ];
+      });
+    }
+  ];
+```

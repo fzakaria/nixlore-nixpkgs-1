@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.rfc8785: init at 0.1.3
-Date: Mon, 24 Jun 2024 11:34:32 +0000
-Message-ID: <322147.r2135545197@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 11:35:03 +0000
+Message-ID: <322147.merged.1719228903@nixpkgs.nixlore.dev>
 In-Reply-To: <322147@nixpkgs.nixlore.dev>
 References: <322147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322147#pullrequestreview-2135545197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322147
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as b4eaf50471fa7fc828334a77141e3cd3f7e4601c.

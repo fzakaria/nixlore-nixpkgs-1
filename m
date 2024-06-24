@@ -1,15 +1,62 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gei: init at 1.7.1
-Date: Mon, 24 Jun 2024 12:01:46 +0000
-Message-ID: <283637.merged.1719230506@nixpkgs.nixlore.dev>
-In-Reply-To: <283637@nixpkgs.nixlore.dev>
-References: <283637@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bcachefs-tools fails to cross-compile
+Date: Mon, 24 Jun 2024 16:18:41 +0000
+Message-ID: <283926.c2186947873@nixpkgs.nixlore.dev>
+In-Reply-To: <283926@nixpkgs.nixlore.dev>
+References: <283926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283637
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283926#issuecomment-2186947873
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f944e0d0c93390d8579dc99ac0082efacd75960c.
+I was able to fix this partially with this diff:
+```patch
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 14f668bf5b67..c3b36b15de81 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -6,6 +6,7 @@
+   libuuid,
+   libsodium,
+   keyutils,
++  binutils,
+   liburcu,
+   zlib,
+   libaio,
+@@ -44,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rustPlatform.cargoSetupHook
+     rustPlatform.bindgenHook
+     makeWrapper
+-  ];
++  ] ++ lib.optional stdenv.isAarch64 binutils.bintools;
+ 
+   buildInputs = [
+     libaio
+```
+That fixed the issue but seems like our libraries are incompatible?
+```log
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -ludev: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/wnl1c1dbg60i00jqpxapfd70bhm3mgq3-systemd-minimal-libs-aarch64-unknown-linux-gnu-255.6/lib/libudev.so when searching for -ludev
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/sr2520ilxww86sqscwsj7cynh38zyvxf-keyutils-aarch64-unknown-linux-gnu-1.6.3-lib/lib/libkeyutils.so when searching for -lkeyutils
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/sr2520ilxww86sqscwsj7cynh38zyvxf-keyutils-aarch64-unknown-linux-gnu-1.6.3-lib/lib/libkeyutils.a when searching for -lkeyutils
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lkeyutils: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/sr2520ilxww86sqscwsj7cynh38zyvxf-keyutils-aarch64-unknown-linux-gnu-1.6.3-lib/lib/libkeyutils.so when searching for -lkeyutils
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -laio: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/wnl1c1dbg60i00jqpxapfd70bhm3mgq3-systemd-minimal-libs-aarch64-unknown-linux-gnu-255.6/lib/libudev.so when searching for -ludev
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -ludev: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/wnl1c1dbg60i00jqpxapfd70bhm3mgq3-systemd-minimal-libs-aarch64-unknown-linux-gnu-255.6/lib/libudev.so when searching for -ludev
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/8rrs7z9q3ia5i5wpxfmiyh9x6ibm2ab3-liburcu-aarch64-unknown-linux-gnu-0.14.0/lib/liburcu-common.so when searching for -lurcu-common
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lurcu-common: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/8rrs7z9q3ia5i5wpxfmiyh9x6ibm2ab3-liburcu-aarch64-unknown-linux-gnu-0.14.0/lib/liburcu-common.so when searching for -lurcu-common
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/8rrs7z9q3ia5i5wpxfmiyh9x6ibm2ab3-liburcu-aarch64-unknown-linux-gnu-0.14.0/lib/liburcu.so when searching for -lurcu
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lurcu: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/8rrs7z9q3ia5i5wpxfmiyh9x6ibm2ab3-liburcu-aarch64-unknown-linux-gnu-0.14.0/lib/liburcu.so when searching for -lurcu
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/sr2520ilxww86sqscwsj7cynh38zyvxf-keyutils-aarch64-unknown-linux-gnu-1.6.3-lib/lib/libkeyutils.so when searching for -lkeyutils
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/sr2520ilxww86sqscwsj7cynh38zyvxf-keyutils-aarch64-unknown-linux-gnu-1.6.3-lib/lib/libkeyutils.a when searching for -lkeyutils
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: cannot find -lkeyutils: No such file or directory
+       >           /nix/store/wwfrj9kvfi14xclc38qfwm71ah6aawdh-binutils-2.41/bin/ld: skipping incompatible /nix/store/sr2520ilxww86sqscwsj7cynh38zyvxf-keyutils-aarch64-unknown-linux-gnu-1.6.3-lib/lib/libkeyutils.so when searching for -lkeyutils
+       >           collect2: error: ld returned 1 exit status
+```

@@ -1,42 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python311Packages.niapy: test with pytest7
-Date: Mon, 24 Jun 2024 10:32:19 +0000
-Message-ID: <322145.patch.9619366cdfd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python311Packages.niapy: add xdist to speed up test execution
+Date: Mon, 24 Jun 2024 10:32:20 +0000
+Message-ID: <322145.patch.f72ecfd58fec@nixpkgs.nixlore.dev>
 In-Reply-To: <322145@nixpkgs.nixlore.dev>
 References: <322145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/9619366cdfd8654535f781ab283aa44d2d1506d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/f72ecfd58fec6e3392206c525b22cd609f149164
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails with pytest8 https://redirect.github.com/NiaOrg/NiaPy/issues/510
-and patch doesn't cleanly apply https://redirect.github.com/NiaOrg/NiaPy/pull/512
 ---
- pkgs/development/python-modules/niapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/niapy/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
-index 60308f21573f..17457f8552cd 100644
+index 17457f8552cd..f7cfecd8a5c1 100644
 --- a/pkgs/development/python-modules/niapy/default.nix
 +++ b/pkgs/development/python-modules/niapy/default.nix
-@@ -7,7 +7,7 @@
-   openpyxl,
+@@ -8,6 +8,7 @@
    pandas,
    poetry-core,
--  pytestCheckHook,
-+  pytest7CheckHook,
+   pytest7CheckHook,
++  pytest-xdist,
    pythonOlder,
  }:
  
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
+@@ -34,7 +35,7 @@ buildPythonPackage rec {
      pandas
    ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytest7CheckHook ];
+-  nativeCheckInputs = [ pytest7CheckHook ];
++  nativeCheckInputs = [ pytest7CheckHook pytest-xdist ];
  
    pythonImportsCheck = [ "niapy" ];
  

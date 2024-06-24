@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] python3Packages.amaranth-soc: fix fetchFromGitHub hash stability
-Date: Mon, 24 Jun 2024 13:01:08 +0000
-Message-ID: <321799.merged.1719234068@nixpkgs.nixlore.dev>
-In-Reply-To: <321799@nixpkgs.nixlore.dev>
-References: <321799@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: arrow-cpp (staging branch)
+Date: Mon, 24 Jun 2024 13:06:03 +0000
+Message-ID: <322003.c2186540338@nixpkgs.nixlore.dev>
+In-Reply-To: <322003@nixpkgs.nixlore.dev>
+References: <322003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321799
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322003#issuecomment-2186540338
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 90bd1b26e23760742fdcb6152369919098f05417.
+Fixed at #322021

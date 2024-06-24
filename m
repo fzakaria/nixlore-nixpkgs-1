@@ -1,119 +1,48 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "danielalvsaaker" <danielalvsaaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] cinnamon.nemo-python: Set up python search path earlier
-Date: Mon, 24 Jun 2024 14:25:38 +0000
-Message-ID: <322186.patch.d08a3f7e966a@nixpkgs.nixlore.dev>
-In-Reply-To: <322186@nixpkgs.nixlore.dev>
-References: <322186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] azurite: init at 3.31.0
+Date: Mon, 24 Jun 2024 14:27:32 +0000
+Message-ID: <322187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322186/commits/d08a3f7e966a5b9748883bc767da41cc3e059026
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322187
+X-GitHub-Login: danielalvsaaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if this can help with some of the race conditions that I don't understand.
----
- .../cinnamon/folder-color-switcher/default.nix         |  9 +++------
- .../cinnamon/nemo-extensions/nemo-python/default.nix   | 10 ++++------
- .../nemo-extensions/nemo-python/python-path.patch      |  2 +-
- pkgs/desktops/cinnamon/nemo/wrapper.nix                |  5 ++++-
- 4 files changed, 12 insertions(+), 14 deletions(-)
+## Description of changes
+[Azurite](https://github.com/Azure/Azurite) is a lightweight server clone of Azure Storage that simulates most of the commands supported by it with minimal dependencies.
 
-diff --git a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-index 06ff85ff5046..9870ed046d34 100644
---- a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-+++ b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-@@ -41,12 +41,9 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  preFixup = ''
--    # For Gdk.cairo_surface_create_from_pixbuf()
--    # TypeError: Couldn't find foreign struct converter for 'cairo.Surface'
--    buildPythonPath ${python3.pkgs.pycairo}
--    patchPythonScript $out/share/nemo-python/extensions/nemo-folder-color-switcher.py
--  '';
-+  # For Gdk.cairo_surface_create_from_pixbuf()
-+  # TypeError: Couldn't find foreign struct converter for 'cairo.Surface'
-+  passthru.nemoPythonExtensionDeps = [ python3.pkgs.pycairo ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/linuxmint/folder-color-switcher";
-diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix
-index 8b6f5f07a1c3..f2a872b71e96 100644
---- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix
-@@ -8,7 +8,6 @@
- , gtk3
- , nemo
- , python3
--, substituteAll
- }:
- 
- let
-@@ -25,11 +24,8 @@ stdenv.mkDerivation rec {
-     # https://github.com/NixOS/nixpkgs/issues/78327
-     ./load-extensions-from-env.patch
- 
--    # Required for pygobject_init ().
--    (substituteAll {
--      src = ./python-path.patch;
--      env = "${python3.pkgs.pygobject3}/${python3.sitePackages}";
--    })
-+    # Pick up all passthru.nemoPythonExtensionDeps via nemo-with-extensions wrapper
-+    ./python-path.patch
-   ];
- 
-   nativeBuildInputs = [
-@@ -54,6 +50,8 @@ stdenv.mkDerivation rec {
- 
-   PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
- 
-+  passthru.nemoPythonExtensionDeps = [ python3.pkgs.pygobject3 ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-python";
-     description = "Python bindings for the Nemo extension library";
-diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch
-index bf6db93385c8..62a6a7043076 100644
---- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch
-+++ b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch
-@@ -7,7 +7,7 @@ index 8d2acdb..ee24143 100644
-  	
-  	debug("Sanitize the python search path");
- -	PyRun_SimpleString("import sys; sys.path = [path for path in sys.path if path]");
--+	PyRun_SimpleString("import sys; sys.path = [path for path in sys.path if path]; sys.path.append('@env@')");
-++	PyRun_SimpleString("import sys; import os; sys.path = [path for path in sys.path if path]; sys.path += os.getenv(\"NEMO_PYTHON_SEARCH_PATH\").split(os.pathsep)");
-  	if (PyErr_Occurred())
-  	{
-  		PyErr_Print();
-diff --git a/pkgs/desktops/cinnamon/nemo/wrapper.nix b/pkgs/desktops/cinnamon/nemo/wrapper.nix
-index 604247566b84..0c9cba55370c 100644
---- a/pkgs/desktops/cinnamon/nemo/wrapper.nix
-+++ b/pkgs/desktops/cinnamon/nemo/wrapper.nix
-@@ -3,12 +3,14 @@
- , makeWrapper
- , nemo
- , nemoExtensions
-+, python3
- , extensions ? [ ]
- , useDefaultExtensions ? true
- }:
- 
- let
-   selectedExtensions = extensions ++ (lib.optionals useDefaultExtensions nemoExtensions);
-+  nemoPythonExtensionsDeps = lib.concatMap (x: x.nemoPythonExtensionDeps or []) selectedExtensions;
- in
- symlinkJoin {
-   name = "nemo-with-extensions-${nemo.version}";
-@@ -21,7 +23,8 @@ symlinkJoin {
-     for f in $(find $out/bin/ $out/libexec/ -type l -not -path "*/.*"); do
-       wrapProgram "$f" \
-         --set "NEMO_EXTENSION_DIR" "$out/${nemo.extensiondir}" \
--        --set "NEMO_PYTHON_EXTENSION_DIR" "$out/share/nemo-python/extensions"
-+        --set "NEMO_PYTHON_EXTENSION_DIR" "$out/share/nemo-python/extensions" \
-+        --set "NEMO_PYTHON_SEARCH_PATH" "${python3.pkgs.makePythonPath nemoPythonExtensionsDeps}"
-     done
- 
-     # Don't populate the same nemo actions twice when having this globally installed
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322187
+base-commit: 5a4d916a63f6314c1b40fa8c1045d4bf21d19227

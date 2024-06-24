@@ -1,23 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydrawise: 2024.6.4 -> 2024.6.5
+Subject: [PATCH 1/1] pdns-recursor: 5.0.4 -> 5.0.6
 Date: Mon, 24 Jun 2024 19:59:31 +0000
-Message-ID: <322238.c2187305051@nixpkgs.nixlore.dev>
-In-Reply-To: <322238@nixpkgs.nixlore.dev>
-References: <322238@nixpkgs.nixlore.dev>
+Message-ID: <322252.patch.ccfa6066a0a8@nixpkgs.nixlore.dev>
+In-Reply-To: <322252@nixpkgs.nixlore.dev>
+References: <322252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322238#issuecomment-2187305051
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322252/commits/ccfa6066a0a85458ca70c4c538b7f560937fb744
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/by-name/pd/pdns-recursor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  5 packages built:
-
-- home-assistant-component-tests.hydrawise
-- python311Packages.pydrawise
-- python311Packages.pydrawise.dist
-- python312Packages.pydrawise
-- python312Packages.pydrawise.dist
+diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
+index 6de1ebd93f36..191b405e03c4 100644
+--- a/pkgs/by-name/pd/pdns-recursor/package.nix
++++ b/pkgs/by-name/pd/pdns-recursor/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns-recursor";
+-  version = "5.0.4";
++  version = "5.0.6";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-1SqrEIoK2ei+HeIXmmk7uF6ZXGpNlYpQcC3Pee7I7yg=";
++    hash = "sha256-2QiF0qu33f6XQc2Pv1ubppAilsd7L1Ekh3kGZZHvPzI=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {

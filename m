@@ -1,50 +1,129 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-eval-jobs: 2.22.0 -> 2.22.1
-Date: Mon, 24 Jun 2024 11:41:55 +0000
-Message-ID: <322154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-eval-jobs: 2.22.0 -> 2.22.1
+Date: Mon, 24 Jun 2024 11:41:56 +0000
+Message-ID: <322154.patch.0394bcf6cb5d@nixpkgs.nixlore.dev>
+In-Reply-To: <322154@nixpkgs.nixlore.dev>
+References: <322154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322154/commits/0394bcf6cb5d1a799ec5dde5bc7cf9d7b5243dc1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This mainly fixes various macOS issues, so we can get rid of 2.19.
-I want to backport this pull request because even the old version 2.19 crashes in certain circumstances on macOS.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package-management/nix-eval-jobs/2.19.nix | 47 -------------------
+ .../nix-eval-jobs/default.nix                 |  6 ++-
+ pkgs/top-level/all-packages.nix               | 11 ++---
+ 3 files changed, 7 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix-eval-jobs/2.19.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322154
-base-commit: 980f61acef11760db65c632d0b6b0dd345b6f321
+diff --git a/pkgs/tools/package-management/nix-eval-jobs/2.19.nix b/pkgs/tools/package-management/nix-eval-jobs/2.19.nix
+deleted file mode 100644
+index bf2d48e4adfb..000000000000
+--- a/pkgs/tools/package-management/nix-eval-jobs/2.19.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib
+-, boost
+-, cmake
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, nix
+-, nlohmann_json
+-, pkg-config
+-, stdenv
+-}:
+-stdenv.mkDerivation rec {
+-  pname = "nix-eval-jobs";
+-  version = "2.19.4";
+-  src = fetchFromGitHub {
+-    owner = "nix-community";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-97ZqhTMqnAr1rzEy96faceWzFyWexnYbH1aTfc1y0JE=";
+-  };
+-  buildInputs = [
+-    boost
+-    nix
+-    nlohmann_json
+-  ];
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    # nlohmann_json can be only discovered via cmake files
+-    cmake
+-  ];
+-
+-  # Since this package is intimately tied to a specific Nix release, we
+-  # propagate the Nix used for building it to make it easier for users
+-  # downstream to reference it.
+-  passthru = { inherit nix; };
+-
+-  meta = {
+-    description = "Hydra's builtin hydra-eval-jobs as a standalone";
+-    homepage = "https://github.com/nix-community/nix-eval-jobs";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ adisbladis mic92 ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "nix-eval-jobs";
+-  };
+-}
+diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+index 15a095f6c3b1..0417b5c294de 100644
+--- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
++++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , meson
+ , ninja
++, curl
+ , nix
+ , nlohmann_json
+ , pkg-config
+@@ -11,16 +12,17 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "nix-eval-jobs";
+-  version = "2.22.0";
++  version = "2.22.1";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Foi9FUuwKBUVExR3uEJEGsNRCGkkoNDj0yEhASanGCM=";
++    hash = "sha256-zvi2YfvlOLtui2JFhPs2qybpnJR3/2luMfp8t/eMh54=";
+   };
+   buildInputs = [
+     boost
+     nix
++    curl
+     nlohmann_json
+   ];
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9bf07a0b566..d1b3c0398e36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39455,14 +39455,9 @@ with pkgs;
+ 
+   dnadd = callPackage ../tools/nix/dnadd { };
+ 
+-  nix-eval-jobs = if stdenv.isDarwin then
+-    callPackage ../tools/package-management/nix-eval-jobs/2.19.nix {
+-      nix = nixVersions.nix_2_19;
+-    }
+-  else
+-    callPackage ../tools/package-management/nix-eval-jobs {
+-      nix = nixVersions.nix_2_22;
+-    };
++  nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs {
++    nix = nixVersions.nix_2_22;
++  };
+ 
+   nix-doc = callPackage ../tools/package-management/nix-doc { };
+ 

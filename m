@@ -1,23 +1,22 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duckstation: 0.1.6658 -> 0.1.6759
-Date: Mon, 24 Jun 2024 21:40:57 +0000
-Message-ID: <322093.r2136834494@nixpkgs.nixlore.dev>
-In-Reply-To: <322093@nixpkgs.nixlore.dev>
-References: <322093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pykakasi: 2.2.1 -> 2.3.0
+Date: Mon, 24 Jun 2024 21:41:09 +0000
+Message-ID: <322241.c2187457320@nixpkgs.nixlore.dev>
+In-Reply-To: <322241@nixpkgs.nixlore.dev>
+References: <322241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322093#pullrequestreview-2136834494
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322241#issuecomment-2187457320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 322241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 322093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  4 packages built:
 
-  1 package built:
-
-- duckstation
-
-Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
+- python311Packages.pykakasi
+- python311Packages.pykakasi.dist
+- spotdl
+- spotdl.dist

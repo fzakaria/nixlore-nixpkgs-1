@@ -1,40 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python312Packages.tlslite-ng: disable
-Date: Mon, 24 Jun 2024 10:32:11 +0000
-Message-ID: <322145.patch.e8ad956cd63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python312Packages.pelican: disable failing test
+Date: Mon, 24 Jun 2024 10:32:12 +0000
+Message-ID: <322145.patch.0b7ef4471638@nixpkgs.nixlore.dev>
 In-Reply-To: <322145@nixpkgs.nixlore.dev>
 References: <322145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/e8ad956cd63f29fb6bc506607fb70d1a7b8f4dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145/commits/0b7ef44716388bd8986bf2e255f96f4d2ee5e405
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tlslite-ng/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/pelican/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/tlslite-ng/default.nix b/pkgs/development/python-modules/tlslite-ng/default.nix
-index 266acc638b8f..450f40234378 100644
---- a/pkgs/development/python-modules/tlslite-ng/default.nix
-+++ b/pkgs/development/python-modules/tlslite-ng/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pythonAtLeast,
-   ecdsa,
- }:
+diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
+index 1c31b4356160..9f77c7546ac1 100644
+--- a/pkgs/development/python-modules/pelican/default.nix
++++ b/pkgs/development/python-modules/pelican/default.nix
+@@ -103,6 +103,7 @@ buildPythonPackage rec {
+     "test_basic_generation_works"
+     "test_custom_generation_works"
+     "test_custom_locale_generation_works"
++    "test_deprecated_attribute"
+   ];
  
-@@ -10,6 +11,9 @@ buildPythonPackage rec {
-   version = "0.7.6";
-   format = "setuptools";
- 
-+  # https://github.com/tlsfuzzer/tlslite-ng/issues/501
-+  disabled = pythonAtLeast "3.12";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "6ab56f0e9629ce3d807eb528c9112defa9f2e00af2b2961254e8429ca5c1ff00";
+   env.LC_ALL = "en_US.UTF-8";

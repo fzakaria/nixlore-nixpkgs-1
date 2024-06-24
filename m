@@ -1,15 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mullvad-vpn "APP IS OUT OF SYNC" after 24.05 upgrade
-Date: Mon, 24 Jun 2024 08:36:36 +0000
-Message-ID: <321971.c2185928735@nixpkgs.nixlore.dev>
-In-Reply-To: <321971@nixpkgs.nixlore.dev>
-References: <321971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Plausible_2.0.0_=E2=86=92_2.1.0_or_newer?=
+Date: Mon, 24 Jun 2024 08:40:32 +0000
+Message-ID: <321814.c2185936980@nixpkgs.nixlore.dev>
+In-Reply-To: <321814@nixpkgs.nixlore.dev>
+References: <321814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321971#issuecomment-2185928735
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321814#issuecomment-2185936980
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might it be that `pkgs.mullvad` (2024.1) is out of date? `pkgs.mullvad-vpn` is on 2024.3. @cole-h could you check if you can upgrade the package, please?
+We're already tracking this in https://github.com/NixOS/nixpkgs/issues/314768

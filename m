@@ -1,35 +1,31 @@
 From: "zxexz" <eric@genhealth.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fix json formatting. revert cudaPackages_12 version (current cudnn in nixpkgs, supports up to 12.3, need to upgrade to latest)
-Date: Mon, 24 Jun 2024 01:26:56 +0000
-Message-ID: <322075.patch.e53d176f272f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] oh, it's actually 12.2
+Date: Mon, 24 Jun 2024 01:26:57 +0000
+Message-ID: <322075.patch.0b6f2f591f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <322075@nixpkgs.nixlore.dev>
 References: <322075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322075/commits/e53d176f272fb8351799ee922b0930cc27dcbf0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322075/commits/0b6f2f591f6fc6416a6a1a6d3f905f9488ab7d68
 X-GitHub-Login: zxexz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda/manifests/feature_12.4.1.json        | 3184 ++++++++---------
- .../cuda/manifests/feature_12.5.0.json        | 2584 ++++++-------
- .../cuda/manifests/redistrib_12.4.1.json      | 2238 ++++++------
- .../cuda/manifests/redistrib_12.5.0.json      | 1878 +++++-----
- .../cutensor/manifests/feature_2.0.1.json     |   82 +-
- .../cutensor/manifests/redistrib_2.0.1.json   |   58 +-
- pkgs/top-level/all-packages.nix               |    2 +-
- 7 files changed, 5013 insertions(+), 5013 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 299788 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.4.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.4.1.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.5.0.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.5.0.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.4.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.4.1.json
-diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.5.0.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.5.0.json
-diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.1.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.1.json
-diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.1.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.1.json
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e53d176f272fb8351799ee922b0930cc27dcbf0e.patch
+index 23ba425d74b2..0bd9f9ee7556 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7060,7 +7060,7 @@ with pkgs;
+   cudaPackages_12_3 = callPackage ./cuda-packages.nix { cudaVersion = "12.3"; };
+   cudaPackages_12_4 = callPackage ./cuda-packages.nix { cudaVersion = "12.4"; };
+   cudaPackages_12_5 = callPackage ./cuda-packages.nix { cudaVersion = "12.5"; };
+-  cudaPackages_12 = cudaPackages_12_3; # Latest supported by cudnn
++  cudaPackages_12 = cudaPackages_12_2; # Latest supported by cudnn
+ 
+   cudaPackages = recurseIntoAttrs cudaPackages_12;
+ 

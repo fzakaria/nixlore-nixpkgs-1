@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.5.0 -> 0.5.1
-Date: Tue, 25 Jun 2024 20:52:22 +0000
-Message-ID: <322389.merged.1719348742@nixpkgs.nixlore.dev>
-In-Reply-To: <322389@nixpkgs.nixlore.dev>
-References: <322389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epub2txt2: 2.07 -> 2.08
+Date: Tue, 25 Jun 2024 20:53:03 +0000
+Message-ID: <322387.r2139833564@nixpkgs.nixlore.dev>
+In-Reply-To: <322387@nixpkgs.nixlore.dev>
+References: <322387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322387#pullrequestreview-2139833564
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9c635dc3893aa98a46e57d9c64861108579ac51.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

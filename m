@@ -1,29 +1,30 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: License of `ibmcloud-cli`
-Date: Tue, 25 Jun 2024 18:26:59 +0000
-Message-ID: <321992.c2189685102@nixpkgs.nixlore.dev>
-In-Reply-To: <321992@nixpkgs.nixlore.dev>
-References: <321992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlivePackages: add homepage
+Date: Tue, 25 Jun 2024 18:37:20 +0000
+Message-ID: <321744.rc1653347667@nixpkgs.nixlore.dev>
+In-Reply-To: <321744.rc1650924334@nixpkgs.nixlore.dev>
+References: <321744@nixpkgs.nixlore.dev> <321744.rc1650924334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321992#issuecomment-2189685102
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321744#discussion_r1653347667
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Something maybe worth looking into further is what the first response from the discourse thread points out:
->
-> There are no programs actually listed in that file. As it states, those restrictions apply only to "The Programs listed below", of which there are none.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
+> @@ -37,38 +37,52 @@ $a}
+> [...]
+> +    }
+> +
+> +    s/^.*$//
+> +    N
+> +    s/^\ncatalogue-/catalogue-/
+> +    t next-cat
+> +    # flag that package has a catalogue entry
+> +    i\  hasCatalogue = true;
 
-I would understand this:
-```
-Program Name (Program Number):
-IBM Cloud Command Line Interface (Tool)
-```
-…as:
-```
-<the schema used to list programs>:
-<program list entry #1>
-```
-So the downloaded software in its entirety (IBM Cloud CLI) is ASL-2-0 + the additional terms explained further down.
+I have been meaning to ask, since it applies to `hasRunfiles = true;` as well, and emitting a line in the *absence* of some data is quite tricky. I can only think of the following:
+- more sed dark magic (save the presence of catalogue, runfiles, sha512 of runfiles in the hold space, print the appropriate boolean once we reach the end of each package)
+- use nix-instantiate to run a nix function on it
+- ignore the issue, it should compress well anyway...

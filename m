@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kent: 466 -> 467
-Date: Tue, 25 Jun 2024 06:03:15 +0000
-Message-ID: <322330.r2137408845@nixpkgs.nixlore.dev>
-In-Reply-To: <322330@nixpkgs.nixlore.dev>
-References: <322330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 84.0 -> 85.0
+Date: Tue, 25 Jun 2024 06:27:07 +0000
+Message-ID: <322256.merged.1719296827@nixpkgs.nixlore.dev>
+In-Reply-To: <322256@nixpkgs.nixlore.dev>
+References: <322256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322330#pullrequestreview-2137408845
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322256
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, will merge once CI passes
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as df7fc9570855b8fb10029bdf8194d0ac6a24b4fa.

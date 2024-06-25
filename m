@@ -1,67 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd NSS module not working (nscd, nsncd, libnss, libc)
-Date: Tue, 25 Jun 2024 02:01:49 +0000
-Message-ID: <322022.c2187787633@nixpkgs.nixlore.dev>
-In-Reply-To: <322022@nixpkgs.nixlore.dev>
-References: <322022@nixpkgs.nixlore.dev>
+Subject: Re: Phantom display on Plasma 6.1 Wayland on Nvidia
+Date: Tue, 25 Jun 2024 02:43:40 +0000
+Message-ID: <321603.c2187846953@nixpkgs.nixlore.dev>
+In-Reply-To: <321603@nixpkgs.nixlore.dev>
+References: <321603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322022#issuecomment-2187787633
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321603#issuecomment-2187846953
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the best workaround I can come up with for now is to manually add the NSS module(s) you want at a higher priority than `resolved`. This may have some negative implications depending on your DNS configuration, but after playing around with things none of my other ideas worked well. (Another idea I had was to have `resolve` appear twice in the `nsswitch.conf` `hosts` list, but I wasn't able to get the desired result, and doing something like that would be a potentially gnarly breaking change, too.)
-
-```nix
-{
-    system.nssModules = [ config.virtualisation.libvirtd.package ];
-    system.nssDatabases.hosts = lib.mkBefore [ "libvirt libvirt_guest" ];
-}
-```
-
-For the previous reproduction, something like this should work as expected:
-
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-  outputs =
-    { nixpkgs, nixos-generators, ... }:
-    {
-      packages.x86_64-linux = {
-        default = nixos-generators.nixosGenerate {
-          system = "x86_64-linux";
-          format = "qcow";
-          modules = [
-            { nix.registry.nixpkgs.flake = nixpkgs; }
-            (
-              { lib, config, ... }:
-              {
-                services.sshd.enable = true;
-                system.stateVersion = lib.version;
-                users.users.root.password = "root";
-                services.openssh.settings.PermitRootLogin = lib.mkOverride 999 "yes";
-                services.getty.autologinUser = lib.mkOverride 999 "root";
-                services.resolved.enable = true;
-                system.nssModules = [ config.virtualisation.libvirtd.package ];
-                system.nssDatabases.hosts = lib.mkBefore [ "libvirt libvirt_guest" ];
-                virtualisation.libvirtd.enable = true;
-              }
-            )
-          ];
-        };
-      };
-    };
-}
-```
-
-It's unfortunate that there is no "nicer" solution here, but hopefully this at least helps.
-
-I think I have hit a stopping point finally, sorry about sending a bunch of replies.
+Setting `hardware.nvidia.open = false;` made no difference, but purely out of frustration, I shook the mouse and happened to hit a corner set to show the overview.  I then tried bringing up the launcher to open the display settings, and I saw this.
+![Screenshot_20240625_095705](https://github.com/NixOS/nixpkgs/assets/2313201/1730fc2b-16fc-4cb4-ad8c-58320df14b20)
+That display named "Unknown-1" is not a real display, so I cannot see anything on it, and that was where all my application windows were hiding.  So Plasma 6.1 Wayland on Nvidia works, but there is a bug.

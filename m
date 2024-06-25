@@ -1,15 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.metaphlan: init at 4.1.0
-Date: Tue, 25 Jun 2024 03:16:10 +0000
-Message-ID: <311463.c2187888972@nixpkgs.nixlore.dev>
-In-Reply-To: <311463@nixpkgs.nixlore.dev>
-References: <311463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 24.0.5 -> 26.0.0
+Date: Tue, 25 Jun 2024 17:44:10 +0000
+Message-ID: <311382.r2139394548@nixpkgs.nixlore.dev>
+In-Reply-To: <311382@nixpkgs.nixlore.dev>
+References: <311382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463#issuecomment-2187888972
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311382#pullrequestreview-2139394548
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump
+Approved.
+
+- We're now past merge window
+- This shouldn't be a braking change anyway
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

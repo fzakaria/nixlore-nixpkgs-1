@@ -1,15 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 84.0 -> 85.0
-Date: Tue, 25 Jun 2024 06:27:07 +0000
-Message-ID: <322256.merged.1719296827@nixpkgs.nixlore.dev>
-In-Reply-To: <322256@nixpkgs.nixlore.dev>
-References: <322256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] mkvtoolnix: 84.0 -> 85.0
+Date: Tue, 25 Jun 2024 06:27:34 +0000
+Message-ID: <322333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322256
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322333
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df7fc9570855b8fb10029bdf8194d0ac6a24b4fa.
+Bot-based backport to `release-24.05`, triggered by a label in #322256.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322333
+base-commit: fc07dc3bdf2956ddd64f24612ea7fc894933eb2e

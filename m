@@ -1,23 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minio-exporter: remove
-Date: Tue, 25 Jun 2024 08:45:30 +0000
-Message-ID: <318841.rc1652280373@nixpkgs.nixlore.dev>
-In-Reply-To: <318841.rc1635429205@nixpkgs.nixlore.dev>
-References: <318841@nixpkgs.nixlore.dev> <318841.rc1635429205@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 08:45:32 +0000
+Message-ID: <318841.r2137916019@nixpkgs.nixlore.dev>
+In-Reply-To: <318841@nixpkgs.nixlore.dev>
+References: <318841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318841#discussion_r1652280373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318841#pullrequestreview-2137916019
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -64,6 +64,9 @@
->    services.portunus.ldap.package = pkgs.openldap.override { libxcrypt = pkgs.libxcrypt-legacy; };
->    ```
->  
-> +- The `services.prometheus.exporters.minio` option has been removed, as it's upstream implementation was broken and unmaintained.
-> +  Minio now has built-in [Prometheus metrics exposure](https://min.io/docs/minio/linux/operations/monitoring/collect-minio-metrics-using-prometheus.html), which can be used instead.
+Approved.
 
-I don't think that's worth the effort.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air: 1.52.2 -> 1.52.3
-Date: Tue, 25 Jun 2024 23:23:55 +0000
-Message-ID: <322296.merged.1719357835@nixpkgs.nixlore.dev>
-In-Reply-To: <322296@nixpkgs.nixlore.dev>
-References: <322296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: unstable-2024-06-11 -> unstable-2024-06-23
+Date: Tue, 25 Jun 2024 23:24:23 +0000
+Message-ID: <322405.r2140118929@nixpkgs.nixlore.dev>
+In-Reply-To: <322405@nixpkgs.nixlore.dev>
+References: <322405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322296
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322405#pullrequestreview-2140118929
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee72e8f35827218b2aa6f27f8acabfd526c4df1b.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

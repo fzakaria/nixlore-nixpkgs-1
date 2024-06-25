@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-progs: 6.9 -> 6.9.1
-Date: Tue, 25 Jun 2024 18:42:05 +0000
-Message-ID: <322472.patch.844d9a170d67@nixpkgs.nixlore.dev>
-In-Reply-To: <322472@nixpkgs.nixlore.dev>
-References: <322472@nixpkgs.nixlore.dev>
+Subject: nixos-install asks for experimental flake option even if no flake is used and provides wrong command in the error message
+Date: Tue, 25 Jun 2024 18:42:14 +0000
+Message-ID: <322473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322472/commits/844d9a170d670bb97d49cc7d4c77288cad1c7d81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322473
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When installing a 24.05
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index df328c942a1e..e3fae05fe01e 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "btrfs-progs";
--  version = "6.9";
-+  version = "6.9.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
--    hash = "sha256-fhSl1ZfzI919G0U+Ok5mGn6fB+oGDvv/T3b/gxWRfeg=";
-+    hash = "sha256-7VSz1w0MfBHaBCipz6WoHLguYzFkx7pXz2cU+LaUGLo=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Get a nixos installation iso (in my case it was the nixos-24.05.20240623.e4509b3)
+2. make disk ready, generate minimalistic config + hardware config with no use of flakes
+3. nixos-install
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+it installs
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+https://github.com/NixOS/nixpkgs/assets/11199213/0d718a84-9849-4b30-a21e-ef1f4b7423c7
+https://github.com/NixOS/nixpkgs/assets/11199213/a1395efc-e0a6-42c0-b8c6-ef7139e7f908
+https://github.com/NixOS/nixpkgs/assets/11199213/b55d56be-065d-4603-9d66-ee1da0b4e2d1
+
+### Steps to workaround
+call nixos-install with --option extra-experimental-features flakes (which is not the '--extra-experimental-features flakes' which is provided in the error message)
+
+### Additional context
+Add any other context about the problem here.
+no flake is used in my minimal initial configuration.nix
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322473

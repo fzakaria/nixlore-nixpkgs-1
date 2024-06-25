@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keet: 1.2.1 -> 2.2.0
-Date: Tue, 25 Jun 2024 04:03:43 +0000
-Message-ID: <308337.c2187928497@nixpkgs.nixlore.dev>
-In-Reply-To: <308337@nixpkgs.nixlore.dev>
-References: <308337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] router: 1.30.1 -> 1.49.1
+Date: Tue, 25 Jun 2024 07:42:07 +0000
+Message-ID: <308415.c2188202599@nixpkgs.nixlore.dev>
+In-Reply-To: <308415@nixpkgs.nixlore.dev>
+References: <308415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337#issuecomment-2187928497
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308415#issuecomment-2188202599
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4144
+@ofborg build router

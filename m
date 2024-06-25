@@ -1,56 +1,25 @@
-From: "m0tholith" <m0tholith@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RetroArch dynamically linked library error
-Date: Tue, 25 Jun 2024 15:48:56 +0000
-Message-ID: <322442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GNOME updates 2024-06-25
+Date: Tue, 25 Jun 2024 15:50:14 +0000
+Message-ID: <322324.r2139108935@nixpkgs.nixlore.dev>
+In-Reply-To: <322324@nixpkgs.nixlore.dev>
+References: <322324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322442
-X-GitHub-Login: m0tholith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322324#pullrequestreview-2139108935
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When installing RetroArch and running `retroarch`, I get the error:
-```console
-Could not start dynamically linked executable: retroarch
-NixOS cannot run dynamically linked executables intended for generic
-linux environments out of the box. For more information, see:
-https://nix.dev/permalink/stub-ld
-```
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `retroarch` to `environment.systemPackages`
-2. Run `nixos-rebuild switch`
-3. Run `retroarch`
+Looks like the commit is indeed in 1.46.2: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/dbae0113dbe2e2738a90d15abe038d40584a12f8
 
-### Expected behavior
-RetroArch would run without problems.
+Changelogs look okay:
 
-### Additional context
-The [wiki page for RetroArch](https://nixos.wiki/wiki/RetroArch) doesn't mention this error at all. I couldn't find any other people having this problem either (at least nobody in the issue tracker in GitHub).
+- [x] https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.48.0...1.48.2
+- [x] https://gitlab.gnome.org/GNOME/NetworkManager-openvpn/-/compare/1.10.2...1.12.0
+- [x] https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/46.1...46.2
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.6, NixOS, 24.11 (Vicuna), 24.11pre642660.a71e967ef369`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322442
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

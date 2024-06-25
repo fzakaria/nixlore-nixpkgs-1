@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apache-beam: 2.59.0 -> 2.60.0
-Date: Fri, 21 Jun 2024 13:53:44 +0000
-Message-ID: <299034.c2182801470@nixpkgs.nixlore.dev>
-In-Reply-To: <299034@nixpkgs.nixlore.dev>
-References: <299034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coq-modules: avoid top-level `with ...;` expressions
+Date: Tue, 25 Jun 2024 05:33:16 +0000
+Message-ID: <299010.r2137370958@nixpkgs.nixlore.dev>
+In-Reply-To: <299010@nixpkgs.nixlore.dev>
+References: <299010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299034#issuecomment-2182801470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299010#pullrequestreview-2137370958
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-FileNotFoundError: [Errno 2] No such file or directory: '/build/source/sdks/python/apache_beam/yaml/docs/yaml.md'
+Probably a good idea to explicitly use `lib.maintainers` and so on, unless we need them multiple times and frequently. Only in those cases, I'd use `inherit`.

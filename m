@@ -1,59 +1,49 @@
-From: "sgrimee" <sgrimee@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: librenms: lnms script fails due to file ownership
-Date: Tue, 25 Jun 2024 08:44:51 +0000
-Message-ID: <322344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wstunnel: 9.7.0 -> 9.7.1
+Date: Tue, 25 Jun 2024 08:44:53 +0000
+Message-ID: <322345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322344
-X-GitHub-Login: sgrimee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322345
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `lnms` utility from the `librenms` package does not start because it checks that its owner is the _librenms_ user and not _root_.
-However, nix sets the ownership of all package files in the store to _root_ so the script always fails.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install the `librenms` 23.9.1 package 
-2. as the _librenms_ user, in the package directory, try to run the `lnms` script
-3. you'll get the error message: `Error: lnms file is owned by root, it should be owned and ran by a non-privileged user.`
+https://github.com/erebe/wstunnel/releases/tag/v9.7.1
 
-### Expected behavior
-The `lnms` script should launch when run by the _librenms_ user.
+## Things done
 
-### Additional context
-This was a small annoyance in the initial package version 23.9.1 but using the librenms-artisan wrapper was a reasonable workaround.
-However, since version 23.10.0, [the poller.php script has been deprecated](https://github.com/librenms/librenms/pull/15370) and the `lnms` script is used instead. This is a showstopper as it causes polling to fail for the entire application, making it unusable.
-
-The check is done in function `runningUser` in the `app/Checks.php` file. It checks for the owner of the file, not the running user.
-
-Removing that test fixes the issue and the `lnms` script works.
-On _librenms_ versions > 23.10.0, this also restores polling functionality.
-
-### Notify maintainers
-@NetaliDev @r-ryantm @johannwagner 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.11 (Vicuna), 24.11.20240624.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/w1sm9m0dv0g95njr6vz8bg4ibxh2kwm2-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/322344
+GitHub: https://github.com/NixOS/nixpkgs/pull/322345
+base-commit: db4b034aef336492d25f8be92d2a12cbdec0695f

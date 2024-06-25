@@ -1,52 +1,145 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] rtorrent: 0.9.8+date=2022-06-20 -> 0.9.8-unstable-2023-03-16; libtorrent: 0.13.8+date=2021-08-07 -> unstable-2023-03-16
-Date: Tue, 25 Jun 2024 14:39:02 +0000
-Message-ID: <322429@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] libtorrent: move to pkgs/by-name
+Date: Tue, 25 Jun 2024 14:39:03 +0000
+Message-ID: <322429.patch.c85eb67ec10d@nixpkgs.nixlore.dev>
+In-Reply-To: <322429@nixpkgs.nixlore.dev>
+References: <322429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429/commits/c85eb67ec10d2a84fdbb24ee6dd3dbc833201df8
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Bump `rtorrent` and `libtorrent` to its latest versions.
-- Add `updateScript`
-- Move packages to `pkgs/by-name`
-- Add myself as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../p2p/rakshasa-rtorrent/libtorrent.nix      | 48 -------------------
+ pkgs/by-name/li/libtorrent/package.nix        | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/networking/p2p/rakshasa-rtorrent/libtorrent.nix
+ create mode 100644 pkgs/by-name/li/libtorrent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322429
-base-commit: 6c030876aad8c772f63608dfa49cb7970898c211
+diff --git a/pkgs/applications/networking/p2p/rakshasa-rtorrent/libtorrent.nix b/pkgs/applications/networking/p2p/rakshasa-rtorrent/libtorrent.nix
+deleted file mode 100644
+index 7217026dc805..000000000000
+--- a/pkgs/applications/networking/p2p/rakshasa-rtorrent/libtorrent.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-# Note: this is rakshasa's version of libtorrent, used mainly by rtorrent.
+-# *Do not* mistake it by libtorrent-rasterbar, used by Deluge, qbitttorent etc.
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoconf-archive
+-, autoreconfHook
+-, cppunit
+-, libsigcxx
+-, openssl
+-, pkg-config
+-, zlib
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "rakshasa-libtorrent";
+-  version = "0.13.8+date=2021-08-07";
+-
+-  src = fetchFromGitHub {
+-    owner = "rakshasa";
+-    repo = "libtorrent";
+-    rev = "53596afc5fae275b3fb5753a4bb2a1a7f7cf6a51";
+-    hash = "sha256-gyl/jfbptHz/gHkkVGWShhv1Z7o9fa9nJIz27U2A6wg=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf-archive
+-    autoreconfHook
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    cppunit
+-    libsigcxx
+-    openssl
+-    zlib
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/rakshasa/libtorrent";
+-    description = "BitTorrent library written in C++ for *nix, with focus on high performance and good code";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ebzzry codyopel ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
+new file mode 100644
+index 000000000000..7217026dc805
+--- /dev/null
++++ b/pkgs/by-name/li/libtorrent/package.nix
+@@ -0,0 +1,48 @@
++# Note: this is rakshasa's version of libtorrent, used mainly by rtorrent.
++# *Do not* mistake it by libtorrent-rasterbar, used by Deluge, qbitttorent etc.
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf-archive
++, autoreconfHook
++, cppunit
++, libsigcxx
++, openssl
++, pkg-config
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rakshasa-libtorrent";
++  version = "0.13.8+date=2021-08-07";
++
++  src = fetchFromGitHub {
++    owner = "rakshasa";
++    repo = "libtorrent";
++    rev = "53596afc5fae275b3fb5753a4bb2a1a7f7cf6a51";
++    hash = "sha256-gyl/jfbptHz/gHkkVGWShhv1Z7o9fa9nJIz27U2A6wg=";
++  };
++
++  nativeBuildInputs = [
++    autoconf-archive
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    cppunit
++    libsigcxx
++    openssl
++    zlib
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/rakshasa/libtorrent";
++    description = "BitTorrent library written in C++ for *nix, with focus on high performance and good code";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ebzzry codyopel ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42d96042bfeb..15392b74df88 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10210,9 +10210,7 @@ with pkgs;
+ 
+   libnids = callPackage ../tools/networking/libnids { };
+ 
+-  rtorrent = callPackage ../applications/networking/p2p/rakshasa-rtorrent {
+-    libtorrent = callPackage ../applications/networking/p2p/rakshasa-rtorrent/libtorrent.nix { };
+-  };
++  rtorrent = callPackage ../applications/networking/p2p/rakshasa-rtorrent { };
+ 
+   jesec-rtorrent = callPackage ../applications/networking/p2p/jesec-rtorrent {
+     libtorrent = callPackage ../applications/networking/p2p/jesec-rtorrent/libtorrent.nix { };

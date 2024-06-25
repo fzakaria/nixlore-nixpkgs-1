@@ -1,15 +1,54 @@
-From: "tulilirockz" <tulilirockz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xwayland-satellite
-Date: Tue, 25 Jun 2024 02:06:43 +0000
-Message-ID: <315111.c2187802744@nixpkgs.nixlore.dev>
-In-Reply-To: <315111@nixpkgs.nixlore.dev>
-References: <315111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
+Date: Tue, 25 Jun 2024 14:10:09 +0000
+Message-ID: <315102.c2189070682@nixpkgs.nixlore.dev>
+In-Reply-To: <315102@nixpkgs.nixlore.dev>
+References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315111#issuecomment-2187802744
-X-GitHub-Login: tulilirockz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189070682
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires #269138
+Result of `nixpkgs-review pr 315102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  36 packages built:
+
+- python311Packages.ax
+- python311Packages.ax.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.jaxtyping
+- python311Packages.jaxtyping.dist
+- python311Packages.linear-operator
+- python311Packages.linear-operator.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python312Packages.ax
+- python312Packages.ax.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

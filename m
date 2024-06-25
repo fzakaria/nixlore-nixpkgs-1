@@ -1,31 +1,44 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] libtorrent: add thiagokokada as maintainer
-Date: Tue, 25 Jun 2024 14:39:06 +0000
-Message-ID: <322429.patch.694f564459d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] rtorrent: add updateScript
+Date: Tue, 25 Jun 2024 14:39:07 +0000
+Message-ID: <322429.patch.f0741a3b9482@nixpkgs.nixlore.dev>
 In-Reply-To: <322429@nixpkgs.nixlore.dev>
 References: <322429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429/commits/694f564459d4bd24642d079991dd0aa0acce357f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429/commits/f0741a3b94823c06aa1fd08a522dbacc5d7466d6
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtorrent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/p2p/rakshasa-rtorrent/default.nix          | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
-index 3f4c664baaa3..0d640fbfe803 100644
---- a/pkgs/by-name/li/libtorrent/package.nix
-+++ b/pkgs/by-name/li/libtorrent/package.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/rakshasa/libtorrent";
-     description = "BitTorrent library written in C++ for *nix, with focus on high performance and good code";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ebzzry codyopel ];
-+    maintainers = with maintainers; [ ebzzry codyopel thiagokokada ];
-     platforms = platforms.unix;
+diff --git a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
+index 52ef3f735001..81c9d7abb197 100644
+--- a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
++++ b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
+@@ -14,6 +14,7 @@
+ , xmlrpc_c
+ , zlib
+ , nixosTests
++, unstableGitUpdater
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -54,8 +55,11 @@ stdenv.mkDerivation {
+     "--with-posix-fallocate"
+   ];
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) rtorrent;
++  passthru = {
++    updateScript = unstableGitUpdater { tagPrefix = "v"; };
++    tests = {
++      inherit (nixosTests) rtorrent;
++    };
    };
- }
+ 
+   enableParallelBuilding = true;

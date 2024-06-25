@@ -1,36 +1,21 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flake.nix
-Date: Tue, 25 Jun 2024 20:02:04 +0000
-Message-ID: <322451.c2189866892@nixpkgs.nixlore.dev>
-In-Reply-To: <322451@nixpkgs.nixlore.dev>
-References: <322451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: Streamlined Derivation
+Date: Tue, 25 Jun 2024 20:04:47 +0000
+Message-ID: <322199.r2139721396@nixpkgs.nixlore.dev>
+In-Reply-To: <322199@nixpkgs.nixlore.dev>
+References: <322199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322451#issuecomment-2189866892
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322199#pullrequestreview-2139721396
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a way for me to tell how it ends up in the flake.lock?
-> 
-> ```
->     "systems_7": {
->       "locked": {
->         "lastModified": 1681028828,
->         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
->         "path": "/nix/store/yj1wxm9hh8610iyzqnz75kvs6xl8j3my-source",
->         "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
->         "type": "path"
->       },
->       "original": {
->         "id": "systems",
->         "type": "indirect"
->       }
->     },
-> ```
+Approved.
 
-Seems to be an input of nix-citizen if I read that correctly 
-https://github.com/mem101296/NixOS-dotfiles/blob/b899d1f7538cfae58cf12281390b0e8fd4636b4a/flake.lock#L454
+Looks great. Interestingly I've never noticed the missing files. I'm not sure if I was lucky or they're not needed but since the upstream packaged version also include them I'm in support of making sure they're added, to prevent unexpected breakage.
 
-That commit here seems to have override their lock file with a store path https://github.com/LovingMelody/nix-citizen/commit/dcc65e3e76f926fb6cb81bf903a6ffc7bdaa84aa
+Something else I've noticed while comparing is that this package currently does not include translations, as they are downloaded by the GitHub release workflow upstream from Crowdin. I'm not sure if that would be possible for us or if there is anyway to get them, but I've also not really looked into it, so take this as just an observation.
+
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

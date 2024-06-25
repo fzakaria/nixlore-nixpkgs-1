@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scip-go: init at 0.1.14
-Date: Tue, 25 Jun 2024 18:44:08 +0000
-Message-ID: <315075.merged.1719341048@nixpkgs.nixlore.dev>
-In-Reply-To: <315075@nixpkgs.nixlore.dev>
-References: <315075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.kubernetes.kubelet: handle non-lower case chars in hostname
+Date: Tue, 25 Jun 2024 20:38:46 +0000
+Message-ID: <315144.merged.1719347926@nixpkgs.nixlore.dev>
+In-Reply-To: <315144@nixpkgs.nixlore.dev>
+References: <315144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315075
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ded518bde5283b98f2d8144661a4a22c188c0d0.
+Merged into master as 3176d6fb53681394e18f57451240ee2eb05386b2.

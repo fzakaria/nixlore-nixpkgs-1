@@ -1,19 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.networking.gns3-server -> ubridge problems
-Date: Tue, 25 Jun 2024 14:44:43 +0000
-Message-ID: <322415.c2189159562@nixpkgs.nixlore.dev>
-In-Reply-To: <322415@nixpkgs.nixlore.dev>
-References: <322415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage0-posix: move to top-level
+Date: Tue, 25 Jun 2024 14:49:02 +0000
+Message-ID: <322422.c2189169470@nixpkgs.nixlore.dev>
+In-Reply-To: <322422@nixpkgs.nixlore.dev>
+References: <322422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322415#issuecomment-2189159562
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322422#issuecomment-2189169470
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello !
-Thanks for reporting this issue.
-I believe this is a duplicate of #292258.
-This PR #303442 should fix your issue with the broken gns3 / ubridge integration.
-The PR is waiting for a final review, and a sponsor with merge rights.
+We did not verify that this new package set ends up in `packages.json` because we couldn't figure out how to build "the tarball."

@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "sgrimee" <sgrimee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Sun, 23 Jun 2024 16:13:51 +0000
-Message-ID: <312900.r2134327622@nixpkgs.nixlore.dev>
-In-Reply-To: <312900@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librenms: 23.9.1 -> 24.7.0
+Date: Tue, 25 Jun 2024 08:59:45 +0000
+Message-ID: <312805.c2188357646@nixpkgs.nixlore.dev>
+In-Reply-To: <312805@nixpkgs.nixlore.dev>
+References: <312805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#pullrequestreview-2134327622
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312805#issuecomment-2188357646
+X-GitHub-Login: sgrimee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Whoops didn't mean to dismiss my own review
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Updating without adjusting the `lnms` script will break polling, see #322344 for suggested fix

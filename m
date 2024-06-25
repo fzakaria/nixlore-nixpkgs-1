@@ -1,15 +1,46 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.kubernetes.kubelet: handle non-lower case chars in hostname
-Date: Tue, 25 Jun 2024 20:47:38 +0000
-Message-ID: <315144.c2189940257@nixpkgs.nixlore.dev>
-In-Reply-To: <315144@nixpkgs.nixlore.dev>
-References: <315144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
+Date: Tue, 25 Jun 2024 20:48:28 +0000
+Message-ID: <315102.c2189941515@nixpkgs.nixlore.dev>
+In-Reply-To: <315102@nixpkgs.nixlore.dev>
+References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315144#issuecomment-2189940257
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189941515
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, appreciate that Sandro!
+Result of `nixpkgs-review pr 315102` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  28 packages built:
+
+- python311Packages.ax
+- python311Packages.ax.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.jaxtyping
+- python311Packages.jaxtyping.dist
+- python311Packages.linear-operator
+- python311Packages.linear-operator.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python312Packages.ax
+- python312Packages.ax.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist

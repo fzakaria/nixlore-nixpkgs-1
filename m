@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo-rollouts: 1.7.0 -> 1.7.1
-Date: Tue, 25 Jun 2024 12:50:26 +0000
-Message-ID: <322408.patch.01b43bfc4492@nixpkgs.nixlore.dev>
-In-Reply-To: <322408@nixpkgs.nixlore.dev>
-References: <322408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Tue, 25 Jun 2024 12:51:37 +0000
+Message-ID: <322388.rc1652765374@nixpkgs.nixlore.dev>
+In-Reply-To: <322388.patch.33bed7ab0f12@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev> <322388.patch.33bed7ab0f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322408/commits/01b43bfc4492bdd2545c625131598f3d2abeae59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1652765374
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/argo-rollouts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+> @@ -53,9 +56,9 @@ else
+>            hash = "sha256-H5rFgRRTr27l5S6REo8+7dmPDQW7WXhP4f4DGZjdi+s=";
+>          })
+>        ]
+> -      ++ lib.optionals (stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc) "13") [
+> +      ++ lib.optionals (stdenv.cc.isClang && (ccVersion == "boot" || lib.versionAtLeast (lib.getVersion stdenv.cc) "13")) [
 
-diff --git a/pkgs/applications/networking/cluster/argo-rollouts/default.nix b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-index 60d3be84451d..aad4e6807f50 100644
---- a/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-+++ b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "argo-rollouts";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-rollouts";
-     rev = "v${version}";
--    sha256 = "sha256-b1oaLVwom06XUCjMF3/O/SdLt2s0MFuF+et6+MO2jBQ=";
-+    sha256 = "sha256-5ly5VJSXIo9s2ilWYhf5FJij+tcITd+rmYEKFdFrq44=";
-   };
- 
-   vendorHash = "sha256-38BLPNc6en70+UxlldmrwtRTMRLh/fCPL6FtuA2ODGM=";
+```suggestion
+      ++ lib.optionals (stdenv.cc.isClang && (ccVersion == "boot" || lib.versionAtLeast ccVersion "13")) [
+```

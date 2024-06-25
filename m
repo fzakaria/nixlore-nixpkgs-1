@@ -1,53 +1,91 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "Leonardo Romor" <leonardo.romor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bant: init at 0.1.5
-Date: Tue, 25 Jun 2024 20:35:33 +0000
-Message-ID: <322492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bant: init at 0.1.5
+Date: Tue, 25 Jun 2024 20:35:34 +0000
+Message-ID: <322492.patch.da15a92f1f75@nixpkgs.nixlore.dev>
+In-Reply-To: <322492@nixpkgs.nixlore.dev>
+References: <322492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322492/commits/da15a92f1f75d2c12d159ab63039021218a38a05
 X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-From the [README](https://github.com/hzeller/bant/blob/main/README.md) : Utility to support projects using the bazel build system, in particular C++ projects.
-
-Cleaning up BUILD files by adding missing, and removing superflous, dependencies.
-Extract interesting project information such as the dependency graph, headers provided by which libraries ....
-Upstream [v0.1.5 Release Notes](https://github.com/hzeller/bant/releases/tag/v0.1.5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bant/package.nix | 66 ++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bant/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322492
-base-commit: 00d80d13810dbfea8ab4ed1009b09100cca86ba8
+diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+new file mode 100644
+index 000000000000..669e4ae1719b
+--- /dev/null
++++ b/pkgs/by-name/ba/bant/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  buildBazelPackage,
++  fetchFromGitHub,
++  bazel_6,
++  jdk,
++  git,
++}:
++
++let
++  system = stdenv.hostPlatform.system;
++  registry = fetchFromGitHub {
++    owner = "bazelbuild";
++    repo = "bazel-central-registry";
++    rev = "1c729c2775715fd98f0f948a512eb173213250da";
++    hash = "sha256-1iaDDM8/v8KCOUjPgLUtZVta7rMzwlIK//cCoLUrb/s=";
++  };
++in buildBazelPackage rec {
++  pname = "bant";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "hzeller";
++    repo = "bant";
++    rev = "v${version}";
++    hash = "sha256-3xGAznR/IHQHY1ISqmU8NxI90Pl57cdYeRDeLVh9L08=";
++  };
++
++  bazelFlags = ["--registry" "file://${registry}"];
++
++  postPatch = ''
++    patchShebangs scripts/create-workspace-status.sh
++  '';
++
++  fetchAttrs = {
++    sha256 = {
++      aarch64-linux = "sha256-jtItWNfl+ebQqU8VWmvLsgNYNARGxN8+CTBz2nZcBEY=";
++      x86_64-linux = "sha256-ACJqybpHoMSg2ApGWkIyhdAQjIhb8gxUdo8SuWJvTNE=";
++    }.${system} or (throw "No hash for system: ${system}");
++  };
++
++  nativeBuildInputs = [
++    jdk
++    git
++  ];
++  bazel = bazel_6;
++
++  bazelBuildFlags = [ "-c opt" ];
++  bazelTestTargets = [ "//..." ];
++  bazelTargets = [ "//bant:bant" ];
++
++  buildAttrs = {
++    installPhase = ''
++      install -D --strip bazel-bin/bant/bant "$out/bin/bant"
++    '';
++  };
++
++  meta = with lib; {
++    description = "Bazel/Build Analysis and Navigation Tool";
++    homepage = "http://bant.build/";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ hzeller lromor ];
++    platforms = platforms.linux;
++  };
++}

@@ -1,10 +1,12 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.05] lix: 2.90-beta.1 -> 2.90.0-rc1
-Date: Tue, 25 Jun 2024 07:03:39 +0000
-Message-ID: <322338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix: 2.90-beta.1 -> 2.90.0-rc1
+Date: Tue, 25 Jun 2024 07:03:40 +0000
+Message-ID: <322338.patch.3cce05732397@nixpkgs.nixlore.dev>
+In-Reply-To: <322338@nixpkgs.nixlore.dev>
+References: <322338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322338/commits/3cce057323978a3f54f7ae3e3a09796679e93046
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 RC1 is now out, enjoy your "Vanilla" ice cream responsibly!
 
-https: //git.lix.systems/lix-project/lix/commits/tag/2.90.0-rc1 Change-Id: I0a9c5c4d61ba9dac32a841caa03c06090610f3b9
+https: //git.lix.systems/lix-project/lix/commits/tag/2.90.0-rc1
+Change-Id: I0a9c5c4d61ba9dac32a841caa03c06090610f3b9
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 (cherry picked from commit 0f915671e8733dd0e8e255146ea7eed7b26083b9)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/lix/common.nix  | 2 +-
+ pkgs/tools/package-management/lix/default.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322338
-base-commit: fc07dc3bdf2956ddd64f24612ea7fc894933eb2e
+diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+index fe77830d56f1..ffc0bde9750e 100644
+--- a/pkgs/tools/package-management/lix/common.nix
++++ b/pkgs/tools/package-management/lix/common.nix
+@@ -218,7 +218,7 @@ let
+         echo "file binary-dist $out/bin/nix" >> $out/nix-support/hydra-build-products
+       ''
+       + lib.optionalString stdenv.isDarwin ''
+-        for lib in libnixutil.dylib libnixexpr.dylib; do
++        for lib in liblixutil.dylib liblixexpr.dylib; do
+           install_name_tool \
+             -change "${lib.getLib boost}/lib/libboost_context.dylib" \
+             "$out/lib/libboost_context.dylib" \
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index 9a03e64f8b8f..e69fd534a8cb 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -49,9 +49,9 @@ in
+ lib.makeExtensible (self: ({
+   lix_2_90 = (
+     common {
+-      version = "2.90-beta.1";
+-      hash = "sha256-REWlo2RYHfJkxnmZTEJu3Cd/2VM+wjjpPy7Xi4BdDTQ=";
+-      docCargoHash = "sha256-oH248kR4Of0MhcY2DYxNX0A+/XJ3L+UuIpBKn3sJt54=";
++      version = "2.90.0-rc1";
++      hash = "sha256-WY7BGnu5PnbK4O8cKKv9kvxwzZIGbIQUQLGPHFXitI0=";
++      docCargoHash = "sha256-V/MEC2aRlVrt/IKozyYZvZTXENrtDS/wsV08/ao4TCw=";
+     }
+   );
+ 

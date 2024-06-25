@@ -1,27 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Rookeur" <Rookeur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopeed: init at 1.5.7
-Date: Tue, 25 Jun 2024 21:09:53 +0000
-Message-ID: <322431.rc1653577514@nixpkgs.nixlore.dev>
-In-Reply-To: <322431.patch.522265e23713@nixpkgs.nixlore.dev>
-References: <322431@nixpkgs.nixlore.dev> <322431.patch.522265e23713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binaryninja: init at 4.0.0
+Date: Tue, 25 Jun 2024 21:10:16 +0000
+Message-ID: <322496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322431#discussion_r1653577514
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322496
+X-GitHub-Login: Rookeur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    stdenv.cc.cc
-> +    at-spi2-atk
-> +    cairo
-> +    gdk-pixbuf
-> +    glib
-> +    gtk3
+## Description of changes
 
-The program also needs wrapping then, right?
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322496
+base-commit: 3cc4f0d5756964d5e5d0095f7eb6e7b45dc34dfe

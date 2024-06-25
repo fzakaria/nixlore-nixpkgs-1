@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.22.5 -> 0.22.6
-Date: Mon, 24 Jun 2024 10:07:31 +0000
-Message-ID: <310162.closed.1719223651@nixpkgs.nixlore.dev>
-In-Reply-To: <310162@nixpkgs.nixlore.dev>
-References: <310162@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Netbox_3.7.4_=E2=86=92_4.0?=
+Date: Tue, 25 Jun 2024 07:13:56 +0000
+Message-ID: <310219.c2188154882@nixpkgs.nixlore.dev>
+In-Reply-To: <310219@nixpkgs.nixlore.dev>
+References: <310219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310162
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310219#issuecomment-2188154882
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe we can get this ball rolling again :)

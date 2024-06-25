@@ -1,65 +1,26 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "codyps" <codyps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] rtorrent: use multiple outputs, update documentation
-Date: Tue, 25 Jun 2024 14:39:13 +0000
-Message-ID: <322429.patch.ba42623fd59c@nixpkgs.nixlore.dev>
-In-Reply-To: <322429@nixpkgs.nixlore.dev>
-References: <322429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lighthouse:_4.6.0_=E2=86=92_5.2.0?=
+Date: Tue, 25 Jun 2024 14:42:33 +0000
+Message-ID: <322106.c2189154339@nixpkgs.nixlore.dev>
+In-Reply-To: <322106@nixpkgs.nixlore.dev>
+References: <322106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429/commits/ba42623fd59c6845967323bafb0514c769a62d73
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322106#issuecomment-2189154339
+X-GitHub-Login: codyps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtorrent/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> The build fails on ofborg:
+> 
+> ```
+> For more information about this error, try `rustc --explain E0658`.
+> Couldn't compile the test.
+> failures:
+>     common/lighthouse_metrics/src/lib.rs - (line 22)
+> ```
 
-diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index 86844faa293d..c7a74aecf660 100644
---- a/pkgs/by-name/rt/rtorrent/package.nix
-+++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -1,10 +1,11 @@
- { lib
- , stdenv
--, fetchFromGitHub
--, autoreconfHook
- , autoconf-archive
-+, autoreconfHook
- , cppunit
- , curl
-+, fetchFromGitHub
-+, installShellFiles
- , libsigcxx
- , libtool
- , libtorrent
-@@ -28,6 +29,8 @@ stdenv.mkDerivation {
-     hash = "sha256-OXOZSMuNAU+VGwNyyfzcmkTRjDJq9HsKUNxZDYpSvFQ=";
-   };
- 
-+  outputs = [ "out" "man" ];
-+
-   passthru = {
-     inherit libtorrent;
-   };
-@@ -35,6 +38,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     autoconf-archive
-     autoreconfHook
-+    installShellFiles
-     pkg-config
-   ];
- 
-@@ -65,9 +69,8 @@ stdenv.mkDerivation {
-   enableParallelBuilding = true;
- 
-   postInstall = ''
--    mkdir -p $out/share/man/man1 $out/share/doc/rtorrent
--    mv doc/old/rtorrent.1 $out/share/man/man1/rtorrent.1
--    mv doc/rtorrent.rc $out/share/doc/rtorrent/rtorrent.rc
-+    installManPage doc/old/rtorrent.1
-+    install -Dm644 doc/rtorrent.rc-example -t $out/share/doc/rtorrent/rtorrent.rc
-   '';
- 
-   meta = {
+I've pushed a fix in this:
+
+> Added the patch `fix-dep-lazy_static.patch` because otherwise building the tests attempts to use the internal (sysroot) version of lazy_static, which is not allowed by rustc.

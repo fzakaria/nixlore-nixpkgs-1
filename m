@@ -1,15 +1,18 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ex_doc: 0.32.1 -> 0.34.1
-Date: Tue, 25 Jun 2024 17:35:27 +0000
-Message-ID: <321367.c2189567239@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 17:37:32 +0000
+Message-ID: <321367.c2189583292@nixpkgs.nixlore.dev>
 In-Reply-To: <321367@nixpkgs.nixlore.dev>
 References: <321367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321367#issuecomment-2189567239
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321367#issuecomment-2189583292
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj mind reviewing?
+> @superherointj mind reviewing?
+
+I don't mind merging this. But can you please ask others of beam ecosystem for a review also?
+I'm a bit overloaded at present moment, so I don't want to create/handle any further possible issues [regressions].

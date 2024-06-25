@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Tue, 25 Jun 2024 14:15:29 +0000
-Message-ID: <315102.c2189084010@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 14:21:34 +0000
+Message-ID: <315102.c2189103426@nixpkgs.nixlore.dev>
 In-Reply-To: <315102@nixpkgs.nixlore.dev>
 References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189084010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189103426
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315102` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 315102` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  32 packages built:
+  28 packages built:
 
 - python311Packages.ax
 - python311Packages.ax.dist
@@ -28,8 +28,6 @@ Result of `nixpkgs-review pr 315102` run on aarch64-darwin [1](https://github.co
 - python311Packages.linear-operator.dist
 - python311Packages.optuna
 - python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
 - python311Packages.pyannote-pipeline
 - python311Packages.pyannote-pipeline.dist
 - python312Packages.ax
@@ -46,5 +44,3 @@ Result of `nixpkgs-review pr 315102` run on aarch64-darwin [1](https://github.co
 - python312Packages.optuna.dist
 - python312Packages.pyannote-pipeline
 - python312Packages.pyannote-pipeline.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist

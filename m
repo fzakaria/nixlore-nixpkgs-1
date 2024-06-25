@@ -1,32 +1,23 @@
-From: "Soispha" <soispha@vhack.eu>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlykey-agent: add missing `pkg_resources` dependency
-Date: Tue, 25 Jun 2024 19:03:15 +0000
-Message-ID: <322476.patch.c6d50264fc12@nixpkgs.nixlore.dev>
-In-Reply-To: <322476@nixpkgs.nixlore.dev>
-References: <322476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Update note under `buildDotnetModule` to reflect actual behaviour
+Date: Tue, 25 Jun 2024 19:03:27 +0000
+Message-ID: <322184.rc1653381129@nixpkgs.nixlore.dev>
+In-Reply-To: <322184.rc1651476434@nixpkgs.nixlore.dev>
+References: <322184@nixpkgs.nixlore.dev> <322184.rc1651476434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322476/commits/c6d50264fc12eeff8b16fcdf614fc86bc80ce9ae
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322184#discussion_r1653381129
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16367bebf75f1beaa64dcda55ebcc2c87cb7cd34)
----
- pkgs/tools/security/onlykey-agent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+> @@ -143,7 +143,7 @@ in buildDotnetModule rec {
+>  
+>    projectFile = "src/project.sln";
+>    # File generated with `nix-build -A package.passthru.fetch-deps`.
+> -  # To run fetch-deps when this file does not yet exist, set nugetDeps to null
+> +  # To run fetch-deps when this file does not yet exist, set nugetDeps to `""` (the empty string)
 
-diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
-index c88e1d2b064d..36a1cb284759 100644
---- a/pkgs/tools/security/onlykey-agent/default.nix
-+++ b/pkgs/tools/security/onlykey-agent/default.nix
-@@ -52,7 +52,7 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-SbGb7CjcD7cFPvASZtip56B4uxRiFKZBvbsf6sb8fds=";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli ];
-+  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools ];
- 
-   # move the python library into the sitePackages.
-   postInstall = ''
+Actually nvm the file isn't even consistent as is

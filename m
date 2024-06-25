@@ -1,67 +1,58 @@
 From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.ms-dotnettools.csdevkit: 1.4.28 -> 1.7.27
-Date: Tue, 25 Jun 2024 20:17:12 +0000
-Message-ID: <322489.patch.12c084a34e87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.ms-dotnettools.csharp: 2.22.3 -> 2.34.12
+Date: Tue, 25 Jun 2024 20:17:13 +0000
+Message-ID: <322489.patch.0d8f914b6b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <322489@nixpkgs.nixlore.dev>
 References: <322489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322489/commits/12c084a34e8780fb13f8c22b05fad5d82f4755d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322489/commits/0d8f914b6b5ba7307261e7c900c88b08a4ae257d
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/ms-dotnettools.csdevkit/default.nix     | 10 +++++-----
+ .../extensions/ms-dotnettools.csharp/default.nix       | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-index b98c35a3f078..c6124344a7da 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-@@ -14,7 +14,7 @@ let
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+index 189804e98178..2cbfa504f47a 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+@@ -29,22 +29,22 @@ let
      {
        x86_64-linux = {
          arch = "linux-x64";
--        hash = "sha256-7m85Zl9oV40le3nkNPzoKu/AAf8XhQpI8sBMsQXmBg8=";
-+        hash = "sha256-lpMwA5jMr10uV4uIjq9VNOKjqduxXuDZVIIszVIXSGw=";
-         binaries = [
-           "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/servicehub-controller-net60.linux-x64/Microsoft.ServiceHub.Controller"
-           "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-code-servicehost.linux-x64/Microsoft.VisualStudio.Code.ServiceHost"
-@@ -24,7 +24,7 @@ let
+-        hash = "sha256-si4HKGVIHu44QNlNI2WEnMff9+QZOMWiBfWQaaFGyQE=";
++        hash = "sha256-Y+Re3tDX8HQrWo045JxdX8Jt4jomm1/C9T+BU2/hE+g=";
+         binaries = linuxBins;
        };
        aarch64-linux = {
          arch = "linux-arm64";
--        hash = "sha256-39D55EdwE4baDYbHc9GD/1XoxGbQkUkS1H2uysJHlxw=";
-+        hash = "sha256-OaA3uNvKwbRGqMQqg6YozQF6AXxisO9ndDAFBj7wUEM=";
-         binaries = [
-           "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/servicehub-controller-net60.linux-arm64/Microsoft.ServiceHub.Controller"
-           "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-code-servicehost.linux-arm64/Microsoft.VisualStudio.Code.ServiceHost"
-@@ -34,7 +34,7 @@ let
+-        hash = "sha256-1IXkSRgCHOLD4VeCdqyy54MXCBUX5RDDb3pf7GQH5jA=";
++        hash = "sha256-nFCFK2GVLljMqmxJnlma6kAXHc9qN/DnnRiWrkjmLmo=";
+         binaries = linuxBins;
        };
        x86_64-darwin = {
          arch = "darwin-x64";
--        hash = "sha256-gfhJX07R+DIw9FbzaEE0JZwEmDeifiq4vHyMHZZ1udM=";
-+        hash = "sha256-o6B6eA4LqoLw1aGvUI95aK3pChyFXK3jUOH5Fpp4/IM=";
-         binaries = [
-           "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/servicehub-controller-net60.darwin-x64/Microsoft.ServiceHub.Controller"
-           "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-code-servicehost.darwin-x64/Microsoft.VisualStudio.Code.ServiceHost"
-@@ -44,7 +44,7 @@ let
+-        hash = "sha256-AAbYjZ+YYyGEXSLkiFfluLf7P4OzPhmHzK44N5XT9UI=";
++        hash = "sha256-hC1ZJdBKJR3om9xuxEBhaBtQXEin1R0t7BFVdOUu6X8=";
+         binaries = darwinBins;
        };
        aarch64-darwin = {
          arch = "darwin-arm64";
--        hash = "sha256-vogstgCWvI9csNF9JfJ41XPR1POy842g2yhWqIDoHLw=";
-+        hash = "sha256-cDv1l57C73UEtSJhTO+xb2sSX8xwepzJYxYuGsNq+r4=";
-         binaries = [
-           "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/servicehub-controller-net60.darwin-arm64/Microsoft.ServiceHub.Controller"
-           "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-code-servicehost.darwin-arm64/Microsoft.VisualStudio.Code.ServiceHost"
-@@ -59,7 +59,7 @@ buildVscodeMarketplaceExtension {
+-        hash = "sha256-1m47kX0Jo+UvthNfgdoPdBBOcDyCA8DfP+zRk3SicR0=";
++        hash = "sha256-mIZJXgACvJmhrJzOtKcF2DKeBkLSjKehE1xEwtp1X+E=";
+         binaries = darwinBins ++ [
+           ".debugger/arm64/vsdbg-ui"
+           ".debugger/arm64/vsdbg"
+@@ -57,7 +57,7 @@ buildVscodeMarketplaceExtension {
    mktplcRef = {
-     name = "csdevkit";
+     name = "csharp";
      publisher = "ms-dotnettools";
--    version = "1.4.28";
-+    version = "1.7.27";
+-    version = "2.22.3";
++    version = "2.34.12";
      inherit (extInfo) hash arch;
    };
-   sourceRoot = "extension"; # This has more than one folder.
+ 

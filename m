@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove jonringer as package maintainer and code owner
-Date: Tue, 25 Jun 2024 12:19:46 +0000
-Message-ID: <322386.c2188787994@nixpkgs.nixlore.dev>
-In-Reply-To: <322386@nixpkgs.nixlore.dev>
-References: <322386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] rustdesk-flutter: 1.2.3-2 -> 1.2.6
+Date: Tue, 25 Jun 2024 12:21:00 +0000
+Message-ID: <322395.merged.1719318060@nixpkgs.nixlore.dev>
+In-Reply-To: <322395@nixpkgs.nixlore.dev>
+References: <322395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322386#issuecomment-2188787994
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322395
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should remove them from `maintainers/maintainers-list.nix` as well
+Merged into release-24.05 as 5854523045e35e8a1630483f9facb093dc371fc9.

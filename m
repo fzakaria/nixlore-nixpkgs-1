@@ -1,50 +1,15 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] workflows/check-nix-format: show command to fix
-Date: Tue, 25 Jun 2024 23:25:18 +0000
-Message-ID: <322512.patch.53b517c6851e@nixpkgs.nixlore.dev>
-In-Reply-To: <322512@nixpkgs.nixlore.dev>
-References: <322512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] Firefox: 127.0.1 -> 127.0.2
+Date: Tue, 25 Jun 2024 23:25:19 +0000
+Message-ID: <322501.merged.1719357919@nixpkgs.nixlore.dev>
+In-Reply-To: <322501@nixpkgs.nixlore.dev>
+References: <322501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512/commits/53b517c6851ef52a86e44ea16220d93f88bf9849
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322501
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When some files are not formatted properly, this shows how people can
-fix the problem.
-
-This notably uses the shell.nix introduced in the parent commit to
-ensure that the nixfmt version matches what CI expects.
----
- .github/workflows/check-nix-format.yml | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-index 5a3b7fe40cb9..5352b6fa53f9 100644
---- a/.github/workflows/check-nix-format.yml
-+++ b/.github/workflows/check-nix-format.yml
-@@ -56,6 +56,7 @@ jobs:
-           NIX_FMT_PATHS_BUILD_SUPPORT_PHP: pkgs/build-support/php
-         # Iterate over all environment variables beginning with NIX_FMT_PATHS_.
-         run: |
-+          unformattedPaths=()
-           for env_var in "${!NIX_FMT_PATHS_@}"; do
-             readarray -t paths <<< "${!env_var}"
-             if [[ "${paths[*]}" == "" ]]; then
-@@ -64,7 +65,12 @@ jobs:
-             fi
-             echo "Checking paths: ${paths[@]}"
-             if ! nixfmt --check "${paths[@]}"; then
--              echo "Error: nixfmt failed."
--              exit 1
-+              unformattedPaths+=("${paths[@]}")
-             fi
-           done
-+          if (( "${#unformattedPaths[@]}" > 0 )); then
-+            echo "Some required Nix files are not properly formatted"
-+            echo "Please run the following in \`nix-shell\`:"
-+            echo "nixfmt ${unformattedPaths[*]@Q}"
-+            exit 1
-+          fi
+Merged into release-24.05 as d8d4d7c586855eb0fefa5f6413e28235f7c5e446.

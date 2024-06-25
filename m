@@ -1,27 +1,25 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Tue, 25 Jun 2024 14:10:09 +0000
-Message-ID: <315102.c2189070682@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 14:15:29 +0000
+Message-ID: <315102.c2189084010@nixpkgs.nixlore.dev>
 In-Reply-To: <315102@nixpkgs.nixlore.dev>
 References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189070682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189084010
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 315102` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  36 packages built:
+  32 packages built:
 
 - python311Packages.ax
 - python311Packages.ax.dist
 - python311Packages.botorch
 - python311Packages.botorch.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
 - python311Packages.gpytorch
 - python311Packages.gpytorch.dist
 - python311Packages.jaxtyping
@@ -38,8 +36,6 @@ Result of `nixpkgs-review pr 315102` run on x86_64-linux [1](https://github.com/
 - python312Packages.ax.dist
 - python312Packages.botorch
 - python312Packages.botorch.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
 - python312Packages.gpytorch
 - python312Packages.gpytorch.dist
 - python312Packages.jaxtyping

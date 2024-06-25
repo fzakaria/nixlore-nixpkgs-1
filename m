@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrr: 0.9.2 -> 0.9.3
-Date: Tue, 25 Jun 2024 17:15:36 +0000
-Message-ID: <322449.c2189515433@nixpkgs.nixlore.dev>
-In-Reply-To: <322449@nixpkgs.nixlore.dev>
-References: <322449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarectl: 0.97.0 -> 0.98.0
+Date: Tue, 25 Jun 2024 17:18:53 +0000
+Message-ID: <322391.c2189522203@nixpkgs.nixlore.dev>
+In-Reply-To: <322391@nixpkgs.nixlore.dev>
+References: <322391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322449#issuecomment-2189515433
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322391#issuecomment-2189522203
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,19 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Update note under `buildDotnetModule` to reflect actual behaviour
-Date: Tue, 25 Jun 2024 19:52:15 +0000
-Message-ID: <322184.c2189852377@nixpkgs.nixlore.dev>
-In-Reply-To: <322184@nixpkgs.nixlore.dev>
-References: <322184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: fix cross compilation of aarch64-linux
+Date: Tue, 25 Jun 2024 19:52:23 +0000
+Message-ID: <322483.c2189852558@nixpkgs.nixlore.dev>
+In-Reply-To: <322483@nixpkgs.nixlore.dev>
+References: <322483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322184#issuecomment-2189852377
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322483#issuecomment-2189852558
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh it works with an empty file? In that case I agree, that makes for a better experience. edit: confirmed, will force-push (and also update wiki)
+Result of `nixpkgs-review pr 322483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bcachefs-tools

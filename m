@@ -1,59 +1,57 @@
-From: "Luke Sandell" <lasandell@gmail.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump1090: enable SoapySDR support
-Date: Tue, 25 Jun 2024 00:11:57 +0000
-Message-ID: <322294.patch.bff6a5da4353@nixpkgs.nixlore.dev>
-In-Reply-To: <322294@nixpkgs.nixlore.dev>
-References: <322294@nixpkgs.nixlore.dev>
+Subject: Missing preLVM LUKS devices should not be a fatal error in initrd stage1
+Date: Tue, 25 Jun 2024 00:17:40 +0000
+Message-ID: <322295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322294/commits/bff6a5da435311f18619dfada589f7b248d09220
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322295
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/dump1090/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+My system's storage is configured as dm-raid on LVM on LUKS. Each of my physical disks contains a LUKS partition whose plaintext is an LVM PV. All of these PVs are collected into a single VG, and then I use LVM RAID to create LVs (including one for the root filesystem) that span all PVs using RAID6. My `configuration.nix` looks like this:
 
-diff --git a/pkgs/applications/radio/dump1090/default.nix b/pkgs/applications/radio/dump1090/default.nix
-index bcbf0ab9fd15..39c7f832e09f 100644
---- a/pkgs/applications/radio/dump1090/default.nix
-+++ b/pkgs/applications/radio/dump1090/default.nix
-@@ -1,12 +1,13 @@
- { lib, stdenv
- , fetchFromGitHub
- , pkg-config
-+, hackrf
- , libbladeRF
- , libusb1
-+, limesuite
- , ncurses
- , rtl-sdr
--, hackrf
--, limesuite
-+, soapysdr-with-plugins
- }:
- 
- stdenv.mkDerivation rec {
-@@ -23,17 +24,18 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    hackrf
-     libbladeRF
-     libusb1
-     ncurses
-     rtl-sdr
--    hackrf
-+    soapysdr-with-plugins
-   ] ++ lib.optional stdenv.isLinux limesuite;
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang
-     "-Wno-implicit-function-declaration -Wno-int-conversion -Wno-unknown-warning-option";
- 
--  buildFlags = [ "DUMP1090_VERSION=${version}" "dump1090" "view1090" ];
-+  buildFlags = [ "DUMP1090_VERSION=${version}" "showconfig" "dump1090" "view1090" ];
- 
-   doCheck = true;
- 
+```nix
+boot.initrd.kernelModules = [ "dm-snapshot" "dm-raid" ];
+
+boot.initrd.luks.devices = {
+  "crypt0" = {
+    device = "/dev/disk/by-uuid/57306d20-0cea-47f4-a5e4-7a51737829cf";
+    preLVM = true;
+    allowDiscards = true;
+  };
+  "crypt1" = {
+    device = "/dev/disk/by-uuid/b50f7a53-c56c-4050-b093-8da80be683df";
+    preLVM = true;
+    allowDiscards = true;
+  };
+
+  # ... and five more stanzas similar to the above for crypt2 through crypt6.
+};
+
+fileSystems."/" = { 
+  device = "/dev/disk/by-uuid/ecbaded6-6118-455d-b48a-24a493dc6631";
+  fsType = "ext4";
+};
+
+fileSystems."/boot" = { 
+  device = "/dev/disk/by-uuid/B2FC-DB33";
+  fsType = "vfat";
+};
+```
+
+Recently one of my drives was throwing errors in dmesg, so I shut the system down, removed that drive, replaced it with an unformatted spare, and powered the system back on, expecting to be able to boot from the degraded array and then initialize the replacement drive and add it to the array. Instead, I found that the initrd script refused to continue past stage 1 on account of the missing disk. In order to unwedge my system, I had to boot from rescue media, repair the RAID array, edit my `configuration.nix` to update it to the new LUKS volume's UUID, and rebuild the initrd. None of this should have been necessary, since if the initrd script had simply continued past the error, it could have mounted the root volume without any trouble.
+
+
+# Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.35, NixOS, 24.05 (Uakari), 24.05.2028.e4509b3a560c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(dfranke): `"nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322295

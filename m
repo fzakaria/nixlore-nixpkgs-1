@@ -1,56 +1,39 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hyprland: 0.41.1 -> 0.41.2
-Date: Tue, 25 Jun 2024 13:35:56 +0000
-Message-ID: <322414.patch.25cb8f71c487@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] hyprland-plugins: 0.41.1 -> 0.41.2
+Date: Tue, 25 Jun 2024 13:35:57 +0000
+Message-ID: <322414.patch.b8a8175af07e@nixpkgs.nixlore.dev>
 In-Reply-To: <322414@nixpkgs.nixlore.dev>
 References: <322414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322414/commits/25cb8f71c487dd288cd29a7a6715fb7dde9fa461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322414/commits/b8a8175af07e8c319fad8972994b2cbc138af733
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprland/info.json   | 8 ++++----
- pkgs/by-name/hy/hyprland/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../hyprwm/hyprland-plugins/hyprland-plugins.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index ef4aabbe6b03..f4a78b0e8bf0 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
-   "branch": "main",
--  "commit_hash": "9e781040d9067c2711ec2e9f5b47b76ef70762b3",
--  "commit_message": "props: bump version to 0.41.1",
--  "date": "2024-06-13",
--  "tag": "v0.41.1"
-+  "commit_hash": "918d8340afd652b011b937d29d5eea0be08467f5",
-+  "commit_message": "flake.lock: update",
-+  "date": "2024-06-25",
-+  "tag": "v0.41.2"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index ae3e38de9a6c..1044cf3ccb8d 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -64,14 +64,14 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
+index 8ae5348e997c..16de4e42e543 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
+@@ -14,13 +14,13 @@ let
+             mkHyprlandPlugin,
+           }:
+           let
+-            version = "0.41.1";
++            version = "0.41.2";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + lib.optionalString debug "-debug";
--  version = "0.41.1";
-+  version = "0.41.2";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = finalAttrs.pname;
-     fetchSubmodules = true;
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-hLnnNBWP1Qjs1I3fndMgp8rbWJruxdnGTq77A4Rv4R4=";
-+    hash = "sha256-JmfnYz+9a4TjNl3mAus1VpoWtTI9d1xkW9MHbkcV0Po=";
-   };
- 
-   postPatch = ''
+             hyprland-plugins-src = fetchFromGitHub {
+               owner = "hyprwm";
+               repo = "hyprland-plugins";
+-              rev = "v${version}";
+-              hash = "sha256-Bw3JRBUZg2kmDwxa/UHvD//gGcNjbftTj2MSeLvx1q8=";
++              rev = "refs/tags/v${version}";
++              hash = "sha256-TnlAcO5K2gkab0mpKurP5Co6eWRycP/KbFqWNS2rsMA=";
+             };
+           in
+           mkHyprlandPlugin hyprland {

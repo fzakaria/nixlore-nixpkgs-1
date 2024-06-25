@@ -1,15 +1,27 @@
-From: "rcmlz" <rcmlz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigerjython: init at 2.39
-Date: Tue, 25 Jun 2024 08:18:54 +0000
-Message-ID: <316431.c2188270927@nixpkgs.nixlore.dev>
-In-Reply-To: <316431@nixpkgs.nixlore.dev>
-References: <316431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: init at 0.3.2-rc.0
+Date: Tue, 25 Jun 2024 09:27:58 +0000
+Message-ID: <316309.rc1652350847@nixpkgs.nixlore.dev>
+In-Reply-To: <316309.rc1632436318@nixpkgs.nixlore.dev>
+References: <316309@nixpkgs.nixlore.dev> <316309.rc1632436318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316431#issuecomment-2188270927
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316309#discussion_r1652350847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt @emilazy @Noodlez1232 @LeSuisse - Thank you all for your help - graciously appreciated. I learned a lot for my next contribution. Now I am eager to see how/if I can use Nix in school to ensure unified computer setup in a BYOD world.
+> diff --git a/pkgs/by-name/fe/fedimint/package.nix b/pkgs/by-name/fe/fedimint/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  LIBCLANG_PATH = "${libclang.lib}/lib";
+> +
+> +  FEDIMINT_BUILD_FORCE_GIT_HASH = "0000000000000000000000000000000000000000";
+> +
+> +  # currently broken, will require some upstream fixes
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+
+That issue is mainly about using with lib over the entire file. Using it small scoped like this is fine but both variants are fine.

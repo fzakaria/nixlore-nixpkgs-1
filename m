@@ -1,52 +1,69 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: 1.14.6 -> 1.14.8
-Date: Tue, 25 Jun 2024 19:52:47 +0000
-Message-ID: <322485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: 1.14.6 -> 1.14.8
+Date: Tue, 25 Jun 2024 19:52:48 +0000
+Message-ID: <322485.patch.81bce575de62@nixpkgs.nixlore.dev>
+In-Reply-To: <322485@nixpkgs.nixlore.dev>
+References: <322485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322485/commits/81bce575de62d8a0212eded2afbbae9319f4751a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 1.14.8 is identical to 1.14.7, with the exception of mismatching
 submodule versions in the release tarball being fixed
 
 Changelog: https://github.com/flatpak/flatpak/releases/tag/1.14.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flatpak/package.nix          |  4 ++--
+ pkgs/by-name/fl/flatpak/unset-env-vars.patch | 14 +++++++-------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322485
-base-commit: e3b85fd928344945e7bd6f2a6f32d93c07489728
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index fc109bf50834..226ea755e184 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -58,7 +58,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flatpak";
+-  version = "1.14.6";
++  version = "1.14.8";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-U482ssb4xw7v0S0TrVsa2DCCAQaovTqfa45NnegeSUY=";
++    hash = "sha256-EBa3Mn96+HiW+VRl9+WBN1DTtwSaN0ChpN3LX6jFNI4=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/by-name/fl/flatpak/unset-env-vars.patch b/pkgs/by-name/fl/flatpak/unset-env-vars.patch
+index 2a88d24f4916..0235022bbf56 100644
+--- a/pkgs/by-name/fl/flatpak/unset-env-vars.patch
++++ b/pkgs/by-name/fl/flatpak/unset-env-vars.patch
+@@ -1,12 +1,12 @@
+ diff --git a/common/flatpak-run.c b/common/flatpak-run.c
+-index 6f54a9d0..102d9b90 100644
++index e3f031d4..ed131c0b 100644
+ --- a/common/flatpak-run.c
+ +++ b/common/flatpak-run.c
+-@@ -1902,6 +1902,7 @@ static const ExportData default_exports[] = {
++@@ -571,6 +571,7 @@ static const ExportData default_exports[] = {
++   {"XKB_CONFIG_ROOT", NULL},
++   {"GIO_EXTRA_MODULES", NULL},
+    {"GDK_BACKEND", NULL},
+-   {"VK_DRIVER_FILES", NULL},
+-   {"VK_ICD_FILENAMES", NULL},
+ +  {"GDK_PIXBUF_MODULE_FILE", NULL},
+- };
+- 
+- static const ExportData no_ld_so_cache_exports[] = {
++   {"VK_ADD_DRIVER_FILES", NULL},
++   {"VK_ADD_LAYER_PATH", NULL},
++   {"VK_DRIVER_FILES", NULL},

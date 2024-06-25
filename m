@@ -1,64 +1,37 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: Fix cross
-Date: Tue, 25 Jun 2024 19:41:34 +0000
-Message-ID: <322483.patch.4b0b8ae5c35b@nixpkgs.nixlore.dev>
-In-Reply-To: <322483@nixpkgs.nixlore.dev>
-References: <322483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_quickemu_4.9.4_=E2=86=92_4.9.5?=
+Date: Tue, 25 Jun 2024 19:46:01 +0000
+Message-ID: <322484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322483/commits/4b0b8ae5c35b2ea20b099bd6a2b9bafff88c8d53
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322484
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The substitute would be good to transfer upstream but I don't know of a
-way to do it in the makefile
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+- Package name: quickemu
+- Latest released version: 4.9.5
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 14f668bf5b67..f6f06296ac92 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -21,6 +21,7 @@
-   makeWrapper,
-   nix-update-script,
-   python3,
-+  fetchpatch,
-   fuseSupport ? false,
- }:
- 
-@@ -71,6 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
-   ] ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
- 
-+  env = {
-+    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-+    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
-+  };
-+
-   # FIXME: Try enabling this once the default linux kernel is at least 6.7
-   doCheck = false; # needs bcachefs module loaded on builder
- 
-@@ -78,8 +84,19 @@ stdenv.mkDerivation (finalAttrs: {
-     # code refactoring of bcachefs-tools broke reading passphrases from stdin (vs. terminal)
-     # upstream issue https://github.com/koverstreet/bcachefs-tools/issues/261
-     ./fix-encrypted-boot.patch
-+    # https://github.com/koverstreet/bcachefs-tools/pull/305
-+    (fetchpatch {
-+      name = "use-ar-var-in-makefile.patch";
-+      url = "https://github.com/koverstreet/bcachefs-tools/commit/91e67ab2bd48fa135a1f5109b23899a4f1019a03.patch";
-+      sha256 = "sha256-nB4Tgcwa8eeasIDQ4rrYORie/X8LMuCSRi+WJNw+R/U=";
-+    })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
-+  '';
-+
-   preCheck = lib.optionalString (!fuseSupport) ''
-     rm tests/test_fuse.py
-   '';
+- Current version on the unstable channel: 4.9.4
+- Current version on the stable/release channel: 4.9.5
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+fedx-sudo@pm.me
+martin@wimpress.org
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322484

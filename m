@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pastly" <pastly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rtorrent: add systemd hardening configuration
-Date: Tue, 25 Jun 2024 01:34:43 +0000
-Message-ID: <321987.merged.1719279283@nixpkgs.nixlore.dev>
-In-Reply-To: <321987@nixpkgs.nixlore.dev>
-References: <321987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Re-add grab-site with updates to dependencies for python 3.12
+Date: Tue, 25 Jun 2024 01:35:17 +0000
+Message-ID: <321601.rc1651852166@nixpkgs.nixlore.dev>
+In-Reply-To: <321601.rc1650191214@nixpkgs.nixlore.dev>
+References: <321601@nixpkgs.nixlore.dev> <321601.rc1650191214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321987
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601#discussion_r1651852166
+X-GitHub-Login: pastly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30c578e589b2cba83f9985050b16a54f449e843e.
+> diff --git a/pkgs/by-name/gr/grab-site/package.nix b/pkgs/by-name/gr/grab-site/package.nix
+> @@ -0,0 +1,47 @@
+> +{ lib
+> +, python312
+
+... okay that didn't work. I've done it like these docs say. I finally figured out the right combo of `python___` stuff.

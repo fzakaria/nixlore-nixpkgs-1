@@ -1,23 +1,32 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "dgmcguire" <dgmcguire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xld: init at 20240511
-Date: Tue, 25 Jun 2024 16:50:47 +0000
-Message-ID: <322367.r2139259863@nixpkgs.nixlore.dev>
-In-Reply-To: <322367@nixpkgs.nixlore.dev>
-References: <322367@nixpkgs.nixlore.dev>
+Subject: Package request: distant.dev
+Date: Tue, 25 Jun 2024 16:52:40 +0000
+Message-ID: <322458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322367#pullrequestreview-2139259863
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322458
+X-GitHub-Login: dgmcguire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Result of `nixpkgs-review pr 322367` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This package allows developing locally on files while syncing them remotely as if you're using e.g. nvim locally to work on files on a remote machine.
 
-  1 package built:
+**Metadata**
 
-- xld
+* homepage URL: https://distant.dev/getting-started/installation/unix/
+* source URL:
+* license: Apache License, Version 2.0
+* platforms: unix
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322458

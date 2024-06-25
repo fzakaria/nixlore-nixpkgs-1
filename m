@@ -1,32 +1,19 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] azure-cli: add katexochen as maintainer
-Date: Tue, 25 Jun 2024 11:38:29 +0000
-Message-ID: <322386.patch.7c2203aa29e7@nixpkgs.nixlore.dev>
-In-Reply-To: <322386@nixpkgs.nixlore.dev>
-References: <322386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.94.14 -> 0.94.16
+Date: Tue, 25 Jun 2024 11:38:41 +0000
+Message-ID: <322356.c2188708361@nixpkgs.nixlore.dev>
+In-Reply-To: <322356@nixpkgs.nixlore.dev>
+References: <322356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322386/commits/7c2203aa29e7fb3bcead643673db3209bfdd4936
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322356#issuecomment-2188708361
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- pkgs/tools/admin/azure-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 322356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-index 82a2e7059f1a..89bd83d23a1b 100644
---- a/pkgs/tools/admin/azure-cli/default.nix
-+++ b/pkgs/tools/admin/azure-cli/default.nix
-@@ -375,7 +375,7 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage rec {
-     sourceProvenance = [ sourceTypes.fromSource ];
-     license = licenses.mit;
-     mainProgram = "az";
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ katexochen ];
-     platforms = platforms.all;
-   };
- })
+  1 package built:
+
+- qovery-cli

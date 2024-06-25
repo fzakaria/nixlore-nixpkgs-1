@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eqaf:_0.9_=E2=86=92_0.10?=
-Date: Tue, 25 Jun 2024 14:04:49 +0000
-Message-ID: <322205.merged.1719324289@nixpkgs.nixlore.dev>
-In-Reply-To: <322205@nixpkgs.nixlore.dev>
-References: <322205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] healthchecks: 3.3 -> 3.4
+Date: Tue, 25 Jun 2024 14:05:17 +0000
+Message-ID: <322269.merged.1719324317@nixpkgs.nixlore.dev>
+In-Reply-To: <322269@nixpkgs.nixlore.dev>
+References: <322269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322205
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb08c3e5e1881a8f89e0a4fa3db721e63c0e5eb0.
+Merged into master as 9a3335026226c24f3ce02a06bdf68b8f4ceabf8e.

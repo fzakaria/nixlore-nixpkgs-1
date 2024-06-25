@@ -1,68 +1,39 @@
-From: "ymrtech" <ymrtech@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: bsddb3-6.2.9
-Date: Tue, 25 Jun 2024 14:10:23 +0000
-Message-ID: <322424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwayland-satellite: init at 0.4
+Date: Tue, 25 Jun 2024 14:12:17 +0000
+Message-ID: <322396.rc1652901470@nixpkgs.nixlore.dev>
+In-Reply-To: <322396.patch.d38f87d88a4f@nixpkgs.nixlore.dev>
+References: <322396@nixpkgs.nixlore.dev> <322396.patch.d38f87d88a4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322424
-X-GitHub-Login: ymrtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322396#discussion_r1652901470
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    xcb-util-cursor
+> +  ];
+> +
+> +  # Highly impure tests, which fail to run in the sandbox
+> +  doCheck = false;
+> +  # checkFlags = [
+> +  #   "--skip=xwayland-satellite::tests::integration"
+> +  # ];
 
-Steps to reproduce the behavior:
-nixos-rebuild switch --upgrade
-
-### Build log
-
+Only the actual integration tests need to be disabled:
+```suggestion
+  # disable Xwayland integration tests which need a running display server 
+  checkFlags = [
+    "--exact"
+    "--skip=copy_from_wayland"
+    "--skip=copy_from_x11"
+    "--skip=input_focus"
+    "--skip=quick_delete"
+    "--skip=reparent"
+    "--skip=toplevel_flow"
+  ];
 ```
-building the system configuration...
-error:
-       … while calling the 'head' builtin
-
-         at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/attrsets.nix:1575:11:
-
-         1574|         || pred here (elemAt values 1) (head values) then
-         1575|           head values
-             |           ^
-         1576|         else
-
-       … while evaluating the attribute 'value'
-
-         at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:809:9:
-
-          808|     in warnDeprecation opt //
-          809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          810|         inherit (res.defsFinal') highestPrio;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: bsddb3-6.2.9 not supported for interpreter python3.11
-```
-
-### Notify maintainers
-
-tbh I have no idea what's the issue here so not sure who to tag.
-This might be a nixos simple mailserver issue as I have just found an open issue there that seems to be related. The issue was not there when I looked last week, so this issue ticket might be redundant if it is a nixos mailserver issue
-https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/issues/293
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.69, NixOS, 24.11 (Vicuna), 24.11pre640871.c00d587b1a1a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322424

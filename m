@@ -1,43 +1,17 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.openai: 1.35.1 -> 1.35.5
-Date: Tue, 25 Jun 2024 21:03:49 +0000
-Message-ID: <322495.patch.1b6b09deefa8@nixpkgs.nixlore.dev>
-In-Reply-To: <322495@nixpkgs.nixlore.dev>
-References: <322495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2024.521.2 -> 2024.625.2
+Date: Tue, 25 Jun 2024 21:04:44 +0000
+Message-ID: <322479.r2139861038@nixpkgs.nixlore.dev>
+In-Reply-To: <322479@nixpkgs.nixlore.dev>
+References: <322479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322495/commits/1b6b09deefa85c31d00b4252bb2ba828b5f645cb
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322479#pullrequestreview-2139861038
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.35.1...v1.35.5
+Approved.
 
-Changelog: https://github.com/openai/openai-python/releases/tag/v1.35.5
----
- pkgs/development/python-modules/openai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index ac6fb58446fc..88e876035d7b 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.35.1";
-+  version = "1.35.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7.1";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GOduJdMNVWK3Hl05mQI7kpgzugEX2MJKEqTyR/ldW9Q=";
-+    hash = "sha256-vtqqINwO08olJuynsFtsW7Kp8ikZI6tsZHZWnjTfitM=";
-   };
- 
-   build-system = [
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

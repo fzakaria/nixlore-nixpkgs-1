@@ -1,29 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] JetBrains IDEs updates 2024-06-25
-Date: Tue, 25 Jun 2024 06:53:22 +0000
-Message-ID: <322318.c2188119503@nixpkgs.nixlore.dev>
-In-Reply-To: <322318@nixpkgs.nixlore.dev>
-References: <322318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: 1.7.35 -> 1.7.36
+Date: Tue, 25 Jun 2024 06:53:56 +0000
+Message-ID: <322116.merged.1719298436@nixpkgs.nixlore.dev>
+In-Reply-To: <322116@nixpkgs.nixlore.dev>
+References: <322116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322318#issuecomment-2188119503
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322116
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built:
-
-- jetbrains.clion
-- jetbrains.dataspell
-- jetbrains.goland
-- jetbrains.idea-community (jetbrains.idea-community-src)
-- jetbrains.idea-community-bin
-- jetbrains.idea-ultimate
-- jetbrains.phpstorm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
+Merged into master as 95323b9db610ed7264e944311a737746f94440fe.

@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.seedir: 0.4.2 -> 0.5.0
-Date: Tue, 25 Jun 2024 14:01:17 +0000
-Message-ID: <322416.c2189044164@nixpkgs.nixlore.dev>
-In-Reply-To: <322416@nixpkgs.nixlore.dev>
-References: <322416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email
+Date: Tue, 25 Jun 2024 14:03:56 +0000
+Message-ID: <322231.merged.1719324236@nixpkgs.nixlore.dev>
+In-Reply-To: <322231@nixpkgs.nixlore.dev>
+References: <322231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322416#issuecomment-2189044164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322231
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322416` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.seedir
-- python311Packages.seedir.dist
-- python312Packages.seedir
-- python312Packages.seedir.dist
+Merged into master as cf1c640dbe05d3cd6465b6d08045b44a68a9a2da.

@@ -1,17 +1,29 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.47.1-50893 -> 1.48.2-51225
-Date: Tue, 25 Jun 2024 08:22:19 +0000
-Message-ID: <322303.r2137847418@nixpkgs.nixlore.dev>
-In-Reply-To: <322303@nixpkgs.nixlore.dev>
-References: <322303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlfmt: 0.12.1 -> 0.13.0
+Date: Tue, 25 Jun 2024 08:32:29 +0000
+Message-ID: <322310.rc1652255386@nixpkgs.nixlore.dev>
+In-Reply-To: <322310.rc1652145151@nixpkgs.nixlore.dev>
+References: <322310@nixpkgs.nixlore.dev> <322310.rc1652145151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322303#pullrequestreview-2137847418
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322310#discussion_r1652255386
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/yamlfmt/default.nix b/pkgs/development/tools/yamlfmt/default.nix
+> @@ -2,18 +2,18 @@
+> [...]
+> -    sha256 = "sha256-VAXDkD4JLoiTomCNtuex/ZEAZtWDEEg5cxETYemvQW8=";
+> +    hash = "sha256-B1bRYG7ldewdyK8K2Yy5liQcEqv/3/67cQD8JKp8vQI=";
+>    };
+>  
+>    vendorHash = "sha256-UfULQw7wAEJjTFp6+ACF5Ki04eFKeUEgmbt1c8pUolA=";
+>  
+> -  doCheck = false;
+> +  ldflags = [ "-s" "-w" ];
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+> I don't have confidence. We should fill git ref as pdfcpu or these src.rev.
+
+Let's use `src.rev` for now.

@@ -1,17 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3.pkgs.buildPythonPackage: Separate runtime & build time dependencies
-Date: Mon, 24 Jun 2024 22:40:38 +0000
-Message-ID: <271597.c2187541931@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 02:47:18 +0000
+Message-ID: <271597.c2187849983@nixpkgs.nixlore.dev>
 In-Reply-To: <271597@nixpkgs.nixlore.dev>
 References: <271597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597#issuecomment-2187541931
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597#issuecomment-2187849983
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, a conscious decision to adopt the PEP518/621 lingo in the Python-specific builders.
+> or the benefit from this is really so great as to outweigh the increased load it puts on first-time packagers.
 
-it's not clear to me reading just this PR thread if there is wide agreement in adopting python-specific lingo at this level within nixpkgs. at least, in the handful of people who weighed in here, the issue of naming/jargon was mentioned more than once. honestly, i don't mean to bikeshed, and if this was discussed more thoroughly in a different thread then link me there and i'll be quiet. yet i think it has to be acknowledged that this has real repercussions (some bad, some good) for first-time packagers. new contributors have a hard enough time writing their first package. it's made worse if none of the knowledge learned in that first package carries through to their second package.
+Yes, this change would significantly benefit nixpkgs.
+It is described in several issues and PRs linked to this PR.
+
+Adding Python modules to the `nativeBuildInputs`, `buildInputs`, `propagatedBuildInputs`, and `nativeCheckInputs` that are commonly used in current nixpkgs has caused problems for years.
+To solve this, we decided to introduce new parameters to handle inputs for Python.
+
+We did not change `nativeBuildInputs -> build-system` and `propagatedBuildInputs -> dependencies` just to follow standard Python naming.
+We introduced the new concepts and referenced PEP518/621 for the names.
+Honestly, I still don't care about parameter names, but I think it's a good decision to follow them now that Python packaging is converging to PEP517/518/621, unlike a few years ago.
+
+You will also encounter these concepts when using `hook` with `mkDerivation`.
+
+I've packaged and maintained hundreds of packages, but I still can't work in an unfamiliar category without reading the manual (or the source code) though.

@@ -1,37 +1,27 @@
-From: "etrigan63" <etrigan63@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_quickemu_4.9.4_=E2=86=92_4.9.5?=
-Date: Tue, 25 Jun 2024 19:46:01 +0000
-Message-ID: <322484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: Streamlined Derivation
+Date: Tue, 25 Jun 2024 19:50:48 +0000
+Message-ID: <322199.rc1653475385@nixpkgs.nixlore.dev>
+In-Reply-To: <322199.patch.42b1bc89a230@nixpkgs.nixlore.dev>
+References: <322199@nixpkgs.nixlore.dev> <322199.patch.42b1bc89a230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322484
-X-GitHub-Login: etrigan63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322199#discussion_r1653475385
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: quickemu
-- Latest released version: 4.9.5
+> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+> @@ -1,52 +1,84 @@
+> [...]
+>  
+>    postInstall = ''
+>      mv $out/share/php/${pname}/* $out/
+> -    rm -R $out/share $out/storage $out/bootstrap/cache $out/public
+> -    cp -a ${assets} $out/public
+> +    rm -R $out/share $out/storage $out/bootstrap/cache
+>      ln -s ${dataDir}/storage $out/storage
+>      ln -s ${dataDir}/cache $out/bootstrap/cache
 
-- Current version on the unstable channel: 4.9.4
-- Current version on the stable/release channel: 4.9.5
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-fedx-sudo@pm.me
-martin@wimpress.org
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322484
+We might want to delete the `node_modules` folder. As far as I'm aware it's not needed for the program, upstream packages also don't include it, and it takes up quite a lot of space.

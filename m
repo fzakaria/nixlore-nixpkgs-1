@@ -1,26 +1,26 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nextcloud28Packages: update
-Date: Tue, 25 Jun 2024 12:52:02 +0000
-Message-ID: <322409.patch.4eb92c5aaca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nextcloud29Packages: update
+Date: Tue, 25 Jun 2024 12:52:03 +0000
+Message-ID: <322409.patch.bb8f995a222a@nixpkgs.nixlore.dev>
 In-Reply-To: <322409@nixpkgs.nixlore.dev>
 References: <322409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322409/commits/4eb92c5aaca59c6429ff534ff4f2df8420521fef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322409/commits/bb8f995a222a50d9ce5477c30a08d335157c9441
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04b0d035f8ec778e7d9b9e663d80255958c91239)
+(cherry picked from commit 70d8f4cf1e9fc6eded6eeffd2ad9796ae7c657f4)
 ---
- pkgs/servers/nextcloud/packages/28.json | 30 ++++++++++++-------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/servers/nextcloud/packages/29.json | 36 ++++++++++++-------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
-index 0a5c405e3611..d0d4a78dd4c0 100644
---- a/pkgs/servers/nextcloud/packages/28.json
-+++ b/pkgs/servers/nextcloud/packages/28.json
+diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
+index 7f7e7d91e9f3..c49a253cb524 100644
+--- a/pkgs/servers/nextcloud/packages/29.json
++++ b/pkgs/servers/nextcloud/packages/29.json
 @@ -120,9 +120,9 @@
      ]
    },
@@ -64,14 +64,27 @@ index 0a5c405e3611..d0d4a78dd4c0 100644
      ]
    },
    "richdocuments": {
--    "sha256": "1rpbzcxi6n656351rlx1gpg2nwz0z5i4107adls9fh1cdvj9vqs6",
--    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.3.7/richdocuments-v8.3.7.tar.gz",
--    "version": "8.3.7",
-+    "sha256": "0lxbdyvmwsrj9qsb3w3f6si6sydddb4p96rvhrsardq96pam3xwz",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.3.8/richdocuments-v8.3.8.tar.gz",
-+    "version": "8.3.8",
+-    "sha256": "1gbgygb7ymsg7gjb29r3caglsrimcrk7yn4kka5f8swv9b1k0qx6",
+-    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.4.2/richdocuments-v8.4.2.tar.gz",
+-    "version": "8.4.2",
++    "sha256": "0x1x4x21sknih87gzqzmhxnvi1s1h4j70i4wsn7hnpdvc9j830vs",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.4.3/richdocuments-v8.4.3.tar.gz",
++    "version": "8.4.3",
      "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
      "homepage": "https://collaboraoffice.com/",
+     "licenses": [
+@@ -250,9 +250,9 @@
+     ]
+   },
+   "spreed": {
+-    "sha256": "106y9mbnwga7pfhydrd8rjpcr89ir3fjrdn81xykyzqwrq29fxgs",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v19.0.1/spreed-v19.0.1.tar.gz",
+-    "version": "19.0.1",
++    "sha256": "1ydd156cjhjydbjmzjm0bq0garxfgbppgd7q6bfz04y10yjyjkah",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v19.0.3/spreed-v19.0.3.tar.gz",
++    "version": "19.0.3",
+     "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat** Nextcloud Talk comes with a simple text chat, allowing you to share or upload files from your Nextcloud Files app or local device and mention other participants.\n* 👥 **Private, group, public and password protected calls!** Invite someone, a whole group or send a public link to invite to a call.\n* 🌐 **Federated chats** Chat with other Nextcloud users on their servers\n* 💻 **Screen sharing!** Share your screen with the participants of your call.\n* 🚀 **Integration with other Nextcloud apps** like Files, Calendar, User status, Dashboard, Flow, Maps, Smart picker, Contacts, Deck, and many more.\n* 🌉 **Sync with other chat solutions** With [Matterbridge](https://github.com/42wim/matterbridge/) being integrated in Talk, you can easily sync a lot of other chat solutions to Nextcloud Talk and vice-versa.",
+     "homepage": "https://github.com/nextcloud/spreed",
      "licenses": [
 @@ -300,9 +300,9 @@
      ]

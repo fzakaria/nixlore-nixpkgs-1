@@ -1,49 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ktailctl: 0.16.1 -> 0.16.2
-Date: Tue, 25 Jun 2024 09:24:49 +0000
-Message-ID: <322348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ktailctl: 0.16.1 -> 0.16.2
+Date: Tue, 25 Jun 2024 09:24:50 +0000
+Message-ID: <322348.patch.281207e8e26f@nixpkgs.nixlore.dev>
+In-Reply-To: <322348@nixpkgs.nixlore.dev>
+References: <322348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322348/commits/281207e8e26f039ab308380b18f9692f138a5e12
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/f-koehler/KTailctl/releases/tag/v0.16.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/ktailctl/default.nix        | 9 ++-------
+ .../networking/ktailctl/install-missing-libraries.diff   | 9 ---------
+ 2 files changed, 2 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/applications/networking/ktailctl/install-missing-libraries.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322348
-base-commit: daed1094c059340bfbe51d0cdaacb150f80596d4
+diff --git a/pkgs/applications/networking/ktailctl/default.nix b/pkgs/applications/networking/ktailctl/default.nix
+index 0536fa2fdea6..b9cd8e47d938 100644
+--- a/pkgs/applications/networking/ktailctl/default.nix
++++ b/pkgs/applications/networking/ktailctl/default.nix
+@@ -23,13 +23,13 @@
+ }:
+ 
+ let
+-  version = "0.16.1";
++  version = "0.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "f-koehler";
+     repo = "KTailctl";
+     rev = "v${version}";
+-    hash = "sha256-rMvFwWTrYWZUAMWd6H/SXE26q5ASjwsa8bD1tFC6yBI=";
++    hash = "sha256-rnuh0+i6W9ipSM61MXd9dTlIkdGUHMjtvElW/4S2YCg=";
+   };
+ 
+   goDeps = (buildGoModule {
+@@ -43,11 +43,6 @@ stdenv.mkDerivation {
+   pname = "ktailctl";
+   inherit version src;
+ 
+-  patches = [
+-    # Install libktailctl_config.so https://github.com/f-koehler/KTailctl/pull/212
+-    ./install-missing-libraries.diff
+-  ];
+-
+   postPatch = ''
+     cp -r --reflink=auto ${goDeps} src/wrapper/vendor
+   '';
+diff --git a/pkgs/applications/networking/ktailctl/install-missing-libraries.diff b/pkgs/applications/networking/ktailctl/install-missing-libraries.diff
+deleted file mode 100644
+index 6153199a6663..000000000000
+--- a/pkgs/applications/networking/ktailctl/install-missing-libraries.diff
++++ /dev/null
+@@ -1,9 +0,0 @@
+-diff --git a/src/config/CMakeLists.txt b/src/config/CMakeLists.txt
+-index ed0a64a..970e509 100644
+---- a/src/config/CMakeLists.txt
+-+++ b/src/config/CMakeLists.txt
+-@@ -7,3 +7,4 @@ target_link_libraries(ktailctl_config
+-     KF6::ConfigGui
+-     ktailctl_wrapper
+- )
+-+install(TARGETS ktailctl_config)

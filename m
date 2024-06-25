@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/nextcloud: Cleanup old deprecation warnings
-Date: Tue, 25 Jun 2024 11:58:31 +0000
-Message-ID: <317397.rc1652670559@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 12:57:11 +0000
+Message-ID: <317397.rc1652775596@nixpkgs.nixlore.dev>
 In-Reply-To: <317397.rc1628472782@nixpkgs.nixlore.dev>
 References: <317397@nixpkgs.nixlore.dev> <317397.rc1628472782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397#discussion_r1652670559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317397#discussion_r1652775596
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    by upstream in 2024-04. Please upgrade to at least Nextcloud v27 by declaring
 > +  nextcloud27 = throw ''
 
-Uhm, I think I confused the nextcloud EOL with the EOL date from a different software, apologies!
-
-Will file a PR that removes it on master now and updates it (still marking it as eol) along with the other updates on 24.05.
+See https://github.com/NixOS/nixpkgs/pull/322410, https://github.com/NixOS/nixpkgs/pull/322409, https://github.com/NixOS/nixpkgs/pull/322397

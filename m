@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: unstable-2024-06-15 -> unstable-2024-06-23
-Date: Tue, 25 Jun 2024 20:54:10 +0000
-Message-ID: <322378.merged.1719348850@nixpkgs.nixlore.dev>
-In-Reply-To: <322378@nixpkgs.nixlore.dev>
-References: <322378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.youtube: 7.0.7 -> 7.0.8
+Date: Tue, 25 Jun 2024 20:54:36 +0000
+Message-ID: <322448.merged.1719348876@nixpkgs.nixlore.dev>
+In-Reply-To: <322448@nixpkgs.nixlore.dev>
+References: <322448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322378
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322448
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d18c244d1c7cb1cb63a16b00b571c3a4334343b6.
+Merged into master as 4be04c4f5d112f662df788262113b488d21352ec.

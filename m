@@ -1,15 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 11.2.1 -> 11.2.2
-Date: Tue, 25 Jun 2024 06:52:56 +0000
-Message-ID: <322213.merged.1719298376@nixpkgs.nixlore.dev>
-In-Reply-To: <322213@nixpkgs.nixlore.dev>
-References: <322213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] JetBrains IDEs updates 2024-06-25
+Date: Tue, 25 Jun 2024 06:53:22 +0000
+Message-ID: <322318.c2188119503@nixpkgs.nixlore.dev>
+In-Reply-To: <322318@nixpkgs.nixlore.dev>
+References: <322318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322213
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322318#issuecomment-2188119503
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c1f7d82a9479756eb03a3ba4afe00754216efc4.
+Result of `nixpkgs-review pr 322318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm

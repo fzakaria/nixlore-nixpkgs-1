@@ -1,31 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ophiuchi-desktop
-Date: Tue, 25 Jun 2024 10:00:56 +0000
-Message-ID: <322366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.casbin: 1.36.2 -> 1.36.3
+Date: Tue, 25 Jun 2024 10:02:52 +0000
+Message-ID: <322299.r2138109398@nixpkgs.nixlore.dev>
+In-Reply-To: <322299@nixpkgs.nixlore.dev>
+References: <322299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322366
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322299#pullrequestreview-2138109398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
- A local https proxy server using docker as backend.
+Change looks good to me.
 
-**Metadata**
-
-* homepage URL: https://www.ophiuchi.dev/
-* source URL: https://github.com/apilylabs/ophiuchi-desktop
-* license: mit
-* platforms: linux, darwin, windows
-
-## Note
-
-As of 25/06/2024, currently only supports darwin. Linux support is coming soon.
-
-Making the packaging request early.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322366
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

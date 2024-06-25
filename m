@@ -1,29 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dwarfs:_0.7.5_=E2=86=92_0.9.9?=
-Date: Sun, 23 Jun 2024 15:28:51 +0000
-Message-ID: <312656.rc1650100776@nixpkgs.nixlore.dev>
-In-Reply-To: <312656.patch.24d3f81575f4@nixpkgs.nixlore.dev>
-References: <312656@nixpkgs.nixlore.dev> <312656.patch.24d3f81575f4@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mqtt-explorer
+Date: Tue, 25 Jun 2024 10:43:40 +0000
+Message-ID: <312716.c2188578622@nixpkgs.nixlore.dev>
+In-Reply-To: <312716@nixpkgs.nixlore.dev>
+References: <312716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312656#discussion_r1650100776
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312716#issuecomment-2188578622
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dwarfs/default.nix b/pkgs/tools/filesystems/dwarfs/default.nix
-> @@ -1,50 +1,54 @@
-> [...]
-> +  inherit pname version;
->    src = fetchFromGitHub {
->      owner = "mhx";
->      repo = "dwarfs";
-> -    rev = "v${version}";
-> +    rev = "refs/tags/v${version}";
->      fetchSubmodules = true;
->      hash = "sha256-Zzm2SaFR31TBBMDfgJulVbqsJBh1He2wBFzHRC/c5vg=";
+> > I use this one [sikmir/nur-packages@`master`/pkgs/mqtt/mqtt-explorer/default.nix](https://github.com/sikmir/nur-packages/blob/master/pkgs/mqtt/mqtt-explorer/default.nix?rgh-link-date=2024-05-23T14%3A51%3A47Z)
+> 
+> That package looks great. Maybe even worth to try to contribute to nixpkgs.
 
-The `version` was bumped but the `hash` is unchanged.
-
-So this is really building the old version!
+Unfortunately I don't think the appImage version would be accepted since the source code is available with a build manual so imho a PR to nixpkgs would need to be with a source build. I might look into it

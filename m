@@ -1,27 +1,22 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: typhon
-Date: Tue, 25 Jun 2024 10:13:45 +0000
-Message-ID: <322368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1174 -> 3.0.1175
+Date: Tue, 25 Jun 2024 10:18:13 +0000
+Message-ID: <322363.c2188530211@nixpkgs.nixlore.dev>
+In-Reply-To: <322363@nixpkgs.nixlore.dev>
+References: <322363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322368
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322363#issuecomment-2188530211
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 322363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- Nix-based continuous integration
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: https://typhon-ci.org/
-* source URL: https://github.com/typhon-ci/typhon
-* license: AGPL-3.0
-* platforms: unix, linux, darwin, ...
-
-its flake seems to grab the package [from here](https://github.com/typhon-ci/typhon/blob/main/nix/packages/typhon.nix)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322368
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

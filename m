@@ -1,17 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: 3.2.7 -> 3.3.0; removed patches
-Date: Sun, 23 Jun 2024 17:51:26 +0000
-Message-ID: <305294.c2185252395@nixpkgs.nixlore.dev>
-In-Reply-To: <305294@nixpkgs.nixlore.dev>
-References: <305294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
+Date: Tue, 25 Jun 2024 21:35:17 +0000
+Message-ID: <305426.rc1653601580@nixpkgs.nixlore.dev>
+In-Reply-To: <305426.rc1623661881@nixpkgs.nixlore.dev>
+References: <305426@nixpkgs.nixlore.dev> <305426.rc1623661881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305294#issuecomment-2185252395
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1653601580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> has been merged and is included in the 3.3.0 release
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  pythonNamespaces = [ "sphinxcontrib" ];
+> +
+> +  meta = with lib; {
+> +    description = "sphinxcontrib-moderncmakedomain is a Sphinx extension which renders CMake documentation.";
+> +    homepage = "https://github.com/scikit-build/moderncmakedomain";
+> +    license = licenses.bsd3;
+> +    maintainers = teams.sphinx.members;
 
-It is not included: #322012.
+then I am not sure but sphinx members should not receive this.

@@ -1,33 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dask-expr: 1.1.5 -> 1.1.6
-Date: Tue, 25 Jun 2024 07:29:00 +0000
-Message-ID: <322339.c2188180559@nixpkgs.nixlore.dev>
-In-Reply-To: <322339@nixpkgs.nixlore.dev>
-References: <322339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubyfmt: avoid failing upon warning
+Date: Tue, 25 Jun 2024 07:30:29 +0000
+Message-ID: <322233.c2188182947@nixpkgs.nixlore.dev>
+In-Reply-To: <322233@nixpkgs.nixlore.dev>
+References: <322233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322339#issuecomment-2188180559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322233#issuecomment-2188182947
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322339` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 322233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  1 package built:
 
-- python311Packages.streamz
-- python311Packages.streamz.dist
-- python312Packages.streamz
-- python312Packages.streamz.dist
-
-  8 packages built:
-
-- python311Packages.dask-expr
-- python311Packages.dask-expr.dist
-- python311Packages.dask-ml
-- python311Packages.dask-ml.dist
-- python312Packages.dask-expr
-- python312Packages.dask-expr.dist
-- python312Packages.dask-ml
-- python312Packages.dask-ml.dist
+- rubyfmt

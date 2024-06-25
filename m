@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antimatter-dimensions: init at 0-unstable-2024-05-11
-Date: Tue, 25 Jun 2024 13:45:39 +0000
-Message-ID: <317242.rc1652854914@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 13:54:45 +0000
+Message-ID: <317242.rc1652869987@nixpkgs.nixlore.dev>
 In-Reply-To: <317242.rc1651910111@nixpkgs.nixlore.dev>
 References: <317242@nixpkgs.nixlore.dev> <317242.rc1651910111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317242#discussion_r1652854914
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317242#discussion_r1652869987
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '')
 > +  ];
 
-> using leaveDotGit will make the output non-deterministic
-
-How so? The only stuff that uses `.git` is https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/master/build/post-build.js#L9-L13, which depend entirely on the `HEAD` commit, which is fixed in `fetchFromGitHub`.
+See https://github.com/NixOS/nixpkgs/issues/8567.

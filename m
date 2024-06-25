@@ -1,37 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20240614093027 -> 20240624143214
-Date: Tue, 25 Jun 2024 02:20:53 +0000
-Message-ID: <322311.patch.a953a9f556ca@nixpkgs.nixlore.dev>
-In-Reply-To: <322311@nixpkgs.nixlore.dev>
-References: <322311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/wayfire: fix import file with settings required to start service
+Date: Tue, 25 Jun 2024 02:29:21 +0000
+Message-ID: <322312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322311/commits/a953a9f556caad5c5c031499f7e2321a1b739e83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322312
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Wayfire does not start without further configuration, when programs.wayfire.enable is the only wayland wm enabled. When sway or a similar program is also enabled that program imports wayland-session.nix hiding the problem.
 
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index d603364335f5..898e016c65f4 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20240614093027";
-+    version = "20240624143214";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-IWBih6SyS9rpf6qiQmQSXKsiQeVoBMO9PfB0ZT1FV9c=";
-+      hash = "sha256-VaETDDfDrnniMLgm2Z2/SUdIeWfQlJYygpF6Kx++whw=";
-     };
-     vendorHash = "sha256-NLh14rXRci4hgDkBJVJDIDvobndB7KYRKAX7UjyqSsg=";
-     meta = with lib; {
+
+Fixes: #322248
+
+## Description of changes
+
+
+This imports wayland-session.nix into wayfire.nix and adds the option xwayland.enable to pass to the file,
+so wayfire works without further configuration when programs.wayfire.enable is true;
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322312
+base-commit: 4d67eb3b7b4a78e83843385d07fdef93f8ea798b

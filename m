@@ -1,18 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: expose services.xserver.displayManager.importedVariables
-Date: Tue, 25 Jun 2024 16:04:27 +0000
-Message-ID: <322000.c2189359215@nixpkgs.nixlore.dev>
-In-Reply-To: <322000@nixpkgs.nixlore.dev>
-References: <322000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] [Backport release-24.05] `lib`: Inherit exported builtins from the respective sub-library
+Date: Tue, 25 Jun 2024 16:33:36 +0000
+Message-ID: <321709.merged.1719333216@nixpkgs.nixlore.dev>
+In-Reply-To: <321709@nixpkgs.nixlore.dev>
+References: <321709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322000#issuecomment-2189359215
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321709
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> A proper solution might be replacing the use of `pam_env` in `environment.sessionVariables` with systemd [environment generators](https://www.freedesktop.org/software/systemd/man/latest/systemd.environment-generator.html). That way, services would have the environment variables without needing to import anything.
-
-Thanks for this, I'll need to get an idea on how to do this though, would love pointers from the systemd team!
+Merged into release-24.05 as 8572fec8e05e690cfb8941717f048d037f2b684e.

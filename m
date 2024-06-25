@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fedifetcher: 7.0.4 -> 7.0.5
-Date: Tue, 25 Jun 2024 09:09:20 +0000
-Message-ID: <318130.r2137975362@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 09:11:46 +0000
+Message-ID: <318130.merged.1719306706@nixpkgs.nixlore.dev>
 In-Reply-To: <318130@nixpkgs.nixlore.dev>
 References: <318130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318130#pullrequestreview-2137975362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318130
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 51137c29f6451481dc19b88d556591ce84894809.

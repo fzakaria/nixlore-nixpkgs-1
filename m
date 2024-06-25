@@ -1,13 +1,13 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
-Date: Tue, 25 Jun 2024 08:05:43 +0000
-Message-ID: <272895.rc1652203304@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 09:00:08 +0000
+Message-ID: <272895.rc1652307117@nixpkgs.nixlore.dev>
 In-Reply-To: <272895.rc1521419475@nixpkgs.nixlore.dev>
 References: <272895@nixpkgs.nixlore.dev> <272895.rc1521419475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1652203304
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1652307117
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            message = ''
 > +              {option}`services.wg-access-server.settings.${lib.concatStringsSep "." attrPath}` must befinded
 
-I don't think this has been resolved?
+Done, totally overlooked this one

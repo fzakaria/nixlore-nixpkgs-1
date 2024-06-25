@@ -1,19 +1,19 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jaxlib: fix bazel hash
-Date: Tue, 25 Jun 2024 19:43:52 +0000
-Message-ID: <321559.c2189840051@nixpkgs.nixlore.dev>
-In-Reply-To: <321559@nixpkgs.nixlore.dev>
-References: <321559@nixpkgs.nixlore.dev>
+Subject: Re: gpt4all-cuda: No cuda acceleration
+Date: Tue, 25 Jun 2024 20:08:08 +0000
+Message-ID: <321928.c2189878490@nixpkgs.nixlore.dev>
+In-Reply-To: <321928@nixpkgs.nixlore.dev>
+References: <321928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321559#issuecomment-2189840051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321928#issuecomment-2189878490
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol ehhh if the FOD contained references to any other store paths I think we'd have noticed much earlier... but just technically, if you wanted to test for...
+Hi @VeilSilence, thanks for reporting the issue and finding the fix. Could you please submit a PR? Instead of using the wrapper you can add `autoAddDriverRunpath` to the package's `nativeBuildInputs` (best in the part of the list conditioned on `cudaSupport`).
 
-> Note2: I have no clue how to verify if that custom overlay could have an impact.
+> Probably something similar required for amd card.
 
-...you could just add some thrash into your openblas; just adding another argument beside `DEBUG=1` would change the path, and thus the reference; you could even actually modify the binaries in `postFixup` in case they're being copied; but again, I think this is a purely hypothetical talk
+That's the nice thing about ROCm: nothing of the sort is required; you can just link the driver directly, no need to play hide-n-seek with nvidia. However I don't see any `rocmPackages` references in the gpt4all expression or in the upstream repo, I'm not sure they support ROCm. One could still use the cuda version with amd devices, via `${zluda}/lib` in `LD_LIBRARY_PATH`

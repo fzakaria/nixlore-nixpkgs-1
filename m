@@ -1,54 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Tue, 25 Jun 2024 16:08:44 +0000
-Message-ID: <315102.c2189368806@nixpkgs.nixlore.dev>
-In-Reply-To: <315102@nixpkgs.nixlore.dev>
-References: <315102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.kubernetes.kubelet: handle non-lower case chars in hostname
+Date: Tue, 25 Jun 2024 16:46:20 +0000
+Message-ID: <315144.c2189445413@nixpkgs.nixlore.dev>
+In-Reply-To: <315144@nixpkgs.nixlore.dev>
+References: <315144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2189368806
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315144#issuecomment-2189445413
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315102` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  36 packages built:
-
-- python311Packages.ax
-- python311Packages.ax.dist
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.gpytorch
-- python311Packages.gpytorch.dist
-- python311Packages.jaxtyping
-- python311Packages.jaxtyping.dist
-- python311Packages.linear-operator
-- python311Packages.linear-operator.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.ax
-- python312Packages.ax.dist
-- python312Packages.botorch
-- python312Packages.botorch.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.gpytorch
-- python312Packages.gpytorch.dist
-- python312Packages.jaxtyping
-- python312Packages.jaxtyping.dist
-- python312Packages.linear-operator
-- python312Packages.linear-operator.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+Apologies @vdemeester @johanot but could I bother either of you to re-up approval? I had to fix merge conflicts with the changelog update but everything else has remained the same.

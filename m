@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-ca: init at 0.13.1
-Date: Tue, 25 Jun 2024 09:29:53 +0000
-Message-ID: <320522.c2188423108@nixpkgs.nixlore.dev>
-In-Reply-To: <320522@nixpkgs.nixlore.dev>
-References: <320522@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libiconv-darwin (static)
+Date: Tue, 25 Jun 2024 11:58:43 +0000
+Message-ID: <320448.c2188748323@nixpkgs.nixlore.dev>
+In-Reply-To: <320448@nixpkgs.nixlore.dev>
+References: <320448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320522#issuecomment-2188423108
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320448#issuecomment-2188748323
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322350
+This should be fixed by https://github.com/NixOS/nixpkgs/pull/322388.

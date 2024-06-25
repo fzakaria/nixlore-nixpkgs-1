@@ -1,16 +1,19 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sddm-sugar-dark: init at 1.2
-Date: Tue, 25 Jun 2024 19:28:21 +0000
-Message-ID: <298921.c2189813479@nixpkgs.nixlore.dev>
-In-Reply-To: <298921@nixpkgs.nixlore.dev>
-References: <298921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coq-modules: avoid top-level `with ...;` expressions
+Date: Tue, 25 Jun 2024 20:25:12 +0000
+Message-ID: <299010.r2139784776@nixpkgs.nixlore.dev>
+In-Reply-To: <299010@nixpkgs.nixlore.dev>
+References: <299010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298921#issuecomment-2189813479
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299010#pullrequestreview-2139784776
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke after I updated my system channel. That should definitely not happen.
-I'm looking into it.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

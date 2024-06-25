@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2024.521.2 -> 2024.625.2
-Date: Tue, 25 Jun 2024 21:04:50 +0000
-Message-ID: <322479.merged.1719349490@nixpkgs.nixlore.dev>
-In-Reply-To: <322479@nixpkgs.nixlore.dev>
-References: <322479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] GNOME updates 2024-06-25
+Date: Tue, 25 Jun 2024 21:06:15 +0000
+Message-ID: <322490.c2189970249@nixpkgs.nixlore.dev>
+In-Reply-To: <322490@nixpkgs.nixlore.dev>
+References: <322490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322479
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322490#issuecomment-2189970249
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 994692e08ef250029a191d294fbdc4664058bec0.
+But perhaps it is fine – [NM notes](https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.46.0...1.46.2) say that updated nm-openvpn is needed and it's unclear whether that's for the fix or the feature.
+
+Other changes look okay.

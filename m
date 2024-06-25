@@ -1,15 +1,15 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Tue, 25 Jun 2024 02:28:20 +0000
-Message-ID: <283874.c2187832650@nixpkgs.nixlore.dev>
-In-Reply-To: <283874@nixpkgs.nixlore.dev>
-References: <283874@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bcachefs-tools fails to cross-compile
+Date: Tue, 25 Jun 2024 19:21:57 +0000
+Message-ID: <283926.c2189802085@nixpkgs.nixlore.dev>
+In-Reply-To: <283926@nixpkgs.nixlore.dev>
+References: <283926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#issuecomment-2187832650
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283926#issuecomment-2189802085
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've backed out the custom changes but not sure why the Application isn't running properly. I'm considering myself blocked, maybe someone with more MacOS knowledge than me can help get me across the finish line.
+The built file is in `target/aarch64-unknown-linux-gnu/release/bcachefs` instead of `target/release/bcachefs`

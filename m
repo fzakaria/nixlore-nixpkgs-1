@@ -1,53 +1,55 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "Tim Schubert" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab-runner: allow access to podman socket
-Date: Tue, 25 Jun 2024 12:46:18 +0000
-Message-ID: <322403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab-runner: allow access to podman socket
+Date: Tue, 25 Jun 2024 12:46:19 +0000
+Message-ID: <322403.patch.fc0fdbe85ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <322403@nixpkgs.nixlore.dev>
+References: <322403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322403/commits/fc0fdbe85ed4b70f56fd5d81bc6769e034fce779
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Allows access to podman control socket to gitlab-runner.
-
-## Description of changes
-
-The module already automatically enables access to the docker socket for the `docker` group. If the socket is replaced with a link to the podman socket (e.g. with `virtualisation.podman.dockerSocket`), the group of the socket is `podman` instead of `docker`. The connection is then refused to gitlab-runner.
-
-This PR enables access to the socket if the option is set.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/continuous-integration/gitlab-runner.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322403
-base-commit: 6038b015e0a0137d1d4576f7e9eab9c52f33527b
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+index 62c62c5d2360..406096536e40 100644
+--- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+@@ -4,6 +4,7 @@ with lib;
+ let
+   cfg = config.services.gitlab-runner;
+   hasDocker = config.virtualisation.docker.enable;
++  hasPodman = config.virtualisation.podman.enable && config.virtualisation.podman.dockerSocket.enable;
+ 
+   /* The whole logic of this module is to diff the hashes of the desired vs existing runners
+   The hash is recorded in the runner's name because we can't do better yet
+@@ -539,8 +540,11 @@ in {
+       description = "Gitlab Runner";
+       documentation = [ "https://docs.gitlab.com/runner/" ];
+       after = [ "network.target" ]
+-        ++ optional hasDocker "docker.service";
+-      requires = optional hasDocker "docker.service";
++        ++ optional hasDocker "docker.service"
++        ++ optional hasPodman "podman.service";
++
++      requires = optional hasDocker "docker.service"
++        ++ optional hasPodman "podman.service";
+       wantedBy = [ "multi-user.target" ];
+       environment = config.networking.proxy.envVars // {
+         HOME = "/var/lib/gitlab-runner";
+@@ -562,7 +566,8 @@ in {
+         # Make sure to restart service or changes won't apply.
+         DynamicUser = true;
+         StateDirectory = "gitlab-runner";
+-        SupplementaryGroups = optional hasDocker "docker";
++        SupplementaryGroups = optional hasDocker "docker"
++          ++ optional hasPodman "podman";
+         ExecStartPre = "!${configureScript}/bin/gitlab-runner-configure";
+         ExecStart = "${startScript}/bin/gitlab-runner-start";
+         ExecReload = "!${configureScript}/bin/gitlab-runner-configure";

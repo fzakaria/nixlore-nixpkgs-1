@@ -1,17 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] GNOME updates 2024-06-25
-Date: Tue, 25 Jun 2024 21:06:15 +0000
-Message-ID: <322490.c2189970249@nixpkgs.nixlore.dev>
-In-Reply-To: <322490@nixpkgs.nixlore.dev>
-References: <322490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopeed: init at 1.5.7
+Date: Tue, 25 Jun 2024 21:07:55 +0000
+Message-ID: <322431.rc1653575239@nixpkgs.nixlore.dev>
+In-Reply-To: <322431.patch.522265e23713@nixpkgs.nixlore.dev>
+References: <322431@nixpkgs.nixlore.dev> <322431.patch.522265e23713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322490#issuecomment-2189970249
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322431#discussion_r1653575239
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But perhaps it is fine – [NM notes](https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.46.0...1.46.2) say that updated nm-openvpn is needed and it's unclear whether that's for the fix or the feature.
+> diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +    install -Dm644 $out/usr/share/icons/hicolor/scalable/apps/gopeed.svg $out/share/pixmaps
+> +    ln -s $out/opt/gopeed/gopeed $out/bin/gopeed
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-Other changes look okay.
+```suggestion
+  meta = {
+```
+
+tracking issue: #292468

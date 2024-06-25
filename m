@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flask-simpleldap: init at 2.0.0
-Date: Mon, 24 Jun 2024 22:02:28 +0000
-Message-ID: <293002.c2187486014@nixpkgs.nixlore.dev>
-In-Reply-To: <293002@nixpkgs.nixlore.dev>
-References: <293002@nixpkgs.nixlore.dev>
+Subject: Re: `gscan2pdf`: can not open Edit->Preferences
+Date: Tue, 25 Jun 2024 19:00:56 +0000
+Message-ID: <292991.c2189756719@nixpkgs.nixlore.dev>
+In-Reply-To: <292991@nixpkgs.nixlore.dev>
+References: <292991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293002#issuecomment-2187486014
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292991#issuecomment-2189756719
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Same for me on KDE on current master with v2.13.2:
+```
+(net.sourceforge.gscan2pdf:269719): Gtk-CRITICAL **: 21:00:07.429: gtk_spin_button_new_with_range: assertion 'step != 0.0' failed
+```
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1776
+EDIT: Upstream seems to be ware of the issue:
+https://sourceforge.net/p/gscan2pdf/bugs/429/

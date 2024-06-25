@@ -1,39 +1,56 @@
-From: "emilylange" <git@emilylange.de>
+From: "m0tholith" <m0tholith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium: 126.0.6478.114 -> 126.0.6478.126
-Date: Tue, 25 Jun 2024 15:34:56 +0000
-Message-ID: <322441.patch.010fac78763b@nixpkgs.nixlore.dev>
-In-Reply-To: <322441@nixpkgs.nixlore.dev>
-References: <322441@nixpkgs.nixlore.dev>
+Subject: RetroArch dynamically linked library error
+Date: Tue, 25 Jun 2024 15:48:56 +0000
+Message-ID: <322442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322441/commits/010fac78763b8b92bad3e298767b24421f694e0c
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322442
+X-GitHub-Login: m0tholith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_24.html
+### Describe the bug
+When installing RetroArch and running `retroarch`, I get the error:
+```console
+Could not start dynamically linked executable: retroarch
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
 
-This update includes 5 security fixes.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `retroarch` to `environment.systemPackages`
+2. Run `nixos-rebuild switch`
+3. Run `retroarch`
 
-CVEs:
-CVE-2024-6290 CVE-2024-6291 CVE-2024-6292 CVE-2024-6293
+### Expected behavior
+RetroArch would run without problems.
+
+### Additional context
+The [wiki page for RetroArch](https://nixos.wiki/wiki/RetroArch) doesn't mention this error at all. I couldn't find any other people having this problem either (at least nobody in the issue tracker in GitHub).
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.6, NixOS, 24.11 (Vicuna), 24.11pre642660.a71e967ef369`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 6a30ff571264..54d4e2417f69 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-05-13";
-       };
-     };
--    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
--    version = "126.0.6478.114";
-+    hash = "sha256-Z0QeUG4ykNqdlxXYgLteJQ0jS8apC5kwW5hwlUnhod0=";
-+    version = "126.0.6478.126";
-   };
-   ungoogled-chromium = {
-     deps = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322442

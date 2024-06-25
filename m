@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] [Backport release-24.05] `lib`: Inherit exported builtins from the respective sub-library
-Date: Tue, 25 Jun 2024 16:33:36 +0000
-Message-ID: <321709.merged.1719333216@nixpkgs.nixlore.dev>
-In-Reply-To: <321709@nixpkgs.nixlore.dev>
-References: <321709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
+Date: Tue, 25 Jun 2024 16:35:59 +0000
+Message-ID: <321607.c2189423985@nixpkgs.nixlore.dev>
+In-Reply-To: <321607@nixpkgs.nixlore.dev>
+References: <321607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321709
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#issuecomment-2189423985
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8572fec8e05e690cfb8941717f048d037f2b684e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1779

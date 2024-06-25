@@ -1,15 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dazel: init at 0.0.42
-Date: Tue, 25 Jun 2024 11:25:05 +0000
-Message-ID: <319282.merged.1719314705@nixpkgs.nixlore.dev>
-In-Reply-To: <319282@nixpkgs.nixlore.dev>
-References: <319282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.6.0 -> 1.6.7
+Date: Tue, 25 Jun 2024 13:55:21 +0000
+Message-ID: <319391.r2138756655@nixpkgs.nixlore.dev>
+In-Reply-To: <319391@nixpkgs.nixlore.dev>
+References: <319391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319282
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319391#pullrequestreview-2138756655
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882ce84db7ad6482877bb23b26ba52c9a811df3b.
+Approved.
+
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>

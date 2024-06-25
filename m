@@ -1,22 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.withPackages: relax dependency resolution
-Date: Tue, 25 Jun 2024 07:37:28 +0000
-Message-ID: <321750.c2188194744@nixpkgs.nixlore.dev>
-In-Reply-To: <321750@nixpkgs.nixlore.dev>
-References: <321750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supermariowar: init at 2.0-unstable-2024-06-22
+Date: Tue, 25 Jun 2024 09:09:11 +0000
+Message-ID: <321668.c2188378720@nixpkgs.nixlore.dev>
+In-Reply-To: <321668@nixpkgs.nixlore.dev>
+References: <321668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321750#issuecomment-2188194744
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321668#issuecomment-2188378720
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> confirmation that `texliveFull.withPackages (_: [ newminted ])` actually works as I'd like it to (I'll try to check it myself when I can).
+Keep in mind you'll need to squash any extra commits after d50c1902ceae2dad0460cda4cfe1871a6ab580d9 into d50c1902ceae2dad0460cda4cfe1871a6ab580d9
 
-Oh, this is _very_ easy to test:
-```nix
-nix-repl> (texliveInfraOnly.withPackages (_: [ { pname = "scheme-infraonly"; } ])).requiredTeXPackages
-[ ]
-```
-Passing `pname = "kpathsea"` has a similar effect. It works!
+For example squash 104c9232dc5d878378c68a10f9697f11ebf5f4ea into d50c1902ceae2dad0460cda4cfe1871a6ab580d9

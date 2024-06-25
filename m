@@ -1,38 +1,39 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromedriver: 126.0.6478.62 -> 126.0.6478.126
-Date: Tue, 25 Jun 2024 15:34:55 +0000
-Message-ID: <322441.patch.46ca3de28a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chromium: 126.0.6478.114 -> 126.0.6478.126
+Date: Tue, 25 Jun 2024 15:34:56 +0000
+Message-ID: <322441.patch.010fac78763b@nixpkgs.nixlore.dev>
 In-Reply-To: <322441@nixpkgs.nixlore.dev>
 References: <322441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322441/commits/46ca3de28a91ea4a74f9a62af55f7bff49443c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322441/commits/010fac78763b8b92bad3e298767b24421f694e0c
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_24.html
+
+This update includes 5 security fixes.
+
+CVEs:
+CVE-2024-6290 CVE-2024-6291 CVE-2024-6292 CVE-2024-6293
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index bbcfc835071c..6a30ff571264 100644
+index 6a30ff571264..54d4e2417f69 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -1,11 +1,11 @@
- {
-   stable = {
-     chromedriver = {
--      hash_darwin = "sha256-BWZaa1+3EUG11RmZjjbwG2UPZhlCpW3X9rkpiWrjgzM=";
-+      hash_darwin = "sha256-154JPXP5qCM94zQRkRSvPKk6RGIhani7FUwOXgIwUZ0=";
-       hash_darwin_aarch64 =
--        "sha256-wkUIFolVdvcnEQKKehKCyD5GS5Q42fVFKj/iHtiIj8I=";
--      hash_linux = "sha256-owTmkkgMcmuuhGv23uNjFjBdC49IJt+v6rjWu7xuchQ=";
--      version = "126.0.6478.62";
-+        "sha256-HButB8+2DRiaazyBiT3643sBLaauRAZ1rvmEtt8Whac=";
-+      hash_linux = "sha256-6P9K6XTByonHaZYvOP+jTGizkmVdS8Ryn8UwV4BMGdQ=";
-+      version = "126.0.6478.126";
+@@ -15,8 +15,8 @@
+         version = "2024-05-13";
+       };
      };
+-    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
+-    version = "126.0.6478.114";
++    hash = "sha256-Z0QeUG4ykNqdlxXYgLteJQ0jS8apC5kwW5hwlUnhod0=";
++    version = "126.0.6478.126";
+   };
+   ungoogled-chromium = {
      deps = {
-       gn = {

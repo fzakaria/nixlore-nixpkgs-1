@@ -1,26 +1,19 @@
-From: "codyps" <codyps@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lighthouse:_4.6.0_=E2=86=92_5.2.0?=
-Date: Tue, 25 Jun 2024 14:42:33 +0000
-Message-ID: <322106.c2189154339@nixpkgs.nixlore.dev>
-In-Reply-To: <322106@nixpkgs.nixlore.dev>
-References: <322106@nixpkgs.nixlore.dev>
+Subject: Re: services.networking.gns3-server -> ubridge problems
+Date: Tue, 25 Jun 2024 14:44:43 +0000
+Message-ID: <322415.c2189159562@nixpkgs.nixlore.dev>
+In-Reply-To: <322415@nixpkgs.nixlore.dev>
+References: <322415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322106#issuecomment-2189154339
-X-GitHub-Login: codyps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322415#issuecomment-2189159562
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The build fails on ofborg:
-> 
-> ```
-> For more information about this error, try `rustc --explain E0658`.
-> Couldn't compile the test.
-> failures:
->     common/lighthouse_metrics/src/lib.rs - (line 22)
-> ```
-
-I've pushed a fix in this:
-
-> Added the patch `fix-dep-lazy_static.patch` because otherwise building the tests attempts to use the internal (sysroot) version of lazy_static, which is not allowed by rustc.
+Hello !
+Thanks for reporting this issue.
+I believe this is a duplicate of #292258.
+This PR #303442 should fix your issue with the broken gns3 / ubridge integration.
+The PR is waiting for a final review, and a sponsor with merge rights.

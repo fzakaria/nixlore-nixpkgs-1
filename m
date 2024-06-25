@@ -1,21 +1,25 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "small-angel" <small-angel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Service configuration for keyd is missing CAP_SETGID
-Date: Tue, 25 Jun 2024 10:20:00 +0000
-Message-ID: <290161.c2188535350@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 22:54:20 +0000
+Message-ID: <290161.c2190134225@nixpkgs.nixlore.dev>
 In-Reply-To: <290161@nixpkgs.nixlore.dev>
 References: <290161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290161#issuecomment-2188535350
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290161#issuecomment-2190134225
+X-GitHub-Login: small-angel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couple of things here. 
+> Secondly, is there any issues with the group not existing
 
-First of all, I'm not using `keyd` (kanata ftw!) so if any of you (or somebody else) have an interest, the maintainership is available.
+there is a secondary application, `keyd-application-mapper`, which is optional but quite handy. it lets you reconfigure mappings per-application. the way i understand this is the group is simply for what users are allowed to send re-configuration events to the daemon. so if the group does not exist, it is impossible to
 
-Secondly, is there any issues with the group not existing (other than the warning)?
+im not sure if the warning affects anything. i did not test much
 
-Lastly, the *proper* way to run this is using `DynamicUser = true;` which people have tried but not had much success with. There shouldn't really be any reason why it wouldn't work though.
+> kanata ftw
+
+very cool. i would check this out if i hadn't *just* set up keyd, haha. looks nicer since mac+windows support.
+
+for what it is worth, i have a [local patch to the nixos module](https://github.com/paperdave/nixconfig/blob/master/modules/nixos/keyd.nix) which works for me. i could upstream the changes to a PR if that's desired (could also look at the DynamicUser issues), but i don't want to take the role of a maintainer right now.

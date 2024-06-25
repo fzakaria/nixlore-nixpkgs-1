@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] railway: 3.9.0 -> 3.9.3
-Date: Tue, 25 Jun 2024 02:50:48 +0000
-Message-ID: <322313.patch.6cd7359f52cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] railway: add missing darwin frameworks
+Date: Tue, 25 Jun 2024 02:50:49 +0000
+Message-ID: <322313.patch.bf0cab15a2d9@nixpkgs.nixlore.dev>
 In-Reply-To: <322313@nixpkgs.nixlore.dev>
 References: <322313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322313/commits/6cd7359f52cfdfd3cba1072f901027f5b75adc17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322313/commits/bf0cab15a2d9843d9f6c63f525303d5c402766c7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/railway/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/railway/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/railway/default.nix b/pkgs/development/tools/railway/default.nix
-index c9e219f82bd4..255e8748d9a4 100644
+index 255e8748d9a4..100aba324db3 100644
 --- a/pkgs/development/tools/railway/default.nix
 +++ b/pkgs/development/tools/railway/default.nix
-@@ -3,16 +3,16 @@
+@@ -1,5 +1,5 @@
+ { lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, stdenv, CoreServices
+-, Security }:
++, Security, SystemConfiguration }:
  
  rustPlatform.buildRustPackage rec {
    pname = "railway";
--  version = "3.9.0";
-+  version = "3.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-eMbeU9DflGXQRqoXnTlMmCJUsCvAywjmckDqxhT+LD8=";
-+    hash = "sha256-8K+awKsSQotPqVJg7SkpPCjenU6a/cqEZogqwQAe0I8=";
-   };
- 
--  cargoHash = "sha256-rYHvvGyD49+n7DHHd0CKCwd6w5WgWONWGxW2vXm7DL4=";
-+  cargoHash = "sha256-2KNSPn0zrx5zwF9g29x3/L/ptza+NstBu4Lc1PR4ymE=";
- 
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
    nativeBuildInputs = [ pkg-config ];
  
+   buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin [ CoreServices Security ];
++    ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
+ 
+   OPENSSL_NO_VENDOR = 1;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d82d93031f0..b2122a3ea813 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12186,7 +12186,7 @@ with pkgs;
+   raider = callPackage ../applications/misc/raider { };
+ 
+   railway = callPackage ../development/tools/railway {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+   };
+ 
+   quota = if stdenv.isLinux then linuxquota else unixtools.quota;

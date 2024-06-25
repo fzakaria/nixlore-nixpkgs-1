@@ -1,55 +1,126 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lix: 2.90-beta.1 -> 2.90.0-rc1
-Date: Tue, 25 Jun 2024 07:03:40 +0000
-Message-ID: <322338.patch.3cce05732397@nixpkgs.nixlore.dev>
-In-Reply-To: <322338@nixpkgs.nixlore.dev>
-References: <322338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.keras: 3.3.3 -> 3.4.0
+Date: Tue, 25 Jun 2024 07:03:58 +0000
+Message-ID: <322337.c2188137519@nixpkgs.nixlore.dev>
+In-Reply-To: <322337@nixpkgs.nixlore.dev>
+References: <322337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322338/commits/3cce057323978a3f54f7ae3e3a09796679e93046
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322337#issuecomment-2188137519
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RC1 is now out, enjoy your "Vanilla" ice cream responsibly!
+Result of `nixpkgs-review pr 322337` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https: //git.lix.systems/lix-project/lix/commits/tag/2.90.0-rc1
-Change-Id: I0a9c5c4d61ba9dac32a841caa03c06090610f3b9
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
-(cherry picked from commit 0f915671e8733dd0e8e255146ea7eed7b26083b9)
----
- pkgs/tools/package-management/lix/common.nix  | 2 +-
- pkgs/tools/package-management/lix/default.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+  108 packages marked as broken and skipped:
 
-diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
-index fe77830d56f1..ffc0bde9750e 100644
---- a/pkgs/tools/package-management/lix/common.nix
-+++ b/pkgs/tools/package-management/lix/common.nix
-@@ -218,7 +218,7 @@ let
-         echo "file binary-dist $out/bin/nix" >> $out/nix-support/hydra-build-products
-       ''
-       + lib.optionalString stdenv.isDarwin ''
--        for lib in libnixutil.dylib libnixexpr.dylib; do
-+        for lib in liblixutil.dylib liblixexpr.dylib; do
-           install_name_tool \
-             -change "${lib.getLib boost}/lib/libboost_context.dylib" \
-             "$out/lib/libboost_context.dylib" \
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 9a03e64f8b8f..e69fd534a8cb 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -49,9 +49,9 @@ in
- lib.makeExtensible (self: ({
-   lix_2_90 = (
-     common {
--      version = "2.90-beta.1";
--      hash = "sha256-REWlo2RYHfJkxnmZTEJu3Cd/2VM+wjjpPy7Xi4BdDTQ=";
--      docCargoHash = "sha256-oH248kR4Of0MhcY2DYxNX0A+/XJ3L+UuIpBKn3sJt54=";
-+      version = "2.90.0-rc1";
-+      hash = "sha256-WY7BGnu5PnbK4O8cKKv9kvxwzZIGbIQUQLGPHFXitI0=";
-+      docCargoHash = "sha256-V/MEC2aRlVrt/IKozyYZvZTXENrtDS/wsV08/ao4TCw=";
-     }
-   );
- 
+- private-gpt
+- private-gpt.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.keras
+- python311Packages.keras.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.n3fit
+- python311Packages.n3fit.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.trfl
+- python311Packages.trfl.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- tts
+- tts.dist

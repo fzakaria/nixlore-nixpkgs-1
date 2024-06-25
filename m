@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changie: 1.19.0 -> 1.19.1
-Date: Tue, 25 Jun 2024 13:00:45 +0000
-Message-ID: <322407.c2188877683@nixpkgs.nixlore.dev>
-In-Reply-To: <322407@nixpkgs.nixlore.dev>
-References: <322407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elpa: mark broken
+Date: Tue, 25 Jun 2024 13:02:48 +0000
+Message-ID: <322394.r2138612160@nixpkgs.nixlore.dev>
+In-Reply-To: <322394@nixpkgs.nixlore.dev>
+References: <322394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322407#issuecomment-2188877683
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322394#pullrequestreview-2138612160
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Fair enough. I have been trying to repair it since January and have failed on multiple attempts. Git bisect only lands a merge commit, making it even harder to find the cause.
 
-- changie
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

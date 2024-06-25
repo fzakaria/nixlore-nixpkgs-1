@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-06-24
-Date: Tue, 25 Jun 2024 07:14:59 +0000
-Message-ID: <322145.c2188157397@nixpkgs.nixlore.dev>
-In-Reply-To: <322145@nixpkgs.nixlore.dev>
-References: <322145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dask-expr: 1.1.5 -> 1.1.6
+Date: Tue, 25 Jun 2024 07:17:20 +0000
+Message-ID: <322339.r2137619760@nixpkgs.nixlore.dev>
+In-Reply-To: <322339@nixpkgs.nixlore.dev>
+References: <322339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145#issuecomment-2188157397
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322339#pullrequestreview-2137619760
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scipy version bump from yesterday I hope to get into this cycle:
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/322340
+Reviewed-by: tobim <tobim@users.noreply.github.com>

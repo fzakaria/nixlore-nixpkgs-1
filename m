@@ -1,27 +1,15 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "small-angel" <small-angel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ophcrack-gui: init at 3.8.0
-Date: Sat, 22 Jun 2024 22:43:38 +0000
-Message-ID: <290496.rc1649807753@nixpkgs.nixlore.dev>
-In-Reply-To: <290496.rc1647339896@nixpkgs.nixlore.dev>
-References: <290496@nixpkgs.nixlore.dev> <290496.rc1647339896@nixpkgs.nixlore.dev>
+Subject: Re: Service configuration for keyd is missing CAP_SETGID
+Date: Tue, 25 Jun 2024 09:04:51 +0000
+Message-ID: <290161.c2188369628@nixpkgs.nixlore.dev>
+In-Reply-To: <290161@nixpkgs.nixlore.dev>
+References: <290161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290496#discussion_r1649807753
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290161#issuecomment-2188369628
+X-GitHub-Login: small-angel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, openssl
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "ophcrack";
-> +  version = "3.8.0";
-> +
-> +  src = fetchurl {
-
-could this recent expression replace ophcrack-cli?
+ran into this while setting up nixos and so on, surprised that the keyd group doesnt exist from `keyd.enable=true`. is that part intentional? i feel like all of it should be setup just from the one flag, since i dont think keyd is as useful without `keyd-application-mapper`

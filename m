@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.youtube: 7.0.7 -> 7.0.8
-Date: Tue, 25 Jun 2024 20:54:36 +0000
-Message-ID: <322448.merged.1719348876@nixpkgs.nixlore.dev>
-In-Reply-To: <322448@nixpkgs.nixlore.dev>
-References: <322448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x: unstable-2024-06-13 -> unstable-2024-06-18
+Date: Tue, 25 Jun 2024 20:54:38 +0000
+Message-ID: <322377.r2139835948@nixpkgs.nixlore.dev>
+In-Reply-To: <322377@nixpkgs.nixlore.dev>
+References: <322377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322448
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322377#pullrequestreview-2139835948
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4be04c4f5d112f662df788262113b488d21352ec.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reposilite: init at 3.5.13
-Date: Tue, 25 Jun 2024 19:40:51 +0000
-Message-ID: <320832.rc1653459101@nixpkgs.nixlore.dev>
-In-Reply-To: <320832.patch.58a9a97b34fa@nixpkgs.nixlore.dev>
-References: <320832@nixpkgs.nixlore.dev> <320832.patch.58a9a97b34fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.108.0 -> 1.109.0
+Date: Tue, 25 Jun 2024 19:40:55 +0000
+Message-ID: <320824.c2189834382@nixpkgs.nixlore.dev>
+In-Reply-To: <320824@nixpkgs.nixlore.dev>
+References: <320824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320832#discussion_r1653459101
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320824#issuecomment-2189834382
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "Reposilite";
-> +  version = "3.5.13";
-> +
-> +  src = fetchurl {
-> +    url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${version}/reposilite-${version}-all.jar";
-> +    sha256 = "sha256-G9J1nOK1dM8XC+3Mj8uUnNvM5BiUPzOIRT/T5CZzvqo=";
-
-```suggestion
-    hash = "sha256-G9J1nOK1dM8XC+3Mj8uUnNvM5BiUPzOIRT/T5CZzvqo=";
-```
+I have workers and always verify that my homeserver is working either before submitting the PR or before setting it to "ready for review". It appears that people are reporting the issue in upstream Synapse (https://github.com/element-hq/synapse/issues/17274) but there does not appear to be a resolution yet.

@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vmagent: build from victoriametrics derivation
-Date: Mon, 24 Jun 2024 02:55:16 +0000
-Message-ID: <308271.merged.1719197716@nixpkgs.nixlore.dev>
-In-Reply-To: <308271@nixpkgs.nixlore.dev>
-References: <308271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keet: 1.2.1 -> 2.2.0
+Date: Tue, 25 Jun 2024 04:03:43 +0000
+Message-ID: <308337.c2187928497@nixpkgs.nixlore.dev>
+In-Reply-To: <308337@nixpkgs.nixlore.dev>
+References: <308337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308271
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337#issuecomment-2187928497
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a2f3b21e383c3db0c509878f533a2850bbab4eb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4144

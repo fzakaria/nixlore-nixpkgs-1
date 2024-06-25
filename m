@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loopwm: init at 1.0.0
-Date: Tue, 25 Jun 2024 16:35:58 +0000
-Message-ID: <321219.c2189423973@nixpkgs.nixlore.dev>
-In-Reply-To: <321219@nixpkgs.nixlore.dev>
-References: <321219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-vkcapture: install 32bit wrapper
+Date: Tue, 25 Jun 2024 16:58:24 +0000
+Message-ID: <321493.r2139278504@nixpkgs.nixlore.dev>
+In-Reply-To: <321493@nixpkgs.nixlore.dev>
+References: <321493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321219#issuecomment-2189423973
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321493#pullrequestreview-2139278504
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1779
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

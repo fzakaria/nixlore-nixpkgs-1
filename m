@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.keras: 3.3.3 -> 3.4.0
-Date: Tue, 25 Jun 2024 07:03:58 +0000
-Message-ID: <322337.c2188137519@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 07:04:10 +0000
+Message-ID: <322337.c2188137844@nixpkgs.nixlore.dev>
 In-Reply-To: <322337@nixpkgs.nixlore.dev>
 References: <322337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322337#issuecomment-2188137519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322337#issuecomment-2188137844
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322337` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 322337` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  108 packages marked as broken and skipped:
+  106 packages marked as broken and skipped:
 
 - private-gpt
 - private-gpt.dist
@@ -122,5 +122,3 @@ Result of `nixpkgs-review pr 322337` run on aarch64-darwin [1](https://github.co
 - python311Packages.trfl.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
-- tts
-- tts.dist

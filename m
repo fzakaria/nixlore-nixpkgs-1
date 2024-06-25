@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.67 -> 1.68
-Date: Tue, 25 Jun 2024 12:35:42 +0000
-Message-ID: <322401.patch.aac07612df7c@nixpkgs.nixlore.dev>
-In-Reply-To: <322401@nixpkgs.nixlore.dev>
-References: <322401@nixpkgs.nixlore.dev>
+Subject: Re: `nvidia-container-runtime` fails to run containers with the `-it` flag
+Date: Tue, 25 Jun 2024 12:36:05 +0000
+Message-ID: <322400.c2188819711@nixpkgs.nixlore.dev>
+In-Reply-To: <322400@nixpkgs.nixlore.dev>
+References: <322400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322401/commits/aac07612df7c8121b8b4df165700b9a6837cfc62
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2188819711
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 421a15f6e031f4ddaf9120efcc1783c63427e046)
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index cb973f0b2325..4b22ca58e5ae 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -43,13 +43,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.67";
-+  version = "1.68";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     rev = "refs/tags/v${finalAttrs.version}";
--    sha256 = "sha256-FqByklvPPwTGPM1r10Ktv3uMnyyiqZ8z/h0m28wVv68=";
-+    sha256 = "sha256-zqRlQ8HgT4fmGHD6uxxa2duZrx9Vhxd+gm1XQ7w9ay0=";
-   };
- 
-   enableParallelBuilding = true;
+Fixed the last error with: https://github.com/NixOS/nixpkgs/issues/319201
+```
+  hardware.nvidia-container-toolkit.mount-nvidia-executables = false;
+```
+Now I get:
+```
+sudo podman run --runtime nvidia --rm --gpus all docker.io/nvidia/vulkan:1.3-470 vulkaninfo
+WARN[0000] Using cgroups-v1 which is deprecated in favor of cgroups-v2 with Podman v5 and will be removed in a future version. Set environment variable `PODMAN_IGNORE_CGROUPSV1_WARNING` to hide this warning. 
+Cannot create Vulkan instance.
+This problem is often caused by a faulty installation of the Vulkan driver or attempting to use a GPU that does not support Vulkan.
+ERROR at /vulkan-sdk/1.3.204.1/source/Vulkan-Tools/vulkaninfo/vulkaninfo.h:649:vkCreateInstance failed with ERROR_INCOMPATIBLE_DRIVER
+```
+Strange as:
+```
+nvidia-smi
+Tue Jun 25 14:35:30 2024       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 470.239.06   Driver Version: 470.239.06   CUDA Version: 11.4     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  NVIDIA GeForce ...  Off  | 00000000:2D:00.0  On |                  N/A |
+|  0%   49C    P5    32W / 270W |    558MiB /  7979MiB |      3%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|    0   N/A  N/A      1944      G   ...xorg-server-21.1.13/bin/X      371MiB |
+|    0   N/A  N/A      4823      G   ...26.0/bin/.firefox-wrapped      184MiB |
++-----------------------------------------------------------------------------+
+```

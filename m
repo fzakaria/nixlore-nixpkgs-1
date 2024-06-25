@@ -1,31 +1,17 @@
-From: "mem101296" <mem101296@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flake.nix
-Date: Tue, 25 Jun 2024 18:27:19 +0000
-Message-ID: <322451.c2189685592@nixpkgs.nixlore.dev>
-In-Reply-To: <322451@nixpkgs.nixlore.dev>
-References: <322451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] common-updater-scripts: add allowedVersions parameter
+Date: Tue, 25 Jun 2024 18:29:30 +0000
+Message-ID: <322284.c2189689882@nixpkgs.nixlore.dev>
+In-Reply-To: <322284@nixpkgs.nixlore.dev>
+References: <322284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322451#issuecomment-2189685592
-X-GitHub-Login: mem101296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322284#issuecomment-2189689882
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way for me to tell how it ends up in the flake.lock? 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-    "systems_7": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "path": "/nix/store/yj1wxm9hh8610iyzqnz75kvs6xl8j3my-source",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "path"
-      },
-      "original": {
-        "id": "systems",
-        "type": "indirect"
-      }
-    },
-```
+https://discourse.nixos.org/t/generic-git-updater-allowed-versions/47402/11

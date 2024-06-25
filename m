@@ -1,21 +1,22 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing preLVM LUKS devices should not be a fatal error in initrd stage1
-Date: Tue, 25 Jun 2024 12:11:28 +0000
-Message-ID: <322295.c2188772875@nixpkgs.nixlore.dev>
-In-Reply-To: <322295@nixpkgs.nixlore.dev>
-References: <322295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextcloud: drop 27, 28.0.6 -> 28.0.7, 29.0.2 -> 29.0.3
+Date: Tue, 25 Jun 2024 12:12:20 +0000
+Message-ID: <322397.rc1652692632@nixpkgs.nixlore.dev>
+In-Reply-To: <322397.patch.60657a459180@nixpkgs.nixlore.dev>
+References: <322397@nixpkgs.nixlore.dev> <322397.patch.60657a459180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322295#issuecomment-2188772875
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322397#discussion_r1652692632
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know until just now that `crypttabExtraOpts` existed, because it's declared with `visible = false` so it's excluded from documentation. But anyway, that won't work, because the init script is running commands such as
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -56,6 +56,8 @@
+>    nvimpager settings: user commands in `-c` and `--cmd` now override the
+>    respective default settings because they are executed later.
+>  
+> +- `pkgs.nextcloud27` has been removed since it's EOL.
 
-```sh
-wait_target "device" /dev/disk/by-uuid/b50f7a53-c56c-4050-b093-8da80be683df || die "/dev/disk/by-uuid/b50f7a53-c56c-4050-b093-8da80be683df is unavailable"
-```
-
-to check that the device it's trying to luksOpen exists before it ever gets to invoking cryptsetup. Also, `nofail` is designed to never block and is only compatible with keyfiles, not with manual password entry; see https://github.com/systemd/systemd/issues/27321.
+fwiw will be expanded when nextcloud30 is out with the upgrade notes as usual.

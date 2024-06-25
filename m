@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcachefs-tools: fix cross compilation of aarch64-linux
-Date: Tue, 25 Jun 2024 19:41:33 +0000
-Message-ID: <322483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcachefs-tools: Fix cross
+Date: Tue, 25 Jun 2024 19:41:34 +0000
+Message-ID: <322483.patch.4b0b8ae5c35b@nixpkgs.nixlore.dev>
+In-Reply-To: <322483@nixpkgs.nixlore.dev>
+References: <322483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322483/commits/4b0b8ae5c35b2ea20b099bd6a2b9bafff88c8d53
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 The substitute would be good to transfer upstream but I don't know of a
 way to do it in the makefile
-
-Fixes https://github.com/NixOS/nixpkgs/issues/283926
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322483
-base-commit: 1813936aff8e13c420cf9ac30c1a573d0045a180
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 14f668bf5b67..f6f06296ac92 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -21,6 +21,7 @@
+   makeWrapper,
+   nix-update-script,
+   python3,
++  fetchpatch,
+   fuseSupport ? false,
+ }:
+ 
+@@ -71,6 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
+   ] ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
+ 
++  env = {
++    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
++    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
++  };
++
+   # FIXME: Try enabling this once the default linux kernel is at least 6.7
+   doCheck = false; # needs bcachefs module loaded on builder
+ 
+@@ -78,8 +84,19 @@ stdenv.mkDerivation (finalAttrs: {
+     # code refactoring of bcachefs-tools broke reading passphrases from stdin (vs. terminal)
+     # upstream issue https://github.com/koverstreet/bcachefs-tools/issues/261
+     ./fix-encrypted-boot.patch
++    # https://github.com/koverstreet/bcachefs-tools/pull/305
++    (fetchpatch {
++      name = "use-ar-var-in-makefile.patch";
++      url = "https://github.com/koverstreet/bcachefs-tools/commit/91e67ab2bd48fa135a1f5109b23899a4f1019a03.patch";
++      sha256 = "sha256-nB4Tgcwa8eeasIDQ4rrYORie/X8LMuCSRi+WJNw+R/U=";
++    })
+   ];
+ 
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
++  '';
++
+   preCheck = lib.optionalString (!fuseSupport) ''
+     rm tests/test_fuse.py
+   '';

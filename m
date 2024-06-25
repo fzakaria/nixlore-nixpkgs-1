@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2-data: skip unrecognized keys in print-host-keys
-Date: Tue, 25 Jun 2024 15:53:21 +0000
-Message-ID: <322282.c2189326407@nixpkgs.nixlore.dev>
-In-Reply-To: <322282@nixpkgs.nixlore.dev>
-References: <322282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GNOME updates 2024-06-25
+Date: Tue, 25 Jun 2024 15:57:48 +0000
+Message-ID: <322324.merged.1719331068@nixpkgs.nixlore.dev>
+In-Reply-To: <322324@nixpkgs.nixlore.dev>
+References: <322324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322282#issuecomment-2189326407
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4145
+Merged into master as 9ff2e65ef30ed4ecef840ad9f5278db702de0848.

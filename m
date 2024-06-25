@@ -1,17 +1,26 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Update note under `buildDotnetModule` to reflect actual behaviour
-Date: Tue, 25 Jun 2024 19:18:13 +0000
-Message-ID: <322184.c2189795911@nixpkgs.nixlore.dev>
-In-Reply-To: <322184@nixpkgs.nixlore.dev>
-References: <322184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rtorrent: 0.9.8+date=2022-06-20 -> 0.9.8-unstable-2023-03-16; libtorrent: 0.13.8+date=2021-08-07 -> unstable-2023-03-16
+Date: Tue, 25 Jun 2024 19:18:46 +0000
+Message-ID: <322429.rc1653410305@nixpkgs.nixlore.dev>
+In-Reply-To: <322429.rc1652988028@nixpkgs.nixlore.dev>
+References: <322429@nixpkgs.nixlore.dev> <322429.rc1652988028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322184#issuecomment-2189795911
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429#discussion_r1653410305
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you use `nugetDeps = ./deps.nix` and make `deps.nix` an empty file, `fetch-deps` will work, and will write to the correct location.
+> diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
+> @@ -36,13 +37,15 @@ stdenv.mkDerivation rec {
+>      zlib
+>    ];
+>  
+> +  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
+> +
+>    enableParallelBuilding = true;
+>  
+>    meta = with lib; {
 
-Perhaps this would be better advice for the docs?
+Done.

@@ -1,17 +1,28 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.5.0 -> 0.5.1
-Date: Tue, 25 Jun 2024 14:52:08 +0000
-Message-ID: <322389.r2138941961@nixpkgs.nixlore.dev>
-In-Reply-To: <322389@nixpkgs.nixlore.dev>
-References: <322389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rtorrent: 0.9.8+date=2022-06-20 -> 0.9.8-unstable-2023-03-16; libtorrent: 0.13.8+date=2021-08-07 -> unstable-2023-03-16
+Date: Tue, 25 Jun 2024 14:53:41 +0000
+Message-ID: <322429.rc1652988028@nixpkgs.nixlore.dev>
+In-Reply-To: <322429.patch.a8a382d77c89@nixpkgs.nixlore.dev>
+References: <322429@nixpkgs.nixlore.dev> <322429.patch.a8a382d77c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322389#pullrequestreview-2138941961
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322429#discussion_r1652988028
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
+> @@ -36,13 +37,15 @@ stdenv.mkDerivation rec {
+>      zlib
+>    ];
+>  
+> +  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
+> +
+>    enableParallelBuilding = true;
+>  
+>    meta = with lib; {
 
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+Please remove the nested with.
+
+#208242

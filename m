@@ -1,51 +1,35 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkCoqDerivation: fix install path of ML plug-in built w/ dune
-Date: Tue, 25 Jun 2024 05:06:51 +0000
-Message-ID: <322325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkCoqDerivation: fix install path of ML plug-in built w/ dune
+Date: Tue, 25 Jun 2024 05:06:52 +0000
+Message-ID: <322325.patch.be19b5ebc605@nixpkgs.nixlore.dev>
+In-Reply-To: <322325@nixpkgs.nixlore.dev>
+References: <322325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322325/commits/be19b5ebc6056a095a1c0a9471092ad0a990bc51
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This puts the OCaml libraries in a location such that `ocamlfind` / `findlib` can find them.
-
-Tested there: https://github.com/coq-community/coq-nix-toolbox/pull/227
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/coq/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322325
-base-commit: e6e4cd92ad886b91a6de120ce61c81b7e6072530
+diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
+index 6036d0f05dd5..e55e22215daa 100644
+--- a/pkgs/build-support/coq/default.nix
++++ b/pkgs/build-support/coq/default.nix
+@@ -138,10 +138,9 @@ stdenv.mkDerivation (removeAttrs ({
+   '';
+   installPhase = ''
+     runHook preInstall
+-    dune install ${opam-name} --prefix=$out
+-    mv $out/lib/coq $out/lib/TEMPORARY
++    dune install --prefix=$out --libdir $OCAMLFIND_DESTDIR ${opam-name}
+     mkdir $out/lib/coq/
+-    mv $out/lib/TEMPORARY $out/lib/coq/${coq.coq-version}
++    mv $OCAMLFIND_DESTDIR/coq $out/lib/coq/${coq.coq-version}
+     runHook postInstall
+   '';
+ })

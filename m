@@ -1,16 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got-unwrapped: init at 0.100; got: wrap got-unwrapped with ssh
-Date: Tue, 25 Jun 2024 22:19:27 +0000
-Message-ID: <322202.c2190077610@nixpkgs.nixlore.dev>
-In-Reply-To: <322202@nixpkgs.nixlore.dev>
-References: <322202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.10.1 -> 2.10.2
+Date: Tue, 25 Jun 2024 22:27:30 +0000
+Message-ID: <322399.r2139991051@nixpkgs.nixlore.dev>
+In-Reply-To: <322399@nixpkgs.nixlore.dev>
+References: <322399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322202#issuecomment-2190077610
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322399#pullrequestreview-2139991051
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work on this, @eclairevoyant, too bad this doesn't seem to head in the right direction for you.
-What would be a better approach? Is this something that is better raised and addressed upstream?
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM + GNOME crashes after 20 seconds with autologin, systemd initrd, and plymouth enabled.
-Date: Mon, 24 Jun 2024 23:43:42 +0000
-Message-ID: <309190.c2187641383@nixpkgs.nixlore.dev>
-In-Reply-To: <309190@nixpkgs.nixlore.dev>
-References: <309190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dtv-scan-tables: update and migrate to by-name and finalAttrs
+Date: Tue, 25 Jun 2024 23:06:53 +0000
+Message-ID: <309331.merged.1719356813@nixpkgs.nixlore.dev>
+In-Reply-To: <309331@nixpkgs.nixlore.dev>
+References: <309331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309190#issuecomment-2187641383
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309331
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-graphical-installation-iso-crashes-after-selecting-a-boot-option/47614/1
+Merged into master as 9d4de0f96e3f9277af8720d4c40479cbc44539ec.

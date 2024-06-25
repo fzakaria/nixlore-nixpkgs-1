@@ -1,104 +1,102 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/hound: convert config to free-form type, add config check
-Date: Tue, 25 Jun 2024 22:58:31 +0000
-Message-ID: <322508.patch.e6979857a3f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/hound: remove `with lib;`
+Date: Tue, 25 Jun 2024 22:58:32 +0000
+Message-ID: <322508.patch.d7977717ac44@nixpkgs.nixlore.dev>
 In-Reply-To: <322508@nixpkgs.nixlore.dev>
 References: <322508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322508/commits/e6979857a3f27142696fcd5b909cce741e9cedb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322508/commits/d7977717ac447716d8421adfa8c3a8f51b611dd1
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/search/hound.nix | 47 +++++++++++++------------
- 1 file changed, 24 insertions(+), 23 deletions(-)
+ nixos/modules/services/search/hound.nix | 29 ++++++++++++-------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/nixos/modules/services/search/hound.nix b/nixos/modules/services/search/hound.nix
-index 0a6abc61c134..054f8c71c84b 100644
+index 054f8c71c84b..9715e478e53a 100644
 --- a/nixos/modules/services/search/hound.nix
 +++ b/nixos/modules/services/search/hound.nix
-@@ -2,9 +2,11 @@
- with lib;
+@@ -1,5 +1,4 @@
+ { config, lib, pkgs, ... }:
+-with lib;
  let
    cfg = config.services.hound;
-+  settingsFormat = pkgs.formats.json { };
- in {
-   imports = [
-     (lib.mkRemovedOptionModule [ "services" "hound" "extraGroups" ] "Use users.users.hound.extraGroups instead")
-+    (lib.mkChangedOptionModule [ "services" "hound" "config" ] [ "services" "hound" "settings" ] (config: builtins.fromJSON config.services.hound.config))
+   settingsFormat = pkgs.formats.json { };
+@@ -9,42 +8,42 @@ in {
+     (lib.mkChangedOptionModule [ "services" "hound" "config" ] [ "services" "hound" "settings" ] (config: builtins.fromJSON config.services.hound.config))
    ];
  
-   meta.maintainers = with maintainers; [ SuperSandro2000 ];
-@@ -40,22 +42,22 @@ in {
-         '';
-       };
+-  meta.maintainers = with maintainers; [ SuperSandro2000 ];
++  meta.maintainers = with lib.maintainers; [ SuperSandro2000 ];
  
--      config = mkOption {
+   options = {
+     services.hound = {
+-      enable = mkEnableOption "hound";
++      enable = lib.mkEnableOption "hound";
+ 
+-      package = mkPackageOption pkgs "hound" { };
++      package = lib.mkPackageOption pkgs "hound" { };
+ 
+-      user = mkOption {
++      user = lib.mkOption {
+         default = "hound";
 -        type = types.str;
--        description = ''
--          The full configuration of the Hound daemon. Note the dbpath
--          should be an absolute path to a writable location on disk.
--        '';
-+      settings = mkOption {
-+        type = settingsFormat.type;
-         example = literalExpression ''
-           {
--            "max-concurrent-indexers" : 2,
--            "repos" : {
--                "nixpkgs": {
--                  "url" : "https://www.github.com/NixOS/nixpkgs.git"
--                }
--            }
-+            max-concurrent-indexers = 2;
-+            repos.nixpkgs.url = "https://www.github.com/NixOS/nixpkgs.git";
-           }
++        type = lib.types.str;
+         description = ''
+           User the hound daemon should execute under.
          '';
-+        description = ''
-+          The full configuration of the Hound daemon.
-+          See the upstream documentation <https://github.com/hound-search/hound/blob/main/docs/config-options.md> for details.
-+
-+          :::{.note}
-+          The `dbpath` should be an absolute path to a writable directory.
-+          :::.com/hound-search/hound/blob/main/docs/config-options.md>.
-+        '';
        };
  
-       listen = mkOption {
-@@ -83,16 +85,15 @@ in {
+-      group = mkOption {
++      group = lib.mkOption {
+         default = "hound";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           Group the hound daemon should execute under.
+         '';
        };
-     };
  
--    systemd.services.hound = let
--      configFile = pkgs.writeTextFile {
--        name = "hound.json";
--        text = cfg.config;
--        checkPhase = ''
--          # check if the supplied text is valid json
--          ${lib.getExe pkgs.jq} . $target > /dev/null
--        '';
--      };
--    in {
-+    environment.etc."hound/config.json".source = pkgs.writeTextFile {
-+      name = "hound-config";
-+      text = builtins.toJSON cfg.settings;
-+      checkPhase = ''
-+        ${cfg.package}/bin/houndd -check-conf -conf $out
-+      '';
-+    };
-+
-+    systemd.services.hound = {
-       description = "Hound Code Search";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-@@ -101,7 +102,7 @@ in {
-         Group = cfg.group;
-         WorkingDirectory = cfg.home;
-         ExecStartPre = "${pkgs.git}/bin/git config --global --replace-all http.sslCAinfo /etc/ssl/certs/ca-certificates.crt";
--        ExecStart = "${cfg.package}/bin/houndd -addr ${cfg.listen} -conf ${configFile}";
-+        ExecStart = "${cfg.package}/bin/houndd -addr ${cfg.listen} -conf /etc/hound/config.json";
+-      home = mkOption {
++      home = lib.mkOption {
+         default = "/var/lib/hound";
+-        type = types.path;
++        type = lib.types.path;
+         description = ''
+           The path to use as hound's $HOME.
+           If the default user "hound" is configured then this is the home of the "hound" user.
+         '';
        };
+ 
+-      settings = mkOption {
++      settings = lib.mkOption {
+         type = settingsFormat.type;
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             max-concurrent-indexers = 2;
+             repos.nixpkgs.url = "https://www.github.com/NixOS/nixpkgs.git";
+@@ -60,8 +59,8 @@ in {
+         '';
+       };
+ 
+-      listen = mkOption {
+-        type = types.str;
++      listen = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0:6080";
+         example = ":6080";
+         description = ''
+@@ -71,7 +70,7 @@ in {
      };
    };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users.groups = lib.mkIf (cfg.group == "hound") {
+       hound = { };
+     };

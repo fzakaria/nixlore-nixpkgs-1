@@ -1,22 +1,89 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kmf" <kmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud: drop 27, 28.0.6 -> 28.0.7, 29.0.2 -> 29.0.3
-Date: Tue, 25 Jun 2024 12:12:20 +0000
-Message-ID: <322397.rc1652692632@nixpkgs.nixlore.dev>
-In-Reply-To: <322397.patch.60657a459180@nixpkgs.nixlore.dev>
-References: <322397@nixpkgs.nixlore.dev> <322397.patch.60657a459180@nixpkgs.nixlore.dev>
+Subject: Package request: budgie-systemmonitor-applet
+Date: Tue, 25 Jun 2024 12:13:01 +0000
+Message-ID: <322398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322397#discussion_r1652692632
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322398
+X-GitHub-Login: kmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -56,6 +56,8 @@
->    nvimpager settings: user commands in `-c` and `--cmd` now override the
->    respective default settings because they are executed later.
->  
-> +- `pkgs.nextcloud27` has been removed since it's EOL.
+**Project description**
+Budgie Applet to show cpu frequency, ram, swap, network and uptime.
 
-fwiw will be expanded when nextcloud30 is out with the upgrade notes as usual.
+**Metadata**
+
+* homepage URL: https://github.com/prateekmedia/budgie-systemmonitor-applet
+* source URL: https://github.com/prateekmedia/budgie-systemmonitor-applet
+* license: gpl3
+* platforms: linux
+
+---
+**Test Code with some build issues**
+
+```
+{ lib
+, stdenv
+, fetchFromGitHub
+, glib
+, gtk3
+, intltool
+, libgee
+, libgtop
+, libpeas
+, meson
+, ninja
+, pkg-config
+, vala
+, budgie
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "budgie-systemmonitor-applet";
+  version = "0.2.1";
+
+  src = fetchFromGitHub {
+    owner = "prateekmedia";
+    repo = "budgie-systemmonitor-applet";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-OWGy2LokpMOW4ZR3K+Bym7i88xQAJqWO43Pu7SjxRSw=";
+  };
+
+  nativeBuildInputs = [
+    glib
+    intltool
+    meson
+    ninja
+    pkg-config
+    vala
+  ];
+
+  buildInputs = [
+    budgie.budgie-desktop
+    gtk3
+    libgee
+    libpeas
+    libgtop
+  ];
+
+  meta = {
+    description = "Budgie Applet to show cpu frequency, ram, swap, network and uptime.";
+    homepage = "https://github.com/prateekmedia/budgie-systemmonitor-applet";
+    license = lib.licenses.gpl3;
+    platforms = lib.platforms.linux;
+    maintainers = lib.teams.budgie.members;
+  };
+})
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322398

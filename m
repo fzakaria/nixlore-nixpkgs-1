@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.listparser: init at 0.20
-Date: Tue, 25 Jun 2024 12:23:11 +0000
-Message-ID: <322192.c2188794032@nixpkgs.nixlore.dev>
-In-Reply-To: <322192@nixpkgs.nixlore.dev>
-References: <322192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] status-im: init at 2.29.0
+Date: Tue, 25 Jun 2024 12:23:20 +0000
+Message-ID: <322370.merged.1719318200@nixpkgs.nixlore.dev>
+In-Reply-To: <322370@nixpkgs.nixlore.dev>
+References: <322370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322192#issuecomment-2188794032
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322370
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 You might want to read earlier comment threads here for context
-
-There is no need. See https://github.com/NixOS/nixpkgs/pull/271597#issuecomment-2187849983
+Merged into master as 859d745392df101b699a31c3e6942ffa54b9a87c.

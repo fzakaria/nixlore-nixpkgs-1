@@ -1,21 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Tue, 25 Jun 2024 17:11:46 +0000
-Message-ID: <272380.r2139303540@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 17:26:32 +0000
+Message-ID: <272380.rc1653252510@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-2139303540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1653252510
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/gradle/update-deps.nix b/pkgs/build-support/gradle/update-deps.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +  popd
+> +  ${preBuildNoSandbox}
+> +  # nsjail isn't necessary, it's only used to prevent messy build scripts from touching ~
+> +  ${nsjail}/bin/nsjail \
+> +    -N --keep_caps --chroot / --disable_rlimits \
+> +    -T /home -T /root -R ${path} \
+> +    ${lib.escapeShellArgs (map (x: "-E${x}") keep)} \
+> +    -E NIX_PATH=nixpkgs=${path} \
 
-I haven't looked at the diff in detail but this works surprisingly well already in a package that previously required awful workarounds, even with the "old way" method.
-
-Great job!
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Somehow this path is forced to be flake-based? It always copies Nixpkgs to the Nix store, even when building without flakes which basically changes the fetcher script it every time as the result symlink always changes.

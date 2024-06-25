@@ -1,37 +1,19 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.3.6 -> 3.3.7
-Date: Tue, 25 Jun 2024 15:02:39 +0000
-Message-ID: <322437.patch.1622a4631804@nixpkgs.nixlore.dev>
-In-Reply-To: <322437@nixpkgs.nixlore.dev>
-References: <322437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove jonringer as package maintainer and code owner
+Date: Tue, 25 Jun 2024 15:03:14 +0000
+Message-ID: <322386.r2138971998@nixpkgs.nixlore.dev>
+In-Reply-To: <322386@nixpkgs.nixlore.dev>
+References: <322386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322437/commits/1622a46318041a0cce995a1eea6976396af0556c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322386#pullrequestreview-2138971998
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.7
----
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index fa7b53382c89..d9d6b2fd57b8 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.3.6";
-+  version = "3.3.7";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "c81801e9d6c64c97777cacf47e260f46f37799180d906457a53a9f13dd0f9987";
-+    sha256 = "18ceb398578342e9a3d5b75f2423945a2f8d1d7c730f24f4d2aa4a24b50e831d";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+LGTM thanks
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

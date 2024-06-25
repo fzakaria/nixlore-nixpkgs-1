@@ -1,13 +1,13 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antimatter-dimensions: init at 0-unstable-2024-05-11
-Date: Tue, 25 Jun 2024 12:50:00 +0000
-Message-ID: <317242.rc1652762269@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jun 2024 12:58:22 +0000
+Message-ID: <317242.rc1652777682@nixpkgs.nixlore.dev>
 In-Reply-To: <317242.rc1651909075@nixpkgs.nixlore.dev>
 References: <317242@nixpkgs.nixlore.dev> <317242.rc1651909075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317242#discussion_r1652762269
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317242#discussion_r1652777682
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +buildNpmPackage rec {
 
-tried `buildNpmPackage (self: {/*...*/})` however evaluation fails because buildNpmPackage doesn't support functions as argument.
+`finalAttrs` is supported by `mkDerivation`ish type of methods, which `buildNpmPackage` is not.

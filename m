@@ -1,26 +1,23 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] rocmPackages: use compressed device binaries to save space
-Date: Sun, 23 Jun 2024 23:53:39 +0000
-Message-ID: <305920.c2185365712@nixpkgs.nixlore.dev>
-In-Reply-To: <305920@nixpkgs.nixlore.dev>
-References: <305920@nixpkgs.nixlore.dev>
+Subject: Re: Add a Nixpkgs system for non-NixOS Linux and NetBSD
+Date: Tue, 25 Jun 2024 14:10:36 +0000
+Message-ID: <306038.c2189072086@nixpkgs.nixlore.dev>
+In-Reply-To: <306038@nixpkgs.nixlore.dev>
+References: <306038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920#issuecomment-2185365712
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306038#issuecomment-2189072086
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Could this be reopened? I'd just want to compile binaries for traditional linux distros.
+Can I somehow use "unwrapped" GCC/Clang for this?
+This is in the same way as the MinGW and GHC platforms where they don't have Nix stores.
+
+Here's what I'm using now, although it's very tedious to set for all packages I'm using:
 ```
-> NIXPKGS_ALLOW_BROKEN=1 nix build --impure .#rocmPackages.composable_kernel
-warning: Git tree '/home/gavinzhao/CS/Nix/nixpkgs' is dirty
-> du -hs result/
-1.3G	result/
+export NIX_LDFLAGS="-dynamic-linker=/usr/lib/ld-linux-x86-64.so.2"
+export NIX_DONT_SET_RPATH_x86_64_unknown_linux_gnu=1
 ```
-
-The compression savings are real! I also tested that `llama-cpp` works.
-
-@mschwaig Could you please run `nixpkgs-review` again?
-
-The current situation is that if we upgrade _just_ the ROCm runtime and compiler to 6.1.2, we can get a cachable `composable_kernel`. Then, the question is should we upgrade the entire ROCm stack to 6.1.2 as well, or just upgrade the runtime and compiler to 6.1.2 and leave the rest on 6.0.2? Theoretically the latter should still work, at least `llama-cpp` runs fine for me.

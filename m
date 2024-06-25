@@ -1,29 +1,55 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binary: init at 0.3
-Date: Tue, 25 Jun 2024 01:17:36 +0000
-Message-ID: <322087.rc1651835044@nixpkgs.nixlore.dev>
-In-Reply-To: <322087.rc1650710726@nixpkgs.nixlore.dev>
-References: <322087@nixpkgs.nixlore.dev> <322087.rc1650710726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yosys: 0.38 -> 0.42
+Date: Tue, 25 Jun 2024 01:19:02 +0000
+Message-ID: <322306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322087#discussion_r1651835044
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322306
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/binary/package.nix b/pkgs/by-name/bi/binary/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ninja,
-> +  pkg-config,
-> +  wrapGAppsHook4,
-> +}:
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "binary";
-> +  version = "0.3";
-> +  pyproject = false;
+ABC is now included as a submodule, and we choose to build it like that instead of having to maintain nixpkgs's version, as each version of Yosys is only compatible with one particular version of ABC. The built ABC is available in `$out/bin/yosys-abc` as before.
 
-Nowadays we use `pyproject = false`.
+A little munging is required to present the git hashes as desired.
 
-Why did you suggest the opposite, @SuperSandro2000 ?
+Additionally, some upstreamed patches are dropped.
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/297531 .
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322306
+base-commit: 37081c340684e2098cead84d1113cf3d9b2a1394

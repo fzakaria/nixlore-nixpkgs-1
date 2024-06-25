@@ -1,15 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] status-im: init at 2.29.0
-Date: Tue, 25 Jun 2024 12:23:20 +0000
-Message-ID: <322370.merged.1719318200@nixpkgs.nixlore.dev>
-In-Reply-To: <322370@nixpkgs.nixlore.dev>
-References: <322370@nixpkgs.nixlore.dev>
+Subject: Re: `nvidia-container-runtime` fails to run containers with the `-it` flag
+Date: Tue, 25 Jun 2024 12:24:39 +0000
+Message-ID: <322400.c2188796777@nixpkgs.nixlore.dev>
+In-Reply-To: <322400@nixpkgs.nixlore.dev>
+References: <322400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322370
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2188796777
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859d745392df101b699a31c3e6942ffa54b9a87c.
+Pinging @aaronmondal as you seemed to have the same issue here, not sure how it got resolved if at all?
+https://github.com/NixOS/nixpkgs/pull/278969#issuecomment-1912739108

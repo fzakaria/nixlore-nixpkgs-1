@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epub2txt2: 2.07 -> 2.08
+Subject: [PATCH 01/12] fixDarwinDylibNames: use darwin.binutils not GNU binutils
 Date: Tue, 25 Jun 2024 11:45:13 +0000
-Message-ID: <322387.patch.c2e35b961fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <322387@nixpkgs.nixlore.dev>
-References: <322387@nixpkgs.nixlore.dev>
+Message-ID: <322388.patch.1dacb521f917@nixpkgs.nixlore.dev>
+In-Reply-To: <322388@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322387/commits/c2e35b961fd4f95719c29b64a12e614e7b158bd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388/commits/1dacb521f91711cbecbba2184caaa8f3f41ef1f3
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/epub2txt2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/epub2txt2/default.nix b/pkgs/tools/text/epub2txt2/default.nix
-index 8ccc01d57b5b..586079473d5e 100644
---- a/pkgs/tools/text/epub2txt2/default.nix
-+++ b/pkgs/tools/text/epub2txt2/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 337584705119..6909d3288fd9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1363,7 +1363,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "epub2txt2";
--  version = "2.07";
-+  version = "2.08";
+   fixDarwinDylibNames = makeSetupHook {
+     name = "fix-darwin-dylib-names-hook";
+-    substitutions = { inherit (binutils) targetPrefix; };
++    substitutions = { inherit (darwin.binutils) targetPrefix; };
+     meta.platforms = lib.platforms.darwin;
+   } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
  
-   src = fetchFromGitHub {
-     owner = "kevinboone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-/P81ZXhB0wyRx2bb/CO7+kTTNspYKoGUpBGLb8Yfb5I=";
-+    sha256 = "sha256-YFaXkcIdat2cn1ITYFyG1hxbbepqcxvyJ6ZzDo4dVYI=";
-   };
- 
-   makeFlags = [ "CC:=$(CC)" "PREFIX:=$(out)" ];

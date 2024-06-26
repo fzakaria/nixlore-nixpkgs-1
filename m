@@ -1,13 +1,13 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/limesurvey: drop default encryption key and nonce
-Date: Wed, 26 Jun 2024 08:26:18 +0000
-Message-ID: <322585.rc1654365089@nixpkgs.nixlore.dev>
-In-Reply-To: <322585.patch.daa81ecb2e75@nixpkgs.nixlore.dev>
-References: <322585@nixpkgs.nixlore.dev> <322585.patch.daa81ecb2e75@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 08:26:56 +0000
+Message-ID: <322585.rc1654366074@nixpkgs.nixlore.dev>
+In-Reply-To: <322585.rc1654365089@nixpkgs.nixlore.dev>
+References: <322585@nixpkgs.nixlore.dev> <322585.rc1654365089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322585#discussion_r1654365089
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322585#discussion_r1654366074
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,10 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        }
 > +      { assertion = cfg.encryptionKey != options.services.limesurvey.encryptionKey.default;
 
-The limesurvey NixOS test (`nixosTests.limesurvey`) is now failing with these errors because it uses the default encryption keys.
-
-```console
-Failed assertions:
-- You must set `services.limesurvey.encryptionKey` to a 32-byte key different from the default.
-- You must set `services.limesurvey.encryptionNonce` to a 24-byte nonce different from the default.
-```
+Fixed, thanks!

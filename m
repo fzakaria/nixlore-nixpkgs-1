@@ -1,40 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 3.2.0 -> 3.2.1
-Date: Wed, 26 Jun 2024 07:52:30 +0000
-Message-ID: <322595.patch.56317ad86243@nixpkgs.nixlore.dev>
-In-Reply-To: <322595@nixpkgs.nixlore.dev>
-References: <322595@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python3Packages.flax`
+Date: Wed, 26 Jun 2024 07:53:21 +0000
+Message-ID: <322586.c2191052017@nixpkgs.nixlore.dev>
+In-Reply-To: <322586@nixpkgs.nixlore.dev>
+References: <322586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322595/commits/56317ad862433053bf405cceb7ac6acb4bae6f0b
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322586#issuecomment-2191052017
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I get this error similar to [this](https://github.com/NixOS/nixpkgs/issues/296737#issuecomment-2185472893).
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index bfb40dc9bc2d..358da2082c0a 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -26,7 +26,7 @@ let
-     stripRoot = false;
-   };
- 
--  version = "3.2.0";
-+  version = "3.2.1";
- in
- 
- python3.pkgs.buildPythonApplication {
-@@ -34,7 +34,7 @@ python3.pkgs.buildPythonApplication {
-   inherit version;
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/qutebrowser-${version}.tar.gz";
--    hash = "sha256-4eGRG5VWI2rKpZ0NGYbWFHlvs2Zz0TljwhZYzWSh8DM=";
-+    hash = "sha256-AqevKmxds42HsiWwuEEsgNmDgzXzLQ6KOPbX+804iX0=";
-   };
- 
-   # Needs tox
+Which is already being discussed under #321920.
+
+> it still exists for `python312Packages.flax`, and the package isn't marked broken either
+
+It pretty explicitly tells you that python 3.12 is unsupported for the `ipython-genutils` dependency, not sure what more can be done here?
+
+btw, neither of these errors are related to flax.

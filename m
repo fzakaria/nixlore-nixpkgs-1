@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] photini: init at 2024.2.1
-Date: Tue, 25 Jun 2024 22:43:23 +0000
-Message-ID: <300749.merged.1719355403@nixpkgs.nixlore.dev>
-In-Reply-To: <300749@nixpkgs.nixlore.dev>
-References: <300749@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking issue] remove all `src = ./.` entries that unintentionally include their own `.nix` files
+Date: Wed, 26 Jun 2024 01:13:50 +0000
+Message-ID: <301014.c2190328724@nixpkgs.nixlore.dev>
+In-Reply-To: <301014@nixpkgs.nixlore.dev>
+References: <301014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300749
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301014#issuecomment-2190328724
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2076f15a67c388c3d926eec826e7c82d71bc53d.
+@Infinidoge and I fixed fetchYarnDeps unaware of this tracking issue. It appears to have been missed in this list somehow, perhaps your regex needs updating.
+
+https://github.com/NixOS/nixpkgs/pull/319623

@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pebble: 2.4.0 -> 2.6.0 and fix version info
-Date: Wed, 26 Jun 2024 04:27:57 +0000
-Message-ID: <322331.c2190601368@nixpkgs.nixlore.dev>
-In-Reply-To: <322331@nixpkgs.nixlore.dev>
-References: <322331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] lix: 2.90-beta.1 -> 2.90.0-rc1
+Date: Wed, 26 Jun 2024 04:36:05 +0000
+Message-ID: <322338.r2140557237@nixpkgs.nixlore.dev>
+In-Reply-To: <322338@nixpkgs.nixlore.dev>
+References: <322338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322331#issuecomment-2190601368
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322338#pullrequestreview-2140557237
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp I'm unfamiliar with the acme nixosTests and it seems that they failed for all platforms. Do you have an idea what could be the cause?
+Approved.
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

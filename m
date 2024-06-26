@@ -1,23 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
-Date: Wed, 26 Jun 2024 17:24:19 +0000
-Message-ID: <322388.rc1655266864@nixpkgs.nixlore.dev>
-In-Reply-To: <322388.rc1654690922@nixpkgs.nixlore.dev>
-References: <322388@nixpkgs.nixlore.dev> <322388.rc1654690922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poutine: 0.11.0 -> 0.12.0
+Date: Wed, 26 Jun 2024 17:26:01 +0000
+Message-ID: <322542.r2142537639@nixpkgs.nixlore.dev>
+In-Reply-To: <322542@nixpkgs.nixlore.dev>
+References: <322542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1655266864
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322542#pullrequestreview-2142537639
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-> @@ -114,7 +126,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
->      bintools = self.binutils-unwrapped;
->    };
->  
-> -  cctools = self.cctools-llvm;
-> +  cctools = self.cctools-port;
+Approved.
 
-The changes to darwin.binutils do what cctools-llvm was doing, making it redundant. The ld64 update will drop it completely.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

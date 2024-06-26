@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.led-ble: 1.0.1 -> 1.0.2
-Date: Wed, 26 Jun 2024 18:51:34 +0000
-Message-ID: <322716.c2192421145@nixpkgs.nixlore.dev>
-In-Reply-To: <322716@nixpkgs.nixlore.dev>
-References: <322716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 4.9.4-unstable-2024-05-28 -> 4.9.5
+Date: Wed, 26 Jun 2024 18:54:06 +0000
+Message-ID: <322688.r2142713945@nixpkgs.nixlore.dev>
+In-Reply-To: <322688@nixpkgs.nixlore.dev>
+References: <322688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322716#issuecomment-2192421145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322688#pullrequestreview-2142713945
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  5 packages built:
+Please see what @mjoerg said. As for dependency update you can use my local nix package as reference, I kept in it step with my upstream changes:
 
-- home-assistant-component-tests.led_ble
-- python311Packages.led-ble
-- python311Packages.led-ble.dist
-- python312Packages.led-ble
-- python312Packages.led-ble.dist
+- <https://github.com/wimpysworld/nix-config/blob/main/pkgs/quickemu/default.nix>

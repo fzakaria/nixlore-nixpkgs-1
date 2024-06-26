@@ -1,29 +1,36 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
-Date: Wed, 26 Jun 2024 02:10:36 +0000
-Message-ID: <320783.rc1653831583@nixpkgs.nixlore.dev>
-In-Reply-To: <320783.rc1653199014@nixpkgs.nixlore.dev>
-References: <320783@nixpkgs.nixlore.dev> <320783.rc1653199014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.haskell: prevent unnecessary rebuilds
+Date: Wed, 26 Jun 2024 02:58:59 +0000
+Message-ID: <320572.c2190451044@nixpkgs.nixlore.dev>
+In-Reply-To: <320572@nixpkgs.nixlore.dev>
+References: <320572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1653831583
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320572#issuecomment-2190451044
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +          def test_language():
-> +            lang = Language(language())
-> +            assert lang is not None
-> +            parser = Parser()
-> +            parser.language = lang
-> +            tree = parser.parse(bytes("", "utf-8"))
-> +            assert tree is not None
-> +        ''
+> 1. What is `tests.haskell.cabalSdist.assumptionLocalHasDirectReference` actually testing?
 
-IIRC in one of our mob sessions, someone pointed out tree-sitter parsing cannot fail even if provided code doesn't follow the grammar, and no exception will be thrown no matter what (I'm not 100% sure tho)
+A non-essential property of the way Haskell derivations are put together. If the assumption is broken, that suggests that the test may need to be updated, specifically because the more relevant test `localHasNoDirectReference` may succeed even if `buildFromCabalSdist` becomes a no-op by mistake.
 
-I agree that asserting `not None` might not be enough, but I think the best we can do here is to change the assert `not None` to the resulting parse tree is an instance of some type that [py-tree-sitter](https://github.com/tree-sitter/py-tree-sitter) provides
+
+
+> 1. The `builtins.unsafeDiscardOutputDependency` appears to be load bearing there, and there's no documentation of that function that I can find. What's going on there?!
+
+It turns off the implicit behavior that Nix will build the outputs of a `.drv` if you refer to it like that. It's a performance optimization, and not really load bearing. It just makes it so that you're not substituting many unnecessary gigabytes.
+Can't find the right phrasing right now, so an issue it is
+- https://github.com/NixOS/nix/issues/10965
+
+
+
+> 2\. Why adding the `default.nix` file back in caused the test to pass.
+
+The test just treats `${./local}` as a constant. In any test, if you change a single constant literal to a different value, you can expect it to fail. Take for example `assert 1 == 1;`; change one of the integer literals, and then it fails.
+This is so obvious that I guess you might feel offended. Of course it's not obvious in this case, because the literals are in different files, and they don't even look the same, so how could you know.
+-  `./.` in `generated.nix`
+- `./local` in the test
+
+Both refer to the same thing. I just didn't communicate my intent.

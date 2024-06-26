@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvas-scanner: 23.4.1 -> 23.5.0
-Date: Wed, 26 Jun 2024 18:19:36 +0000
-Message-ID: <322481.merged.1719425976@nixpkgs.nixlore.dev>
-In-Reply-To: <322481@nixpkgs.nixlore.dev>
-References: <322481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centerpiece: fix for x11
+Date: Wed, 26 Jun 2024 18:29:59 +0000
+Message-ID: <322553.c2192385207@nixpkgs.nixlore.dev>
+In-Reply-To: <322553@nixpkgs.nixlore.dev>
+References: <322553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322481
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322553#issuecomment-2192385207
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 955dd26c09956232bb3cd1eedb32168adbd324dd.
+Result of `nixpkgs-review pr 322553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- centerpiece

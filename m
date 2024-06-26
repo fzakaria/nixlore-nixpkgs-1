@@ -1,19 +1,29 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Wed, 26 Jun 2024 20:20:27 +0000
-Message-ID: <316975.c2192557574@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
+Date: Wed, 26 Jun 2024 20:21:23 +0000
+Message-ID: <316862.rc1655472863@nixpkgs.nixlore.dev>
+In-Reply-To: <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
+References: <316862@nixpkgs.nixlore.dev> <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2192557574
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1655472863
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Aren't we just going to add them back once it's merged? I don't see why they should be removed for now
-> 
-> This might need more investigation before the upstream PR can even be merged.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -45,158 +47,262 @@ let
+> [...]
+> +      `example`
+> +      : Optional example value used in the manual.
+>  
+> -     Example:
+> -       mkOption { }  // => { _type = "option"; }
+> -       mkOption { default = "foo"; } // => { _type = "option"; default = "foo"; }
+> +      `description`
+> +      : Optional string describing the option.
 
-That's fair, I will remove them for now
+```suggestion
+      : Optional string describing the option. This is required if option documentation is generated.
+```

@@ -1,21 +1,27 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcd: 0.24.0 -> 0.24.2
-Date: Wed, 26 Jun 2024 12:27:32 +0000
-Message-ID: <322524.r2141657084@nixpkgs.nixlore.dev>
-In-Reply-To: <322524@nixpkgs.nixlore.dev>
-References: <322524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Wed, 26 Jun 2024 12:31:51 +0000
+Message-ID: <322388.rc1654731079@nixpkgs.nixlore.dev>
+In-Reply-To: <322388.patch.c6e9b98725ab@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev> <322388.patch.c6e9b98725ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322524#pullrequestreview-2141657084
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1654731079
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -683,14 +765,19 @@ in
+>              nixSupport.cc-ldflags = [ "-lSystem" ];
+>            });
+>  
+> +          tools = super.llvmPackages.tools.extend (selfTools: superTools: {
+> +            # Disable checks in the first build of LLVM, which requires Python 3 and take a lot of time.
 
-Updating to btcd v0.24.2 makes sense as this release includes a few [security critical fixes](https://github.com/btcsuite/btcd/releases/tag/v0.24.2).
+```suggestion
+            # Disable checks in the first build of LLVM, which require Python 3 and take a lot of time.
+```
 
-I've build and ran the binary. LGTM.
-
-Reviewed-by: 0xB10C <0xB10C@users.noreply.github.com>
+I read this as "checks, which require," might actually be intended to mean "checks in the first build, which requires ... and take**s** ..."

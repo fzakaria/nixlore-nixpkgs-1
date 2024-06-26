@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] kafka: versions cleanup and drop older
-Date: Wed, 26 Jun 2024 18:22:39 +0000
-Message-ID: <287036.r2142657305@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 18:22:50 +0000
+Message-ID: <287036.merged.1719426170@nixpkgs.nixlore.dev>
 In-Reply-To: <287036@nixpkgs.nixlore.dev>
 References: <287036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287036#pullrequestreview-2142657305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287036
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as efdfa300eeb8b1bc21dad55a845a673821f903da.

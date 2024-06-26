@@ -1,50 +1,35 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: kanidm on 24.05
-Date: Wed, 26 Jun 2024 08:27:16 +0000
-Message-ID: <322598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyprland: set systemd environment PATH only for versions < 0.41.2
+Date: Wed, 26 Jun 2024 08:31:24 +0000
+Message-ID: <322591.rc1654372614@nixpkgs.nixlore.dev>
+In-Reply-To: <322591.rc1654352557@nixpkgs.nixlore.dev>
+References: <322591@nixpkgs.nixlore.dev> <322591.rc1654352557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322598
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322591#discussion_r1654372614
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -38,12 +38,12 @@ in
+>      xwayland.enable = lib.mkEnableOption "XWayland" // { default = true; };
+>  
+>      systemd.setPath.enable = lib.mkEnableOption null // {
+> -      default = true;
+> +      default = lib.versionOlder cfg.package.version "0.41.2";
 
-Steps to reproduce the behavior:
-1. build kanidm from the nixos-24.05 branch
+Oops sorry, my suggestion is not correct.
 
-### Build log
-
-```
-       [...]
-       > thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:101:39:
-       > called `Option::unwrap()` on a `None` value
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       > error: could not compile `kanidmd_lib` (lib)
-       For full logs, run 'nix log /nix/store/ymg5qcqxi6q7llhq6hhl5sfa7y3f6xp5-kanidm-1.2.3.drv'.
-
+```suggestion
+      default = lib.versionOlder cfg.package.version "0.41.2";
+      defaultText = literalExpression ''lib.versionOlder cfg.package.version "0.41.2"'';
 ```
 
-### Additional context
+default and defaultText should be both here.
+defaultText is only textual representation (textual nix expression in this case) for the manual.
 
-N/A
+See https://nixos.org/manual/nixos/stable/#sec-option-declarations
 
-### Notify maintainers
-
-@adamcstephens  @erictapen @Flakebi 
-
-### Metadata
-
-nixpkgs https://github.com/NixOS/nixpkgs/commit/8572fec8e05e690cfb8941717f048d037f2b684e
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322598
+> A textual representation of the default value to be rendered verbatim in the manual. Useful if the default value is a complex expression or depends on other values or packages. Use lib.literalExpression for a Nix expression, lib.literalMD for a plain English description in [Nixpkgs-flavored Markdown](https://nixos.org/nixpkgs/manual/#sec-contributing-markup) format.

@@ -1,51 +1,59 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] easyeffects: 7.1.6 -> 7.1.7; adopt; refactor
-Date: Wed, 26 Jun 2024 01:16:27 +0000
-Message-ID: <322534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] easyeffects: override speexdsp in expression
+Date: Wed, 26 Jun 2024 01:16:28 +0000
+Message-ID: <322534.patch.dd8260ecb790@nixpkgs.nixlore.dev>
+In-Reply-To: <322534@nixpkgs.nixlore.dev>
+References: <322534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322534/commits/dd8260ecb7902fe0c13dc50c0daa66c399b5ba0a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #321898
-
-Changelog: https://github.com/wwmm/easyeffects/blob/v7.1.7/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/easyeffects/default.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix                 | 5 +----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322534
-base-commit: 6a0926dd33a55486d789da1e412ddb7a608fe948
+diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
+index 4730df0464d6..53f7d231b850 100644
+--- a/pkgs/applications/audio/easyeffects/default.nix
++++ b/pkgs/applications/audio/easyeffects/default.nix
+@@ -38,6 +38,10 @@
+ , zam-plugins
+ , zita-convolver
+ }:
++let
++  # Fix crashes with speexdsp effects
++  speexdsp' = speexdsp.override { withFftw3 = false; };
++in
+ 
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+@@ -83,7 +87,7 @@ stdenv.mkDerivation rec {
+     rnnoise
+     rubberband
+     soundtouch
+-    speexdsp
++    speexdsp'
+     tbb
+     zita-convolver
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b24e0955a7c5..23e17b54d7c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25969,10 +25969,7 @@ with pkgs;
+ 
+   libcardiacarrest = callPackage ../misc/libcardiacarrest { };
+ 
+-  easyeffects = callPackage ../applications/audio/easyeffects {
+-    # Fix crashes with speexdsp effects
+-    speexdsp = speexdsp.override { withFftw3 = false; };
+-  };
++  easyeffects = callPackage ../applications/audio/easyeffects { };
+ 
+   pulseeffects-legacy = callPackage ../applications/audio/pulseeffects-legacy { };
+ 

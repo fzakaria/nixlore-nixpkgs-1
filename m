@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] pkgsMusl.audit: fix build
-Date: Wed, 26 Jun 2024 11:24:32 +0000
-Message-ID: <322624.rc1654635272@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 11:24:40 +0000
+Message-ID: <322624.rc1654635410@nixpkgs.nixlore.dev>
 In-Reply-To: <322624.rc1654623969@nixpkgs.nixlore.dev>
 References: <322624@nixpkgs.nixlore.dev> <322624.rc1654623969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322624#discussion_r1654635272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322624#discussion_r1654635410
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = lib.optionals (!stdenv.hostPlatform.isGnu) [
 
-Actually it shouldn't, because patches defaults to `[]` in make-derivation.nix.
+We can wait for OfBorg to check though.

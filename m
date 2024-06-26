@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ffcv: fix tests
-Date: Wed, 26 Jun 2024 15:39:57 +0000
-Message-ID: <322042.c2192022653@nixpkgs.nixlore.dev>
-In-Reply-To: <322042@nixpkgs.nixlore.dev>
-References: <322042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stevenblack-blocklist: rev bump and improvements of module + package
+Date: Wed, 26 Jun 2024 15:56:49 +0000
+Message-ID: <321649.rc1655136286@nixpkgs.nixlore.dev>
+In-Reply-To: <321649.rc1654326896@nixpkgs.nixlore.dev>
+References: <321649@nixpkgs.nixlore.dev> <321649.rc1654326896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322042#issuecomment-2192022653
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#discussion_r1655136286
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For python packages it ofborg does want the minor version of the package set specified too (`python311Packages.ffcv`), which I only recently discovered. But this is now good enough for merging
+> diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out
+> +    cp -r hosts alternates $out
 
-@ofborg build python3Packages.ffcv
+Within the squashed.

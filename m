@@ -1,23 +1,17 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] stevenblack-blocklist: rev bump and improvements of module + package
-Date: Wed, 26 Jun 2024 07:50:30 +0000
-Message-ID: <321649.r2141015598@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 07:52:13 +0000
+Message-ID: <321649.c2191050048@nixpkgs.nixlore.dev>
 In-Reply-To: <321649@nixpkgs.nixlore.dev>
 References: <321649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#pullrequestreview-2141015598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#issuecomment-2191050048
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I believe, these readme.md's can be removed before copying?
 
-Approved, checked 
-
-```bash
-tree $(nix build github:nixos/nixpkgs/refs/pull/321649/merge#stevenblack-blocklist --print-out-paths)
-```
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+![image](https://github.com/NixOS/nixpkgs/assets/50095635/94a9e9ae-671f-4909-8079-c888f6dfb707)

@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.xformers with CUDA
-Date: Wed, 26 Jun 2024 00:09:57 +0000
-Message-ID: <321572.c2190238030@nixpkgs.nixlore.dev>
-In-Reply-To: <321572@nixpkgs.nixlore.dev>
-References: <321572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 7.1.6 -> 7.1.7
+Date: Wed, 26 Jun 2024 01:16:43 +0000
+Message-ID: <321898.c2190331238@nixpkgs.nixlore.dev>
+In-Reply-To: <321898@nixpkgs.nixlore.dev>
+References: <321898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321572#issuecomment-2190238030
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321898#issuecomment-2190331238
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bcdarwin try passing `stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv` to `buildPythonPackage`, thanks
-
-@SomeoneSerge looks like that worked.
+#322534

@@ -1,72 +1,65 @@
 From: "Valentin Chassignol" <valentin.chassignol@infomaniak.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.python-neutronclient init at 11.3.1
-Date: Wed, 26 Jun 2024 07:39:59 +0000
-Message-ID: <322593.patch.03b19fdb87ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.python-octaviaclient init at 3.7.0
+Date: Wed, 26 Jun 2024 07:40:00 +0000
+Message-ID: <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <322593@nixpkgs.nixlore.dev>
 References: <322593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593/commits/03b19fdb87ea7a1f2822405649b2c1187fab182a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593/commits/3730b2575bc388cfaca17a2b863157137d89ae5d
 X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-neutronclient/default.nix          | 98 +++++++++++++++++++
+ .../python-octaviaclient/default.nix          | 89 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-neutronclient/default.nix
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-octaviaclient/default.nix
 
-diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
+diff --git a/pkgs/development/python-modules/python-octaviaclient/default.nix b/pkgs/development/python-modules/python-octaviaclient/default.nix
 new file mode 100644
-index 000000000000..0c68f8c086db
+index 000000000000..7b9017618e8f
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-neutronclient/default.nix
-@@ -0,0 +1,98 @@
++++ b/pkgs/development/python-modules/python-octaviaclient/default.nix
+@@ -0,0 +1,89 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  # Build and Runtime
-+  pbr,
 +  cliff,
-+  debtcollector,
-+  iso8601,
-+  netaddr,
-+  openstacksdk,
++  doc8,
++  docutils,
++  fetchPypi,
++  hacking,
++  keystoneauth1,
++  openstackclient,
++  openstackdocstheme,
 +  osc-lib,
-+  oslo-i18n,
-+  oslo-log,
++  oslotest,
 +  oslo-serialization,
 +  oslo-utils,
-+  os-client-config,
-+  keystoneauth1,
-+  python-keystoneclient,
++  pbr,
++  pygments,
++  python-neutronclient,
 +  requests,
-+  hacking,
-+  # Tests
-+  fixtures,
-+  oslotest,
-+  osprofiler,
-+  python-openstackclient,
-+  subunit,
 +  requests-mock,
++  setuptools,
++  sphinx,
++  sphinxcontrib-apidoc,
 +  stestr,
-+  testtools,
++  subunit,
 +  testscenarios,
-+  tempest,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-neutronclient";
-+  version = "11.3.1";
++  pname = "python-octaviaclient";
++  version = "3.7.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-U82ZI/Q6OwdypA41YfdGVa3IA4+QJhqz3gW2IR0S7cs=";
++    hash = "sha256-wAGxByeRBOwdWZg2DwVpt1yGi5er3KQ/qhyRVAwaKe4=";
 +  };
 +
 +  build-system = [
@@ -74,35 +67,33 @@ index 000000000000..0c68f8c086db
 +    pbr
 +  ];
 +
++  nativeBuildInputs = [
++    openstackdocstheme
++    sphinx
++    sphinxcontrib-apidoc
++  ];
++
 +  dependencies = [
 +    cliff
-+    debtcollector
-+    iso8601
-+    netaddr
-+    openstacksdk
++    keystoneauth1
++    python-neutronclient
++    openstackclient
 +    osc-lib
-+    oslo-i18n
-+    oslo-log
 +    oslo-serialization
 +    oslo-utils
-+    os-client-config
-+    keystoneauth1
-+    python-keystoneclient
 +    requests
 +  ];
 +
 +  nativeCheckInputs = [
 +    hacking
-+    fixtures
-+    oslotest
-+    osprofiler
-+    python-openstackclient
-+    subunit
 +    requests-mock
++    doc8
++    docutils
++    pygments
++    subunit
++    oslotest
 +    stestr
-+    testtools
 +    testscenarios
-+    tempest
 +  ];
 +
 +  checkPhase = ''
@@ -113,25 +104,25 @@ index 000000000000..0c68f8c086db
 +    runHook postCheck
 +  '';
 +
-+  pythonImportsCheck = [ "neutronclient" ];
++  pythonImportsCheck = [ "octaviaclient" ];
 +
 +  meta = with lib; {
-+    description = "Python bindings for the OpenStack Networking API";
-+    homepage = "https://opendev.org/openstack/python-neutronclient/";
++    description = "OpenStack Octavia Command-line Client";
++    homepage = "https://opendev.org/openstack/python-octaviaclient/";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4589738e3eb4..e327355e670a 100644
+index e327355e670a..35111599e506 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13019,6 +13019,8 @@ self: super: with self; {
+@@ -10591,6 +10591,8 @@ self: super: with self; {
  
-   python-mystrom = callPackage ../development/python-modules/python-mystrom { };
+   python-motionmount = callPackage ../development/python-modules/python-motionmount { };
  
-+  python-neutronclient = callPackage ../development/python-modules/python-neutronclient { };
++  python-octaviaclient = callPackage ../development/python-modules/python-octaviaclient { };
 +
-   python-nest = callPackage ../development/python-modules/python-nest { };
+   python-otbr-api = callPackage ../development/python-modules/python-otbr-api { };
  
-   pythonnet = callPackage ../development/python-modules/pythonnet { };
+   python-openems = callPackage ../development/python-modules/python-openems { };

@@ -1,39 +1,36 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/83] terraform-providers.incus: 0.1.1 -> 0.1.2
-Date: Wed, 26 Jun 2024 03:10:34 +0000
-Message-ID: <322557.patch.789f95572082@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/83] terraform-providers.huaweicloud: 1.63.0 -> 1.65.2
+Date: Wed, 26 Jun 2024 03:10:35 +0000
+Message-ID: <322557.patch.73db3456d4a7@nixpkgs.nixlore.dev>
 In-Reply-To: <322557@nixpkgs.nixlore.dev>
 References: <322557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/789f95572082d661e60dd7c4ebf9ae0090b259d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/73db3456d4a7e41b3679177564a2d04b177cadd7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e016d5d625ae..be256614dfec 100644
+index be256614dfec..19d9290f4128 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -615,13 +615,13 @@
+@@ -570,11 +570,11 @@
+     "vendorHash": "sha256-3yrcTs0QV2I4CX1TZgY9FimXC2G/p1s+xNsurH0n8e8="
+   },
+   "huaweicloud": {
+-    "hash": "sha256-yYMI1UuOU/DbGYqReI//zhBmlD96KYot7h987k4Cl6o=",
++    "hash": "sha256-04y0G3555aRnB3Zc9TgeYOMo1QyJ9ns4r85AikXSNE4=",
+     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
+     "owner": "huaweicloud",
+     "repo": "terraform-provider-huaweicloud",
+-    "rev": "v1.63.0",
++    "rev": "v1.65.2",
+     "spdx": "MPL-2.0",
      "vendorHash": null
    },
-   "incus": {
--    "hash": "sha256-GahwviyhXcrCtM0jjJKKEwHkZTcJnVPB1JlVsJjcv+k=",
-+    "hash": "sha256-nyL8sWFgTlJjuAYhBuzThCm89UHwYmb+x+A39z2FCj0=",
-     "homepage": "https://registry.terraform.io/providers/lxc/incus",
-     "owner": "lxc",
-     "repo": "terraform-provider-incus",
--    "rev": "v0.1.1",
-+    "rev": "v0.1.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-/SpaWENm6nwveUACS7hvH/Z25CTzQK/6igPhTW/fYJ8="
-+    "vendorHash": "sha256-81ykw34Qj5qAAa06p7br94bvlIM4uNiKNUI8d+Gw07g="
-   },
-   "infoblox": {
-     "hash": "sha256-x5WGCYvsXby2O8J15fvoRNsYnBCaYdjx6LuDkYAfIlU=",

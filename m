@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvBootstrapTools: update aarch64 gnu
-Date: Wed, 26 Jun 2024 19:11:54 +0000
-Message-ID: <321118.c2192452755@nixpkgs.nixlore.dev>
-In-Reply-To: <321118@nixpkgs.nixlore.dev>
-References: <321118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oo7: 0.3.2 -> 0.3.3
+Date: Wed, 26 Jun 2024 19:58:29 +0000
+Message-ID: <321123.c2192523373@nixpkgs.nixlore.dev>
+In-Reply-To: <321123@nixpkgs.nixlore.dev>
+References: <321123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321118#issuecomment-2192452755
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321123#issuecomment-2192523373
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused about the relationship between the musl and gnu toolchains here - you point at a build of the musl bootstrap tools on hydra.
+Result of `nixpkgs-review pr 321123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's also not totally clear where the hash `dk28gq49ckmgwpnx36709ff0hxnkmqpk-stdenv-bootstrap-tools` comes from.
+  1 package built:
+
+- oo7

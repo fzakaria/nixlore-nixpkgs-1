@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Wed, 26 Jun 2024 22:20:23 +0000
-Message-ID: <310466.r2143065474@nixpkgs.nixlore.dev>
-In-Reply-To: <310466@nixpkgs.nixlore.dev>
-References: <310466@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 23:15:12 +0000
+Message-ID: <310466.rc1655623676@nixpkgs.nixlore.dev>
+In-Reply-To: <310466.rc1655584359@nixpkgs.nixlore.dev>
+References: <310466@nixpkgs.nixlore.dev> <310466.rc1655584359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#pullrequestreview-2143065474
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1655623676
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks pretty good to me overall, 1 last question..
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1006,6 +1026,7 @@ mapAliases ({
+>    openimageio2 = openimageio; # Added 2023-01-05
+>    openimageio_1 = throw "'openimageio_1' has been removed, please update to 'openimageio' 2"; # Added 2023-06-14
+>    openisns = open-isns; # Added 2020-01-28
+> +  openjfx15 = javaPackages.openjfx15; # Added 2024-05-09
+
+JDK 16 needs it, and 16 is being kept as it isn't presently a maintenance burden.
+
+Will admit that it is kinda weird to make it an alias right now though.

@@ -1,43 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nats-py: 2.7.2 -> 2.8.0
-Date: Wed, 26 Jun 2024 17:52:02 +0000
-Message-ID: <322709.patch.3b7f9507d68c@nixpkgs.nixlore.dev>
-In-Reply-To: <322709@nixpkgs.nixlore.dev>
-References: <322709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yalexs-ble: 2.4.2 -> 2.4.3
+Date: Wed, 26 Jun 2024 17:52:31 +0000
+Message-ID: <322696.c2192302155@nixpkgs.nixlore.dev>
+In-Reply-To: <322696@nixpkgs.nixlore.dev>
+References: <322696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322709/commits/3b7f9507d68c52522d9563082ac83a32070e8b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322696#issuecomment-2192302155
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nats-io/nats.py/compare/refs/tags/v2.7.2...v2.8.0
+Result of `nixpkgs-review pr 322696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/nats-io/nats.py/releases/tag/v2.8.0
----
- pkgs/development/python-modules/nats-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  6 packages built:
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 7102d87286bb..a79a068f86dd 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "nats-py";
--  version = "2.7.2";
-+  version = "2.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "nats-io";
-     repo = "nats.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5lvdt1JbOmdts0CYU00bSmv0LsMQsOe//yUgyevBULE=";
-+    hash = "sha256-xPjyi5dFR9xVp1Fl6mM2JNKTRlLBQ6J9aB0dpjnZ+eQ=";
-   };
- 
-   build-system = [ setuptools ];
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yalexs_ble
+- python311Packages.yalexs-ble
+- python311Packages.yalexs-ble.dist
+- python312Packages.yalexs-ble
+- python312Packages.yalexs-ble.dist

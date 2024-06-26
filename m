@@ -1,15 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Wed, 26 Jun 2024 20:00:12 +0000
-Message-ID: <316975.c2192526143@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libliftoff: 0.4.1 -> 0.5.0
+Date: Wed, 26 Jun 2024 20:01:45 +0000
+Message-ID: <316855.c2192528484@nixpkgs.nixlore.dev>
+In-Reply-To: <316855@nixpkgs.nixlore.dev>
+References: <316855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2192526143
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316855#issuecomment-2192528484
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just remove the hardening options for now. We can add them back in once https://github.com/Meumeu/WiVRn/pull/80 is merged.
+Result of `nixpkgs-review pr 316855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- libliftoff
+- libliftoff_0_4

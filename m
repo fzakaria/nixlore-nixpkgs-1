@@ -1,41 +1,20 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.jekyll-compose: init at 0.12.0
-Date: Wed, 26 Jun 2024 17:12:24 +0000
-Message-ID: <322694.patch.55caa5ec45bc@nixpkgs.nixlore.dev>
-In-Reply-To: <322694@nixpkgs.nixlore.dev>
-References: <322694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] etc.overlay: fix cross-build
+Date: Wed, 26 Jun 2024 17:12:49 +0000
+Message-ID: <322695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322694/commits/55caa5ec45bc207eef6e05a597852a578d332f0f
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322695
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #322617.
----
- pkgs/top-level/ruby-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #321991.
 
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 05a7be580b0e..6daba8a581cf 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1548,6 +1548,17 @@
-     };
-     version = "0.4.0";
-   };
-+  jekyll-compose = {
-+    dependencies = ["jekyll"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1ny8xps0mrmx2w0xxc9rwa15ch1wkxvdrzxiwnqramqwja566y04";
-+      type = "gem";
-+    };
-+    version = "0.12.0";
-+  };
-   jekyll-default-layout = {
-     dependencies = ["jekyll"];
-     groups = ["default"];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322695
+base-commit: a67ad0452b1ecd013ed3c0e2d4a50cabca396db7

@@ -1,26 +1,19 @@
-From: "Rookeur" <Rookeur@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryninja: init at 4.0.0
-Date: Wed, 26 Jun 2024 18:07:10 +0000
-Message-ID: <322496.rc1655317805@nixpkgs.nixlore.dev>
-In-Reply-To: <322496.rc1654401711@nixpkgs.nixlore.dev>
-References: <322496@nixpkgs.nixlore.dev> <322496.rc1654401711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvas-scanner: 23.4.1 -> 23.5.0
+Date: Wed, 26 Jun 2024 18:19:30 +0000
+Message-ID: <322481.r2142651894@nixpkgs.nixlore.dev>
+In-Reply-To: <322481@nixpkgs.nixlore.dev>
+References: <322481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322496#discussion_r1655317805
-X-GitHub-Login: Rookeur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322481#pullrequestreview-2142651894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -149,6 +149,12 @@ in mkLicense lset) ({
->      fullName = " BitTorrent Open Source License v1.1";
->    };
->  
-> +  binaryninja = {
-> +    fullName = "Binaryninja Non-Commercial License Agreement";
-> +    url = "https://docs.binary.ninja/about/license.html";
-> +    free = false;
-> +  };
+Approved.
 
-fixed
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

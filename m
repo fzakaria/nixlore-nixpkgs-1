@@ -1,25 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: remove deprecated functions and attributes
-Date: Wed, 26 Jun 2024 23:45:58 +0000
-Message-ID: <322755.rc1655644214@nixpkgs.nixlore.dev>
-In-Reply-To: <322755.patch.a426ee8396fa@nixpkgs.nixlore.dev>
-References: <322755@nixpkgs.nixlore.dev> <322755.patch.a426ee8396fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metadata: init at 0.1.9
+Date: Wed, 26 Jun 2024 23:46:12 +0000
+Message-ID: <322773.rc1655644302@nixpkgs.nixlore.dev>
+In-Reply-To: <322773.patch.179a8e8eba84@nixpkgs.nixlore.dev>
+References: <322773@nixpkgs.nixlore.dev> <322773.patch.179a8e8eba84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322755#discussion_r1655644214
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322773#discussion_r1655644302
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -2026,10 +2026,6 @@ rec {
->      in
->        (x // y) // mask;
->  
-> -  # DEPRECATED
-> -  zipWithNames = warn
-> -    "lib.zipWithNames is a deprecated alias of lib.zipAttrsWithNames." zipAttrsWithNames;
-> -
+> diff --git a/pkgs/by-name/me/metadata/package.nix b/pkgs/by-name/me/metadata/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-OFWdCV9Msy/mNaSubqoJi4tBiFqL7RuWWQluSnKe4fU=";
+> +  };
+> +
+> +  cargoHash = "sha256-F5jXS/W600nbQtu1FD4+DawrFsO+5lJjvAvTiFKT840=";
+> +
+> +  # Build-time
 
-This just became a warning recently (https://github.com/NixOS/nixpkgs/pull/286117), I think it's too early to remove.
+```suggestion
+```

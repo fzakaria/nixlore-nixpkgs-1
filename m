@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.7 -> 4.8.8
-Date: Wed, 26 Jun 2024 15:05:11 +0000
-Message-ID: <322656.c2191944908@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 15:07:05 +0000
+Message-ID: <322656.c2191949314@nixpkgs.nixlore.dev>
 In-Reply-To: <322656@nixpkgs.nixlore.dev>
 References: <322656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322656#issuecomment-2191944908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322656#issuecomment-2191949314
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 322656` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 

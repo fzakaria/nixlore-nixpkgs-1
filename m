@@ -1,108 +1,85 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sops: add bash/zsh completion
-Date: Wed, 26 Jun 2024 04:47:13 +0000
-Message-ID: <322572.patch.c82362110b76@nixpkgs.nixlore.dev>
-In-Reply-To: <322572@nixpkgs.nixlore.dev>
-References: <322572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Wed, 26 Jun 2024 04:50:15 +0000
+Message-ID: <322573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322572/commits/c82362110b766ce5423528334cbee60437b8e905
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sops/bash_autocomplete | 19 ++++++++++++++++
- pkgs/tools/security/sops/default.nix       | 15 ++++++++++++-
- pkgs/tools/security/sops/zsh_autocomplete  | 25 ++++++++++++++++++++++
- 3 files changed, 58 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/security/sops/bash_autocomplete
- create mode 100644 pkgs/tools/security/sops/zsh_autocomplete
+## Description of changes
 
-diff --git a/pkgs/tools/security/sops/bash_autocomplete b/pkgs/tools/security/sops/bash_autocomplete
-new file mode 100644
-index 000000000000..ab3da32a326f
---- /dev/null
-+++ b/pkgs/tools/security/sops/bash_autocomplete
-@@ -0,0 +1,19 @@
-+#!/usr/bin/env bash
-+# based on https://github.com/urfave/cli/blob/v2.3.0/autocomplete/bash_autocomplete
-+
-+_cli_bash_autocomplete() {
-+    if [[ "${COMP_WORDS[0]}" != "source" ]]; then
-+        local cur opts
-+        COMPREPLY=()
-+        cur="${COMP_WORDS[COMP_CWORD]}"
-+        if [[ "$cur" == "-"* ]]; then
-+            opts=$("${COMP_WORDS[@]:0:$COMP_CWORD}" "${cur}" --generate-bash-completion)
-+        else
-+            opts=$("${COMP_WORDS[@]:0:$COMP_CWORD}" --generate-bash-completion)
-+        fi
-+        IFS=$'\n' read -d '' -ra COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
-+        return 0
-+    fi
-+}
-+
-+complete -o bashdefault -o default -o nospace -F _cli_bash_autocomplete sops
-diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-index 4e892c13af3f..05fa66c2d7a2 100644
---- a/pkgs/tools/security/sops/default.nix
-+++ b/pkgs/tools/security/sops/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildGoModule, fetchFromGitHub, nix-update-script }:
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+}:
- 
- buildGoModule rec {
-   pname = "sops";
-@@ -19,6 +25,13 @@ buildGoModule rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd sops --bash ${./bash_autocomplete}
-+    installShellCompletion --cmd sops --zsh ${./zsh_autocomplete}
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://getsops.io/";
-     description = "Simple and flexible tool for managing secrets";
-diff --git a/pkgs/tools/security/sops/zsh_autocomplete b/pkgs/tools/security/sops/zsh_autocomplete
-new file mode 100644
-index 000000000000..1569af633dc8
---- /dev/null
-+++ b/pkgs/tools/security/sops/zsh_autocomplete
-@@ -0,0 +1,25 @@
-+#compdef sops
-+
-+## based on https://github.com/urfave/cli/blob/v2.3.0/autocomplete/zsh_autocomplete
-+
-+_cli_zsh_autocomplete() {
-+
-+  local -a opts
-+  local cur
-+  cur=${words[-1]}
-+  if [[ "$cur" == "-"* ]]; then
-+    opts=("${(@f)$(_CLI_ZSH_AUTOCOMPLETE_HACK=1 ${words[@]:0:#words[@]-1} ${cur} --generate-bash-completion)}")
-+  else
-+    opts=("${(@f)$(_CLI_ZSH_AUTOCOMPLETE_HACK=1 ${words[@]:0:#words[@]-1} --generate-bash-completion)}")
-+  fi
-+
-+  if [[ "${opts[1]}" != "" ]]; then
-+    _describe 'values' opts
-+  else
-+    _files
-+  fi
-+
-+  return
-+}
-+
-+compdef _cli_zsh_autocomplete sops
+updates wrangler to be standalone package.
+
+previously it was available but only as part of the nodePackages set.
+
+initially i had just updated hashes because wrangler build broke.
+
+wrangler build had other issues even after hash update,
+
+and it was also suggested that it's preferred to use the new way to handle npm builds.
+
+wrangler is published to npm without a package-lock,
+
+it uses a pnpm build with workspaces as part of the cloudflare/workers-sdk monorepo.
+
+some dependencies of wrangler are part of the monorepo and are unavailable on npm.
+
+the pnpm helper functions such as `pnpm.fetchDeps` do not support monorepos directly.
+
+this deployment works around that by copying a large part of the pnpm cache (hard links in node_modules into the cache) directly into the workflow. 
+
+because pnpm dependency resolution can sometimes pull dev dependencies and other utilities,
+
+a few dev dependencies that are also binaries are removed in the build script.
+
+- `typescript`
+- `eslint`
+- `prettier`
+
+there may be other dependencies which could conflict other nixos builds.
+
+fixes #322571
+
+may relate to #319134
+
+## Things done
+
+i confirmed this builds on my nixos framework 13 intel 11 gen,
+
+as opposed to before when build threw.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322573
+base-commit: 0b44cacaf3c428949ef9e949088e046cb0118540

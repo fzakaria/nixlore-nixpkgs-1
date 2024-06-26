@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.28 -> 0.4.32
-Date: Wed, 26 Jun 2024 06:59:15 +0000
-Message-ID: <318995.rc1654242602@nixpkgs.nixlore.dev>
-In-Reply-To: <318995@nixpkgs.nixlore.dev>
-References: <318995@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 07:01:26 +0000
+Message-ID: <318995.rc1654246731@nixpkgs.nixlore.dev>
+In-Reply-To: <318995.rc1654242602@nixpkgs.nixlore.dev>
+References: <318995@nixpkgs.nixlore.dev> <318995.rc1654242602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318995#discussion_r1654242602
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318995#discussion_r1654246731
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              x86_64-linux = "";
 > +              aarch64-linux = "";
 
-Is this normal?
+Yes, this is a WIP. I am stuck on https://github.com/NixOS/nixpkgs/pull/318995#issuecomment-2176902636.
+
+I will mark this PR as draft.

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Dich0tomy" <Dich0tomy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tomcat: add 'port' option
-Date: Tue, 25 Jun 2024 22:53:58 +0000
-Message-ID: <311381.merged.1719356038@nixpkgs.nixlore.dev>
-In-Reply-To: <311381@nixpkgs.nixlore.dev>
-References: <311381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppman: init at 0.5.7
+Date: Wed, 26 Jun 2024 00:50:34 +0000
+Message-ID: <311178.c2190308223@nixpkgs.nixlore.dev>
+In-Reply-To: <311178@nixpkgs.nixlore.dev>
+References: <311178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311178#issuecomment-2190308223
+X-GitHub-Login: Dich0tomy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08605eec2a46e9d956e50f28d513f7d02ff03fe8.
+I fear this won't suffice. When using the code from this page we run into a problem when doing `cppman -m true`. It tries to install the manpages globally by changing the `.manpath` file, but this file is typically managed externally through home manager. Can there be anything done about that?

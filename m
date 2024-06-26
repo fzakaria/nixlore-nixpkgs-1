@@ -1,19 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuild: fix build
-Date: Wed, 26 Jun 2024 22:29:09 +0000
-Message-ID: <322288.r2143073941@nixpkgs.nixlore.dev>
-In-Reply-To: <322288@nixpkgs.nixlore.dev>
-References: <322288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isomd5sum: 1.2.4 -> 1.2.5
+Date: Wed, 26 Jun 2024 22:38:13 +0000
+Message-ID: <322535.r2143081719@nixpkgs.nixlore.dev>
+In-Reply-To: <322535@nixpkgs.nixlore.dev>
+References: <322535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322288#pullrequestreview-2143073941
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322535#pullrequestreview-2143081719
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I find it weird that it broke without being updated. But this fixes it, so LGTM.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

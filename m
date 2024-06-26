@@ -1,30 +1,20 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sof-firmware: fix meta.sourceProvenance
-Date: Wed, 26 Jun 2024 05:39:41 +0000
-Message-ID: <322578.patch.2c45daccb22e@nixpkgs.nixlore.dev>
-In-Reply-To: <322578@nixpkgs.nixlore.dev>
-References: <322578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] renovate: init at 37.393.0
+Date: Wed, 26 Jun 2024 05:42:54 +0000
+Message-ID: <322579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322578/commits/2c45daccb22e9eecf95e22abca43081bb5b71687
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322579
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/sof-firmware/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #317764.
 
-diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-index e4aa0b353aca..2d844dc9d631 100644
---- a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-@@ -32,6 +32,6 @@ stdenvNoCC.mkDerivation rec {
-     license = with licenses; [ bsd3 isc ];
-     maintainers = with maintainers; [ lblasc evenbrenden hmenke ];
-     platforms = with platforms; linux;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    sourceProvenance = with sourceTypes; [ binaryFirmware ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322579
+base-commit: 3507ab88c4ca11c1aca965e9fcc6fd5802c2b89b

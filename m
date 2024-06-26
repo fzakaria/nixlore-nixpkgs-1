@@ -1,76 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.miauth: refactor
-Date: Wed, 26 Jun 2024 17:32:31 +0000
-Message-ID: <322704.patch.ed227911b685@nixpkgs.nixlore.dev>
-In-Reply-To: <322704@nixpkgs.nixlore.dev>
-References: <322704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyprland: set systemd environment PATH only for versions < 0.41.2
+Date: Wed, 26 Jun 2024 17:32:56 +0000
+Message-ID: <322591.rc1655276534@nixpkgs.nixlore.dev>
+In-Reply-To: <322591.rc1654352557@nixpkgs.nixlore.dev>
+References: <322591@nixpkgs.nixlore.dev> <322591.rc1654352557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322704/commits/ed227911b685209b7879864df95c1563dc8e8912
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322591#discussion_r1655276534
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- remove superfluous comments
----
- .../python-modules/miauth/default.nix         | 23 +++++++------------
- 1 file changed, 8 insertions(+), 15 deletions(-)
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -38,12 +38,12 @@ in
+>      xwayland.enable = lib.mkEnableOption "XWayland" // { default = true; };
+>  
+>      systemd.setPath.enable = lib.mkEnableOption null // {
+> -      default = true;
+> +      default = lib.versionOlder cfg.package.version "0.41.2";
 
-diff --git a/pkgs/development/python-modules/miauth/default.nix b/pkgs/development/python-modules/miauth/default.nix
-index 7ebf4124dcc4..707057783921 100644
---- a/pkgs/development/python-modules/miauth/default.nix
-+++ b/pkgs/development/python-modules/miauth/default.nix
-@@ -1,19 +1,13 @@
- {
-   lib,
-+  bluepy,
-   buildPythonPackage,
-+  cryptography,
-   fetchPypi,
-+  pytestCheckHook,
-   pythonOlder,
-   pythonRelaxDepsHook,
--
--  # build-system
-   setuptools,
--
--  # dependencies
--  bluepy,
--  cryptography,
--
--  # tests
--  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -28,14 +22,13 @@ buildPythonPackage rec {
-     hash = "sha256-2/4nFInpdY8fb/b+sXhgT6ZPtEgBV+KHMyLnxIp6y/U=";
-   };
- 
--  nativeBuildInputs = [
--    setuptools
--    pythonRelaxDepsHook
--  ];
-+  build-system = [ setuptools ];
-+
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   pythonRelaxDeps = [ "cryptography" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     bluepy
-     cryptography
-   ];
-@@ -46,9 +39,9 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Authenticate and interact with Xiaomi devices over BLE";
--    mainProgram = "miauth";
-     homepage = "https://github.com/dnandha/miauth";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "miauth";
-   };
- }
+Done, thanks!

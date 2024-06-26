@@ -1,23 +1,23 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.9.4-unstable-2024-05-28 -> 4.9.5
-Date: Wed, 26 Jun 2024 18:35:34 +0000
-Message-ID: <322688.r2142679739@nixpkgs.nixlore.dev>
-In-Reply-To: <322688@nixpkgs.nixlore.dev>
-References: <322688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.haystack-ai: init at 2.2.3, remove farm-haystack
+Date: Wed, 26 Jun 2024 18:36:51 +0000
+Message-ID: <322625.rc1655357650@nixpkgs.nixlore.dev>
+In-Reply-To: <322625.r2142682438@nixpkgs.nixlore.dev>
+References: <322625@nixpkgs.nixlore.dev> <322625.r2142682438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322688#pullrequestreview-2142679739
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322625#discussion_r1655357650
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source needs to be updated:
-```nix
-    rev = "refs/tags/${finalAttrs.version}";
-    hash = "sha256-UlpNujF2E8H1zcWTen8D29od60pY8FaGueviT0iwupQ=";
-```
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -374,10 +374,10 @@ let
+>        sha256 =
+>          (
+>            if cudaSupport then
+> -            { x86_64-linux = "sha256-vUoAPkYKEnHkV4fw6BI0mCeuP2e8BMCJnVuZMm9LwSA="; }
+> +            { x86_64-linux = "sha256-vAF5JwpINIp4pn1tFFl5059m/8/hn2cmEia04h9hHAw="; }
 
-New dependencies were added, see https://github.com/quickemu-project/quickemu/blob/4.9.5/package.nix#L32-L54.
-
-`fetchpatch2` is no longer in use and can be removed.
+Hash update without a version change?

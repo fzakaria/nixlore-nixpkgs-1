@@ -1,32 +1,17 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pinocchio: deactivate one failing test on aarch64
-Date: Wed, 26 Jun 2024 07:01:18 +0000
-Message-ID: <322589.patch.54f0f3829c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <322589@nixpkgs.nixlore.dev>
-References: <322589@nixpkgs.nixlore.dev>
+Subject: Re: Error while creating a DigitalOcean image file
+Date: Wed, 26 Jun 2024 07:01:36 +0000
+Message-ID: <322588.c2190962478@nixpkgs.nixlore.dev>
+In-Reply-To: <322588@nixpkgs.nixlore.dev>
+References: <322588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322589/commits/54f0f3829c4efaaa4fbd518ee0e412ff78d63b40
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322588#issuecomment-2190962478
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pinocchio/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-index 325d8f48388e..470668bb1eb2 100644
---- a/pkgs/development/libraries/pinocchio/default.nix
-+++ b/pkgs/development/libraries/pinocchio/default.nix
-@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace unittest/CMakeLists.txt \
-       --replace-fail "add_pinocchio_unit_test(contact-cholesky)" ""
-   '' + lib.optionalString (stdenv.isLinux && stdenv.isAarch64) ''
-+    # test failure, ref https://github.com/stack-of-tasks/pinocchio/issues/2304
-+    substituteInPlace unittest/CMakeLists.txt \
-+      --replace-fail "add_pinocchio_unit_test(contact-models)" ""
-     # test failure, ref https://github.com/stack-of-tasks/pinocchio/issues/2277
-     substituteInPlace unittest/algorithm/utils/CMakeLists.txt \
-       --replace-fail "add_pinocchio_unit_test(force)" ""
+https://discourse.nixos.org/t/colmena-deployment-extremely-slow/47546/15

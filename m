@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Tue, 25 Jun 2024 22:43:04 +0000
-Message-ID: <315102.c2190121712@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 07:29:23 +0000
+Message-ID: <315102.c2191010832@nixpkgs.nixlore.dev>
 In-Reply-To: <315102@nixpkgs.nixlore.dev>
 References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2190121712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2191010832
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315102` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 315102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   36 packages built:
 

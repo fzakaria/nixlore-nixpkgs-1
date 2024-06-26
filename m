@@ -1,8 +1,8 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.05] mullvad: 2024.1 -> 2024.3
-Date: Wed, 26 Jun 2024 15:25:33 +0000
-Message-ID: <322664.closed.1719415533@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 15:25:35 +0000
+Message-ID: <322664.reopened.1719415535@nixpkgs.nixlore.dev>
 In-Reply-To: <322664@nixpkgs.nixlore.dev>
 References: <322664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

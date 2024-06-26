@@ -1,37 +1,31 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] lib/licenses.nix: remove outdated comment
-Date: Wed, 26 Jun 2024 00:28:11 +0000
-Message-ID: <322521.patch.a9c004214317@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] lib.licenses.purdueBsd: fix typo in fullName and comment
+Date: Wed, 26 Jun 2024 00:28:12 +0000
+Message-ID: <322521.patch.9cc4b11af89d@nixpkgs.nixlore.dev>
 In-Reply-To: <322521@nixpkgs.nixlore.dev>
 References: <322521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322521/commits/a9c004214317f3c54aca92d626e9191e115c27a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322521/commits/9cc4b11af89d6cf098f2c7f21afb651046f65e38
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ lib/licenses.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/licenses.nix b/lib/licenses.nix
-index a6f261b7a089..73d51f57534d 100644
+index 73d51f57534d..61d4ca9d9ee8 100644
 --- a/lib/licenses.nix
 +++ b/lib/licenses.nix
-@@ -843,13 +843,11 @@ in mkLicense lset) ({
-     url = "https://opensource.org/licenses/MirOS";
+@@ -1049,7 +1049,7 @@ in mkLicense lset) ({
    };
  
--  # spdx.org does not (yet) differentiate between the X11 and Expat versions
--  # for details see https://en.wikipedia.org/wiki/MIT_License#Various_versions
-   mit = {
-     spdxId = "MIT";
-     fullName = "MIT License";
+   purdueBsd = {
+-    fullName = " Purdue BSD-Style License"; # also know as lsof license
++    fullName = "Purdue BSD-Style License"; # also known as lsof license
+     url = "https://enterprise.dejacode.com/licenses/public/purdue-bsd";
    };
--  # https://spdx.org/licenses/MIT-feh.html
-+
-   mit-feh = {
-     spdxId = "MIT-feh";
-     fullName = "feh License";
+ 

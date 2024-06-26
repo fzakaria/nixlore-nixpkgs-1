@@ -1,49 +1,51 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: unpin protobuf
-Date: Wed, 26 Jun 2024 22:07:07 +0000
-Message-ID: <322756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: unpin protobuf
+Date: Wed, 26 Jun 2024 22:07:08 +0000
+Message-ID: <322756.patch.5fe63d621daa@nixpkgs.nixlore.dev>
+In-Reply-To: <322756@nixpkgs.nixlore.dev>
+References: <322756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322756/commits/5fe63d621daaa7b064925913567c3bfc79afcd8d
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes pkgsMusl.mumble after musl 1.2.5 upgrade (#229439)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixes pkgsMusl.mumble after musl 1.2.5 upgrade
 ---
+ pkgs/applications/networking/mumble/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                 | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322756
-base-commit: 081ee19b0c87eac6f9e906ff6cd16d146f2213f4
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index b72e218ddcfb..91ec4ee9c26e 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -27,6 +27,7 @@ let
+ 
+     cmakeFlags = [
+       "-D g15=OFF"
++      "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
+     ] ++ (overrides.configureFlags or [ ]);
+ 
+     preConfigure = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1238e7cf37f4..09e9c9beabc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32825,14 +32825,12 @@ with pkgs;
+       avahi = avahi-compat;
+       pulseSupport = config.pulseaudio or false;
+       iceSupport = config.murmur.iceSupport or true;
+-      protobuf = protobuf_21;
+     }).murmur;
+ 
+   mumble = (callPackages ../applications/networking/mumble {
+       avahi = avahi-compat;
+       jackSupport = config.mumble.jackSupport or false;
+       speechdSupport = config.mumble.speechdSupport or false;
+-      protobuf = protobuf_21;
+     }).mumble;
+ 
+   mumble_overlay = callPackage ../applications/networking/mumble/overlay.nix {

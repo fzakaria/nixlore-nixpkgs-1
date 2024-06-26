@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fzf-make: 0.34.0 -> 0.35.0
-Date: Wed, 26 Jun 2024 22:41:13 +0000
-Message-ID: <322510.r2143084384@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 22:41:16 +0000
+Message-ID: <322510.merged.1719441676@nixpkgs.nixlore.dev>
 In-Reply-To: <322510@nixpkgs.nixlore.dev>
 References: <322510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322510#pullrequestreview-2143084384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322510
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3e95ce1bd7f16db8aff5beeca134d36349f6dad9.

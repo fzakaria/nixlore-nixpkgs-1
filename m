@@ -1,49 +1,44 @@
-From: "Jdogzz" <Jdogzz@users.noreply.github.com>
+From: "Jdogzz" <jerzor@pacbell.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: remove outdated Steam documentation related to Java
-Date: Wed, 26 Jun 2024 02:28:41 +0000
-Message-ID: <322549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: remove outdated Steam documentation related to Java
+Date: Wed, 26 Jun 2024 02:28:42 +0000
+Message-ID: <322549.patch.bca30eb509d4@nixpkgs.nixlore.dev>
+In-Reply-To: <322549@nixpkgs.nixlore.dev>
+References: <322549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322549/commits/bca30eb509d4b7d12bb0b752a2534f49991df9bf
 X-GitHub-Login: Jdogzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove outdated Steam documentation related to Java. Fixes #297694.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #297694.
 ---
+ doc/packages/steam.section.md | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322549
-base-commit: c7221bae0fbcef01eaa896fe661f0cbf7cf9ce0c
+diff --git a/doc/packages/steam.section.md b/doc/packages/steam.section.md
+index c9a09962f62d..4c87eeb81836 100644
+--- a/doc/packages/steam.section.md
++++ b/doc/packages/steam.section.md
+@@ -40,20 +40,6 @@ Use `programs.steam.enable = true;` if you want to add steam to `systemPackages`
+ 
+     have a look at [this pull request](https://github.com/NixOS/nixpkgs/pull/20269).
+ 
+-- **Java**
+-
+-  1. There is no java in steam chrootenv by default. If you get a message like:
+-
+-    ```
+-    /home/foo/.local/share/Steam/SteamApps/common/towns/towns.sh: line 1: java: command not found
+-    ```
+-
+-    you need to add:
+-
+-    ```nix
+-    steam.override { withJava = true; }
+-    ```
+-
+ ## steam-run {#sec-steam-run}
+ 
+ The FHS-compatible chroot used for Steam can also be used to run other Linux games that expect a FHS environment. To use it, install the `steam-run` package and run the game with:

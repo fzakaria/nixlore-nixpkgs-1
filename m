@@ -1,68 +1,47 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddnet: 18.2 -> 18.3
-Date: Wed, 26 Jun 2024 08:54:23 +0000
-Message-ID: <322602.patch.82e0c944494d@nixpkgs.nixlore.dev>
-In-Reply-To: <322602@nixpkgs.nixlore.dev>
-References: <322602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pegtl: init at 3.2.7
+Date: Wed, 26 Jun 2024 09:10:00 +0000
+Message-ID: <322603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322602/commits/82e0c944494d133a8a5cbee384028270f37e0271
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322603
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ddnet.org/downloads/#18.3
----
- pkgs/games/ddnet/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index 87ce27e96bff..955baea28be8 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cargo
- , cmake
- , ninja
-@@ -35,19 +36,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddnet";
--  version = "18.2";
-+  version = "18.3";
- 
-   src = fetchFromGitHub {
-     owner = "ddnet";
-     repo = pname;
-     rev = version;
--    hash = "sha256-KerV174GPF2htfaQo5gRFLgpnGf9UoS0zQ/yd/SDFkQ=";
-+    hash = "sha256-QefbA6ncxMDHmd7tBH1bU+8FoVVJVdEtOuVXEvteSOE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
-     inherit src;
--    hash = "sha256-cAz98SspJ5QFjw7rXtdmfShllAx89pg+PUs20bkmBCg=";
-+    hash = "sha256-XwSdDvE0p/A+6ZbV82K78jgIxGs71fu7ZDGTl0I0cCI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -91,6 +92,13 @@ stdenv.mkDerivation rec {
-     Security
-   ]);
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/ddnet/ddnet/pull/8517/commits/c840bf45016a30e629f7684df5fab5d07b2c70d5.patch";
-+      hash = "sha256-UG7pi0Xh/nAHFEF1RIyNZLewF+NFilTLARbV5oUlftc=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/engine/shared/storage.cpp \
-       --replace /usr/ $out/
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322603
+base-commit: ca48a251565682e14eee57e94e4e71829d67504e

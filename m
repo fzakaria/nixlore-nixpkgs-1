@@ -1,47 +1,41 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hyprland: set systemd environment PATH only for versions < 0.41.2
-Date: Wed, 26 Jun 2024 07:17:54 +0000
-Message-ID: <322591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hyprland: set systemd environment PATH for versions < 0.41.2
+Date: Wed, 26 Jun 2024 07:17:55 +0000
+Message-ID: <322591.patch.ff0738b736f7@nixpkgs.nixlore.dev>
+In-Reply-To: <322591@nixpkgs.nixlore.dev>
+References: <322591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322591/commits/ff0738b736f7b890990bf083e12b7d40d4b9bd59
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Importing PATH into the systemd environment is done by default in Hyprland v0.41.2+ (https://github.com/hyprwm/Hyprland/pull/6640).
-
+Importing PATH into the systemd environment is done by default in
+Hyprland v0.41.2+ (https://github.com/hyprwm/Hyprland/pull/6640)
 We soft deprecate this option here for versions >= 0.41.2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/wayland/hyprland.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322591
-base-commit: 273f6bdff895f62549114a183686c4de666b69e3
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index 575adc79cf10..6e69c1730e57 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -38,12 +38,13 @@ in
+     xwayland.enable = lib.mkEnableOption "XWayland" // { default = true; };
+ 
+     systemd.setPath.enable = lib.mkEnableOption null // {
+-      default = true;
++      default = lib.versionOlder cfg.package.version "0.41.2";
++      defaultText = lib.literalExpression ''lib.versionOlder cfg.package.version "0.41.2"'';
+       example = false;
+       description = ''
+         Set environment path of systemd to include the current system's bin directory.
+         This is needed in Hyprland setups, where opening links in applications do not work.
+-        Enabled by default.
++        Enabled by default for Hyprland versions older than 0.41.2.
+       '';
+     };
+   };

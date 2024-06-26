@@ -1,35 +1,55 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set systemd environment PATH only for versions < 0.41.2
-Date: Wed, 26 Jun 2024 08:31:24 +0000
-Message-ID: <322591.rc1654372614@nixpkgs.nixlore.dev>
-In-Reply-To: <322591.rc1654352557@nixpkgs.nixlore.dev>
-References: <322591@nixpkgs.nixlore.dev> <322591.rc1654352557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openjdk: remove gnome_vfs & GConf
+Date: Wed, 26 Jun 2024 08:32:28 +0000
+Message-ID: <322599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322591#discussion_r1654372614
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322599
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-> @@ -38,12 +38,12 @@ in
->      xwayland.enable = lib.mkEnableOption "XWayland" // { default = true; };
->  
->      systemd.setPath.enable = lib.mkEnableOption null // {
-> -      default = true;
-> +      default = lib.versionOlder cfg.package.version "0.41.2";
+## Description of changes
 
-Oops sorry, my suggestion is not correct.
+Those libraries have been deprecated for 10+ years and require daemons that no-one has running these days.
 
-```suggestion
-      default = lib.versionOlder cfg.package.version "0.41.2";
-      defaultText = literalExpression ''lib.versionOlder cfg.package.version "0.41.2"'';
-```
+Keep the `enableGnome2` argument for BC.
 
-default and defaultText should be both here.
-defaultText is only textual representation (textual nix expression in this case) for the manual.
+Part of https://github.com/NixOS/nixpkgs/issues/39976
 
-See https://nixos.org/manual/nixos/stable/#sec-option-declarations
+Replaces: https://github.com/NixOS/nixpkgs/pull/73407
 
-> A textual representation of the default value to be rendered verbatim in the manual. Useful if the default value is a complex expression or depends on other values or packages. Use lib.literalExpression for a Nix expression, lib.literalMD for a plain English description in [Nixpkgs-flavored Markdown](https://nixos.org/nixpkgs/manual/#sec-contributing-markup) format.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322599
+base-commit: f3c7db380a3d5421ae0469ec93973facb48ff3f7

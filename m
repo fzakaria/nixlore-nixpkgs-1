@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: 1.15.1 -> 1.16.1
-Date: Wed, 26 Jun 2024 11:50:50 +0000
-Message-ID: <321816.c2191498176@nixpkgs.nixlore.dev>
-In-Reply-To: <321816@nixpkgs.nixlore.dev>
-References: <321816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stevenblack-blocklist: rev bump and improvements of module + package
+Date: Wed, 26 Jun 2024 12:33:21 +0000
+Message-ID: <321649.rc1654733694@nixpkgs.nixlore.dev>
+In-Reply-To: <321649.rc1654326896@nixpkgs.nixlore.dev>
+References: <321649@nixpkgs.nixlore.dev> <321649.rc1654326896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321816#issuecomment-2191498176
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#discussion_r1654733694
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out
+> +    cp -r hosts alternates $out
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4150
+Nice and simple change, I like it! Would this be preferrable in the squashed commit, or as a separate commit. I was thinking within the squashed, but felt clarity would be a good idea

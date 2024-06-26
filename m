@@ -1,17 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pythonPackages.cffi on x86_64-darwin
-Date: Wed, 26 Jun 2024 08:18:45 +0000
-Message-ID: <322191.c2191099608@nixpkgs.nixlore.dev>
-In-Reply-To: <322191@nixpkgs.nixlore.dev>
-References: <322191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.25.9 -> 2.25.10
+Date: Wed, 26 Jun 2024 08:19:11 +0000
+Message-ID: <322511.merged.1719389951@nixpkgs.nixlore.dev>
+In-Reply-To: <322511@nixpkgs.nixlore.dev>
+References: <322511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322191#issuecomment-2191099608
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322511
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I just noticed: These are the two tests fixed by https://github.com/NixOS/nixpkgs/commit/0b499eb86239cae23e52ba7c8ad2c3d30e6ed5b8
-
-So I guess somehow this patch isn't applied here even though it should be. I will investigate.
+Merged into master as 4323daefa99fb1c7a62b38a9a07f0713d74b0e44.

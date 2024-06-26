@@ -1,49 +1,54 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-containerregistry: add completions for crane and gcrane
-Date: Wed, 26 Jun 2024 21:47:49 +0000
-Message-ID: <322751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-containerregistry: add completions for crane and gcrane
+Date: Wed, 26 Jun 2024 21:47:50 +0000
+Message-ID: <322751.patch.fe80d4047aff@nixpkgs.nixlore.dev>
+In-Reply-To: <322751@nixpkgs.nixlore.dev>
+References: <322751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322751/commits/fe80d4047aff0e30ad1238a61bbdaa4701f03661
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes #310606
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/go-containerregistry/default.nix          | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322751
-base-commit: 58dcfb86062d31015f504b2fc4b686193e5a4836
+diff --git a/pkgs/development/tools/go-containerregistry/default.nix b/pkgs/development/tools/go-containerregistry/default.nix
+index 9b50f9c67e74..e3660c66048e 100644
+--- a/pkgs/development/tools/go-containerregistry/default.nix
++++ b/pkgs/development/tools/go-containerregistry/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ let bins = [ "crane" "gcrane" ]; in
+ 
+@@ -14,6 +14,8 @@ buildGoModule rec {
+   };
+   vendorHash = null;
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   subPackages = [ "cmd/crane" "cmd/gcrane" ];
+ 
+   outputs = [ "out" ] ++ bins;
+@@ -29,7 +31,14 @@ buildGoModule rec {
+         mv $out/bin/${bin} ''$${bin}/bin/ &&
+         ln -s ''$${bin}/bin/${bin} $out/bin/
+       '') bins
+-    );
++    ) + ''
++      for cmd in crane gcrane; do
++        installShellCompletion --cmd "$cmd" \
++          --bash <($GOPATH/bin/$cmd completion bash) \
++          --fish <($GOPATH/bin/$cmd completion fish) \
++          --zsh <($GOPATH/bin/$cmd completion zsh)
++      done
++    '';
+ 
+   # NOTE: no tests
+   doCheck = false;

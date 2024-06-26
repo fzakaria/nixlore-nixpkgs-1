@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.plugwise: 0.37.4.1 -> 0.38.3
-Date: Wed, 26 Jun 2024 18:38:34 +0000
-Message-ID: <322159.merged.1719427114@nixpkgs.nixlore.dev>
-In-Reply-To: <322159@nixpkgs.nixlore.dev>
-References: <322159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] common-updater-scripts: add allowedVersions parameter
+Date: Wed, 26 Jun 2024 18:42:08 +0000
+Message-ID: <322284.c2192405466@nixpkgs.nixlore.dev>
+In-Reply-To: <322284@nixpkgs.nixlore.dev>
+References: <322284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322159
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322284#issuecomment-2192405466
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 630a3b9ef07c8a1f7a3381fa0241999223ec4f33.
+It's even worse than what I've thought about!

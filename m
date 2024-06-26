@@ -1,25 +1,34 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.94.1 -> 0.95.0
-Date: Wed, 26 Jun 2024 10:29:22 +0000
-Message-ID: <322608.rc1654553107@nixpkgs.nixlore.dev>
-In-Reply-To: <322608.patch.9050404e910e@nixpkgs.nixlore.dev>
-References: <322608@nixpkgs.nixlore.dev> <322608.patch.9050404e910e@nixpkgs.nixlore.dev>
+Subject: Package request: rubyPackages.jekyll-compose
+Date: Wed, 26 Jun 2024 10:32:20 +0000
+Message-ID: <322617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322608#discussion_r1654553107
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322617
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-> @@ -13,9 +13,7 @@
->  , Security
->  , nghttp2
->  , libgit2
-> -# string interpolation dependends on a date that is erroring out
-> -# this will be fixed in releases after 0.90.1
-> -, doCheck ? false
-> +, doCheck ? true
+**Project description**
 
-Seems to me that we should remove this argument entirely now.
+From the [project](https://github.com/jekyll/jekyll-compose): "Streamline your writing in Jekyll with some commands."
+
+This is one of the optional subcommands shown when running `jekyll --help` (even when the jekyll-compose gem is not installed), so it should probably be included in `pkgs.jekyll` by default
+
+**Metadata**
+
+* homepage URL: https://rubygems.org/gems/jekyll-compose
+* source URL: https://github.com/jekyll/jekyll-compose
+* license: mit
+* platforms: any
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322617

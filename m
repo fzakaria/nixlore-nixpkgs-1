@@ -1,15 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `python3Packages.flax`
-Date: Wed, 26 Jun 2024 06:49:09 +0000
-Message-ID: <322586.c2190943150@nixpkgs.nixlore.dev>
-In-Reply-To: <322586@nixpkgs.nixlore.dev>
-References: <322586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cleanlab: 2.6.5 -> 2.6.6
+Date: Wed, 26 Jun 2024 06:51:40 +0000
+Message-ID: <322583.c2190946978@nixpkgs.nixlore.dev>
+In-Reply-To: <322583@nixpkgs.nixlore.dev>
+References: <322583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322586#issuecomment-2190943150
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322583#issuecomment-2190946978
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI if you want to use python 3.11 you'd have to explicitly use `python311Packages`.
+Result of `nixpkgs-review pr 322583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist

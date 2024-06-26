@@ -1,15 +1,20 @@
-From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: go-1.22.4 with [Musl]
-Date: Wed, 26 Jun 2024 22:47:18 +0000
-Message-ID: <322760.c2192743140@nixpkgs.nixlore.dev>
-In-Reply-To: <322760@nixpkgs.nixlore.dev>
-References: <322760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-run: remove from nodePackages
+Date: Wed, 26 Jun 2024 22:50:22 +0000
+Message-ID: <322574.c2192746638@nixpkgs.nixlore.dev>
+In-Reply-To: <322574@nixpkgs.nixlore.dev>
+References: <322574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322760#issuecomment-2192743140
-X-GitHub-Login: Thiago-Assis-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322574#issuecomment-2192746638
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ha! Did it!
+> 1. Why?
+> 2. Fix the merge conflicts.
+
+1: To reduce the number of packages in the node-packages set. It's hard to maintain and has many longstanding issues. There's a tracking issue for removing packages from the set at #229475.
+
+2: will do as soon as I can.

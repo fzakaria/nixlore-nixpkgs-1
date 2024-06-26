@@ -1,20 +1,50 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "poweredbypie" <poweredbypie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildNpmPackage should allow option for disabling workspace wrapper creation
-Date: Wed, 26 Jun 2024 02:00:50 +0000
-Message-ID: <322545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix Windows DLL dependency linking
+Date: Wed, 26 Jun 2024 02:07:04 +0000
+Message-ID: <322546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322545
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322546
+X-GitHub-Login: poweredbypie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While moving neovim node-client out of `nodePackages` I ran into an issue where passing `npmWorkspace` to `buildNpmPackage` creates a wrapper around `cli.js` as the output binary, which that isn't wanted/needed. Details can be found in the comments here https://github.com/NixOS/nixpkgs/pull/317333/
+The current DLL linker only links direct dependencies of the derivation. Indirect dependencies are sometimes missed.
 
-From discussing with @lilyinstarlight on matrix, the suggested solution was to either add a new option to not create a wrapper or perhaps use a different type of wrapper.
+## Description of changes
+Pass the -L flag to `find` so that it follows symlinks (which in our case are indirectly linked DLL dependencies)
 
-In the meantime, `buildNpmPackage` users will need to use a `postInstall` hook to clobber the wrapper as needed.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/322545
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322546
+base-commit: c7221bae0fbcef01eaa896fe661f0cbf7cf9ce0c

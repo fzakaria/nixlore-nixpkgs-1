@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: backport patch for musl 1.2.5
-Date: Wed, 26 Jun 2024 20:07:09 +0000
-Message-ID: <322720.r2142840212@nixpkgs.nixlore.dev>
-In-Reply-To: <322720@nixpkgs.nixlore.dev>
-References: <322720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprocs: 0.6.4 -> 0.7.0
+Date: Wed, 26 Jun 2024 20:09:14 +0000
+Message-ID: <322686.c2192539616@nixpkgs.nixlore.dev>
+In-Reply-To: <322686@nixpkgs.nixlore.dev>
+References: <322686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322720#pullrequestreview-2142840212
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322686#issuecomment-2192539616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 322686` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- mprocs

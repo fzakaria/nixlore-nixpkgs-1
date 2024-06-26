@@ -1,16 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cffi: include patch to fix clang error
-Date: Wed, 26 Jun 2024 19:47:22 +0000
-Message-ID: <322614.c2192507177@nixpkgs.nixlore.dev>
-In-Reply-To: <322614@nixpkgs.nixlore.dev>
-References: <322614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lgogdownloader: 3.12 -> 3.14; cleanup
+Date: Wed, 26 Jun 2024 19:47:38 +0000
+Message-ID: <322684.merged.1719431258@nixpkgs.nixlore.dev>
+In-Reply-To: <322684@nixpkgs.nixlore.dev>
+References: <322684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322614#issuecomment-2192507177
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322684
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't build p11-kit so I can't test further.
-See https://github.com/NixOS/nixpkgs/issues/247024
+Merged into master as cb0b65ff84f3facddb79293077addeceb771fb16.

@@ -1,44 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-web: 10.9.6 -> 10.9.7
-Date: Wed, 26 Jun 2024 10:32:53 +0000
-Message-ID: <322618.patch.7ddbb4a9c16d@nixpkgs.nixlore.dev>
-In-Reply-To: <322618@nixpkgs.nixlore.dev>
-References: <322618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramma: remove from nodePackages
+Date: Wed, 26 Jun 2024 10:33:09 +0000
+Message-ID: <322584.merged.1719397989@nixpkgs.nixlore.dev>
+In-Reply-To: <322584@nixpkgs.nixlore.dev>
+References: <322584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322618/commits/7ddbb4a9c16d8bfdc630b447499a0fe9fa336156
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322584
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
-index 8eae2d9addb8..c80bf01ab799 100644
---- a/pkgs/by-name/je/jellyfin-web/package.nix
-+++ b/pkgs/by-name/je/jellyfin-web/package.nix
-@@ -27,7 +27,7 @@ let
- in
- buildNpmPackage' rec {
-   pname = "jellyfin-web";
--  version = "10.9.6";
-+  version = "10.9.7";
- 
-   src =
-     assert version == jellyfin.version;
-@@ -35,10 +35,10 @@ buildNpmPackage' rec {
-       owner = "jellyfin";
-       repo = "jellyfin-web";
-       rev = "v${version}";
--      hash = "sha256-cKMKcT2roah35Pv36KJqYIhwoYXaT1yYfvOsxbt+EfE=";
-+      hash = "sha256-vjp96NTcSY1Uj1PeEOPIdZuMFNcO3ZyjRvYYT0AQCrk=";
-     };
- 
--  npmDepsHash = "sha256-9uAFWlbzDzd8f8G/v/eLWJ3Is4aO5mqEd4o/YZXDkTQ=";
-+  npmDepsHash = "sha256-CKUssg4YWZd2Gzz7FtO5zA4ngQeLXkFu0VskXrFNwjM=";
- 
-   npmBuildScript = [ "build:production" ];
- 
+Merged into master as 4fe022bf30a544529f633cb969efbbcc7fb320b3.

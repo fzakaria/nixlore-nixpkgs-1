@@ -1,33 +1,53 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Direnv support
-Date: Wed, 26 Jun 2024 14:21:38 +0000
-Message-ID: <322650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .envrc: init for new shell.nix
+Date: Wed, 26 Jun 2024 14:21:39 +0000
+Message-ID: <322650.patch.f0160baa7af8@nixpkgs.nixlore.dev>
+In-Reply-To: <322650@nixpkgs.nixlore.dev>
+References: <322650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322650/commits/f0160baa7af871ec9fed4e9ec6758104e6c8e0a0
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Split off from https://github.com/NixOS/nixpkgs/pull/322512, since there's a bunch of discussion just about direnv.
-
-This creates a `.envrc`, so that if you have https://direnv.net/ installed, the `shell.nix` is loaded automatically.
-
-Ping @Frontear @mweinelt @peterhoeg 
-
-## Things done
-- [x] Tested https://direnv.net/ integration
-
+https://direnv.net/ support!
 ---
+ .envrc             | 1 +
+ .github/CODEOWNERS | 1 +
+ .gitignore         | 1 +
+ 3 files changed, 3 insertions(+)
+ create mode 100644 .envrc
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322650
-base-commit: 81a775210cbafd7acb66035740437e95b8f03f46
+diff --git a/.envrc b/.envrc
+new file mode 100644
+index 000000000000..1d953f4bd735
+--- /dev/null
++++ b/.envrc
+@@ -0,0 +1 @@
++use nix
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 03e33afa3aa4..86bba354a63b 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -19,6 +19,7 @@
+ # Develompent support
+ /.editorconfig @Mic92 @zowoq
+ /shell.nix @infinisil @NixOS/Security
++/.envrc @infinisil @NixOS/Security
+ 
+ # Libraries
+ /lib                        @infinisil
+diff --git a/.gitignore b/.gitignore
+index 2753c9073832..db5517cfde91 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -19,6 +19,7 @@ tags
+ /doc/manual.pdf
+ /source/
+ .version-suffix
++.direnv
+ 
+ .DS_Store
+ .mypy_cache

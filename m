@@ -1,52 +1,116 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: =?utf-8?q?Marco_K=C3=B6pcke?= <marco.koepcke@tudock.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cffi: include patch to fix clang error
-Date: Wed, 26 Jun 2024 10:03:42 +0000
-Message-ID: <322614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cffi: include patch to fix clang error
+Date: Wed, 26 Jun 2024 10:03:43 +0000
+Message-ID: <322614.patch.52688fea7c8a@nixpkgs.nixlore.dev>
+In-Reply-To: <322614@nixpkgs.nixlore.dev>
+References: <322614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322614/commits/52688fea7c8a7f2af2baef9abebe66feb040e726
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #322191
-
-## Description of changes
-
-Fixes null-pointer-subtraction error in Clang 13+.
-This replaces the patch to originally suppress the warning with an actual upstream fix.
-For some reasons this was needed on x86_64-darwin, as disabling the warning did not work there, see #322191
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes null-pointer-subtraction
 ---
+ .../avoid-null-pointer-subtraction-error.diff | 14 +++++++
+ .../clang-pointer-substraction-warning.diff   | 11 ------
+ .../python-modules/cffi/default.nix           | 38 ++++++++-----------
+ 3 files changed, 30 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cffi/avoid-null-pointer-subtraction-error.diff
+ delete mode 100644 pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322614
-base-commit: dc1acf8dc603e1f20254a24a89533090d38f3ab7
+diff --git a/pkgs/development/python-modules/cffi/avoid-null-pointer-subtraction-error.diff b/pkgs/development/python-modules/cffi/avoid-null-pointer-subtraction-error.diff
+new file mode 100644
+index 000000000000..e4bddc407f6e
+--- /dev/null
++++ b/pkgs/development/python-modules/cffi/avoid-null-pointer-subtraction-error.diff
+@@ -0,0 +1,14 @@
++diff --git a/src/cffi/recompiler.py b/src/cffi/recompiler.py
++index 4167bc05..ac6c163e 100644
++--- a/src/cffi/recompiler.py
+++++ b/src/cffi/recompiler.py
++@@ -953,7 +953,7 @@ def _struct_ctx(self, tp, cname, approxname, named_ptr=None):
++                 if cname is None or fbitsize >= 0:
++                     offset = '(size_t)-1'
++                 elif named_ptr is not None:
++-                    offset = '((char *)&((%s)0)->%s) - (char *)0' % (
+++                    offset = '((char *)&((%s)4096)->%s) - (char *)4096' % (
++                         named_ptr.name, fldname)
++                 else:
++                     offset = 'offsetof(%s, %s)' % (tp.get_c_name(''), fldname)
++ Login with GitHub
+diff --git a/pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff b/pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff
+deleted file mode 100644
+index 75b2677e380e..000000000000
+--- a/pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff -r c649a735cf82 testing/support.py
+---- a/testing/support.py	Thu Feb 23 05:42:01 2023 +0100
+-+++ b/testing/support.py	Sat May 20 21:46:56 2023 -0400
+-@@ -112,6 +112,7 @@
+-                               '-Wno-unreachable-code']
+-         # special things for clang
+-         extra_compile_args.append('-Qunused-arguments')
+-+        extra_compile_args.append('-Wno-null-pointer-subtraction')
+-     else:
+-         # assume a standard gcc
+-         extra_compile_args = ['-Werror', '-Wall', '-Wextra', '-Wconversion',
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index 7d03ab82c7bc..c87adddd437c 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -11,7 +11,6 @@
+   pycparser,
+   pythonAtLeast,
+ }:
+-
+ if isPyPy then
+   null
+ else
+@@ -25,27 +24,22 @@ else
+       hash = "sha256-vLPvQ+WGZbvaL7GYaY/K5ndkg+DEpjGqVkeAbCXgLMA=";
+     };
+ 
+-    patches =
+-      [
+-        #
+-        # Trusts the libffi library inside of nixpkgs on Apple devices.
+-        #
+-        # Based on some analysis I did:
+-        #
+-        #   https://groups.google.com/g/python-cffi/c/xU0Usa8dvhk
+-        #
+-        # I believe that libffi already contains the code from Apple's fork that is
+-        # deemed safe to trust in cffi.
+-        #
+-        ./darwin-use-libffi-closures.diff
+-      ]
+-      ++ lib.optionals (stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc) "13") [
+-        # -Wnull-pointer-subtraction is enabled with -Wextra. Suppress it to allow the following tests
+-        # to run and pass when cffi is built with newer versions of clang:
+-        # - testing/cffi1/test_verify1.py::test_enum_usage
+-        # - testing/cffi1/test_verify1.py::test_named_pointer_as_argument
+-        ./clang-pointer-substraction-warning.diff
+-      ];
++    patches = [
++      #
++      # Trusts the libffi library inside of nixpkgs on Apple devices.
++      #
++      # Based on some analysis I did:
++      #
++      #   https://groups.google.com/g/python-cffi/c/xU0Usa8dvhk
++      #
++      # I believe that libffi already contains the code from Apple's fork that is
++      # deemed safe to trust in cffi.
++      #
++      ./darwin-use-libffi-closures.diff
++      # https://github.com/python-cffi/cffi/commit/39bdab23615a83c1001ed822f974ae52020201ba
++      # Needed on newer Clang versions.
++      ./avoid-null-pointer-subtraction-error.diff
++    ];
+ 
+     postPatch = lib.optionalString stdenv.isDarwin ''
+       # Remove setup.py impurities

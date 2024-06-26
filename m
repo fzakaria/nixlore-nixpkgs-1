@@ -1,51 +1,75 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stratovirt: 2.3.0 -> 2.4.0
-Date: Wed, 26 Jun 2024 20:35:45 +0000
-Message-ID: <322734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stratovirt: 2.3.0 -> 2.4.0
+Date: Wed, 26 Jun 2024 20:35:46 +0000
+Message-ID: <322734.patch.2b03bd8b8e48@nixpkgs.nixlore.dev>
+In-Reply-To: <322734@nixpkgs.nixlore.dev>
+References: <322734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322734/commits/2b03bd8b8e486439dfaf102cbf0e91a308953ec0
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New release, bump by maintainer
-
-## Things done
-
-Tested using: `nix run github:astro/microvm.nix#stratovirt-example --override-input nixpkgs github:astro/nixpkgs/stratovirt`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/stratovirt/default.nix     |  7 +++---
+ .../micro_vm-allow-SYS_clock_gettime.patch    | 25 -------------------
+ 2 files changed, 3 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/stratovirt/micro_vm-allow-SYS_clock_gettime.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322734
-base-commit: c66e984bda09e7230ea7b364e677c5ba4f0d36d0
+diff --git a/pkgs/applications/virtualization/stratovirt/default.nix b/pkgs/applications/virtualization/stratovirt/default.nix
+index d927c8430a1e..d9324d455c5c 100644
+--- a/pkgs/applications/virtualization/stratovirt/default.nix
++++ b/pkgs/applications/virtualization/stratovirt/default.nix
+@@ -6,16 +6,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "stratovirt";
+-  version = "2.3.0";
++  version = "2.4.0";
+ 
+   src = fetchgit {
+     url = "https://gitee.com/openeuler/stratovirt.git";
+     rev = "v${version}";
+-    sha256 = "sha256-f5710f7Lz7ul1DYrC0CAfDR+7e1NrE9ESPdB8nlVUKw=";
++    sha256 = "sha256-1Ex6ahKBoVRikSqrgHGYaBFzWkPFDm8bGVyB7KmO8tI=";
+   };
+-  patches = [ ./micro_vm-allow-SYS_clock_gettime.patch ];
+ 
+-  cargoSha256 = "sha256-prs7zkPAKQ99gjW7gy+4+CgEgGhaTTCLPTbLk/ZHdts=";
++  cargoSha256 = "sha256-uuZCbmt3eIlKurwMOV7LezVSjOVG/90OdT2PC8YLi3I=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/applications/virtualization/stratovirt/micro_vm-allow-SYS_clock_gettime.patch b/pkgs/applications/virtualization/stratovirt/micro_vm-allow-SYS_clock_gettime.patch
+deleted file mode 100644
+index 11d2a0e88e19..000000000000
+--- a/pkgs/applications/virtualization/stratovirt/micro_vm-allow-SYS_clock_gettime.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From c5ef87eb831f7f77c0564dd1dce92a579e7c4747 Mon Sep 17 00:00:00 2001
+-From: Astro <astro@spaceboyz.net>
+-Date: Sun, 18 Jun 2023 23:10:23 +0200
+-Subject: [PATCH] micro_vm: allow SYS_clock_gettime
+-
+----
+- machine/src/micro_vm/syscall.rs | 2 ++
+- 1 file changed, 2 insertions(+)
+-
+-diff --git a/machine/src/micro_vm/syscall.rs b/machine/src/micro_vm/syscall.rs
+-index c37d3f4e..f9e7cce2 100644
+---- a/machine/src/micro_vm/syscall.rs
+-+++ b/machine/src/micro_vm/syscall.rs
+-@@ -125,6 +125,8 @@ pub fn syscall_whitelist() -> Vec<BpfRule> {
+-         BpfRule::new(libc::SYS_readlink),
+-         BpfRule::new(libc::SYS_getrandom),
+-         BpfRule::new(libc::SYS_fallocate),
+-+        #[cfg(target_env = "gnu")]
+-+        BpfRule::new(libc::SYS_clock_gettime),
+-         madvise_rule(),
+-     ]
+- }
+--- 
+-2.41.0
+-

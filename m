@@ -1,36 +1,39 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/83] terraform-providers.vra7: 3.0.13 -> 3.0.15
-Date: Wed, 26 Jun 2024 03:11:16 +0000
-Message-ID: <322557.patch.ab8a3d74e6b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/83] terraform-providers.vsphere: 2.7.0 -> 2.8.1
+Date: Wed, 26 Jun 2024 03:11:17 +0000
+Message-ID: <322557.patch.74bea8913bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <322557@nixpkgs.nixlore.dev>
 References: <322557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/ab8a3d74e6b99812daeef9346e18fb35be79fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/74bea8913bd74ccc7ade2aa51479709278df87cc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index fb1353b2b9b2..e9f4abe0959b 100644
+index e9f4abe0959b..b75964e22d70 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1337,11 +1337,11 @@
-     "vendorHash": "sha256-OzcDMLWwnBYIkBcL6U1t9oCNhZZokBUf2TONb+OfgPE="
-   },
-   "vra7": {
--    "hash": "sha256-v/0LBzyUUqt+Jx4GubCC2QzKdgt5WrrjZ4YvfxA2+GA=",
-+    "hash": "sha256-KzxthTn3z0kZTUTKO8zq6DaNMTnfb7gFlbuWgxZtqwo=",
-     "homepage": "https://registry.terraform.io/providers/vmware/vra7",
-     "owner": "vmware",
-     "repo": "terraform-provider-vra7",
--    "rev": "v3.0.13",
-+    "rev": "v3.0.15",
-     "spdx": "MPL-2.0",
+@@ -1346,13 +1346,13 @@
      "vendorHash": null
    },
+   "vsphere": {
+-    "hash": "sha256-SATX9BO6tnHW8+oeSeMNP3+opKHBk42va2J8YdrnlUw=",
++    "hash": "sha256-BCEUFIw47o7lFmOaQ/SBk2n1bPnvzAwdxeuuMNx4OgA=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/vsphere",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-vsphere",
+-    "rev": "v2.7.0",
++    "rev": "v2.8.1",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-cHzIOIGy5DT5q5fvQlv56V6/vU0akBFM34M+c2+qIy4="
++    "vendorHash": "sha256-K7T4ZGz8Us/RRWoAmT5M++m6uJKl6tyPX7T+sS7NuLs="
+   },
+   "vultr": {
+     "hash": "sha256-+J4RHQWOy4Wfv2/8UNHe8g2fp2yAxzqzZZRv749B3Yc=",

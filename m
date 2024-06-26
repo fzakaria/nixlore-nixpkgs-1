@@ -1,32 +1,23 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libavutil
-Date: Wed, 26 Jun 2024 23:11:48 +0000
-Message-ID: <322768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix tests.*.gpuCheck
+Date: Wed, 26 Jun 2024 23:11:58 +0000
+Message-ID: <322761.rc1655620968@nixpkgs.nixlore.dev>
+In-Reply-To: <322761.patch.07f6955b94b8@nixpkgs.nixlore.dev>
+References: <322761@nixpkgs.nixlore.dev> <322761.patch.07f6955b94b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322768
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322761#discussion_r1655620968
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/python-modules/torch/gpu-checks.nix b/pkgs/development/python-modules/torch/gpu-checks.nix
+> @@ -13,7 +13,7 @@ let
+>        torch,
+>        cudaPackages,
+>      }:
+> -    cudaPackages.writeGpuPythonTest
+> +    cudaPackages.writeGpuTestPython
 
-The libavutil library is a utility library to aid portable multimedia programming. It contains safe portable string functions, random number generators, data structures, additional mathematics functions, cryptography and multimedia related functionality (like enumerations for pixel and sample formats). It is not a library for code needed by both libavcodec and libavformat. 
-
-**Metadata**
-
-* homepage URL: https://ffmpeg.org/libavutil.html
-* source URL: https://git.ffmpeg.org/ffmpeg
-* license: MIT
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322768
+Oh that's a silly one... thanks. Definitely need to have Ofborg at least evaluate these

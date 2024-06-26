@@ -1,26 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xdinterface" <xdinterface@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: add bash/zsh completion
-Date: Wed, 26 Jun 2024 12:44:37 +0000
-Message-ID: <322572.rc1654751473@nixpkgs.nixlore.dev>
-In-Reply-To: <322572.patch.c82362110b76@nixpkgs.nixlore.dev>
-References: <322572@nixpkgs.nixlore.dev> <322572.patch.c82362110b76@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_teams-for-linux_1.4.27_=E2=86=92_1.7.4?=
+Date: Wed, 26 Jun 2024 12:44:47 +0000
+Message-ID: <322636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322572#discussion_r1654751473
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322636
+X-GitHub-Login: xdinterface
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-> @@ -17,6 +17,12 @@ buildGoModule rec {
->  
->    ldflags = [ "-s" "-w" "-X github.com/getsops/sops/v3/version.Version=${version}" ];
->  
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
+- Package name: teams-for-linux
+- Latest released version: 1.7.4
 
-```suggestion
-  postInstall = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-```
+- Current version on the unstable channel: 1.4.27
+- Current version on the stable/release channel: 1.4.27
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@muscaln
+@lilyinstarlight
+@QJoly
+@chvp
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322636

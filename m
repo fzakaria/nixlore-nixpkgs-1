@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: remove outdated Steam documentation related to Java
-Date: Wed, 26 Jun 2024 04:39:17 +0000
-Message-ID: <322549.merged.1719376757@nixpkgs.nixlore.dev>
-In-Reply-To: <322549@nixpkgs.nixlore.dev>
-References: <322549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.vim-language-server: drop, replace with `vim-language-server`
+Date: Wed, 26 Jun 2024 04:42:08 +0000
+Message-ID: <322505.r2140577570@nixpkgs.nixlore.dev>
+In-Reply-To: <322505@nixpkgs.nixlore.dev>
+References: <322505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322549
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322505#pullrequestreview-2140577570
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc69ca2a868c3d0c541dbadcf63b95d9797dfdc.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

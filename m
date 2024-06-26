@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openpam: update and move to by-name
-Date: Wed, 26 Jun 2024 22:20:33 +0000
-Message-ID: <316046.r2143065797@nixpkgs.nixlore.dev>
-In-Reply-To: <316046@nixpkgs.nixlore.dev>
-References: <316046@nixpkgs.nixlore.dev>
+Subject: Re: buildLuarocksPackage: cannot build package that depends on luarocks
+Date: Wed, 26 Jun 2024 22:31:37 +0000
+Message-ID: <316009.closed.1719441097@nixpkgs.nixlore.dev>
+In-Reply-To: <316009@nixpkgs.nixlore.dev>
+References: <316009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316046#pullrequestreview-2143065797
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316009
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closed.

@@ -1,41 +1,51 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: Document stability guarantee
-Date: Wed, 26 Jun 2024 20:34:26 +0000
-Message-ID: <322733.patch.a2e6a675d5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <322733@nixpkgs.nixlore.dev>
-References: <322733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stratovirt: 2.3.0 -> 2.4.0
+Date: Wed, 26 Jun 2024 20:35:45 +0000
+Message-ID: <322734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733/commits/a2e6a675d5cf7af640b45a386995dd0a97e83271
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322734
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be better, but this is a good start
----
- lib/README.md | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
 
-diff --git a/lib/README.md b/lib/README.md
-index 1cf10670ecb2..6d328b68dd90 100644
---- a/lib/README.md
-+++ b/lib/README.md
-@@ -57,6 +57,17 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
- 
- This keeps the conversation focused and has a higher chance of getting merged.
- 
-+### Ensure backwards compatibility
-+
-+`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
-+Because of that it's important to make sure that the interface isn't changed in a breaking way.
-+
-+The only exceptions are:
-+- Breaking changes to interfaces that aren't in a release yet
-+- Breaking changes that are unlikely to cause problems for users
-+- Removal of functions that have been deprecated for at least one release
-+- Breaking changes to functions/sub-libraries that are explicitly marked as experimental
-+
- ### Name the interface appropriately
- 
- When introducing new names to the interface, such as new function, or new function attributes,
+New release, bump by maintainer
+
+## Things done
+
+Tested using: `nix run github:astro/microvm.nix#stratovirt-example --override-input nixpkgs github:astro/nixpkgs/stratovirt`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322734
+base-commit: c66e984bda09e7230ea7b364e677c5ba4f0d36d0

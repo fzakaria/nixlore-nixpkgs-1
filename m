@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/83] terraform-providers.helm: 2.12.1 -> 2.14.0
-Date: Wed, 26 Jun 2024 03:10:31 +0000
-Message-ID: <322557.patch.85b71b01f2bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/83] terraform-providers.http: 3.4.2 -> 3.4.3
+Date: Wed, 26 Jun 2024 03:10:32 +0000
+Message-ID: <322557.patch.8f79364933dd@nixpkgs.nixlore.dev>
 In-Reply-To: <322557@nixpkgs.nixlore.dev>
 References: <322557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/85b71b01f2bc79a7827154ab8beb648b65baa331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/8f79364933dd3fc385ccaf79ab76eeef27038a35
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7eafa671e0ea..c99175d51d5b 100644
+index c99175d51d5b..ff56de2a9a32 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -525,13 +525,13 @@
-     "vendorHash": "sha256-wCr9tYaA6Y1LgbhvWbRtqtDrviMu45WnXAB/WMWpkl0="
+@@ -561,13 +561,13 @@
+     "vendorHash": "sha256-zo22ng+J9ItkptdgUt6Pekkd9T7hFTYdVAWnp2k2vrs="
    },
-   "helm": {
--    "hash": "sha256-Zj0mZfQhZimk3QozKHNU7quO/SqV3278Y+l9bFa8w/k=",
-+    "hash": "sha256-SD5lUEkbn09S/fnQNyCE9ZZ2fkXbcFZfdE95GGEqHzE=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/helm",
+   "http": {
+-    "hash": "sha256-druSExXZeZMNWFIJQoQ/Xh0gCQQx0AnKbIAJQlRi8Po=",
++    "hash": "sha256-fGJBrgobtDAOPXnAIcmuepgCRVIdSCABQlP+dycAm+E=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/http",
      "owner": "hashicorp",
-     "repo": "terraform-provider-helm",
--    "rev": "v2.12.1",
-+    "rev": "v2.14.0",
+     "repo": "terraform-provider-http",
+-    "rev": "v3.4.2",
++    "rev": "v3.4.3",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-qoXWnAbjRsvFDtlDCfeaIjc5hZIbCgosyH0pXhHkWiA="
-+    "vendorHash": "sha256-p6VUNSJKJtPrawdsi8Lgmu0uYjRmsdP4nsOl2L6h3JA="
+-    "vendorHash": "sha256-GDeuiT3PV92t3CsD60CAmN8ED9j8UzDbRlk59SSCVCM="
++    "vendorHash": "sha256-3yrcTs0QV2I4CX1TZgY9FimXC2G/p1s+xNsurH0n8e8="
    },
-   "heroku": {
-     "hash": "sha256-B/NaFe8KOKGJJlF3vZnpdMnbD1VxBktqodPBk+4NZEc=",
+   "huaweicloud": {
+     "hash": "sha256-yYMI1UuOU/DbGYqReI//zhBmlD96KYot7h987k4Cl6o=",

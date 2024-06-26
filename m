@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: remove outdated Steam documentation related to Java
-Date: Wed, 26 Jun 2024 01:49:44 +0000
-Message-ID: <322532.c2190379546@nixpkgs.nixlore.dev>
-In-Reply-To: <322532@nixpkgs.nixlore.dev>
-References: <322532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch: 2.14.0 -> 2.15.0
+Date: Wed, 26 Jun 2024 01:51:53 +0000
+Message-ID: <322541.r2140257222@nixpkgs.nixlore.dev>
+In-Reply-To: <322541@nixpkgs.nixlore.dev>
+References: <322541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322532#issuecomment-2190379546
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322541#pullrequestreview-2140257222
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you update the commit message to match the PR title in accordance with our conventions (`doc: remove outdated Steam documentation related to Java`)? Thanks for the PR!
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

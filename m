@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-language-server is missing
-Date: Wed, 26 Jun 2024 06:27:10 +0000
-Message-ID: <322582.closed.1719383230@nixpkgs.nixlore.dev>
-In-Reply-To: <322582@nixpkgs.nixlore.dev>
-References: <322582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] hyprland: 0.41.1 -> 0.41.2; hyprutils: 0.1.4 -> 0.1.5; hyprlandPlugins: 0.41.1 -> 0.41.2
+Date: Wed, 26 Jun 2024 06:28:40 +0000
+Message-ID: <322569.merged.1719383320@nixpkgs.nixlore.dev>
+In-Reply-To: <322569@nixpkgs.nixlore.dev>
+References: <322569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322582
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322569
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-24.05 as 8fdb4ad006fd793048caf448dabb790eab0ba305.

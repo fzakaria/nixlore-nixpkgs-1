@@ -1,19 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 2022-09-29 -> 2024-06-17a
-Date: Wed, 26 Jun 2024 11:35:24 +0000
-Message-ID: <322421.r2141535338@nixpkgs.nixlore.dev>
-In-Reply-To: <322421@nixpkgs.nixlore.dev>
-References: <322421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Wed, 26 Jun 2024 11:38:48 +0000
+Message-ID: <322388.c2191478274@nixpkgs.nixlore.dev>
+In-Reply-To: <322388@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322421#pullrequestreview-2141535338
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#issuecomment-2191478274
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I ran `nix store gc` and ` nix-collect-garbage -d` for good measure, then I did `nix build .#legacyPackages.{aarch64,x86_64}-darwin.stdenv`. They both built successfully.
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.322421&attempt_id=bcfc6f78-d42f-4b66-aa7b-1118746335c3
-
-Darwin test fails.
+Are there any crash reports in Console.app?

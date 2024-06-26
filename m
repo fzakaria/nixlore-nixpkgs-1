@@ -1,90 +1,101 @@
 From: "Valentin Chassignol" <valentin.chassignol@infomaniak.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python12Packages.osprofiler: init at 4.1.0
-Date: Wed, 26 Jun 2024 07:39:57 +0000
-Message-ID: <322593.patch.3b9b9b38d7f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.os-client-config: init at 2.1.0
+Date: Wed, 26 Jun 2024 07:39:58 +0000
+Message-ID: <322593.patch.735db61d4b48@nixpkgs.nixlore.dev>
 In-Reply-To: <322593@nixpkgs.nixlore.dev>
 References: <322593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593/commits/3b9b9b38d7f82248c72446f2aa4f217cf190a419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593/commits/735db61d4b489f3eb541bb915ce0e2999f07437c
 X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osprofiler/default.nix     | 51 +++++++++++++++++++
+ .../os-client-config/default.nix              | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/osprofiler/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/os-client-config/default.nix
 
-diff --git a/pkgs/development/python-modules/osprofiler/default.nix b/pkgs/development/python-modules/osprofiler/default.nix
+diff --git a/pkgs/development/python-modules/os-client-config/default.nix b/pkgs/development/python-modules/os-client-config/default.nix
 new file mode 100644
-index 000000000000..546d7e5fedf6
+index 000000000000..e06fa9be9f4b
 --- /dev/null
-+++ b/pkgs/development/python-modules/osprofiler/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/os-client-config/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  netaddr,
-+  oslo-concurrency,
-+  oslo-serialization,
-+  oslo-utils,
-+  prettytable,
-+  requests,
++  fixtures,
++  hacking,
++  jsonschema,
++  openstacksdk,
++  oslotest,
++  python-glanceclient,
 +  setuptools,
-+  webob,
++  stestr,
++  subunit,
++  testscenarios,
++  testtools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "osprofiler";
-+  version = "4.1.0";
++  pname = "os-client-config";
++  version = "2.1.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-V4N7YgWBsTREouIFZHddT8c+/2fHiIr5mUftWC/lFLA=";
++    hash = "sha256-q8OKNR+MAG009+5fP2SN5ePs9kVcxdds/YidKRzfP04=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    netaddr
-+    oslo-concurrency
-+    oslo-serialization
-+    oslo-utils
-+    prettytable
-+    requests
-+    webob
++    openstacksdk
++    python-glanceclient
 +  ];
 +
-+  # NOTE(vinetos): OSProfiler depends on jeager-client which use opentracing
-+  # Opentracing and jeager-client are archived since 2022.
-+  # As this package is made only to support old OpenStack clients and bindings,
-+  # We do not really care
-+  doCheck = false;
++  nativeCheckInputs = [
++    hacking
++    fixtures
++    jsonschema
++    subunit
++    oslotest
++    stestr
++    testscenarios
++    testtools
++  ];
 +
-+  pythonImportsCheck = [ "osprofiler" ];
++  checkPhase = ''
++    runHook preCheck
++
++    stestr run
++
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "os_client_config" ];
 +
 +  meta = with lib; {
-+    description = "OpenStack Library to profile request between all involved services";
-+    homepage = "https://opendev.org/openstack/osprofiler/";
++    homepage = "https://opendev.org/openstack/os-client-config";
++    description = "Collect client configuration for using OpenStack in consistent and comprehensive manner";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4332f6d5adcc..eb2d7311a37d 100644
+index eb2d7311a37d..4589738e3eb4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9761,6 +9761,8 @@ self: super: with self; {
+@@ -9715,6 +9715,8 @@ self: super: with self; {
  
-   ospd = callPackage ../development/python-modules/ospd { };
+   orvibo = callPackage ../development/python-modules/orvibo { };
  
-+  osprofiler = callPackage ../development/python-modules/osprofiler { };
++  os-client-config = callPackage ../development/python-modules/os-client-config { };
 +
-   osqp = callPackage ../development/python-modules/osqp { };
+   os-service-types = callPackage ../development/python-modules/os-service-types { };
  
-   oss2 = callPackage ../development/python-modules/oss2 { };
+   osc = callPackage ../development/python-modules/osc { };

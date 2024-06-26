@@ -1,19 +1,27 @@
 From: "Mojken" <Mojken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qbittorrent-nox: missing meta.mainProgram
-Date: Wed, 26 Jun 2024 08:32:19 +0000
-Message-ID: <322456.c2191125450@nixpkgs.nixlore.dev>
-In-Reply-To: <322456@nixpkgs.nixlore.dev>
-References: <322456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {qbittorrent, qbirttorrent-nox}: add mainProgram
+Date: Wed, 26 Jun 2024 08:34:20 +0000
+Message-ID: <322548.rc1654378697@nixpkgs.nixlore.dev>
+In-Reply-To: <322548.patch.f724bee8ade4@nixpkgs.nixlore.dev>
+References: <322548@nixpkgs.nixlore.dev> <322548.patch.f724bee8ade4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322456#issuecomment-2191125450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322548#discussion_r1654378697
 X-GitHub-Login: Mojken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As qbittorrent has three varients in nixpkgs (`qbittorrent-nox`, `qbittorrent-qt` and `qbittorrent`). I'm not sure what one we want to specify as the actual main program. We could use the same logic we use to separate the pnames.
+> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+> @@ -95,6 +91,13 @@ stdenv.mkDerivation rec {
+> [...]
+> +    maintainers = with maintainers; [
+> +      Anton-Latukha
+> +      kashw2
+> +    ];
+> +    mainProgram =
+> +      "qbittorrent"
+> +      + lib.optionalString (guiSupport && qtVersion == "5") "-qt5"
+> +      + lib.optionalString (!guiSupport) "-nox";
 
-Oh, wow, I didn't even notice they were the same package. I mean, we should be able to figure it out using something like `qbittorrent${lib.optionalString (!guiSupport) "-nox"}`, right? Maybe something extra for -qt as well?
-
-EDIT: Oh and that's exactly what you've done, too. Gotta read before I write. My bad!
+This is equal to cfg.pname, right? Any reason to not use that?

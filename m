@@ -1,44 +1,54 @@
-From: "Jdogzz" <jerzor@pacbell.net>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Remove outdated Steam documentation related to Java
-Date: Wed, 26 Jun 2024 01:01:03 +0000
-Message-ID: <322532.patch.f84da6205d5b@nixpkgs.nixlore.dev>
-In-Reply-To: <322532@nixpkgs.nixlore.dev>
-References: <322532@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] identity: reorganize arguments
+Date: Wed, 26 Jun 2024 01:01:04 +0000
+Message-ID: <322531.patch.5fbc32975cab@nixpkgs.nixlore.dev>
+In-Reply-To: <322531@nixpkgs.nixlore.dev>
+References: <322531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322532/commits/f84da6205d5baabe169ecd85283a00db01e0047d
-X-GitHub-Login: Jdogzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322531/commits/5fbc32975cabd096820b37b0c46a7f10e6969f27
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #297694.
 ---
- doc/packages/steam.section.md | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/by-name/id/identity/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/doc/packages/steam.section.md b/doc/packages/steam.section.md
-index c9a09962f62d..4c87eeb81836 100644
---- a/doc/packages/steam.section.md
-+++ b/doc/packages/steam.section.md
-@@ -40,20 +40,6 @@ Use `programs.steam.enable = true;` if you want to add steam to `systemPackages`
+diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
+index d76b6da6a11b..55731e045e10 100644
+--- a/pkgs/by-name/id/identity/package.nix
++++ b/pkgs/by-name/id/identity/package.nix
+@@ -3,23 +3,21 @@
+   stdenv,
+   fetchFromGitLab,
+   rustPlatform,
+-  nix-update-script,
+-
+-  appstream,
+-  blueprint-compiler,
+   cargo,
+-  desktop-file-utils,
+-  meson,
+-  ninja,
+-  pkg-config,
+   rustc,
+-  wrapGAppsHook4,
+-
++  appstream,
++  blueprint-compiler,
+   dav1d,
++  desktop-file-utils,
+   gst_all_1,
+   gtk4,
+   libadwaita,
+   libwebp,
++  meson,
++  ninja,
++  pkg-config,
++  nix-update-script,
++  wrapGAppsHook4,
+ }:
  
-     have a look at [this pull request](https://github.com/NixOS/nixpkgs/pull/20269).
- 
--- **Java**
--
--  1. There is no java in steam chrootenv by default. If you get a message like:
--
--    ```
--    /home/foo/.local/share/Steam/SteamApps/common/towns/towns.sh: line 1: java: command not found
--    ```
--
--    you need to add:
--
--    ```nix
--    steam.override { withJava = true; }
--    ```
--
- ## steam-run {#sec-steam-run}
- 
- The FHS-compatible chroot used for Steam can also be used to run other Linux games that expect a FHS environment. To use it, install the `steam-run` package and run the game with:
+ stdenv.mkDerivation rec {

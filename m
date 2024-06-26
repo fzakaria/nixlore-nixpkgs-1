@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Wed, 26 Jun 2024 14:13:16 +0000
-Message-ID: <277531.r2142010647@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 18:37:34 +0000
+Message-ID: <277531.r2142683707@nixpkgs.nixlore.dev>
 In-Reply-To: <277531@nixpkgs.nixlore.dev>
 References: <277531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#pullrequestreview-2142010647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#pullrequestreview-2142683707
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-just some nits, otherwise LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Couple notes from my end:
+* Any uses of `lib.mdDoc` should be removed
+* Additional notes below:

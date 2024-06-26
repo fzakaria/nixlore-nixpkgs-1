@@ -1,22 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.2.13 -> 0.2.15
-Date: Wed, 26 Jun 2024 05:45:34 +0000
-Message-ID: <322515.c2190757960@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 05:47:13 +0000
+Message-ID: <322515.r2140650435@nixpkgs.nixlore.dev>
 In-Reply-To: <322515@nixpkgs.nixlore.dev>
 References: <322515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322515#issuecomment-2190757960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322515#pullrequestreview-2140650435
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

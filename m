@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: apply patches unconditionally
-Date: Wed, 26 Jun 2024 14:23:19 +0000
-Message-ID: <322648.merged.1719411799@nixpkgs.nixlore.dev>
-In-Reply-To: <322648@nixpkgs.nixlore.dev>
-References: <322648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayneko: init at 0-unstable-2024-03-29
+Date: Wed, 26 Jun 2024 14:23:21 +0000
+Message-ID: <322642.c2191845529@nixpkgs.nixlore.dev>
+In-Reply-To: <322642@nixpkgs.nixlore.dev>
+References: <322642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322648
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322642#issuecomment-2191845529
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9aecb03b61cedaa5afee3954134e1e97c252cbdf.
+Build and runs fine for me on sway.
+
+Result of `nixpkgs-review pr 322642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wayneko

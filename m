@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reformat Nixpkgs
-Date: Wed, 26 Jun 2024 01:24:21 +0000
-Message-ID: <322520.c2190337053@nixpkgs.nixlore.dev>
-In-Reply-To: <322520@nixpkgs.nixlore.dev>
-References: <322520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-btm: init at 0.2.0
+Date: Wed, 26 Jun 2024 01:31:51 +0000
+Message-ID: <322477.c2190343204@nixpkgs.nixlore.dev>
+In-Reply-To: <322477@nixpkgs.nixlore.dev>
+References: <322477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322520#issuecomment-2190337053
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322477#issuecomment-2190343204
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the above PR, here's the next one with first formatting pass! https://github.com/NixOS/nixpkgs/pull/322537 :tada:
+Result of `nixpkgs-review pr 322477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nix-btm

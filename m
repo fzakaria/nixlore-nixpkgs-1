@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.9.1 -> 11.10.0
-Date: Wed, 26 Jun 2024 17:36:07 +0000
-Message-ID: <322547.merged.1719423367@nixpkgs.nixlore.dev>
-In-Reply-To: <322547@nixpkgs.nixlore.dev>
-References: <322547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Wed, 26 Jun 2024 17:40:14 +0000
+Message-ID: <322388.rc1655284856@nixpkgs.nixlore.dev>
+In-Reply-To: <322388.rc1654690273@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev> <322388.rc1654690273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322547
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1655284856
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd683f0a9c0f146620c124d34a1ba3363f5ecc42.
+> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+> @@ -83,10 +83,24 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+> [...]
+> +  # The clang integrated assembler recognises this as valid,
+> +  # but unfortunately the cctools^gas GNU assembler does not;
+> +  # it instead uses MOVD as the mnemonic.
+> +  # The assembly that a GCC build emits is determined at build time
+> +  # and cannot be changed afterwards.
+> +  #
+> +  # To build GNAT on x86-64 Darwin, therefore,
+> +  # we need both the clang _and_ the cctools^gas assemblers to be available:
+
+Flake syntax? Surely that's experimental just like Flakes are : )

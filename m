@@ -1,53 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.5 -> 2.6.6
-Date: Wed, 26 Jun 2024 22:04:04 +0000
-Message-ID: <322748.c2192699510@nixpkgs.nixlore.dev>
-In-Reply-To: <322748@nixpkgs.nixlore.dev>
-References: <322748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Document stability guarantee
+Date: Wed, 26 Jun 2024 22:04:23 +0000
+Message-ID: <322733.rc1655574301@nixpkgs.nixlore.dev>
+In-Reply-To: <322733.rc1655495890@nixpkgs.nixlore.dev>
+References: <322733@nixpkgs.nixlore.dev> <322733.rc1655495890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322748#issuecomment-2192699510
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1655574301
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322748` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -57,6 +57,11 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
+>  
+>  This keeps the conversation focused and has a higher chance of getting merged.
+>  
+> +### Ensure backwards compatibility
+> +
+> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
+> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
 
-  14 packages failed to build:
-
-- python312Packages.awkward
-- python312Packages.awkward.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.correctionlib
-- python312Packages.correctionlib.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-
-  18 packages built:
-
-- python311Packages.awkward
-- python311Packages.awkward-cpp
-- python311Packages.awkward-cpp.dist
-- python311Packages.awkward.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.awkward-cpp
-- python312Packages.awkward-cpp.dist
+I updated the list of exceptions in this PR to also include that it's fine to break parts explicitly marked as experimental. We even [have some precedent for that](https://nixos.org/manual/nixpkgs/stable/#sec-functions-library-gvariant) (though no breaking change ever happened iirc).

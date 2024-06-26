@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "noisersup" <noisersup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] mullvad: 2024.1 -> 2024.3
-Date: Wed, 26 Jun 2024 15:25:35 +0000
-Message-ID: <322664.reopened.1719415535@nixpkgs.nixlore.dev>
-In-Reply-To: <322664@nixpkgs.nixlore.dev>
-References: <322664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.21.0 -> 1.22.0
+Date: Wed, 26 Jun 2024 15:35:18 +0000
+Message-ID: <322660.r2142250014@nixpkgs.nixlore.dev>
+In-Reply-To: <322660@nixpkgs.nixlore.dev>
+References: <322660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322664
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322660#pullrequestreview-2142250014
+X-GitHub-Login: noisersup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+```
+❯ /nix/store/jpm9fh3iw8h5llmxnlmgs83ydb95gnlh-ferretdb-1.22.0/bin/ferretdb --version
+version: v1.22.0
+commit: unknown
+branch: unknown
+dirty: false
+package: nixpkgs
+debugBuild: false
+```
+
+Reviewed-by: noisersup <noisersup@users.noreply.github.com>

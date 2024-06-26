@@ -1,35 +1,57 @@
 From: "Taufik Hidayat" <tfkhdyt@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainers: add tfkhdyt
-Date: Wed, 26 Jun 2024 05:29:04 +0000
-Message-ID: <322576.patch.09a07367e241@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] urban-cli: init at 0.2.4
+Date: Wed, 26 Jun 2024 05:29:05 +0000
+Message-ID: <322576.patch.88309205355e@nixpkgs.nixlore.dev>
 In-Reply-To: <322576@nixpkgs.nixlore.dev>
 References: <322576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322576/commits/09a07367e2415f9514fbc5614a93b4bfa2201664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322576/commits/88309205355e1056c04c9be66170cba9b2b73b4d
 X-GitHub-Login: tfkhdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ur/urban-cli/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ur/urban-cli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0359a5452eb3..0bfcc7260fce 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19816,6 +19816,12 @@
-     githubId = 29044;
-     name = "Jacek Galowicz";
-   };
-+  tfkhdyt = {
-+    email = "tfkhdyt@proton.me";
-+    name = "Taufik Hidayat";
-+    github = "tfkhdyt";
-+    githubId = 47195537;
+diff --git a/pkgs/by-name/ur/urban-cli/package.nix b/pkgs/by-name/ur/urban-cli/package.nix
+new file mode 100644
+index 000000000000..fb05c8e7686e
+--- /dev/null
++++ b/pkgs/by-name/ur/urban-cli/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "urban-cli";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "tfkhdyt";
++    repo = "urban-cli";
++    rev = "v${version}";
++    hash = "sha256-URTEhtOiwb3IDyjRUtUmVTaeDXw4Beg0woWdGxeq098=";
 +  };
-   tfmoraes = {
-     name = "Thiago Franco de Moraes";
-     github = "tfmoraes";
++
++  vendorHash = "sha256-fEZzX+ecSWKITXczcwm5BGw5OWuixa4XKrEx8z0pxXQ=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Blazingly fast command line interface for Urban Dictionary";
++    homepage = "https://github.com/tfkhdyt/urban-cli";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ tfkhdyt ];
++    mainProgram = "urban-cli";
++  };
++}

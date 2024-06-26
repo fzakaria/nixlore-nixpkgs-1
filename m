@@ -1,15 +1,17 @@
-From: "div72" <div72@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcoin-research: cleanup and refactor to use cmake
-Date: Wed, 26 Jun 2024 15:36:32 +0000
-Message-ID: <298240.c2192014945@nixpkgs.nixlore.dev>
-In-Reply-To: <298240@nixpkgs.nixlore.dev>
-References: <298240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add "Magento PhpStorm"
+Date: Wed, 26 Jun 2024 23:44:56 +0000
+Message-ID: <298081.c2192796998@nixpkgs.nixlore.dev>
+In-Reply-To: <298081@nixpkgs.nixlore.dev>
+References: <298081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298240#issuecomment-2192014945
-X-GitHub-Login: div72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298081#issuecomment-2192796998
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GiggleSquid Does gridcoin-community/Gridcoin-Research#2754 eliminate the need for the patch? BTW CMake also builds a vendored bdb if you do not pass the relevant flags IIRC.
+> @ShadowRZ could you test this?
+
+Unfortunealy no, as I only use IDEA Community and this plugin is incompatiable with that IDE.

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: 0.26.1 -> 0.26.2
-Date: Wed, 26 Jun 2024 14:39:17 +0000
-Message-ID: <319710.c2191880965@nixpkgs.nixlore.dev>
-In-Reply-To: <319710@nixpkgs.nixlore.dev>
-References: <319710@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: step-ca
+Date: Wed, 26 Jun 2024 14:39:44 +0000
+Message-ID: <320024.c2191881909@nixpkgs.nixlore.dev>
+In-Reply-To: <320024@nixpkgs.nixlore.dev>
+References: <320024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319710#issuecomment-2191880965
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320024#issuecomment-2191881909
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322652
+@justinas i just applied the backport label so fingers crossed the bot picks it up soon

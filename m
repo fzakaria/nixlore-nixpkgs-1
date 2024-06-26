@@ -1,17 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "michaelfranzl" <michaelfranzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go_1_23: init at 1.23rc1
-Date: Wed, 26 Jun 2024 05:51:51 +0000
-Message-ID: <321916.r2140656829@nixpkgs.nixlore.dev>
-In-Reply-To: <321916@nixpkgs.nixlore.dev>
-References: <321916@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd NSS module not working (nscd, nsncd, libnss, libc)
+Date: Wed, 26 Jun 2024 05:55:21 +0000
+Message-ID: <322022.c2190768315@nixpkgs.nixlore.dev>
+In-Reply-To: <322022@nixpkgs.nixlore.dev>
+References: <322022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321916#pullrequestreview-2140656829
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322022#issuecomment-2190768315
+X-GitHub-Login: michaelfranzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds good. It should be also performant because libnss_libvirt just reads local files, there is no network involved.
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+While reading code, I saw that the entries in `nssDatabases` are actually sorted by `mkOrder` priorities: `mymachines` is 400, and `resolve` is 501; so values for libvirt would lie somewhere in between.

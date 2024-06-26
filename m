@@ -1,44 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedifetcher: 7.0.5 -> 7.1.1
-Date: Wed, 26 Jun 2024 22:37:13 +0000
-Message-ID: <322764.patch.1b9d6db569c8@nixpkgs.nixlore.dev>
-In-Reply-To: <322764@nixpkgs.nixlore.dev>
-References: <322764@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: go-1.22.4 with [Musl]
+Date: Wed, 26 Jun 2024 22:38:39 +0000
+Message-ID: <322760.c2192733355@nixpkgs.nixlore.dev>
+In-Reply-To: <322760@nixpkgs.nixlore.dev>
+References: <322760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322764/commits/1b9d6db569c8831721ff3a6676107836c49e3200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322760#issuecomment-2192733355
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.1.1
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.1.0
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.8
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.7
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.6
----
- pkgs/tools/misc/fedifetcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> How can I check the failing attribute?
 
-diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
-index a276c8029084..1210b7146fdb 100644
---- a/pkgs/tools/misc/fedifetcher/default.nix
-+++ b/pkgs/tools/misc/fedifetcher/default.nix
-@@ -2,14 +2,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fedifetcher";
--  version = "7.0.5";
-+  version = "7.1.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "nanos";
-     repo = "FediFetcher";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-60TYgvAvdNI9vVK9gy4n2aYukWCp3UP+8FTywKb07bI=";
-+    hash = "sha256-HMpLn73PTk3kwlNof4EZhRHRlHUEfzJt5raYaEqWrjI=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+this is a bit guesswork if you have not added the failing package directly to your system (like if you put `environment.systemPackages = [ pkgs.xyz ];` and then this package failed to build, the reproducer instructions are 'build pkgsMusl.xyz`. you can try using search.nixos.org/packages to find the attribute name but you still need to verify it. e.g. if your build log says "firefox-esr-115.0-unwrapped failed to build", then you can search for firefox-esr in search.nixos.org and you will find a package with the attribute name [firefox-esr-115-unwrapped](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=firefox)

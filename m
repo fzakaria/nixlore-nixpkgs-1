@@ -1,12 +1,12 @@
 From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Adding Filius - Computer Network Simulator.
-Date: Wed, 26 Jun 2024 10:23:12 +0000
-Message-ID: <318005.rc1654545824@nixpkgs.nixlore.dev>
-In-Reply-To: <318005@nixpkgs.nixlore.dev>
-References: <318005@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 10:24:02 +0000
+Message-ID: <318005.rc1654546734@nixpkgs.nixlore.dev>
+In-Reply-To: <318005.rc1654545824@nixpkgs.nixlore.dev>
+References: <318005@nixpkgs.nixlore.dev> <318005.rc1654545824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318005#discussion_r1654545824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318005#discussion_r1654546734
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # - identify the new version string.
 > +  version = "2.5.1";
 
-this is actually not the latest version, [their source code repo](https://gitlab.com/filius1/filius) is at 2.6.0
+though they didn't release a new zip for that version

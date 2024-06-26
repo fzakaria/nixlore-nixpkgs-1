@@ -1,53 +1,51 @@
-From: "bratfizyk" <bratfizyk@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error while creating a DigitalOcean image file
-Date: Wed, 26 Jun 2024 07:00:36 +0000
-Message-ID: <322588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pinocchio: deactivate one failing test
+Date: Wed, 26 Jun 2024 07:01:16 +0000
+Message-ID: <322589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322588
-X-GitHub-Login: bratfizyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322589
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I've been trying to run a deploy to Digital Ocean so I followed [this article](https://justinas.org/nixos-in-the-cloud-step-by-step-part-1) but it failed for me while generating a DigitalOcean NixOS image.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create the file `image.nix` as described in the article.
-2. Run `nix-build ./image.nix` from the folder containing the file created in step (1).
+When we merged #315303 and #313489, a unit test started to yield wrong math results: https://hydra.nixos.org/build/262799580/nixlog/1/tail
 
-### Expected behavior
-`nix-build ./image.nix` executes without any errors and produces an image file.
+Let us deactivate it for now, to fix pinocchio build: https://github.com/stack-of-tasks/pinocchio/issues/2304
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/10075099/5d9c7c81-4582-4257-aa35-f4ed878a852c)
+## Things done
 
-### Additional context
-My personal NixOS configuration: https://github.com/bratfizyk/dotFiles
-
-### Notify maintainers
-I was asked to report this issue by @aanderse 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.94, NixOS, 24.11 (Vicuna), 24.11.20240620.d603719`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/xfpiyfgf6y30fxk5ngv0cjn474qfr3sj-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/322588
+GitHub: https://github.com/NixOS/nixpkgs/pull/322589
+base-commit: de54a3f4de197662d47cff79cdc0ae7d9a73d3d5

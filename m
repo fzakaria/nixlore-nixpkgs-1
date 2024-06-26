@@ -1,15 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cleanlab: 2.6.5 -> 2.6.6
-Date: Wed, 26 Jun 2024 10:37:17 +0000
-Message-ID: <322583.merged.1719398237@nixpkgs.nixlore.dev>
-In-Reply-To: <322583@nixpkgs.nixlore.dev>
-References: <322583@nixpkgs.nixlore.dev>
+Subject: Package request: rubyPackages.jekyll-import
+Date: Wed, 26 Jun 2024 10:37:28 +0000
+Message-ID: <322620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322583
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322620
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 168b1ff7269d25b3a42d95d5c3e4387346a66170.
+**Project description**
+
+From the [project](https://github.com/jekyll/jekyll-import): "[C]ommand for importing from various blogs to Jekyll format."
+
+This is one of the optional subcommands shown when running `jekyll --help` (even when the jekyll-import gem is not installed), so it should probably be included in `pkgs.jekyll` by default
+
+**Metadata**
+
+* homepage URL: https://import.jekyllrb.com/
+* source URL: https://github.com/jekyll/jekyll-import
+* license: mit
+* platforms: any
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322620

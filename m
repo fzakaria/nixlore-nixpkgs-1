@@ -1,15 +1,20 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cffi: include patch to fix clang error
-Date: Wed, 26 Jun 2024 11:25:07 +0000
-Message-ID: <322614.c2191455975@nixpkgs.nixlore.dev>
-In-Reply-To: <322614@nixpkgs.nixlore.dev>
-References: <322614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limesurvey: drop default encryption key and nonce
+Date: Wed, 26 Jun 2024 11:25:59 +0000
+Message-ID: <322585.r2141517166@nixpkgs.nixlore.dev>
+In-Reply-To: <322585@nixpkgs.nixlore.dev>
+References: <322585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322614#issuecomment-2191455975
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322585#pullrequestreview-2141517166
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, I didn't realize how many packages depended on this. I have so far only confirmed that it builds, but both my NixOS and nix-darwin installations are still busy right now rebuilding what feels like 90% of packages...
+Maybe it would interesting to drop the default values and take an `encryptionKeyFile` and `encryptionNonceFile` instead which would then be used to be loaded using systemd `LoadCredential` feature.
+
+One thing I cannot figure out it's how existing instances can rotate their keys. It looks like it is not possible which is not great in our situation :/ 
+
+
+Edit: Sorry for the double post, no realtime on the smartphone app :/

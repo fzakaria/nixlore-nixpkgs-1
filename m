@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deltalake: init at 0.18.1
-Date: Wed, 26 Jun 2024 13:53:19 +0000
-Message-ID: <320485.c2191767846@nixpkgs.nixlore.dev>
-In-Reply-To: <320485@nixpkgs.nixlore.dev>
-References: <320485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] homebox: init at 0.13.0; nixos/homebox: init
+Date: Wed, 26 Jun 2024 14:20:23 +0000
+Message-ID: <320060.rc1654969453@nixpkgs.nixlore.dev>
+In-Reply-To: <320060.patch.4be8e799dba7@nixpkgs.nixlore.dev>
+References: <320060@nixpkgs.nixlore.dev> <320060.patch.4be8e799dba7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320485#issuecomment-2191767846
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320060#discussion_r1654969453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.deltalake python3Packages.deltalake.passthru.tests
+> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +    # More info about git log format can be found at `git-log(1)` manpage.
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git log -1 --pretty=%H > "backend/COMMIT"
+> +      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > "backend/SOURCE_DATE"
+> +      rm -rf ".git"
+> +    '';
+
+That is all nice but we could also just mock this information and make things a bit simpler for us

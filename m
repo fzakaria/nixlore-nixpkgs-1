@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/83] terraform-providers.grafana: 2.14.3 -> 3.2.1
-Date: Wed, 26 Jun 2024 03:10:27 +0000
-Message-ID: <322557.patch.007ca039fb18@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/83] terraform-providers.harbor: 3.10.10 -> 3.10.12
+Date: Wed, 26 Jun 2024 03:10:28 +0000
+Message-ID: <322557.patch.63edd1024e01@nixpkgs.nixlore.dev>
 In-Reply-To: <322557@nixpkgs.nixlore.dev>
 References: <322557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/007ca039fb18b9a4b13ac497404538fbc0fe0ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557/commits/63edd1024e013420bc3b7700f8dc889b7e6999dc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 59d091200fad..1fe4e1d70f8d 100644
+index 1fe4e1d70f8d..9e2dc2799201 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -489,13 +489,13 @@
-     "vendorHash": "sha256-fqVBnAivVekV+4tpkl+E6eNA3wi8mhLevJRCs3W7L2g="
+@@ -507,13 +507,13 @@
+     "vendorHash": null
    },
-   "grafana": {
--    "hash": "sha256-7Hv0jAYnTh8B2xpxIlMdQL3mVANSRYRyG5OTHZLp4wA=",
-+    "hash": "sha256-VEg95n7S4PDWjGPbuADOQWymGDlS4jupQAHo2OCkfAA=",
-     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
-     "owner": "grafana",
-     "repo": "terraform-provider-grafana",
--    "rev": "v2.14.3",
-+    "rev": "v3.2.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-NAUFTk868XhzLu5boP09JeZbMs1exqOmHkFa9MUJFns="
-+    "vendorHash": "sha256-ykPnplAA7s6lVQ7M0We7irIxOM2Ie4zSdQQynIjLFWA="
+   "harbor": {
+-    "hash": "sha256-Pv4Eoswmx+FVVq6jqP69bCMrUmt5persxdrtvY9N79I=",
++    "hash": "sha256-dlAjbiSSgTuuZhTML66l4mSa3Rf14G86++RyXUJYbkw=",
+     "homepage": "https://registry.terraform.io/providers/goharbor/harbor",
+     "owner": "goharbor",
+     "repo": "terraform-provider-harbor",
+-    "rev": "v3.10.10",
++    "rev": "v3.10.12",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-1zaC82m8ylkz4lSocDVoXjF6yWWEL4He0lIKXs/7VtE="
++    "vendorHash": "sha256-TZxiDRVZPfg3jSflZsSbVaVcfUNqJ2U+ymHIm01pgkI="
    },
-   "gridscale": {
-     "hash": "sha256-pFBH3J61Bk3QSfYVtLx3NrAFqrAnvKjKzL8qpeH5cOw=",
+   "hcloud": {
+     "hash": "sha256-D7RBrpOxfSfeip7z+mAkWBjSTVnnM/MfN7Qvl/E+nA0=",

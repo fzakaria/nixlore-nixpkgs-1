@@ -1,77 +1,93 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "klchen0112" <klchen0112@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nodePackages.vim-language-server: drop
-Date: Wed, 26 Jun 2024 05:29:02 +0000
-Message-ID: <322576.patch.31c11a19f5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tidgi: init at 0.9.6
+Date: Wed, 26 Jun 2024 05:29:03 +0000
+Message-ID: <322576.patch.06e150104a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <322576@nixpkgs.nixlore.dev>
 References: <322576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322576/commits/31c11a19f5da07d5070477396d4c09a92aa15dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322576/commits/06e150104a3c869019e41180c4e2c8d568460cdc
 X-GitHub-Login: tfkhdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced by the mainspace "vim-language-server", which was added in.
-https://github.com/NixOS/nixpkgs/pull/296847.
-
-Added an alias to the above.
 ---
- pkgs/development/node-packages/aliases.nix     |  1 +
- .../node-packages/node-packages.json           |  1 -
- .../node-packages/node-packages.nix            | 18 ------------------
- 3 files changed, 1 insertion(+), 19 deletions(-)
+ maintainers/maintainer-list.nix   |  6 ++++
+ pkgs/by-name/ti/tidgi/package.nix | 50 +++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tidgi/package.nix
 
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 8f754479b625..9b182a1bb7bd 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -160,6 +160,7 @@ mapAliases {
-   triton = pkgs.triton; # Added 2023-05-06
-   typescript = pkgs.typescript; # Added 2023-06-21
-   inherit (pkgs) ungit; # added 2023-08-20
-+  inherit (pkgs) vim-language-server; # added 2024-06-25
-   inherit (pkgs) vsc-leetcode-cli; # Added 2023-08-30
-   vscode-langservers-extracted = pkgs.vscode-langservers-extracted; # Added 2023-05-27
-   vue-cli = self."@vue/cli"; # added 2023-08-18
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index d04e5184b9f9..c8fe6573dc4e 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -267,7 +267,6 @@
- , "vega-cli"
- , "vega-lite"
- , "vercel"
--, "vim-language-server"
- , "vls"
- , "vscode-css-languageserver-bin"
- , "vscode-html-languageserver-bin"
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index b2c235e87c2c..7f7049db4762 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -91825,24 +91825,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 83ab03f5ce5e..0359a5452eb3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10625,6 +10625,12 @@
+     github = "kkoniuszy";
+     githubId = 120419423;
    };
--  vim-language-server = nodeEnv.buildNodePackage {
--    name = "vim-language-server";
--    packageName = "vim-language-server";
--    version = "2.3.1";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/vim-language-server/-/vim-language-server-2.3.1.tgz";
--      sha512 = "Y9Zy3NKzfndLUfuZRrITkpfGvpL2K7hNPV8sJ1iB6mf1YRxIX3Hs6lwZimoD5pmvamUaOQhNGYMS/Ox9itzA4Q==";
--    };
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "vim language server";
--      homepage = "https://github.com/iamcco/vim-language-server#readme";
--      license = "MIT";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
--  };
-   vls = nodeEnv.buildNodePackage {
-     name = "vls";
-     packageName = "vls";
++  klchen0112 = {
++    name = "klchen0112";
++    email = "klchen0112@gmail.com";
++    github = "klchen0112";
++    githubId = 32459567;
++  };
+   klden = {
+     name = "Kenzyme Le";
+     email = "kl@kenzymele.com";
+diff --git a/pkgs/by-name/ti/tidgi/package.nix b/pkgs/by-name/ti/tidgi/package.nix
+new file mode 100644
+index 000000000000..538b157dbec3
+--- /dev/null
++++ b/pkgs/by-name/ti/tidgi/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  unzip,
++}:
++stdenv.mkDerivation rec {
++  pname = "tidgi";
++  version = "0.9.6";
++
++  src =
++    if stdenv.isAarch64
++    then
++      fetchurl
++      {
++        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${version}/TidGi-darwin-arm64-${version}.zip";
++        sha256 = "sha256-1Z9lxZZWrUVQEhBO/Kt2AS/uNs2XfihdL0iGrguPQ5g=";
++      }
++    else
++      fetchurl
++      {
++        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${version}/TidGi-darwin-x64-${version}.zip";
++        sha256 = "sha256-5jHW/QrgzsGQfX4LvsRebdOJPzYTvhtC5mczxp2wPI8=";
++      };
++
++  dontBuild = true;
++
++  nativeBuildInputs = [unzip];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -r *.app "$out/Applications"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/tag/v${version}";
++    description = "Customizable personal knowledge-base and blogging platform with git as backup manager";
++    homepage = "https://github.com/tiddly-gittly/TidGi-Desktop";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [klchen0112];
++    platforms = ["aarch64-darwin" "x86_64-darwin"];
++    sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
++  };
++}

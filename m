@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinocchio: deactivate one failing test
-Date: Wed, 26 Jun 2024 09:56:59 +0000
-Message-ID: <322589.merged.1719395819@nixpkgs.nixlore.dev>
-In-Reply-To: <322589@nixpkgs.nixlore.dev>
-References: <322589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flax: 0.8.4 -> 0.8.5
+Date: Wed, 26 Jun 2024 09:57:23 +0000
+Message-ID: <322609.c2191292291@nixpkgs.nixlore.dev>
+In-Reply-To: <322609@nixpkgs.nixlore.dev>
+References: <322609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322589
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322609#issuecomment-2191292291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc1acf8dc603e1f20254a24a89533090d38f3ab7.
+Result of `nixpkgs-review pr 322609` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

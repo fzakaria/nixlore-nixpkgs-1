@@ -1,20 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limesurvey: drop default encryption key and nonce
-Date: Wed, 26 Jun 2024 11:25:59 +0000
-Message-ID: <322585.r2141517166@nixpkgs.nixlore.dev>
-In-Reply-To: <322585@nixpkgs.nixlore.dev>
-References: <322585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pkgsMusl.audit: fix build
+Date: Wed, 26 Jun 2024 11:35:08 +0000
+Message-ID: <322624.rc1654648002@nixpkgs.nixlore.dev>
+In-Reply-To: <322624.rc1654623969@nixpkgs.nixlore.dev>
+References: <322624@nixpkgs.nixlore.dev> <322624.rc1654623969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322585#pullrequestreview-2141517166
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322624#discussion_r1654648002
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it would interesting to drop the default values and take an `encryptionKeyFile` and `encryptionNonceFile` instead which would then be used to be loaded using systemd `LoadCredential` feature.
+> diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+> @@ -23,6 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-v0ItQSard6kqTDrDneVHPyeNw941ck0lGKSMe+FdVNg=";
+>    };
+>  
+> +  patches = lib.optionals (!stdenv.hostPlatform.isGnu) [
 
-One thing I cannot figure out it's how existing instances can rotate their keys. It looks like it is not possible which is not great in our situation :/ 
-
-
-Edit: Sorry for the double post, no realtime on the smartphone app :/
+rebuild-linux: 1-10

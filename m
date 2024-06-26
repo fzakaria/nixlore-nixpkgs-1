@@ -1,15 +1,15 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to load config file /etc/lvm/lvm.conf
-Date: Wed, 26 Jun 2024 12:30:20 +0000
-Message-ID: <317018.closed.1719405020@nixpkgs.nixlore.dev>
-In-Reply-To: <317018@nixpkgs.nixlore.dev>
-References: <317018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thin-provisioning-tools: add symlinks for compatability
+Date: Wed, 26 Jun 2024 12:52:39 +0000
+Message-ID: <317032.c2191616930@nixpkgs.nixlore.dev>
+In-Reply-To: <317032@nixpkgs.nixlore.dev>
+References: <317032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317018
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317032#issuecomment-2191616930
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+you're welcome

@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 2022-09-29 -> 2024-06-17a
-Date: Wed, 26 Jun 2024 08:39:49 +0000
-Message-ID: <322421.r2141131384@nixpkgs.nixlore.dev>
-In-Reply-To: <322421@nixpkgs.nixlore.dev>
-References: <322421@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bsddb3-6.2.9
+Date: Wed, 26 Jun 2024 08:40:49 +0000
+Message-ID: <322424.c2191142768@nixpkgs.nixlore.dev>
+In-Reply-To: <322424@nixpkgs.nixlore.dev>
+References: <322424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322421#pullrequestreview-2141131384
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322424#issuecomment-2191142768
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thisnis fixed with #321940 being merged into master, however if you use the 24.05 branch, that hasn't been backported. You should upgrade your nixpkgs-unstable branch and rebuild to fix this.

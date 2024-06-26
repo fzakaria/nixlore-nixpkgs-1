@@ -1,54 +1,15 @@
-From: "seth" <getchoo@tuta.io>
+From: "Jdogzz" <Jdogzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] identity: reorganize arguments
+Subject: [PATCH 2/2] Merge branch 'NixOS:master' into patch-1
 Date: Wed, 26 Jun 2024 01:01:04 +0000
-Message-ID: <322531.patch.5fbc32975cab@nixpkgs.nixlore.dev>
-In-Reply-To: <322531@nixpkgs.nixlore.dev>
-References: <322531@nixpkgs.nixlore.dev>
+Message-ID: <322532.patch.9a4ab0bf2463@nixpkgs.nixlore.dev>
+In-Reply-To: <322532@nixpkgs.nixlore.dev>
+References: <322532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322531/commits/5fbc32975cabd096820b37b0c46a7f10e6969f27
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322532/commits/9a4ab0bf246336092b2b337ddeab4277a648d136
+X-GitHub-Login: Jdogzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/id/identity/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
-index d76b6da6a11b..55731e045e10 100644
---- a/pkgs/by-name/id/identity/package.nix
-+++ b/pkgs/by-name/id/identity/package.nix
-@@ -3,23 +3,21 @@
-   stdenv,
-   fetchFromGitLab,
-   rustPlatform,
--  nix-update-script,
--
--  appstream,
--  blueprint-compiler,
-   cargo,
--  desktop-file-utils,
--  meson,
--  ninja,
--  pkg-config,
-   rustc,
--  wrapGAppsHook4,
--
-+  appstream,
-+  blueprint-compiler,
-   dav1d,
-+  desktop-file-utils,
-   gst_all_1,
-   gtk4,
-   libadwaita,
-   libwebp,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  nix-update-script,
-+  wrapGAppsHook4,
- }:
- 
- stdenv.mkDerivation rec {
+[nixlore: commit 9a4ab0bf246336092b2b337ddeab4277a648d136 is a merge and has no patch of its own.]

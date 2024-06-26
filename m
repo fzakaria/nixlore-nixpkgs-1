@@ -1,31 +1,62 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Document stability guarantee
-Date: Wed, 26 Jun 2024 21:52:48 +0000
-Message-ID: <322733.rc1655565447@nixpkgs.nixlore.dev>
-In-Reply-To: <322733.rc1655495890@nixpkgs.nixlore.dev>
-References: <322733@nixpkgs.nixlore.dev> <322733.rc1655495890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm_9: 9.3.0 -> 9.4.0
+Date: Wed, 26 Jun 2024 21:56:16 +0000
+Message-ID: <322753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1655565447
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322753
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -57,6 +57,11 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
->  
->  This keeps the conversation focused and has a higher chance of getting merged.
->  
-> +### Ensure backwards compatibility
-> +
-> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
-> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
+## Description of changes
 
-I think it would be helpful to align on what me mean by "breaking change". On that note I've essentially written a very precise definition of it in [RFC 33](https://github.com/Infinisil/rfcs/blob/deprecation/rfcs/0033-deprecation.md#types-of-deprecation), it's a bit overly formal, but please take a look! In such a framework, I don't consider `lib.mdDoc` to have been a breaking change.
+Release: https://github.com/pnpm/pnpm/releases/tag/v9.4.0
 
-But I also agree that there's a use-case for explicitly experimental features where any breaking change is okay, kind of like [RFC 82 (`lib.experimental`)](https://github.com/NixOS/rfcs/pull/82) and [my experiments with it](https://github.com/tweag/nixpkgs/commit/4df58c50e1f0b0169dfa73461ce4573760b43001). Imo it's all about setting expectations, making sure that users know if they can rely on something or not.
+## Things done
 
-> insisting that lib is infinitely stable while pkgs gets to be broken left, right and center is absurd.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Not sure what you're trying to say with this. I'm not claiming `lib` to be "infinitely" stable (see the exceptions I wrote down), and neither did I saying anything about the stability of `pkgs` here. Personally I _am_ also a strong proponent of ensuring the rest of Nixpkgs to be fairly stable (I even [proposed a bachelor thesis topic](https://infinisil.com/nix-api-tracker.pdf) for this!), but that's not on my priorities right now.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- gitbutler
+- pgrok
+- pgrok.server
+- pnpm
+- renovate
+- stylelint-lsp
+- surrealist
+- youtube-music
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322753
+base-commit: 9d5a155f721193f5ed60a9b660376e9a7337ebf1

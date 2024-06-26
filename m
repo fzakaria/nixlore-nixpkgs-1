@@ -1,48 +1,47 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Explain cabalSdist test
-Date: Wed, 26 Jun 2024 03:05:06 +0000
-Message-ID: <322556.patch.0c1fbe5fc5ac@nixpkgs.nixlore.dev>
-In-Reply-To: <322556@nixpkgs.nixlore.dev>
-References: <322556@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/83] terraform-providers: update 2024-06-26
+Date: Wed, 26 Jun 2024 03:09:56 +0000
+Message-ID: <322557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322556/commits/0c1fbe5fc5ac3ba43f26f86e4ddc057a1c58bb61
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322557
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/haskell/cabalSdist/default.nix         | 5 +++++
- pkgs/test/haskell/cabalSdist/local/generated.nix | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/test/haskell/cabalSdist/default.nix b/pkgs/test/haskell/cabalSdist/default.nix
-index 1031e51e4f14..c0a9d406a503 100644
---- a/pkgs/test/haskell/cabalSdist/default.nix
-+++ b/pkgs/test/haskell/cabalSdist/default.nix
-@@ -12,6 +12,11 @@ lib.recurseIntoAttrs rec {
- 
-   localFromCabalSdist = haskellPackages.buildFromCabalSdist localRaw;
- 
-+  # NOTE: ./local refers to the "./." path in `./local/generated.nix`.
-+  # This test makes sure that localHasNoDirectReference can actually fail if
-+  # it doesn't do anything. If this test fails, either the test setup was broken,
-+  # or Haskell packaging has changed the way `src` is treated in such a way that
-+  # either the test or the design of `buildFromCabalSdist` needs to be reconsidered.
-   assumptionLocalHasDirectReference = runCommand "localHasDirectReference" {
-     drvPath = builtins.unsafeDiscardOutputDependency localRaw.drvPath;
-   } ''
-diff --git a/pkgs/test/haskell/cabalSdist/local/generated.nix b/pkgs/test/haskell/cabalSdist/local/generated.nix
-index bfa299962bcb..fae1e45f3d97 100644
---- a/pkgs/test/haskell/cabalSdist/local/generated.nix
-+++ b/pkgs/test/haskell/cabalSdist/local/generated.nix
-@@ -3,7 +3,7 @@
- mkDerivation {
-   pname = "local";
-   version = "0.1.0.0";
--  src = ./.;
-+  src = ./.; # also referred to as ./local in the test; these are the same path constants
-   isLibrary = false;
-   isExecutable = true;
-   executableHaskellDepends = [ base ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322557
+base-commit: 267d115a04e93a3487d3c2c26e3af5704a0144cc

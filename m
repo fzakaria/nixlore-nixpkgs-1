@@ -1,27 +1,26 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Rookeur" <Rookeur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
-Date: Wed, 26 Jun 2024 17:40:14 +0000
-Message-ID: <322388.rc1655284856@nixpkgs.nixlore.dev>
-In-Reply-To: <322388.rc1654690273@nixpkgs.nixlore.dev>
-References: <322388@nixpkgs.nixlore.dev> <322388.rc1654690273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryninja: init at 4.0.0
+Date: Wed, 26 Jun 2024 18:07:10 +0000
+Message-ID: <322496.rc1655317805@nixpkgs.nixlore.dev>
+In-Reply-To: <322496.rc1654401711@nixpkgs.nixlore.dev>
+References: <322496@nixpkgs.nixlore.dev> <322496.rc1654401711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1655284856
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322496#discussion_r1655317805
+X-GitHub-Login: Rookeur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-> @@ -83,10 +83,24 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-> [...]
-> +  # The clang integrated assembler recognises this as valid,
-> +  # but unfortunately the cctools^gas GNU assembler does not;
-> +  # it instead uses MOVD as the mnemonic.
-> +  # The assembly that a GCC build emits is determined at build time
-> +  # and cannot be changed afterwards.
-> +  #
-> +  # To build GNAT on x86-64 Darwin, therefore,
-> +  # we need both the clang _and_ the cctools^gas assemblers to be available:
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -149,6 +149,12 @@ in mkLicense lset) ({
+>      fullName = " BitTorrent Open Source License v1.1";
+>    };
+>  
+> +  binaryninja = {
+> +    fullName = "Binaryninja Non-Commercial License Agreement";
+> +    url = "https://docs.binary.ninja/about/license.html";
+> +    free = false;
+> +  };
 
-Flake syntax? Surely that's experimental just like Flakes are : )
+fixed

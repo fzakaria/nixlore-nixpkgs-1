@@ -1,17 +1,23 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Wed, 26 Jun 2024 02:49:27 +0000
-Message-ID: <310466.c2190443404@nixpkgs.nixlore.dev>
-In-Reply-To: <310466@nixpkgs.nixlore.dev>
-References: <310466@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 05:56:08 +0000
+Message-ID: <310466.rc1654078795@nixpkgs.nixlore.dev>
+In-Reply-To: <310466.patch.535dd96948f0@nixpkgs.nixlore.dev>
+References: <310466@nixpkgs.nixlore.dev> <310466.patch.535dd96948f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#issuecomment-2190443404
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1654078795
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of the latest staging, which significantly trims down this PR by not including the past commits. Since this doesn't cause many rebuilds due to not including the mass rebuild commits from the JDK bump, I'll switch to master once I get the chance (and once OfBorg finishes eval and I properly know how many rebuilds it is)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15945,7 +15919,7 @@ with pkgs;
+>  
+>    hugs = callPackage ../development/interpreters/hugs { };
+>  
+> -  inherit (javaPackages) openjfx11 openjfx15 openjfx17 openjfx19 openjfx20 openjfx21 openjfx22;
+> +  inherit (javaPackages) openjfx11 openjfx17 openjfx19 openjfx20 openjfx21 openjfx22;
 
-(Okay now it's rebased on top of latest staging)
+And `openjfx11` is still alive?

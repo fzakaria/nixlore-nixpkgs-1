@@ -1,28 +1,49 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "muni-corn" <muni-corn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metadata: init at 0.1.9
-Date: Wed, 26 Jun 2024 23:46:12 +0000
-Message-ID: <322773.rc1655644302@nixpkgs.nixlore.dev>
-In-Reply-To: <322773.patch.179a8e8eba84@nixpkgs.nixlore.dev>
-References: <322773@nixpkgs.nixlore.dev> <322773.patch.179a8e8eba84@nixpkgs.nixlore.dev>
+Subject: `canberra-boot` and systemd services are missing from `libcanberra`
+Date: Wed, 26 Jun 2024 23:49:07 +0000
+Message-ID: <322774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322773#discussion_r1655644302
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322774
+X-GitHub-Login: muni-corn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/metadata/package.nix b/pkgs/by-name/me/metadata/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-OFWdCV9Msy/mNaSubqoJi4tBiFqL7RuWWQluSnKe4fU=";
-> +  };
-> +
-> +  cargoHash = "sha256-F5jXS/W600nbQtu1FD4+DawrFsO+5lJjvAvTiFKT840=";
-> +
-> +  # Build-time
+### Describe the bug
 
-```suggestion
+`canberra-boot`, which is offered by most Linux distributions where `libcanberra` is installed, is not present in NixOS. Its systemd services aren't available either. I'd like to be able to have an easy way to play sounds on boot and shutdown and this seems like the usual way to do it on other Linux distributions :grin: 
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `libcanberra` (whether via `nix-env`, `environment.systemPackages` option, etc)
+
+### Expected behavior
+`canberra-boot` should be available and executable.
+systemd services such as `canberra-system-bootup.service`, `canberra-system-shutdown.service`, and `canberra-system-shutdown-reboot.service` should be available to enable.  
+
+### Notify maintainers
+
+@RossComputerGuy 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.33, NixOS, 24.11 (Vicuna), 24.11.20240622.a71e967`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.23.0`
+ - nixpkgs: `/nix/store/yqy82fn77fy3rv7lpwa9m11w3a2nnqg5-source`
 ```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322774

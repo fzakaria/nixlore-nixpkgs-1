@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.pyogrio:_0.8.0_=E2=86=92_0.9.?= =?utf-8?q?0?=
-Date: Wed, 26 Jun 2024 18:00:52 +0000
-Message-ID: <321059.merged.1719424852@nixpkgs.nixlore.dev>
-In-Reply-To: <321059@nixpkgs.nixlore.dev>
-References: <321059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools: update aarch64 gnu
+Date: Wed, 26 Jun 2024 19:11:54 +0000
+Message-ID: <321118.c2192452755@nixpkgs.nixlore.dev>
+In-Reply-To: <321118@nixpkgs.nixlore.dev>
+References: <321118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321059
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321118#issuecomment-2192452755
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4c8df48c6aad835d4c4971c0b690ca8dc6c6ca.
+I'm confused about the relationship between the musl and gnu toolchains here - you point at a build of the musl bootstrap tools on hydra.
+
+It's also not totally clear where the hash `dk28gq49ckmgwpnx36709ff0hxnkmqpk-stdenv-bootstrap-tools` comes from.

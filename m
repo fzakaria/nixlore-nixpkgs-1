@@ -1,50 +1,58 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "xterm: patch from alpine to fix pty on musl"
-Date: Wed, 26 Jun 2024 15:56:01 +0000
-Message-ID: <322668.patch.5b2bbd8be584@nixpkgs.nixlore.dev>
-In-Reply-To: <322668@nixpkgs.nixlore.dev>
-References: <322668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandoc: apply patch removing the usage of polyfill.io in the templates
+Date: Wed, 26 Jun 2024 16:03:18 +0000
+Message-ID: <322669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322668/commits/5b2bbd8be584710f47005462715b188e3313392b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322669
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8fa7634819a8be91cec4ace7f64ac77e1c1caedb.
+## Description of changes
 
-This patch no longer applies.  According to Alpine, it's obsolete and
-can be removed.
+If you output HTML with MathJax content Pandoc might uses a JS library provided by cdn.polyfill.io which is now considered to be a bad actor.
 
-Link: https://git.alpinelinux.org/aports/commit/community/xterm?id=4f6616a979b19375b8100f7ba4fd79554e91bb61
-Fixes: 3bf2356a5343 ("xterm: 390 -> 392 (#311472)")
+https://sansec.io/research/polyfill-supply-chain-attack
+
+Pandoc does not use this domain in recent versions but upgrading it seems more complex right now (and it will be done in the Haskell package set upgrade) especially if we consider backports to the stable releases.
+
+To reproduce the issue:
+1. Create a file `math.text` with the following content `$a^2 + b^2 = c^2$`
+2. Call `pandoc` with `pandoc math.text -s --mathjax -o ex.html`
+3. Look at the injected scripts in `ex.html`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/terminal-emulators/xterm/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-index 9992a6bae95d..5276876cad3f 100644
---- a/pkgs/applications/terminal-emulators/xterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/xterm/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, xorg, ncurses, freetype, fontconfig
-+{ lib, stdenv, fetchurl, xorg, ncurses, freetype, fontconfig
- , pkg-config, makeWrapper, nixosTests, gitUpdater
- , nix, gnused, coreutils, enableDecLocator ? true }:
- 
-@@ -32,13 +32,7 @@ stdenv.mkDerivation rec {
-     xorg.luit
-   ];
- 
--  patches = [ ./sixel-256.support.patch ]
--    ++ lib.optional stdenv.hostPlatform.isMusl (fetchpatch {
--      name = "posix-ptys.patch";
--      url =
--        "https://git.alpinelinux.org/aports/plain/community/xterm/posix-ptys.patch?id=3aa532e77875fa1db18c7fcb938b16647031bcc1";
--      sha256 = "0czgnsxkkmkrk1idw69qxbprh0jb4sw3c24zpnqq2v76jkl7zvlr";
--    });
-+  patches = [ ./sixel-256.support.patch ];
- 
-   configureFlags = [
-     "--enable-wide-chars"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322669
+base-commit: 876d59bacef801bb938683100bbdcf0695f7197f

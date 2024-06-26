@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlx-overlay-s: 0.4.1 -> 0.4.2
-Date: Wed, 26 Jun 2024 16:20:43 +0000
-Message-ID: <321863.c2192105595@nixpkgs.nixlore.dev>
-In-Reply-To: <321863@nixpkgs.nixlore.dev>
-References: <321863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stevenblack-blocklist: rev bump and improvements of module + package
+Date: Wed, 26 Jun 2024 17:02:18 +0000
+Message-ID: <321649.c2192219706@nixpkgs.nixlore.dev>
+In-Reply-To: <321649@nixpkgs.nixlore.dev>
+References: <321649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321863#issuecomment-2192105595
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#issuecomment-2192219706
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+All the users of this package are going to use all parts of this package at some point so I wouldn't concern yourself with the download sizes for Hydra, but rather worry about splitting the package up into outputs so users can use relevant parts for their usecases instead of downloading the entire `src`, and the host files seems to be where the big file sizes are coming from anyways, seemingly averaging around 3MBs per host file.

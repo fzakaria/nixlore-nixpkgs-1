@@ -1,19 +1,29 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: allow access to podman socket
-Date: Wed, 26 Jun 2024 10:04:19 +0000
-Message-ID: <322403.r2141340871@nixpkgs.nixlore.dev>
-In-Reply-To: <322403@nixpkgs.nixlore.dev>
-References: <322403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2022-09-29 -> 2024-06-17a
+Date: Wed, 26 Jun 2024 10:05:26 +0000
+Message-ID: <322421.rc1654519396@nixpkgs.nixlore.dev>
+In-Reply-To: <322421.rc1654387355@nixpkgs.nixlore.dev>
+References: <322421@nixpkgs.nixlore.dev> <322421.rc1654387355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322403#pullrequestreview-2141340871
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322421#discussion_r1654519396
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/admin/boulder/default.nix b/pkgs/tools/admin/boulder/default.nix
+> @@ -1,50 +1,152 @@
+> [...]
+>      ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\""
+>    '';
+>  
+>    preCheck = ''
+>      # Test all targets.
+>      unset subPackages
+>  
+> +    # Skip tests that fail.
 
-Diff is looking fine by me (but I don't have a podman setup to test this)
+After giving it some thought, @azahi, I think maintainability here is more important than skipping tests instead of removing them.
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+I went ahead and removed commit  https://github.com/NixOS/nixpkgs/commit/cc2ad6e42585c1ad75193ce95ce37f7d0bdd3064 from this PR that introduced skipping tests.

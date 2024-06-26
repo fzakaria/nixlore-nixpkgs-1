@@ -1,79 +1,51 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "dairyisscary" <dairyisscary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/polkit: Add package option
-Date: Wed, 26 Jun 2024 09:43:08 +0000
-Message-ID: <322607.patch.cbce6cb47044@nixpkgs.nixlore.dev>
-In-Reply-To: <322607@nixpkgs.nixlore.dev>
-References: <322607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.94.1 -> 0.95.0
+Date: Wed, 26 Jun 2024 09:48:24 +0000
+Message-ID: <322608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322607/commits/cbce6cb47044f93af986dc0d9fa0e243b8851617
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322608
+X-GitHub-Login: dairyisscary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overlaying polkit results in a lot of rebuilds thus it makes sense to
-add a package option.
+## Description of changes
+I re-enabled the tests in the nushell package, only skipping the tests that don't work. I also
+captured more of the implementation of `rustPlatform.buildRustPackage`'s checkPhase.
 
-Assists in using the patch needed to fix https://www.github.com/NixOS/nixpkgs/issues/18012
+https://www.nushell.sh/blog/2024-06-25-nushell_0_95_0.html
 
-(cherry picked from commit b61e0ff19bbda7b9962b30c912e1a789e0ced1c2)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/security/polkit.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-index f7ee4f0068dd..76f623096fb7 100644
---- a/nixos/modules/security/polkit.nix
-+++ b/nixos/modules/security/polkit.nix
-@@ -14,6 +14,8 @@ in
- 
-     security.polkit.enable = mkEnableOption "polkit";
- 
-+    security.polkit.package = mkPackageOption pkgs "polkit" { };
-+
-     security.polkit.debug = mkEnableOption "debug logs from polkit. This is required in order to see log messages from rule definitions";
- 
-     security.polkit.extraConfig = mkOption {
-@@ -57,13 +59,13 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    environment.systemPackages = [ pkgs.polkit.bin pkgs.polkit.out ];
-+    environment.systemPackages = [ cfg.package.bin cfg.package.out ];
- 
--    systemd.packages = [ pkgs.polkit.out ];
-+    systemd.packages = [ cfg.package.out ];
- 
-     systemd.services.polkit.serviceConfig.ExecStart = [
-       ""
--      "${pkgs.polkit.out}/lib/polkit-1/polkitd ${optionalString (!cfg.debug) "--no-debug"}"
-+      "${cfg.package.out}/lib/polkit-1/polkitd ${optionalString (!cfg.debug) "--no-debug"}"
-     ];
- 
-     systemd.services.polkit.restartTriggers = [ config.system.path ];
-@@ -82,7 +84,7 @@ in
-         ${cfg.extraConfig}
-       ''; #TODO: validation on compilation (at least against typos)
- 
--    services.dbus.packages = [ pkgs.polkit.out ];
-+    services.dbus.packages = [ cfg.package.out ];
- 
-     security.pam.services.polkit-1 = {};
- 
-@@ -91,13 +93,13 @@ in
-         { setuid = true;
-           owner = "root";
-           group = "root";
--          source = "${pkgs.polkit.bin}/bin/pkexec";
-+          source = "${cfg.package.bin}/bin/pkexec";
-         };
-       polkit-agent-helper-1 =
-         { setuid = true;
-           owner = "root";
-           group = "root";
--          source = "${pkgs.polkit.out}/lib/polkit-1/polkit-agent-helper-1";
-+          source = "${cfg.package.out}/lib/polkit-1/polkit-agent-helper-1";
-         };
-     };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322608
+base-commit: 909f74453ef69cf26af6be9fa59e0908a98bd79b

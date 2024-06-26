@@ -1,15 +1,15 @@
-From: "if-loop69420" <if-loop69420@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland-satellite: init at 0.4
-Date: Wed, 26 Jun 2024 09:12:56 +0000
-Message-ID: <322396.c2191206809@nixpkgs.nixlore.dev>
-In-Reply-To: <322396@nixpkgs.nixlore.dev>
-References: <322396@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bsddb3-6.2.9
+Date: Wed, 26 Jun 2024 09:12:58 +0000
+Message-ID: <322424.closed.1719393178@nixpkgs.nixlore.dev>
+In-Reply-To: <322424@nixpkgs.nixlore.dev>
+References: <322424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322396#issuecomment-2191206809
-X-GitHub-Login: if-loop69420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322424
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed all suggestions you had
+Closed.

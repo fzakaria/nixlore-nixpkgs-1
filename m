@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Tue, 25 Jun 2024 17:26:32 +0000
-Message-ID: <272380.rc1653252510@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 22:39:40 +0000
+Message-ID: <272380.rc1655596298@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.rc1428607608@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.rc1428607608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1653252510
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1655596298
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/gradle/update-deps.nix b/pkgs/build-support/gradle/update-deps.nix
-> @@ -0,0 +1,154 @@
+> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+> @@ -0,0 +1,137 @@
 > [...]
-> +  popd
-> +  ${preBuildNoSandbox}
-> +  # nsjail isn't necessary, it's only used to prevent messy build scripts from touching ~
-> +  ${nsjail}/bin/nsjail \
-> +    -N --keep_caps --chroot / --disable_rlimits \
-> +    -T /home -T /root -R ${path} \
-> +    ${lib.escapeShellArgs (map (x: "-E${x}") keep)} \
-> +    -E NIX_PATH=nixpkgs=${path} \
+> +  is the package name
+> +- `pname` - an alias for `attrPath`, for convenience. This should only
+> +  be used when `attrPath` matches `pname`
+> +- `code` - allows you to completely override the Nix code used to
+> +  evaluate the package (only relevant for downstream, non-nixpkgs
+> +  projects)
+> +- `attrOverrides` - allows you to override certain attributes of the
+> +  derivation that will be used for copying the source from
 
-Somehow this path is forced to be flake-based? It always copies Nixpkgs to the Nix store, even when building without flakes which basically changes the fetcher script it every time as the result symlink always changes.
+this is attrOverrides, not overrideAttrs

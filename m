@@ -1,27 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
-Date: Tue, 25 Jun 2024 23:51:15 +0000
-Message-ID: <318552.rc1653751527@nixpkgs.nixlore.dev>
-In-Reply-To: <318552.rc1652662011@nixpkgs.nixlore.dev>
-References: <318552@nixpkgs.nixlore.dev> <318552.rc1652662011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn-365: init at 12.8.2.16969
+Date: Wed, 26 Jun 2024 11:43:21 +0000
+Message-ID: <318537.c2191485814@nixpkgs.nixlore.dev>
+In-Reply-To: <318537@nixpkgs.nixlore.dev>
+References: <318537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#discussion_r1653751527
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318537#issuecomment-2191485814
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doomsday-engine/generic.nix b/pkgs/by-name/do/doomsday-engine/generic.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  meta = {
-> +    description = "Doom / Heretic / Hexen port with enhanced graphics";
-> +    homepage = "https://dengine.net/";
-> +    license = with lib.licenses; [
-> +      gpl3 # Applications
-> +      lgpl3 # Core libraries
-> +    ];
-> +    maintainers = with lib.maintainers; [ pluiedev ];
+> It‘s better to add an separate package for wpsoffice-cn-365, it is too complicated to have three versions in the wps package at the same time
 
-It's `doomsday`, actually :p
+For me, it is fine to keep `wpsoffice-cn-365` at the same package, as most of the changes (dependencies, binary patches, etc.) are expected to be shareable as the personal variant reaches `12` version. Should not burden too much maintenance effort in foreseeable future.

@@ -1,27 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: remove deprecated functions and attributes
-Date: Wed, 26 Jun 2024 23:58:22 +0000
-Message-ID: <322755.rc1655658158@nixpkgs.nixlore.dev>
-In-Reply-To: <322755.patch.a426ee8396fa@nixpkgs.nixlore.dev>
-References: <322755@nixpkgs.nixlore.dev> <322755.patch.a426ee8396fa@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libavutil
+Date: Wed, 26 Jun 2024 23:59:30 +0000
+Message-ID: <322768.c2192812214@nixpkgs.nixlore.dev>
+In-Reply-To: <322768@nixpkgs.nixlore.dev>
+References: <322768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322755#discussion_r1655658158
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322768#issuecomment-2192812214
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1372,30 +1350,14 @@ let
-> [...]
-> -    (k: lib.warn "External use of `lib.modules.${k}` is deprecated. If your use case isn't covered by non-deprecated functions, we'd like to know more and perhaps support your use case well, instead of providing access to these low level functions. In this case please open an issue in https://github.com/nixos/nixpkgs/issues/.")
-> -    {
-> -      inherit
-> -        applyModuleArgsIfFunction
-> -        dischargeProperties
-> -        mergeModules
-> -        mergeModules'
-> -        pushDownProperties
+`libavutil` seems to already be in `ffmpeg.dev` if I'm not mistaken.
 
-I'm not sure about this one, check https://github.com/NixOS/nixpkgs/issues/238592. And ping @roberth about these
+```
+> nix-shell -p ffmpeg.dev
+> ls /nix/store/wcki8li0sdcx3gks1n44fjp1qqy1nm1s-ffmpeg-6.1.1-dev/include/
+libavcodec  libavdevice  libavfilter  libavformat  libavutil  libpostproc  libswresample  libswscale
+```

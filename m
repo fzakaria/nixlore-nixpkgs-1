@@ -1,26 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] choose-gui: init 1.3.1
-Date: Wed, 26 Jun 2024 11:05:58 +0000
-Message-ID: <288931.rc1654614119@nixpkgs.nixlore.dev>
-In-Reply-To: <288931.rc1652569976@nixpkgs.nixlore.dev>
-References: <288931@nixpkgs.nixlore.dev> <288931.rc1652569976@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 22:15:11 +0000
+Message-ID: <288931.c2192710794@nixpkgs.nixlore.dev>
+In-Reply-To: <288931@nixpkgs.nixlore.dev>
+References: <288931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288931#discussion_r1654614119
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288931#issuecomment-2192710794
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/choose-gui/package.nix b/pkgs/by-name/ch/choose-gui/package.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, fetchurl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "choose-gui";
-> +  version = "1.3.1";
-> +
-> +  src = fetchurl {
+Result of `nixpkgs-review pr 288931` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It is ideal to build everything from sources.
-If some binary is being used, it has to be flagged as a binary package.
+  1 package built:
+
+- choose-gui

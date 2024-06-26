@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvemap: 0.0.6 -> 0.0.7
-Date: Wed, 26 Jun 2024 17:26:39 +0000
-Message-ID: <322527.merged.1719422799@nixpkgs.nixlore.dev>
-In-Reply-To: <322527@nixpkgs.nixlore.dev>
-References: <322527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Wed, 26 Jun 2024 17:27:09 +0000
+Message-ID: <322388.rc1655270204@nixpkgs.nixlore.dev>
+In-Reply-To: <322388.rc1654707076@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev> <322388.rc1654707076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1655270204
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f169a20c495f7a57015330d4fddd30de72c53b2f.
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -266,10 +265,98 @@ in
+> [...]
+> +            for tool in "''${cctools[@]}"; do
+> +              toolsrc="${bootstrapTools}/bin/$tool"
+> +              if [ -e "$toolsrc" ]; then
+> +                ln -s "$toolsrc" "$out/bin"
+> +              fi
+> +            done
+> +
+> +            # Copy only the required headers to avoid accidentally linking headers that belong to other packages,
+
+Using symlinks caused problems building Libsystem IIRC.

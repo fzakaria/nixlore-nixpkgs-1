@@ -1,19 +1,23 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: 2024.1 -> 2024.3
-Date: Wed, 26 Jun 2024 15:03:34 +0000
-Message-ID: <322188.c2191941212@nixpkgs.nixlore.dev>
-In-Reply-To: <322188@nixpkgs.nixlore.dev>
-References: <322188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] common-updater-scripts: add allowedVersions parameter
+Date: Wed, 26 Jun 2024 15:08:23 +0000
+Message-ID: <322284.rc1655064833@nixpkgs.nixlore.dev>
+In-Reply-To: <322284.rc1654886170@nixpkgs.nixlore.dev>
+References: <322284@nixpkgs.nixlore.dev> <322284.rc1654886170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322188#issuecomment-2191941212
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322284#discussion_r1655064833
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+> @@ -130,7 +130,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    passthru.updateScript = gitUpdater {
+> -    ignoredVersions = "^[^.]+$|.*-android$";
+> +    allowedVersions = "\\.";
 
-  1 package built:
-
-- mullvad
+Yes, if both `allowedVersions` and `ignoredVersions` are specified, a version must pass both tests to be considered.

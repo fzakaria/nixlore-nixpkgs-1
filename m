@@ -1,15 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/polkit: Add package option
-Date: Wed, 26 Jun 2024 09:42:38 +0000
-Message-ID: <322194.merged.1719394958@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 09:43:08 +0000
+Message-ID: <322194.c2191265350@nixpkgs.nixlore.dev>
 In-Reply-To: <322194@nixpkgs.nixlore.dev>
 References: <322194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322194
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322194#issuecomment-2191265350
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ecc3cd35bf1550997be0e0a6d3854093cca95bb.
+Successfully created backport PR for `release-24.05`:
+- #322607

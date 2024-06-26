@@ -1,19 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] centerpiece: fix for x11
-Date: Wed, 26 Jun 2024 18:29:59 +0000
-Message-ID: <322553.c2192385207@nixpkgs.nixlore.dev>
-In-Reply-To: <322553@nixpkgs.nixlore.dev>
-References: <322553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryninja: init at 4.0.0
+Date: Wed, 26 Jun 2024 18:30:55 +0000
+Message-ID: <322496.rc1655350966@nixpkgs.nixlore.dev>
+In-Reply-To: <322496.patch.04fda2b9a042@nixpkgs.nixlore.dev>
+References: <322496@nixpkgs.nixlore.dev> <322496.patch.04fda2b9a042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322553#issuecomment-2192385207
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322496#discussion_r1655350966
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/bi/binary-ninja/package.nix b/pkgs/by-name/bi/binary-ninja/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    src = fetchurl {
+> +      url = "https://web.archive.org/web/20240625203027/https://cdn.binary.ninja/installers/binaryninja_free_linux.zip";
+> +      hash = "sha256-Q9CR3UVPzFzCHFrMxIdGrQ0RqL0L566MBZnGG/3nOB4=";
+> +    };
+> +
+> +    nativeBuildInputs = [
+> +        unzip
+> +        autoPatchelfHook
 
-  1 package built:
-
-- centerpiece
+Indentation is inconsistent.  We use two spaces for Nix code.

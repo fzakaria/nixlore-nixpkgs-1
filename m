@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Drop unused icu versions
-Date: Wed, 26 Jun 2024 09:00:09 +0000
-Message-ID: <322277.merged.1719392409@nixpkgs.nixlore.dev>
-In-Reply-To: <322277@nixpkgs.nixlore.dev>
-References: <322277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.6.3 -> 1.6.5
+Date: Wed, 26 Jun 2024 09:05:21 +0000
+Message-ID: <322471.r2141195232@nixpkgs.nixlore.dev>
+In-Reply-To: <322471@nixpkgs.nixlore.dev>
+References: <322471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322471#pullrequestreview-2141195232
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca48a251565682e14eee57e94e4e71829d67504e.
+Approved.
+
+LGTM, Thanks!
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

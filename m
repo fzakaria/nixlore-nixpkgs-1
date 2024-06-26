@@ -1,32 +1,20 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "StridBot" <StridBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: graphexp
-Date: Wed, 26 Jun 2024 09:31:18 +0000
-Message-ID: <322606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.{git-standup, pnpm}: Remove from nodePackages
+Date: Wed, 26 Jun 2024 09:41:55 +0000
+Message-ID: <322580.c2191263237@nixpkgs.nixlore.dev>
+In-Reply-To: <322580@nixpkgs.nixlore.dev>
+References: <322580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322606
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322580#issuecomment-2191263237
+X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 322580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Graphexp is a lightweight web interface to explore and display a graph stored in a Gremlin graph database, via the Gremlin server (version 3.2.x, 3.3.x or 3.4.x and above)
+  2 packages failed to build:
 
-**Metadata**
-
-* homepage URL: https://github.com/bricaud/graphexp
-* source URL: https://github.com/bricaud/graphexp
-* license: apache 2.0
-* platforms: web
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/322606
+- modrinth-app
+- modrinth-app-unwrapped

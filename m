@@ -1,17 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 1.9.3 -> 1.46.0, repackage with pnpm.fetchDeps
-Date: Wed, 26 Jun 2024 22:44:03 +0000
-Message-ID: <319310.c2192739538@nixpkgs.nixlore.dev>
-In-Reply-To: <319310@nixpkgs.nixlore.dev>
-References: <319310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oama: init at 0.14
+Date: Thu, 27 Jun 2024 07:02:50 +0000
+Message-ID: <319267.c2193947317@nixpkgs.nixlore.dev>
+In-Reply-To: <319267@nixpkgs.nixlore.dev>
+References: <319267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319310#issuecomment-2192739538
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319267#issuecomment-2193947317
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the last few hours I updated this package from 1.45.1 to 1.46.0 and removed the pnpm version patch.
+I had to add a redirect. Just using `http2_3_0_3` and `warp_3_3_30` caused `warp` build to fail with:
+```
+Configuring warp-3.3.30...
+CallStack (from HasCallStack):
+  withMetadata, called at libraries/Cabal/Cabal/src/Distribution/Simple/Utils.hs:368:14 in Cabal-3.10.3.0:Distribution.Simple.Utils
+Error: Setup: Encountered missing or private dependencies:
+http2 >=3.0 && <5
+```
+Found the solution on [discord](https://discourse.nixos.org/t/haskell-project-with-private-dependency-that-should-come-from-another-haskellpackage-causes-encountered-missing-or-private-dependencies/26742/2).
 
-Tested it on x86_64 and aarch64 linux, works as before.
+Also bumped the version as I just saw a new release from yesterday :)

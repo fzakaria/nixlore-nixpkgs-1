@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "C0Florent" <C0Florent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
-Date: Thu, 27 Jun 2024 21:39:43 +0000
-Message-ID: <322988.c2195705704@nixpkgs.nixlore.dev>
-In-Reply-To: <322988@nixpkgs.nixlore.dev>
-References: <322988@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_`lua`_5.2_=E2=86=92_5.4?=
+Date: Thu, 27 Jun 2024 21:40:17 +0000
+Message-ID: <323016.c2195706286@nixpkgs.nixlore.dev>
+In-Reply-To: <323016@nixpkgs.nixlore.dev>
+References: <323016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#issuecomment-2195705704
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323016#issuecomment-2195706286
+X-GitHub-Login: C0Florent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah no, a sandboxing issue, more likely.
-```
-GLib-GIO:ERROR:../gio/tests/gsocketclient-slow.c:231:test_connection_failed: assertion failed (local_error == (g-io-error-quark, 39)): Could not connect to localhost: Can't assign requested address (g-io-error-quark, 0)
-```
-
-My check was on a machine with defaults (without sandboxing).
+That's my bad then I guess. I'm just checking if it works for my use case and then I guess I'll close as not planned if it's fine

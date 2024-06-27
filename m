@@ -1,36 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.137.6 -> 0.141.2
-Date: Thu, 27 Jun 2024 12:09:00 +0000
-Message-ID: <317564.c2194518996@nixpkgs.nixlore.dev>
-In-Reply-To: <317564@nixpkgs.nixlore.dev>
-References: <317564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
+Date: Thu, 27 Jun 2024 12:41:09 +0000
+Message-ID: <317805.rc1657066056@nixpkgs.nixlore.dev>
+In-Reply-To: <317805.rc1656768562@nixpkgs.nixlore.dev>
+References: <317805@nixpkgs.nixlore.dev> <317805.rc1656768562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317564#issuecomment-2194518996
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#discussion_r1657066056
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good now @PedroHLC !
+> diff --git a/pkgs/by-name/le/leftwm-config/package.nix b/pkgs/by-name/le/leftwm-config/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    rev = "a9f2f21ece3a01d6c36610295ae3163644d3f99e";
+> +    hash = "sha256-wyb/26EyNyBJeTDUvnMxlMiQjaCGBES8t4VteNY1I/A=";
+> +  };
+> +
+> +  cargoHash = "sha256-fiB8y4v1gc8d2gvqsgdQ4xHIjzrLxcqp8ybk09tOO8U";
+> +
+> +  meta = {
+> +    broken = (stdenv.isLinux && stdenv.isAarch64);
 
-```
-gaetan in 🌐 cuda in nixpkgs on  zed took 19m20s 
-❯ nix-build -A zed-editor
-/nix/store/0cd70ddjympqkp9d3l12n7mzl89rnyc9-zed-0.141.2
-
-gaetan in 🌐 cuda in nixpkgs on  zed 
-❯ cat result/share/applications/zed.desktop 
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Zed
-GenericName=Text Editor
-Comment=A high-performance, multiplayer code editor.
-TryExec=zed
-StartupNotify=true
-Exec=zed 
-Icon=zed
-Categories=Utility;TextEditor;Development;IDE;
-Keywords=zed;
-MimeType=text/plain;inode/directory;
+Oh yeah, is a remainder from originally. I think it kinda works for readability's sake, but I can remove it if preferred 😌 @Sigmanificient

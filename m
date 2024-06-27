@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: 2.32.0 -> 2.32.1
-Date: Thu, 27 Jun 2024 11:26:05 +0000
-Message-ID: <322868.r2145079257@nixpkgs.nixlore.dev>
-In-Reply-To: <322868@nixpkgs.nixlore.dev>
-References: <322868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-run: remove from nodePackages
+Date: Thu, 27 Jun 2024 11:28:12 +0000
+Message-ID: <322574.r2145083373@nixpkgs.nixlore.dev>
+In-Reply-To: <322574@nixpkgs.nixlore.dev>
+References: <322574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322868#pullrequestreview-2145079257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322574#pullrequestreview-2145083373
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: wegank <wegank@users.noreply.github.com>

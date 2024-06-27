@@ -1,23 +1,70 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openblas: support CPUs with more than 64 cores
+Subject: [PATCH 1/1] pipewire: 1.0.7 -> 1.2.0
 Date: Thu, 27 Jun 2024 14:33:13 +0000
-Message-ID: <322906.rc1657254059@nixpkgs.nixlore.dev>
-In-Reply-To: <322906.rc1657226775@nixpkgs.nixlore.dev>
-References: <322906@nixpkgs.nixlore.dev> <322906.rc1657226775@nixpkgs.nixlore.dev>
+Message-ID: <322933.patch.f1fb6a0e4b41@nixpkgs.nixlore.dev>
+In-Reply-To: <322933@nixpkgs.nixlore.dev>
+References: <322933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322906#discussion_r1657254059
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322933/commits/f1fb6a0e4b413024b27a2a7bfe9c6e41a04ea5d2
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -219,7 +219,7 @@ stdenv.mkDerivation (finalAttrs: {
->        CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
->        PREFIX = placeholder "out";
->        OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
-> -      NUM_THREADS = 64;
-> +      NUM_THREADS = 128;
+Also disable newly added snap support because we don't have snaps anyway.
+---
+ pkgs/development/libraries/pipewire/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-Maybe not yet (let's not do anything before we find we need it), just a general observation that if I had to override this locally I'd have to `builtins.filter` the makeFlags...
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index b810939690fe..49dc2f4dd5d2 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
+-, fetchpatch
+ , python3
+ , meson
+ , ninja
+@@ -76,7 +75,7 @@ assert ldacbtSupport -> bluezSupport;
+ 
+ stdenv.mkDerivation(finalAttrs: {
+   pname = "pipewire";
+-  version = "1.0.7";
++  version = "1.2.0";
+ 
+   outputs = [
+     "out"
+@@ -92,7 +91,7 @@ stdenv.mkDerivation(finalAttrs: {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-YzI+hkX1ZdeTfxuKaw5P9OYPtkWtUg9cNo32wLCgjNU=";
++    sha256 = "sha256-hjjiH7+JoyRTcdbPDvkUEpO72b5p8CbTD6Un/vZrHL8=";
+   };
+ 
+   patches = [
+@@ -100,12 +99,6 @@ stdenv.mkDerivation(finalAttrs: {
+     ./0060-libjack-path.patch
+     # Move installed tests into their own output.
+     ./0070-installed-tests-path.patch
+-    # fix module-roc-sink explicity specifying sender packet encoding
+-    # https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/2048
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/6acfb53884c6f3936030fe43a584bfa01c27d3ea.patch";
+-      hash = "sha256-UQTWnw2fJ8Sx+eMaUmbJEFopV3HPr63v4xVtk0z3/xM=";
+-    })
+   ];
+ 
+   strictDeps = true;
+@@ -192,6 +185,7 @@ stdenv.mkDerivation(finalAttrs: {
+     (lib.mesonBool "rlimits-install" false) # installs to /etc, we won't use this anyway
+     (lib.mesonEnable "compress-offload" true)
+     (lib.mesonEnable "man" true)
++    (lib.mesonEnable "snap" false) # we don't currently have a working snapd
+   ];
+ 
+   # Fontconfig error: Cannot load default config file

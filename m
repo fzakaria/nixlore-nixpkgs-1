@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbrowse: 2.11.2 -> 2.12.2
-Date: Thu, 27 Jun 2024 22:08:55 +0000
-Message-ID: <321386.merged.1719526135@nixpkgs.nixlore.dev>
-In-Reply-To: <321386@nixpkgs.nixlore.dev>
-References: <321386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidd: 1.30.0 -> 1.30.1
+Date: Thu, 27 Jun 2024 22:09:27 +0000
+Message-ID: <321385.merged.1719526167@nixpkgs.nixlore.dev>
+In-Reply-To: <321385@nixpkgs.nixlore.dev>
+References: <321385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321385
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 424c8f959aaae8c57bfadc789137250a7d41aeca.
+Merged into master as be25b078cae5c8faccba6016ebd77f598144534b.

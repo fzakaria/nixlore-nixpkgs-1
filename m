@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Thu, 27 Jun 2024 05:56:27 +0000
-Message-ID: <310466.rc1656503335@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 05:57:55 +0000
+Message-ID: <310466.rc1656504568@nixpkgs.nixlore.dev>
 In-Reply-To: <310466.rc1655584359@nixpkgs.nixlore.dev>
 References: <310466@nixpkgs.nixlore.dev> <310466.rc1655584359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1656503335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1656504568
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    openisns = open-isns; # Added 2020-01-28
 > +  openjfx15 = javaPackages.openjfx15; # Added 2024-05-09
 
-> One would think :)
-> 
-> Thankfully it's just JDK 16 that is out of place, to my knowledge.
+> Will admit that it is kinda weird to make it an alias right now though.
 
-This is very non-trivial, perhaps this requires a comment.
+What do you mean by "right now" do you expect that in the future we will remove this attribute? When openjdk16 will be EOL as well? I'd vote for putting it in `all-packages.nix`, along with all others.

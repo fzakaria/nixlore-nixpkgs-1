@@ -1,19 +1,23 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] cargo-tally: 1.0.46 -> 1.0.47
-Date: Thu, 27 Jun 2024 10:24:39 +0000
-Message-ID: <322867.c2194329380@nixpkgs.nixlore.dev>
-In-Reply-To: <322867@nixpkgs.nixlore.dev>
-References: <322867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makejinja: 2.6.0 -> 2.6.1
+Date: Thu, 27 Jun 2024 10:26:03 +0000
+Message-ID: <322864.r2144956283@nixpkgs.nixlore.dev>
+In-Reply-To: <322864@nixpkgs.nixlore.dev>
+References: <322864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322867#issuecomment-2194329380
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322864#pullrequestreview-2144956283
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Running the following works as expected on `x86_64-darwin`:
 
-- cargo-tally
+`nix run github:r-ryantm/nixpkgs/0783260bed864891154379119ae207cea16a36ee#makejinja -- --help`
+
+v2.6.1 only updates some dependencies due to a security issue with pdoc, so this change looks good to me!
+
+Reviewed-by: mirkolenz <mirkolenz@users.noreply.github.com>

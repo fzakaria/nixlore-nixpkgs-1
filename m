@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyopenweathermap: 0.0.10 -> 0.1.1
-Date: Thu, 27 Jun 2024 12:50:24 +0000
-Message-ID: <322902.c2194594958@nixpkgs.nixlore.dev>
-In-Reply-To: <322902@nixpkgs.nixlore.dev>
-References: <322902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.29.0 -> 15.29.1
+Date: Thu, 27 Jun 2024 12:53:00 +0000
+Message-ID: <322676.r2145278702@nixpkgs.nixlore.dev>
+In-Reply-To: <322676@nixpkgs.nixlore.dev>
+References: <322676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322902#issuecomment-2194594958
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322676#pullrequestreview-2145278702
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- home-assistant-component-tests.openweathermap
-- python311Packages.pyopenweathermap
-- python311Packages.pyopenweathermap.dist
-- python312Packages.pyopenweathermap
-- python312Packages.pyopenweathermap.dist
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

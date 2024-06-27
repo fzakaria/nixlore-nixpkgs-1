@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
-Date: Thu, 27 Jun 2024 14:29:10 +0000
-Message-ID: <319008.rc1657246830@nixpkgs.nixlore.dev>
-In-Reply-To: <319008.patch.e02af181fc6d@nixpkgs.nixlore.dev>
-References: <319008@nixpkgs.nixlore.dev> <319008.patch.e02af181fc6d@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 14:34:29 +0000
+Message-ID: <319008.rc1657256345@nixpkgs.nixlore.dev>
+In-Reply-To: <319008.rc1657246830@nixpkgs.nixlore.dev>
+References: <319008@nixpkgs.nixlore.dev> <319008.rc1657246830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#discussion_r1657246830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#discussion_r1657256345
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optionals mklAccel [ "--features=mkl" ]
 > +    ++ lib.optionals stdenv.isDarwin [ "--features=metal" ];
 
-Should we make `metal` optional on Darwin ? Like so, we could maybe build mistral-rs on `x86_64-darwin`...
+Probably doesn't hurt to do `enableMetal ? isDarwin`

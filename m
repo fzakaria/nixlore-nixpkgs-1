@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-public-api: 0.35.1 -> 0.36.0
-Date: Thu, 27 Jun 2024 10:52:10 +0000
-Message-ID: <322581.c2194375487@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 10:52:18 +0000
+Message-ID: <322581.c2194375736@nixpkgs.nixlore.dev>
 In-Reply-To: <322581@nixpkgs.nixlore.dev>
 References: <322581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322581#issuecomment-2194375487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322581#issuecomment-2194375736
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

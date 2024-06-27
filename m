@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_7: fix darwin build
-Date: Thu, 27 Jun 2024 21:02:40 +0000
-Message-ID: <322724.c2195661348@nixpkgs.nixlore.dev>
-In-Reply-To: <322724@nixpkgs.nixlore.dev>
-References: <322724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
+Date: Thu, 27 Jun 2024 21:03:46 +0000
+Message-ID: <322988.r2146517399@nixpkgs.nixlore.dev>
+In-Reply-To: <322988@nixpkgs.nixlore.dev>
+References: <322988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322724#issuecomment-2195661348
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#pullrequestreview-2146517399
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, full failed? Could you post the log?
+Approved.
 
-@ofBorg build ffmpeg_7-full
+Thanks, probably no need to wait for ofborg since this was already confirmed by a hu-man
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

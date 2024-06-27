@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "aaronpkelly" <aaronpkelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 550.54.14 -> 555.58
-Date: Thu, 27 Jun 2024 17:34:56 +0000
-Message-ID: <322963.c2195287359@nixpkgs.nixlore.dev>
-In-Reply-To: <322963@nixpkgs.nixlore.dev>
-References: <322963@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sc-im
+Date: Thu, 27 Jun 2024 17:37:38 +0000
+Message-ID: <322770.c2195291461@nixpkgs.nixlore.dev>
+In-Reply-To: <322770@nixpkgs.nixlore.dev>
+References: <322770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322963#issuecomment-2195287359
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322770#issuecomment-2195291461
+X-GitHub-Login: aaronpkelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ollama-cuda
+> @aaronpkelly Please change your Github-related secrets immediately!
 
-why does this depend on the driver :|
+@dotlambda why?

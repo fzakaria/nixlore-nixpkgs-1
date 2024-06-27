@@ -1,23 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openblas: support CPUs with more than 64 cores
-Date: Thu, 27 Jun 2024 14:18:12 +0000
-Message-ID: <322906.rc1657226775@nixpkgs.nixlore.dev>
-In-Reply-To: <322906.patch.d083aa788eb7@nixpkgs.nixlore.dev>
-References: <322906@nixpkgs.nixlore.dev> <322906.patch.d083aa788eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] linux_testing: 6.10-rc1 -> 6.10-rc2
+Date: Thu, 27 Jun 2024 14:19:35 +0000
+Message-ID: <322919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322906#discussion_r1657226775
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322919
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -219,7 +219,7 @@ stdenv.mkDerivation (finalAttrs: {
->        CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
->        PREFIX = placeholder "out";
->        OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
-> -      NUM_THREADS = 64;
-> +      NUM_THREADS = 128;
+Bot-based backport to `release-23.11`, triggered by a label in #316766.
 
-These seem like they're inconvenient to override in an overlay by the way
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322919
+base-commit: fa4e04bb37bd5350eac448c7cd97192f5221f21c

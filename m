@@ -1,19 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass: 1.17.5 -> 1.18.0
-Date: Thu, 27 Jun 2024 19:50:16 +0000
-Message-ID: <322635.r2146382390@nixpkgs.nixlore.dev>
-In-Reply-To: <322635@nixpkgs.nixlore.dev>
-References: <322635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.377 -> 0.0.380
+Date: Thu, 27 Jun 2024 19:50:18 +0000
+Message-ID: <322947.r2146382437@nixpkgs.nixlore.dev>
+In-Reply-To: <322947@nixpkgs.nixlore.dev>
+References: <322947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322635#pullrequestreview-2146382390
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322947#pullrequestreview-2146382437
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built and tested locally, works fine 👍🏻
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

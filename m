@@ -1,42 +1,71 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "Xandor Schiefer" <me@xandor.co.za>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-js-debug: darwin support
-Date: Thu, 27 Jun 2024 22:12:25 +0000
-Message-ID: <323027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-js-debug: darwin support
+Date: Thu, 27 Jun 2024 22:12:26 +0000
+Message-ID: <323027.patch.92d4b332035c@nixpkgs.nixlore.dev>
+In-Reply-To: <323027@nixpkgs.nixlore.dev>
+References: <323027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323027/commits/92d4b332035c41bd8f99b94253a3aad532ad8f02
 X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Build on Darwin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin (I don't have a macOS system, I'm counting on ofborg)
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/323027
-base-commit: 0cae0507b7c056b08d39c13611433b47f23a215d
+ pkgs/by-name/vs/vscode-js-debug/package.nix | 16 ++++++++++++++--
+ pkgs/top-level/all-packages.nix             |  4 ++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
+index 542b5cbfc811..80a13d18102c 100644
+--- a/pkgs/by-name/vs/vscode-js-debug/package.nix
++++ b/pkgs/by-name/vs/vscode-js-debug/package.nix
+@@ -1,8 +1,12 @@
+ { lib
++, stdenv
+ , buildNpmPackage
+ , fetchFromGitHub
+ , buildPackages
+ , libsecret
++, xcbuild
++, Security
++, AppKit
+ , pkg-config
+ , nodePackages
+ , runCommand
+@@ -23,9 +27,17 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-DfeaiqKadTnGzOObK01ctlavwqTMa0tqn59sLZMPvUM=";
+ 
+-  nativeBuildInputs = [ pkg-config nodePackages.node-gyp ];
++  nativeBuildInputs = [
++    pkg-config
++    nodePackages.node-gyp
++  ] ++ lib.optionals stdenv.isDarwin [ xcbuild ];
+ 
+-  buildInputs = [ libsecret ];
++  buildInputs =
++    lib.optionals (!stdenv.isDarwin) [ libsecret ]
++    ++ lib.optionals stdenv.isDarwin [
++      Security
++      AppKit
++    ];
+ 
+   postPatch = ''
+     ${lib.getExe buildPackages.jq} '
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d82d93031f0..e39ef0838c86 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35099,6 +35099,10 @@ with pkgs;
+ 
+   vscode-extensions = recurseIntoAttrs (callPackage ../applications/editors/vscode/extensions { });
+ 
++  vscode-js-debug = callPackage ../by-name/vs/vscode-js-debug/package.nix {
++    inherit (darwin.apple_sdk.frameworks) AppKit Security;
++  };
++
+   vscodium = callPackage ../applications/editors/vscode/vscodium.nix { };
+   vscodium-fhs = vscodium.fhs;
+   vscodium-fhsWithPackages = vscodium.fhsWithPackages;

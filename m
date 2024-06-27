@@ -1,75 +1,73 @@
 From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] wip
-Date: Thu, 27 Jun 2024 23:06:58 +0000
-Message-ID: <323033.patch.836c6ae960a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] wip
+Date: Thu, 27 Jun 2024 23:06:59 +0000
+Message-ID: <323033.patch.cf1559daae7f@nixpkgs.nixlore.dev>
 In-Reply-To: <323033@nixpkgs.nixlore.dev>
 References: <323033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323033/commits/836c6ae960a250ddacceba1ccc00a7f0093d3c63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323033/commits/cf1559daae7fddda88d30ccca830b5128a27e49b
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/iroh.nix | 9 +++++----
- nixos/tests/iroh.nix                                | 5 +++--
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix                    |  7 +++++++
+ .../modules/services/network-filesystems/iroh.nix  | 14 ++++----------
+ 2 files changed, 11 insertions(+), 10 deletions(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3cee0e540f84..9f30684474f5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4095,6 +4095,13 @@
+     githubId = 34543609;
+     name = "creator54";
+   };
++  crimeminister = {
++    email = "robert@crimeminister.org";
++    name = "Robert Medeiros";
++    github = "crimeminister";
++    githubId = 29072;
++    keys = [ { fingerprint = "E3BD A35E 590A 8D29 701A  9723 F448 7FA0 4BC6 44F2"; } ];
++  };
+   crinklywrappr = {
+     email = "crinklywrappr@pm.me";
+     name = "Daniel Fitzpatrick";
 diff --git a/nixos/modules/services/network-filesystems/iroh.nix b/nixos/modules/services/network-filesystems/iroh.nix
-index 91c1510be2e1..80fb3c9dd970 100644
+index 80fb3c9dd970..3e47e21819f9 100644
 --- a/nixos/modules/services/network-filesystems/iroh.nix
 +++ b/nixos/modules/services/network-filesystems/iroh.nix
-@@ -235,12 +235,10 @@ in
+@@ -234,6 +234,7 @@ in
+ 
      # Define the systemd service.
      systemd.services.iroh = {
++      depends = [ "network-online.target" ];
        after = [ "network-online.target" ];
--      before = [ "multi-user.target" ];
--      wantedBy = [ "multi-user.target" ];
  
        path = [ "/run/wrappers" pkgs.iroh ];
+@@ -258,20 +259,13 @@ in
  
--      environment.IROH_DATA_DIR = cfg.dataDir;
-+      #environment.IROH_DATA_DIR = cfg.dataDir;
- 
-       # preStart
-       # postStop
-@@ -253,9 +251,12 @@ in
-         #Group = cfg.group;
- 
-         DynamicUser = true;
-+        # /var/lib/iroh -> /var/lib/private/iroh
-         StateDirectory = "iroh";
-+        # /var/log/iroh -> /var/log/private/iroh
-+        LogsDirectory = "iroh";
-+
          #CacheDirectory = "";
--        #LogsDirectory = "";
          #ReadWritePaths = cfg.dataDir;
- 
-         # # Make sure the socket units are started before ipfs.service
-diff --git a/nixos/tests/iroh.nix b/nixos/tests/iroh.nix
-index 15643bf69c96..2c7916e25d08 100644
---- a/nixos/tests/iroh.nix
-+++ b/nixos/tests/iroh.nix
-@@ -17,7 +17,7 @@ in
-       services.iroh = {
-         enable = true;
-         listenPort = listenPort;
--        dataDir = "/mnt/iroh";
-+        #dataDir = "/mnt/iroh";
+-
+-        # # Make sure the socket units are started before ipfs.service
+-        # Sockets = [ "ipfs-gateway.socket" "ipfs-api.socket" ];
+-        #Restart = "on-failure";
+-        #RestartSec = "5s";
        };
-     };
-     # read = { config, ... }: {
-@@ -31,8 +31,9 @@ in
-     write.wait_for_open_port(${toString listenPort})
  
-     with subtest("Add and retrieve data"):
-+        machine.succeed("echo fnord0 >> test-data")
-         iroh_hash = machine.succeed(
--            "echo fnord0 >> test-data && su alice -l -c 'iroh blob add test-data' | grep Blob | cut -d ':' -f 2 | tr -d ' '"
-+            "su alice -l -c 'iroh blob add test-data' | grep Blob | cut -d ':' -f 2 | tr -d ' '"
-         )
-         machine.succeed(f"iroh blob get {iroh_hash} output.txt")
-         machine.succeed("cat output.txt | grep fnord0")
+     };
+ 
+-    #other.opts.go.here = true;
+-
+-    # meta = {
+-    #   maintainers = with lib.maintainers; [ Luflosi ];
+-    # };
++    meta = {
++      maintainers = with lib.maintainers; [ crimeminister ];
++    };
+ 
+   };
+ }

@@ -1,28 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] journalist: init at 1.0.0-unstable-2024-05-28
-Date: Thu, 27 Jun 2024 11:58:41 +0000
-Message-ID: <318324.rc1657006632@nixpkgs.nixlore.dev>
-In-Reply-To: <318324.rc1656998714@nixpkgs.nixlore.dev>
-References: <318324@nixpkgs.nixlore.dev> <318324.rc1656998714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
+Date: Thu, 27 Jun 2024 12:11:16 +0000
+Message-ID: <318552.rc1657026306@nixpkgs.nixlore.dev>
+In-Reply-To: <318552@nixpkgs.nixlore.dev>
+References: <318552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318324#discussion_r1657006632
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#discussion_r1657026306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/journalist/package.nix b/pkgs/by-name/jo/journalist/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  meta = {
-> +    description = "RSS aggregator";
-> +    homepage = "https://github.com/mrusme/journalist";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ moraxyc ];
-> +    mainProgram = "journalist";
-> +    platforms = with lib.platforms; unix ++ windows;
-> +    broken = stdenv.isDarwin; # needing some apple_sdk packages
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3674,6 +3674,8 @@ with pkgs;
+>  
+>    dpt-rp1-py = callPackage ../tools/misc/dpt-rp1-py { };
+>  
+> +  doomsday-engine3 = callPackage ../by-name/do/doomsday-engine/3.x.nix { };
 
-Ah…I don’t have any darwin device, this line is actually suggested by @0x61nas .
-https://github.com/NixOS/nixpkgs/pull/318324#discussion_r1632130955
+```suggestion
+  doomsday-engine_3 = callPackage ../by-name/do/doomsday-engine/3.nix { };
+```

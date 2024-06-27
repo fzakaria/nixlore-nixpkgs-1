@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canard: init at 0.0.2-unstable-2024-04-22
-Date: Thu, 27 Jun 2024 11:56:53 +0000
-Message-ID: <318317.merged.1719489413@nixpkgs.nixlore.dev>
-In-Reply-To: <318317@nixpkgs.nixlore.dev>
-References: <318317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] journalist: init at 1.0.0-unstable-2024-05-28
+Date: Thu, 27 Jun 2024 11:58:41 +0000
+Message-ID: <318324.rc1657006632@nixpkgs.nixlore.dev>
+In-Reply-To: <318324.rc1656998714@nixpkgs.nixlore.dev>
+References: <318324@nixpkgs.nixlore.dev> <318324.rc1656998714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318324#discussion_r1657006632
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ecd29a743fa9f53f0db17bf6558f55c64fa42b3.
+> diff --git a/pkgs/by-name/jo/journalist/package.nix b/pkgs/by-name/jo/journalist/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  meta = {
+> +    description = "RSS aggregator";
+> +    homepage = "https://github.com/mrusme/journalist";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ moraxyc ];
+> +    mainProgram = "journalist";
+> +    platforms = with lib.platforms; unix ++ windows;
+> +    broken = stdenv.isDarwin; # needing some apple_sdk packages
+
+Ah…I don’t have any darwin device, this line is actually suggested by @0x61nas .
+https://github.com/NixOS/nixpkgs/pull/318324#discussion_r1632130955

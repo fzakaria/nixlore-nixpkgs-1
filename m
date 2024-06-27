@@ -1,23 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.upb-lib: 0.5.6 -> 0.5.7
-Date: Thu, 27 Jun 2024 20:45:23 +0000
-Message-ID: <323003.c2195637808@nixpkgs.nixlore.dev>
-In-Reply-To: <323003@nixpkgs.nixlore.dev>
-References: <323003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] {jellyfin,jellyfin-web}: 10.9.6 -> 10.9.7
+Date: Thu, 27 Jun 2024 20:45:59 +0000
+Message-ID: <322992.r2146490409@nixpkgs.nixlore.dev>
+In-Reply-To: <322992@nixpkgs.nixlore.dev>
+References: <322992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323003#issuecomment-2195637808
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322992#pullrequestreview-2146490409
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Tests pass, nixpkgs-review pass
 
-- home-assistant-component-tests.upb
-- python311Packages.upb-lib
-- python311Packages.upb-lib.dist
-- python312Packages.upb-lib
-- python312Packages.upb-lib.dist
+---
+
+Result of `nixpkgs-review pr 322992` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

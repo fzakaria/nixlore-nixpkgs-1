@@ -1,23 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.4.0 -> 5.5.1
-Date: Thu, 27 Jun 2024 21:18:53 +0000
-Message-ID: <322907.c2195681486@nixpkgs.nixlore.dev>
-In-Reply-To: <322907@nixpkgs.nixlore.dev>
-References: <322907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-desktop: darwin support, add maintainer
+Date: Thu, 27 Jun 2024 21:20:47 +0000
+Message-ID: <323005.r2146538647@nixpkgs.nixlore.dev>
+In-Reply-To: <323005@nixpkgs.nixlore.dev>
+References: <323005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322907#issuecomment-2195681486
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323005#pullrequestreview-2146538647
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322907` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+LGTM for now, if these divergent more in the future I would rather prefer a file per platform but just personal preference 🙏🏻
 
-- gen-oath-safe
-- yubikey-manager
-- yubikey-manager.dist
-
-I see `yubikey-manager-qt` `meta.platforms` is `platforms.linux`, so it's not run on my `aarch64-darwin` machine.
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

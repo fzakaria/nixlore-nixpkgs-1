@@ -1,23 +1,26 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: bambu-studio, orca-sclicer: update
-Date: Thu, 27 Jun 2024 11:10:50 +0000
-Message-ID: <321685.c2194406975@nixpkgs.nixlore.dev>
-In-Reply-To: <321685@nixpkgs.nixlore.dev>
-References: <321685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.45.4 -> 1.46.1
+Date: Thu, 27 Jun 2024 11:10:56 +0000
+Message-ID: <321644.rc1656947018@nixpkgs.nixlore.dev>
+In-Reply-To: <321644.rc1649531252@nixpkgs.nixlore.dev>
+References: <321644@nixpkgs.nixlore.dev> <321644.rc1649531252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321685#issuecomment-2194406975
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321644#discussion_r1656947018
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @oddlama I added the patch, but It seems to not make any difference as far as I can tell See log: https://logs.ofborg.org/?key=nixos/nixpkgs.321685&attempt_id=061878a3-47f7-45a0-bbda-51f5019611ee
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -60,18 +60,12 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals withSsl [ openssl ];
+>  
+>    patches = [
+> +    # Allow ndsudo to use non-hardcoded `PATH`
+> +    # See https://github.com/netdata/netdata/pull/17377#issuecomment-2183017868
+> +    #     https://github.com/netdata/netdata/security/advisories/GHSA-pmhq-4cxq-wj93
+> +    ./patches/ndsudo-fix-path.patch
 
-I just saw that the bambu studio package already has a workaround for this, but the patches get overwritten in the orca slicer package. So you probably just want to remove the whole `patches = [...]`  from orca slicer to inherit them from bambu studio.
-
-This fixes the meshboolean thing, but you will still have to investigate why bambu studio fails.
-```
-orca-slicer> /build/source/src/libslic3r/ObjColorUtils.hpp:5: fatal error: opencv2/opencv.hpp: No such file or directory
-```
-But this seems like a new error.
+Сan also try replacing `"/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin"` with the full paths to programs `dmsetup`, `ssacli`, `smartctl`, etc. d.
+But this will increase package closure size.

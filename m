@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] balena-cli: 18.2.5 -> 18.2.10
-Date: Thu, 27 Jun 2024 14:15:24 +0000
-Message-ID: <322917.patch.22aa4f8ef3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <322917@nixpkgs.nixlore.dev>
-References: <322917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] qt6: 6.7.1 -> 6.7.2
+Date: Thu, 27 Jun 2024 14:15:36 +0000
+Message-ID: <322915.merged.1719497736@nixpkgs.nixlore.dev>
+In-Reply-To: <322915@nixpkgs.nixlore.dev>
+References: <322915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322917/commits/22aa4f8ef3ef6472b29192c57e6704bce62da0c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322915
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/balena-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
-index 77677b071c83..ec51b07d9e5b 100644
---- a/pkgs/tools/admin/balena-cli/default.nix
-+++ b/pkgs/tools/admin/balena-cli/default.nix
-@@ -18,16 +18,16 @@ let
-   };
- in buildNpmPackage' rec {
-   pname = "balena-cli";
--  version = "18.2.5";
-+  version = "18.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "balena-io";
-     repo = "balena-cli";
-     rev = "v${version}";
--    hash = "sha256-jlkDjZN8Uljgqy/ooaJ3a0lomEbzaPI4FuMQhKDqLMA=";
-+    hash = "sha256-HZAQpK7cai4FEBvQSIHGBdDMe4pQRXXF9DSax07rjF0=";
-   };
- 
--  npmDepsHash = "sha256-gCBrhbhbFGbsBWX8AMLxzXw8CC5hYFJwserylSCuNFU=";
-+  npmDepsHash = "sha256-9XVjyqLgi+gkEEp09P4HzmeRNINeXUC4mBmib6M6YyE=";
- 
-   postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
+Merged into release-24.05 as d2333a67a3f17fffe219edc203cbd25fc12715b6.

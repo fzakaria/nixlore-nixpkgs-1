@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuild: fix build
-Date: Thu, 27 Jun 2024 11:59:36 +0000
-Message-ID: <322288.c2194495312@nixpkgs.nixlore.dev>
-In-Reply-To: <322288@nixpkgs.nixlore.dev>
-References: <322288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.discovery30303: 0.2.1 -> 0.3.2
+Date: Thu, 27 Jun 2024 12:01:38 +0000
+Message-ID: <322362.merged.1719489698@nixpkgs.nixlore.dev>
+In-Reply-To: <322362@nixpkgs.nixlore.dev>
+References: <322362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322288#issuecomment-2194495312
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322362
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 20a0ea7875916b44335b3e15415aa359e39b12ed.

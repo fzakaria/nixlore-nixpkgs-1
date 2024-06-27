@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] journalist: init at 1.0.0-unstable-2024-05-28
-Date: Thu, 27 Jun 2024 11:54:50 +0000
-Message-ID: <318324.rc1656998714@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 11:54:58 +0000
+Message-ID: <318324.rc1656999061@nixpkgs.nixlore.dev>
 In-Reply-To: <318324.patch.b3c4da5cdf8b@nixpkgs.nixlore.dev>
 References: <318324@nixpkgs.nixlore.dev> <318324.patch.b3c4da5cdf8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318324#discussion_r1656998714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318324#discussion_r1656999061
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/jo/journalist/package.nix b/pkgs/by-name/jo/journalist/package.nix
 > @@ -0,0 +1,42 @@
 > [...]
+> +
 > +  meta = {
 > +    description = "RSS aggregator";
 > +    homepage = "https://github.com/mrusme/journalist";
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ moraxyc ];
 > +    mainProgram = "journalist";
 > +    platforms = with lib.platforms; unix ++ windows;
-> +    broken = stdenv.isDarwin; # needing some apple_sdk packages
 
-Why not just add them?
+I don't think we support go windows even

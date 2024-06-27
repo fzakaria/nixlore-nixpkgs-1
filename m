@@ -1,67 +1,103 @@
 From: "Timothy Jesionowski" <timothy.n.jesionowski+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] better-exceptions: init at 0.3.3
-Date: Thu, 27 Jun 2024 11:54:34 +0000
-Message-ID: <322887.patch.b290ac35f46e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gaphor: 2.8.2 -> 2.25.1
+Date: Thu, 27 Jun 2024 11:54:35 +0000
+Message-ID: <322887.patch.a36d2885e975@nixpkgs.nixlore.dev>
 In-Reply-To: <322887@nixpkgs.nixlore.dev>
 References: <322887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322887/commits/b290ac35f46e8856f5d07d0567bd47b5a38b864c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322887/commits/a36d2885e9751dddcba789b105b8fb3a8167e702
 X-GitHub-Login: TJesionowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../better-exceptions/default.nix             | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/better-exceptions/default.nix
+ pkgs/tools/misc/gaphor/default.nix | 42 ++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/better-exceptions/default.nix b/pkgs/development/python-modules/better-exceptions/default.nix
-new file mode 100644
-index 000000000000..cf51ac7278aa
---- /dev/null
-+++ b/pkgs/development/python-modules/better-exceptions/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
+index 68f922d4abd8..74a3c3c5b7b0 100644
+--- a/pkgs/tools/misc/gaphor/default.nix
++++ b/pkgs/tools/misc/gaphor/default.nix
+@@ -1,52 +1,66 @@
+ { lib
++, babel
++, better-exceptions
+ , buildPythonApplication
+-, fetchPypi
+ , copyDesktopItems
+-, gobject-introspection
+-, poetry-core
+-, wrapGAppsHook3
+-, gtksourceview4
+-, pango
++, defusedxml
++, dulwich
 +, fetchPypi
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "better_exceptions";
-+  version = "0.3.3";
-+
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-5Oa8GERNXwTm6JSxA4Hl6SHT1UQkBBgWLH21fp6zRTs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  meta = with lib; {
-+    description = "Pretty and helpful exceptions, automatically";
-+    homepage = "https://github.com/qix-/better-exceptions";
-+    license = licenses.mit;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff5188e5e649..5a7e6533633d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1534,6 +1534,8 @@ self: super: with self; {
+ , gaphas
+ , generic
+-, jedi
+-, pycairo
+-, pygobject3
+-, tinycss2
++, gobject-introspection
+ , gtk3
++, gtksourceview5
++, jedi
++, libadwaita
+ , librsvg
+ , makeDesktopItem
++, pango
++, pillow
++, poetry-core
++, pycairo
++, pydot
++, pygobject3
+ , python
++, tinycss2
++, wrapGAppsHook4
+ }:
  
-   betamax-serializers = callPackage ../development/python-modules/betamax-serializers { };
+ buildPythonApplication rec {
+   pname = "gaphor";
+-  version = "2.8.2";
++  version = "2.25.1";
  
-+  better-exceptions = callPackage ../development/python-modules/better-exceptions { };
-+
-   betterproto = callPackage ../development/python-modules/betterproto { };
+   format = "pyproject";
  
-   beziers = callPackage ../development/python-modules/beziers { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-+qqsSLjdY2I19fxdfkOEQ9DhTTHccUDll4O5yqtLiz0=";
++    sha256 = "sha256-9PNgU1/9RL6QXba0gn4zHCAtSV3iY0HOY1Rf6bkyzxY=";
+   };
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+     gobject-introspection
+     poetry-core
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+-    gtksourceview4
++    gtksourceview5
+     pango
+   ];
+ 
+   propagatedBuildInputs = [
++    babel
++    better-exceptions
++    defusedxml
++    dulwich
+     gaphas
+     generic
+     jedi
++    libadwaita
++    pillow
+     pycairo
++    pydot
+     pygobject3
+     tinycss2
+   ];

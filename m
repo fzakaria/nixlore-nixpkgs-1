@@ -1,49 +1,107 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basedpyright: 1.12.6 -> 1.13.1
-Date: Thu, 27 Jun 2024 22:05:28 +0000
-Message-ID: <323025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basedpyright: 1.12.6 -> 1.13.1
+Date: Thu, 27 Jun 2024 22:05:29 +0000
+Message-ID: <323025.patch.656f8892a0dc@nixpkgs.nixlore.dev>
+In-Reply-To: <323025@nixpkgs.nixlore.dev>
+References: <323025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323025/commits/656f8892a0dc736289b879bd9ebad4acc8c6ac10
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Expands on previous work by @GaetanLepage at #320941, fixing the build
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Gaetan Lepage <gaetan@glepage.com>
 ---
+ pkgs/by-name/ba/basedpyright/package.nix | 44 +++++++++++++++++++++---
+ 1 file changed, 40 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323025
-base-commit: 63e60d3b5b1115a6217683adb66e61f6e2d40408
+diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
+index d591250ba2eb..d328b64e37eb 100644
+--- a/pkgs/by-name/ba/basedpyright/package.nix
++++ b/pkgs/by-name/ba/basedpyright/package.nix
+@@ -1,4 +1,6 @@
+ {
++  stdenvNoCC,
++  python3,
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+@@ -7,13 +9,13 @@
+ }:
+ 
+ let
+-  version = "1.12.6";
++  version = "1.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "detachhead";
+     repo = "basedpyright";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1F3T+BGamFJEDAIMz684oIn4xEDbNadEh8TTG5l8fPo=";
++    hash = "sha256-dIIYHVsDSNwhedWlPnLCvB5aGgVukGLs5K84WHqQyVM=";
+   };
+ 
+   patchedPackageJSON = runCommand "package.json" { } ''
+@@ -43,7 +45,7 @@ let
+     pname = "pyright-internal";
+     inherit version src;
+     sourceRoot = "${src.name}/packages/pyright-internal";
+-    npmDepsHash = "sha256-8nXW5Z5xTr8EXxyBylxCr7C88zmRxppe8EaspFy7b6o=";
++    npmDepsHash = "sha256-OZHCAJd/O6u1LhkJZ/TK9L8s4bcXMMNVlKF3If+Ms1A=";
+     dontNpmBuild = true;
+     # FIXME: Remove this flag when TypeScript 5.5 is released
+     npmFlags = [ "--legacy-peer-deps" ];
+@@ -53,16 +55,50 @@ let
+       runHook postInstall
+     '';
+   };
++
++  docify = python3.pkgs.buildPythonApplication {
++    pname = "docify";
++    version = "unstable";
++    format = "pyproject";
++    src = fetchFromGitHub {
++      owner = "AThePeanut4";
++      repo = "docify";
++      rev = "7380a6faa6d1e8a3dc790a00254e6d77f84cbd91";
++      hash = "sha256-BPR1rc/JzdBweiWmdHxgardDDrJZVWkUIF3ZEmEYf/A=";
++    };
++    buildInputs = [ python3.pkgs.setuptools ];
++    propagatedBuildInputs = [
++      python3.pkgs.libcst
++      python3.pkgs.tqdm
++    ];
++  };
++
++  docstubs = stdenvNoCC.mkDerivation {
++    name = "docstubs";
++    inherit src;
++    buildInputs = [ docify ];
++
++    installPhase = ''
++      runHook preInstall
++      cp -r packages/pyright-internal/typeshed-fallback docstubs
++      ${docify}/bin/docify docstubs/stdlib --builtins-only --in-place
++      cp -rv docstubs "$out"
++      runHook postInstall
++    '';
++
++  };
+ in
+ buildNpmPackage rec {
+   pname = "basedpyright";
+   inherit version src;
+ 
+   sourceRoot = "${src.name}/packages/pyright";
+-  npmDepsHash = "sha256-ZFuCY2gveimFK5Hztj6k6PkeTpbR7XiyQyS5wPaNNts=";
++  npmDepsHash = "sha256-wjwF1OlR9ohrl8gWW7ctVpeCq2Fu2m1XdHOEkXt7zjA=";
+ 
+   postPatch = ''
+     chmod +w ../../
++    mkdir ../../docstubs
++    cp -r ${docstubs}/stubs ../../docstubs
+     ln -s ${pyright-root}/node_modules ../../node_modules
+     chmod +w ../pyright-internal
+     ln -s ${pyright-internal}/node_modules ../pyright-internal/node_modules

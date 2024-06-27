@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`lua`_5.2_=E2=86=92_5.4?=
-Date: Thu, 27 Jun 2024 21:33:28 +0000
-Message-ID: <323016.c2195698965@nixpkgs.nixlore.dev>
-In-Reply-To: <323016@nixpkgs.nixlore.dev>
-References: <323016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 6.5.4 -> 6.5.5
+Date: Thu, 27 Jun 2024 21:35:41 +0000
+Message-ID: <322732.merged.1719524141@nixpkgs.nixlore.dev>
+In-Reply-To: <322732@nixpkgs.nixlore.dev>
+References: <322732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323016#issuecomment-2195698965
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322732
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.lua5_4` exists
+Merged into master as 09c4cf2664f39e0036123a57b503d20f2a4fb243.

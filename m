@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n98-magerun: 2.3.0 -> 1.97.14
-Date: Thu, 27 Jun 2024 23:53:27 +0000
-Message-ID: <323045.patch.d31a476669d4@nixpkgs.nixlore.dev>
-In-Reply-To: <323045@nixpkgs.nixlore.dev>
-References: <323045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-settings: add integration with colord and fix Upower
+Date: Thu, 27 Jun 2024 23:55:17 +0000
+Message-ID: <323010.rc1657935031@nixpkgs.nixlore.dev>
+In-Reply-To: <323010.patch.baa17b510a4a@nixpkgs.nixlore.dev>
+References: <323010@nixpkgs.nixlore.dev> <323010.patch.baa17b510a4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323045/commits/d31a476669d4bad152d6cd41341f06a004de6ed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323010#discussion_r1657935031
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/n98-magerun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+> @@ -9,8 +9,11 @@
+>  , libxfce4util
+>  , libxklavier
+>  , upower
+> +, withUpower ? true
+>  , xfconf
+>  , xf86inputlibinput
+> +, colord
+> +, withColord ? false
 
-diff --git a/pkgs/development/tools/misc/n98-magerun/default.nix b/pkgs/development/tools/misc/n98-magerun/default.nix
-index c52fd68473b1..6aa101f9f83e 100644
---- a/pkgs/development/tools/misc/n98-magerun/default.nix
-+++ b/pkgs/development/tools/misc/n98-magerun/default.nix
-@@ -5,16 +5,16 @@
- 
- php81.buildComposerProject (finalAttrs: {
-   pname = "n98-magerun";
--  version = "2.3.0";
-+  version = "1.97.14";
- 
-   src = fetchFromGitHub {
-     owner = "netz98";
-     repo = "n98-magerun";
-     rev = finalAttrs.version;
--    hash = "sha256-/RffdYgl2cs8mlq4vHtzUZ6j0viV8Ot/cB/cB1dstFM=";
-+    hash = "sha256-Rs+TPHGaD8QAES1vOsQNlvflT8ng5lagQ+KmubtOgvA=";
-   };
- 
--  vendorHash = "sha256-n608AY6AQdVuN3hfVQk02vJQ6hl/0+4LVBOsBL5o3+8=";
-+  vendorHash = "sha256-lTpHWaox/5XIeWkNrYwG+V+KRPeEkQVbl+TLoi2ECNI=";
- 
-   meta = {
-     changelog = "https://magerun.net/category/magerun/";
+I guess you can have this enabled by default since the default on upstream is `auto`, and I will expect it built by default when colord is presented in builder sandbox.

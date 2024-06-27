@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michaelfranzl" <michaelfranzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.80.2 -> 2.80.3
-Date: Thu, 27 Jun 2024 18:37:13 +0000
-Message-ID: <321913.c2195438495@nixpkgs.nixlore.dev>
-In-Reply-To: <321913@nixpkgs.nixlore.dev>
-References: <321913@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd NSS module not working (nscd, nsncd, libnss, libc)
+Date: Thu, 27 Jun 2024 18:54:15 +0000
+Message-ID: <322022.c2195463622@nixpkgs.nixlore.dev>
+In-Reply-To: <322022@nixpkgs.nixlore.dev>
+References: <322022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321913#issuecomment-2195438495
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322022#issuecomment-2195463622
+X-GitHub-Login: michaelfranzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update causes aarch64-darwin failure (confirmed by reverting locally).
-Log: https://hydra.nixos.org/build/264536642/nixlog/1/tail
+@jchv I created a PR and successfully tested it using the flake from above.

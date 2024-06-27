@@ -1,21 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Thu, 27 Jun 2024 06:40:56 +0000
-Message-ID: <277531.rc1656543176@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.rc1477351615@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.rc1477351615@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 07:56:29 +0000
+Message-ID: <277531.rc1656649057@nixpkgs.nixlore.dev>
+In-Reply-To: <277531.rc1656542562@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev> <277531.rc1656542562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1656543176
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1656649057
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  postPatch = ''
+> +    # Allow using ranger out of the box without any configuration.
+> +    substituteInPlace src/core/config.c \
+> +      --replace-fail '"/usr/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh"' '"${placeholder "out"}/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh"'
+> +
 
-Sorry, but I would say having an option that is broken out of the box [^1] does add confusion, which qualifies as making stuff harder.
-
-But if anyone is else is comfortable merging this 3+ years unmaintained abandonware that requires essentially maintaining a downstream fork in Nixpkgs, they can feel free.
-
-[^1]: Generally, an `enable` option is expected to enable software. In this case, it won’t do anything until you [remove all XDG portals with alphabetically lower name](https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/issues/3#issuecomment-1314035579), or enable it for your desktop using XDG portal config (which the upstream docs say nothing about because the project was abandoned before this became an option).
+Rather than using the main repo and adding 4+ patches I think it would be more suitable to use [an active fork of the repo](https://github.com/boydaihungst/xdg-desktop-portal-termfilechooser). Owner of the fork is not a nix user but I have been using his fork for the last couple of months. I also don't mind maintaining a nix specific fork myself if his fork is not suitable for some reason.

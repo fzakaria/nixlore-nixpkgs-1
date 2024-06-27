@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjxl: 0.10.2 -> 0.10.3
-Date: Thu, 27 Jun 2024 14:09:19 +0000
-Message-ID: <322914.patch.cd0000cc6893@nixpkgs.nixlore.dev>
-In-Reply-To: <322914@nixpkgs.nixlore.dev>
-References: <322914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-staging: refactor
+Date: Thu, 27 Jun 2024 14:09:23 +0000
+Message-ID: <322653.rc1657212216@nixpkgs.nixlore.dev>
+In-Reply-To: <322653.rc1657133157@nixpkgs.nixlore.dev>
+References: <322653@nixpkgs.nixlore.dev> <322653.rc1657133157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322914/commits/cd0000cc68935ae1dc6b0a0260d7b013989c5fd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322653#discussion_r1657212216
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libjxl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -1,14 +1,14 @@
+>  {
+>    lib,
 
-diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
-index 1b0888348c59..4ae2657de914 100644
---- a/pkgs/development/libraries/libjxl/default.nix
-+++ b/pkgs/development/libraries/libjxl/default.nix
-@@ -27,7 +27,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libjxl";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     owner = "libjxl";
-     repo = "libjxl";
-     rev = "v${version}";
--    hash = "sha256-Ip/5fbzt6OfIrHJajnxEe14ppvX1hJ1FSJUBEE/h5YQ=";
-+    hash = "sha256-zk/fI1C26K5WC9QBfzS6MqPT9PiR4wmWURjOOIiNsg4=";
-     # There are various submodules in `third_party/`.
-     fetchSubmodules = true;
-   };
+Historical and aesthetic reasons.
+
+`lib` was (almost) always first since it was split from stdenv.
+And since it is almost omnipresent an rarely subjected to overriding, it makes some sense to put it first.
+
+Also, a long time ago, lib was put first (while the other attrs were put in order of appearance).

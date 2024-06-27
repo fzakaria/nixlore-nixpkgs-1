@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vpsman" <vpsman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.berkeleydb: 18.1.8 -> 18.1.10
-Date: Thu, 27 Jun 2024 10:05:21 +0000
-Message-ID: <322865.patch.e0585f03ac46@nixpkgs.nixlore.dev>
-In-Reply-To: <322865@nixpkgs.nixlore.dev>
-References: <322865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rustdesk_1.2.3_=E2=86=92_1.2.6?=
+Date: Thu, 27 Jun 2024 10:05:47 +0000
+Message-ID: <322866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322865/commits/e0585f03ac4668ca51a894eecf3e0992e9f609c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322866
+X-GitHub-Login: vpsman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/berkeleydb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: rustdesk
+- Latest released version: 1.2.6
 
-diff --git a/pkgs/development/python-modules/berkeleydb/default.nix b/pkgs/development/python-modules/berkeleydb/default.nix
-index 514a9b0c689a..bf6c93b633d3 100644
---- a/pkgs/development/python-modules/berkeleydb/default.nix
-+++ b/pkgs/development/python-modules/berkeleydb/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "berkeleydb";
--  version = "18.1.8";
-+  version = "18.1.10";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4YMaeQv9hVdA5cEvlS8Z9kbCaYBs/DYnda/Zh4zzJVc=";
-+    hash = "sha256-QmNBoWAHqQAtmHpvTZcib46v/8saBIhIgFPTijEnyBo=";
-   };
- 
-   build-system = [ setuptools ];
+- Current version on the unstable channel: 1.2.3
+- Current version on the stable/release channel: 1.2.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@ocfox
+@Leixb
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/322866

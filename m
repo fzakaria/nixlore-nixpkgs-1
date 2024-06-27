@@ -1,13 +1,13 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Wed, 26 Jun 2024 23:15:12 +0000
-Message-ID: <310466.rc1655623676@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 05:35:22 +0000
+Message-ID: <310466.rc1656462540@nixpkgs.nixlore.dev>
 In-Reply-To: <310466.rc1655584359@nixpkgs.nixlore.dev>
 References: <310466@nixpkgs.nixlore.dev> <310466.rc1655584359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1655623676
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1656462540
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,8 @@ Content-Transfer-Encoding: 8bit
 >    openisns = open-isns; # Added 2020-01-28
 > +  openjfx15 = javaPackages.openjfx15; # Added 2024-05-09
 
-JDK 16 needs it, and 16 is being kept as it isn't presently a maintenance burden.
+> JDK 16 needs it, and 16 is being kept as it isn't presently a maintenance burden.
+> 
+> Will admit that it is kinda weird to make it an alias right now though.
 
-Will admit that it is kinda weird to make it an alias right now though.
+JDK 16 needs JFX 15? I thought all of these JFX vs JDK versions are matching.

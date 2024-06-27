@@ -1,108 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: fix building without systemd
-Date: Thu, 27 Jun 2024 07:56:24 +0000
-Message-ID: <322836.patch.e8f1c85d9fda@nixpkgs.nixlore.dev>
-In-Reply-To: <322836@nixpkgs.nixlore.dev>
-References: <322836@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_pcloud_1.14.5_=E2=86=92_1.14.6?=
+Date: Thu, 27 Jun 2024 07:58:03 +0000
+Message-ID: <322763.c2194040458@nixpkgs.nixlore.dev>
+In-Reply-To: <322763@nixpkgs.nixlore.dev>
+References: <322763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836/commits/e8f1c85d9fda5a0d9b89488955867663702553be
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322763#issuecomment-2194040458
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 124d4a0031fb ("networkmanager: 1.46.0 → 1.48.0")
----
- .../networking/networkmanager/default.nix     |  3 +
- .../networkmanager/without-systemd.patch      | 67 +++++++++++++++++++
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/tools/networking/networkmanager/without-systemd.patch
+Yeah, I've already updated pcloud two weeks ago, so it's both in `master` and `nixos-unstable` now - if you're using Flakes, try running `nix flake update` etc. 🙂 
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 381dc1582f92..034a4847abd5 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -131,6 +131,9 @@ stdenv.mkDerivation rec {
-     # Meson does not support using different directories during build and
-     # for installation like Autotools did with flags passed to make install.
-     ./fix-install-paths.patch
-+
-+    # https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/1966
-+    ./without-systemd.patch
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/tools/networking/networkmanager/without-systemd.patch b/pkgs/tools/networking/networkmanager/without-systemd.patch
-new file mode 100644
-index 000000000000..b48b21da1c85
---- /dev/null
-+++ b/pkgs/tools/networking/networkmanager/without-systemd.patch
-@@ -0,0 +1,67 @@
-+From 70d1c34b94baadc3305745cf159ea55f312beacc Mon Sep 17 00:00:00 2001
-+From: Khem Raj <raj.khem@gmail.com>
-+Date: Fri, 7 Jun 2024 14:03:15 -0700
-+Subject: [PATCH] libnm-systemd-core: Disable sd_dhcp6_client_set_duid_uuid
-+ function
-+
-+When building on musl systems ( with out systemd ), and using LLD linker
-+from LLVM project we fail to link with undefined symbols.
-+
-+This symbol is in sd_id128.c but its disabled, so let disable the functions
-+which need this function.
-+
-+| x86_64-yoe-linux-musl-ld.lld: error: undefined symbol: sd_id128_get_machine_app_specific
-+| >>> referenced by sd-dhcp-duid.c:202 (/usr/src/debug/networkmanager/1.48.0/../NetworkManager-1.48.0/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c:202)
-+| >>>               libnm-systemd-core.a.p/src_libsystemd-network_sd-dhcp-duid.c.o:(sd_dhcp_duid_set_uuid) in archive src/libnm-systemd-core/libnm-systemd-core.a
-+| x86_64-yoe-linux-musl-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-+
-+Signed-off-by: Khem Raj <raj.khem@gmail.com>
-+---
-+ src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c   | 2 ++
-+ .../src/libsystemd-network/sd-dhcp6-client.c                   | 3 ++-
-+ 2 files changed, 4 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
-+index e664a4a720..7ba502086f 100644
-+--- a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
-++++ b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
-+@@ -193,6 +193,7 @@ int sd_dhcp_duid_set_en(sd_dhcp_duid *duid) {
-+         return 0;
-+ }
-+ 
-++#if 0
-+ int sd_dhcp_duid_set_uuid(sd_dhcp_duid *duid) {
-+         sd_id128_t machine_id;
-+         int r;
-+@@ -209,6 +210,7 @@ int sd_dhcp_duid_set_uuid(sd_dhcp_duid *duid) {
-+         duid->size = offsetof(struct duid, uuid.uuid) + sizeof(machine_id);
-+         return 0;
-+ }
-++#endif
-+ 
-+ int dhcp_duid_to_string_internal(uint16_t type, const void *data, size_t data_size, char **ret) {
-+         _cleanup_free_ char *p = NULL, *x = NULL;
-+diff --git a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c
-+index 7c20116409..08c1e96b3c 100644
-+--- a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c
-++++ b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c
-+@@ -244,6 +244,7 @@ int sd_dhcp6_client_set_duid_en(sd_dhcp6_client *client) {
-+         return 0;
-+ }
-+ 
-++#if 0
-+ int sd_dhcp6_client_set_duid_uuid(sd_dhcp6_client *client) {
-+         int r;
-+ 
-+@@ -256,7 +257,7 @@ int sd_dhcp6_client_set_duid_uuid(sd_dhcp6_client *client) {
-+ 
-+         return 0;
-+ }
-+-
-++#endif
-+ int sd_dhcp6_client_set_duid_raw(sd_dhcp6_client *client, uint16_t duid_type, const uint8_t *duid, size_t duid_len) {
-+         int r;
-+ 
-+-- 
-+GitLab
-+
+I'm closing this issue, but feel free to re-open it if you find any problems with the upgrade.

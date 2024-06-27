@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Direnv support
-Date: Thu, 27 Jun 2024 13:37:47 +0000
-Message-ID: <322650.rc1657158043@nixpkgs.nixlore.dev>
-In-Reply-To: <322650.rc1656627101@nixpkgs.nixlore.dev>
-References: <322650@nixpkgs.nixlore.dev> <322650.rc1656627101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-27
+Date: Thu, 27 Jun 2024 13:38:08 +0000
+Message-ID: <322908.r2145409788@nixpkgs.nixlore.dev>
+In-Reply-To: <322908@nixpkgs.nixlore.dev>
+References: <322908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322650#discussion_r1657158043
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322908#pullrequestreview-2145409788
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.envrc b/.envrc
-> @@ -0,0 +1 @@
-> +use nix
+Approved.
 
-I guess at least the `shell.nix` is being code owned by the security team, so if somebody does something sketchy they'd be notified. Can't do the same here. Ping @NixOS/security for input
+Diff LGTM.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

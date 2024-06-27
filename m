@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.10-rc1 -> 6.10-rc2
-Date: Thu, 27 Jun 2024 14:19:48 +0000
-Message-ID: <316766.c2194832675@nixpkgs.nixlore.dev>
-In-Reply-To: <316766@nixpkgs.nixlore.dev>
-References: <316766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Thu, 27 Jun 2024 15:44:31 +0000
+Message-ID: <316975.c2195053285@nixpkgs.nixlore.dev>
+In-Reply-To: <316975@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316766#issuecomment-2194832675
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2195053285
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322920
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1788

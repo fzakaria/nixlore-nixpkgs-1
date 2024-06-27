@@ -1,73 +1,67 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ruff-lsp: 0.0.53 -> 0.0.54
-Date: Thu, 27 Jun 2024 16:10:18 +0000
-Message-ID: <322953.patch.c53be8844f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nbqa: disable failing tests
+Date: Thu, 27 Jun 2024 16:10:19 +0000
+Message-ID: <322953.patch.ad03b1f5f454@nixpkgs.nixlore.dev>
 In-Reply-To: <322953@nixpkgs.nixlore.dev>
 References: <322953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322953/commits/c53be8844f80af0ce12651b3aab3772b993a84c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322953/commits/ad03b1f5f454f90e950281b774c6c587dd50d55d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff-lsp/compare/refs/tags/v0.0.53...v0.0.54
-
-Changelog: https://github.com/astral-sh/ruff-lsp/releases/tag/v0.0.54
 ---
- .../tools/language-servers/ruff-lsp/default.nix    | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/nbqa/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/ruff-lsp/default.nix b/pkgs/development/tools/language-servers/ruff-lsp/default.nix
-index cf14e0243544..be327cae1ba0 100644
---- a/pkgs/development/tools/language-servers/ruff-lsp/default.nix
-+++ b/pkgs/development/tools/language-servers/ruff-lsp/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "ruff-lsp";
--  version = "0.0.53";
-+  version = "0.0.54";
-   pyproject = true;
-   disabled = pythonOlder "3.7";
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "astral-sh";
-     repo = "ruff-lsp";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gtMqIsgGCzSBo5D4+Ne8tUloDV9+MufYkN96yr7XVd4=";
-+    hash = "sha256-VSuEjrRiHWA78DWQgbj0D+GFjhXrREUOHUcQpFqflcw=";
+diff --git a/pkgs/tools/misc/nbqa/default.nix b/pkgs/tools/misc/nbqa/default.nix
+index 97c821947c03..5a05f403b641 100644
+--- a/pkgs/tools/misc/nbqa/default.nix
++++ b/pkgs/tools/misc/nbqa/default.nix
+@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-vRJxpWs2i4A8gi8F4YrTlmgBSnA73KeMCrmjLNF1zpA=";
    };
  
-   postPatch = ''
-@@ -32,11 +32,11 @@ buildPythonPackage rec {
-     sed -i '/"ruff>=/d' pyproject.toml
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
+-  nativeBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
+     setuptools
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     packaging
-     pygls
-     lsprotocol
-@@ -63,12 +63,12 @@ buildPythonPackage rec {
-     "--unset PYTHONPATH"
+@@ -33,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
+     ruff = [ ruff ];
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs;
++  dependencies = with python3.pkgs;
+     [
+       autopep8
+       ipython
+@@ -82,6 +82,10 @@ python3.pkgs.buildPythonApplication rec {
+     "test_unable_to_reconstruct_message_pythonpath"
+     "test_with_subcommand"
+     "test_pylint_works"
++
++    # Test cases not updated to work with ruff>=0.5.0
++    # https://github.com/nbQA-dev/nbQA/issues/856
++    "test_ruff_works"
+   ];
+ 
+   disabledTestPaths = [
+@@ -89,12 +93,12 @@ python3.pkgs.buildPythonApplication rec {
+     "tests/test_include_exclude.py"
    ];
  
 -  meta = with lib; {
 +  meta = {
-     changelog = "https://github.com/astral-sh/ruff-lsp/releases/tag/v${version}";
-     description = "Language Server Protocol implementation for Ruff";
-     homepage = "https://github.com/astral-sh/ruff-lsp";
+     homepage = "https://github.com/nbQA-dev/nbQA";
+     changelog = "https://nbqa.readthedocs.io/en/latest/history.html";
+     description = "Run ruff, isort, pyupgrade, mypy, pylint, flake8, black, blacken-docs, and more on Jupyter Notebooks";
 -    license = licenses.mit;
+-    maintainers = with maintainers; [ l0b0 ];
 +    license = lib.licenses.mit;
-     mainProgram = "ruff-lsp";
--    maintainers = with maintainers; [ figsoda kalekseev ];
-+    maintainers = with lib.maintainers; [ figsoda kalekseev ];
++    maintainers = with lib.maintainers; [ l0b0 ];
+     mainProgram = "nbqa";
    };
  }

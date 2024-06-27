@@ -1,24 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Thu, 27 Jun 2024 12:14:54 +0000
-Message-ID: <321607.c2194529639@nixpkgs.nixlore.dev>
-In-Reply-To: <321607@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.45.4 -> 1.46.1
+Date: Thu, 27 Jun 2024 12:23:29 +0000
+Message-ID: <321644.rc1657042032@nixpkgs.nixlore.dev>
+In-Reply-To: <321644.rc1649531252@nixpkgs.nixlore.dev>
+References: <321644@nixpkgs.nixlore.dev> <321644.rc1649531252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#issuecomment-2194529639
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321644#discussion_r1657042032
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin builds fail due to `error: building of '/nix/store/9qd437z1qq2h1fvch8p88jdn80vmn72r-swift-5.8.drv^lib,man,out' from .drv file timed out after 3600 seconds`
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -60,18 +60,12 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals withSsl [ openssl ];
+>  
+>    patches = [
+> +    # Allow ndsudo to use non-hardcoded `PATH`
+> +    # See https://github.com/netdata/netdata/pull/17377#issuecomment-2183017868
+> +    #     https://github.com/netdata/netdata/security/advisories/GHSA-pmhq-4cxq-wj93
+> +    ./patches/ndsudo-fix-path.patch
 
-The [`aarch64-linux` build fails](https://logs.ofborg.org/?key=nixos/nixpkgs.321607&attempt_id=0cc7df40-0585-43a3-95e4-280fb999ddc8) with `<module-includes>:1:10: note: in file included from <module-includes>:1: #include "CoreFoundation.h"`
-
-The [`x86_64-linux` build fails](https://logs.ofborg.org/?key=nixos/nixpkgs.321607&attempt_id=f55a1d82-668e-4df3-9ca3-d591caa432f5) due to:
-```
-error: 'source': Invalid manifest (compiled with: ["/nix/store/jlpi1wiiqknd9jdqlwvi330j89wjy6b4-swift-wrapper-5.8/bin/swiftc", "-vfsoverlay", "/build/TemporaryDirectory.yxBOXV/vfs.yaml", "-L", "/nix/store/z4i1a12x0d5gqv2zxlcrvb8676mlxb87-swiftpm-5.8/lib/swift/pm/ManifestAPI", "-lPackageDescription", "-Xlinker", "-rpath", "-Xlinker", "/nix/store/z4i1a12x0d5gqv2zxlcrvb8676mlxb87-swiftpm-5.8/lib/swift/pm/ManifestAPI", "-swift-version", "5", "-I", "/nix/store/z4i1a12x0d5gqv2zxlcrvb8676mlxb87-swiftpm-5.8/lib/swift/pm/ManifestAPI", "-package-description-version", "5.6.0", "/build/source/Package@swift-5.8.swift", "-o", "/build/TemporaryDirectory.ALmySn/source-manifest"])
-<unknown>:0: error: could not find module '_Concurrency' for target 'x86_64-pc-linux-gnu'; found: x86_64-unknown-linux-gnu, at: /nix/store/gl7r836wv97a12pvawrgz60f2v3gvk9r-swift-5.8-lib/lib/swift/linux/_Concurrency.swiftmodule
-```
-At first glance I'd like to assume that this is due to Swift build failures rather than failures introduced with the changes proposed in this PR.
+That would shift those dependencies from runtime to build time. Given how many collectors there are, I don't think it's a good idea.
+I have another change pending (no PR yet) to expose `extraPackages` in `services.netdata` to allow end-users to pass their runtime dependencies.

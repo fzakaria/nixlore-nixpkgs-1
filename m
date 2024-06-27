@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readarr: 0.3.28.2554 -> 0.3.29.2565
-Date: Thu, 27 Jun 2024 19:06:15 +0000
-Message-ID: <322984.patch.dc2bc9565482@nixpkgs.nixlore.dev>
-In-Reply-To: <322984@nixpkgs.nixlore.dev>
-References: <322984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-requests: 2.32.0.20240602 -> 2.32.0.20240622
+Date: Thu, 27 Jun 2024 19:06:25 +0000
+Message-ID: <322979.r2146296452@nixpkgs.nixlore.dev>
+In-Reply-To: <322979@nixpkgs.nixlore.dev>
+References: <322979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322984/commits/dc2bc9565482f9e3ac36cd0cf1dae956f4a156f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322979#pullrequestreview-2146296452
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/readarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/readarr/default.nix b/pkgs/servers/readarr/default.nix
-index 7040e2947056..f2f159f8e412 100644
---- a/pkgs/servers/readarr/default.nix
-+++ b/pkgs/servers/readarr/default.nix
-@@ -8,13 +8,13 @@ let
-     x86_64-darwin = "x64";
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   hash = {
--    x64-linux_hash = "sha256-GncaJNZEbApPl6Tt9k0NblRPdYnOGiR1V6VTJB8+LIU=";
--    arm64-linux_hash = "sha256-PvZHTjBmcpfu7fg5TLgcGoLofnAr6QM/2uNbGOpsx+U=";
--    x64-osx_hash = "sha256-h6JPb9esNlR+zqa8P0U2+zeLyW2JWw+AE/5PBHBGIQA=";
-+    x64-linux_hash = "sha256-jnsIftFHc2UpmW3WBWCff+cUqN40u/xKfQRMS1iMu4M=";
-+    arm64-linux_hash = "sha256-ATdE9wXpew1D0wd/j2ntXBVYj/dMm/rWZLfOBKdrmnY=";
-+    x64-osx_hash = "sha256-2/cUd45vhqdXAsrVPKlRTwOMd+kamW1OIOaB9G7xnjc=";
-   }."${arch}-${os}_hash";
- in stdenv.mkDerivation rec {
-   pname = "readarr";
--  version = "0.3.28.2554";
-+  version = "0.3.29.2565";
- 
-   src = fetchurl {
-     url = "https://github.com/Readarr/Readarr/releases/download/v${version}/Readarr.develop.${version}.${os}-core-${arch}.tar.gz";
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

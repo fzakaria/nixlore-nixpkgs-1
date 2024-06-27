@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aiogithubapi: 23.11.0 -> 24.6.0
-Date: Thu, 27 Jun 2024 08:57:42 +0000
-Message-ID: <322850.c2194153385@nixpkgs.nixlore.dev>
-In-Reply-To: <322850@nixpkgs.nixlore.dev>
-References: <322850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpa-ext-gnomekeyring: Remove libgnome-keyring dependency
+Date: Thu, 27 Jun 2024 08:59:00 +0000
+Message-ID: <322834.r2144718008@nixpkgs.nixlore.dev>
+In-Reply-To: <322834@nixpkgs.nixlore.dev>
+References: <322834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322850#issuecomment-2194153385
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322834#pullrequestreview-2144718008
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+thanks
 
-- home-assistant-component-tests.github
-- python311Packages.aiogithubapi
-- python311Packages.aiogithubapi.dist
-- python312Packages.aiogithubapi
-- python312Packages.aiogithubapi.dist
+Reviewed-by: wineee <wineee@users.noreply.github.com>

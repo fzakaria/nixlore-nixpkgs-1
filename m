@@ -1,17 +1,17 @@
-From: "xytovl" <xytovl@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Thu, 27 Jun 2024 06:40:35 +0000
-Message-ID: <316975.r2144386773@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
+Date: Thu, 27 Jun 2024 10:44:09 +0000
+Message-ID: <316862.c2194362131@nixpkgs.nixlore.dev>
+In-Reply-To: <316862@nixpkgs.nixlore.dev>
+References: <316862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#pullrequestreview-2144386773
-X-GitHub-Login: xytovl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#issuecomment-2194362131
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>We should really move those docs to the Nixpkgs manual, they don't belong into the NixOS one.
 
-Reviewed-by: xytovl <xytovl@users.noreply.github.com>
+I could do a follow up PR, that moves them from the nixos manual into the nixpkgs manual and revise them with what we have here.

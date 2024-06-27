@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livi: 0.1.0 -> 0.2.0
-Date: Thu, 27 Jun 2024 17:06:01 +0000
-Message-ID: <319548.merged.1719507961@nixpkgs.nixlore.dev>
-In-Reply-To: <319548@nixpkgs.nixlore.dev>
-References: <319548@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tokyonight-gtk-theme_unstable-2023-05-31_?= =?utf-8?q?=E2=86=92_unstable-2024-06-12?=
+Date: Thu, 27 Jun 2024 19:54:58 +0000
+Message-ID: <319382.c2195565394@nixpkgs.nixlore.dev>
+In-Reply-To: <319382@nixpkgs.nixlore.dev>
+References: <319382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319548
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319382#issuecomment-2195565394
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334325ab70fe80e92e007cef7d21812fc4111321.
+@luftmensch-luftmensch any news?

@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: allow running shellcheck on generated systemd scripts
-Date: Thu, 27 Jun 2024 10:24:57 +0000
-Message-ID: <311394.rc1656889273@nixpkgs.nixlore.dev>
-In-Reply-To: <311394.rc1627487107@nixpkgs.nixlore.dev>
-References: <311394@nixpkgs.nixlore.dev> <311394.rc1627487107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mackup: init at 0.8.40
+Date: Thu, 27 Jun 2024 12:06:48 +0000
+Message-ID: <311340.merged.1719490008@nixpkgs.nixlore.dev>
+In-Reply-To: <311340@nixpkgs.nixlore.dev>
+References: <311340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#discussion_r1656889273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311340
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -151,8 +159,8 @@ let
->        # containerInit and stage2 have to handle this as well.
->        exec ${config.systemd.package}/bin/systemd-nspawn \
->          --keep-unit \
-> -        -M "$INSTANCE" -D "$root" $extraFlags \
-> -        $EXTRA_NSPAWN_FLAGS \
-> +        -M "$INSTANCE" -D "$root" "$extraFlags" \
-> +        "$EXTRA_NSPAWN_FLAGS" \
-
-yeah, unfortunate naming
+Merged into master as f9cd9ff4fb5e80fa6f9f3b33f8ca39430b064d14.

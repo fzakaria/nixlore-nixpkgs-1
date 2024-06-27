@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.unstructured: 0.14.7 -> 0.14.8
-Date: Thu, 27 Jun 2024 17:32:51 +0000
-Message-ID: <322971.patch.9b9696fd2951@nixpkgs.nixlore.dev>
-In-Reply-To: <322971@nixpkgs.nixlore.dev>
-References: <322971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gitlab: 16.11.4 -> 16.11.5
+Date: Thu, 27 Jun 2024 17:32:57 +0000
+Message-ID: <322972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322971/commits/9b9696fd29513ffed32fa4a170549880a4258e65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322972
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #322649.
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 5cc743b9e321..98a2531fa4db 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -57,7 +57,7 @@
-   grpcio,
- }:
- let
--  version = "0.14.7";
-+  version = "0.14.8";
-   optional-dependencies = {
-     huggingflace = [
-       langdetect
-@@ -100,7 +100,7 @@ buildPythonPackage {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V4LUo3di25IJ09KOPwcrOfgPxxgdRbFJHiBkWYnmxYc=";
-+    hash = "sha256-cZBoGKjIWHJxbG6sDbkjJJt3nSYjrha+Lz9RFdq6d0c=";
-   };
- 
-   propagatedBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322972
+base-commit: 2e00ff706f6554ed78c5f37d400b2c0b4a02ea3f

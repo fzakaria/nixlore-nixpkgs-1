@@ -1,37 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: 1.21.2 -> 1.21.3
-Date: Thu, 27 Jun 2024 21:14:24 +0000
-Message-ID: <323015.patch.ef9be5ddebbc@nixpkgs.nixlore.dev>
-In-Reply-To: <323015@nixpkgs.nixlore.dev>
-References: <323015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.16.0 -> 0.17.0
+Date: Thu, 27 Jun 2024 21:14:38 +0000
+Message-ID: <322958.c2195676331@nixpkgs.nixlore.dev>
+In-Reply-To: <322958@nixpkgs.nixlore.dev>
+References: <322958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323015/commits/ef9be5ddebbc7aac8510d4d3f3a16810f6b944e7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322958#issuecomment-2195676331
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/krb5/krb5/compare/krb5-1.21.2-final...krb5-1.21.3-final
----
- pkgs/development/libraries/kerberos/krb5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 322958` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 8dd68af4fd1d..7a51d454cf14 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -31,11 +31,11 @@ assert withLdap -> !libOnly;
- 
- stdenv.mkDerivation rec {
-   pname = "${type}krb5";
--  version = "1.21.2";
-+  version = "1.21.3";
- 
-   src = fetchurl {
-     url = "https://kerberos.org/dist/krb5/${lib.versions.majorMinor version}/krb5-${version}.tar.gz";
--    hash = "sha256-lWCUGp2EPAJDpxsXp6xv4xx867W845g9t55Srn6FBJE=";
-+    hash = "sha256-t6TNXq1n+wi5gLIavRUP9yF+heoyDJ7QxtrdMEhArTU=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package built:
+
+- cargo-dist

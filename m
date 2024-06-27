@@ -1,192 +1,51 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensycl: add cudaSupport
-Date: Thu, 27 Jun 2024 16:11:01 +0000
-Message-ID: <322945.c2195115002@nixpkgs.nixlore.dev>
-In-Reply-To: <322945@nixpkgs.nixlore.dev>
-References: <322945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faraday-agent-dispatcher: 3.4.1 -> 3.4.2
+Date: Thu, 27 Jun 2024 16:12:11 +0000
+Message-ID: <322954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322945#issuecomment-2195115002
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322954
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ ./result/bin/hipsycl-info
-=================Backend information===================
-Loaded backend 0: OpenMP
-  Found device: hipSYCL OpenMP host device
-Loaded backend 1: CUDA
-  Found device: NVIDIA GeForce RTX 3090
+Diff: https://github.com/infobyte/faraday_agent_dispatcher/compare/refs/tags/3.4.1...3.4.2
 
-=================Device information===================
+Changelog: https://github.com/infobyte/faraday_agent_dispatcher/releases/tag/3.4.2
 
-...
-```
-```
-❯ ./result/bin/hipsycl-info
-=================Backend information===================
-Loaded backend 0: OpenMP
-  Found device: hipSYCL OpenMP host device
-Loaded backend 1: CUDA
-  Found device: NVIDIA GeForce RTX 3090
+## Description of changes
 
-=================Device information===================
-***************** Devices for backend OpenMP *****************
-Device 0:
- General device information:
-  Name: hipSYCL OpenMP host device
-  Backend: OpenMP
-  Vendor: the hipSYCL project
-  Arch: <native-cpu>
-  Driver version: 1.2
-  Is CPU: 1
-  Is GPU: 0
- Default executor information:
-  Is in-order queue: 1
-  Is out-of-order queue: 0
-  Is task graph: 0
- Device support queries:
-  images: 0
-  error_correction: 0
-  host_unified_memory: 1
-  little_endian: 1
-  global_mem_cache: 1
-  global_mem_cache_read_only: 0
-  global_mem_cache_read_write: 1
-  emulated_local_memory: 1
-  sub_group_independent_forward_progress: 0
-  usm_device_allocations: 1
-  usm_host_allocations: 1
-  usm_atomic_host_allocations: 1
-  usm_shared_allocations: 1
-  usm_atomic_shared_allocations: 1
-  usm_system_allocations: 1
-  execution_timestamps: 1
- Device properties:
-  max_compute_units: 24
-  max_global_size0: 18446744073709551615
-  max_global_size1: 18446744073709551615
-  max_global_size2: 18446744073709551615
-  max_group_size: 1024
-  max_num_sub_groups: 18446744073709551615
-  preferred_vector_width_char: 4
-  preferred_vector_width_double: 1
-  preferred_vector_width_float: 1
-  preferred_vector_width_half: 2
-  preferred_vector_width_int: 1
-  preferred_vector_width_long: 1
-  preferred_vector_width_short: 2
-  native_vector_width_char: 4
-  native_vector_width_double: 1
-  native_vector_width_float: 1
-  native_vector_width_half: 2
-  native_vector_width_int: 1
-  native_vector_width_long: 1
-  native_vector_width_short: 2
-  max_clock_speed: 0
-  max_malloc_size: 18446744073709551615
-  address_bits: 64
-  max_read_image_args: 0
-  max_write_image_args: 0
-  image2d_max_width: 0
-  image2d_max_height: 0
-  image3d_max_width: 0
-  image3d_max_height: 0
-  image3d_max_depth: 0
-  image_max_buffer_size: 0
-  image_max_array_size: 0
-  max_samplers: 0
-  max_parameter_size: 18446744073709551615
-  mem_base_addr_align: 8
-  global_mem_cache_line_size: 64
-  global_mem_cache_size: 1
-  global_mem_size: 18446744073709551615
-  max_constant_buffer_size: 18446744073709551615
-  max_constant_args: 18446744073709551615
-  local_mem_size: 18446744073709551615
-  printf_buffer_size: 18446744073709551615
-  partition_max_sub_devices: 0
-  vendor_id: 18446744073709551615
-  sub_group_sizes: 1 
+## Things done
 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-***************** Devices for backend CUDA *****************
-Device 0:
- General device information:
-  Name: NVIDIA GeForce RTX 3090
-  Backend: CUDA
-  Vendor: NVIDIA
-  Arch: sm_86
-  Driver version: 12050
-  Is CPU: 0
-  Is GPU: 1
- Default executor information:
-  Is in-order queue: 1
-  Is out-of-order queue: 0
-  Is task graph: 0
- Device support queries:
-  images: 0
-  error_correction: 0
-  host_unified_memory: 0
-  little_endian: 1
-  global_mem_cache: 1
-  global_mem_cache_read_only: 0
-  global_mem_cache_read_write: 1
-  emulated_local_memory: 0
-  sub_group_independent_forward_progress: 1
-  usm_device_allocations: 1
-  usm_host_allocations: 1
-  usm_atomic_host_allocations: 0
-  usm_shared_allocations: 1
-  usm_atomic_shared_allocations: 0
-  usm_system_allocations: 0
-  execution_timestamps: 1
- Device properties:
-  max_compute_units: 82
-  max_global_size0: 18446744073709550592
-  max_global_size1: 67107840
-  max_global_size2: 4194240
-  max_group_size: 1024
-  max_num_sub_groups: 32
-  preferred_vector_width_char: 4
-  preferred_vector_width_double: 1
-  preferred_vector_width_float: 1
-  preferred_vector_width_half: 2
-  preferred_vector_width_int: 1
-  preferred_vector_width_long: 1
-  preferred_vector_width_short: 2
-  native_vector_width_char: 4
-  native_vector_width_double: 1
-  native_vector_width_float: 1
-  native_vector_width_half: 2
-  native_vector_width_int: 1
-  native_vector_width_long: 1
-  native_vector_width_short: 2
-  max_clock_speed: 1860
-  max_malloc_size: 25330581504
-  address_bits: 64
-  max_read_image_args: 0
-  max_write_image_args: 0
-  image2d_max_width: 0
-  image2d_max_height: 0
-  image3d_max_width: 0
-  image3d_max_height: 0
-  image3d_max_depth: 0
-  image_max_buffer_size: 0
-  image_max_array_size: 0
-  max_samplers: 0
-  max_parameter_size: 18446744073709551615
-  mem_base_addr_align: 8
-  global_mem_cache_line_size: 128
-  global_mem_cache_size: 6291456
-  global_mem_size: 25330581504
-  max_constant_buffer_size: 65536
-  max_constant_args: 18446744073709551615
-  local_mem_size: 49152
-  printf_buffer_size: 18446744073709551615
-  partition_max_sub_devices: 0
-  vendor_id: 4318
-  sub_group_sizes: 32 
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322954
+base-commit: f57670ecff2b9a644ce7889f9ea5ddc520be4572

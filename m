@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.208 -> 3.0.209
+Subject: [PATCH 0/2] [Backport release-24.05] {jellyfin,jellyfin-web}: 10.9.6 -> 10.9.7
 Date: Thu, 27 Jun 2024 19:41:50 +0000
-Message-ID: <322818.r2146363867@nixpkgs.nixlore.dev>
-In-Reply-To: <322818@nixpkgs.nixlore.dev>
-References: <322818@nixpkgs.nixlore.dev>
+Message-ID: <322992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322818#pullrequestreview-2146363867
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322992
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #322618.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322992
+base-commit: c82ad1b10b310442e685bc150199747fdee92095

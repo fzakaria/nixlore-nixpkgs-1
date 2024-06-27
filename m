@@ -1,12 +1,12 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jshelter: init at 0.18
-Date: Thu, 27 Jun 2024 14:55:41 +0000
-Message-ID: <322934.rc1657294928@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 14:57:28 +0000
+Message-ID: <322934.rc1657297837@nixpkgs.nixlore.dev>
 In-Reply-To: <322934.patch.1f9dc38ca833@nixpkgs.nixlore.dev>
 References: <322934@nixpkgs.nixlore.dev> <322934.patch.1f9dc38ca833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322934#discussion_r1657294928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322934#discussion_r1657297837
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/js/jshelter/package.nix b/pkgs/by-name/js/jshelter/package.nix
 > @@ -0,0 +1,79 @@
 > [...]
-> +  ipv4csv = fetchurl {
-> +    url = "https://www.iana.org/assignments/locally-served-dns-zones/ipv4.csv";
-> +    hash = "sha256-NYsxbG0WecF0+BO7hFlgmAACtDfL8P5PB556Z8iarms=";
-> +  };
-> +  ipv6csv = fetchurl {
-> +    url = "https://www.iana.org/assignments/locally-served-dns-zones/ipv6.csv";
-> +    hash = "sha256-9ImunHzGKDZACTknDe86EwUHZv2DS1g9U+ofDC3Pa20=";
-> +  };
+> +      cc-by-40
+> +      fdl13Plus
+> +      gpl3Plus
+> +      mit
+> +      mpl20
+> +    ]; # + CC-BY-ND-4.0
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [ fufexan ];
 
-Note that these are not versioned; however, there seems to have been no change to them since 2022-11-07.
+The original maintainer of this derivation is @fufexan. However, this packaging effort was made 2 year ago; please let me know if you want to be removed.

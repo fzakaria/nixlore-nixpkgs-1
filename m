@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.unstructured: 0.14.7 -> 0.14.8
-Date: Thu, 27 Jun 2024 21:25:28 +0000
-Message-ID: <322971.merged.1719523528@nixpkgs.nixlore.dev>
-In-Reply-To: <322971@nixpkgs.nixlore.dev>
-References: <322971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.1.4 -> 5.1.6
+Date: Thu, 27 Jun 2024 21:27:24 +0000
+Message-ID: <322996.r2146546411@nixpkgs.nixlore.dev>
+In-Reply-To: <322996@nixpkgs.nixlore.dev>
+References: <322996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322971
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322996#pullrequestreview-2146546411
+X-GitHub-Login: d4ilyrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38b54fd16257f7ec259ba701f76d5a3618e3e0a4.
+Approved.
+
+Reviewed-by: d4ilyrun <d4ilyrun@users.noreply.github.com>

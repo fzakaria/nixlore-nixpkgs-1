@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1176 -> 3.0.1177
-Date: Thu, 27 Jun 2024 08:05:51 +0000
-Message-ID: <322838.patch.7be97576c215@nixpkgs.nixlore.dev>
-In-Reply-To: <322838@nixpkgs.nixlore.dev>
-References: <322838@nixpkgs.nixlore.dev>
+Subject: Re: Package request: py-tree-sitter-languages
+Date: Thu, 27 Jun 2024 08:09:39 +0000
+Message-ID: <322746.c2194062212@nixpkgs.nixlore.dev>
+In-Reply-To: <322746@nixpkgs.nixlore.dev>
+References: <322746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322838/commits/7be97576c21580b91237c9a2d9a176e0d17eebb2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322746#issuecomment-2194062212
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1176...3.0.1177
+> Is there a convenient way to use [tree-sitter-grammars](https://search.nixos.org/packages?channel=24.05&from=0&size=50&buckets=%7B%22package_attr_set%22%3A%5B%22tree-sitter-grammars%22%5D%2C%22package_license_set%22%3A%5B%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=relevance&type=packages&query=tree-sitter-grammars) grammars with [py-tree-sitter](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/python-modules/tree-sitter/default.nix?rgh-link-date=2024-06-27T00%3A58%3A27Z) or the tree-sitter CLI?
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1177/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+What do you mean exactly by the tree-sitter CLI?
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 58d882c12218..bed497e92a33 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1176";
-+  version = "3.0.1177";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/0qLZDAqY0Q1pROy6YDtvziAnkwM/WCmqzpkmSx2TPU=";
-+    hash = "sha256-sGbbeyKwDjXvV+LFozBclS2lltrZnafBOy62GP6XDMA=";
-   };
- 
-   build-system = [ setuptools ];
+> There are also a handful of packages that rely on py-tree-sitter-languages as a dependency including [aider.chat](https://aider.chat/), so this would open up the possibility of packaging those as well.
+
+Finally I hear a good reason to package this python package :) See effort to fix this issue at https://github.com/NixOS/nixpkgs/pull/320783 .

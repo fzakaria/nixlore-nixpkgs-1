@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.7.1 -> 6.7.2
-Date: Thu, 27 Jun 2024 15:48:37 +0000
-Message-ID: <322904.rc1657379036@nixpkgs.nixlore.dev>
-In-Reply-To: <322904.patch.833cadb7503c@nixpkgs.nixlore.dev>
-References: <322904@nixpkgs.nixlore.dev> <322904.patch.833cadb7503c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 15:49:24 +0000
+Message-ID: <322886.c2195067096@nixpkgs.nixlore.dev>
+In-Reply-To: <322886@nixpkgs.nixlore.dev>
+References: <322886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322904#discussion_r1657379036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#issuecomment-2195067096
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
-> @@ -1,318 +1,318 @@
->  # DO NOT EDIT! This file is generated automatically.
-> -# Command: ./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6
-> +# Command: /home/k900/gh/NixOS/nixpkgs/./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You probably didn't intent to commit this 😅
+https://discourse.nixos.org/t/security-fix-nix-derivation-sandbox-escape/47778/4

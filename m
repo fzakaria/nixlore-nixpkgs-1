@@ -1,49 +1,44 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "Michael Paepcke" <git@paepcke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: enable CONFIG_BT_HCIUART_BCM
-Date: Thu, 27 Jun 2024 16:57:23 +0000
-Message-ID: <322964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: enable CONFIG_BT_HCIUART_BCM
+Date: Thu, 27 Jun 2024 16:57:24 +0000
+Message-ID: <322964.patch.8a19e84bc419@nixpkgs.nixlore.dev>
+In-Reply-To: <322964@nixpkgs.nixlore.dev>
+References: <322964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322964/commits/8a19e84bc41970f0576403c2f29ea31df07c5b91
 X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add linux kernel support for Broadcom Bluetooth HCI_SERIAL Interface.  This will unlock on-board Bluetooth for some 2016-2019 Apple Intel Hardware Series (iMac, MacBookAir, MacBookPro), tested on MacBookPro14,1 - add some comments, reorg
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add linux kernel support for Broadcom Bluetooth HCI_SERIAL Interface.  This will unlock on-board Bluetooth for some 2016-2019 Apple Intel Hardware Series (iMac, MacBookAir, MacBookPro) - tested on MacBookPro14,1
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322964
-base-commit: c97ff380127ef864d18d9f762d228988192c2f1d
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 551d4cffbb92..140d2b0f5b58 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1011,12 +1011,15 @@ let
+       SERIAL_DEV_CTRL_TTYPORT = yes; # enables support for TTY serial devices
+ 
+       BT_HCIBTUSB_MTK = whenAtLeast "5.3" yes; # MediaTek protocol support
+-      BT_HCIUART_QCA = yes; # Qualcomm Atheros protocol support
++
++      BT_HCIUART        = module; # required for BT devices with serial port interface (QCA6390)
++      BT_HCIUART_BCM    = option yes; # Broadcom Bluetooth support
++      BT_HCIUART_BCSP   = option yes; # CSR BlueCore support
++      BT_HCIUART_H4     = option yes; # UART (H4) protocol support
++      BT_HCIUART_LL     = option yes; # Texas Instruments BRF
++      BT_HCIUART_QCA    = yes; # Qualcomm Atheros support
+       BT_HCIUART_SERDEV = yes; # required by BT_HCIUART_QCA
+-      BT_HCIUART = module; # required for BT devices with serial port interface (QCA6390)
+-      BT_HCIUART_BCSP = option yes;
+-      BT_HCIUART_H4   = option yes; # UART (H4) protocol support
+-      BT_HCIUART_LL   = option yes;
++
+       BT_RFCOMM_TTY   = option yes; # RFCOMM TTY support
+       BT_QCA = module; # enables QCA6390 bluetooth
+ 

@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clib: 2.8.5 -> 2.8.7
-Date: Thu, 27 Jun 2024 23:22:52 +0000
-Message-ID: <323036.patch.42101fec5ffd@nixpkgs.nixlore.dev>
-In-Reply-To: <323036@nixpkgs.nixlore.dev>
-References: <323036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xivlauncher: 1.0.8 -> 1.0.9
+Date: Thu, 27 Jun 2024 23:22:53 +0000
+Message-ID: <323028.c2195820241@nixpkgs.nixlore.dev>
+In-Reply-To: <323028@nixpkgs.nixlore.dev>
+References: <323028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323036/commits/42101fec5ffd44750c424581f7599f126623bc3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323028#issuecomment-2195820241
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/clib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nixpkgs-review fails:
 
-diff --git a/pkgs/tools/package-management/clib/default.nix b/pkgs/tools/package-management/clib/default.nix
-index 4ecd812ddc2a..a4cd170e90e4 100644
---- a/pkgs/tools/package-management/clib/default.nix
-+++ b/pkgs/tools/package-management/clib/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, curl  }:
- 
- stdenv.mkDerivation rec {
--  version = "2.8.5";
-+  version = "2.8.7";
-   pname = "clib";
- 
-   src = fetchFromGitHub {
-     rev    = version;
-     owner  = "clibs";
-     repo   = "clib";
--    sha256 = "sha256-znvqxZWkQndxE6s36c77whUPc1UokrofTApFSIKFOtM=";
-+    sha256 = "sha256-uL8prMk2DrYLjCmZW8DdbCg5FJ5uksT3vIATyOW2ZzY=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+```
+XIVLauncher>   Determining projects to restore...
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102: Unable to find package Microsoft.NETCore.App.Ref with version (= 6.0.30)
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102:   - Found 2 version(s) in nugetSource [ Nearest version: 6.0.31 ]
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102: Unable to find package Microsoft.NETCore.App.Runtime.linux-x64 with version (= 6.0.30)
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102:   - Found 2 version(s) in nugetSource [ Nearest version: 6.0.31 ]
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102: Unable to find package Microsoft.AspNetCore.App.Ref with version (= 6.0.30)
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102:   - Found 2 version(s) in nugetSource [ Nearest version: 6.0.31 ]
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102: Unable to find package Microsoft.AspNetCore.App.Runtime.linux-x64 with version (= 6.0.30)
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102:   - Found 2 version(s) in nugetSource [ Nearest version: 6.0.31 ]
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102: Unable to find package Microsoft.NETCore.App.Host.linux-x64 with version (= 6.0.30)
+XIVLauncher> /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj : error NU1102:   - Found 2 version(s) in nugetSource [ Nearest version: 6.0.31 ]
+XIVLauncher>   Failed to restore /build/source/src/XIVLauncher.Core/XIVLauncher.Core.csproj (in 6.66 sec).
+```
+
+I will try to fix this, presumably the deps just need regenerating from release-24.05, but it'll take me a sec.

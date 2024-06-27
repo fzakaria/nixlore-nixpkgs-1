@@ -1,49 +1,108 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: fix building without systemd
-Date: Thu, 27 Jun 2024 07:56:23 +0000
-Message-ID: <322836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: fix building without systemd
+Date: Thu, 27 Jun 2024 07:56:24 +0000
+Message-ID: <322836.patch.e8f1c85d9fda@nixpkgs.nixlore.dev>
+In-Reply-To: <322836@nixpkgs.nixlore.dev>
+References: <322836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836/commits/e8f1c85d9fda5a0d9b89488955867663702553be
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes: 124d4a0031fb ("networkmanager: 1.46.0 → 1.48.0")
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/networkmanager/default.nix     |  3 +
+ .../networkmanager/without-systemd.patch      | 67 +++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/tools/networking/networkmanager/without-systemd.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322836
-base-commit: 1982f7494b3ccc5493c52046dd25ecb4a597f0a7
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 381dc1582f92..034a4847abd5 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -131,6 +131,9 @@ stdenv.mkDerivation rec {
+     # Meson does not support using different directories during build and
+     # for installation like Autotools did with flags passed to make install.
+     ./fix-install-paths.patch
++
++    # https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/1966
++    ./without-systemd.patch
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/tools/networking/networkmanager/without-systemd.patch b/pkgs/tools/networking/networkmanager/without-systemd.patch
+new file mode 100644
+index 000000000000..b48b21da1c85
+--- /dev/null
++++ b/pkgs/tools/networking/networkmanager/without-systemd.patch
+@@ -0,0 +1,67 @@
++From 70d1c34b94baadc3305745cf159ea55f312beacc Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem@gmail.com>
++Date: Fri, 7 Jun 2024 14:03:15 -0700
++Subject: [PATCH] libnm-systemd-core: Disable sd_dhcp6_client_set_duid_uuid
++ function
++
++When building on musl systems ( with out systemd ), and using LLD linker
++from LLVM project we fail to link with undefined symbols.
++
++This symbol is in sd_id128.c but its disabled, so let disable the functions
++which need this function.
++
++| x86_64-yoe-linux-musl-ld.lld: error: undefined symbol: sd_id128_get_machine_app_specific
++| >>> referenced by sd-dhcp-duid.c:202 (/usr/src/debug/networkmanager/1.48.0/../NetworkManager-1.48.0/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c:202)
++| >>>               libnm-systemd-core.a.p/src_libsystemd-network_sd-dhcp-duid.c.o:(sd_dhcp_duid_set_uuid) in archive src/libnm-systemd-core/libnm-systemd-core.a
++| x86_64-yoe-linux-musl-clang: error: linker command failed with exit code 1 (use -v to see invocation)
++
++Signed-off-by: Khem Raj <raj.khem@gmail.com>
++---
++ src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c   | 2 ++
++ .../src/libsystemd-network/sd-dhcp6-client.c                   | 3 ++-
++ 2 files changed, 4 insertions(+), 1 deletion(-)
++
++diff --git a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
++index e664a4a720..7ba502086f 100644
++--- a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
+++++ b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
++@@ -193,6 +193,7 @@ int sd_dhcp_duid_set_en(sd_dhcp_duid *duid) {
++         return 0;
++ }
++ 
+++#if 0
++ int sd_dhcp_duid_set_uuid(sd_dhcp_duid *duid) {
++         sd_id128_t machine_id;
++         int r;
++@@ -209,6 +210,7 @@ int sd_dhcp_duid_set_uuid(sd_dhcp_duid *duid) {
++         duid->size = offsetof(struct duid, uuid.uuid) + sizeof(machine_id);
++         return 0;
++ }
+++#endif
++ 
++ int dhcp_duid_to_string_internal(uint16_t type, const void *data, size_t data_size, char **ret) {
++         _cleanup_free_ char *p = NULL, *x = NULL;
++diff --git a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c
++index 7c20116409..08c1e96b3c 100644
++--- a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c
+++++ b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp6-client.c
++@@ -244,6 +244,7 @@ int sd_dhcp6_client_set_duid_en(sd_dhcp6_client *client) {
++         return 0;
++ }
++ 
+++#if 0
++ int sd_dhcp6_client_set_duid_uuid(sd_dhcp6_client *client) {
++         int r;
++ 
++@@ -256,7 +257,7 @@ int sd_dhcp6_client_set_duid_uuid(sd_dhcp6_client *client) {
++ 
++         return 0;
++ }
++-
+++#endif
++ int sd_dhcp6_client_set_duid_raw(sd_dhcp6_client *client, uint16_t duid_type, const uint8_t *duid, size_t duid_len) {
++         int r;
++ 
++-- 
++GitLab
++

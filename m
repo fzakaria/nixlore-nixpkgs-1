@@ -1,25 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Document stability guarantee
-Date: Thu, 27 Jun 2024 22:15:15 +0000
-Message-ID: <322733.rc1657872759@nixpkgs.nixlore.dev>
-In-Reply-To: <322733.rc1655495890@nixpkgs.nixlore.dev>
-References: <322733@nixpkgs.nixlore.dev> <322733.rc1655495890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xivlauncher: 1.0.8 -> 1.0.9
+Date: Thu, 27 Jun 2024 22:16:34 +0000
+Message-ID: <323028.r2146611031@nixpkgs.nixlore.dev>
+In-Reply-To: <323028@nixpkgs.nixlore.dev>
+References: <323028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1657872759
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323028#pullrequestreview-2146611031
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -57,6 +57,11 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
->  
->  This keeps the conversation focused and has a higher chance of getting merged.
->  
-> +### Ensure backwards compatibility
-> +
-> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
-> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
+Approved.
 
-@numinit There is https://github.com/nix-community/nixpkgs.lib in today's world :)
+This looks like a bugfix release and appears to be required to continue to use outside services, so it qualifies for a backport IMO.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

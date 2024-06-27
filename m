@@ -1,71 +1,15 @@
-From: "Xandor Schiefer" <me@xandor.co.za>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-js-debug: darwin support
-Date: Thu, 27 Jun 2024 22:12:26 +0000
-Message-ID: <323027.patch.92d4b332035c@nixpkgs.nixlore.dev>
-In-Reply-To: <323027@nixpkgs.nixlore.dev>
-References: <323027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 12.8.4 -> 14.0.0
+Date: Thu, 27 Jun 2024 22:12:43 +0000
+Message-ID: <322577.merged.1719526363@nixpkgs.nixlore.dev>
+In-Reply-To: <322577@nixpkgs.nixlore.dev>
+References: <322577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323027/commits/92d4b332035c41bd8f99b94253a3aad532ad8f02
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322577
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscode-js-debug/package.nix | 16 ++++++++++++++--
- pkgs/top-level/all-packages.nix             |  4 ++++
- 2 files changed, 18 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
-index 542b5cbfc811..80a13d18102c 100644
---- a/pkgs/by-name/vs/vscode-js-debug/package.nix
-+++ b/pkgs/by-name/vs/vscode-js-debug/package.nix
-@@ -1,8 +1,12 @@
- { lib
-+, stdenv
- , buildNpmPackage
- , fetchFromGitHub
- , buildPackages
- , libsecret
-+, xcbuild
-+, Security
-+, AppKit
- , pkg-config
- , nodePackages
- , runCommand
-@@ -23,9 +27,17 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-DfeaiqKadTnGzOObK01ctlavwqTMa0tqn59sLZMPvUM=";
- 
--  nativeBuildInputs = [ pkg-config nodePackages.node-gyp ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    nodePackages.node-gyp
-+  ] ++ lib.optionals stdenv.isDarwin [ xcbuild ];
- 
--  buildInputs = [ libsecret ];
-+  buildInputs =
-+    lib.optionals (!stdenv.isDarwin) [ libsecret ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      Security
-+      AppKit
-+    ];
- 
-   postPatch = ''
-     ${lib.getExe buildPackages.jq} '
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d82d93031f0..e39ef0838c86 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35099,6 +35099,10 @@ with pkgs;
- 
-   vscode-extensions = recurseIntoAttrs (callPackage ../applications/editors/vscode/extensions { });
- 
-+  vscode-js-debug = callPackage ../by-name/vs/vscode-js-debug/package.nix {
-+    inherit (darwin.apple_sdk.frameworks) AppKit Security;
-+  };
-+
-   vscodium = callPackage ../applications/editors/vscode/vscodium.nix { };
-   vscodium-fhs = vscodium.fhs;
-   vscodium-fhsWithPackages = vscodium.fhsWithPackages;
+Merged into master as 9f22aad048297608f56eaf0bad8db5cf275f33e7.

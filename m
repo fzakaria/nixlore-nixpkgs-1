@@ -1,52 +1,59 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <matteo@codecraft.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miru: 5.1.4 -> 5.1.6
-Date: Thu, 27 Jun 2024 19:52:19 +0000
-Message-ID: <322996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miru: 5.1.4 -> 5.1.6
+Date: Thu, 27 Jun 2024 19:52:20 +0000
+Message-ID: <322996.patch.c0a0d9a98ef4@nixpkgs.nixlore.dev>
+In-Reply-To: <322996@nixpkgs.nixlore.dev>
+References: <322996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322996/commits/c0a0d9a98ef4b4ebdc1502dcaf5b64f587cbc709
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-**Changelog**:  https://github.com/ThaUnknown/miru/releases/tag/v5.1.6
-**Diff**: https://github.com/ThaUnknown/miru/compare/v5.1.4...v5.1.6
-
-Tested on both `x86_64-linux` and `aarch64-darwin`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/miru/darwin.nix  | 2 +-
+ pkgs/by-name/mi/miru/linux.nix   | 2 +-
+ pkgs/by-name/mi/miru/package.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322996
-base-commit: 614d270a953da4e5dd13a33a3e12fca96c3d12a6
+diff --git a/pkgs/by-name/mi/miru/darwin.nix b/pkgs/by-name/mi/miru/darwin.nix
+index af841bb43bbd..c93a20453bba 100644
+--- a/pkgs/by-name/mi/miru/darwin.nix
++++ b/pkgs/by-name/mi/miru/darwin.nix
+@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/mac-Miru-${version}-mac.zip";
+-    hash = "sha256-OakGB5Fz1Tlxa/Uu7xHlKoEF9VRfWFQ9CjsR0eCRyQw=";
++    hash = "sha256-N4+WDXhu62QUFqdCcPPfYEOd2OImg/Moj+UT0xK2oGE=";
+   };
+ 
+   sourceRoot = ".";
+diff --git a/pkgs/by-name/mi/miru/linux.nix b/pkgs/by-name/mi/miru/linux.nix
+index f86aee30bfd1..43f59abd1a8b 100644
+--- a/pkgs/by-name/mi/miru/linux.nix
++++ b/pkgs/by-name/mi/miru/linux.nix
+@@ -13,7 +13,7 @@ appimageTools.wrapType2 rec {
+   src = fetchurl {
+     url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/linux-Miru-${version}.AppImage";
+     name = "${pname}-${version}.AppImage";
+-    sha256 = "sha256-aPutbJthUhZtBYkYuUB5v88OdhOrcnqw4AhnepfO1B4=";
++    sha256 = "sha256-wnqCKnZKt0Fj8TasdRVzI558W7aIB5FLkcDEiZfz3ZQ=";
+   };
+ 
+   extraInstallCommands =
+diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
+index eeb1b0688dbc..0b7a2e1d8755 100644
+--- a/pkgs/by-name/mi/miru/package.nix
++++ b/pkgs/by-name/mi/miru/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ let
+   pname = "miru";
+-  version = "5.1.4";
++  version = "5.1.6";
+   meta = with lib; {
+     description = "Stream anime torrents, real-time with no waiting for downloads";
+     homepage = "https://miru.watch";

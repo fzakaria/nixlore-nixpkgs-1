@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyfmt: mark as broken on aarch64-darwin
-Date: Thu, 27 Jun 2024 12:32:59 +0000
-Message-ID: <322890.c2194561977@nixpkgs.nixlore.dev>
-In-Reply-To: <322890@nixpkgs.nixlore.dev>
-References: <322890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 12:33:01 +0000
+Message-ID: <322886.r2145231834@nixpkgs.nixlore.dev>
+In-Reply-To: <322886@nixpkgs.nixlore.dev>
+References: <322886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322890#issuecomment-2194561977
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#pullrequestreview-2145231834
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322890` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: edolstra <edolstra@users.noreply.github.com>

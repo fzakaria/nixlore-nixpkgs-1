@@ -1,20 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman-compose: 1.1.0 -> 1.2.0
-Date: Thu, 27 Jun 2024 22:08:06 +0000
-Message-ID: <323022.c2195747846@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 22:08:25 +0000
+Message-ID: <323022.c2195748179@nixpkgs.nixlore.dev>
 In-Reply-To: <323022@nixpkgs.nixlore.dev>
 References: <323022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323022#issuecomment-2195747846
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323022#issuecomment-2195748179
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- podman-compose
-- podman-compose.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4159

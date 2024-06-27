@@ -1,100 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] coriander: Remove
-Date: Thu, 27 Jun 2024 19:10:20 +0000
-Message-ID: <322986.patch.e546c9036245@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] dvdstyler: remove libgnomeui dependency
+Date: Thu, 27 Jun 2024 19:10:21 +0000
+Message-ID: <322986.patch.d406dc972e52@nixpkgs.nixlore.dev>
 In-Reply-To: <322986@nixpkgs.nixlore.dev>
 References: <322986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322986/commits/e546c9036245e3398f2028646332a8de48ac7aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322986/commits/d406dc972e520610e7dc97227f8f806db551c430
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hard depends on GNOME 2-era libgnomeui.
----
- pkgs/applications/video/coriander/default.nix | 45 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/video/coriander/default.nix
+It has not been maintained in decades and is not used anyway since `configure.ac`
+makes it conditional on WxWidgets using GTK 2 but we use GTK 3 now.
 
-diff --git a/pkgs/applications/video/coriander/default.nix b/pkgs/applications/video/coriander/default.nix
-deleted file mode 100644
-index 80892b96c94b..000000000000
---- a/pkgs/applications/video/coriander/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, pkg-config
--, glib
--, gtk2
--, libgnomeui
--, libXv
--, libraw1394
--, libdc1394
--, SDL
--, automake
--, GConf
--}:
--
--stdenv.mkDerivation rec {
--  pname = "coriander";
--  version = "2.0.1";
--
--  src = fetchurl {
--    url = "http://damien.douxchamps.net/ieee1394/coriander/archives/coriander-${version}.tar.gz";
--    sha256 = "0l6hpfgy5r4yardilmdrggsnn1fbfww516sk5a90g1740cd435x5";
--  };
--
--  # Workaround build failure on -fno-common toolchains:
--  #   ld: subtitles.o:src/coriander.h:110: multiple definition of
--  #     `main_window'; main.o:src/coriander.h:110: first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  preConfigure = ''
--    cp ${automake}/share/automake-*/mkinstalldirs .
--  '';
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ glib gtk2 libgnomeui libXv libraw1394 libdc1394 SDL GConf ];
--
--  meta = {
--    homepage = "https://damien.douxchamps.net/ieee1394/coriander/";
--    description = "GUI for controlling a Digital Camera through the IEEE1394 bus";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ viric ];
--    platforms = with lib.platforms; linux;
--    mainProgram = "coriander";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 74977ce485dc..99c60bf17e78 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -209,6 +209,7 @@ mapAliases ({
-   collada-dom = opencollada; # added 2024-02-21
-   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
-   cope = throw "'cope' has been removed, as it is broken in nixpkgs since it was added, and fixing it is not trivial"; # Added 2024-04-12
-+  coriander = throw "'coriander' has been removed because it depends on GNOME 2 libraries"; # Added 2024-06-27
-   cpp-ipfs-api = cpp-ipfs-http-client; # Project has been renamed. Added 2022-05-15
-   crispyDoom = crispy-doom; # Added 2023-05-01
-   cryptowatch-desktop = throw "Cryptowatch Desktop was sunset on September 30th 2023 and has been removed from nixpkgs"; # Added 2023-12-22
+`configure.ac` has thumbnailing code path for GTK 3 that uses more modern
+`gnome-desktop-3.0` but that is commented out.
+---
+ pkgs/applications/video/dvdstyler/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix               | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/video/dvdstyler/default.nix b/pkgs/applications/video/dvdstyler/default.nix
+index db3f6e7f9a54..ec15a47090fd 100644
+--- a/pkgs/applications/video/dvdstyler/default.nix
++++ b/pkgs/applications/video/dvdstyler/default.nix
+@@ -24,7 +24,6 @@
+ , zip
+ 
+ , dvdisasterSupport ? true, dvdisaster ? null
+-, thumbnailSupport ? true, libgnomeui ? null
+ , udevSupport ? true, udev ? null
+ , dbusSupport ? true, dbus ? null
+ }:
+@@ -72,8 +71,7 @@ in stdenv.mkDerivation rec {
+  ]
+   ++ optionals dvdisasterSupport [ dvdisaster ]
+   ++ optionals udevSupport [ udev ]
+-  ++ optionals dbusSupport [ dbus ]
+-  ++ optionals thumbnailSupport [ libgnomeui ];
++  ++ optionals dbusSupport [ dbus ];
+ 
+   enableParallelBuilding = true;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 265e588aaace..9d85facf6ddf 100644
+index 9d85facf6ddf..d971d6484b4c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29933,10 +29933,6 @@ with pkgs;
+@@ -30192,9 +30192,7 @@ with pkgs;
  
-   coreth = callPackage ../applications/networking/coreth { };
+   dvd-slideshow = callPackage ../applications/video/dvd-slideshow { };
  
--  coriander = callPackage ../applications/video/coriander {
--    inherit (gnome2) libgnomeui GConf;
+-  dvdstyler = callPackage ../applications/video/dvdstyler {
+-    inherit (gnome2) libgnomeui;
 -  };
--
-   cpeditor = libsForQt5.callPackage ../applications/editors/cpeditor { };
++  dvdstyler = callPackage ../applications/video/dvdstyler { };
  
-   csa = callPackage ../applications/audio/csa { };
+   dyff = callPackage ../development/tools/dyff { };
+ 

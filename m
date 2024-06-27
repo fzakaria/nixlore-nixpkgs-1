@@ -1,15 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-containerregistry: add completions for crane and gcrane
-Date: Thu, 27 Jun 2024 19:45:13 +0000
-Message-ID: <322751.c2195542574@nixpkgs.nixlore.dev>
-In-Reply-To: <322751@nixpkgs.nixlore.dev>
-References: <322751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.73 -> 0.3.74
+Date: Thu, 27 Jun 2024 19:45:33 +0000
+Message-ID: <322885.r2146371628@nixpkgs.nixlore.dev>
+In-Reply-To: <322885@nixpkgs.nixlore.dev>
+References: <322885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322751#issuecomment-2195542574
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322885#pullrequestreview-2146371628
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've verified this on x86_64-linux with fish (via `nix profile install github:nixos/nixpkgs/pull/322751/head#go-containerregistry`), and since both tools are implemented via Cobra, I'm quite confident that it works for other shells and systems.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

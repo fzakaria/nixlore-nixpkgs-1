@@ -1,53 +1,67 @@
-From: "TJesionowski" <TJesionowski@users.noreply.github.com>
+From: "Timothy Jesionowski" <timothy.n.jesionowski+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gaphor: 2.8.2 -> 2.25.1; better-exceptions: init at 0.3.3
-Date: Thu, 27 Jun 2024 11:54:33 +0000
-Message-ID: <322887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] better-exceptions: init at 0.3.3
+Date: Thu, 27 Jun 2024 11:54:34 +0000
+Message-ID: <322887.patch.b290ac35f46e@nixpkgs.nixlore.dev>
+In-Reply-To: <322887@nixpkgs.nixlore.dev>
+References: <322887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322887/commits/b290ac35f46e8856f5d07d0567bd47b5a38b864c
 X-GitHub-Login: TJesionowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for this change
-#291281
-
-## Description of changes
-Bumped version number and added/updated dependencies as needed.
-
-Added better-exceptions as a new package because it is a dependency of gaphor.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../better-exceptions/default.nix             | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/better-exceptions/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322887
-base-commit: c8dec6df384ce6f24866adafbe11219ea5106be6
+diff --git a/pkgs/development/python-modules/better-exceptions/default.nix b/pkgs/development/python-modules/better-exceptions/default.nix
+new file mode 100644
+index 000000000000..cf51ac7278aa
+--- /dev/null
++++ b/pkgs/development/python-modules/better-exceptions/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "better_exceptions";
++  version = "0.3.3";
++
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-5Oa8GERNXwTm6JSxA4Hl6SHT1UQkBBgWLH21fp6zRTs=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  meta = with lib; {
++    description = "Pretty and helpful exceptions, automatically";
++    homepage = "https://github.com/qix-/better-exceptions";
++    license = licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff5188e5e649..5a7e6533633d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1534,6 +1534,8 @@ self: super: with self; {
+ 
+   betamax-serializers = callPackage ../development/python-modules/betamax-serializers { };
+ 
++  better-exceptions = callPackage ../development/python-modules/better-exceptions { };
++
+   betterproto = callPackage ../development/python-modules/betterproto { };
+ 
+   beziers = callPackage ../development/python-modules/beziers { };

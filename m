@@ -1,27 +1,21 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] centerpiece: fix for x11
-Date: Thu, 27 Jun 2024 14:04:30 +0000
-Message-ID: <322553.rc1657203030@nixpkgs.nixlore.dev>
-In-Reply-To: <322553.rc1655351515@nixpkgs.nixlore.dev>
-References: <322553@nixpkgs.nixlore.dev> <322553.rc1655351515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Thu, 27 Jun 2024 14:08:09 +0000
+Message-ID: <322388.r2145500469@nixpkgs.nixlore.dev>
+In-Reply-To: <322388@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322553#discussion_r1657203030
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#pullrequestreview-2145500469
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/centerpiece/package.nix b/pkgs/by-name/ce/centerpiece/package.nix
-> @@ -35,12 +36,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
->          wayland
->        ]
-> +      ++ lib.optionals enableX11 (with xorg; [
-> +        libX11
-> +        libXcursor
-> +        libXi
-> +        libXrandr
-> +      ]))
+Approved.
 
-Done
+LGTM
+
+`stdenv` builds on both aarch64-darwin and x86_64-darwin for me.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

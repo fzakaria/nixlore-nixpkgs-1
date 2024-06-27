@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] knot-dns: 3.3.6 -> 3.3.7
-Date: Thu, 27 Jun 2024 20:02:17 +0000
-Message-ID: <322672.merged.1719518537@nixpkgs.nixlore.dev>
-In-Reply-To: <322672@nixpkgs.nixlore.dev>
-References: <322672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 20:02:59 +0000
+Message-ID: <322886.rc1657749239@nixpkgs.nixlore.dev>
+In-Reply-To: <322886.rc1657392006@nixpkgs.nixlore.dev>
+References: <322886@nixpkgs.nixlore.dev> <322886.rc1657392006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322672
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#discussion_r1657749239
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 8136d9b76f800e1cab124f13e574dbf6964ab530.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -147,43 +147,43 @@ in lib.makeExtensible (self: ({
+> [...]
+> +    version = "2.23.1";
+> +    hash = "sha256-US+UsPhFeYoJH0ncjERRtVD1U20JtVtjsG+xhZqr/nY=";
+>      self_attribute_name = "nix_2_23";
+>    };
+>  
+>    git = common rec {
+> -    version = "2.23.0";
+> +    version = "2.23.1";
+
+Yeah wat. Sorry

@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: drop gccgo bootstrap, drop autoPatchelfHook from bootstrap
-Date: Thu, 27 Jun 2024 07:04:52 +0000
-Message-ID: <322825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: drop gccgo bootstrap, drop autoPatchelfHook from bootstrap
+Date: Thu, 27 Jun 2024 07:04:53 +0000
+Message-ID: <322825.patch.a79d82630c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <322825@nixpkgs.nixlore.dev>
+References: <322825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322825/commits/a79d82630c2d5bec996433fe91941045388dceaa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,99 @@ Content-Transfer-Encoding: 8bit
 
 bootstrap binaries are static since 1.21
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Ivan Trubach <mr.trubach@icloud.com>
 ---
+ pkgs/development/compilers/go/1.21.nix   | 5 ++---
+ pkgs/development/compilers/go/1.22.nix   | 5 ++---
+ pkgs/development/compilers/go/1.23.nix   | 5 ++---
+ pkgs/development/compilers/go/binary.nix | 4 +---
+ 4 files changed, 7 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322825
-base-commit: f3c7db380a3d5421ae0469ec93973facb48ff3f7
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+index 312106f6388c..c751b8f9dc59 100644
+--- a/pkgs/development/compilers/go/1.21.nix
++++ b/pkgs/development/compilers/go/1.21.nix
+@@ -17,8 +17,7 @@
+ }:
+ 
+ let
+-  useGccGoBootstrap = stdenv.buildPlatform.isMusl;
+-  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap121.nix { };
++  goBootstrap = buildPackages.callPackage ./bootstrap121.nix { };
+ 
+   skopeoTest = skopeo.override { buildGoModule = buildGo121Module; };
+ 
+@@ -115,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
+   GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
+   CGO_ENABLED = 1;
+ 
+-  GOROOT_BOOTSTRAP = if useGccGoBootstrap then goBootstrap else "${goBootstrap}/share/go";
++  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+ 
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/development/compilers/go/1.22.nix b/pkgs/development/compilers/go/1.22.nix
+index 17681b24a31f..821cd534e83f 100644
+--- a/pkgs/development/compilers/go/1.22.nix
++++ b/pkgs/development/compilers/go/1.22.nix
+@@ -17,8 +17,7 @@
+ }:
+ 
+ let
+-  useGccGoBootstrap = stdenv.buildPlatform.isMusl;
+-  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap121.nix { };
++  goBootstrap = buildPackages.callPackage ./bootstrap121.nix { };
+ 
+   skopeoTest = skopeo.override { buildGoModule = buildGo122Module; };
+ 
+@@ -117,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Wasi does not support CGO
+   CGO_ENABLED = if stdenv.targetPlatform.isWasi then 0 else 1;
+ 
+-  GOROOT_BOOTSTRAP = if useGccGoBootstrap then goBootstrap else "${goBootstrap}/share/go";
++  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+ 
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
+index 5660710f049f..4ecda08412ce 100644
+--- a/pkgs/development/compilers/go/1.23.nix
++++ b/pkgs/development/compilers/go/1.23.nix
+@@ -17,8 +17,7 @@
+ }:
+ 
+ let
+-  useGccGoBootstrap = stdenv.buildPlatform.isMusl;
+-  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap121.nix { };
++  goBootstrap = buildPackages.callPackage ./bootstrap121.nix { };
+ 
+   skopeoTest = skopeo.override { buildGoModule = buildGo123Module; };
+ 
+@@ -117,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Wasi does not support CGO
+   CGO_ENABLED = if stdenv.targetPlatform.isWasi then 0 else 1;
+ 
+-  GOROOT_BOOTSTRAP = if useGccGoBootstrap then goBootstrap else "${goBootstrap}/share/go";
++  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+ 
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
+index 3b4e8010d27e..cd2e429e704a 100644
+--- a/pkgs/development/compilers/go/binary.nix
++++ b/pkgs/development/compilers/go/binary.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, version, hashes, autoPatchelfHook }:
++{ lib, stdenv, fetchurl, version, hashes }:
+ let
+   toGoKernel = platform:
+     if platform.isDarwin then "darwin"
+@@ -26,8 +26,6 @@ stdenv.mkDerivation rec {
+     sha256 = hashes.${platform} or (throw "Missing Go bootstrap hash for platform ${platform}");
+   };
+ 
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+-
+   # We must preserve the signature on Darwin
+   dontStrip = stdenv.hostPlatform.isDarwin;
+ 

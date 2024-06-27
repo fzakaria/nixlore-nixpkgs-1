@@ -1,48 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.dvc-studio-client: refactor
-Date: Thu, 27 Jun 2024 17:51:43 +0000
-Message-ID: <322975.patch.a6bf81a1983c@nixpkgs.nixlore.dev>
-In-Reply-To: <322975@nixpkgs.nixlore.dev>
-References: <322975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Document stability guarantee
+Date: Thu, 27 Jun 2024 17:52:27 +0000
+Message-ID: <322733.rc1657560828@nixpkgs.nixlore.dev>
+In-Reply-To: <322733.rc1655495890@nixpkgs.nixlore.dev>
+References: <322733@nixpkgs.nixlore.dev> <322733.rc1655495890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322975/commits/a6bf81a1983c66f36c472da289d19649d426915a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1657560828
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dvc-studio-client/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -57,6 +57,11 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
+>  
+>  This keeps the conversation focused and has a higher chance of getting merged.
+>  
+> +### Ensure backwards compatibility
+> +
+> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
+> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
 
-diff --git a/pkgs/development/python-modules/dvc-studio-client/default.nix b/pkgs/development/python-modules/dvc-studio-client/default.nix
-index 391533ee3cbe..ce592806ceeb 100644
---- a/pkgs/development/python-modules/dvc-studio-client/default.nix
-+++ b/pkgs/development/python-modules/dvc-studio-client/default.nix
-@@ -13,20 +13,20 @@
- buildPythonPackage rec {
-   pname = "dvc-studio-client";
-   version = "0.21.0";
--  format = "pyproject";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "iterative";
--    repo = pname;
-+    repo = "dvc-studio-client";
-     rev = "refs/tags/${version}";
-     hash = "sha256-SCRMBZKOt8JtDi5aGgk6TCxetvG3QU1jOv6U5/6ChTE=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dulwich
-     gitpython
-     requests
+Splitting out `lib` would be nice. It would let users import it into flakes instead of needing to pull in all of nixpkgs (which I just had to do the other day) 👀

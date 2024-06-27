@@ -1,49 +1,140 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] azure-cli: developer docs for extensions
-Date: Thu, 27 Jun 2024 17:43:11 +0000
-Message-ID: <322974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] azure-cli: developer docs for extensions
+Date: Thu, 27 Jun 2024 17:43:12 +0000
+Message-ID: <322974.patch.0e2649ddc8ca@nixpkgs.nixlore.dev>
+In-Reply-To: <322974@nixpkgs.nixlore.dev>
+References: <322974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322974/commits/0e2649ddc8caa423c71dfd5aa0188e82cbe8e438
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Late followup to https://github.com/NixOS/nixpkgs/pull/317841, adding some documentation on how to add extensions.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/tools/admin/azure-cli/README.md          | 101 ++++++++++++++++++
+ .../admin/azure-cli/extensions-manual.nix     |   4 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/tools/admin/azure-cli/README.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322974
-base-commit: 98f7ef75d37196e7aaa8ffb848987943221b48a0
+diff --git a/pkgs/tools/admin/azure-cli/README.md b/pkgs/tools/admin/azure-cli/README.md
+new file mode 100644
+index 000000000000..30936ded0a75
+--- /dev/null
++++ b/pkgs/tools/admin/azure-cli/README.md
+@@ -0,0 +1,101 @@
++# Azure CLI
++
++## Extensions
++
++There are two sets of extensions: the one in `extensions-generated.nix` is generated with the script
++`query-extension-index.sh`. These are extensions that don't have external requirements and thus can
++be easily maintained and updated. The set should only be manipulated through an update based on the
++script output.
++
++The other set of extensions is in `extensions-manual.nix`. These are extensions with requirements,
++which need to be packaged and maintained manually.
++
++### Adding an extension to `extensions-manual.nix`
++
++To manually add a missing extension, first query its metadata from the extension index.
++Use the following command, use the current version of azure-cli in nixpkgs as `cli-version`
++and the name of the extension you want to package as `extension`:
++
++```sh
++./query-extension-index.sh --cli-version=2.61.0 --extension=azure-devops --download
++```
++
++The output should look something like this:
++
++```json
++{
++  "pname": "azure-devops",
++  "description": "Tools for managing Azure DevOps.",
++  "version": "1.0.1",
++  "url": "https://github.com/Azure/azure-devops-cli-extension/releases/download/20240514.1/azure_devops-1.0.1-py2.py3-none-any.whl",
++  "sha256": "f300d0288f017148514ebe6f5912aef10c7a6f29bdc0c916b922edf1d75bc7db",
++  "license": "MIT",
++  "requires": [
++    "distro (==1.3.0)",
++    "distro==1.3.0"
++  ]
++}
++```
++
++Based on this, you can add an attribute to `extensions-manual.nix`:
++
++```nix
++  azure-devops = mkAzExtension rec {
++    pname = "azure-devops";
++    version = "1.0.0";
++    url = "https://github.com/Azure/azure-devops-cli-extension/releases/download/20240206.1/azure_devops-${version}-py2.py3-none-any.whl";
++    sha256 = "658a2854d8c80f874f9382d421fa45abf6a38d00334737dda006f8dec64cf70a";
++    description = "Tools for managing Azure DevOps";
++    propagatedBuildInputs = with python3Packages; [
++      distro
++    ];
++    meta.maintainers = with lib.maintainers; [ katexochen ];
++  };
++```
++
++* The attribute name should be the same as `pname`.
++* Replace the version in `url` with `${version}`.
++* The json output `requires` must be transformed into `propagetedBuildInputs`.
++* If `license` is `"MIT"`, it can be left out in the nix expression, as the builder defaults to that license.
++* Add yourself as maintainer in `meta.maintainers`.
++
++### Testing extensions
++
++You can build azure-cli with an extension on the command line by running the following command at the root of this repository:
++
++```sh
++nix build --impure --expr 'with (import ./. {}); azure-cli.withExtensions [ azure-cli.extensions.azure-devops ]'
++```
++
++Check if the desired functionality was added.
++
++You can check if the extensions was recognized by running:
++
++```sh
++./result/bin/az extension list
++```
++
++The output should show the extension like this:
++
++```sh
++[
++  {
++    "experimental": false,
++    "extensionType": "whl",
++    "name": "azure-devops",
++    "path": "/nix/store/azbgnpg5nh5rb8wfvp0r9bmcx83mqrj5-azure-cli-extensions/azure-devops",
++    "preview": false,
++    "version": "1.0.0"
++  }
++]
++```
++
++### Removing an extension
++
++If extensions are removed upstream, an alias is added to the end of `extensions-manual.nix`
++(see `# Removed extensions`). This alias should throw an error and be of similar structure as
++this example:
++
++```nix
++blockchain = throw "The 'blockchain' extension for azure-cli was deprecated upstream"; # Added 2024-04-26
++```
+diff --git a/pkgs/tools/admin/azure-cli/extensions-manual.nix b/pkgs/tools/admin/azure-cli/extensions-manual.nix
+index 6e098fb1f3cf..f8b4e9663d21 100644
+--- a/pkgs/tools/admin/azure-cli/extensions-manual.nix
++++ b/pkgs/tools/admin/azure-cli/extensions-manual.nix
+@@ -1,3 +1,7 @@
++# Manually packaged extensions for azure-cli
++#
++# Checkout ./README.md for more information.
++
+ { lib
+ , mkAzExtension
+ , mycli

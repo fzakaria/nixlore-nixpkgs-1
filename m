@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.discovery30303: 0.2.1 -> 0.3.2
-Date: Thu, 27 Jun 2024 08:05:32 +0000
-Message-ID: <322362.c2194054551@nixpkgs.nixlore.dev>
-In-Reply-To: <322362@nixpkgs.nixlore.dev>
-References: <322362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubyfmt: avoid failing upon warning
+Date: Thu, 27 Jun 2024 08:16:48 +0000
+Message-ID: <322233.c2194075197@nixpkgs.nixlore.dev>
+In-Reply-To: <322233@nixpkgs.nixlore.dev>
+References: <322233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322362#issuecomment-2194054551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322233#issuecomment-2194075197
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> do you think you could fix the build on darwin ?
 
-  5 packages built:
-
-- home-assistant-component-tests.steamist
-- python311Packages.discovery30303
-- python311Packages.discovery30303.dist
-- python312Packages.discovery30303
-- python312Packages.discovery30303.dist
+Sorry, I already worked on a possible solution, but I couldn't find a good way to test it for darwin and got distracted :sweat_smile::disappointed: I have pushed the change. Could you give it a try?

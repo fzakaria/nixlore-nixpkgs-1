@@ -1,93 +1,49 @@
-From: "Luna Perego" <husky@husky.sh>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions.guillotine: package manually
-Date: Thu, 27 Jun 2024 07:56:02 +0000
-Message-ID: <322835.patch.b6ae22c2417f@nixpkgs.nixlore.dev>
-In-Reply-To: <322835@nixpkgs.nixlore.dev>
-References: <322835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: fix building without systemd
+Date: Thu, 27 Jun 2024 07:56:23 +0000
+Message-ID: <322836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322835/commits/b6ae22c2417f5b62ecea2dc299352d9527e1de2c
-X-GitHub-Login: huskyistaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/guillotine/default.nix   | 55 +++++++++++++++++++
- .../gnome/extensions/manuallyPackaged.nix     |  1 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/desktops/gnome/extensions/guillotine/default.nix
+## Description of changes
 
-diff --git a/pkgs/desktops/gnome/extensions/guillotine/default.nix b/pkgs/desktops/gnome/extensions/guillotine/default.nix
-new file mode 100644
-index 000000000000..947317b1fe93
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/guillotine/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  glib,
-+}:
-+# We package this manually because upstream stopped updating the package to
-+# extensions.gnome.org. See:
-+# https://gitlab.com/ente76/guillotine/-/issues/17
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gnome-shell-extension-guillotine";
-+  version = "24";
-+
-+  src = fetchFromGitLab {
-+    owner = "ente76";
-+    repo = "guillotine";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-eNhK3h9luPGXHR3lPkfu/mUN9+ixma64rbCk0cjF4Fc=";
-+  };
-+
-+  nativeBuildInputs = [ glib ];
-+
-+  passthru = {
-+    extensionUuid = "guillotine@fopdoodle.net";
-+    extensionPortalSlug = "guillotine";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    rm schemas/gschemas.compiled
-+    glib-compile-schemas schemas
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/gnome-shell/extensions/guillotine@fopdoodle.net
-+    cp -R schemas "$out/share/gnome-shell/extensions/guillotine@fopdoodle.net"
-+    cp default.json $out/share/gnome-shell/extensions/guillotine@fopdoodle.net
-+    cp extension.js "$out/share/gnome-shell/extensions/guillotine@fopdoodle.net"
-+    cp guillotine-symbolic.svg "$out/share/gnome-shell/extensions/guillotine@fopdoodle.net"
-+    cp LICENSE "$out/share/gnome-shell/extensions/guillotine@fopdoodle.net"
-+    cp metadata.json "$out/share/gnome-shell/extensions/guillotine@fopdoodle.net"
-+    cp README.md "$out/share/gnome-shell/extensions/guillotine@fopdoodle.net"
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A gnome extension designed for efficiently carrying out executions of commands from a customizable menu";
-+    homepage = "https://gitlab.com/ente76/guillotine/";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ husky ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index fa5d72cb1c49..b1b6e0695b2f 100644
---- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-+++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -6,6 +6,7 @@
-   "drop-down-terminal@gs-extensions.zzrough.org" = callPackage ./drop-down-terminal { };
-   "EasyScreenCast@iacopodeenosee.gmail.com" = callPackage ./EasyScreenCast { };
-   "gsconnect@andyholmes.github.io" = callPackage ./gsconnect { };
-+  "guillotine@fopdoodle.net" = callPackage ./guillotine { };
-   "impatience@gfxmonk.net" = callPackage ./impatience { };
-   "no-title-bar@jonaspoehler.de" = callPackage ./no-title-bar { };
-   "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
+Fixes: 124d4a0031fb ("networkmanager: 1.46.0 → 1.48.0")
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322836
+base-commit: 1982f7494b3ccc5493c52046dd25ecb4a597f0a7

@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fedimintd: init services
-Date: Thu, 27 Jun 2024 11:09:16 +0000
-Message-ID: <322815.rc1656945168@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 11:09:27 +0000
+Message-ID: <322815.rc1656945394@nixpkgs.nixlore.dev>
 In-Reply-To: <322815.patch.ba727987d4a8@nixpkgs.nixlore.dev>
 References: <322815@nixpkgs.nixlore.dev> <322815.patch.ba727987d4a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#discussion_r1656945168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#discussion_r1656945394
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fedimintd.nix b/nixos/tests/fedimintd.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/nixos/modules/services/networking/fedimintd.nix b/nixos/modules/services/networking/fedimintd.nix
+> @@ -0,0 +1,357 @@
 > [...]
-> +  testScript = { nodes, ... }: ''
-> +    start_all()
+> +      eachFedimintd;
 > +
-> +    machine.wait_for_unit("fedimintd-mainnet.service")
-> +    machine.wait_for_open_port(${toString nodes.machine.services.fedimintd.mainnet.api.port})
-> +  '';
-> +}
+> +    services.nginx.virtualHosts = mapAttrs'
+> +      (fedimintdName: cfg: (
+> +        nameValuePair cfg.api.fqdn (lib.mkMerge [
+> +
+> +          cfg.nginx.config
 > +
 
-There is one new line to many here 😅
+```suggestion
+          cfg.nginx.config
+```

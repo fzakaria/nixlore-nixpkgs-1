@@ -1,15 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_7: fix darwin build
-Date: Thu, 27 Jun 2024 17:00:50 +0000
-Message-ID: <322724.c2195223804@nixpkgs.nixlore.dev>
-In-Reply-To: <322724@nixpkgs.nixlore.dev>
-References: <322724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-updater: 2.6.0 -> 2.6.1
+Date: Thu, 27 Jun 2024 17:02:55 +0000
+Message-ID: <322777.r2145986153@nixpkgs.nixlore.dev>
+In-Reply-To: <322777@nixpkgs.nixlore.dev>
+References: <322777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322724#issuecomment-2195223804
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322777#pullrequestreview-2145986153
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor could you build on x86 via rosetta? That's what's being fixed here. aarch64-darwin was working already.
+Code seems valid, but there is a newer version, 2.7.0.
+I will go make a pr for the newer version.

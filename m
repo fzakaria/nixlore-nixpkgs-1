@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netdata: 1.45.4 -> 1.46.1
-Date: Thu, 27 Jun 2024 12:41:47 +0000
-Message-ID: <321644.rc1657066925@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 12:48:49 +0000
+Message-ID: <321644.rc1657076746@nixpkgs.nixlore.dev>
 In-Reply-To: <321644.rc1649531252@nixpkgs.nixlore.dev>
 References: <321644@nixpkgs.nixlore.dev> <321644.rc1649531252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321644#discussion_r1657066925
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321644#discussion_r1657076746
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,9 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +    #     https://github.com/netdata/netdata/security/advisories/GHSA-pmhq-4cxq-wj93
 > +    ./patches/ndsudo-fix-path.patch
 
-For `ndsudo` to work correctly, will need to grant it the SUID privilege. After this, will need to make sure that only a certain path is available, in which only the necessary programs are indicated.
-Example:
-```
-    char new_path[] = "PATH=/run/netdata/ndsudo/bin";
-    putenv(new_path);
-```
+Ah, that's a good idea, thanks! But I think it's out of the scope of this PR. 
+I'll work on it in the upcoming PR.

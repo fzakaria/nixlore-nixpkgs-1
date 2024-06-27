@@ -1,28 +1,29 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] homebox: init at 0.13.0; nixos/homebox: init
-Date: Wed, 26 Jun 2024 20:35:36 +0000
-Message-ID: <320060.rc1655491832@nixpkgs.nixlore.dev>
-In-Reply-To: <320060.rc1655480820@nixpkgs.nixlore.dev>
-References: <320060@nixpkgs.nixlore.dev> <320060.rc1655480820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
+Date: Thu, 27 Jun 2024 06:23:02 +0000
+Message-ID: <320189.rc1656525729@nixpkgs.nixlore.dev>
+In-Reply-To: <320189@nixpkgs.nixlore.dev>
+References: <320189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320060#discussion_r1655491832
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1656525729
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/by-name/dm/dmt-core/package.nix b/pkgs/by-name/dm/dmt-core/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +  fetchFromGitHub,
-> +  pnpm,
-> +  nodejs,
-> +}: let
-> +  pname = "homebox";
-> +  version = "0.10.3";
-> +  src = fetchFromGitHub {
-> +    owner = "hay-kot";
+> +        "https://files.pythonhosted.org/packages/aa/a6/9daea00745844faba44c2917c66838adfc315269f38518ecca49e6eb5fb5/verilogae-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
+> +      sha256 = "QsEVq/4c44xCkovOhXOj8Zh6rp4Ipq+NGjbTW25Fd6E=";
+> +    };
+> +    format = "wheel";
+> +  };
+> +
+> +in buildPythonPackage rec {
+> +  pname = "DMT_core";
 
-I'm aware, I just think it's a bit early to say which fork will live on and be supported long term. So I suggest waiting a bit longer, and then switching once any fork crystallizes out.
-So far I think the changes [sysadminsmedia/homebox](https://github.com/sysadminsmedia/homebox) made are not critical, so I don't think we're missing out on much so far.
+```suggestion
+  pname = "dmt-core";
+```

@@ -1,39 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt6.qtmqtt: 6.7.1 -> 6.7.2
-Date: Thu, 27 Jun 2024 14:14:17 +0000
-Message-ID: <322915.patch.496161149508@nixpkgs.nixlore.dev>
-In-Reply-To: <322915@nixpkgs.nixlore.dev>
-References: <322915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates for 2024-06-27
+Date: Thu, 27 Jun 2024 14:14:30 +0000
+Message-ID: <322908.c2194819220@nixpkgs.nixlore.dev>
+In-Reply-To: <322908@nixpkgs.nixlore.dev>
+References: <322908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322915/commits/49616114950808a3fed6567442c0ede324a20331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322908#issuecomment-2194819220
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f9b501fe9a92c568c5e816cc7ff903ea20e3181)
----
- pkgs/development/libraries/qt-6/modules/qtmqtt.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-index df105c8baa3a..0475a67d56b8 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-@@ -5,13 +5,13 @@
- 
- qtModule rec {
-   pname = "qtmqtt";
--  version = "6.7.1";
-+  version = "6.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "qt";
-     repo = "qtmqtt";
-     rev = "v${version}";
--    hash = "sha256-Dl+ZJjQU0vHurnhRVMYh0ry74iXb27Zld5dT21AxVhI=";
-+    hash = "sha256-5OvU8I7hSnbBbu8OTrd0o2KSOyIMVfGGUSy4IsA85fA=";
-   };
- 
-   propagatedBuildInputs = [ qtbase ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-322908-to-release-23.11 origin/release-23.11
+cd .worktree/backport-322908-to-release-23.11
+git switch --create backport-322908-to-release-23.11
+git cherry-pick -x 07f6b665d1be6192f776fd878fce758544a77976 acca00bf2c0eccf9a7153cf9140eb972a3bc9054 5f53abdb3f1f043371786891d0d54c1577cce07f afcbbf9e95f9b91f77a6dd5eb999e68bdea4f089 660b0f4554497f7fc79b3a25a694327cd8800a8b f6c43dab739c8bcce80577c80cefeaea031c7a4f
+```

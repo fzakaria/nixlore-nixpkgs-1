@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.80.2 -> 2.80.3
-Date: Thu, 27 Jun 2024 19:08:53 +0000
-Message-ID: <321913.c2195487727@nixpkgs.nixlore.dev>
-In-Reply-To: <321913@nixpkgs.nixlore.dev>
-References: <321913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sysdig: 0.37.1 -> 0.38.0
+Date: Thu, 27 Jun 2024 19:33:18 +0000
+Message-ID: <321770.c2195523331@nixpkgs.nixlore.dev>
+In-Reply-To: <321770@nixpkgs.nixlore.dev>
+References: <321770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321913#issuecomment-2195487727
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321770#issuecomment-2195523331
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid rebuilding glib on linux at this point, please.
+> bpftool or bpftools ?
+
+from package-search it should be tools - not sure why it even built with tool :D
+
+Updated and also reformatted the derivation for better readability with nixfmt-rfc-style in a separate commit.

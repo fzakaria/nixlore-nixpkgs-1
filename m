@@ -1,15 +1,26 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: go-1.22.4 with [Musl]
-Date: Thu, 27 Jun 2024 05:53:22 +0000
-Message-ID: <322760.c2193855979@nixpkgs.nixlore.dev>
-In-Reply-To: <322760@nixpkgs.nixlore.dev>
-References: <322760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rioxarray: 0.15.5 -> 0.15.7
+Date: Thu, 27 Jun 2024 05:59:57 +0000
+Message-ID: <322757.c2193866412@nixpkgs.nixlore.dev>
+In-Reply-To: <322757@nixpkgs.nixlore.dev>
+References: <322757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322760#issuecomment-2193855979
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322757#issuecomment-2193866412
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, how does that work? do the bootstrap binaries no longer link to libc?
+Result of `nixpkgs-review pr 322757` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python311Packages.rioxarray
+- python311Packages.rioxarray.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist
+- python312Packages.rioxarray
+- python312Packages.rioxarray.dist

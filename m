@@ -1,17 +1,23 @@
-From: "davisRoman" <davisRoman@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] globalprotect-openconnect: add core logic and packages for 2.x releases
-Date: Thu, 27 Jun 2024 07:27:58 +0000
-Message-ID: <316526.c2193986243@nixpkgs.nixlore.dev>
-In-Reply-To: <316526@nixpkgs.nixlore.dev>
-References: <316526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add python undetected chromedriver
+Date: Thu, 27 Jun 2024 08:38:49 +0000
+Message-ID: <316536.c2194117226@nixpkgs.nixlore.dev>
+In-Reply-To: <316536@nixpkgs.nixlore.dev>
+References: <316536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316526#issuecomment-2193986243
-X-GitHub-Login: davisRoman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2194117226
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, since it'll take some time to polish and upstream this PR, would it be possible for me to cherry-pick these commits locally somehow? 
+@liam-murphy14 I always use nixpkgs-review.
 
-Unfortunately, the lack of a 2.x globalprotect is preventing me from using my NixOS laptop as my work laptop. I am aware of others at my job that are in the same boat.
+1. Install nixpkgs-review
+2. Open a terminal and CD into your nixpkgs local copy
+3. Run `nixpkgs-review pr pr-number-here`
+4. It will automatically enter a review shell where everything that pr does is available
+5. Run a python script in that shell and it will be able to import undetected-chtomedriver
+
+That way is the easiest I can think of

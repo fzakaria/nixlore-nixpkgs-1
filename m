@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.zigpy-zigate: 0.12.0 -> 0.12.1
-Date: Thu, 27 Jun 2024 15:06:51 +0000
-Message-ID: <322938.patch.e7340e1ce334@nixpkgs.nixlore.dev>
-In-Reply-To: <322938@nixpkgs.nixlore.dev>
-References: <322938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.strawberry-graphql: 0.235.0 -> 0.235.1
+Date: Thu, 27 Jun 2024 15:10:42 +0000
+Message-ID: <322937.r2145708234@nixpkgs.nixlore.dev>
+In-Reply-To: <322937@nixpkgs.nixlore.dev>
+References: <322937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322938/commits/e7340e1ce3344262f4735e6b4f7f4ca5b9888f26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322937#pullrequestreview-2145708234
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zigpy-zigate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
-index 1684d18ff10e..0fb84ddcad9c 100644
---- a/pkgs/development/python-modules/zigpy-zigate/default.nix
-+++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "zigpy-zigate";
--  version = "0.12.0";
-+  version = "0.12.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy-zigate";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wziXUFYSUXhzWHM870jphG12h99WVzqiYimtIbkXyM0=";
-+    hash = "sha256-17XiGeEnQ3zQ4BaQ/RzwBUU9Xpg4yjUX1pV3mcIiI+M=";
-   };
- 
-   postPatch = ''
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

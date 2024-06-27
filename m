@@ -1,63 +1,51 @@
-From: "eggflaw" <ozzygado127@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lune: 0.8.0 -> 0.8.6
-Date: Thu, 27 Jun 2024 08:13:24 +0000
-Message-ID: <322844.patch.865a22b33816@nixpkgs.nixlore.dev>
-In-Reply-To: <322844@nixpkgs.nixlore.dev>
-References: <322844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aiohttp-zlib-ng: 0.3.1 -> 0.3.2
+Date: Thu, 27 Jun 2024 08:14:43 +0000
+Message-ID: <322845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322844/commits/865a22b3381646343928671fd1f55d06b8e3c617
-X-GitHub-Login: Eggflaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322845
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lune/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Diff: https://github.com/bdraco/aiohttp-zlib-ng/compare/refs/tags/v0.3.1...v0.3.2
 
-diff --git a/pkgs/development/interpreters/lune/default.nix b/pkgs/development/interpreters/lune/default.nix
-index d919e5c84899..5403a2573c33 100644
---- a/pkgs/development/interpreters/lune/default.nix
-+++ b/pkgs/development/interpreters/lune/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , pkg-config
- , darwin
-+, cmake
- }:
- 
- let
-@@ -11,20 +12,21 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lune";
--  version = "0.8.0";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "filiptibell";
-     repo = "lune";
-     rev = "v${version}";
--    hash = "sha256-ZVETw+GdkrR2V8RrHAWBR+avAuN0158DlJkYBquju8E=";
-+    hash = "sha256-03ckR2FpSlaAZlhjyX3ob+7W5Pq8OLri7jT+XIM7oeQ=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-zOjDT8Sn/p3YaG+dWyYxSWUOo11p9/WG3EyNagZRtQQ=";
-+  cargoHash = "sha256-xEUq3Cc15bUAXpUoZw8tNQo6tW3/VXeuOtjIW4zrh1Q=";
- 
-   nativeBuildInputs = [
-     pkg-config
-+    cmake # required for libz-ng-sys
-   ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-@@ -39,6 +41,7 @@ rustPlatform.buildRustPackage rec {
- 
-   checkFlags = [
-     # require internet access
-+    "--skip=tests::net_socket_basic"
-     "--skip=tests::net_request_codes"
-     "--skip=tests::net_request_compression"
-     "--skip=tests::net_request_methods"
+Changelog: https://github.com/bdraco/aiohttp-zlib-ng/blob/0.3.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322845
+base-commit: 5ade46e0b3ad4437357ac214ff04f68d5e098f44

@@ -1,15 +1,17 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: snd_hda_macbookpro
-Date: Wed, 26 Jun 2024 23:22:32 +0000
-Message-ID: <313843.c2192777761@nixpkgs.nixlore.dev>
-In-Reply-To: <313843@nixpkgs.nixlore.dev>
-References: <313843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab: 16.11.5 -> 17.1.1
+Date: Thu, 27 Jun 2024 10:24:45 +0000
+Message-ID: <313984.c2194329555@nixpkgs.nixlore.dev>
+In-Reply-To: <313984@nixpkgs.nixlore.dev>
+References: <313984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313843#issuecomment-2192777761
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313984#issuecomment-2194329555
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/322771
+Switching back to `pkgs.nix` seems to have resolved my test issue. Putting it back into review.
+
+@ofborg build nixosTests.gitlab

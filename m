@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add stdenv & CC support for Zig
-Date: Thu, 27 Jun 2024 20:54:27 +0000
-Message-ID: <318034.c2195650916@nixpkgs.nixlore.dev>
-In-Reply-To: <318034@nixpkgs.nixlore.dev>
-References: <318034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
+Date: Thu, 27 Jun 2024 21:04:24 +0000
+Message-ID: <317805.rc1657816689@nixpkgs.nixlore.dev>
+In-Reply-To: <317805.rc1656768562@nixpkgs.nixlore.dev>
+References: <317805@nixpkgs.nixlore.dev> <317805.rc1656768562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318034#issuecomment-2195650916
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#discussion_r1657816689
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zig has its own compiler backend plus I'm sure that Zig offers a bit more optimizations and size saving measures. One of my ideas is we could expand this and use Zig prebuilds to bootstrap nixpkgs since it's a static binary.
+> diff --git a/pkgs/by-name/le/leftwm-config/package.nix b/pkgs/by-name/le/leftwm-config/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    rev = "a9f2f21ece3a01d6c36610295ae3163644d3f99e";
+> +    hash = "sha256-wyb/26EyNyBJeTDUvnMxlMiQjaCGBES8t4VteNY1I/A=";
+> +  };
+> +
+> +  cargoHash = "sha256-fiB8y4v1gc8d2gvqsgdQ4xHIjzrLxcqp8ybk09tOO8U";
+> +
+> +  meta = {
+> +    broken = (stdenv.isLinux && stdenv.isAarch64);
+
+Prefer to wait for someone with more experience to give you a better answer

@@ -1,51 +1,77 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gnome2.gnome_vfs: remove
-Date: Thu, 27 Jun 2024 09:30:14 +0000
-Message-ID: <322862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gnome2.libgnomeui: remove
+Date: Thu, 27 Jun 2024 09:30:15 +0000
+Message-ID: <322862.patch.34ac600b3c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <322862@nixpkgs.nixlore.dev>
+References: <322862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322862/commits/34ac600b3c7a77ec596c69af3dca6d76a46f7042
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Depends on: #322832, #322599, #322831, https://github.com/NixOS/nixpkgs/pull/324173
-Part of #39976
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - [x] verbiste-gtk
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This has been long dead.
 ---
+ pkgs/desktops/gnome-2/default.nix             |  3 +-
+ .../gnome-2/platform/libgnomeui/default.nix   | 29 -------------------
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322862
-base-commit: bcbeb52e9f75076f133c91574a8dff765a1076d4
+diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+index 76cb60f9f5f1..5d7f0662b70f 100644
+--- a/pkgs/desktops/gnome-2/default.nix
++++ b/pkgs/desktops/gnome-2/default.nix
+@@ -27,8 +27,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   libgnome = callPackage ./platform/libgnome { };
+ 
+-  libgnomeui = callPackage ./platform/libgnomeui { };
+-
+   libbonobo = callPackage ./platform/libbonobo { };
+ 
+   libbonoboui = callPackage ./platform/libbonoboui { };
+@@ -72,6 +70,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   libgnomecups = throw "gnome2.libgnomecups has been removed"; # 2023-01-15
+   libgnomeprint = throw "gnome2.libgnomeprint has been removed"; # 2023-01-15
+   libgnomeprintui = throw "gnome2.libgnomeprintui has been removed"; # 2023-01-15
++  libgnomeui = throw "gnome2.libgnomeui has been removed"; # 2024-06-27
+   libgtkhtml = throw "gnome2.libgtkhtml has been removed"; # 2023-01-15
+   python_rsvg = throw "gnome2.python_rsvg has been removed"; # 2023-01-14
+ })
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+deleted file mode 100644
+index 29ed44431c31..000000000000
+--- a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, libxml2, xorg, glib, pango
+-, intltool, libgnome, libgnomecanvas, libbonoboui, GConf, libtool
+-, gnome_vfs, libgnome-keyring, libglade }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libgnomeui";
+-  version = "2.24.5";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/libgnomeui/${lib.versions.majorMinor version}/libgnomeui-${version}.tar.bz2";
+-    sha256 = "03rwbli76crkjl6gp422wrc9lqpl174k56cp9i96b7l8jlj2yddf";
+-  };
+-
+-  outputs = [ "out" "dev" ];
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "0001-gnome-scores.h-Convert-to-UTF-8.patch";
+-      url = "https://gitlab.gnome.org/Archive/libgnomeui/-/commit/30334c28794ef85d8973f4ed0779b5ceed6594f2.diff";
+-      sha256 = "1sn8j8dkam14wfkpw8nga3gk63wniff243mzv3jp0fvv52q8sqhk";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ pkg-config intltool ];
+-  buildInputs =
+-    [ xorg.libX11 xorg.libSM xorg.libICE libxml2 GConf pango glib libgnome-keyring libglade libtool ];
+-
+-  propagatedBuildInputs = [ libgnome libbonoboui libgnomecanvas gnome_vfs ];
+-}

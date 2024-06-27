@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_7: fix darwin build
-Date: Thu, 27 Jun 2024 21:07:21 +0000
-Message-ID: <322724.c2195667340@nixpkgs.nixlore.dev>
-In-Reply-To: <322724@nixpkgs.nixlore.dev>
-References: <322724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xv: 5.0.0 -> 5.2.0
+Date: Thu, 27 Jun 2024 21:08:28 +0000
+Message-ID: <322727.merged.1719522508@nixpkgs.nixlore.dev>
+In-Reply-To: <322727@nixpkgs.nixlore.dev>
+References: <322727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322724#issuecomment-2195667340
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322727
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh, full failed? Could you post the log?
-> 
-> @ofborg build ffmpeg_7-full
-
-https://termbin.com/tk9f
+Merged into master as 7b519801253df2dfe6220e2a4c178d1ec69454f3.

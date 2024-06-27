@@ -1,17 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limesurvey: drop default encryption key and nonce
-Date: Thu, 27 Jun 2024 21:47:07 +0000
-Message-ID: <322585.c2195713826@nixpkgs.nixlore.dev>
-In-Reply-To: <322585@nixpkgs.nixlore.dev>
-References: <322585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 21:48:01 +0000
+Message-ID: <323007.r2146569235@nixpkgs.nixlore.dev>
+In-Reply-To: <323007@nixpkgs.nixlore.dev>
+References: <323007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322585#issuecomment-2195713826
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323007#pullrequestreview-2146569235
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can manipulate the `limesurveyConfig` we create in order to load the config and the credentials without touching the generation. I have a working change here if you want to take a look: https://github.com/LeSuisse/nixpkgs/commit/7d14d4164fa88f10e873fcbbc999221e51892299
+Approved.
 
-Not our main concern right now but the `services.limesurvey.database.passwordFile` setting is likely broken
+Reviewed-by: wegank <wegank@users.noreply.github.com>

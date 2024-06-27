@@ -1,12 +1,12 @@
 From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mongodb-compass: remove `meta = with lib;`
-Date: Thu, 27 Jun 2024 07:38:31 +0000
-Message-ID: <322829.patch.8d01e011e14e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mongodb-compass: move to pkgs/by-name
+Date: Thu, 27 Jun 2024 07:38:32 +0000
+Message-ID: <322829.patch.6a50fdfeff1d@nixpkgs.nixlore.dev>
 In-Reply-To: <322829@nixpkgs.nixlore.dev>
 References: <322829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322829/commits/8d01e011e14ee6bd9b54cef0409656bac88c38fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322829/commits/6a50fdfeff1d42178d0d788e30c13c01148125a1
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,323 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 ---
- pkgs/tools/misc/mongodb-compass/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/mo/mongodb-compass/package.nix | 144 ++++++++++++++++++++
+ pkgs/tools/misc/mongodb-compass/default.nix | 144 --------------------
+ pkgs/top-level/all-packages.nix             |   2 -
+ 3 files changed, 144 insertions(+), 146 deletions(-)
+ create mode 100644 pkgs/by-name/mo/mongodb-compass/package.nix
+ delete mode 100644 pkgs/tools/misc/mongodb-compass/default.nix
 
-diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
-index 415da948876c..fe11f1ef5644 100644
---- a/pkgs/tools/misc/mongodb-compass/default.nix
-+++ b/pkgs/tools/misc/mongodb-compass/default.nix
-@@ -132,12 +132,12 @@ stdenv.mkDerivation {
-     wrapGAppsHook $out/bin/mongodb-compass
-   '';
- 
--  meta = with lib; {
+diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
+new file mode 100644
+index 000000000000..fe11f1ef5644
+--- /dev/null
++++ b/pkgs/by-name/mo/mongodb-compass/package.nix
+@@ -0,0 +1,144 @@
++{
++  alsa-lib,
++  at-spi2-atk,
++  at-spi2-core,
++  atk,
++  cairo,
++  cups,
++  curl,
++  dbus,
++  dpkg,
++  expat,
++  fetchurl,
++  fontconfig,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  gtk3,
++  lib,
++  libdrm,
++  libnotify,
++  libsecret,
++  libuuid,
++  libxcb,
++  libxkbcommon,
++  mesa,
++  nspr,
++  nss,
++  pango,
++  stdenv,
++  systemd,
++  wrapGAppsHook3,
++  xorg,
++}:
++
++let
++  version = "1.43.2";
++
++  rpath = lib.makeLibraryPath [
++    alsa-lib
++    at-spi2-atk
++    at-spi2-core
++    atk
++    cairo
++    cups
++    curl
++    dbus
++    expat
++    fontconfig
++    freetype
++    gdk-pixbuf
++    glib
++    gtk3
++    libdrm
++    libnotify
++    libsecret
++    libuuid
++    libxcb
++    libxkbcommon
++    mesa
++    nspr
++    nss
++    pango
++    stdenv.cc.cc
++    systemd
++    xorg.libX11
++    xorg.libXScrnSaver
++    xorg.libXcomposite
++    xorg.libXcursor
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXtst
++    xorg.libxkbfile
++    xorg.libxshmfence
++    (lib.getLib stdenv.cc.cc)
++  ];
++
++  src =
++    if stdenv.hostPlatform.system == "x86_64-linux" then
++      fetchurl {
++        url = "https://downloads.mongodb.com/compass/mongodb-compass_${version}_amd64.deb";
++        hash = "sha256-idOFt60MlspB8Bm9HbLAhd/F1zhkHSVmdTxvCsgjGvk=";
++      }
++    else
++      throw "MongoDB compass is not supported on ${stdenv.hostPlatform.system}";
++  # NOTE While MongoDB Compass is available to darwin, I do not have resources to test it
++  # Feel free to make a PR adding support if desired
++
++in
++stdenv.mkDerivation {
++  pname = "mongodb-compass";
++  inherit version;
++
++  inherit src;
++
++  buildInputs = [
++    dpkg
++    wrapGAppsHook3
++    gtk3
++  ];
++  dontUnpack = true;
++
++  buildCommand = ''
++    IFS=$'\n'
++
++    # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
++    dpkg --fsys-tarfile $src | tar --extract
++
++    mkdir -p $out
++    mv usr/* $out
++
++    # cp -av $out/usr/* $out
++    rm -rf $out/share/lintian
++
++    # The node_modules are bringing in non-linux files/dependencies
++    find $out -name "*.app" -exec rm -rf {} \; || true
++    find $out -name "*.dll" -delete
++    find $out -name "*.exe" -delete
++
++    # Otherwise it looks "suspicious"
++    chmod -R g-w $out
++
++    for file in `find $out -type f -perm /0111 -o -name \*.so\*`; do
++      echo "Manipulating file: $file"
++      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
++      patchelf --set-rpath ${rpath}:$out/lib/mongodb-compass "$file" || true
++    done
++
++    wrapGAppsHook $out/bin/mongodb-compass
++  '';
++
 +  meta = {
-     description = "GUI for MongoDB";
--    maintainers = with maintainers; [ bryanasdev000 ];
++    description = "GUI for MongoDB";
 +    maintainers = with lib.maintainers; [ bryanasdev000 ];
-     homepage = "https://github.com/mongodb-js/compass";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.sspl;
++    homepage = "https://github.com/mongodb-js/compass";
 +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +    license = lib.licenses.sspl;
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "mongodb-compass";
-   };
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "mongodb-compass";
++  };
++}
+diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
+deleted file mode 100644
+index fe11f1ef5644..000000000000
+--- a/pkgs/tools/misc/mongodb-compass/default.nix
++++ /dev/null
+@@ -1,144 +0,0 @@
+-{
+-  alsa-lib,
+-  at-spi2-atk,
+-  at-spi2-core,
+-  atk,
+-  cairo,
+-  cups,
+-  curl,
+-  dbus,
+-  dpkg,
+-  expat,
+-  fetchurl,
+-  fontconfig,
+-  freetype,
+-  gdk-pixbuf,
+-  glib,
+-  gtk3,
+-  lib,
+-  libdrm,
+-  libnotify,
+-  libsecret,
+-  libuuid,
+-  libxcb,
+-  libxkbcommon,
+-  mesa,
+-  nspr,
+-  nss,
+-  pango,
+-  stdenv,
+-  systemd,
+-  wrapGAppsHook3,
+-  xorg,
+-}:
+-
+-let
+-  version = "1.43.2";
+-
+-  rpath = lib.makeLibraryPath [
+-    alsa-lib
+-    at-spi2-atk
+-    at-spi2-core
+-    atk
+-    cairo
+-    cups
+-    curl
+-    dbus
+-    expat
+-    fontconfig
+-    freetype
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    libdrm
+-    libnotify
+-    libsecret
+-    libuuid
+-    libxcb
+-    libxkbcommon
+-    mesa
+-    nspr
+-    nss
+-    pango
+-    stdenv.cc.cc
+-    systemd
+-    xorg.libX11
+-    xorg.libXScrnSaver
+-    xorg.libXcomposite
+-    xorg.libXcursor
+-    xorg.libXdamage
+-    xorg.libXext
+-    xorg.libXfixes
+-    xorg.libXi
+-    xorg.libXrandr
+-    xorg.libXrender
+-    xorg.libXtst
+-    xorg.libxkbfile
+-    xorg.libxshmfence
+-    (lib.getLib stdenv.cc.cc)
+-  ];
+-
+-  src =
+-    if stdenv.hostPlatform.system == "x86_64-linux" then
+-      fetchurl {
+-        url = "https://downloads.mongodb.com/compass/mongodb-compass_${version}_amd64.deb";
+-        hash = "sha256-idOFt60MlspB8Bm9HbLAhd/F1zhkHSVmdTxvCsgjGvk=";
+-      }
+-    else
+-      throw "MongoDB compass is not supported on ${stdenv.hostPlatform.system}";
+-  # NOTE While MongoDB Compass is available to darwin, I do not have resources to test it
+-  # Feel free to make a PR adding support if desired
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "mongodb-compass";
+-  inherit version;
+-
+-  inherit src;
+-
+-  buildInputs = [
+-    dpkg
+-    wrapGAppsHook3
+-    gtk3
+-  ];
+-  dontUnpack = true;
+-
+-  buildCommand = ''
+-    IFS=$'\n'
+-
+-    # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
+-    dpkg --fsys-tarfile $src | tar --extract
+-
+-    mkdir -p $out
+-    mv usr/* $out
+-
+-    # cp -av $out/usr/* $out
+-    rm -rf $out/share/lintian
+-
+-    # The node_modules are bringing in non-linux files/dependencies
+-    find $out -name "*.app" -exec rm -rf {} \; || true
+-    find $out -name "*.dll" -delete
+-    find $out -name "*.exe" -delete
+-
+-    # Otherwise it looks "suspicious"
+-    chmod -R g-w $out
+-
+-    for file in `find $out -type f -perm /0111 -o -name \*.so\*`; do
+-      echo "Manipulating file: $file"
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
+-      patchelf --set-rpath ${rpath}:$out/lib/mongodb-compass "$file" || true
+-    done
+-
+-    wrapGAppsHook $out/bin/mongodb-compass
+-  '';
+-
+-  meta = {
+-    description = "GUI for MongoDB";
+-    maintainers = with lib.maintainers; [ bryanasdev000 ];
+-    homepage = "https://github.com/mongodb-js/compass";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.sspl;
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "mongodb-compass";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bf41f8168d3..f940b66d66fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6290,8 +6290,6 @@ with pkgs;
+ 
+   mongoaudit = callPackage ../tools/security/mongoaudit { };
+ 
+-  mongodb-compass = callPackage ../tools/misc/mongodb-compass { };
+-
+   mongodb-tools = callPackage ../tools/misc/mongodb-tools { };
+ 
+   moosefs = callPackage ../tools/filesystems/moosefs { };

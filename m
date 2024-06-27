@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnome2.gnome_vfs: remove
-Date: Thu, 27 Jun 2024 20:28:45 +0000
-Message-ID: <322862.c2195615319@nixpkgs.nixlore.dev>
-In-Reply-To: <322862@nixpkgs.nixlore.dev>
-References: <322862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
+Date: Thu, 27 Jun 2024 20:29:12 +0000
+Message-ID: <322988.r2146462246@nixpkgs.nixlore.dev>
+In-Reply-To: <322988@nixpkgs.nixlore.dev>
+References: <322988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322862#issuecomment-2195615319
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#pullrequestreview-2146462246
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved and extracted the leaves to https://github.com/NixOS/nixpkgs/pull/322986
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

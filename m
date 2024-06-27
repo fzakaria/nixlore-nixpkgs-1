@@ -1,25 +1,25 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Document stability guarantee
-Date: Thu, 27 Jun 2024 17:52:27 +0000
-Message-ID: <322733.rc1657560828@nixpkgs.nixlore.dev>
-In-Reply-To: <322733.rc1655495890@nixpkgs.nixlore.dev>
-References: <322733@nixpkgs.nixlore.dev> <322733.rc1655495890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openblas: support CPUs with more than 64 cores
+Date: Thu, 27 Jun 2024 17:52:49 +0000
+Message-ID: <322906.rc1657561242@nixpkgs.nixlore.dev>
+In-Reply-To: <322906.rc1657226775@nixpkgs.nixlore.dev>
+References: <322906@nixpkgs.nixlore.dev> <322906.rc1657226775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1657560828
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322906#discussion_r1657561242
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -57,6 +57,11 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
->  
->  This keeps the conversation focused and has a higher chance of getting merged.
->  
-> +### Ensure backwards compatibility
-> +
-> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
-> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
+> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+> @@ -219,7 +219,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
+>        PREFIX = placeholder "out";
+>        OPENBLAS_INCLUDE_DIR = "${placeholder "dev"}/include";
+> -      NUM_THREADS = 64;
+> +      NUM_THREADS = 128;
 
-Splitting out `lib` would be nice. It would let users import it into flakes instead of needing to pull in all of nixpkgs (which I just had to do the other day) 👀
+Oh because it's a list? Yeah indeed... but I'm not going to change how `makeFlags` and `buildFlags` are supposed to work.
+
+Also, it would be interesting to know how these flags behaves when there's something like this: `makeFlags = [ "FOO=1" "BAR=2" "FOO=3" ];`. Does `FOO` is equal to `1` or `3` ?

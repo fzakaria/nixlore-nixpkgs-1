@@ -1,16 +1,21 @@
-From: "michaelfranzl" <michaelfranzl@users.noreply.github.com>
+From: "Michael Franzl" <michael@franzl.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualisation: increase priority for libvirt NSS modules
-Date: Thu, 27 Jun 2024 18:45:20 +0000
-Message-ID: <322980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualisation: increase priority for libvirt NSS modules
+Date: Thu, 27 Jun 2024 18:45:21 +0000
+Message-ID: <322980.patch.cae086d605f9@nixpkgs.nixlore.dev>
+In-Reply-To: <322980@nixpkgs.nixlore.dev>
+References: <322980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322980/commits/cae086d605f9f1b6f911846acd81e4a223899da1
 X-GitHub-Login: michaelfranzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `services.resolved` is enabled, then `resolve [!UNAVAIL=return]` is added to `system.nssDatabases.hosts` with priority 501, which prevents lower-priority NSS modules from running unless systemd-resolved is not available.
+When `services.resolved` is enabled, then `resolve [!UNAVAIL=return]`
+is added to `system.nssDatabases.hosts` with priority 501,
+which prevents lower-priority NSS modules from running
+unless systemd-resolved is not available.
 
 Quoting from `man nss-resolve`:
 
@@ -24,51 +29,55 @@ Quoting from `man nss-resolve`:
 > recommend placing "dns" somewhere after "resolve", to fall back to
 > nss-dns if systemd-resolved.service is not available.
 
-Note that the man page (just) recommends "early" and means with this "before the 'files' and 'dns' entries". It does not insist on being first or excluding other modules.
+Note that the man page (just) recommends "early" and means with this
+"before the 'files' and 'dns' entries". It does not insist on being
+first or excluding other modules.
 
-For this reason, libvirt NSS modules should run before the `resolve` module. They should come right next to `mymachines` because both are conceptually very similar -- they resolve local VMs/containers.
+For this reason, libvirt NSS modules should run before the `resolve`
+module. They should come right next to `mymachines` because both are
+conceptually very similar -- they resolve local VMs/containers.
 
-Since the data source of the libvirt NSS modules are local plain text files (see source code of the libvirt NSS module), no performance impact is expected form this raise of priorities.
+Since the data source of the libvirt NSS modules are local
+plain text files (see source code of the libvirt NSS module),
+no performance impact is expected form this raise of priorities.
 
-Other NSS modules in NixOS also explicitly set their priority, which is why this change increases consistency.
+Other NSS modules in NixOS also explicitly set their priority, which is
+why this change increases consistency.
 
 Fixes #322022
-
-## Description of changes
-
-The NSS modules `libvirt` and `libvirt_guest` now run even when `services.resolved` is enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ nixos/modules/system/boot/systemd.nix     | 2 +-
+ nixos/modules/virtualisation/libvirtd.nix | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/322980
-base-commit: 816c5c955e3447f187974064638e357d34fb9369
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 14a4ab596b52..76a6751b0570 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -489,7 +489,7 @@ in
+     system.nssModules = [ cfg.package.out ];
+     system.nssDatabases = {
+       hosts = (mkMerge [
+-        (mkOrder 400 ["mymachines"]) # 400 to ensure it comes before resolve (which is mkBefore'd)
++        (mkOrder 400 ["mymachines"]) # 400 to ensure it comes before resolve (which is 501)
+         (mkOrder 999 ["myhostname"]) # after files (which is 998), but before regular nss modules
+       ]);
+       passwd = (mkMerge [
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 9fbb126738a9..72c2a2ef5551 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -545,9 +545,10 @@ in
+     };
+ 
+     system.nssModules = optional (cfg.nss.enable or cfg.nss.enableGuest) cfg.package;
+-    system.nssDatabases.hosts = builtins.concatLists [
+-      (optional cfg.nss.enable "libvirt")
+-      (optional cfg.nss.enableGuest "libvirt_guest")
++    system.nssDatabases.hosts = mkMerge [
++      # ensure that the NSS modules come between mymachines (which is 400) and resolve (which is 501)
++      (mkIf cfg.nss.enable (mkOrder 430 [ "libvirt" ]))
++      (mkIf cfg.nss.enableGuest (mkOrder 432 [ "libvirt_guest" ]))
+     ];
+   };
+ }

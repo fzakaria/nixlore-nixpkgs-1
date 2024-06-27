@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.marimo: 0.6.19 -> 0.6.23
-Date: Thu, 27 Jun 2024 21:37:14 +0000
-Message-ID: <322665.merged.1719524234@nixpkgs.nixlore.dev>
-In-Reply-To: <322665@nixpkgs.nixlore.dev>
-References: <322665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
+Date: Thu, 27 Jun 2024 21:37:54 +0000
+Message-ID: <322988.c2195703684@nixpkgs.nixlore.dev>
+In-Reply-To: <322988@nixpkgs.nixlore.dev>
+References: <322988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322665
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#issuecomment-2195703684
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cf3b87982f0e82f87aee75ef0704494754932c3.
+It failed there
+```
+292/341 glib:gio / gsocketclient-slow                                          ERROR             1.73s   killed by signal 6 SIGABRT
+```
+but probably just an overloaded builder?

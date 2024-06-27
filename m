@@ -1,18 +1,29 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] auto-cpufreq: 1.9.9 -> 2.3.0
-Date: Thu, 27 Jun 2024 15:23:50 +0000
-Message-ID: <319118.c2195011266@nixpkgs.nixlore.dev>
-In-Reply-To: <319118@nixpkgs.nixlore.dev>
-References: <319118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.6.0 -> 1.6.7
+Date: Thu, 27 Jun 2024 16:14:34 +0000
+Message-ID: <319391.rc1657428219@nixpkgs.nixlore.dev>
+In-Reply-To: <319391.patch.afbd26bca8b6@nixpkgs.nixlore.dev>
+References: <319391@nixpkgs.nixlore.dev> <319391.patch.afbd26bca8b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319118#issuecomment-2195011266
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319391#discussion_r1657428219
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm specifically interested in getting fixes for AMD CPUs that landed sometime after `auto-cpufreq 1.9.9`:
+> diff --git a/pkgs/development/octave-modules/statistics/default.nix b/pkgs/development/octave-modules/statistics/default.nix
+> @@ -6,23 +6,23 @@
+> [...]
+>  
+>    meta = with lib; {
+> -    homepage = "https://octave.sourceforge.io/statistics/index.html";
+> +    homepage = "https://packages.octave.org/statistics";
+>      license = with licenses; [ gpl3Plus publicDomain ];
+>      maintainers = with maintainers; [ KarlJoad ];
+> -    description = "Additional statistics functions for Octave";
+> +    description = "The Statistics package for GNU Octave.";
 
-- https://github.com/AdnanHodzic/auto-cpufreq/issues/666
-- https://github.com/AdnanHodzic/auto-cpufreq/issues/636
+```suggestion
+    description = "Statistics package for GNU Octave";
+```

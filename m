@@ -1,60 +1,20 @@
-From: "Robin Appelman" <robin@icewind.nl>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xformers: fix building with cudaSupport
-Date: Thu, 27 Jun 2024 14:21:21 +0000
-Message-ID: <322924.patch.dd18a6e7ca09@nixpkgs.nixlore.dev>
-In-Reply-To: <322924@nixpkgs.nixlore.dev>
-References: <322924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] Linux kernels 2024-06-18
+Date: Thu, 27 Jun 2024 14:21:50 +0000
+Message-ID: <322925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322924/commits/dd18a6e7ca0936c333c0637cc6ca713e4368f123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322925
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c3b659e7709d760d52496076b26041c1e5706ea)
----
- .../python-modules/xformers/default.nix           | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #320866.
 
-diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-index b63270f6f4c5..261ff0cb89e8 100644
---- a/pkgs/development/python-modules/xformers/default.nix
-+++ b/pkgs/development/python-modules/xformers/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-@@ -52,12 +53,14 @@ buildPythonPackage {
-       # noqa: C801
-       __version__ = "${version}"
-       EOF
--    ''
--    + lib.optionalString cudaSupport ''
--      export CUDA_HOME=${cudaPackages.cuda_nvcc}
--      export TORCH_CUDA_ARCH_LIST="${lib.concatStringsSep ";" cudaCapabilities}"
-     '';
- 
-+  env = lib.attrsets.optionalAttrs cudaSupport {
-+    TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" torch.cudaCapabilities}";
-+  };
-+
-+  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+
-   buildInputs = lib.optionals cudaSupport (
-     with cudaPackages;
-     [
-@@ -71,7 +74,9 @@ buildPythonPackage {
-     ]
-   );
- 
--  nativeBuildInputs = [ which ];
-+  nativeBuildInputs = [ which ] ++ lib.optionals cudaSupport (with cudaPackages; [
-+    cuda_nvcc
-+  ]);
- 
-   propagatedBuildInputs = [
-     numpy
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322925
+base-commit: b10a0b3a75093ffe4d16bd5716ea80cb5fbed034

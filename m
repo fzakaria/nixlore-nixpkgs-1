@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyewitness: init at 20230525.1
-Date: Wed, 26 Jun 2024 17:37:26 +0000
-Message-ID: <308431.merged.1719423446@nixpkgs.nixlore.dev>
-In-Reply-To: <308431@nixpkgs.nixlore.dev>
-References: <308431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage, buildPythonApplication: make doCheck default less confusing
+Date: Thu, 27 Jun 2024 12:42:48 +0000
+Message-ID: <308377.c2194580237@nixpkgs.nixlore.dev>
+In-Reply-To: <308377@nixpkgs.nixlore.dev>
+References: <308377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308377#issuecomment-2194580237
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49cc34e0463097a0b0cf062b9096b456d67d1c19.
+@JohnRTitor would you be willing to lend your expertise for review and if acceptable merge this PR?

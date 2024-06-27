@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
-Date: Thu, 27 Jun 2024 20:40:49 +0000
-Message-ID: <322886.c2195631914@nixpkgs.nixlore.dev>
-In-Reply-To: <322886@nixpkgs.nixlore.dev>
-References: <322886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] Fix Windows DLL dependency linking
+Date: Thu, 27 Jun 2024 20:40:50 +0000
+Message-ID: <323009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#issuecomment-2195631914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323009
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-24.05`, triggered by a label in #322546.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-322886-to-release-24.05 origin/release-24.05
-cd .worktree/backport-322886-to-release-24.05
-git switch --create backport-322886-to-release-24.05
-git cherry-pick -x 144ac0d7fc16609847d957d53a715d393caaeef2
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323009
+base-commit: ffb2aff40d4bc33e2aecf3ffc9e1c9c46479c5ad

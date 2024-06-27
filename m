@@ -1,31 +1,26 @@
-From: "DCsunset" <DCsunset@protonmail.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/quickwit: fix service ReadWritePaths
-Date: Thu, 27 Jun 2024 01:00:58 +0000
-Message-ID: <322782.patch.05b67b87b72d@nixpkgs.nixlore.dev>
-In-Reply-To: <322782@nixpkgs.nixlore.dev>
-References: <322782@nixpkgs.nixlore.dev>
+Subject: Re: bug: gpustat executate failure
+Date: Thu, 27 Jun 2024 01:01:00 +0000
+Message-ID: <322629.c2192865298@nixpkgs.nixlore.dev>
+In-Reply-To: <322629@nixpkgs.nixlore.dev>
+References: <322629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322782/commits/05b67b87b72d6b4d56fa330e5e21cf3f12f2f081
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322629#issuecomment-2192865298
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/search/quickwit.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+roger, I will search the manual for this.
 
-diff --git a/nixos/modules/services/search/quickwit.nix b/nixos/modules/services/search/quickwit.nix
-index 6b2db935cf0b..c4cc0c2427df 100644
---- a/nixos/modules/services/search/quickwit.nix
-+++ b/nixos/modules/services/search/quickwit.nix
-@@ -160,7 +160,7 @@ in
-         ProtectProc = "invisible";
-         ProtectSystem = "strict";
-         ReadWritePaths = [
--          "/var/lib/quickwit"
-+          cfg.dataDir
-         ];
-         RestrictAddressFamilies = [
-           "AF_NETLINK"
+best wishes,
+
+在 2024-06-27 04:13:37，arduano ***@***.***> 写道：
+
+
+I see, are you able to run nvidia-smi? If not then it's a configuration issue. Try following Nvidia setup guides for nix
+
+—
+Reply to this email directly, view it on GitHub, or unsubscribe.
+You are receiving this because you authored the thread.Message ID: ***@***.***>

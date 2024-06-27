@@ -1,43 +1,29 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eudic: init at 13.5.2
-Date: Thu, 27 Jun 2024 11:39:18 +0000
-Message-ID: <322461.rc1656978933@nixpkgs.nixlore.dev>
-In-Reply-To: <322461.rc1656967979@nixpkgs.nixlore.dev>
-References: <322461@nixpkgs.nixlore.dev> <322461.rc1656967979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix Darwin build on staging-next
+Date: Thu, 27 Jun 2024 11:45:40 +0000
+Message-ID: <322388.rc1656985875@nixpkgs.nixlore.dev>
+In-Reply-To: <322388.patch.c6e9b98725ab@nixpkgs.nixlore.dev>
+References: <322388@nixpkgs.nixlore.dev> <322388.patch.c6e9b98725ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322461#discussion_r1656978933
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322388#discussion_r1656985875
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eu/eudic/package.nix b/pkgs/by-name/eu/eudic/package.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -1083,26 +1159,27 @@ in
 > [...]
-> +
-> +  nativeBuildInputs = [
-> +    autoPatchelfHook
-> +    makeWrapper
-> +    copyDesktopItems
-> +  ];
-> +
-> +  # Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
+> -                  });
+> -                };
+> -              });
+> -              inherit (old.llvmPackages) libraries release_version;
+> -            in
+> -            { inherit tools libraries release_version; } // tools // libraries;
+> +        # binutils-unwrapped needs to build the LLVM man pages, which requires a lot of Python stuff
+> +        # that ultimiately ends up depending on git. Fortunately, the git dependency is only for check
 
-Actually, the list here is base on the unpack of deb files in control.tar.xz, which is basically the extra info i provide in PR.
-
-I not sure if i should contains it in package. So i just replace it or comment there is a kind of depends list at control.tar.xz?
-```
-Package: eudic
-Version: 13.5.2
-Installed-Size: 155980
-Priority: extra
-Section: application
-License: unknown
-Vendor: EUSOFT<help@eudic.net>
-Architecture: amd64
-Maintainer: EUSOFT<help@eudic.net>
-Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
-Homepage: https://www.eudic.net
-Description: 欧路软件
+```suggestion
+        # that ultimately ends up depending on git. Fortunately, the git dependency is only for check
 ```

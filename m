@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggshield: 1.28.0 -> 1.29.0
-Date: Thu, 27 Jun 2024 12:10:10 +0000
-Message-ID: <322843.merged.1719490210@nixpkgs.nixlore.dev>
-In-Reply-To: <322843@nixpkgs.nixlore.dev>
-References: <322843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resources: 1.4.0 -> 1.5.0
+Date: Thu, 27 Jun 2024 12:10:28 +0000
+Message-ID: <322827.merged.1719490228@nixpkgs.nixlore.dev>
+In-Reply-To: <322827@nixpkgs.nixlore.dev>
+References: <322827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322827
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3fdeca08cd0833c68e31a75d16bfd0a9b827f21.
+Merged into master as 9f4f3d8f6aacdc1b01a80bbdb6894b6a9a5dec37.

@@ -1,27 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
-Date: Thu, 27 Jun 2024 20:02:59 +0000
-Message-ID: <322886.rc1657749239@nixpkgs.nixlore.dev>
-In-Reply-To: <322886.rc1657392006@nixpkgs.nixlore.dev>
-References: <322886@nixpkgs.nixlore.dev> <322886.rc1657392006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] gitlab: 16.11.4 -> 16.11.5
+Date: Thu, 27 Jun 2024 20:03:14 +0000
+Message-ID: <322973.merged.1719518594@nixpkgs.nixlore.dev>
+In-Reply-To: <322973@nixpkgs.nixlore.dev>
+References: <322973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#discussion_r1657749239
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322973
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -147,43 +147,43 @@ in lib.makeExtensible (self: ({
-> [...]
-> +    version = "2.23.1";
-> +    hash = "sha256-US+UsPhFeYoJH0ncjERRtVD1U20JtVtjsG+xhZqr/nY=";
->      self_attribute_name = "nix_2_23";
->    };
->  
->    git = common rec {
-> -    version = "2.23.0";
-> +    version = "2.23.1";
-
-Yeah wat. Sorry
+Merged into release-24.05 as ffb2aff40d4bc33e2aecf3ffc9e1c9c46479c5ad.

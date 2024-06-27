@@ -1,19 +1,20 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
-Date: Thu, 27 Jun 2024 21:37:54 +0000
-Message-ID: <322988.c2195703684@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 21:39:43 +0000
+Message-ID: <322988.c2195705704@nixpkgs.nixlore.dev>
 In-Reply-To: <322988@nixpkgs.nixlore.dev>
 References: <322988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#issuecomment-2195703684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#issuecomment-2195705704
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed there
+Ah no, a sandboxing issue, more likely.
 ```
-292/341 glib:gio / gsocketclient-slow                                          ERROR             1.73s   killed by signal 6 SIGABRT
+GLib-GIO:ERROR:../gio/tests/gsocketclient-slow.c:231:test_connection_failed: assertion failed (local_error == (g-io-error-quark, 39)): Could not connect to localhost: Can't assign requested address (g-io-error-quark, 0)
 ```
-but probably just an overloaded builder?
+
+My check was on a machine with defaults (without sandboxing).

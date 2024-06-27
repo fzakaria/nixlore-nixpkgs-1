@@ -1,25 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Thu, 27 Jun 2024 05:45:13 +0000
-Message-ID: <310466.rc1656482722@nixpkgs.nixlore.dev>
-In-Reply-To: <310466.rc1655584359@nixpkgs.nixlore.dev>
-References: <310466@nixpkgs.nixlore.dev> <310466.rc1655584359@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 05:55:13 +0000
+Message-ID: <310466.c2193861469@nixpkgs.nixlore.dev>
+In-Reply-To: <310466@nixpkgs.nixlore.dev>
+References: <310466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1656482722
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#issuecomment-2193861469
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1006,6 +1026,7 @@ mapAliases ({
->    openimageio2 = openimageio; # Added 2023-01-05
->    openimageio_1 = throw "'openimageio_1' has been removed, please update to 'openimageio' 2"; # Added 2023-06-14
->    openisns = open-isns; # Added 2020-01-28
-> +  openjfx15 = javaPackages.openjfx15; # Added 2024-05-09
-
-One would think :)
-
-
-Thankfully it's just JDK 16 that is out of place, to my knowledge.
+Is there a place online where openjdk documents the maintenance status of each version? It'd be nice to link to it somewhere in a comment... I got lost while trying to find such a link.

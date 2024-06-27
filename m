@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.dvc-studio-client: 0.20.0 -> 0.21.0
-Date: Thu, 27 Jun 2024 17:51:42 +0000
-Message-ID: <322975.patch.16da5db888c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.dvc-studio-client: refactor
+Date: Thu, 27 Jun 2024 17:51:43 +0000
+Message-ID: <322975.patch.a6bf81a1983c@nixpkgs.nixlore.dev>
 In-Reply-To: <322975@nixpkgs.nixlore.dev>
 References: <322975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322975/commits/16da5db888c8b9d47f146b6dbff96bfded45ec2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322975/commits/a6bf81a1983c66f36c472da289d19649d426915a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dvc-studio-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dvc-studio-client/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dvc-studio-client/default.nix b/pkgs/development/python-modules/dvc-studio-client/default.nix
-index 63187c72342c..391533ee3cbe 100644
+index 391533ee3cbe..ce592806ceeb 100644
 --- a/pkgs/development/python-modules/dvc-studio-client/default.nix
 +++ b/pkgs/development/python-modules/dvc-studio-client/default.nix
-@@ -12,7 +12,7 @@
- 
+@@ -13,20 +13,20 @@
  buildPythonPackage rec {
    pname = "dvc-studio-client";
--  version = "0.20.0";
-+  version = "0.21.0";
-   format = "pyproject";
+   version = "0.21.0";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "iterative";
-     repo = pname;
+-    repo = pname;
++    repo = "dvc-studio-client";
      rev = "refs/tags/${version}";
--    hash = "sha256-JLrsbgifoUnN1Mwml9tO3/SkA6miE14AGjxrFwEcRks=";
-+    hash = "sha256-SCRMBZKOt8JtDi5aGgk6TCxetvG3QU1jOv6U5/6ChTE=";
+     hash = "sha256-SCRMBZKOt8JtDi5aGgk6TCxetvG3QU1jOv6U5/6ChTE=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     dulwich
+     gitpython
+     requests

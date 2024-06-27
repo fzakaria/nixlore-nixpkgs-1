@@ -1,61 +1,63 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dvdstyler: remove libgnomeui dependency
-Date: Thu, 27 Jun 2024 19:10:21 +0000
-Message-ID: <322986.patch.d406dc972e52@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_verbiste:_0.1.47_=E2=86=92_0.1.48?=
+Date: Thu, 27 Jun 2024 19:10:22 +0000
+Message-ID: <322986.patch.82c87b3a53db@nixpkgs.nixlore.dev>
 In-Reply-To: <322986@nixpkgs.nixlore.dev>
 References: <322986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322986/commits/d406dc972e520610e7dc97227f8f806db551c430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322986/commits/82c87b3a53db3b20ed9a26393247978e30ce8cc8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has not been maintained in decades and is not used anyway since `configure.ac`
-makes it conditional on WxWidgets using GTK 2 but we use GTK 3 now.
-
-`configure.ac` has thumbnailing code path for GTK 3 that uses more modern
-`gnome-desktop-3.0` but that is commented out.
+No longer builds the GNOME 2 GUI by default but there is still GTK 2.
 ---
- pkgs/applications/video/dvdstyler/default.nix | 4 +---
- pkgs/top-level/all-packages.nix               | 4 +---
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/verbiste/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix             |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/video/dvdstyler/default.nix b/pkgs/applications/video/dvdstyler/default.nix
-index db3f6e7f9a54..ec15a47090fd 100644
---- a/pkgs/applications/video/dvdstyler/default.nix
-+++ b/pkgs/applications/video/dvdstyler/default.nix
-@@ -24,7 +24,6 @@
- , zip
+diff --git a/pkgs/applications/misc/verbiste/default.nix b/pkgs/applications/misc/verbiste/default.nix
+index 9f27f8e73d7f..2793ffcd0c63 100644
+--- a/pkgs/applications/misc/verbiste/default.nix
++++ b/pkgs/applications/misc/verbiste/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchurl, pkg-config, libgnomeui, libxml2 }:
++{ lib, stdenv, fetchurl, pkg-config, gtk2, libxml2 }:
  
- , dvdisasterSupport ? true, dvdisaster ? null
--, thumbnailSupport ? true, libgnomeui ? null
- , udevSupport ? true, udev ? null
- , dbusSupport ? true, dbus ? null
- }:
-@@ -72,8 +71,7 @@ in stdenv.mkDerivation rec {
-  ]
-   ++ optionals dvdisasterSupport [ dvdisaster ]
-   ++ optionals udevSupport [ udev ]
--  ++ optionals dbusSupport [ dbus ]
--  ++ optionals thumbnailSupport [ libgnomeui ];
-+  ++ optionals dbusSupport [ dbus ];
+ stdenv.mkDerivation rec {
+   pname = "verbiste";
+ 
+-  version = "0.1.47";
++  version = "0.1.48";
+ 
+   src = fetchurl {
+-    url = "https://perso.b2b2c.ca/~sarrazip/dev/${pname}-${version}.tar.gz";
+-    sha256 = "02kzin3pky2q2jnihrch8y0hy043kqqmzxq8j741x80kl0j1qxkm";
++    url = "https://perso.b2b2c.ca/~sarrazip/dev/verbiste-${version}.tar.gz";
++    hash = "sha256-qp0OFpH4DInWjzraDI6+CeKh85JkbwVYHlJruIrGnBM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libgnomeui libxml2 ];
++  buildInputs = [ gtk2 libxml2 ];
  
    enableParallelBuilding = true;
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d85facf6ddf..d971d6484b4c 100644
+index d971d6484b4c..3ac52a800544 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30192,9 +30192,7 @@ with pkgs;
+@@ -34885,9 +34885,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) Carbon CoreServices OpenCL;
+   };
  
-   dvd-slideshow = callPackage ../applications/video/dvd-slideshow { };
- 
--  dvdstyler = callPackage ../applications/video/dvdstyler {
+-  verbiste = callPackage ../applications/misc/verbiste {
 -    inherit (gnome2) libgnomeui;
 -  };
-+  dvdstyler = callPackage ../applications/video/dvdstyler { };
++  verbiste = callPackage ../applications/misc/verbiste { };
  
-   dyff = callPackage ../development/tools/dyff { };
+   veusz = libsForQt5.callPackage ../applications/graphics/veusz { };
  

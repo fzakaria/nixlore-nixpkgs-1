@@ -1,34 +1,27 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] toml11: Support windows
-Date: Thu, 27 Jun 2024 18:14:39 +0000
-Message-ID: <322977.patch.c2ae5f647203@nixpkgs.nixlore.dev>
-In-Reply-To: <322977@nixpkgs.nixlore.dev>
-References: <322977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 18:14:58 +0000
+Message-ID: <322886.rc1657593070@nixpkgs.nixlore.dev>
+In-Reply-To: <322886.rc1657392006@nixpkgs.nixlore.dev>
+References: <322886@nixpkgs.nixlore.dev> <322886.rc1657392006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322977/commits/c2ae5f647203a716c9d286d325c6c95bacfe7d70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#discussion_r1657593070
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For nix
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -147,43 +147,43 @@ in lib.makeExtensible (self: ({
+> [...]
+> +    version = "2.23.1";
+> +    hash = "sha256-US+UsPhFeYoJH0ncjERRtVD1U20JtVtjsG+xhZqr/nY=";
+>      self_attribute_name = "nix_2_23";
+>    };
+>  
+>    git = common rec {
+> -    version = "2.23.0";
+> +    version = "2.23.1";
 
-https://www.github.com/NixOS/nix/commit/b87e048b3baeafd7c4d612674e6b02b9202d8272
----
- pkgs/development/libraries/toml11/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/toml11/default.nix b/pkgs/development/libraries/toml11/default.nix
-index 641b72aa1e8c..2747dd4ee399 100644
---- a/pkgs/development/libraries/toml11/default.nix
-+++ b/pkgs/development/libraries/toml11/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = licenses.mit;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.unix;
-+    platforms = platforms.unix ++ platforms.windows;
-   };
- })
- # TODO [ AndersonTorres ]: tests
+https://github.com/NixOS/nixpkgs/pull/322977

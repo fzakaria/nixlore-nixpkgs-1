@@ -1,24 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-staging: refactor
-Date: Thu, 27 Jun 2024 14:12:34 +0000
-Message-ID: <322653.rc1657217501@nixpkgs.nixlore.dev>
-In-Reply-To: <322653.rc1657138244@nixpkgs.nixlore.dev>
-References: <322653@nixpkgs.nixlore.dev> <322653.rc1657138244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: 6.7.1 -> 6.7.2
+Date: Thu, 27 Jun 2024 14:13:26 +0000
+Message-ID: <322904.merged.1719497606@nixpkgs.nixlore.dev>
+In-Reply-To: <322904@nixpkgs.nixlore.dev>
+References: <322904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322653#discussion_r1657217501
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322904
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
-> @@ -89,29 +90,40 @@ stdenv.mkDerivation (finalAttrs: {
->        ]
->      );
->  
-> +  outputs = [ "out" "man" ];
-
-I am more or less following nixpkgs-hammering. Complex attributes (in the sense of "composed by other attributes" - lists, sets &c.) come first.
-
-maybe right after src?
+Merged into master as 9bbd054cd5622384f70718acd5449431e55ece86.

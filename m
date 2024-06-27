@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] opera: 110.0.5130.23 -> 110.0.5130.49
-Date: Thu, 27 Jun 2024 22:49:45 +0000
-Message-ID: <323031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opera: 110.0.5130.23 -> 110.0.5130.49
+Date: Thu, 27 Jun 2024 22:49:46 +0000
+Message-ID: <323031.patch.18e73cad18d2@nixpkgs.nixlore.dev>
+In-Reply-To: <323031@nixpkgs.nixlore.dev>
+References: <323031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323031/commits/18e73cad18d2ccfa9dfd2a9ac6c370a76aa5d751
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316619.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit bbe5fc70c70f50474139d13d1c4ae9696b277c21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/323031
-base-commit: a44bedbb48c367f0476e6a3a27bf28f6330faf23
+ pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index 7c8ebe80a27a..d5bd6a3e34b9 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -51,11 +51,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "opera";
+-  version = "110.0.5130.23";
++  version = "110.0.5130.49";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    hash = "sha256-Y1YmTUvXHOXBB5Mei8lX0DCoEkOmgVCPtT1GnTqNTtA=";
++    hash = "sha256-ge2ne11BrODlvbu17G6xaLd4w2mIEsErtIaqlLY4os8=";
+   };
+ 
+   unpackPhase = "dpkg-deb -x $src .";

@@ -1,107 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] picocrypt: init at 1.34
-Date: Thu, 27 Jun 2024 08:18:21 +0000
-Message-ID: <322846.patch.ead4ee2f6f61@nixpkgs.nixlore.dev>
-In-Reply-To: <322846@nixpkgs.nixlore.dev>
-References: <322846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {jellyfin,jellyfin-web}: 10.9.6 -> 10.9.7
+Date: Thu, 27 Jun 2024 08:20:19 +0000
+Message-ID: <322618.c2194081602@nixpkgs.nixlore.dev>
+In-Reply-To: <322618@nixpkgs.nixlore.dev>
+References: <322618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322846/commits/ead4ee2f6f615bdc7947be7f50c202f23459b6b1
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322618#issuecomment-2194081602
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocrypt/package.nix | 82 +++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/pi/picocrypt/package.nix
-
-diff --git a/pkgs/by-name/pi/picocrypt/package.nix b/pkgs/by-name/pi/picocrypt/package.nix
-new file mode 100644
-index 000000000000..bd0fce2518d5
---- /dev/null
-+++ b/pkgs/by-name/pi/picocrypt/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  stdenv,
-+  darwin,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+
-+  xorg,
-+  libGL,
-+  gtk3,
-+  pkg-config,
-+  wrapGAppsHook3,
-+}:
-+
-+buildGoModule rec {
-+  pname = "picocrypt";
-+  version = "1.34";
-+
-+  src = fetchFromGitHub {
-+    owner = "Picocrypt";
-+    repo = "Picocrypt";
-+    rev = version;
-+    hash = "sha256-TO72s8v0cpyKjvi0b74vux3+VzTfW540Drtr2bD5xVw=";
-+  };
-+
-+  sourceRoot = "${src.name}/src";
-+
-+  vendorHash = "sha256-W982HiosXvDadMJJ0wP6AsalQ/uxklSbbmFp26XQEhM=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  buildInputs = [
-+    xorg.libX11
-+    xorg.libXcursor
-+    xorg.libXrandr
-+    xorg.libXi
-+    xorg.libXinerama
-+    xorg.libXxf86vm
-+    libGL.dev
-+    gtk3
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Kernel
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  CGO_ENABLED = 1;
-+
-+  postInstall = ''
-+    mv $out/bin/Picocrypt $out/bin/picocrypt-gui
-+    install -Dm644 $src/images/key.svg $out/share/icons/hicolor/scalable/apps/picocrypt.svg
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Picocrypt";
-+      exec = "picocrypt-gui";
-+      icon = "picocrypt";
-+      comment = meta.description;
-+      desktopName = "Picocrypt";
-+      categories = [ "Utility" ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Very small, very simple, yet very secure encryption tool, written in Go";
-+    homepage = "https://github.com/Picocrypt/Picocrypt";
-+    changelog = "https://github.com/Picocrypt/Picocrypt/blob/main/Changelog.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ryand56 ];
-+    mainProgram = "picocrypt-gui";
-+  };
-+}
+Thanks for the feedback, fixed :)

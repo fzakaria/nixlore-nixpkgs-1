@@ -1,30 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprnotify: init at 0.7.0
-Date: Thu, 27 Jun 2024 17:28:34 +0000
-Message-ID: <322883.rc1657525996@nixpkgs.nixlore.dev>
-In-Reply-To: <322883.patch.62b78231cca2@nixpkgs.nixlore.dev>
-References: <322883@nixpkgs.nixlore.dev> <322883.patch.62b78231cca2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murex: 6.0.1000 -> 6.1.8300
+Date: Thu, 27 Jun 2024 17:29:54 +0000
+Message-ID: <322918.r2146055855@nixpkgs.nixlore.dev>
+In-Reply-To: <322918@nixpkgs.nixlore.dev>
+References: <322918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322883#discussion_r1657525996
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322918#pullrequestreview-2146055855
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprnotify/package.nix b/pkgs/by-name/hy/hyprnotify/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    owner = "codelif";
-> +    repo = "hyprnotify";
-> +    rev = "v${version}";
-> +    hash = "sha256-dL+W+iMwRNw9042bs2XUFPMCCqIvDENXOMzhcLh+RL4=";
-> +  };
-> +
-> +  nativeBuildInputs = with pkgs; [ pkg-config ];
-> +  buildInputs = with pkgs; [ alsa-lib ];
+Approved.
 
-```suggestion
-  buildInputs = with pkgs; [ alsa-lib ];
-
-```
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>

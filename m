@@ -1,33 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] linux_testing: 6.10-rc4 -> 6.10-rc5
-Date: Thu, 27 Jun 2024 14:22:59 +0000
-Message-ID: <322927.patch.5abbba4fb5ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] linux_6_9: 6.9.6 -> 6.9.7
+Date: Thu, 27 Jun 2024 14:23:00 +0000
+Message-ID: <322927.patch.a28c7939e51f@nixpkgs.nixlore.dev>
 In-Reply-To: <322927@nixpkgs.nixlore.dev>
 References: <322927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322927/commits/5abbba4fb5ae20347ba419c2b71045cf379575a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322927/commits/a28c7939e51ffc6e8deb42c685c27a860f6167c2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07f6b665d1be6192f776fd878fce758544a77976)
+(cherry picked from commit acca00bf2c0eccf9a7153cf9140eb972a3bc9054)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 8627d4f47a82..7b3101263c85 100644
+index 7b3101263c85..587438e8cb1c 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.10-rc4",
--        "hash": "sha256:1cx7c25fa8pvabhwph0rdqdryalxgl7rs1ry0v4k048bxpisvahf"
-+        "version": "6.10-rc5",
-+        "hash": "sha256:1bjqcgik4mgjshwy7p45msd62rmq8wjyz7b60n4fsm3kyk16imcd"
+@@ -36,7 +36,7 @@
+         "hash": "sha256:0fb0m0fv4521g63gq04d7lm6hy8169s1rykiav5bkd99s9b1kcqr"
      },
-     "6.5": {
-         "version": "6.5.13",
+     "6.9": {
+-        "version": "6.9.6",
+-        "hash": "sha256:0jvbv5g9xx76a4ni0b66gzj5i2y77gpmfdg0mdsg564rp3i6chsx"
++        "version": "6.9.7",
++        "hash": "sha256:1y01w26sas7pl24l09yczdr8mzzy2nadykz1wmhx9ygfj76qixg4"
+     }
+ }

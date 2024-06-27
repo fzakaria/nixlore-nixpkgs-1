@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aaronpkelly" <aaronpkelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.strawberry-graphql: 0.235.0 -> 0.235.1
-Date: Thu, 27 Jun 2024 19:08:54 +0000
-Message-ID: <322937.merged.1719515334@nixpkgs.nixlore.dev>
-In-Reply-To: <322937@nixpkgs.nixlore.dev>
-References: <322937@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sc-im
+Date: Thu, 27 Jun 2024 19:09:05 +0000
+Message-ID: <322770.c2195488032@nixpkgs.nixlore.dev>
+In-Reply-To: <322770@nixpkgs.nixlore.dev>
+References: <322770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322770#issuecomment-2195488032
+X-GitHub-Login: aaronpkelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4002f450f2dc54b47d926a6ad9c0acb202738300.
+still no idea what you're talking about, the logs I posted look fine to me. My email address is on my profile if there's something specific you want to tell me about
+
+and btw thanks for opening the pull request to fix the issue with sc-im

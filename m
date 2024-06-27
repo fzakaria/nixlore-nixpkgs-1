@@ -1,20 +1,104 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] nanopb: Fix self-inclusive src
-Date: Thu, 27 Jun 2024 19:07:04 +0000
-Message-ID: <322985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanopb: Fix self-inclusive src
+Date: Thu, 27 Jun 2024 19:07:05 +0000
+Message-ID: <322985.patch.a5cb7f7f3acb@nixpkgs.nixlore.dev>
+In-Reply-To: <322985@nixpkgs.nixlore.dev>
+References: <322985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322985/commits/a5cb7f7f3acb919a0a66e9a8e94d71beead4e20a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #315684.
+Fixes issue described in #301014
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 892f87e2147b0d44471c78b00fbfd1c211d17fc6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/322985
-base-commit: 445fe1d561cb82f8b66b994db830dbd4b26e01d4
+ .../nanopb/test-message-with-annotations/default.nix   |  7 +++++--
+ .../nanopb/test-message-with-options/default.nix       | 10 ++++++++--
+ .../libraries/nanopb/test-simple-proto2/default.nix    |  7 +++++--
+ .../libraries/nanopb/test-simple-proto3/default.nix    |  8 +++++---
+ 4 files changed, 23 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix b/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix
+index 9eca4dbb9368..c2ffe6135fbb 100644
+--- a/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix
++++ b/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix
+@@ -1,9 +1,12 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-message-with-annotations";
+   meta.timeout = 60;
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [ ./withannotations.proto ];
++  };
+ 
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+diff --git a/pkgs/development/libraries/nanopb/test-message-with-options/default.nix b/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
+index 0030158df91b..f6bf28f3b645 100644
+--- a/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
++++ b/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
+@@ -1,9 +1,15 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-message-with-options";
+   meta.timeout = 60;
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [
++      ./withoptions.proto
++      ./withoptions.options
++    ];
++  };
+ 
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+diff --git a/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix b/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix
+index d1d3e1a855a7..f8cd35cbf397 100644
+--- a/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix
++++ b/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix
+@@ -1,9 +1,12 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-simple-proto2";
+   meta.timeout = 60;
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [ ./simple.proto ];
++  };
+ 
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+diff --git a/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix b/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix
+index 71507054458f..d92698d21ece 100644
+--- a/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix
++++ b/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix
+@@ -1,10 +1,12 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-simple-proto3";
+   meta.timeout = 60;
+-  src = ./.;
+-
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [ ./simple.proto ];
++  };
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+   # proto_path. I tried using --proto_path ${./.} ${./simple.proto} and it did

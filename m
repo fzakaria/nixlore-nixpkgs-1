@@ -1,19 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable CONFIG_BT_HCIUART_BCM
-Date: Thu, 27 Jun 2024 18:29:40 +0000
-Message-ID: <322964.c2195423930@nixpkgs.nixlore.dev>
-In-Reply-To: <322964@nixpkgs.nixlore.dev>
-References: <322964@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sc-im
+Date: Thu, 27 Jun 2024 18:38:48 +0000
+Message-ID: <322770.c2195440893@nixpkgs.nixlore.dev>
+In-Reply-To: <322770@nixpkgs.nixlore.dev>
+References: <322770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322964#issuecomment-2195423930
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322770#issuecomment-2195440893
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To avoid to mess-up a re-base, I closed (without further notice / silently) directly the first PR, after the request to re-write the commit message arrived.
-> 
-> Thank you for your (kind) support - and the tip with the staging branch! (Next PR will definitely go there first. But I will RTFM first.)
-
-I don't know what happened in another PR so forgive me if this was covered but what I'm trying to say is: this PR won't get accepted into master, it should be moved into `staging` , as per the contribution guidelines. It causes too many rebuilds to go into master.
+We do not want to draw attention to it than we should, so please change your GitHub secrets first.

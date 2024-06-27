@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JItsi instance built and running but unexpected behaviour on runtime
-Date: Thu, 27 Jun 2024 19:31:46 +0000
-Message-ID: <322930.c2195521022@nixpkgs.nixlore.dev>
-In-Reply-To: <322930@nixpkgs.nixlore.dev>
-References: <322930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
+Date: Thu, 27 Jun 2024 19:32:04 +0000
+Message-ID: <322988.c2195521437@nixpkgs.nixlore.dev>
+In-Reply-To: <322988@nixpkgs.nixlore.dev>
+References: <322988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322930#issuecomment-2195521022
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988#issuecomment-2195521437
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, videobridge.openFirewall should probably take care of that, have you trid restarting the videobridge? is there anything interesting in the journal logs?
+@ofborg build glib
+
+My aarch64-darwin builder is currently building bison 😅

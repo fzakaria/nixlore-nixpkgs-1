@@ -1,16 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {jellyfin,jellyfin-web}: 10.9.6 -> 10.9.7
+Subject: [PATCH 1/2] jellyfin: 10.9.6 -> 10.9.7
 Date: Thu, 27 Jun 2024 19:41:51 +0000
-Message-ID: <322618.c2195535567@nixpkgs.nixlore.dev>
-In-Reply-To: <322618@nixpkgs.nixlore.dev>
-References: <322618@nixpkgs.nixlore.dev>
+Message-ID: <322992.patch.fb030c6fb3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <322992@nixpkgs.nixlore.dev>
+References: <322992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322618#issuecomment-2195535567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322992/commits/fb030c6fb3e211d7c9c28261d2e0e003077f06a7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322992
+(cherry picked from commit 5fdf534b0cda86e15563a4291208bd033f8faff9)
+---
+ pkgs/by-name/je/jellyfin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
+index ea916aff0219..93a9bf98f68f 100644
+--- a/pkgs/by-name/je/jellyfin/package.nix
++++ b/pkgs/by-name/je/jellyfin/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "jellyfin";
+-  version = "10.9.6"; # ensure that jellyfin-web has matching version
++  version = "10.9.7"; # ensure that jellyfin-web has matching version
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin";
+     rev = "v${version}";
+-    sha256 = "sha256-Ze1KO+Rx4sz8qdKa1U2g096Ck/Qc+JdQj4MNqaJRhb8=";
++    sha256 = "sha256-jxOFbmYrgxP6jbjnWubajqXInLXu7TO4vssU4E1oeoc=";
+   };
+ 
+   propagatedBuildInputs = [ sqlite ];

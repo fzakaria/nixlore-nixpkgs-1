@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loopwm: init at 1.0.0
-Date: Thu, 27 Jun 2024 10:44:32 +0000
-Message-ID: <321219.c2194362739@nixpkgs.nixlore.dev>
-In-Reply-To: <321219@nixpkgs.nixlore.dev>
-References: <321219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] concord: init at 2.2.1
+Date: Thu, 27 Jun 2024 11:00:07 +0000
+Message-ID: <321523.merged.1719486007@nixpkgs.nixlore.dev>
+In-Reply-To: <321523@nixpkgs.nixlore.dev>
+References: <321523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321219#issuecomment-2194362739
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #322874
+Merged into master as fee3ba33d8a9fa424ea6ec16536fcea6cb7392d5.

@@ -1,29 +1,37 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "pstephenwille" <pstephenwille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint-odoo: init at 9.3.3
-Date: Mon, 24 Jun 2024 07:35:32 +0000
-Message-ID: <295564.rc1650495269@nixpkgs.nixlore.dev>
-In-Reply-To: <295564.rc1647683027@nixpkgs.nixlore.dev>
-References: <295564@nixpkgs.nixlore.dev> <295564.rc1647683027@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: v4l2loopback
+Date: Thu, 27 Jun 2024 18:26:56 +0000
+Message-ID: <295565.c2195419626@nixpkgs.nixlore.dev>
+In-Reply-To: <295565@nixpkgs.nixlore.dev>
+References: <295565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295564#discussion_r1650495269
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295565#issuecomment-2195419626
+X-GitHub-Login: pstephenwille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylint-odoo/default.nix b/pkgs/development/python-modules/pylint-odoo/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +, validators
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "pylint-odoo";
-> +  version = "9.0.5";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.8";
+same here on  `ubuntu/kubuntu 22.04.4 LTS`.
 
-There are however downstream overlays that recover those python versions, such as https://github.com/cachix/nixpkgs-python/.
+running ` sudo apt install  initramfs-tools `
 
-I think keeping this marker here is helpful for those use cases, and it doesn't seem a big maintenance burden here, just like [upstream inlcudes it too](https://github.com/OCA/pylint-odoo/blob/5f1715872ae50b072d8e1c0d10a31a4d64f2f66a/setup.cfg#L10).
+``` sudo cat /var/lib/dkms/v4l2loopback/0.12.7/build/make.log
+DKMS make.log for v4l2loopback-0.12.7 for kernel 6.9.3-76060903-generic (x86_64)
+Thu Jun 27 11:22:59 AM PDT 2024
+Building v4l2-loopback driver...
+make -C /lib/modules/6.9.3-76060903-generic/build M=/var/lib/dkms/v4l2loopback/0.12.7/build modules CC=x86_64-linux-gnu-gcc-12
+make[1]: Entering directory '/usr/src/linux-headers-6.9.3-76060903-generic'
+  CC [M]  /var/lib/dkms/v4l2loopback/0.12.7/build/v4l2loopback.o
+/var/lib/dkms/v4l2loopback/0.12.7/build/v4l2loopback.c: In function ‘vidioc_querycap’:
+/var/lib/dkms/v4l2loopback/0.12.7/build/v4l2loopback.c:727:9: error: implicit declaration of function ‘strlcpy’; did you mean ‘strncpy’? [-Werror=implicit-function-declaration]
+  727 |         strlcpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
+      |         ^~~~~~~
+      |         strncpy
+cc1: some warnings being treated as errors
+make[3]: *** [scripts/Makefile.build:244: /var/lib/dkms/v4l2loopback/0.12.7/build/v4l2loopback.o] Error 1
+make[2]: *** [/usr/src/linux-headers-6.9.3-76060903-generic/Makefile:1925: /var/lib/dkms/v4l2loopback/0.12.7/build] Error 2
+make[1]: *** [Makefile:240: __sub-make] Error 2
+make[1]: Leaving directory '/usr/src/linux-headers-6.9.3-76060903-generic'
+make: *** [Makefile:43: v4l2loopback.ko] Error 2
+```

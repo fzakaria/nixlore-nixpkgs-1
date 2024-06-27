@@ -1,15 +1,24 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fedimintd: init services
-Date: Thu, 27 Jun 2024 18:04:07 +0000
-Message-ID: <322815.c2195342070@nixpkgs.nixlore.dev>
-In-Reply-To: <322815@nixpkgs.nixlore.dev>
-References: <322815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 18:07:12 +0000
+Message-ID: <322886.c2195360352@nixpkgs.nixlore.dev>
+In-Reply-To: <322886@nixpkgs.nixlore.dev>
+References: <322886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#issuecomment-2195342070
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#issuecomment-2195360352
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Lots of useful things I didn't catch. Thank you so much.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-322886-to-release-23.11 origin/release-23.11
+cd .worktree/backport-322886-to-release-23.11
+git switch --create backport-322886-to-release-23.11
+git cherry-pick -x 144ac0d7fc16609847d957d53a715d393caaeef2
+```

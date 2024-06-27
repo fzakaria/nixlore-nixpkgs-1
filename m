@@ -1,17 +1,15 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coq-ext-lib:_0.12.0_=E2=86=92_0.12.?= =?utf-8?q?1?=
-Date: Thu, 27 Jun 2024 22:22:43 +0000
-Message-ID: <323017.r2146617867@nixpkgs.nixlore.dev>
-In-Reply-To: <323017@nixpkgs.nixlore.dev>
-References: <323017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limesurvey: drop default encryption key and nonce
+Date: Thu, 27 Jun 2024 22:35:22 +0000
+Message-ID: <322585.c2195776519@nixpkgs.nixlore.dev>
+In-Reply-To: <322585@nixpkgs.nixlore.dev>
+References: <322585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323017#pullrequestreview-2146617867
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322585#issuecomment-2195776519
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ptival <Ptival@users.noreply.github.com>
+Thanks, I'm now using your commit, with an extra trim for file_get_contents.

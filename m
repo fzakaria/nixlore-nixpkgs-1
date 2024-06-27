@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.airtouch5py: 0.2.8 -> 0.2.10
-Date: Thu, 27 Jun 2024 21:08:57 +0000
-Message-ID: <322858.c2195669294@nixpkgs.nixlore.dev>
-In-Reply-To: <322858@nixpkgs.nixlore.dev>
-References: <322858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoc: 1.27.2 -> 1.27.3
+Date: Thu, 27 Jun 2024 21:09:08 +0000
+Message-ID: <322794.merged.1719522548@nixpkgs.nixlore.dev>
+In-Reply-To: <322794@nixpkgs.nixlore.dev>
+References: <322794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322858#issuecomment-2195669294
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322794
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.airtouch5
-- python311Packages.airtouch5py
-- python311Packages.airtouch5py.dist
-- python312Packages.airtouch5py
-- python312Packages.airtouch5py.dist
+Merged into master as 2248baec586ed4ad65d33a29d58efe97c447eb24.

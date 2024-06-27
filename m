@@ -1,43 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.aiogithubapi: 23.11.0 -> 24.6.0
-Date: Thu, 27 Jun 2024 08:44:33 +0000
-Message-ID: <322850.patch.74de1196357a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aiogithubapi: refactor
+Date: Thu, 27 Jun 2024 08:44:34 +0000
+Message-ID: <322850.patch.73b4e6dcbbf4@nixpkgs.nixlore.dev>
 In-Reply-To: <322850@nixpkgs.nixlore.dev>
 References: <322850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322850/commits/74de1196357af53120154d6eb56088b45fbffba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322850/commits/73b4e6dcbbf44382c9f770364b2db2680aa58db0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ludeeus/aiogithubapi/compare/refs/tags/23.11.0...24.6.0
-
-Changelog: https://github.com/ludeeus/aiogithubapi/releases/tag/24.6.0
 ---
- pkgs/development/python-modules/aiogithubapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiogithubapi/default.nix       | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
-index 696f05f403ce..570406bcda67 100644
+index 570406bcda67..7ff1bd6b6722 100644
 --- a/pkgs/development/python-modules/aiogithubapi/default.nix
 +++ b/pkgs/development/python-modules/aiogithubapi/default.nix
-@@ -15,7 +15,7 @@
+@@ -33,24 +33,25 @@ buildPythonPackage rec {
+     # Upstream is releasing with the help of a CI to PyPI, GitHub releases
+     # are not in their focus
+     substituteInPlace pyproject.toml \
+-      --replace 'version = "0"' 'version = "${version}"' \
+-      --replace 'backoff = "^1.10.0"' 'backoff = "*"' \
+-      --replace 'sigstore = "<2"' 'sigstore = "*"'
++      --replace-fail 'version = "0"' 'version = "${version}"'
+   '';
  
- buildPythonPackage rec {
-   pname = "aiogithubapi";
--  version = "23.11.0";
-+  version = "24.6.0";
-   pyproject = true;
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "ludeeus";
-     repo = "aiogithubapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-SbpfHKD4QJuCe3QG0GTvsffkuFiGPLEUXOVW9f1gyTI=";
-+    hash = "sha256-z7l7Qx9Kg1FZ9nM0V2NzTyi3gbE2hakbc/GZ1CzDmKw=";
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     async-timeout
+     backoff
+-    sigstore
+   ];
+ 
++  # Optional dependencies for deprecated-verify are not added
++  # Only sigstore < 2 is supported
++
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
+     pytestCheckHook
++    sigstore
+   ];
+ 
+   pytestFlagsArray = [ "--asyncio-mode=auto" ];
+@@ -70,7 +71,7 @@ buildPythonPackage rec {
+     description = "Python client for the GitHub API";
+     homepage = "https://github.com/ludeeus/aiogithubapi";
+     changelog = "https://github.com/ludeeus/aiogithubapi/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   __darwinAllowLocalNetworking = true;
+ }

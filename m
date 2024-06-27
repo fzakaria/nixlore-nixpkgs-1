@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.hatasmota: 0.8.0 -> 0.9.2
-Date: Thu, 27 Jun 2024 20:00:39 +0000
-Message-ID: <322998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.unifi-discovery: 1.1.8 -> 1.2.0
+Date: Thu, 27 Jun 2024 20:00:47 +0000
+Message-ID: <322999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322999
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emontnemery/hatasmota/compare/refs/tags/0.8.0...0.9.2
+Diff: https://github.com/bdraco/unifi-discovery/compare/refs/tags/v1.1.8...v1.2.0
 
-Changelog: https://github.com/emontnemery/hatasmota/releases/tag/0.9.2
+Changelog: https://github.com/bdraco/unifi-discovery/releases/tag/v1.2.0
 
 ## Description of changes
 
@@ -47,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/322998
-base-commit: 35d6d88a898b291d1b47ed590781e6c549ff83f1
+GitHub: https://github.com/NixOS/nixpkgs/pull/322999
+base-commit: 232d7a7085ba7e33c68764e8f2e12d166c142b9b

@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion-apps: init at unstable-2024-04-05
-Date: Thu, 27 Jun 2024 09:52:34 +0000
-Message-ID: <322281.merged.1719481954@nixpkgs.nixlore.dev>
-In-Reply-To: <322281@nixpkgs.nixlore.dev>
-References: <322281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.127.0 -> 0.128.0
+Date: Thu, 27 Jun 2024 10:07:08 +0000
+Message-ID: <322536.r2144910712@nixpkgs.nixlore.dev>
+In-Reply-To: <322536@nixpkgs.nixlore.dev>
+References: <322536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322281
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322536#pullrequestreview-2144910712
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2076935e3db98f46c6c77a33fc2ad9966cf35097.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

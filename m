@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.16.0 -> 0.17.0
-Date: Thu, 27 Jun 2024 21:14:38 +0000
-Message-ID: <322958.c2195676331@nixpkgs.nixlore.dev>
-In-Reply-To: <322958@nixpkgs.nixlore.dev>
-References: <322958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.8 -> 1.0.9
+Date: Thu, 27 Jun 2024 21:15:47 +0000
+Message-ID: <323006.r2146532600@nixpkgs.nixlore.dev>
+In-Reply-To: <323006@nixpkgs.nixlore.dev>
+References: <323006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322958#issuecomment-2195676331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323006#pullrequestreview-2146532600
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322958` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Works for me too.
 
-- cargo-dist
+Reviewed-by: mjm <mjm@users.noreply.github.com>

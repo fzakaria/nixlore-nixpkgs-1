@@ -1,21 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.7.1 -> 6.7.2
-Date: Thu, 27 Jun 2024 15:49:37 +0000
-Message-ID: <322904.rc1657383138@nixpkgs.nixlore.dev>
-In-Reply-To: <322904.rc1657379036@nixpkgs.nixlore.dev>
-References: <322904@nixpkgs.nixlore.dev> <322904.rc1657379036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: bump patch releases
+Date: Thu, 27 Jun 2024 15:53:35 +0000
+Message-ID: <322886.rc1657392006@nixpkgs.nixlore.dev>
+In-Reply-To: <322886.patch.144ac0d7fc16@nixpkgs.nixlore.dev>
+References: <322886@nixpkgs.nixlore.dev> <322886.patch.144ac0d7fc16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322904#discussion_r1657383138
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322886#discussion_r1657392006
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
-> @@ -1,318 +1,318 @@
->  # DO NOT EDIT! This file is generated automatically.
-> -# Command: ./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6
-> +# Command: /home/k900/gh/NixOS/nixpkgs/./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -147,43 +147,43 @@ in lib.makeExtensible (self: ({
+> [...]
+> +    version = "2.23.1";
+> +    hash = "sha256-US+UsPhFeYoJH0ncjERRtVD1U20JtVtjsG+xhZqr/nY=";
+>      self_attribute_name = "nix_2_23";
+>    };
+>  
+>    git = common rec {
+> -    version = "2.23.0";
+> +    version = "2.23.1";
 
-That script is very silly.
+You changed `version` but not `rev` and `hash`?

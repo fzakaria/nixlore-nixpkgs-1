@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alexandros Liarokapis" <liarokapis.v@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] nanopb: 0.4.6 -> 0.4.8, cross-compilation support
-Date: Thu, 27 Jun 2024 19:14:29 +0000
-Message-ID: <322987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add liarokapisv
+Date: Thu, 27 Jun 2024 19:14:30 +0000
+Message-ID: <322987.patch.efa938dacc15@nixpkgs.nixlore.dev>
+In-Reply-To: <322987@nixpkgs.nixlore.dev>
+References: <322987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322987/commits/efa938dacc15396d78b41bcbb91b1a19d73bb7e3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #288422.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4d58d59beb8636911088704d940dd2ca03c013f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/322987
-base-commit: f507f450a9270eccc0e3e4cceee828e4f39d6959
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ad41ec4883ec..919d87fa37af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11639,6 +11639,12 @@
+     githubId = 1769386;
+     name = "Liam Diprose";
+   };
++  liarokapisv = {
++    email = "liarokapis.v@gmail.com";
++    github = "liarokapisv";
++    githubId = 19633626;
++    name = "Alexandros Liarokapis";
++  };
+   liassica = {
+     email = "git-commit.jingle869@aleeas.com";
+     github = "Liassica";

@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.git: 2.23.0 -> 2.23.1 (hashes)
-Date: Thu, 27 Jun 2024 18:21:16 +0000
-Message-ID: <322977.c2195407803@nixpkgs.nixlore.dev>
-In-Reply-To: <322977@nixpkgs.nixlore.dev>
-References: <322977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable CONFIG_BT_HCIUART_BCM
+Date: Thu, 27 Jun 2024 18:21:54 +0000
+Message-ID: <322964.c2195409155@nixpkgs.nixlore.dev>
+In-Reply-To: <322964@nixpkgs.nixlore.dev>
+References: <322964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322977#issuecomment-2195407803
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322964#issuecomment-2195409155
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails with missing toml11 https://github.com/NixOS/nix/commit/149d8eb8aa3bfdc4abebabaa97323dd4e1dd8db5
+To avoid to mess-up a re-base, I closed (without further notice / silently) directly the first PR, after the request to re-write the commit message arrived.
 
-How should this be handled in common.nix? `atLeast223` would match the stable ver too.
-
-EDIT: Did `  ] ++ lib.optionals (atLeast224 || lib.versionAtLeast version "pre20240626") [`
+Thank you for your (kind) support - and the tip with the staging branch! (Next PR will definitely go there first. But I will RTFM first.)

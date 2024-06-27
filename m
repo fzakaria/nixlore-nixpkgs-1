@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_18: 2.18.1 -> 2.18.3
-Date: Thu, 27 Jun 2024 18:06:22 +0000
-Message-ID: <321714.merged.1719511582@nixpkgs.nixlore.dev>
-In-Reply-To: <321714@nixpkgs.nixlore.dev>
-References: <321714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyfugue: darwin support
+Date: Thu, 27 Jun 2024 18:18:50 +0000
+Message-ID: <321724.c2195401927@nixpkgs.nixlore.dev>
+In-Reply-To: <321724@nixpkgs.nixlore.dev>
+References: <321724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321714
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321724#issuecomment-2195401927
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b27c5600975cbca6bae52048b8fd0e5ea2cc51eb.
+@SuperSandro2000 ready for re-review 🙏🏻

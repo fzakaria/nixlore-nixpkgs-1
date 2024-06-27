@@ -1,22 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiohttp-zlib-ng: 0.3.1 -> 0.3.2
-Date: Thu, 27 Jun 2024 10:40:40 +0000
-Message-ID: <322845.c2194356445@nixpkgs.nixlore.dev>
-In-Reply-To: <322845@nixpkgs.nixlore.dev>
-References: <322845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] loopwm: init at 1.0.0
+Date: Thu, 27 Jun 2024 10:44:31 +0000
+Message-ID: <322874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322845#issuecomment-2194356445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322874
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #321219.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.aiohttp-zlib-ng
-- python311Packages.aiohttp-zlib-ng.dist
-- python312Packages.aiohttp-zlib-ng
-- python312Packages.aiohttp-zlib-ng.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/322874
+base-commit: 24c21fac40c496ef1156a8247675402f20ce246c

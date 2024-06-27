@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nextcloudmonitor: 1.5.0 -> 1.5.1
-Date: Thu, 27 Jun 2024 19:37:46 +0000
-Message-ID: <322828.merged.1719517066@nixpkgs.nixlore.dev>
-In-Reply-To: <322828@nixpkgs.nixlore.dev>
-References: <322828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-anymail: 10.3 -> 11.0
+Date: Thu, 27 Jun 2024 19:38:32 +0000
+Message-ID: <322946.c2195531022@nixpkgs.nixlore.dev>
+In-Reply-To: <322946@nixpkgs.nixlore.dev>
+References: <322946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322828
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322946#issuecomment-2195531022
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c9c8ae815fea8cf8cf430fb7829689f48e7e5cd.
+Result of `nixpkgs-review pr 322946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.django-anymail
+- python311Packages.django-anymail.dist
+- python312Packages.django-anymail
+- python312Packages.django-anymail.dist

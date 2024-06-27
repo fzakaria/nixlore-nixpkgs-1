@@ -1,24 +1,34 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-staging: refactor
-Date: Thu, 27 Jun 2024 13:25:30 +0000
-Message-ID: <322653.rc1657138244@nixpkgs.nixlore.dev>
-In-Reply-To: <322653.patch.b6ca9759409a@nixpkgs.nixlore.dev>
-References: <322653@nixpkgs.nixlore.dev> <322653.patch.b6ca9759409a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.neo4j: 5.21.0 -> 5.22.0
+Date: Thu, 27 Jun 2024 13:29:21 +0000
+Message-ID: <322899.c2194697560@nixpkgs.nixlore.dev>
+In-Reply-To: <322899@nixpkgs.nixlore.dev>
+References: <322899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322653#discussion_r1657138244
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322899#issuecomment-2194697560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
-> @@ -89,29 +90,40 @@ stdenv.mkDerivation (finalAttrs: {
->        ]
->      );
->  
-> +  outputs = [ "out" "man" ];
+Result of `nixpkgs-review pr 322899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Phases order wise, I don't know where to put `outputs`. @SuperSandro2000
+  16 packages built:
 
-My intuition would be to add this just before `passhtru`. But as I said, I'm not sure what's ideal.
+- ad-miner
+- ad-miner.dist
+- autobloody
+- autobloody.dist
+- crackmapexec
+- crackmapexec.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.neo4j
+- python311Packages.neo4j.dist
+- python312Packages.neo4j
+- python312Packages.neo4j.dist

@@ -1,47 +1,288 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] iroh: 0.17.0 -> 0.19.0
-Date: Thu, 27 Jun 2024 23:06:52 +0000
-Message-ID: <323033@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] add iroh service
+Date: Thu, 27 Jun 2024 23:06:53 +0000
+Message-ID: <323033.patch.64685b717cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <323033@nixpkgs.nixlore.dev>
+References: <323033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323033/commits/64685b717cc56018af6b62612230757665a8139c
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/network-filesystems/iroh.nix     | 263 ++++++++++++++++++
+ 1 file changed, 263 insertions(+)
+ create mode 100644 nixos/modules/services/network-filesystems/iroh.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323033
-base-commit: 941f3140ac48fbe589c71ddf8c9a28a85e7f3ae4
+diff --git a/nixos/modules/services/network-filesystems/iroh.nix b/nixos/modules/services/network-filesystems/iroh.nix
+new file mode 100644
+index 000000000000..bec636a7b102
+--- /dev/null
++++ b/nixos/modules/services/network-filesystems/iroh.nix
+@@ -0,0 +1,263 @@
++{ config, lib, pkgs, ... }:
++with lib;
++let
++  # TODO run systemd-analyze security and apply whatever sandboxing doesn't break the service
++
++  # cfg is a conventional alias for the configuration of the current module
++  cfg = config.services.iroh;
++
++  # Default listening port.
++  listenPort = 11204;
++  # Default RPC port.
++  rpcPort = 1337;
++  # Default metrics port.
++  metricsPort = -1;
++
++  # TODO replace this by a system-level directory.
++  dataDirectory = "${builtins.getEnv "HOME"}.config/iroh";
++
++  # --add <ADD>: optionally add a file or folder to the node
++  irohFlags = utils.escapeSystemdExecArgs (
++    optional (cfg.metricsPort != -1) "--metrics-port ${cfg.metricsPort}" ++
++    optional cfg.noTicket "--no-ticket" ++
++    optional (cfg.tag != null) "--tag ${cfg.tag}" ++
++    # optional (cfg.defaultMode == "offline") "--offline" ++
++    # optional (cfg.defaultMode == "norouting") "--routing=none" ++
++    cfg.extraFlags
++  );
++
++  # A submodule that describes a relay node used to assist in NAT traversal.
++  relayNode = lib.types.submodule {
++    options = {
++      # TODO use regex to match URL, including https:// prefix!
++      url = mkOption {
++        description = "The URL of the relay node.";
++        type = types.str;
++      };
++
++      stunOnly = mkOption {
++        description = "Only use STUN for traversal of NAT gateways.";
++        type = types.bool;
++      };
++
++      stunPort = mkOption {
++        description = "Port at which STUN service is listening.";
++        type = types.port;
++      };
++    };
++  };
++
++  # The total set of relays is the merge of relayNodes (which are the default nodes provided by
++  # iroh, if not replaced) and any extra nodes defined by the user.
++  relaySettings = cfg.relayNodes // cfg.extraRelayNodes;
++
++  # The config file should be located in the data directory and is NOT created by default. All
++  # values are optional, including the file itself.
++  configFormat = pkgs.formats.toml { };
++  configFile = configFormat.generate "${dataDirectory}/iroh.config.toml" relaySettings;
++in
++{
++  # A NixOS module is a function that takes an environment and returns an attrset with the imports,
++  # options, and config fields. The provided parameters include:
++  # - config: an attrset with all the values of the configuration options
++  # - pkgs: all the packages defined in nixpkgs
++  # - lib: the utility library that comes with nixpkgs; it's commonly required so it is imported
++  #   using 'with lib'
++  # - other fields not usually needed by user modules
++
++  # A list of other modules to import. Only necessary if the imported module isn't already in
++  # module-list.nix, e.g. when writing several related modules, where only one of them is added to
++  # the global module list. When using "imports' the arguments to the current module (config, lib,
++  # pkgs) will also be passed to the submodules.
++  imports = [
++    ./other-module.nix
++  ];
++
++  # Option declarations for our module.
++  options = {
++    services.iroh = {
++
++      # By convention, modules have an "enable" option that determines whether they are active or
++      # not.
++      enable = mkEnableOption ''Iroh is a protocol for syncing bytes. Bytes of any size, across any
++        number of devices. Use iroh to create apps that scale different.
++      '';
++
++      package = mkPackageOption pkgs "iroh" { };
++
++      listenPort = mkOption {
++        description = "Address iroh listens on for connections from other nodes. If the port is taken iroh will choose a random port to listen on. This port is NOT automatically opened in the firewall.";
++        type = types.port;
++        default = listenPort;
++      };
++
++      rpcPort = mkOption {
++        description = "Port for localhost-only Remote Procedure Calls, used to control an iroh node from another process. If the port is taken iroh will fail to start.";
++        type = types.port;
++        default = rpcPort;
++      };
++
++      metricsPort = mkOption {
++        description = "Port at which metrics data is served. By default it is not enabled.";
++        type = types.enum [ -1 types.port ];
++        default = metricsPort;
++      };
++
++      noTicket = mkOption {
++        description = "Do not print the all-in-one ticket to get the data from this node";
++        type = types.bool;
++        default = false;
++      };
++
++      tag = mkOption {
++        description = "Tag to apply to hosted data.";
++        type = nullOr types.str;
++        default = null;
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "iroh";
++        description = "User under which the Iroh daemon runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "iroh";
++        description = "Group under which the Iroh daemon runs.";
++      };
++
++      dataDir = mkOption {
++        type = types.path;
++        default = dataDir;
++        example = "$HOME/.config/iroh";
++        description = ''The data directory for iroh.
++
++          If the IROH_DATA_DIR environment variable is set, all other values will be
++          ignored in favour of IROH_DATA_DIR. If the directory path does not exist, iroh will attempt to
++          create all directories in the path string (similar to mkdir -p on Unix systems), failing if
++          the final path cannot be written to.
++        '';
++      };
++
++      extraFlags = mkOption {
++        type = types.listOf types.str;
++        description = "Extra flags passed to the Iroh daemon";
++        default = [ ];
++      };
++
++      relayNodes = mkOption {
++        description = "Nodes used to assist in holepunching when NAT traversal fails. If configured, these nodes replace the default set of relay nodes.";
++        type = types.listOf relayNode;
++        default = [
++          {
++            url = "https//use1-1.derp.iroh.network.";
++            stunOnly = false;
++            stunPort = 3478;
++          }
++          {
++            url = "https//euw1-1.derp.iroh.network.";
++            stunOnly = false;
++            stunPort = 3478;
++          }
++        ];
++      };
++
++      extraRelayNodes = mkOption {
++        description = "Nodes used to assist in holepunching. If configured, any nodes are added to the default set of relay nodes.";
++        type = types.listOf relayNode;
++        default = [ ];
++      };
++
++    };
++  };
++
++  # Generate the actual configuration produced by this module.
++  #
++  # NB: The iroh CLI loads configuration from a iroh.config.toml file within the data directory. The
++  # file is in TOML format, and all values are optional, including the file itself. Iroh does not
++  # create iroh.config.toml by default.
++  #
++  # Here's the default configuration for relay nodes:
++  #
++  # [[relay_nodes]]
++  # url = "https://use1-1.derp.iroh.network."
++  # stun_only = false
++  # stun_port = 3478
++  #
++  # [[relay_nodes]]
++  # url = "https://euw1-1.derp.iroh.network."
++  # stun_only = false
++  # stun_port = 3478
++
++  config = mkIf cfg.server.enable {
++    assertions = [
++      {
++        assertion = cfg.port != null;
++        message = ''
++          The listening port must be specified.
++        '';
++      }
++      {
++        assertion = cfg.rpcPort != null;
++        message = ''
++          The RPC port must be specified.
++        '';
++      }
++    ];
++
++    # Create a user to run the service.
++    users.users = mkIf (cfg.user == "iroh") {
++      iroh = {
++        group = cfg.group;
++        home = cfg.dataDir;
++        createHome = false;
++        uid = config.ids.uids.iroh;
++        description = "Iroh daemon user";
++        packages = [
++        ];
++      };
++    };
++
++    users.groups = mkIf (cfg.group == "iroh") {
++      iroh.gid = config.ids.gids.iroh;
++    };
++
++    # Define the systemd service.
++    systemd.services.iroh = {
++      after = [ "network-online.target" ];
++      before = [ "multi-user.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      path = [ "/run/wrappers" pkgs.iroh ];
++
++      environment.IROH_DATA_DIR = cfg.dataDir;
++
++      # preStart
++      # postStop
++
++
++      # NB: we don't start in the background with --start because defining a systemd service.
++      serviceConfig = {
++        ExecStart = [ "" "${cfg.package}/bin/iroh start ${irohFlags}" ];
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = "";
++        ReadWritePaths = cfg.dataDir;
++        # # Make sure the socket units are started before ipfs.service
++        # Sockets = [ "ipfs-gateway.socket" "ipfs-api.socket" ];
++      }
++
++      # script = ''
++      #   ${pkgs.my-server}/bin/server start --option ${cfg.option1} --port ${port}
++      # '';
++    };
++
++    #other.opts.go.here = true;
++
++    # meta = {
++    #   maintainers = with lib.maintainers; [ Luflosi ];
++    # };
++
++  };
++}

@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.12.2 -> 20.14.0
-Date: Fri, 28 Jun 2024 10:05:06 +0000
-Message-ID: <316258.c2196557755@nixpkgs.nixlore.dev>
-In-Reply-To: <316258@nixpkgs.nixlore.dev>
-References: <316258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: provide a $libgcc/$target/lib -> $libgcc/lib symlink
+Date: Fri, 28 Jun 2024 18:56:07 +0000
+Message-ID: <316334.c2197465863@nixpkgs.nixlore.dev>
+In-Reply-To: <316334@nixpkgs.nixlore.dev>
+References: <316334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316258#issuecomment-2196557755
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316334#issuecomment-2197465863
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #323119
+Which targetSystems does this affect?
+
+It doesn't appear to influence supported platforms at all, is that correct?

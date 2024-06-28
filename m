@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 23.05] toml11: Support windows
-Date: Fri, 28 Jun 2024 01:24:39 +0000
-Message-ID: <323052.merged.1719537879@nixpkgs.nixlore.dev>
-In-Reply-To: <323052@nixpkgs.nixlore.dev>
-References: <323052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bevelbar: 23.08 -> 24.06
+Date: Fri, 28 Jun 2024 02:08:13 +0000
+Message-ID: <323044.c2195977502@nixpkgs.nixlore.dev>
+In-Reply-To: <323044@nixpkgs.nixlore.dev>
+References: <323044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323052
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323044#issuecomment-2195977502
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4fd75ee458c7015158513cbfb2271d33d3bee805.
+@NixOS/nixpkgs-merge-bot merge

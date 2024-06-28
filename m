@@ -1,44 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xfce: Enable colord by default
-Date: Fri, 28 Jun 2024 13:45:32 +0000
-Message-ID: <323159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xfce: Enable colord by default
+Date: Fri, 28 Jun 2024 13:45:33 +0000
+Message-ID: <323159.patch.6c6614ada8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <323159@nixpkgs.nixlore.dev>
+References: <323159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323159/commits/6c6614ada8cd0e6c1a0a26ce3dddd72225bd64c3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Goes with https://github.com/NixOS/nixpkgs/pull/323010.
-
-You might additionally want cupsd for printers, saned for scanners and xiccd for displays, I will prefer leaving that decision to user as is done in e.g. Arch. xiccd for example is not really actively maintained.
-
-https://github.com/NixOS/nixpkgs/assets/20080233/39b48c03-94f5-46bc-8441-d2ace72a863b
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Goes with #323010.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/323159
-base-commit: d399760663a327957a7e847541883d8720f0db74
+ nixos/modules/services/x11/desktop-managers/xfce.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 69a83ecb7206..aee2f5b35db2 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -165,6 +165,7 @@ in
+     services.tumbler.enable = true;
+     services.system-config-printer.enable = (mkIf config.services.printing.enable (mkDefault true));
+     services.libinput.enable = mkDefault true; # used in xfce4-settings-manager
++    services.colord.enable = mkDefault true;
+ 
+     # Enable default programs
+     programs.dconf.enable = true;

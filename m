@@ -1,17 +1,15 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.11.2 -> 3.11.3
-Date: Fri, 28 Jun 2024 10:02:52 +0000
-Message-ID: <322612.r2147545528@nixpkgs.nixlore.dev>
-In-Reply-To: <322612@nixpkgs.nixlore.dev>
-References: <322612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager: 5.4.0 -> 5.5.1
+Date: Fri, 28 Jun 2024 10:26:53 +0000
+Message-ID: <322907.c2196590704@nixpkgs.nixlore.dev>
+In-Reply-To: <322907@nixpkgs.nixlore.dev>
+References: <322907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322612#pullrequestreview-2147545528
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322907#issuecomment-2196590704
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>
+I'd be in favor of dropping `yubikey-manager-qt` if `yubioath-flutter` would build, unfortunately it fails for on both linux and darwin 😒

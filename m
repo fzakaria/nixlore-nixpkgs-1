@@ -1,17 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "trivial: make pkgs.writeText always fixed output"
-Date: Fri, 28 Jun 2024 06:10:39 +0000
-Message-ID: <323094.r2147133381@nixpkgs.nixlore.dev>
-In-Reply-To: <323094@nixpkgs.nixlore.dev>
-References: <323094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinymist: 0.11.11 -> 0.11.12
+Date: Fri, 28 Jun 2024 06:13:02 +0000
+Message-ID: <323092.c2196214092@nixpkgs.nixlore.dev>
+In-Reply-To: <323092@nixpkgs.nixlore.dev>
+References: <323092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323094#pullrequestreview-2147133381
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323092#issuecomment-2196214092
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 323092` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+  2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist

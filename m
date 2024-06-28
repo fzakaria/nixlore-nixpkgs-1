@@ -1,74 +1,51 @@
-From: "Ahmad Sattar" <thehabbos007@gmail.com>
+From: "guoard" <guoard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: add support for `cargo::rustc-cdylib-link-arg`
-Date: Fri, 28 Jun 2024 08:27:21 +0000
-Message-ID: <323110.patch.1cf6e5eaa185@nixpkgs.nixlore.dev>
-In-Reply-To: <323110@nixpkgs.nixlore.dev>
-References: <323110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker_27: init at 27.0.2
+Date: Fri, 28 Jun 2024 08:31:52 +0000
+Message-ID: <323111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323110/commits/1cf6e5eaa1855409ec92e8921edd390dc179cc17
-X-GitHub-Login: thehabbos007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323111
+X-GitHub-Login: guoard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-support/rust/build-rust-crate/configure-crate.nix | 6 ++++++
- pkgs/build-support/rust/build-rust-crate/default.nix        | 2 +-
- pkgs/build-support/rust/build-rust-crate/lib.sh             | 6 ++++++
- 3 files changed, 13 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-index ab872bac854f..fd61d73deb72 100644
---- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-@@ -14,6 +14,7 @@
- , crateLicenseFile
- , crateLinks
- , crateName
-+, crateType
- , crateReadme
- , crateRenames
- , crateRepository
-@@ -209,6 +210,11 @@ in ''
-      EXTRA_LINK_LIBS=$(sed -n "s/^cargo::\{0,1\}rustc-link-lib=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-      EXTRA_LINK_SEARCH=$(sed -n "s/^cargo::\{0,1\}rustc-link-search=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ' | sort -u)
- 
-+     ${lib.optionalString (lib.elem "cdylib" crateType) ''
-+     CRATE_TYPE_IS_CDYLIB="true"
-+     EXTRA_CDYLIB_LINK_ARGS=$(sed -n "s/^cargo::\{0,1\}rustc-cdylib-link-arg=\(.*\)/-C link-arg=\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-+''}
-+
-      # We want to read part of every line that has cargo:rustc-env= prefix and
-      # export it as environment variables. This turns out tricky if the lines
-      # have spaces: we can't wrap the command in double quotes as that captures
-diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index dfe28cc334b5..7abca1fb09b1 100644
---- a/pkgs/build-support/rust/build-rust-crate/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -345,7 +345,7 @@ crate_: lib.makeOverridable
- 
- 
-       configurePhase = configureCrate {
--        inherit crateName buildDependencies completeDeps completeBuildDeps crateDescription
-+        inherit crateName crateType buildDependencies completeDeps completeBuildDeps crateDescription
-           crateFeatures crateRenames libName build workspace_member release libPath crateVersion crateLinks
-           extraLinkFlags extraRustcOptsForBuildRs
-           crateLicense crateLicenseFile crateReadme crateRepository crateRustVersion
-diff --git a/pkgs/build-support/rust/build-rust-crate/lib.sh b/pkgs/build-support/rust/build-rust-crate/lib.sh
-index 0181ae432c85..36ddc9ac23c4 100644
---- a/pkgs/build-support/rust/build-rust-crate/lib.sh
-+++ b/pkgs/build-support/rust/build-rust-crate/lib.sh
-@@ -114,6 +114,12 @@ setup_link_paths() {
-      tr '\n' ' ' < target/link > target/link_
-      LINK=$(cat target/link_)
-   fi
-+
-+  # Add "rustc-cdylib-link-arg" as linker arguments
-+  # https://doc.rust-lang.org/cargo/reference/build-scripts.html#rustc-cdylib-link-arg
-+  if [[ -n "$CRATE_TYPE_IS_CDYLIB" ]]; then
-+    EXTRA_BUILD+=" $EXTRA_CDYLIB_LINK_ARGS"
-+  fi
- }
- 
- search_for_bin_path() {
+https://docs.docker.com/engine/release-notes/27.0/
+
+Versions taken from: https://github.com/moby/moby/tree/v27.0.2/hack/dockerfile/install
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323111
+base-commit: 5f24895313965092dbd4a622b85d1986f01e2138

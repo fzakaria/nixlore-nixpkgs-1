@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-caps-viewer: 3.40 -> 3.41
-Date: Fri, 28 Jun 2024 21:32:12 +0000
-Message-ID: <323244.patch.d9999db7abf8@nixpkgs.nixlore.dev>
-In-Reply-To: <323244@nixpkgs.nixlore.dev>
-References: <323244@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_lnav_0.11.2_=E2=86=92_0.12.2?=
+Date: Fri, 28 Jun 2024 21:35:39 +0000
+Message-ID: <323245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323244/commits/d9999db7abf8417a23b1a631a15a7001ff7a7b04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323245
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: lnav
+- Latest released version: 0.12.2
 
-diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-index 239d8c5d652c..2305e7c1bab5 100644
---- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vulkan-caps-viewer";
--  version = "3.40";
-+  version = "3.41";
- 
-   src = fetchFromGitHub {
-     owner = "SaschaWillems";
-     repo = "VulkanCapsViewer";
-     rev = version;
--    hash = "sha256-bFBwv7VmZlw/00ZP0sfrLZIvaGucXj8OqkFSWubD7O4=";
-+    hash = "sha256-CAPteS1zjS6a+/6ZFUZD1WA7dcK8yM4qodVF8PGpTfY=";
-     # Note: this derivation strictly requires vulkan-header to be the same it was developed against.
-     # To help us, they've put it in a git-submodule.
-     # The result will work with any vulkan-loader version.
+- Current version on the unstable channel: 0.11.2
+- Current version on the stable/release channel: 0.11.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@dochang
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323245

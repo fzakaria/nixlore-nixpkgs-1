@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juicefs: 1.1.2 -> 1.2.0
-Date: Fri, 28 Jun 2024 11:43:54 +0000
-Message-ID: <321166.c2196717799@nixpkgs.nixlore.dev>
-In-Reply-To: <321166@nixpkgs.nixlore.dev>
-References: <321166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 24.5.4 -> 24.6.1
+Date: Fri, 28 Jun 2024 11:51:58 +0000
+Message-ID: <321475.c2196734420@nixpkgs.nixlore.dev>
+In-Reply-To: <321475@nixpkgs.nixlore.dev>
+References: <321475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321166#issuecomment-2196717799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321475#issuecomment-2196734420
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4162
+superseded by https://github.com/NixOS/nixpkgs/pull/323129

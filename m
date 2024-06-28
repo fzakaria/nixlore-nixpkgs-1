@@ -1,25 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] root: 6.32.00 -> 6.32.02
-Date: Fri, 28 Jun 2024 18:46:24 +0000
-Message-ID: <322283.c2197454100@nixpkgs.nixlore.dev>
-In-Reply-To: <322283@nixpkgs.nixlore.dev>
-References: <322283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.35.1 -> 1.35.5
+Date: Fri, 28 Jun 2024 19:00:39 +0000
+Message-ID: <322495.merged.1719601239@nixpkgs.nixlore.dev>
+In-Reply-To: <322495@nixpkgs.nixlore.dev>
+References: <322495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322283#issuecomment-2197454100
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322495
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322283` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- hepmc3
-- ns-3
-- python311Packages.hepmc3
-- python312Packages.hepmc3
-- root
-- xfitter
-- yoda-with-root
+Merged into master as 1e1af16874abc17a425f8a26a668ebf157ab9b88.

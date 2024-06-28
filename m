@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2024-06-19 -> 0-unstable-2024-06-22
-Date: Fri, 28 Jun 2024 15:19:11 +0000
-Message-ID: <323142.merged.1719587951@nixpkgs.nixlore.dev>
-In-Reply-To: <323142@nixpkgs.nixlore.dev>
-References: <323142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.141.2 -> 0.141.3
+Date: Fri, 28 Jun 2024 15:20:03 +0000
+Message-ID: <323174.c2197165406@nixpkgs.nixlore.dev>
+In-Reply-To: <323174@nixpkgs.nixlore.dev>
+References: <323174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323142
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323174#issuecomment-2197165406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ee4143a4fc8dc8ccbf97abf069117210b02444.
+Result of `nixpkgs-review pr 323174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zed-editor

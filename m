@@ -1,15 +1,29 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qq: 3.2.9_240606 -> 3.2.9_240617
-Date: Fri, 28 Jun 2024 12:03:47 +0000
-Message-ID: <320552.c2196756026@nixpkgs.nixlore.dev>
-In-Reply-To: <320552@nixpkgs.nixlore.dev>
-References: <320552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: init
+Date: Fri, 28 Jun 2024 12:56:19 +0000
+Message-ID: <320266.rc1658702924@nixpkgs.nixlore.dev>
+In-Reply-To: <320266.patch.eb49fb355e82@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev> <320266.patch.eb49fb355e82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320552#issuecomment-2196756026
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266#discussion_r1658702924
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello?
+> diff --git a/pkgs/by-name/ve/versionCheckHook/hook.sh b/pkgs/by-name/ve/versionCheckHook/hook.sh
+> @@ -0,0 +1,60 @@
+> [...]
+> +    else
+> +        echoPrefix="Did not"
+> +    fi
+> +    # The return value of this function is this variable:
+> +    echo "$echoPrefix"
+> +    # And in anycase we want these to be printed in the build log, useful for
+> +    # debugging, so we print these to stderr.
+> +    echo "$echoPrefix" found version "$version" in the  output of the command \
+
+```suggestion
+    echo "$echoPrefix" found version "$version" in the output of the command \
+```

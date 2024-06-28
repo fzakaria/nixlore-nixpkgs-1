@@ -1,27 +1,32 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Fri, 28 Jun 2024 03:46:26 +0000
-Message-ID: <316975.c2196080058@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 9.1.4 -> 9.12.0
+Date: Fri, 28 Jun 2024 11:23:42 +0000
+Message-ID: <317052.r2147689411@nixpkgs.nixlore.dev>
+In-Reply-To: <317052@nixpkgs.nixlore.dev>
+References: <317052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2196080058
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317052#pullrequestreview-2147689411
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the application check.
+Changes requested.
 
-All cases I have checked and validated:
-- Application attribute is not set -> application not set in config and not added to path
-- Application attribute is empty list -> application not set in config and not added to path
-- Application is a package -> application set in config and added to service path
-- Application is not a package -> asserts and notifies user
-- Application list first element is package (no extra strings) -> application set in config and added to service path
-- Application list first element is package (extra strings) -> application set in config with extra strings and added to service path
-- Application list first element is not package -> asserts and notifies user
-- Application is an attribute set -> asserts and notifies user
-
-This thing is starting to turn into a mess but I *think* that's all the cases that need to be checked...
+```
+mark> Running phase: checkPhase
+mark> ok        github.com/kovetskiy/mark/pkg/mark      0.081s
+mark> ok        github.com/kovetskiy/mark/pkg/mark/attachment   0.006s
+mark> --- FAIL: TestExtractMermaidImage (0.00s)
+mark>     --- FAIL: TestExtractMermaidImage/example (0.00s)
+mark>         mermaid_test.go:35: 
+mark>                   Error Trace:    /build/source/pkg/mark/mermaid/mermaid_test.go:35
+mark>                   Error:          Received unexpected error:
+mark>                                   exec: "google-chrome": executable file not found in $PATH
+mark>                   Test:           TestExtractMermaidImage/example
+mark>                   Messages:       processMermaidLocally(example, graph TD;
+mark>                                    A-->B;)
+mark> FAIL
+mark> FAIL	github.com/kovetskiy/mark/pkg/mark/mermaid	0.010s
+```

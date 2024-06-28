@@ -1,30 +1,25 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binary: init at 0.3
-Date: Fri, 28 Jun 2024 09:16:14 +0000
-Message-ID: <322087.rc1658405134@nixpkgs.nixlore.dev>
-In-Reply-To: <322087.patch.07981399fa34@nixpkgs.nixlore.dev>
-References: <322087@nixpkgs.nixlore.dev> <322087.patch.07981399fa34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] xorg.*: add licensing information
+Date: Fri, 28 Jun 2024 10:33:40 +0000
+Message-ID: <322521.rc1658490092@nixpkgs.nixlore.dev>
+In-Reply-To: <322521.rc1658344286@nixpkgs.nixlore.dev>
+References: <322521@nixpkgs.nixlore.dev> <322521.rc1658344286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322087#discussion_r1658405134
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322521#discussion_r1658490092
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/binary/package.nix b/pkgs/by-name/bi/binary/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  pname = "binary";
-> +  version = "0.3";
-> +  format = "other";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fizzyizzy05";
-> +    repo = "binary";
-> +    rev = version;
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -387,6 +407,11 @@ in mkLicense lset) ({
+>      fullName  = "CeCILL-C Free Software License Agreement";
+>    };
+>  
+> +  cronyx = {
+> +    spdxId = "Cronyx";
+> +    fullName = "Cronyx License";
+> +  };
 
-```suggestion
-    rev = "refs/tags/${version}";
-```
-help to avoid tag/branch confusion
+yes i only included `free = true` with an with an explaination text for licenses that have debateable freeness

@@ -1,21 +1,30 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: build from source
-Date: Fri, 28 Jun 2024 11:53:09 +0000
-Message-ID: <319579.c2196737225@nixpkgs.nixlore.dev>
-In-Reply-To: <319579@nixpkgs.nixlore.dev>
-References: <319579@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hedgedoc (when patched in patchPhase)
+Date: Fri, 28 Jun 2024 12:40:30 +0000
+Message-ID: <319853.c2196819592@nixpkgs.nixlore.dev>
+In-Reply-To: <319853@nixpkgs.nixlore.dev>
+References: <319853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319579#issuecomment-2196737225
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319853#issuecomment-2196819592
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://www.youtu.be/CJFX-UU6Fzc
-> 
-> [yarn-plugin-nixify](https://github.com/stephank/yarn-plugin-nixify) could be a good idea if it works in this situation.
-
-The issue with packaging is no longer yarn related, so this project probably wouldn't make it any better.
-
-*Also, it was funny seeing my own post being used in the video*
+```console
+$ cd ~/repos/nixpkgs
+$ git checkout 89c49874fb15f4124bf71ca5f42a04f2ee5825fd
+$ nix build $(nix eval --raw --apply "$(cat hedgedoc.nix)" .#hedgedoc)^out
+```
+Contents of `hedgedoc.nix`
+```nix
+hedgedoc:
+(hedgedoc.overrideAttrs(oldAttrs: {
+  prePatch = ''
+    # Surely this can't cause anything serious to happen, right?
+    # This literally does nothing to the source code. Look ma, no hands!
+    echo "hello there"
+  '';
+})).drvPath
+```

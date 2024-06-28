@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix build on aarch64-darwin
-Date: Fri, 28 Jun 2024 11:59:32 +0000
-Message-ID: <322988.merged.1719575972@nixpkgs.nixlore.dev>
-In-Reply-To: <322988@nixpkgs.nixlore.dev>
-References: <322988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.4.555 -> 1.4.556
+Date: Fri, 28 Jun 2024 12:09:39 +0000
+Message-ID: <322787.c2196767875@nixpkgs.nixlore.dev>
+In-Reply-To: <322787@nixpkgs.nixlore.dev>
+References: <322787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322988
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322787#issuecomment-2196767875
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 64123c7c40b4051e6c383a663f3d9523ba174b05.
+Closing this one in favour of this PR: https://github.com/NixOS/nixpkgs/pull/323132

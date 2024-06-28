@@ -1,19 +1,19 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "5aaee9" <5aaee9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.12.6 -> 1.13.1
-Date: Thu, 27 Jun 2024 22:25:22 +0000
-Message-ID: <320941.c2195766656@nixpkgs.nixlore.dev>
-In-Reply-To: <320941@nixpkgs.nixlore.dev>
-References: <320941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2024.4.1 -> 2024.6.1
+Date: Fri, 28 Jun 2024 03:22:57 +0000
+Message-ID: <320992.r2146947830@nixpkgs.nixlore.dev>
+In-Reply-To: <320992@nixpkgs.nixlore.dev>
+References: <320992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320941#issuecomment-2195766656
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320992#pullrequestreview-2146947830
+X-GitHub-Login: 5aaee9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage, consider either
-- closing this PR so I can mark my one at #323025 ready to review
-- keeping this PR if you want to adopt the changes and the review process
+Approved.
 
-Let me know what you prefer 🙂
+LGTM
+
+Reviewed-by: 5aaee9 <5aaee9@users.noreply.github.com>

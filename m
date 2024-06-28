@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.renault-api: 0.2.3 -> 0.2.4
-Date: Fri, 28 Jun 2024 18:01:47 +0000
-Message-ID: <323207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.sense-energy: 0.12.3 -> 0.12.4
+Date: Fri, 28 Jun 2024 18:01:56 +0000
+Message-ID: <323208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323208
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hacf-fr/renault-api/compare/refs/tags/v0.2.3...v0.2.4
+Diff: https://github.com/scottbonline/sense/compare/refs/tags/0.12.3...0.12.4
 
-Changelog: https://github.com/hacf-fr/renault-api/releases/tag/v0.2.4
+Changelog: https://github.com/scottbonline/sense/releases/tag/0.12.4
 
 ## Description of changes
 
@@ -47,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/323207
-base-commit: a99fd4f84d2774a4ffae2d643d551a6049c7debb
+GitHub: https://github.com/NixOS/nixpkgs/pull/323208
+base-commit: bca773844897408d60a82bbc6bec16689b822814

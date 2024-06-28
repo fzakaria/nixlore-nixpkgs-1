@@ -1,17 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes-helmPlugins.helm-secrets: depends on non-free vault package
-Date: Thu, 27 Jun 2024 23:46:30 +0000
-Message-ID: <309976.c2195839631@nixpkgs.nixlore.dev>
-In-Reply-To: <309976@nixpkgs.nixlore.dev>
-References: <309976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: init at 2.8.0
+Date: Fri, 28 Jun 2024 08:58:31 +0000
+Message-ID: <309670.r2147424003@nixpkgs.nixlore.dev>
+In-Reply-To: <309670@nixpkgs.nixlore.dev>
+References: <309670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309976#issuecomment-2195839631
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309670#pullrequestreview-2147424003
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work OK on my system, so far. Don't have a good test case for vault though.
+Approved.
 
-Will think about additional ways to test this.
+Reviewed-by: Pamplemousse <Pamplemousse@users.noreply.github.com>

@@ -1,44 +1,21 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: 24.5.4 -> 24.6.2
-Date: Fri, 28 Jun 2024 11:51:50 +0000
-Message-ID: <323129.patch.88fe4ea803fa@nixpkgs.nixlore.dev>
-In-Reply-To: <323129@nixpkgs.nixlore.dev>
-References: <323129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logseq: fix electron version
+Date: Fri, 28 Jun 2024 11:53:05 +0000
+Message-ID: <323130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323129/commits/88fe4ea803faf2daf2ef764f06844e26b021ae68
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323130
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/trezor-suite/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+logseq: fix electron version
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index 5884fd2a275d..040cdac18b0c 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "trezor-suite";
--  version = "24.5.4";
-+  version = "24.6.2";
-   name = "${pname}-${version}";
- 
-   suffix = {
-@@ -18,9 +18,9 @@ let
- 
-   src = fetchurl {
-     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
--    hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/latest/download/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
--      aarch64-linux = "sha512-gkN6e4Ndc96FT6vaCmSxuViTKuOc5vnCqptPN8IRno9Nv8L0k6hB7O+0g5E+9hd+3o5WASXKefYIOZAnPI3RZA==";
--      x86_64-linux  = "sha512-uHMI0fm02XdOyt6mAXEZuTZkNlNykTQbJNeGATBrlLLR98cxrOj8DQ1S7gPd5dkQCJzdmR7ydylj/XPOHsV2Ug==";
-+    hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
-+      aarch64-linux = "sha512-fJnka//9DbvTTq7GEN++6thU8f8BL4cHh1J4P/Tu9Eu94KWCHDG2IwFALOXEvZnwLbxFYiu3Cqldp2RIxYFXTA==";
-+      x86_64-linux  = "sha512-/gRQR1EriiwrDj04BTnhXlsawJgHp6TqgHpgVCMO1r+U2zGiFLdNfwG/SYwARE+55X8Umls5hCt/wuCpTEPkEg==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
+Fixes: https://github.com/NixOS/nixpkgs/commit/8b7d6f8b0a09f7db74cbce56cf6f1b4bad58d93a#r143643198
+
+CC @RobFisher
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323130
+base-commit: c8201d6eef0554bec529465300e600be6ddcf79d

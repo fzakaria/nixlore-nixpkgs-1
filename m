@@ -1,47 +1,158 @@
-From: "Xaver106" <Xaver106@users.noreply.github.com>
+From: "Xaver106" <xaver10610@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vencord: 1.9.0 -> 1.9.3
-Date: Fri, 28 Jun 2024 20:47:54 +0000
-Message-ID: <323239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.9.0 -> 1.9.3
+Date: Fri, 28 Jun 2024 20:47:55 +0000
+Message-ID: <323239.patch.047d87ec7f6f@nixpkgs.nixlore.dev>
+In-Reply-To: <323239@nixpkgs.nixlore.dev>
+References: <323239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323239/commits/047d87ec7f6fe638f6f7d7f900e2bbce1d46ab91
 X-GitHub-Login: Xaver106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/vencord/package-lock.json | 42 +++++++++++------------
+ pkgs/by-name/ve/vencord/package.nix       |  8 ++---
+ 2 files changed, 25 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323239
-base-commit: 4e15c4a8ad30c02d6c2614565600865aec80edca
+diff --git a/pkgs/by-name/ve/vencord/package-lock.json b/pkgs/by-name/ve/vencord/package-lock.json
+index de09d964393d..e0c4ad411af7 100644
+--- a/pkgs/by-name/ve/vencord/package-lock.json
++++ b/pkgs/by-name/ve/vencord/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+     "name": "vencord",
+-    "version": "1.9.0",
++    "version": "1.9.3",
+     "lockfileVersion": 3,
+     "requires": true,
+     "packages": {
+         "": {
+             "name": "vencord",
+-            "version": "1.9.0",
++            "version": "1.9.3",
+             "license": "GPL-3.0-or-later",
+             "dependencies": {
+                 "@sapphi-red/web-noise-suppressor": "0.3.3",
+@@ -15,7 +15,7 @@
+                 "eslint-plugin-simple-header": "^1.0.2",
+                 "fflate": "^0.7.4",
+                 "gifenc": "github:mattdesl/gifenc#64842fca317b112a8590f8fef2bf3825da8f6fe3",
+-                "monaco-editor": "^0.43.0",
++                "monaco-editor": "^0.50.0",
+                 "nanoid": "^4.0.2",
+                 "virtual-merge": "^1.0.1"
+             },
+@@ -618,9 +618,9 @@
+             }
+         },
+         "node_modules/@eslint-community/regexpp": {
+-            "version": "4.10.1",
+-            "resolved": "https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.10.1.tgz",
+-            "integrity": "sha512-Zm2NGpWELsQAD1xsJzGQpYfvICSsFkEpU0jxBjfdC6uNEWXcHnfs9hScFWtXVDVl+rBQJGrl4g1vcKIejpH9dA==",
++            "version": "4.11.0",
++            "resolved": "https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.11.0.tgz",
++            "integrity": "sha512-G/M/tIiMrTAxEWRfLfQJMmGNX28IxBg4PBz8XqQhqUHLFI6TL2htpIB1iQCj144V5ee/JaKyT9/WZ0MGZWfA7A==",
+             "dev": true,
+             "engines": {
+                 "node": "^12.0.0 || ^14.0.0 || >=16.0.0"
+@@ -882,9 +882,9 @@
+             "dev": true
+         },
+         "node_modules/@types/lodash": {
+-            "version": "4.17.5",
+-            "resolved": "https://registry.npmjs.org/@types/lodash/-/lodash-4.17.5.tgz",
+-            "integrity": "sha512-MBIOHVZqVqgfro1euRDWX7OO0fBVUUMrN6Pwm8LQsz8cWhEpihlvR70ENj3f40j58TNxZaWv2ndSkInykNBBJw==",
++            "version": "4.17.6",
++            "resolved": "https://registry.npmjs.org/@types/lodash/-/lodash-4.17.6.tgz",
++            "integrity": "sha512-OpXEVoCKSS3lQqjx9GGGOapBeuW5eUboYHRlHP9urXPX25IKZ6AnP5ZRxtVf63iieUbsHxLn8NQ5Nlftc6yzAA==",
+             "dev": true
+         },
+         "node_modules/@types/minimist": {
+@@ -894,9 +894,9 @@
+             "dev": true
+         },
+         "node_modules/@types/node": {
+-            "version": "18.19.38",
+-            "resolved": "https://registry.npmjs.org/@types/node/-/node-18.19.38.tgz",
+-            "integrity": "sha512-SApYXUF7si4JJ+lO2o6X60OPOnA6wPpbiB09GMCkQ+JAwpa9hxUVG8p7GzA08TKQn5OhzK57rj1wFj+185YsGg==",
++            "version": "18.19.39",
++            "resolved": "https://registry.npmjs.org/@types/node/-/node-18.19.39.tgz",
++            "integrity": "sha512-nPwTRDKUctxw3di5b4TfT3I0sWDiWoPQCZjXhvdkINntwr8lcoVCKsTgnXeRubKIlfnV+eN/HYk6Jb40tbcEAQ==",
+             "dev": true,
+             "dependencies": {
+                 "undici-types": "~5.26.4"
+@@ -3507,9 +3507,9 @@
+             "dev": true
+         },
+         "node_modules/jsonc-parser": {
+-            "version": "3.2.1",
+-            "resolved": "https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.2.1.tgz",
+-            "integrity": "sha512-AilxAyFOAcK5wA1+LeaySVBrHsGQvUFCDWXKpZjzaL0PqW+xfBOttn8GNtWKFWqneyMZj41MWF9Kl6iPWLwgOA=="
++            "version": "3.3.1",
++            "resolved": "https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.3.1.tgz",
++            "integrity": "sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ=="
+         },
+         "node_modules/jszip": {
+             "version": "2.7.0",
+@@ -3799,9 +3799,9 @@
+             }
+         },
+         "node_modules/monaco-editor": {
+-            "version": "0.43.0",
+-            "resolved": "https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.43.0.tgz",
+-            "integrity": "sha512-cnoqwQi/9fml2Szamv1XbSJieGJ1Dc8tENVMD26Kcfl7xGQWp7OBKMjlwKVGYFJ3/AXJjSOGvcqK7Ry/j9BM1Q=="
++            "version": "0.50.0",
++            "resolved": "https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.50.0.tgz",
++            "integrity": "sha512-8CclLCmrRRh+sul7C08BmPBP3P8wVWfBHomsTcndxg5NRCEPfu/mc2AGU8k37ajjDVXcXFc12ORAMUkmk+lkFA=="
+         },
+         "node_modules/ms": {
+             "version": "2.1.2",
+@@ -5397,9 +5397,9 @@
+             }
+         },
+         "node_modules/ts-patch": {
+-            "version": "3.2.0",
+-            "resolved": "https://registry.npmjs.org/ts-patch/-/ts-patch-3.2.0.tgz",
+-            "integrity": "sha512-fUGMkjGIlD4BFibDM+6pLYLXRguzCUY6fhP1KQzSnFJfAtTDT7DKyX0yHn3CJqfBv4mia/o3ZRte31UVf9Dl1A==",
++            "version": "3.2.1",
++            "resolved": "https://registry.npmjs.org/ts-patch/-/ts-patch-3.2.1.tgz",
++            "integrity": "sha512-hlR43v+GUIUy8/ZGFP1DquEqPh7PFKQdDMTAmYt671kCCA6AkDQMoeFaFmZ7ObPLYOmpMgyKUqL1C+coFMf30w==",
+             "dev": true,
+             "dependencies": {
+                 "chalk": "^4.1.2",
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index edf4ec820340..9df3a62388bf 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -5,8 +5,8 @@
+ , buildWebExtension ? false
+ }:
+ let
+-  version = "1.9.0";
+-  gitHash = "3505ada";
++  version = "1.9.3";
++  gitHash = "484d70f";
+ in
+ buildNpmPackage rec {
+   pname = "vencord";
+@@ -16,7 +16,7 @@ buildNpmPackage rec {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${version}";
+-    hash = "sha256-H2LyZJPm5D6uUskJdpaESlO+/U9KWDrz8q+ZdgcyGr0=";
++    hash = "sha256-My9jIjGA9+ax7TBHIlXavoWNhsenFGqtZ/ePmdMv1qQ=";
+   };
+ 
+   ESBUILD_BINARY_PATH = lib.getExe (esbuild.overrideAttrs (final: _: {
+@@ -34,7 +34,7 @@ buildNpmPackage rec {
+   npmRebuildFlags = [ "|| true" ];
+ 
+   makeCacheWritable = true;
+-  npmDepsHash = "sha256-hTOaAtAyIfnOwirqP2y/2MIOXLsUmO7CkyJvebO7C34=";
++  npmDepsHash = "sha256-+gcm570JtI8ErdTU+YFPLK4O0jKv7CWdkX7kBKbqfXI=";
+   npmFlags = [ "--legacy-peer-deps" ];
+   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
+   npmBuildFlags = [ "--" "--standalone" "--disable-updater" ];

@@ -1,31 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.otter-nvim: remove incorrect dependency nvim-treesitter
-Date: Fri, 28 Jun 2024 15:55:35 +0000
-Message-ID: <323184.patch.4530a7ca0723@nixpkgs.nixlore.dev>
-In-Reply-To: <323184@nixpkgs.nixlore.dev>
-References: <323184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.1.3 -> 4.1.4
+Date: Fri, 28 Jun 2024 15:57:01 +0000
+Message-ID: <323182.c2197226086@nixpkgs.nixlore.dev>
+In-Reply-To: <323182@nixpkgs.nixlore.dev>
+References: <323182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323184/commits/4530a7ca07236f9272ca76e512af2091ebce939b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323182#issuecomment-2197226086
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 45eba612a092..fbb76ddb838f 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1230,7 +1230,7 @@
-   };
- 
-   otter-nvim = super.otter-nvim.overrideAttrs {
--    dependencies = with self; [ nvim-lspconfig nvim-treesitter ];
-+    dependencies = [ self.nvim-lspconfig ];
-   };
- 
-   overseer-nvim = super.overseer-nvim.overrideAttrs {
+`singularity.tests` builds fine on both `aarch64-linux` and `x86_64-linux`.

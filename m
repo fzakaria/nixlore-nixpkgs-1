@@ -1,53 +1,24 @@
 From: "Thomas Loubiou" <xabufr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fix: upgrade terraform-docs to 0.18.0
-Date: Fri, 28 Jun 2024 10:05:20 +0000
-Message-ID: <323120.patch.35163d9dfbbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fix: remove useless patch
+Date: Fri, 28 Jun 2024 10:05:21 +0000
+Message-ID: <323120.patch.50896352b2bf@nixpkgs.nixlore.dev>
 In-Reply-To: <323120@nixpkgs.nixlore.dev>
 References: <323120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323120/commits/35163d9dfbbb8b3e7c9f4ad284128bdcd01e39d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323120/commits/50896352b2bfbb1d1a1d32a4e0f7a0634dfac9c3
 X-GitHub-Login: xabufr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/terraform-docs/default.nix         | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../terraform-docs/update-to-go-1.21.patch    | 2698 -----------------
+ 1 file changed, 2698 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/terraform-docs/update-to-go-1.21.patch
 
-diff --git a/pkgs/applications/networking/cluster/terraform-docs/default.nix b/pkgs/applications/networking/cluster/terraform-docs/default.nix
-index 1890a26d99c1..df4457de8e54 100644
---- a/pkgs/applications/networking/cluster/terraform-docs/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-docs/default.nix
-@@ -1,22 +1,20 @@
--{ lib, buildGoModule, fetchFromGitHub, go_1_21 }:
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
- buildGoModule rec {
-   pname = "terraform-docs";
--  version = "0.17.0";
--
--  go = go_1_21;
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-docs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HkkW6JX5wcGElmr6CiSukyeS/8rz4CUThy8rZfx4hbo=";
-+    hash = "sha256-XZS+mGp2QsrKS3fPZd0ja4w/CAfPcyzSgwolQ+StER0=";
-   };
- 
--  patches = [ ./update-to-go-1.21.patch ];
--
--  vendorHash = "sha256-ZHWAiXJG8vCmUkf6GNxoIJbIEjEWukLdrmdIb64QleI=";
--
--  subPackages = [ "." ];
-+  vendorHash = "sha256-aweKTHQBYYqSp8CymwhnVv1WNQ7cZ1/bJNz7DSo7PKc=";
- 
-   meta = with lib; {
-     description = "Utility to generate documentation from Terraform modules in various output formats";
+[nixlore: this patch is 262419 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/cluster/terraform-docs/update-to-go-1.21.patch b/pkgs/applications/networking/cluster/terraform-docs/update-to-go-1.21.patch
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/50896352b2bfbb1d1a1d32a4e0f7a0634dfac9c3.patch

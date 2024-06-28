@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hedgedoc (when patched in patchPhase)
-Date: Fri, 28 Jun 2024 17:26:28 +0000
-Message-ID: <319853.c2197366416@nixpkgs.nixlore.dev>
-In-Reply-To: <319853@nixpkgs.nixlore.dev>
-References: <319853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
+Date: Fri, 28 Jun 2024 17:55:50 +0000
+Message-ID: <319628.rc1659124746@nixpkgs.nixlore.dev>
+In-Reply-To: <319628.rc1658293335@nixpkgs.nixlore.dev>
+References: <319628@nixpkgs.nixlore.dev> <319628.rc1658293335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319853#issuecomment-2197366416
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#discussion_r1659124746
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the same nixpkgs rev, the only possibilities I can think of are either the derivation involved in the error wasn't reproducible, or sure, store corruption. Nix version should not matter here.
+> diff --git a/pkgs/by-name/cr/create-dmg/package.nix b/pkgs/by-name/cr/create-dmg/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  installFlags = [ "prefix=$(out)" ];
+> +
+> +  meta = {
+> +    description = "A shell script to build fancy DMGs";
 
-Give that yarn is involved, nonreproducibility would barely surprise me
+Added on most recent commit, thanks!

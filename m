@@ -1,13 +1,13 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Fri, 28 Jun 2024 06:16:15 +0000
-Message-ID: <320189.rc1658208896@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 07:55:51 +0000
+Message-ID: <320189.rc1658311195@nixpkgs.nixlore.dev>
 In-Reply-To: <320189.rc1656525729@nixpkgs.nixlore.dev>
 References: <320189@nixpkgs.nixlore.dev> <320189.rc1656525729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1658208896
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1658311195
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in buildPythonPackage rec {
 > +  pname = "DMT_core";
 
-This is how it's referred in PyPi
+@jasonodoom we [normalise the names in nixpkgs](https://nixos.org/manual/nixpkgs/unstable/#contributing-guidelines) - no underscores, all lowercase. the fetcher can have a different pname.

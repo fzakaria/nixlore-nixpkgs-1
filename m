@@ -1,51 +1,77 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: 0.141.2 -> 0.141.3
-Date: Fri, 28 Jun 2024 14:52:48 +0000
-Message-ID: <323174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: 0.141.2 -> 0.141.3
+Date: Fri, 28 Jun 2024 14:52:49 +0000
+Message-ID: <323174.patch.36cc58bdb46b@nixpkgs.nixlore.dev>
+In-Reply-To: <323174@nixpkgs.nixlore.dev>
+References: <323174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323174/commits/36cc58bdb46be027dc113c5b4da154661bf8b727
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/zed-industries/zed/compare/refs/tags/v0.141.2...0.141.3
 
 Changelog: https://github.com/zed-industries/zed/releases/tag/v0.141.3
-
-cc @jansol @niklaskorz
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zed-editor/Cargo.lock  |  2 +-
+ pkgs/by-name/ze/zed-editor/package.nix | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323174
-base-commit: 8b864a70786721a201d39966829cc966159c2883
+diff --git a/pkgs/by-name/ze/zed-editor/Cargo.lock b/pkgs/by-name/ze/zed-editor/Cargo.lock
+index 0d5d36bd0ede..4488e24f16a3 100644
+--- a/pkgs/by-name/ze/zed-editor/Cargo.lock
++++ b/pkgs/by-name/ze/zed-editor/Cargo.lock
+@@ -13318,7 +13318,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zed"
+-version = "0.141.2"
++version = "0.141.3"
+ dependencies = [
+  "activity_indicator",
+  "anyhow",
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 0b9ac63d3760..a9875eccc05f 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -35,13 +35,13 @@ assert withGLES -> stdenv.isLinux;
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zed";
+-  version = "0.141.2";
++  version = "0.141.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zed-industries";
+     repo = "zed";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pbflVG4JoXWZEf4Elmd4+RDb9uAaTsj+8lTaBGMaMdo=";
++    hash = "sha256-D4wVHMNy7xESuEORULyKf3ZxFfRSKfWEXjBnjh3yBVU=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -160,17 +160,17 @@ rustPlatform.buildRustPackage rec {
+     ];
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "High-performance, multiplayer code editor from the creators of Atom and Tree-sitter";
+     homepage = "https://zed.dev";
+     changelog = "https://github.com/zed-industries/zed/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
+       GaetanLepage
+       niklaskorz
+     ];
+     mainProgram = "zed";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+     # Currently broken on darwin: https://github.com/NixOS/nixpkgs/pull/303233#issuecomment-2048650618
+     broken = stdenv.isDarwin;
+   };

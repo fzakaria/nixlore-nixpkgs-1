@@ -1,30 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sops: 3.8.1 -> 3.9.0
-Date: Fri, 28 Jun 2024 16:26:34 +0000
-Message-ID: <323177.rc1658993445@nixpkgs.nixlore.dev>
-In-Reply-To: <323177.patch.db1d3a8f2281@nixpkgs.nixlore.dev>
-References: <323177@nixpkgs.nixlore.dev> <323177.patch.db1d3a8f2281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.otter-nvim: remove incorrect dependency nvim-treesitter
+Date: Fri, 28 Jun 2024 16:31:31 +0000
+Message-ID: <323184.c2197278635@nixpkgs.nixlore.dev>
+In-Reply-To: <323184@nixpkgs.nixlore.dev>
+References: <323184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323177#discussion_r1658993445
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323184#issuecomment-2197278635
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-> @@ -1,22 +1,24 @@
-> [...]
->    subPackages = [ "cmd/sops" ];
->  
->    ldflags = [ "-s" "-w" "-X github.com/getsops/sops/v3/version.Version=${version}" ];
->  
-> +  passthru.updateScript = nix-update-script { };
-> +
->    meta = with lib; {
->      homepage = "https://github.com/getsops/sops";
+Result of `nixpkgs-review pr 323184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Would you mind updating the homepage?
-```suggestion
-    homepage = "https://getsops.io/";
-```
+  1 package built:
+
+- vimPlugins.otter-nvim

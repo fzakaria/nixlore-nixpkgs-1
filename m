@@ -1,27 +1,16 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] globalprotect-openconnect: add core logic and packages for 2.x releases
-Date: Thu, 27 Jun 2024 17:22:26 +0000
-Message-ID: <316526.c2195264680@nixpkgs.nixlore.dev>
-In-Reply-To: <316526@nixpkgs.nixlore.dev>
-References: <316526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: provide a $libgcc/$target/lib -> $libgcc/lib symlink
+Date: Fri, 28 Jun 2024 07:23:59 +0000
+Message-ID: <316334.c2196304107@nixpkgs.nixlore.dev>
+In-Reply-To: <316334@nixpkgs.nixlore.dev>
+References: <316334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316526#issuecomment-2195264680
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316334#issuecomment-2196304107
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a couple techniques for this depending on my use case (quick testing, long term use, etc.).
-
-For your use case, I would recommend the following.
-
-1. Download the related Nix files.
-2. Use `callPackage` in your `environment.systemPackages` or however you choose to install packages
-
-As an example, this is something I hacked up under my `~/.config/nixpkgs/overlays/config.nix` (I do not like installing everything as a system package).
-
-```
-      (callPackage ~/Documents/nixos/nixpkgs/pkgs/tools/networking/globalprotect-openconnect/gpclient { gpauth = (callPackage ~/Documents/nixos/nixpkgs/pkgs/tools/networking/globalprotect-openconnect/gpauth {}); })
-
-```
+I can confirm this one resolves the bloat issue for me, as well as for another person ~ #316114 (comment) Thanks!
+Is there anything stopping this from being merged? It kind of got lost among other PRs, but should be good to go, especially when it doesn't cause massive rebuilds.

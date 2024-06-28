@@ -1,19 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-mono: 0.055 -> 0.056
-Date: Fri, 28 Jun 2024 06:18:41 +0000
-Message-ID: <323038.r2147147607@nixpkgs.nixlore.dev>
-In-Reply-To: <323038@nixpkgs.nixlore.dev>
-References: <323038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.48.1 -> 1.49.0
+Date: Fri, 28 Jun 2024 06:21:00 +0000
+Message-ID: <323002.r2147150845@nixpkgs.nixlore.dev>
+In-Reply-To: <323002@nixpkgs.nixlore.dev>
+References: <323002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323038#pullrequestreview-2147147607
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323002#pullrequestreview-2147150845
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine to me. The main issue has been fixed.
+Result of `nixpkgs-review pr 323002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+  1 package built:
+
+- komikku
+
+Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>

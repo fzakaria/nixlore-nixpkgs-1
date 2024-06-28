@@ -1,19 +1,40 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.otter-nvim: add dependencies
-Date: Fri, 28 Jun 2024 14:20:48 +0000
-Message-ID: <323107.r2148175586@nixpkgs.nixlore.dev>
-In-Reply-To: <323107@nixpkgs.nixlore.dev>
-References: <323107@nixpkgs.nixlore.dev>
+Subject: vimPlugins.specs-nvim does not work in Neovim 0.10
+Date: Fri, 28 Jun 2024 14:24:28 +0000
+Message-ID: <323168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323107#pullrequestreview-2148175586
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323168
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Specs-nvim does not work in Neovim 0.10 and the author has not updated the upstream version.
+The derivation should point to the updated fork instead: https://github.com/cxwx/specs.nvim/tree/main
 
-LGTM
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use specs-nvim with Neovim 0.10
+2. Trigger specs-nvim
+3. It errors
+4. https://github.com/edluffy/specs.nvim/issues/31
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+### Additional context
+
+Should I have used the out-of-date packaging report issue template instead?
+
+### Notify maintainers
+
+@teto
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323168

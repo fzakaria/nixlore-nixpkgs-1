@@ -1,27 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/suricata: init module
-Date: Fri, 28 Jun 2024 08:01:28 +0000
-Message-ID: <313671.rc1658317743@nixpkgs.nixlore.dev>
-In-Reply-To: <313671.patch.c3a7e7be4170@nixpkgs.nixlore.dev>
-References: <313671@nixpkgs.nixlore.dev> <313671.patch.c3a7e7be4170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roam-research: 0.0.18 -> 0.0.19
+Date: Fri, 28 Jun 2024 08:53:08 +0000
+Message-ID: <313632.c2196440456@nixpkgs.nixlore.dev>
+In-Reply-To: <313632@nixpkgs.nixlore.dev>
+References: <313632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#discussion_r1658317743
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313632#issuecomment-2196440456
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
-> @@ -0,0 +1,218 @@
-> [...]
-> +        List of sources that should be enabled.
-> +        Currently sources which require a secret-code are not supported.
-> +      '';
-> +    };
-> +
-> +    disabledRules = mkOption {
-> +      type = types.listOf types.str;
-> +      # protocol dnp3 seams to be disabled, which causes the signature evaluation to fail, so we disable the
+> @jakuzure is your offer to maintain darwin packages still valid? I was not able to test the x86_64-darwin platform.
 
-do we need to fix compile options for this to work?
+Hi, sorry for the late reply, I switched to aarch64-darwin as well

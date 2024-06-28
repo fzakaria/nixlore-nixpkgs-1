@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.21.2 -> 1.21.3
-Date: Fri, 28 Jun 2024 19:21:56 +0000
-Message-ID: <323015.c2197497822@nixpkgs.nixlore.dev>
-In-Reply-To: <323015@nixpkgs.nixlore.dev>
-References: <323015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kooha: 2.2.4 -> 2.3.0
+Date: Fri, 28 Jun 2024 19:29:10 +0000
+Message-ID: <322594.c2197506281@nixpkgs.nixlore.dev>
+In-Reply-To: <322594@nixpkgs.nixlore.dev>
+References: <322594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323015#issuecomment-2197497822
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322594#issuecomment-2197506281
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://web.mit.edu/kerberos/www/krb5-1.21/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
->    Fix vulnerabilities in GSS message token handling [CVE-2024-37370, CVE-2024-37371].
->    Fix a potential bad pointer free in krb5_cccol_have_contents().
->    Fix a memory leak in the macOS ccache type.
+https://discourse.nixos.org/t/prs-ready-for-review/1016/154

@@ -1,63 +1,36 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "Someone" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.jax{lib,lib-bin}: disambiguate meta.descriptions
-Date: Fri, 28 Jun 2024 13:31:04 +0000
-Message-ID: <323154.patch.291f2360b7dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.jax: drop redundant parens
+Date: Fri, 28 Jun 2024 13:31:05 +0000
+Message-ID: <323154.patch.039cf11847c9@nixpkgs.nixlore.dev>
 In-Reply-To: <323154@nixpkgs.nixlore.dev>
 References: <323154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323154/commits/291f2360b7ddbfc5a7d57bc6ed93d7b1b9625c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323154/commits/039cf11847c90338c1e58f5afcbc689a885be214
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/python-modules/jax/default.nix    | 6 +++++-
- pkgs/development/python-modules/jaxlib/bin.nix     | 2 +-
- pkgs/development/python-modules/jaxlib/default.nix | 2 +-
- 3 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/jax/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-index 5a1887bb4277..4a1b17a42f9c 100644
+index 4a1b17a42f9c..ec8c53daab46 100644
 --- a/pkgs/development/python-modules/jax/default.nix
 +++ b/pkgs/development/python-modules/jax/default.nix
-@@ -159,7 +159,11 @@ buildPythonPackage rec {
-   passthru.skipBulkUpdate = true;
+@@ -131,10 +131,10 @@ buildPythonPackage rec {
+     # Segmentation fault. See https://gist.github.com/zimbatm/e9b61891f3bcf5e4aaefd13f94344fba
+     "tests/linalg_test.py"
+   ]
+-  ++ (lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++  ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     # RuntimeWarning: invalid value encountered in cast
+     "tests/lax_test.py"
+-  ]);
++  ];
  
-   meta = with lib; {
--    description = "Differentiate, compile, and transform Numpy code";
-+    description = "Source-built JAX frontend: differentiate, compile, and transform Numpy code";
-+    longDescription = ''
-+      This is the JAX frontend package, it's meant to be used together with one of the jaxlib implementations,
-+      e.g. `python3Packages.jaxlib`, `python3Packages.jaxlib-bin`, or `python3Packages.jaxlibWithCuda`.
-+    '';
-     homepage = "https://github.com/google/jax";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ samuela ];
-diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-index 5d4943a97ced..57f3e29e5ecc 100644
---- a/pkgs/development/python-modules/jaxlib/bin.nix
-+++ b/pkgs/development/python-modules/jaxlib/bin.nix
-@@ -225,7 +225,7 @@ buildPythonPackage {
-   inherit (jaxlib-build) pythonImportsCheck;
+   pythonImportsCheck = [ "jax" ];
  
-   meta = with lib; {
--    description = "XLA library for JAX";
-+    description = "Prebuilt jaxlib backend from PyPi";
-     homepage = "https://github.com/google/jax";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.asl20;
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 66f162418292..10bc1edac40b 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -68,7 +68,7 @@ let
-   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv;
- 
-   meta = with lib; {
--    description = "JAX is Autograd and XLA, brought together for high-performance machine learning research";
-+    description = "Source-built JAX backend. JAX is Autograd and XLA, brought together for high-performance machine learning research";
-     homepage = "https://github.com/google/jax";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ndl ];

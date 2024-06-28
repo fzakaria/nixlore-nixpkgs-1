@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing package license on unstable: cudaPackages.* are now unfree
-Date: Wed, 26 Jun 2024 00:03:24 +0000
-Message-ID: <312766.c2190231303@nixpkgs.nixlore.dev>
-In-Reply-To: <312766@nixpkgs.nixlore.dev>
-References: <312766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
+Date: Fri, 28 Jun 2024 14:36:08 +0000
+Message-ID: <312900.rc1658856065@nixpkgs.nixlore.dev>
+In-Reply-To: <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
+References: <312900@nixpkgs.nixlore.dev> <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312766#issuecomment-2190231303
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1658856065
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using `license.shortName`, cf. the snippet: https://gist.github.com/SomeoneSerge/d572b9f9862ba4f6b277a6d10ad13dd0#file-config-nix-L9-L19. There isn't, that I know of, a strict convention as to which parts of an `license` attrset to consider uniquely identifying... Wdyt?
+> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  '';
+> +
+> +  preFixup = ''
+> +    wrapProgram $out/bin/IMSProg_database_update \
+> +      --prefix PATH : "${lib.makeBinPath [ gnome.zenity wget ]}"
+> +  '';
+> +
+> +  meta = with lib; {
 
-Browsing through the code again, we're setting the license somewhere late in the scope composition using overrideAttrs, this looks very confusing and very ugly, we should change that...
+Better to avoid `with lib`.

@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.141.2 -> 0.141.3
-Date: Fri, 28 Jun 2024 15:20:03 +0000
-Message-ID: <323174.c2197165406@nixpkgs.nixlore.dev>
-In-Reply-To: <323174@nixpkgs.nixlore.dev>
-References: <323174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.2.10 -> 3.2.11
+Date: Fri, 28 Jun 2024 15:26:06 +0000
+Message-ID: <323170.c2197176235@nixpkgs.nixlore.dev>
+In-Reply-To: <323170@nixpkgs.nixlore.dev>
+References: <323170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323174#issuecomment-2197165406
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323170#issuecomment-2197176235
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- zed-editor
+@NixOS/nixpkgs-merge-bot merge

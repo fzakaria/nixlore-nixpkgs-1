@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keymapp: Migrate to pkg/by-name, nixfmt-rfc-style and update 1.1.1 -> 1.2.1
-Date: Fri, 28 Jun 2024 17:08:47 +0000
-Message-ID: <320606.c2197342940@nixpkgs.nixlore.dev>
-In-Reply-To: <320606@nixpkgs.nixlore.dev>
-References: <320606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.crypton(ite): apply argon2 patch only in ghc 9.0.2
+Date: Fri, 28 Jun 2024 18:04:53 +0000
+Message-ID: <320614.closed.1719597893@nixpkgs.nixlore.dev>
+In-Reply-To: <320614@nixpkgs.nixlore.dev>
+References: <320614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320606#issuecomment-2197342940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320614
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/153
+Closed without merging.

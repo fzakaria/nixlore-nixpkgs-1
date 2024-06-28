@@ -1,28 +1,18 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Arcan updates
-Date: Fri, 28 Jun 2024 14:39:16 +0000
-Message-ID: <310831.c2197092796@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 14:57:25 +0000
+Message-ID: <310831.c2197127197@nixpkgs.nixlore.dev>
 In-Reply-To: <310831@nixpkgs.nixlore.dev>
 References: <310831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2197092796
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2197127197
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> where is `letoram-tracy` used?
 
-  10 packages built:
-
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- cat9
-- cat9-wrapped
-- durden
-- durden-wrapped
-- pipeworld-wrapped
-- prio-wrapped
-- xarcan
+It can be optionally used as an alternative to `tracy`.
+Should it be more explicit, e.g. a flag?

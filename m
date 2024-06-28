@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dumbpipe: 0.10.0 -> 0.11.0
-Date: Fri, 28 Jun 2024 00:48:04 +0000
-Message-ID: <323055.patch.644a77dbd703@nixpkgs.nixlore.dev>
-In-Reply-To: <323055@nixpkgs.nixlore.dev>
-References: <323055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Document stability guarantee
+Date: Fri, 28 Jun 2024 00:52:57 +0000
+Message-ID: <322733.rc1657969588@nixpkgs.nixlore.dev>
+In-Reply-To: <322733.rc1655495890@nixpkgs.nixlore.dev>
+References: <322733@nixpkgs.nixlore.dev> <322733.rc1655495890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323055/commits/644a77dbd7031cd79a7ec8577561242ce41ca13f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1657969588
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dumbpipe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -57,6 +57,11 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
+>  
+>  This keeps the conversation focused and has a higher chance of getting merged.
+>  
+> +### Ensure backwards compatibility
+> +
+> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
+> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
 
-diff --git a/pkgs/by-name/du/dumbpipe/package.nix b/pkgs/by-name/du/dumbpipe/package.nix
-index 897f5cfc5b79..599abeaa122a 100644
---- a/pkgs/by-name/du/dumbpipe/package.nix
-+++ b/pkgs/by-name/du/dumbpipe/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dumbpipe";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "n0-computer";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Pv7GySqKD3G1eryq6YwVL159XuuWB8DmQ0d1fPuFcmc=";
-+    hash = "sha256-T/EFy89CZyBthfxGlCJtovDmcR1ntYFkgAOA/sg3GWs=";
-   };
- 
--  cargoHash = "sha256-MKJCpSdf9MzpBmgWImYO5+uSVN9uTLaLl4khizVGoig=";
-+  cargoHash = "sha256-nF8govoQILX6ft5iJWHAMQA/UgeNrkdUNulO+sX2jXo=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (
-     with darwin.apple_sdk.frameworks; [
+Sure. I was simply addressing numinit's usecase.

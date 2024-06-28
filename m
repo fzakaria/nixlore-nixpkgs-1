@@ -1,12 +1,12 @@
 From: "jasonodoom" <jasonodoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Fri, 28 Jun 2024 02:39:42 +0000
-Message-ID: <320189.rc1658062027@nixpkgs.nixlore.dev>
-In-Reply-To: <320189.rc1656624929@nixpkgs.nixlore.dev>
-References: <320189@nixpkgs.nixlore.dev> <320189.rc1656624929@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 06:16:15 +0000
+Message-ID: <320189.rc1658208896@nixpkgs.nixlore.dev>
+In-Reply-To: <320189.rc1656525729@nixpkgs.nixlore.dev>
+References: <320189@nixpkgs.nixlore.dev> <320189.rc1656525729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1658062027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1658208896
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/dm/dmt-core/package.nix b/pkgs/by-name/dm/dmt-core/package.nix
 > @@ -0,0 +1,71 @@
-> +{ lib, buildPythonApplication, fetchurl, fetchPypi, pythonPackages }:
+> [...]
+> +        "https://files.pythonhosted.org/packages/aa/a6/9daea00745844faba44c2917c66838adfc315269f38518ecca49e6eb5fb5/verilogae-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
+> +      sha256 = "QsEVq/4c44xCkovOhXOj8Zh6rp4Ipq+NGjbTW25Fd6E=";
+> +    };
+> +    format = "wheel";
+> +  };
 > +
-> +let
-> +  reprint = buildPythonApplication rec {
-> +    pname = "reprint";
-> +    version = "0.6.0";
-> +    src = fetchurl {
+> +in buildPythonPackage rec {
+> +  pname = "DMT_core";
 
-I've had trouble using `fetchPypi` It's what I used earlier but lots of 404 despite following the recommendations in the documentation. Also, DMT_core is the package name as formatted in PyPi. dmt-core will fail.
+This is how it's referred in PyPi

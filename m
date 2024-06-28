@@ -1,22 +1,33 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.otter-nvim: add dependencies
-Date: Fri, 28 Jun 2024 15:53:13 +0000
-Message-ID: <323107.c2197220657@nixpkgs.nixlore.dev>
-In-Reply-To: <323107@nixpkgs.nixlore.dev>
-References: <323107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.6.0 -> 4.7.0
+Date: Fri, 28 Jun 2024 15:53:31 +0000
+Message-ID: <323180.c2197221137@nixpkgs.nixlore.dev>
+In-Reply-To: <323180@nixpkgs.nixlore.dev>
+References: <323180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323107#issuecomment-2197220657
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323180#issuecomment-2197221137
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, but couldn't we argue that it therefore depends on nvim-treesitter anyway ?
+Result of `nixpkgs-review pr 323180` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-No, because:
+  4 packages marked as broken and skipped:
 
-- nvim-treesitter isn't the only way to install grammars. 
-- Some grammars are bundled with Neovim.
-- In nixpkgs, nvim-treesitter as a dependency without any grammars would be useless.
-  This would be equivalent to saying all LSP related plugins depend on mason.nvim.
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+
+  8 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.testcontainers
+- python311Packages.testcontainers.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist

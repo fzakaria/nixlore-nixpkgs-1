@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.1.3 -> 4.1.4
-Date: Fri, 28 Jun 2024 15:57:01 +0000
-Message-ID: <323182.c2197226086@nixpkgs.nixlore.dev>
-In-Reply-To: <323182@nixpkgs.nixlore.dev>
-References: <323182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] job-security: unstable-0-2024-03-24 -> 0-unstable-2024-04-07
+Date: Fri, 28 Jun 2024 16:00:13 +0000
+Message-ID: <323146.merged.1719590413@nixpkgs.nixlore.dev>
+In-Reply-To: <323146@nixpkgs.nixlore.dev>
+References: <323146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323182#issuecomment-2197226086
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323146
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`singularity.tests` builds fine on both `aarch64-linux` and `x86_64-linux`.
+Merged into release-24.05 as 1d9c37a130a3355bf3f9a26544e621829937458d.

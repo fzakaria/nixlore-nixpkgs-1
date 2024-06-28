@@ -1,54 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Wed, 26 Jun 2024 07:29:23 +0000
-Message-ID: <315102.c2191010832@nixpkgs.nixlore.dev>
-In-Reply-To: <315102@nixpkgs.nixlore.dev>
-References: <315102@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 01:32:18 +0000
+Message-ID: <315102.rc1658000426@nixpkgs.nixlore.dev>
+In-Reply-To: <315102.patch.948886b42b51@nixpkgs.nixlore.dev>
+References: <315102@nixpkgs.nixlore.dev> <315102.patch.948886b42b51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2191010832
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#discussion_r1658000426
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
+> @@ -30,15 +30,15 @@ let
+> [...]
+>        pythonRelaxDepsHook
+>      ];
+>  
+> -    propagatedBuildInputs = [
+> +    dependencies = [
+>        numpy
+>        typeguard
+>        typing-extensions
 
-  36 packages built:
-
-- python311Packages.ax
-- python311Packages.ax.dist
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.gpytorch
-- python311Packages.gpytorch.dist
-- python311Packages.jaxtyping
-- python311Packages.jaxtyping.dist
-- python311Packages.linear-operator
-- python311Packages.linear-operator.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.ax
-- python312Packages.ax.dist
-- python312Packages.botorch
-- python312Packages.botorch.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.gpytorch
-- python312Packages.gpytorch.dist
-- python312Packages.jaxtyping
-- python312Packages.jaxtyping.dist
-- python312Packages.linear-operator
-- python312Packages.linear-operator.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+```suggestion
+      typeguard
+```
+https://github.com/patrick-kidger/jaxtyping/compare/v0.2.28...v0.2.31#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711R26

@@ -1,21 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trivial: make pkgs.writeText always fixed output
-Date: Fri, 28 Jun 2024 08:14:21 +0000
-Message-ID: <318872.c2196380060@nixpkgs.nixlore.dev>
-In-Reply-To: <318872@nixpkgs.nixlore.dev>
-References: <318872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] miracle-wm: init at 0.3.0
+Date: Fri, 28 Jun 2024 09:16:39 +0000
+Message-ID: <318815.c2196478712@nixpkgs.nixlore.dev>
+In-Reply-To: <318815@nixpkgs.nixlore.dev>
+References: <318815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#issuecomment-2196380060
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815#issuecomment-2196478712
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also breaks in-tree uses, like in `xdg-utils`:
-
-```
-$ nix build --no-link -f. xdg-utils
-error: fixed output derivation 'xdg-utils-prologue' is not allowed to refer to other store paths.
-       You may need to use the 'unsafeDiscardReferences' derivation attribute, see the manual for more details.
-```
+VM failures are due to a mesa bug in llvmpipe: https://github.com/canonical/mir/issues/3442#issuecomment-2195785722

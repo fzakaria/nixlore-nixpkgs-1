@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcef: 121.3.13 -> 135.0.21
-Date: Sat, 22 Jun 2024 08:59:09 +0000
-Message-ID: <291379.c2183951712@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 04:58:15 +0000
+Message-ID: <291379.c2196140864@nixpkgs.nixlore.dev>
 In-Reply-To: <291379@nixpkgs.nixlore.dev>
 References: <291379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291379#issuecomment-2183951712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291379#issuecomment-2196140864
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for libcef is: https://cef-builds.spotifycdn.com/index.html
 
 - built on NixOS
 - Warning: a test defined in `passthru.tests` did not pass
-- found 126.2.6 with grep in /nix/store/3qx93b1srmzdcjls5s49swfpycycax3s-cef-binary-126.2.6
-- found 126.2.6 in filename of file in /nix/store/3qx93b1srmzdcjls5s49swfpycycax3s-cef-binary-126.2.6
+- found 126.2.9 with grep in /nix/store/0az7m9igg66kwg6n3v0pv5g31vasn974-cef-binary-126.2.9
+- found 126.2.9 in filename of file in /nix/store/0az7m9igg66kwg6n3v0pv5g31vasn974-cef-binary-126.2.9
 
 ---
 
@@ -89,7 +89,7 @@ obs-studio-plugins.wlrobs
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/3qx93b1srmzdcjls5s49swfpycycax3s-cef-binary-126.2.6 \
+nix-store -r /nix/store/0az7m9igg66kwg6n3v0pv5g31vasn974-cef-binary-126.2.9 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -101,16 +101,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libcef https://github.com/r-ryantm/nixpkgs/archive/2dae057bfd5bc7d6408a99dffe8f465687640b9d.tar.gz
+nix-build -A libcef https://github.com/r-ryantm/nixpkgs/archive/5d6169de6cca55a0e00bfa6f19b91151bb00540f.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2dae057bfd5bc7d6408a99dffe8f465687640b9d#libcef
+nix build github:r-ryantm/nixpkgs/5d6169de6cca55a0e00bfa6f19b91151bb00540f#libcef
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/3qx93b1srmzdcjls5s49swfpycycax3s-cef-binary-126.2.6
-ls -la /nix/store/3qx93b1srmzdcjls5s49swfpycycax3s-cef-binary-126.2.6/bin
+ls -la /nix/store/0az7m9igg66kwg6n3v0pv5g31vasn974-cef-binary-126.2.9
+ls -la /nix/store/0az7m9igg66kwg6n3v0pv5g31vasn974-cef-binary-126.2.9/bin
 ```
 ---
 
@@ -123,7 +123,7 @@ This gives evidence on whether the upgrade will break dependent packages.
 Note sometimes packages show up as _failed to build_ independent of the
 change, simply because they are already broken on the target branch.
 
-Result of `nixpkgs-review --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   39 packages failed to build:
 

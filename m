@@ -1,30 +1,30 @@
-From: "Robert James Hernandez" <rob@sarcasticadmin.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] auto-cpufreq: add sarcasticadmin as maintainer
-Date: Fri, 28 Jun 2024 16:24:00 +0000
-Message-ID: <323192.patch.810384a5f03f@nixpkgs.nixlore.dev>
-In-Reply-To: <323192@nixpkgs.nixlore.dev>
-References: <323192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sops: 3.8.1 -> 3.9.0
+Date: Fri, 28 Jun 2024 16:26:34 +0000
+Message-ID: <323177.rc1658993445@nixpkgs.nixlore.dev>
+In-Reply-To: <323177.patch.db1d3a8f2281@nixpkgs.nixlore.dev>
+References: <323177@nixpkgs.nixlore.dev> <323177.patch.db1d3a8f2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323192/commits/810384a5f03fed16214d4d9614805f7193c90625
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323177#discussion_r1658993445
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auto-cpufreq/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
+> @@ -1,22 +1,24 @@
+> [...]
+>    subPackages = [ "cmd/sops" ];
+>  
+>    ldflags = [ "-s" "-w" "-X github.com/getsops/sops/v3/version.Version=${version}" ];
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = with lib; {
+>      homepage = "https://github.com/getsops/sops";
 
-diff --git a/pkgs/by-name/au/auto-cpufreq/package.nix b/pkgs/by-name/au/auto-cpufreq/package.nix
-index 60424c658442..bfc4d2963236 100644
---- a/pkgs/by-name/au/auto-cpufreq/package.nix
-+++ b/pkgs/by-name/au/auto-cpufreq/package.nix
-@@ -95,6 +95,6 @@ python3Packages.buildPythonPackage rec {
-     description = "Automatic CPU speed & power optimizer for Linux";
-     license = lib.licenses.lgpl3Plus;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ sarcasticadmin ];
-   };
- }
+Would you mind updating the homepage?
+```suggestion
+    homepage = "https://getsops.io/";
+```

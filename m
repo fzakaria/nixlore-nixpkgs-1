@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
-Date: Fri, 28 Jun 2024 03:52:29 +0000
-Message-ID: <313854.r2146978926@nixpkgs.nixlore.dev>
-In-Reply-To: <313854@nixpkgs.nixlore.dev>
-References: <313854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/suricata: init module
+Date: Fri, 28 Jun 2024 07:57:43 +0000
+Message-ID: <313671.c2196353699@nixpkgs.nixlore.dev>
+In-Reply-To: <313671@nixpkgs.nixlore.dev>
+References: <313671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#pullrequestreview-2146978926
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#issuecomment-2196353699
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks okay. Please reword to `maintainers: add norepercussions` and `salt-lint: init at 0.9.2`.
+Tests would be a great idea. Some example config on a host that shows hitting it with the [EICAR test string](https://en.wikipedia.org/wiki/EICAR_test_file), if there's a rule for that, would be awesome.
+
+EDIT: if we do this, it's also a good idea to make sure the verbatim EICAR test string doesn't end up in nixpkgs, so we don't trigger false positives in virus scanners forever. Something like `$(echo ... | base64 -w0 | rev)` should be sufficient.

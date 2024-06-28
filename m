@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPythonPackage, buildPythonApplication: make doCheck default less confusing
-Date: Fri, 28 Jun 2024 01:56:13 +0000
-Message-ID: <308377.rc1658028375@nixpkgs.nixlore.dev>
-In-Reply-To: <308377.patch.455314a3f088@nixpkgs.nixlore.dev>
-References: <308377@nixpkgs.nixlore.dev> <308377.patch.455314a3f088@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 06:48:13 +0000
+Message-ID: <308377.rc1658238555@nixpkgs.nixlore.dev>
+In-Reply-To: <308377.rc1658021125@nixpkgs.nixlore.dev>
+References: <308377@nixpkgs.nixlore.dev> <308377.rc1658021125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308377#discussion_r1658028375
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308377#discussion_r1658238555
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      doCheck = false;
 > -    doInstallCheck = attrs.doCheck or true;
 > +    # The doCheck argument determines the doInstallCheck attribute.
+> +    doInstallCheck = doCheck;
 
-This comment explains what it does, but I don't think it's necessary because it's just what the code says.
+Can't test it right now, but IIRC if we use the `@attrs` pattern, the defaults set with `?` will not be applied when accessing through `attrs.`

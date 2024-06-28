@@ -1,108 +1,20 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Discord updates
-Date: Fri, 28 Jun 2024 16:03:02 +0000
-Message-ID: <323188.patch.fd4def39ac2f@nixpkgs.nixlore.dev>
-In-Reply-To: <323188@nixpkgs.nixlore.dev>
-References: <323188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] Discord updates
+Date: Fri, 28 Jun 2024 16:03:15 +0000
+Message-ID: <323189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323188/commits/fd4def39ac2f34a6fe7d1ca0eac18dd78471085c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323189
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discord: 0.0.56 -> 0.0.58
+Bot-based backport to `release-24.05`, triggered by a label in #322978.
 
-discord-ptb: 0.0.90 -> 0.0.92
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-discord-canary: 0.0.431 -> 0.0.438
-
-discord-development: 0.0.19 -> 0.0.21
-
-pkgsCross.aarch64-darwin.discord: 0.0.307 -> 0.0.309
-
-pkgsCross.aarch64-darwin.discord-ptb: 0.0.119 -> 0.0.121
-
-pkgsCross.aarch64-darwin.discord-canary: 0.0.531 -> 0.0.547
-
-pkgsCross.aarch64-darwin.discord-development: 0.0.41 -> 0.0.43
-
-(cherry picked from commit 76551701c130bd08fb6722cdd9b95d75bd021634)
 ---
- .../instant-messengers/discord/default.nix    | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index a768eda8ad13..7d7781857801 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,52 +2,52 @@
- let
-   versions =
-     if stdenv.isLinux then {
--      stable = "0.0.56";
--      ptb = "0.0.90";
--      canary = "0.0.431";
--      development = "0.0.19";
-+      stable = "0.0.58";
-+      ptb = "0.0.92";
-+      canary = "0.0.438";
-+      development = "0.0.21";
-     } else {
--      stable = "0.0.307";
--      ptb = "0.0.119";
--      canary = "0.0.531";
--      development = "0.0.41";
-+      stable = "0.0.309";
-+      ptb = "0.0.121";
-+      canary = "0.0.547";
-+      development = "0.0.43";
-     };
-   version = versions.${branch};
-   srcs = rec {
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-HpdsvzWtB4AoqZXf7LV0J50/OQDsYgK8bkQ1HGvu7Ec=";
-+        hash = "sha256-YkyniFgkD4GMxUya+/Ke5fxosZKHKyc4+cAx3HI4w8c=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-75YnLhgNTd7pwpTE9qSIF0rzBwmGJ/CYa+YgN3OQZ2w=";
-+        hash = "sha256-1HbTRWl1w9cu7D4NNFGVbHk1hvRmMywH+q2qA4+nokc=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-59Sv3U3osfk+QoXgorpqK7CU0nJBdpFOMkoGRgHN3v8=";
-+        hash = "sha256-z2SsI1vmaW1HjBDkJEH468xPuyAqigOIbRDtaL4Lgxc=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-RP6SUM4DW3JhddSbJX6Xg8EE4iqCkSOgBL1oa7Zwp/E=";
-+        hash = "sha256-LgRrQ2z0/mx9Xvkb7hOrhmOqaETiBITgJDO9vce/wtk=";
-       };
-     };
-     x86_64-darwin = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
--        hash = "sha256-FBYxQhtwctMQ8ByOgAVncWh5297k1Vh95w/rWnZg9Fw=";
-+        hash = "sha256-9Tfn+dxvhgNjSdfj8Irb/5VU3kn39DX6hdKkppJ6HeU=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-Y5t6ndecfRf3zVfYEvFGiFinQxRSa7VyfnkAors8VPY=";
-+        hash = "sha256-3Lk+kPZcBqznIELVMdA6dRpCOaOuRrchmfHv/EAyyOQ=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-eMJ/OKi+k92QEk140UW3RIi5G/UFlR6mW9f8kPZbFaw=";
-+        hash = "sha256-ec2XF3023bQn/85i1xO8tTuYuprtsaL9exqRiZam36A=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-RiGyca/zjPpENgcq9KnRh5G4YArrUOQeueUdUBgZgjo=";
-+        hash = "sha256-PZS7LHJExi+fb7G4CnIFk4KQx9/cL4ALXwzOcLx4sWU=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+GitHub: https://github.com/NixOS/nixpkgs/pull/323189
+base-commit: 9717aa24ad00f2fe92b54fdb342cf1440819c914

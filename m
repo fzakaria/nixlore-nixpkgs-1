@@ -1,30 +1,75 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zimlib: allow builds on all unix platforms
-Date: Fri, 28 Jun 2024 06:05:43 +0000
-Message-ID: <323098.patch.3aed07d8a941@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libzim-glib: init at 4.0.0
+Date: Fri, 28 Jun 2024 06:05:44 +0000
+Message-ID: <323098.patch.8465490c1afd@nixpkgs.nixlore.dev>
 In-Reply-To: <323098@nixpkgs.nixlore.dev>
 References: <323098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323098/commits/3aed07d8a941fd24dd601bd57db4aee63c1fb99f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323098/commits/8465490c1afd9fe3d8c5da00d456d0458ab212fb
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zimlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libzim-glib/package.nix | 50 +++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/li/libzim-glib/package.nix
 
-diff --git a/pkgs/development/libraries/zimlib/default.nix b/pkgs/development/libraries/zimlib/default.nix
-index fdcad63a279f..a118c51ff136 100644
---- a/pkgs/development/libraries/zimlib/default.nix
-+++ b/pkgs/development/libraries/zimlib/default.nix
-@@ -64,6 +64,6 @@ stdenv.mkDerivation rec {
-     homepage =  "https://www.openzim.org/wiki/Zimlib";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ greg ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/by-name/li/libzim-glib/package.nix b/pkgs/by-name/li/libzim-glib/package.nix
+new file mode 100644
+index 000000000000..39894323c227
+--- /dev/null
++++ b/pkgs/by-name/li/libzim-glib/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  vala,
++  pkg-config,
++  gobject-introspection,
++  glib,
++  zimlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libzim-glib";
++  version = "4.0.0";
++
++  src = fetchFromGitHub {
++    owner = "birros";
++    repo = "libzim-glib";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-C1f/ULTJIHvt/LCSRw3dsGAWUkb1i4xaCmW1+QBZd2c=";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    vala
++    pkg-config
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
++    zimlib
++  ];
++
++  # requires downloading test sample of a specific zimlib version
++  doCheck = false;
++
++  meta = {
++    description = "Partial GObject/C bindings for libzim";
++    homepage = "https://github.com/birros/libzim-glib";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.unix;
++  };
++})

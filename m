@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Clean calibre packaging
-Date: Fri, 28 Jun 2024 15:47:25 +0000
-Message-ID: <321661.c2197212331@nixpkgs.nixlore.dev>
-In-Reply-To: <321661@nixpkgs.nixlore.dev>
-References: <321661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis-ltr: 3.34.7 -> 3.34.8
+Date: Fri, 28 Jun 2024 15:59:28 +0000
+Message-ID: <321562.merged.1719590368@nixpkgs.nixlore.dev>
+In-Reply-To: <321562@nixpkgs.nixlore.dev>
+References: <321562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321661#issuecomment-2197212331
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321562
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/151
+Merged into master as 560adbb16d9ba7f46160cee7c126309414fd5d98.

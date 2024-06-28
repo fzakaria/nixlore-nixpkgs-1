@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Backport request: neovim-0.10.0
-Date: Fri, 28 Jun 2024 08:43:03 +0000
-Message-ID: <321051.c2196424650@nixpkgs.nixlore.dev>
-In-Reply-To: <321051@nixpkgs.nixlore.dev>
-References: <321051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flet: fix flet by nix run complaining about missing flet
+Date: Fri, 28 Jun 2024 12:23:44 +0000
+Message-ID: <320913.rc1658664333@nixpkgs.nixlore.dev>
+In-Reply-To: <320913.rc1657834314@nixpkgs.nixlore.dev>
+References: <320913@nixpkgs.nixlore.dev> <320913.rc1657834314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321051#issuecomment-2196424650
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320913#discussion_r1658664333
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+> @@ -62,6 +63,11 @@ buildPythonPackage rec {
+>  
+>    doCheck = false;
+>  
+> +  fixupPhase = ''
+> +    wrapProgram $out/bin/flet \
+> +      --prefix PYTHONPATH : $PYTHONPATH
+> +  '';
 
-https://discourse.nixos.org/t/installing-and-configuring-nixvim-entirely-from-home-manager/41116/19
+Try with any example from https://github.com/flet-dev/examples

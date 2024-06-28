@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
-Date: Fri, 28 Jun 2024 01:44:18 +0000
-Message-ID: <313854.c2195951377@nixpkgs.nixlore.dev>
-In-Reply-To: <313854@nixpkgs.nixlore.dev>
-References: <313854@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 03:50:46 +0000
+Message-ID: <313854.rc1658105963@nixpkgs.nixlore.dev>
+In-Reply-To: <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
+References: <313854@nixpkgs.nixlore.dev> <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#issuecomment-2195951377
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#discussion_r1658105963
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/sa/salt-lint/package.nix b/pkgs/by-name/sa/salt-lint/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pythonImportsCheck = [ "saltlint" ];
+> +
+> +  passthru.tests = {
+> +    version = testers.testVersion { package = salt-lint; };
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A command-line utility that checks for best practices in SaltStack";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4160
+```suggestion
+    description = "Command-line utility that checks for best practices in SaltStack";
+```

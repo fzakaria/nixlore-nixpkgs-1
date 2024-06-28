@@ -1,19 +1,15 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation: increase priority for libvirt NSS modules
-Date: Fri, 28 Jun 2024 03:37:48 +0000
-Message-ID: <322980.r2146963836@nixpkgs.nixlore.dev>
-In-Reply-To: <322980@nixpkgs.nixlore.dev>
-References: <322980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storj-uplink: 1.105.2 -> 1.107.2
+Date: Fri, 28 Jun 2024 03:45:23 +0000
+Message-ID: <322729.merged.1719546323@nixpkgs.nixlore.dev>
+In-Reply-To: <322729@nixpkgs.nixlore.dev>
+References: <322729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322980#pullrequestreview-2146963836
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322729
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Seems to work, of course, and seems to be closer to the general recommendation anyways. I ran the libvirtd test and it still passes as expected.
-
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+Merged into master as 3101e812f33c25f012146211f755c346b1517698.

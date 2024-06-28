@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dep-tree: init at 0.20.3
-Date: Fri, 28 Jun 2024 16:23:06 +0000
-Message-ID: <319146.c2197266607@nixpkgs.nixlore.dev>
-In-Reply-To: <319146@nixpkgs.nixlore.dev>
-References: <319146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] auto-cpufreq: 1.9.9 -> 2.3.0
+Date: Fri, 28 Jun 2024 16:28:22 +0000
+Message-ID: <319118.c2197274069@nixpkgs.nixlore.dev>
+In-Reply-To: <319118@nixpkgs.nixlore.dev>
+References: <319118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319146#issuecomment-2197266607
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319118#issuecomment-2197274069
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Just a final check before merging: does the update contain any known breaking changes?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1791
+Reviewed the release notes and there doesn't appear to be any breaking changes

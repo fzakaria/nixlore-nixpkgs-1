@@ -1,17 +1,36 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otpclient: 3.6.0 -> 3.7.0
-Date: Fri, 28 Jun 2024 21:07:23 +0000
-Message-ID: <323163.r2148993448@nixpkgs.nixlore.dev>
-In-Reply-To: <323163@nixpkgs.nixlore.dev>
-References: <323163@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_git-credential-manager_2.4.1_=E2=86=92_2.5.0?=
+Date: Fri, 28 Jun 2024 21:09:17 +0000
+Message-ID: <323242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323163#pullrequestreview-2148993448
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323242
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: git-credential-manager
+- Latest released version: 2.5.0
 
-Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>
+- Current version on the unstable channel: 2.4.1
+- Current version on the stable/release channel: 2.4.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@999eagle
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323242

@@ -1,31 +1,15 @@
-From: "ksenia-portu" <ksenia-portu@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_cudaPackages.tensorrt_8.6.1.6_=E2=86=92_10.1.0.?= =?utf-8?q?27?=
-Date: Fri, 28 Jun 2024 11:00:55 +0000
-Message-ID: <323124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanraragi: 0.9.0 -> 0.9.10
+Date: Fri, 28 Jun 2024 11:08:11 +0000
+Message-ID: <323122.c2196650548@nixpkgs.nixlore.dev>
+In-Reply-To: <323122@nixpkgs.nixlore.dev>
+References: <323122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323124
-X-GitHub-Login: ksenia-portu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323122#issuecomment-2196650548
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Project  cudaPackages.tensorrt version is already 10.1.0.27, but in the nixpkgs it is still 8.6.1.6 (which is broken by the way).
-
-**Metadata**
-
-* homepage URL: https://developer.nvidia.com/tensorrt
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323124
+Please change the commits to say `perlPackages.` instead of `perl538Packages`

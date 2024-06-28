@@ -1,139 +1,72 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] auto-changelog: remove in-tree package.json
-Date: Fri, 28 Jun 2024 22:50:32 +0000
-Message-ID: <323255.patch.99460cfa72e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] diagnostic-languageserver: remove in-tree package.json
+Date: Fri, 28 Jun 2024 22:50:33 +0000
+Message-ID: <323255.patch.eb265bf7aae8@nixpkgs.nixlore.dev>
 In-Reply-To: <323255@nixpkgs.nixlore.dev>
 References: <323255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323255/commits/99460cfa72e74cc68db35ee23d09bce21b237351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323255/commits/eb265bf7aae8f85d3800eecfd641b5c90611faa1
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/auto-changelog/package.json | 100 --------------------
- pkgs/by-name/au/auto-changelog/package.nix  |   2 +-
- 2 files changed, 1 insertion(+), 101 deletions(-)
- delete mode 100644 pkgs/by-name/au/auto-changelog/package.json
+ .../di/diagnostic-languageserver/package.json | 33 -------------------
+ .../di/diagnostic-languageserver/package.nix  |  2 +-
+ 2 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/by-name/di/diagnostic-languageserver/package.json
 
-diff --git a/pkgs/by-name/au/auto-changelog/package.json b/pkgs/by-name/au/auto-changelog/package.json
+diff --git a/pkgs/by-name/di/diagnostic-languageserver/package.json b/pkgs/by-name/di/diagnostic-languageserver/package.json
 deleted file mode 100644
-index 573119c376c5..000000000000
---- a/pkgs/by-name/au/auto-changelog/package.json
+index 17483d559a2f..000000000000
+--- a/pkgs/by-name/di/diagnostic-languageserver/package.json
 +++ /dev/null
-@@ -1,100 +0,0 @@
+@@ -1,33 +0,0 @@
 -{
--  "name": "auto-changelog",
--  "version": "2.4.0",
--  "description": "Command line tool for generating a changelog from git tags and commit history",
--  "main": "./src/index.js",
--  "bin": {
--    "auto-changelog": "./src/index.js"
--  },
--  "engines": {
--    "node": ">=8.3"
--  },
--  "scripts": {
--    "lint": "standard --verbose | snazzy",
--    "lint-fix": "standard --fix",
--    "lint-markdown": "markdownlint README.md test/data/*.md",
--    "test": "cross-env NODE_ENV=test mocha -r @babel/register test",
--    "test-coverage": "cross-env NODE_ENV=test nyc mocha test",
--    "report-coverage": "nyc report --reporter=json && codecov -f coverage/coverage-final.json",
--    "preversion": "npm run lint && npm run test",
--    "version": "node src/index.js --package && git add CHANGELOG.md",
--    "generate-test-data": "cross-env NODE_ENV=test node scripts/generate-test-data.js"
--  },
--  "author": "Pete Cook <pete@cookpete.com> (https://github.com/cookpete)",
--  "homepage": "https://github.com/CookPete/auto-changelog",
--  "repository": {
--    "type": "git",
--    "url": "https://github.com/CookPete/auto-changelog.git"
--  },
--  "bugs": {
--    "url": "https://github.com/CookPete/auto-changelog/issues"
--  },
--  "keywords": [
--    "auto",
--    "automatic",
--    "changelog",
--    "change",
--    "log",
--    "generator",
--    "git",
--    "commit",
--    "commits",
--    "history"
--  ],
+-  "name": "diagnostic-languageserver",
+-  "version": "1.15.0",
+-  "description": "diagnostic language server",
+-  "main": "./lib/index.js",
+-  "repository": "git@github.com:iamcco/diagnostic-languageserver.git",
+-  "author": "iamcco <ooiss@qq.com>",
 -  "license": "MIT",
+-  "scripts": {
+-    "build": "tsc -p ./",
+-    "watch": "tsc -w -p ./"
+-  },
+-  "bin": {
+-    "diagnostic-languageserver": "./bin/index.js"
+-  },
 -  "dependencies": {
--    "commander": "^7.2.0",
--    "handlebars": "^4.7.7",
--    "node-fetch": "^2.6.1",
--    "parse-github-url": "^1.0.2",
--    "semver": "^7.3.5"
+-    "commander": "^5.1.0",
+-    "find-up": "^4.1.0",
+-    "lodash": "^4.17.15",
+-    "rxjs": "^6.5.5",
+-    "tempy": "^0.7.1",
+-    "tslib": "^1.11.2",
+-    "vscode-languageserver": "^6.1.1",
+-    "vscode-languageserver-textdocument": "^1.0.1",
+-    "vscode-uri": "^2.1.1"
 -  },
 -  "devDependencies": {
--    "@babel/core": "^7.14.3",
--    "@babel/register": "^7.13.16",
--    "babel-plugin-istanbul": "^6.0.0",
--    "babel-plugin-rewire": "^1.2.0",
--    "chai": "^4.3.4",
--    "codecov": "^3.8.2",
--    "cross-env": "^7.0.3",
--    "markdownlint-cli": "^0.30.0",
--    "mocha": "^9.2.0",
--    "nyc": "^15.1.0",
--    "snazzy": "^9.0.0",
--    "standard": "^16.0.3"
--  },
--  "babel": {
--    "env": {
--      "test": {
--        "plugins": [
--          "istanbul",
--          "rewire"
--        ]
--      }
--    }
--  },
--  "standard": {
--    "ignore": [
--      "test/data/"
--    ]
--  },
--  "nyc": {
--    "all": true,
--    "include": "src",
--    "exclude": "src/index.js",
--    "sourceMap": false,
--    "instrument": false,
--    "report-dir": "./coverage",
--    "temp-dir": "./coverage/.nyc_output",
--    "require": [
--      "@babel/register"
--    ],
--    "reporter": [
--      "text",
--      "html"
--    ]
--  },
--  "auto-changelog": {
--    "breakingPattern": "Breaking change"
+-    "@types/lodash": "^4.14.150",
+-    "@types/node": "^11.11.3",
+-    "ignore": "^5.1.8",
+-    "typescript": "^3.8.3"
 -  }
 -}
-diff --git a/pkgs/by-name/au/auto-changelog/package.nix b/pkgs/by-name/au/auto-changelog/package.nix
-index 44a4273b9042..e87a53d27261 100644
---- a/pkgs/by-name/au/auto-changelog/package.nix
-+++ b/pkgs/by-name/au/auto-changelog/package.nix
-@@ -14,7 +14,7 @@
-     hash = "sha256-qgJ/TVyViMhISt/EfCWV7XWQLXKTeZalGHFG905Ma5I=";
+diff --git a/pkgs/by-name/di/diagnostic-languageserver/package.nix b/pkgs/by-name/di/diagnostic-languageserver/package.nix
+index 81d99c83ac9f..6699dd9c77fd 100644
+--- a/pkgs/by-name/di/diagnostic-languageserver/package.nix
++++ b/pkgs/by-name/di/diagnostic-languageserver/package.nix
+@@ -15,7 +15,7 @@
+     hash = "sha256-EFkvxMvtA5L6ZiDxrZxGnNAphNn/P3ra6ZrslplScZg=";
    };
  
 -  packageJSON = ./package.json;
 +  packageJSON = "${src}/package.json";
    offlineCache = fetchYarnDeps {
      yarnLock = "${src}/yarn.lock";
-     hash = "sha256-rP/Xt0txwfEUmGZ0CyHXSEG9zSMtv8wr5M2Na+6PbyQ=";
+     hash = "sha256-T8ppt8EDljtMhGp9i0VleU2Nw3tJexE2ufT6C4EtAz0=";

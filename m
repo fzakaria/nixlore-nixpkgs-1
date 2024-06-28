@@ -1,74 +1,123 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] get-graphql-schema: remove in-tree package.json
-Date: Fri, 28 Jun 2024 22:50:34 +0000
-Message-ID: <323255.patch.12a2f4d1baef@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gramma: remove in-tree package.json
+Date: Fri, 28 Jun 2024 22:50:35 +0000
+Message-ID: <323255.patch.e8dc0a92e6c7@nixpkgs.nixlore.dev>
 In-Reply-To: <323255@nixpkgs.nixlore.dev>
 References: <323255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323255/commits/12a2f4d1baef6c1948abb920657569214f887fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323255/commits/e8dc0a92e6c77978a6ce4a4d1df8c74b5f7bbde7
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ge/get-graphql-schema/package.json        | 35 -------------------
- .../by-name/ge/get-graphql-schema/package.nix |  2 +-
- 2 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/ge/get-graphql-schema/package.json
+ pkgs/by-name/gr/gramma/package.json | 84 -----------------------------
+ pkgs/by-name/gr/gramma/package.nix  |  2 +-
+ 2 files changed, 1 insertion(+), 85 deletions(-)
+ delete mode 100644 pkgs/by-name/gr/gramma/package.json
 
-diff --git a/pkgs/by-name/ge/get-graphql-schema/package.json b/pkgs/by-name/ge/get-graphql-schema/package.json
+diff --git a/pkgs/by-name/gr/gramma/package.json b/pkgs/by-name/gr/gramma/package.json
 deleted file mode 100644
-index ade37982b91f..000000000000
---- a/pkgs/by-name/ge/get-graphql-schema/package.json
+index 5aa4d87333b0..000000000000
+--- a/pkgs/by-name/gr/gramma/package.json
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,84 +0,0 @@
 -{
--  "name": "get-graphql-schema",
--  "bin": "dist/index.js",
--  "files": [
--    "README.md",
--    "dist/"
--  ],
--  "version": "2.1.1",
--  "description": "Downloads the GraphQL Schema of an GraphQL endpoint URL",
+-  "name": "gramma",
+-  "version": "1.6.0",
+-  "license": "ISC",
+-  "repository": "https://github.com/caderek/gramma",
+-  "homepage": "https://caderek.github.io/gramma/",
+-  "description": "Command line grammar checker",
+-  "main": "src/index.js",
+-  "bin": "src/cli.js",
+-  "exports": {
+-    ".": "./src/index.js",
+-    "./esm": "./bundle/gramma.esm.js",
+-    "./esm-min": "./bundle/gramma.esm.min.js",
+-    "./iife": "./bundle/gramma.min.js"
+-  },
+-  "types": "src/index.d.ts",
 -  "scripts": {
--    "build": "tsc",
--    "prepublish": "npm run build && chmod +x dist/index.js",
--    "test": "echo \"Error: no test specified\" && exit 1"
+-    "build": "rm -rf bin; yarn run build:win64; yarn run build:macos; yarn run build:linux64; yarn run build:zip; yarn run build:bundles",
+-    "build:win64": "pkg -c package.json -t node16-win-x64 --out-path bin/windows64 src/cli.js",
+-    "build:macos": "pkg -c package.json -t node16-macos-x64 --out-path bin/macos src/cli.js",
+-    "build:linux64": "pkg -c package.json -t node16-linux-x64 --out-path bin/linux64 src/cli.js",
+-    "build:bundles": "yarn run build:esm; yarn run build:esm-min; yarn run build:iife",
+-    "build:esm": "esbuild src/index.js --bundle --outfile=bundle/gramma.esm.js --format=esm",
+-    "build:esm-min": "esbuild src/index.js --bundle --outfile=bundle/gramma.esm.min.js --format=esm --minify",
+-    "build:iife": "esbuild src/index.js --bundle --outfile=bundle/gramma.min.js --format=iife --minify --global-name=gramma",
+-    "build:zip": "node scripts/zipBinaries.js",
+-    "format": "prettier --write \"src/**/*.js\"",
+-    "lint": "eslint src/**",
+-    "test": "jest",
+-    "test:ci": "jest --coverage && cat ./coverage/lcov.info | codacy-coverage",
+-    "check:langs": "node scripts/checkLanguagesSupport.js",
+-    "prepare": "husky install",
+-    "definitions": "tsc"
 -  },
--  "repository": {
--    "type": "git",
--    "url": "git+https://github.com/graphcool/get-graphql-schema.git"
--  },
--  "author": "Johannes Schickling <johannes@graph.cool>",
--  "license": "MIT",
+-  "keywords": [
+-    "grammar",
+-    "command-line",
+-    "checker"
+-  ],
+-  "author": "Maciej Cąderek | maciej.caderek@gmail.com",
 -  "dependencies": {
--    "@types/chalk": "^0.4.31",
--    "@types/graphql": "^0.8.6",
--    "@types/minimist": "^1.2.0",
--    "@types/node": "^7.0.4",
--    "@types/node-fetch": "^1.6.7",
--    "chalk": "^1.1.3",
--    "graphql": "^0.9.1",
--    "minimist": "^1.2.0",
--    "node-fetch": "^1.6.3"
+-    "cli-progress": "^3.9.1",
+-    "decompress": "^4.2.1",
+-    "decompress-unzip": "^4.0.1",
+-    "dotenv": "^10.0.0",
+-    "intercept-stdout": "^0.1.2",
+-    "isomorphic-fetch": "^3.0.0",
+-    "kleur": "^4.1.4",
+-    "portfinder": "^1.0.28",
+-    "progress-stream": "^2.0.0",
+-    "prompts": "^2.4.1",
+-    "query-string": "^7.0.1",
+-    "rimraf": "^3.0.2",
+-    "tcp-port-used": "^1.0.2",
+-    "yargs": "^17.2.1"
 -  },
 -  "devDependencies": {
--    "typescript": "^2.1.5"
+-    "@types/jest": "^27.0.2",
+-    "codacy-coverage": "^3.4.0",
+-    "esbuild": "^0.13.4",
+-    "eslint": "^7.32.0",
+-    "eslint-config-airbnb": "^18.2.1",
+-    "eslint-config-prettier": "^8.3.0",
+-    "eslint-plugin-import": "^2.24.2",
+-    "eslint-plugin-jsx-a11y": "^6.4.1",
+-    "eslint-plugin-react": "^7.26.1",
+-    "gramma": "^1.5.0",
+-    "husky": "^7.0.0",
+-    "jest": "^27.2.4",
+-    "pkg": "^5.3.3",
+-    "prettier": "^2.4.1",
+-    "shelljs": "^0.8.4",
+-    "typescript": "^4.4.3"
+-  },
+-  "jest": {
+-    "verbose": true,
+-    "testMatch": [
+-      "**/?(*.)(spec|test).?(m)js"
+-    ]
+-  },
+-  "engines": {
+-    "node": ">=12.0.0"
 -  }
 -}
-diff --git a/pkgs/by-name/ge/get-graphql-schema/package.nix b/pkgs/by-name/ge/get-graphql-schema/package.nix
-index 25d9f839778c..85f4659e9062 100644
---- a/pkgs/by-name/ge/get-graphql-schema/package.nix
-+++ b/pkgs/by-name/ge/get-graphql-schema/package.nix
+diff --git a/pkgs/by-name/gr/gramma/package.nix b/pkgs/by-name/gr/gramma/package.nix
+index d5ba331d0003..f07406bee444 100644
+--- a/pkgs/by-name/gr/gramma/package.nix
++++ b/pkgs/by-name/gr/gramma/package.nix
 @@ -15,7 +15,7 @@
-     hash = "sha256-ujc0LGAqmo4SmItm4VcbBOtmUvL6aV1ppMm4fMmuSRs=";
+     hash = "sha256-gfBwKpsttdhjD/Opn8251qskURpwLX2S5NSbpwP3hFg=";
    };
  
 -  packageJSON = ./package.json;
 +  packageJSON = "${src}/package.json";
    offlineCache = fetchYarnDeps {
      yarnLock = "${src}/yarn.lock";
-     hash = "sha256-TZGNX8UHbolLyBmQNGTnFjgx3/3f2HNVQf/h9rIVJKs=";
+     hash = "sha256-FuR6wUhAaej/vMgjAlICMEj1pPf+7PFrdu2lTFshIkg=";

@@ -1,15 +1,15 @@
 From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.plugins: add "Magento PhpStorm"
-Date: Thu, 27 Jun 2024 07:35:58 +0000
-Message-ID: <298081.c2194002753@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 15:44:46 +0000
+Message-ID: <298081.c2197208395@nixpkgs.nixlore.dev>
 In-Reply-To: <298081@nixpkgs.nixlore.dev>
 References: <298081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298081#issuecomment-2194002753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298081#issuecomment-2197208395
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to help with testing the ultimate edition for other PRs as I have the license. Feel free to tag me.
+I'm going to close this PR for now. Looks like the plugin won't be updated for a while. I'll reopen when it happens.

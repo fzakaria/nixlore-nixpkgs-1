@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: add bash/zsh completion
-Date: Fri, 28 Jun 2024 13:09:02 +0000
-Message-ID: <322572.r2147975298@nixpkgs.nixlore.dev>
-In-Reply-To: <322572@nixpkgs.nixlore.dev>
-References: <322572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.8.3 -> 1.3.8.4
+Date: Fri, 28 Jun 2024 13:19:11 +0000
+Message-ID: <322995.r2147997040@nixpkgs.nixlore.dev>
+In-Reply-To: <322995@nixpkgs.nixlore.dev>
+References: <322995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322572#pullrequestreview-2147975298
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322995#pullrequestreview-2147997040
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Builds and passes tests.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "obreitwi" <obreitwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.4.0 -> 5.5.1
-Date: Fri, 28 Jun 2024 10:26:53 +0000
-Message-ID: <322907.c2196590704@nixpkgs.nixlore.dev>
-In-Reply-To: <322907@nixpkgs.nixlore.dev>
-References: <322907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure-cli: developer docs for extensions
+Date: Fri, 28 Jun 2024 10:58:11 +0000
+Message-ID: <322974.rc1658512686@nixpkgs.nixlore.dev>
+In-Reply-To: <322974.patch.0e2649ddc8ca@nixpkgs.nixlore.dev>
+References: <322974@nixpkgs.nixlore.dev> <322974.patch.0e2649ddc8ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322907#issuecomment-2196590704
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322974#discussion_r1658512686
+X-GitHub-Login: obreitwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be in favor of dropping `yubikey-manager-qt` if `yubioath-flutter` would build, unfortunately it fails for on both linux and darwin 😒
+> diff --git a/pkgs/tools/admin/azure-cli/README.md b/pkgs/tools/admin/azure-cli/README.md
+> @@ -0,0 +1,101 @@
+> [...]
+> +    ];
+> +    meta.maintainers = with lib.maintainers; [ katexochen ];
+> +  };
+> +```
+> +
+> +* The attribute name should be the same as `pname`.
+> +* Replace the version in `url` with `${version}`.
+> +* The json output `requirements` must be transformed into `propagetedBuildInputs`.
+
+:wrench: The json output is called `requires`.

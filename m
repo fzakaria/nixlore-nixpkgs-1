@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lorri: 1.6.0 -> 1.7.0
-Date: Fri, 28 Jun 2024 19:35:21 +0000
-Message-ID: <322749.c2197515332@nixpkgs.nixlore.dev>
-In-Reply-To: <322749@nixpkgs.nixlore.dev>
-References: <322749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flirc: 3.27.10 -> 3.27.15
+Date: Fri, 28 Jun 2024 20:25:37 +0000
+Message-ID: <322630.merged.1719606337@nixpkgs.nixlore.dev>
+In-Reply-To: <322630@nixpkgs.nixlore.dev>
+References: <322630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322749#issuecomment-2197515332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322630
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/155
+Merged into master as fee41890e318acc8ce170543db338ca5b0b89957.

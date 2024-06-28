@@ -1,15 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] miracle-wm: init at 0.3.0
-Date: Fri, 28 Jun 2024 09:16:39 +0000
-Message-ID: <318815.c2196478712@nixpkgs.nixlore.dev>
-In-Reply-To: <318815@nixpkgs.nixlore.dev>
-References: <318815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.network: add ipv6 parser
+Date: Fri, 28 Jun 2024 09:21:56 +0000
+Message-ID: <318712.rc1658412125@nixpkgs.nixlore.dev>
+In-Reply-To: <318712.rc1655452256@nixpkgs.nixlore.dev>
+References: <318712@nixpkgs.nixlore.dev> <318712.rc1655452256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815#issuecomment-2196478712
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712#discussion_r1658412125
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VM failures are due to a mesa bug in llvmpipe: https://github.com/canonical/mir/issues/3442#issuecomment-2195785722
+> diff --git a/lib/network/internal.nix b/lib/network/internal.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +
+> +  ipv6Bits = 128;
+> +  ipv6Pieces = 8;
+> +  ipv6PieceBits = 16;
+> +in
+> +let
+> +  /**
+> +    Expand an IPv6 address by removing the "::" compression and padding them
+
+RFC 4291:
+
+> In order to make writing addresses containing zero bits easier, a special syntax is available to compress the zeros.
+
+> or in compressed form:

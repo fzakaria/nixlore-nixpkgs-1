@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: 3.6.0 -> 3.7.1
-Date: Fri, 28 Jun 2024 12:59:34 +0000
-Message-ID: <322002.merged.1719579574@nixpkgs.nixlore.dev>
-In-Reply-To: <322002@nixpkgs.nixlore.dev>
-References: <322002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 1.8.10 -> 1.9.3
+Date: Fri, 28 Jun 2024 13:17:27 +0000
+Message-ID: <322018.merged.1719580647@nixpkgs.nixlore.dev>
+In-Reply-To: <322018@nixpkgs.nixlore.dev>
+References: <322018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322002
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322018
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c4c7aa395de156ead58fecb60be0d87032ede3.
+Merged into master as e59af31d3f6f32b4d4fea7d10f7b787282d7cac7.

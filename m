@@ -1,26 +1,19 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] trivial: make pkgs.writeText always fixed output
-Date: Fri, 28 Jun 2024 05:27:32 +0000
-Message-ID: <318872.c2196168990@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 05:37:48 +0000
+Message-ID: <318872.c2196177709@nixpkgs.nixlore.dev>
 In-Reply-To: <318872@nixpkgs.nixlore.dev>
 References: <318872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#issuecomment-2196168990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318872#issuecomment-2196177709
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afraid I've found some breakage. :(
+In general I don't think this is correct.  FODs are not allowed to have references, but `writeText` is often used to create a file with references.  In cases where references are not required, there's already `builtins.toFile`, which does the same thing but is a FOD.
 
-Since this change, I am no longer able to use maintainers/scripts/update.nix:
+So I think this needs to be reverted, but there's still something we could do to reduce the rebuilds as mentioned in the motivation: switch to using builtins.toFile everywhere we don't need references, and document clearly that builtins.toFile should be preferred where possible.  Currently it seems writeText is way overused in Nixpkgs.
 
-```
-% nix-shell maintainers/scripts/update.nix --argstr path libinput
-this derivation will be built:
-  /nix/store/5clkl4i907cym7ryr9gw9b7ajg6san2j-packages.json.drv
-building '/nix/store/5clkl4i907cym7ryr9gw9b7ajg6san2j-packages.json.drv'...
-error: fixed output derivation 'packages.json' is not allowed to refer to other store paths.
-       You may need to use the 'unsafeDiscardReferences' derivation attribute, see the manual for more details.
-```
+Thanks a lot for trying this though!

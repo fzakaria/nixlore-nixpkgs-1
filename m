@@ -1,45 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ksenia-portu" <ksenia-portu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcp: 0.21.0 -> 0.21.1
-Date: Fri, 28 Jun 2024 11:00:11 +0000
-Message-ID: <323123.patch.91c370d89c92@nixpkgs.nixlore.dev>
-In-Reply-To: <323123@nixpkgs.nixlore.dev>
-References: <323123@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cudaPackages.tensorrt_8.6.1.6_=E2=86=92_10.1.0.?= =?utf-8?q?27?=
+Date: Fri, 28 Jun 2024 11:00:55 +0000
+Message-ID: <323124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323123/commits/91c370d89c924dd6aa3c3c88248c3f0bd29138f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323124
+X-GitHub-Login: ksenia-portu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/xcp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
+Project  cudaPackages.tensorrt version is already 10.1.0.27, but in the nixpkgs it is still 8.6.1.6 (which is broken by the way).
 
-diff --git a/pkgs/tools/misc/xcp/default.nix b/pkgs/tools/misc/xcp/default.nix
-index 718027b1efd7..b98b965e5f74 100644
---- a/pkgs/tools/misc/xcp/default.nix
-+++ b/pkgs/tools/misc/xcp/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xcp";
--  version = "0.21.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "tarka";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-RxEEbyM7wXteYteA4GmvXEraHhm+Kkr2UbYR8G0gO8c=";
-+    hash = "sha256-5d0jI2augBYHKM1H8QXDeBJeG3VoNBdfykU5I4E5xu8=";
-   };
- 
-   # no such file or directory errors
-   doCheck = false;
- 
--  cargoHash = "sha256-ruL1KP3a76DRg0RqpNYz0ZL0V2Ce4v3zt9B/tXyXQs0=";
-+  cargoHash = "sha256-jS4OebCHcg7GG033LairvjXdswKaJI9kg8ycOQmXSME=";
- 
-   meta = with lib; {
-     description = "Extended cp(1)";
+**Metadata**
+
+* homepage URL: https://developer.nvidia.com/tensorrt
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323124

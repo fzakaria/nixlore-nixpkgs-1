@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
+Subject: Re: [PATCH 0/2] Treewide Nix reformat pass 1 [skip treewide]
 Date: Fri, 28 Jun 2024 08:34:59 +0000
-Message-ID: <322512.c2196412201@nixpkgs.nixlore.dev>
-In-Reply-To: <322512@nixpkgs.nixlore.dev>
-References: <322512@nixpkgs.nixlore.dev>
+Message-ID: <322537.c2196412215@nixpkgs.nixlore.dev>
+In-Reply-To: <322537@nixpkgs.nixlore.dev>
+References: <322537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#issuecomment-2196412201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322537#issuecomment-2196412215
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] pulumi-esc: init 0.9.0
-Date: Fri, 28 Jun 2024 18:22:14 +0000
-Message-ID: <318944.merged.1719598934@nixpkgs.nixlore.dev>
-In-Reply-To: <318944@nixpkgs.nixlore.dev>
-References: <318944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: init @ 2.1.0
+Date: Fri, 28 Jun 2024 23:44:27 +0000
+Message-ID: <318594.c2197775596@nixpkgs.nixlore.dev>
+In-Reply-To: <318594@nixpkgs.nixlore.dev>
+References: <318594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318944
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318594#issuecomment-2197775596
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as c0cb4acb355380bbe2331622742ac305c6a4a9e1.
+Thank you so much @emmanuelrosa! Bisq and Bisq 2 are the most important software of our time along with Bitcoin. You keeping it maintained here on NixOS is God's work!

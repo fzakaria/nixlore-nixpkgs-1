@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.5.2 -> 1.6.0
+Subject: Re: [PATCH 0/1] [Backport release-24.05] discord-canary: 0.0.422 -> 0.0.431
 Date: Fri, 28 Jun 2024 16:02:08 +0000
-Message-ID: <323185.r2148383983@nixpkgs.nixlore.dev>
-In-Reply-To: <323185@nixpkgs.nixlore.dev>
-References: <323185@nixpkgs.nixlore.dev>
+Message-ID: <323187.merged.1719590528@nixpkgs.nixlore.dev>
+In-Reply-To: <323187@nixpkgs.nixlore.dev>
+References: <323187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323185#pullrequestreview-2148383983
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323187
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into release-24.05 as 9717aa24ad00f2fe92b54fdb342cf1440819c914.

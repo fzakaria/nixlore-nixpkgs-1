@@ -1,36 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_uutils-coreutils_0.0.25_=E2=86=92_0.0.27?=
-Date: Fri, 28 Jun 2024 21:41:38 +0000
-Message-ID: <323246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mqtt-explorer: init at 0.4.0-beta.6
+Date: Fri, 28 Jun 2024 21:41:47 +0000
+Message-ID: <323143.rc1659357593@nixpkgs.nixlore.dev>
+In-Reply-To: <323143.rc1659356006@nixpkgs.nixlore.dev>
+References: <323143@nixpkgs.nixlore.dev> <323143.rc1659356006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323246
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#discussion_r1659357593
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: uutils-coreutils
-- Latest released version: 0.0.27
+> diff --git a/pkgs/by-name/mq/MQTT-Explorer/package.nix b/pkgs/by-name/mq/MQTT-Explorer/package.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +        --inherit-argv0
+> +    ''}
+> +
+> +    ${lib.optionalString stdenv.isDarwin ''
+> +      mkdir -p $out/{Applications,bin}
+> +      mv build/mac*/MQTT-Explorer.App $out/Applications
+> +
+> +      makeWrapper $out/Applications/MQTT-Explorer.app/Contents/MacOS/MQTT-Explorer \
 
-- Current version on the unstable channel: 0.0.25
-- Current version on the stable/release channel: 0.0.25
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@siraben
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323246
+Is that really correct? :thinking: The full app name, as well as its identifier, is `MQTT-Explorer`, does it work for you with this specific change in mind? If so then ig I can change it :thinking: (Just doublechecking to be sure)

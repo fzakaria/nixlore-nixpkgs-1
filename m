@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lune: 0.8.0 -> 0.8.6
-Date: Fri, 28 Jun 2024 18:22:41 +0000
-Message-ID: <322844.merged.1719598961@nixpkgs.nixlore.dev>
-In-Reply-To: <322844@nixpkgs.nixlore.dev>
-References: <322844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.21.2 -> 1.21.3
+Date: Fri, 28 Jun 2024 19:21:56 +0000
+Message-ID: <323015.c2197497822@nixpkgs.nixlore.dev>
+In-Reply-To: <323015@nixpkgs.nixlore.dev>
+References: <323015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322844
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323015#issuecomment-2197497822
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbc930602f6d36ed2fba4bb14c51868ef42ff68d.
+https://web.mit.edu/kerberos/www/krb5-1.21/
+
+>    Fix vulnerabilities in GSS message token handling [CVE-2024-37370, CVE-2024-37371].
+>    Fix a potential bad pointer free in krb5_cccol_have_contents().
+>    Fix a memory leak in the macOS ccache type.

@@ -1,65 +1,70 @@
 From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rustc: do not use clang-built llvm on wasi, as it doesn't build and is unnecessary
-Date: Fri, 28 Jun 2024 13:54:15 +0000
-Message-ID: <323161.patch.4d76556fcafe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rustc: set up sysroot for wasm32-wasi and fix build
+Date: Fri, 28 Jun 2024 13:54:16 +0000
+Message-ID: <323161.patch.b6e6f6f16e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <323161@nixpkgs.nixlore.dev>
 References: <323161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161/commits/4d76556fcafec46b134296418cca595abf8c40ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161/commits/b6e6f6f16e9cd79c1dfda7da307fb5f482efd629
 X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/1_81.nix | 29 +++++++++++++-----------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ lib/systems/examples.nix                        | 1 +
+ pkgs/development/compilers/rust/rustc.nix       | 4 +++-
+ pkgs/development/libraries/wasilibc/default.nix | 5 +++++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/1_81.nix b/pkgs/development/compilers/rust/1_81.nix
-index b433504c8154..c482e23099c5 100644
---- a/pkgs/development/compilers/rust/1_81.nix
-+++ b/pkgs/development/compilers/rust/1_81.nix
-@@ -32,18 +32,21 @@
- let
-   llvmSharedFor =
-     pkgSet:
--    pkgSet.llvmPackages_18.libllvm.override (
--      {
--        enableSharedLibraries = true;
--      }
--      // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
--        # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
--        stdenv = pkgSet.stdenv.override {
--          allowedRequisites = null;
--          cc = pkgSet.llvmPackages_18.clangUseLLVM;
--        };
--      }
--    );
-+    if !stdenv.targetPlatform.isWasi then
-+      pkgSet.llvmPackages_18.libllvm.override (
-+        {
-+          enableSharedLibraries = true;
-+        }
-+        // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
-+          # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
-+          stdenv = pkgSet.stdenv.override {
-+            allowedRequisites = null;
-+            cc = pkgSet.llvmPackages_18.clangUseLLVM;
-+          };
-+        }
-+      )
-+    else
-+      pkgSet.llvmPackages_18.libllvm;
- in
- import ./default.nix
-   {
-@@ -59,7 +62,7 @@ import ./default.nix
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 5059f6e0c838..ee44f5013454 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -353,6 +353,7 @@ rec {
  
-     # Expose llvmPackages used for rustc from rustc via passthru for LTO in Firefox
-     llvmPackages =
--      if (stdenv.targetPlatform.useLLVM or false) then
-+      if ((stdenv.targetPlatform.useLLVM or false) && !stdenv.targetPlatform.isWasi) then
-         callPackage (
-           {
-             pkgs,
+   wasi32 = {
+     config = "wasm32-unknown-wasi";
++    rustc.config = "wasm32-wasip1";
+     useLLVM = true;
+   };
+ 
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index f22add43a6d8..7b6781a620cf 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -167,6 +167,8 @@ in stdenv.mkDerivation (finalAttrs: {
+     "${setHost}.musl-root=${pkgsBuildHost.targetPackages.stdenv.cc.libc}"
+   ] ++ optionals stdenv.targetPlatform.isMusl [
+     "${setTarget}.musl-root=${pkgsBuildTarget.targetPackages.stdenv.cc.libc}"
++  ] ++ optionals stdenv.targetPlatform.isWasi [
++    "${setTarget}.wasi-root=${pkgsBuildTarget.targetPackages.stdenv.cc.libc}"
+   ] ++ optionals stdenv.targetPlatform.rust.isNoStdTarget [
+     "--disable-docs"
+   ] ++ optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+@@ -262,7 +264,7 @@ in stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [ openssl ]
+     ++ optionals stdenv.hostPlatform.isDarwin [ libiconv Security zlib ]
+     ++ optional (!withBundledLLVM) llvmShared.lib
+-    ++ optional (useLLVM && !withBundledLLVM) [
++    ++ optional (useLLVM && !withBundledLLVM && !stdenv.targetPlatform.isWasi) [
+       llvmPackages.libunwind
+       # Hack which is used upstream https://github.com/gentoo/gentoo/blob/master/dev-lang/rust/rust-1.78.0.ebuild#L284
+       (runCommandLocal "libunwind-libgcc" {} ''
+diff --git a/pkgs/development/libraries/wasilibc/default.nix b/pkgs/development/libraries/wasilibc/default.nix
+index c0714a78556a..83d990e5b94a 100644
+--- a/pkgs/development/libraries/wasilibc/default.nix
++++ b/pkgs/development/libraries/wasilibc/default.nix
+@@ -51,6 +51,11 @@ stdenv.mkDerivation {
+ 
+   preFixup = ''
+     ln -s $share/share/undefined-symbols.txt $out/lib/wasi.imports
++    # rustc build expects lib at the path where a make install would put them without the SYSROOT_* overrides
++    TARGET_TRIPLE=wasm32-wasip1
++    ln -s $out/lib/ $out/lib/$TARGET_TRIPLE
++    ln -s $dev/include $dev/include/$TARGET_TRIPLE
++    ln -s $share/share $share/share/$TARGET_TRIPLE
+   '';
+ 
+   passthru.tests = {

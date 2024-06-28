@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpdocumentor: 3.5.0 -> 3.5.2
-Date: Fri, 28 Jun 2024 00:10:11 +0000
-Message-ID: <323047.patch.957a14d0cf86@nixpkgs.nixlore.dev>
-In-Reply-To: <323047@nixpkgs.nixlore.dev>
-References: <323047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.1.4 -> 5.1.6
+Date: Fri, 28 Jun 2024 00:21:27 +0000
+Message-ID: <322996.r2146734464@nixpkgs.nixlore.dev>
+In-Reply-To: <322996@nixpkgs.nixlore.dev>
+References: <322996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323047/commits/957a14d0cf868c449ce1f5476ae93bc1febf48cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322996#pullrequestreview-2146734464
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpdocumentor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
-index 710a0cf4dce3..174b4e853de7 100644
---- a/pkgs/by-name/ph/phpdocumentor/package.nix
-+++ b/pkgs/by-name/ph/phpdocumentor/package.nix
-@@ -6,13 +6,13 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "phpdocumentor";
--  version = "3.5.0";
-+  version = "3.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "phpDocumentor";
-     repo = "phpDocumentor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-//erxY9ryJne/HZLB1l4SwF3EsQ1vmgSe4pZ5xSieIU=";
-+    hash = "sha256-7gW6iqMOcWBaxCFlE5C3K6jjdu5t4lIuL4sXai0Uw9s=";
-   };
- 
-   vendorHash = "sha256-VNlAzWueF7ZXBpr9RrJghMPrAUof7f1DCh1osFIwFfs=";
+Ran on x86_64-linux
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuse-overlayfs: 1.13 -> 1.14
-Date: Fri, 28 Jun 2024 13:35:48 +0000
-Message-ID: <323158.patch.f392ae0689b1@nixpkgs.nixlore.dev>
-In-Reply-To: <323158@nixpkgs.nixlore.dev>
-References: <323158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lunapnr: init at 0.1.6
+Date: Fri, 28 Jun 2024 13:36:49 +0000
+Message-ID: <323156.r2148031338@nixpkgs.nixlore.dev>
+In-Reply-To: <323156@nixpkgs.nixlore.dev>
+References: <323156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323158/commits/f392ae0689b139bac0d55c5a0acbeb1aeca763e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323156#pullrequestreview-2148031338
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/fuse-overlayfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The build for LunaPnR still fails due to a missing `tools/doctool`, which should be available according to [this line](https://github.com/asicsforthemasses/LunaPnR/blob/v0.1.6/tools/CMakeLists.txt#L7); but that's not the case. Tracking this upstream at https://github.com/asicsforthemasses/LunaPnR/issues/7
 
-diff --git a/pkgs/tools/filesystems/fuse-overlayfs/default.nix b/pkgs/tools/filesystems/fuse-overlayfs/default.nix
-index 6afbda9f27cd..def4a7938962 100644
---- a/pkgs/tools/filesystems/fuse-overlayfs/default.nix
-+++ b/pkgs/tools/filesystems/fuse-overlayfs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fuse-overlayfs";
--  version = "1.13";
-+  version = "1.14";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ngpC1KtUsIJOfpJ9dSqZn9XhKkJSpp2/6RBz/RlZ+A0=";
-+    hash = "sha256-A70AxYPKph/5zRNFRDWrwl8Csc8Vf1gmOLJ39ixJgL0=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+OpenSTA builds just fine and the binary works.

@@ -1,15 +1,17 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mqtt-explorer: init at 0.4.0-beta.6
-Date: Fri, 28 Jun 2024 21:55:16 +0000
-Message-ID: <323143.c2197707372@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 21:56:45 +0000
+Message-ID: <323143.r2149048325@nixpkgs.nixlore.dev>
 In-Reply-To: <323143@nixpkgs.nixlore.dev>
 References: <323143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#issuecomment-2197707372
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#pullrequestreview-2149048325
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir Thanks a lot for the check on darwin! I updated the code according to your feedback <3.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

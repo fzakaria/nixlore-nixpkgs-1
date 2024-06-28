@@ -1,55 +1,15 @@
-From: "Jakuzure Nonon" <shin@posteo.jp>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glasskube: 0.2.1 -> 0.11.0
-Date: Fri, 28 Jun 2024 09:00:17 +0000
-Message-ID: <323114.patch.49a45f73f7d7@nixpkgs.nixlore.dev>
-In-Reply-To: <323114@nixpkgs.nixlore.dev>
-References: <323114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] batik: refactor, modernize
+Date: Fri, 28 Jun 2024 09:07:11 +0000
+Message-ID: <323099.c2196463549@nixpkgs.nixlore.dev>
+In-Reply-To: <323099@nixpkgs.nixlore.dev>
+References: <323099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323114/commits/49a45f73f7d7e7d5763a1b9525d577b209c6a407
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323099#issuecomment-2196463549
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glasskube/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glasskube/package.nix b/pkgs/by-name/gl/glasskube/package.nix
-index 029f86e2300c..38fea1d79c1d 100644
---- a/pkgs/by-name/gl/glasskube/package.nix
-+++ b/pkgs/by-name/gl/glasskube/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- let
--  version = "0.2.1";
-+  version = "0.11.0";
-   gitSrc = fetchFromGitHub {
-     owner = "glasskube";
-     repo = "glasskube";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yHktQZ/s3RYcRQd0U+0VTnLOMTyRmlny9RtAdfFT6J8=";
-+    hash = "sha256-onpW7YolM05C1BKb7vgH6Y2XFNbigRTueMqjzuFWERo=";
-   };
-   web-bundle = buildNpmPackage rec {
-     inherit version;
-@@ -20,7 +20,7 @@ let
- 
-     src = gitSrc;
- 
--    npmDepsHash = "sha256-WKwEAVMG6r/ZFmxgLR+zJCW8F2DOHxpWDYqhX/vcdrs=";
-+    npmDepsHash = "sha256-V4lB+lgnurEo4BPVQDIYxdzKczPPDa6QEFaTAm+go88=";
- 
-     dontNpmInstall = true;
- 
-@@ -40,7 +40,7 @@ in buildGoModule rec {
- 
-   src = gitSrc;
- 
--  vendorHash = "sha256-ADa3nQZ/5K9m0aB5NwGQpjqhGwAne5pN2Z5RUb3eEcU=";
-+  vendorHash = "sha256-besBympQMvdsD25nndyRkcA8v3wMQUb52VCwvtopgPc=";
- 
-   CGO_ENABLED = 0;
- 
+My motivation to ask for a squash is to avoid git commit noise as the project has so many commits that reducing these has a certain benefit. That said I can also see the points you bring forward. I'll leave it to you to squash or leave as is.

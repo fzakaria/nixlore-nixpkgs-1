@@ -1,31 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Arcan updates
-Date: Fri, 28 Jun 2024 12:00:33 +0000
-Message-ID: <310831.c2196751155@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 12:09:30 +0000
+Message-ID: <310831.c2196767376@nixpkgs.nixlore.dev>
 In-Reply-To: <310831@nixpkgs.nixlore.dev>
 References: <310831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2196751155
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2196767376
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- arcan-all-wrapped
-- cat9
-- cat9-wrapped
-- durden
-- durden-wrapped
-
-  5 packages built:
-
-- arcan
-- arcan-wrapped
-- pipeworld-wrapped
-- prio-wrapped
-- xarcan
+cat9 and durden: I forgot them!

@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/passthru: improve sanctioned use of installCheckPhase
-Date: Fri, 28 Jun 2024 12:58:27 +0000
-Message-ID: <319087.closed.1719579507@nixpkgs.nixlore.dev>
-In-Reply-To: <319087@nixpkgs.nixlore.dev>
-References: <319087@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pantum-driver
+Date: Fri, 28 Jun 2024 13:44:44 +0000
+Message-ID: <319347.c2196952223@nixpkgs.nixlore.dev>
+In-Reply-To: <319347@nixpkgs.nixlore.dev>
+References: <319347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319087
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319347#issuecomment-2196952223
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Can someone confirm if this URL works for them?
+
+I confirm.

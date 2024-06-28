@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qt6gtk2: 0.2-unstable-2024-05-06 -> 0.2-unstable-2024-06-22
-Date: Fri, 28 Jun 2024 20:35:29 +0000
-Message-ID: <323096.merged.1719606929@nixpkgs.nixlore.dev>
-In-Reply-To: <323096@nixpkgs.nixlore.dev>
-References: <323096@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: package with unfree license - option c does not work
+Date: Fri, 28 Jun 2024 20:42:50 +0000
+Message-ID: <323230.c2197631671@nixpkgs.nixlore.dev>
+In-Reply-To: <323230@nixpkgs.nixlore.dev>
+References: <323230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323096
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323230#issuecomment-2197631671
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01f3c4f341f43723054a60327f29ec97f5163aac.
+Your system configuration has nothing to do with the shell; they are two different instances of nixpkgs. You have to follow the directions in the error correctly, you did option b which doesn't apply here.
+And if you're going to do a manual `import` call, where you specify the config, then you should specify the config correctly there.
+
+Instead of
+```
+import <nixpkgs> { config.android_sdk.accept_license = true; }
+```
+use
+```
+import <nixpkgs> { config = { allowUnfree = true; android_sdk.accept_license = true; }; }
+```

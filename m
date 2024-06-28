@@ -1,37 +1,19 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_betterbird_115.9_=E2=86=92_115.12?=
-Date: Fri, 28 Jun 2024 14:26:59 +0000
-Message-ID: <323169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.211.1 -> 1.212.0
+Date: Fri, 28 Jun 2024 14:31:29 +0000
+Message-ID: <323155.c2197079135@nixpkgs.nixlore.dev>
+In-Reply-To: <323155@nixpkgs.nixlore.dev>
+References: <323155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323169
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323155#issuecomment-2197079135
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: betterbird
-- Latest released version: 115.12
+Result of `nixpkgs-review pr 323155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 115.9
-- Current version on the stable/release channel: 115.9
+  1 package built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@SuperSandro2000
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323169
+- wasm-tools

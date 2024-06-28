@@ -1,49 +1,171 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sanjuuni: 0.4 -> 0.5, modernize
-Date: Fri, 28 Jun 2024 22:15:47 +0000
-Message-ID: <323251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sanjuuni: move to pkgs/by-name
+Date: Fri, 28 Jun 2024 22:15:48 +0000
+Message-ID: <323251.patch.ed8078b92dce@nixpkgs.nixlore.dev>
+In-Reply-To: <323251@nixpkgs.nixlore.dev>
+References: <323251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323251/commits/ed8078b92dcefa7b8e499b877546ab21adddf9fa
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/MCJack123/sanjuuni/releases/tag/0.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/sanjuuni/package.nix     | 62 ++++++++++++++++++++++++
+ pkgs/tools/graphics/sanjuuni/default.nix | 62 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 62 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/sa/sanjuuni/package.nix
+ delete mode 100644 pkgs/tools/graphics/sanjuuni/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323251
-base-commit: 19581e2ce8bc43f898ef724f8072ebf62bebb325
+diff --git a/pkgs/by-name/sa/sanjuuni/package.nix b/pkgs/by-name/sa/sanjuuni/package.nix
+new file mode 100644
+index 000000000000..023492cbf1cd
+--- /dev/null
++++ b/pkgs/by-name/sa/sanjuuni/package.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, pkg-config
++, autoreconfHook
++, ffmpeg
++, poco
++, ocl-icd
++, opencl-clhpp
++}:
++
++stdenv.mkDerivation rec {
++  pname = "sanjuuni";
++  version = "0.4";
++
++  src = fetchFromGitHub {
++    owner = "MCJack123";
++    repo = "sanjuuni";
++    rev = version;
++    sha256 = "sha256-wgtyrik4Z5AXd8MHkiMuxMpGh/xcEtNqivyhvL68aac=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "build-with-cxx17.patch";
++      url = "https://github.com/MCJack123/sanjuuni/commit/f2164bc18935bcf63ee5b0a82087bc91f7fd258d.patch";
++      hash = "sha256-MjDeAiB3WkemCRYzgOHzHlbPUoI4DHEYe28xIIC+c7I=";
++      excludes = [ "configure" ]; # conflicts with release tarball; we manually regenerate this
++    })
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    ffmpeg
++    poco
++    ocl-icd
++    opencl-clhpp
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 sanjuuni $out/bin/sanjuuni
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/MCJack123/sanjuuni";
++    description = "Command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
++    changelog = "https://github.com/MCJack123/sanjuuni/releases/tag/${version}";
++    maintainers = [ maintainers.tomodachi94 ];
++    license = licenses.gpl2Plus;
++    broken = stdenv.isDarwin;
++    mainProgram = "sanjuuni";
++  };
++}
+diff --git a/pkgs/tools/graphics/sanjuuni/default.nix b/pkgs/tools/graphics/sanjuuni/default.nix
+deleted file mode 100644
+index 023492cbf1cd..000000000000
+--- a/pkgs/tools/graphics/sanjuuni/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, pkg-config
+-, autoreconfHook
+-, ffmpeg
+-, poco
+-, ocl-icd
+-, opencl-clhpp
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "sanjuuni";
+-  version = "0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "MCJack123";
+-    repo = "sanjuuni";
+-    rev = version;
+-    sha256 = "sha256-wgtyrik4Z5AXd8MHkiMuxMpGh/xcEtNqivyhvL68aac=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "build-with-cxx17.patch";
+-      url = "https://github.com/MCJack123/sanjuuni/commit/f2164bc18935bcf63ee5b0a82087bc91f7fd258d.patch";
+-      hash = "sha256-MjDeAiB3WkemCRYzgOHzHlbPUoI4DHEYe28xIIC+c7I=";
+-      excludes = [ "configure" ]; # conflicts with release tarball; we manually regenerate this
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoreconfHook
+-  ];
+-
+-  buildInputs = [
+-    ffmpeg
+-    poco
+-    ocl-icd
+-    opencl-clhpp
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 sanjuuni $out/bin/sanjuuni
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/MCJack123/sanjuuni";
+-    description = "Command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
+-    changelog = "https://github.com/MCJack123/sanjuuni/releases/tag/${version}";
+-    maintainers = [ maintainers.tomodachi94 ];
+-    license = licenses.gpl2Plus;
+-    broken = stdenv.isDarwin;
+-    mainProgram = "sanjuuni";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4227b56896a1..cfefbf58b46c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12615,8 +12615,6 @@ with pkgs;
+ 
+   sanctity = callPackage ../tools/misc/sanctity { };
+ 
+-  sanjuuni = callPackage ../tools/graphics/sanjuuni { };
+-
+   sasquatch = callPackage ../tools/filesystems/sasquatch { };
+ 
+   sasview = libsForQt5.callPackage ../applications/science/misc/sasview { };

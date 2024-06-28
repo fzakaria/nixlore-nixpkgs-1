@@ -1,19 +1,19 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.21-15 -> 1.21-37
-Date: Fri, 28 Jun 2024 06:15:30 +0000
-Message-ID: <322811.r2147141282@nixpkgs.nixlore.dev>
-In-Reply-To: <322811@nixpkgs.nixlore.dev>
-References: <322811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-mono: 0.055 -> 0.056
+Date: Fri, 28 Jun 2024 06:18:41 +0000
+Message-ID: <323038.r2147147607@nixpkgs.nixlore.dev>
+In-Reply-To: <323038@nixpkgs.nixlore.dev>
+References: <323038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322811#pullrequestreview-2147141282
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323038#pullrequestreview-2147147607
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works fine with game client on `x86_64-linux`.
+Looks fine to me. The main issue has been fixed.
 
-Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

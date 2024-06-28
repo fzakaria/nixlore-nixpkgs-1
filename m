@@ -1,68 +1,123 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cudaPackages: make getOutput work again (again)
-Date: Fri, 28 Jun 2024 01:06:59 +0000
-Message-ID: <323056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cudaPackages: make getOutput work again
+Date: Fri, 28 Jun 2024 01:07:00 +0000
+Message-ID: <323056.patch.f1ddae47e384@nixpkgs.nixlore.dev>
+In-Reply-To: <323056@nixpkgs.nixlore.dev>
+References: <323056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323056/commits/f1ddae47e3841560f97a1c3e17f1f42b54ec2d07
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit a2954dea377e749d9cff5f71f3815330a5907ee9)
-
-## Description of changes
-
-PROS: Recovers the correct behaviour of `getOutput`, empties the fat symlink farm `$out` output, hopefully reduces the size of saxpy's closure enough for `.#apptainer.gpuChecks.saxpy` to work again, hopefully fixes the issue where packages accidentally use `${cuda_cudart.stubs}/lib/libcuda.so` instead of `addDriverRunpath.driverLink`;
-
-CONS: In the current form, there's no `cuda_nvcc.dev` anymore, so one can't substitute `cuda_nvcc`'s headers without also deploying gcc.
-
-## Build status
-
-- [x] `magma`
-- [x] `ucx`, openmpi`
-- [x] `torch`
-- [x] `blender`
-- [x] `opencv`
-- [x] `tensorflow`
-- [x] `jax`
-- [x] `ollama`
-- [x] `llama-cpp`
-- [x] `python3Packages.faster-whisper`
-- [x] `python3Packages.opensfm`
-- [x] `faiss`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cuda-modules/cuda/overrides.nix           | 19 +++++----
+ .../generic-builders/manifest.nix             | 41 +++++--------------
+ 2 files changed, 21 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323056
-base-commit: c57e7bfc167bdc4571a432a7292a0eff5a4d7c30
+diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+index 5d23d8f7f2a1..22fea42febdc 100644
+--- a/pkgs/development/cuda-modules/cuda/overrides.nix
++++ b/pkgs/development/cuda-modules/cuda/overrides.nix
+@@ -166,13 +166,17 @@ filterAndCreateOverrides {
+     };
+ 
+   cuda_nvcc =
+-    {
+-      backendStdenv,
+-      cuda_cudart,
+-      lib,
+-      setupCudaHook,
+-    }:
++    { backendStdenv, setupCudaHook }:
+     prevAttrs: {
++      # Merge "bin" and "dev" into "out" to avoid circular references
++      outputs = builtins.filter (
++        x:
++        !(builtins.elem x [
++          "dev"
++          "bin"
++        ])
++      ) prevAttrs.outputs;
++
+       # Patch the nvcc.profile.
+       # Syntax:
+       # - `=` for assignment,
+@@ -230,8 +234,7 @@ filterAndCreateOverrides {
+       };
+     };
+ 
+-  cuda_nvprof =
+-    { cuda_cupti }: prevAttrs: { buildInputs = prevAttrs.buildInputs ++ [ cuda_cupti.lib ]; };
++  cuda_nvprof = { cuda_cupti }: prevAttrs: { buildInputs = prevAttrs.buildInputs ++ [ cuda_cupti ]; };
+ 
+   cuda_demo_suite =
+     {
+diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+index 006abb456cdc..ccf1bb980ca3 100644
+--- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
++++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+@@ -290,41 +290,23 @@ backendStdenv.mkDerivation (finalAttrs: {
+     "libcuda.so.*"
+   ];
+ 
+-  # The out output leverages the same functionality which backs the `symlinkJoin` function in
+-  # Nixpkgs:
+-  # https://github.com/NixOS/nixpkgs/blob/d8b2a92df48f9b08d68b0132ce7adfbdbc1fbfac/pkgs/build-support/trivial-builders/default.nix#L510
+-  #
+-  # That should allow us to emulate "fat" default outputs without having to actually create them.
+-  #
+-  # It is important that this run after the autoPatchelfHook, otherwise the symlinks in out will reference libraries in lib, creating a circular dependency.
+-  postPhases = [ "postPatchelf" ];
++  # _multioutPropagateDev() currently expects a space-separated string rather than an array
++  preFixup = ''
++    export propagatedBuildOutputs="''${propagatedBuildOutputs[@]}"
++  '';
++
++  # Propagate all outputs, including `static`
++  propagatedBuildOutputs = builtins.filter (x: x != "dev") finalAttrs.outputs;
+ 
+-  # For each output, create a symlink to it in the out output.
+-  # NOTE: We must recreate the out output here, because the setup hook will have deleted it if it was empty.
++  # Kept in case overrides assume postPhases have already been defined
++  postPhases = [ "postPatchelf" ];
+   postPatchelf = ''
+-    mkdir -p "$out"
+-    for output in $(getAllOutputNames); do
+-      if [[ "$output" != "out" ]]; then
+-        ${meta.getExe lndir} "''${!output}" "$out"
+-      fi
+-    done
++    true
+   '';
+ 
+   # Make the CUDA-patched stdenv available
+   passthru.stdenv = backendStdenv;
+ 
+-  # Setting propagatedBuildInputs to false will prevent outputs known to the multiple-outputs
+-  # from depending on `out` by default.
+-  # https://github.com/NixOS/nixpkgs/blob/2920b6fc16a9ed5d51429e94238b28306ceda79e/pkgs/build-support/setup-hooks/multiple-outputs.sh#L196
+-  # Indeed, we want to do the opposite -- fat "out" outputs that contain all the other outputs.
+-  propagatedBuildOutputs = false;
+-
+-  # By default, if the dev output exists it just uses that.
+-  # However, because we disabled propagatedBuildOutputs, dev doesn't contain libraries or
+-  # anything of the sort. To remedy this, we set outputSpecified to true, and use
+-  # outputsToInstall, which tells Nix which outputs to use when the package name is used
+-  # unqualified (that is, without an explicit output).
+-  outputSpecified = true;
+ 
+   meta = {
+     description = "${redistribRelease.name}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
+@@ -343,8 +325,5 @@ backendStdenv.mkDerivation (finalAttrs: {
+       lists.optionals isBadPlatform finalAttrs.meta.platforms;
+     license = licenses.unfree;
+     maintainers = teams.cuda.members;
+-    # Force the use of the default, fat output by default (even though `dev` exists, which
+-    # causes Nix to prefer that output over the others if outputSpecified isn't set).
+-    outputsToInstall = [ "out" ];
+   };
+ })

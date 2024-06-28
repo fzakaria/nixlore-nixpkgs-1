@@ -1,15 +1,31 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing completion for crane package
-Date: Thu, 27 Jun 2024 19:47:12 +0000
-Message-ID: <310606.c2195555010@nixpkgs.nixlore.dev>
-In-Reply-To: <310606@nixpkgs.nixlore.dev>
-References: <310606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Arcan updates
+Date: Fri, 28 Jun 2024 12:00:33 +0000
+Message-ID: <310831.c2196751155@nixpkgs.nixlore.dev>
+In-Reply-To: <310831@nixpkgs.nixlore.dev>
+References: <310831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310606#issuecomment-2195555010
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2196751155
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to verify it and I'm quite confident it'll work for other systems and shells.
+Result of `nixpkgs-review pr 310831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- arcan-all-wrapped
+- cat9
+- cat9-wrapped
+- durden
+- durden-wrapped
+
+  5 packages built:
+
+- arcan
+- arcan-wrapped
+- pipeworld-wrapped
+- prio-wrapped
+- xarcan

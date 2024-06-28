@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "trivial: make pkgs.writeText always fixed output"
-Date: Fri, 28 Jun 2024 07:16:20 +0000
-Message-ID: <323094.c2196292491@nixpkgs.nixlore.dev>
-In-Reply-To: <323094@nixpkgs.nixlore.dev>
-References: <323094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-dash: 4.2.0 -> 4.3.0
+Date: Fri, 28 Jun 2024 07:17:32 +0000
+Message-ID: <323057.r2147239751@nixpkgs.nixlore.dev>
+In-Reply-To: <323057@nixpkgs.nixlore.dev>
+References: <323057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323094#issuecomment-2196292491
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323057#pullrequestreview-2147239751
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point, done :)
+Approved.
+
+Works fine on `x86_64-linux`
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

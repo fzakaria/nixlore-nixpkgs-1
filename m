@@ -1,29 +1,33 @@
 From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] stevenblack-blocklist: rev bump and improvements of module + package
-Date: Fri, 28 Jun 2024 00:56:29 +0000
-Message-ID: <321649.rc1657971859@nixpkgs.nixlore.dev>
-In-Reply-To: <321649.patch.24e4ca086430@nixpkgs.nixlore.dev>
-References: <321649@nixpkgs.nixlore.dev> <321649.patch.24e4ca086430@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 01:06:17 +0000
+Message-ID: <321649.rc1657976747@nixpkgs.nixlore.dev>
+In-Reply-To: <321649.patch.ab98e84e0dee@nixpkgs.nixlore.dev>
+References: <321649@nixpkgs.nixlore.dev> <321649.patch.ab98e84e0dee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#discussion_r1657971859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#discussion_r1657976747
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/nixos/modules/config/stevenblack.nix b/nixos/modules/config/stevenblack.nix
+> @@ -1,17 +1,17 @@
 > [...]
-> +  pname = "stevenblack-blocklist";
-> +  version = "3.14.82";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "StevenBlack";
-> +    repo = "hosts";
-> +    rev = finalAttrs.version;
-> +    hash ="sha256-FS9+w+9QPBd6hCtX7C5x/xm4nGCA0lOtYgjefkQNbbg=";
+>  
+> -  hostsPath = "${pkgs.stevenblack-blocklist}/alternates/" + concatStringsSep "-" activatedHosts + "/hosts";
+> +  # needs to be in a specific order
+> +  activatedHosts = with cfg; [ pkg.ads ]
+> +    ++ optionals (elem "fakenews" block) [ pkg.fakenews ]
+> +    ++ optionals (elem "gambling" block) [ pkg.gambling ]
+> +    ++ optionals (elem "porn" block) [ pkg.porn ]
+> +    ++ optionals (elem "social" block) [ pkg.social ];
 
 ```suggestion
-    hash = "sha256-FS9+w+9QPBd6hCtX7C5x/xm4nGCA0lOtYgjefkQNbbg=";
+  activatedHosts = [ pkg.ads ]
+    ++ optional (elem "fakenews" cfg.block) pkg.fakenews
+    ++ optional (elem "gambling" cfg.block) pkg.gambling
+    ++ optional (elem "porn" cfg.block) pkg.porn
+    ++ optional (elem "social" cfg.block) pkg.social;
 ```

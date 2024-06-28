@@ -1,17 +1,26 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pantum-driver
-Date: Fri, 28 Jun 2024 13:44:44 +0000
-Message-ID: <319347.c2196952223@nixpkgs.nixlore.dev>
-In-Reply-To: <319347@nixpkgs.nixlore.dev>
-References: <319347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygame-ce: 2.4.1 -> 2.5.0
+Date: Fri, 28 Jun 2024 13:59:45 +0000
+Message-ID: <319322.c2196995960@nixpkgs.nixlore.dev>
+In-Reply-To: <319322@nixpkgs.nixlore.dev>
+References: <319322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319347#issuecomment-2196952223
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319322#issuecomment-2196995960
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can someone confirm if this URL works for them?
+Result of `nixpkgs-review pr 319322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I confirm.
+  8 packages built:
+
+- python311Packages.pygame-ce
+- python311Packages.pygame-ce.dist
+- python311Packages.pygame-gui
+- python311Packages.pygame-gui.dist
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist

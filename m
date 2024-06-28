@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sops: 3.8.1 -> 3.9.0
-Date: Fri, 28 Jun 2024 15:14:23 +0000
-Message-ID: <323177.patch.e62e945e1a79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sops: update homepage
+Date: Fri, 28 Jun 2024 15:14:24 +0000
+Message-ID: <323177.patch.db1d3a8f2281@nixpkgs.nixlore.dev>
 In-Reply-To: <323177@nixpkgs.nixlore.dev>
 References: <323177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323177/commits/e62e945e1a799bf3dad4da42d16026a272de231a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323177/commits/db1d3a8f22817d9c41ea55c3ecdbbef6bace9fe2
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/tools/security/sops/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/sops/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-index dbf38e0468e5..85830357e5b0 100644
+index 85830357e5b0..3ca39e21c2bc 100644
 --- a/pkgs/tools/security/sops/default.nix
 +++ b/pkgs/tools/security/sops/default.nix
-@@ -2,16 +2,16 @@
+@@ -20,7 +20,7 @@ buildGoModule rec {
+   passthru.updateScript = nix-update-script { };
  
- buildGoModule rec {
-   pname = "sops";
--  version = "3.8.1";
-+  version = "3.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "getsops";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-4K09wLV1+TvYTtvha6YyGhjlhEldWL1eVazNwcEhi3Q=";
-+    hash = "sha256-Q1e3iRIne9/bCLxKdhzP3vt3oxuHJAuG273HdeHZ3so=";
-   };
- 
--  vendorHash = "sha256-iRgLspYhwSVuL0yarPdjXCKfjK7TGDZeQCOcIYtNvzA=";
-+  vendorHash = "sha256-3vzKQZTg38/UGVJ/M1jLALCgor7wztsLKVuMqY3adtI=";
- 
-   subPackages = [ "cmd/sops" ];
- 
+   meta = with lib; {
+-    homepage = "https://github.com/getsops/sops";
++    homepage = "https://getsops.io/";
+     description = "Simple and flexible tool for managing secrets";
+     changelog = "https://github.com/getsops/sops/blob/v${version}/CHANGELOG.rst";
+     mainProgram = "sops";

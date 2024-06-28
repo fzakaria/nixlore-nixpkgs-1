@@ -1,29 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] artalk: add completion scripts
-Date: Fri, 28 Jun 2024 06:40:52 +0000
-Message-ID: <315892.rc1658232362@nixpkgs.nixlore.dev>
-In-Reply-To: <315892.rc1658227970@nixpkgs.nixlore.dev>
-References: <315892@nixpkgs.nixlore.dev> <315892.rc1658227970@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 06:44:50 +0000
+Message-ID: <315892.r2147185952@nixpkgs.nixlore.dev>
+In-Reply-To: <315892@nixpkgs.nixlore.dev>
+References: <315892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315892#discussion_r1658232362
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315892#pullrequestreview-2147185952
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/artalk/package.nix b/pkgs/by-name/ar/artalk/package.nix
-> @@ -31,20 +33,35 @@ buildGoModule rec {
-> [...]
->    preBuild = ''
->      tar -xzf ${web}
->      cp -r ./artalk_ui/* ./public
->    '';
->  
-> +  postInstall =
-> +    ''
-> +      ln -s $out/bin/Artalk $out/bin/artalk
+Changes requested.
 
-yeah...`mv` may be more suitable in this case
-https://github.com/NixOS/nixpkgs/pull/315892#discussion_r1636075104
-I accepted the suggestion before because of the combability
+Please fix the last commit message `artalk: refactor` and give a more meaningful message. Otherwise, LGTM.

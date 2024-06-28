@@ -1,17 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage0-posix: move to top-level
-Date: Fri, 28 Jun 2024 06:14:29 +0000
-Message-ID: <322422.c2196215548@nixpkgs.nixlore.dev>
-In-Reply-To: <322422@nixpkgs.nixlore.dev>
-References: <322422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_bluez:_5.75_=E2=86=92_5.76?=
+Date: Fri, 28 Jun 2024 06:33:57 +0000
+Message-ID: <322127.c2196237990@nixpkgs.nixlore.dev>
+In-Reply-To: <322127@nixpkgs.nixlore.dev>
+References: <322127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322422#issuecomment-2196215548
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322127#issuecomment-2196237990
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The versions of these packages inside minimal-bootstrap are not designed to the standards of a regular nixpkgs package. Once such issue for example - is that binaries are unable to be placed in `$out/bin` as expected. The derivations for these tools are not considered discrete and independent packages themselves, and only work within the context minimal-bootstrap. In addition minimal-bootstrap is intended to provide no API surface or stability guarantees beyond a final "tarball" of tools. This hard separation is intended to allow minimal-bootstrap to evolve freely and independently.
-
-End users who wish to play around with stage0 or mes may be better served with a dedicated package built on top of the regular stdenv that can enable more features, better platform support, and timely updates.
+We probably want to pick https://github.com/bluez/bluez/commit/5ebaeab4164f80539904b9a520d9b7a8307e06e2 as otherwise most HID devices break in funny ways.

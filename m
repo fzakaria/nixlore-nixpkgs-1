@@ -1,77 +1,102 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libisocodes: init at 1.2.5
-Date: Fri, 28 Jun 2024 06:05:45 +0000
-Message-ID: <323098.patch.f3f59e59ba9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] web-archives: init at 0.5.0
+Date: Fri, 28 Jun 2024 06:05:46 +0000
+Message-ID: <323098.patch.eb37b98b26e4@nixpkgs.nixlore.dev>
 In-Reply-To: <323098@nixpkgs.nixlore.dev>
 References: <323098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323098/commits/f3f59e59ba9f5a727f42bf22d3d8591bc2dabbf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323098/commits/eb37b98b26e47ba4b398ab931a0c32d15e35bc08
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libisocodes/package.nix | 53 +++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/li/libisocodes/package.nix
+ pkgs/by-name/we/web-archives/package.nix | 78 ++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/we/web-archives/package.nix
 
-diff --git a/pkgs/by-name/li/libisocodes/package.nix b/pkgs/by-name/li/libisocodes/package.nix
+diff --git a/pkgs/by-name/we/web-archives/package.nix b/pkgs/by-name/we/web-archives/package.nix
 new file mode 100644
-index 000000000000..4b4d4003d833
+index 000000000000..2c052474489b
 --- /dev/null
-+++ b/pkgs/by-name/li/libisocodes/package.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/we/web-archives/package.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  fetchurl,
++  meson,
++  ninja,
 +  vala,
 +  pkg-config,
-+  gobject-introspection,
++  wrapGAppsHook3,
++  libzim-glib,
++  sqlite,
++  webkitgtk_4_1,
++  tracker,
 +  libxml2,
-+  libgee,
++  libisocodes,
++  libhandy,
++  glib-networking,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libisocodes";
-+  version = "1.2.5";
++  pname = "web-archives";
++  version = "0.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "toddy15";
-+    repo = "libisocodes";
++    owner = "birros";
++    repo = "web-archives";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-a2gVqiZXDiH1byEw/s3MqDQBBZ/bmnw8OyllGYfYykQ=";
++    hash = "sha256-EYHChI+4tpjRp4KveHTB+5BSLtw0YLp5z2JJmA0xTlM=";
 +  };
 +
++  web-archive-darkreader = fetchurl {
++    # This is the same with build-aux/darkreader/Makefile
++    url = "https://github.com/birros/web-archives-darkreader/releases/download/v0.0.1/web-archives-darkreader_v0.0.1.js";
++    hash = "sha256-juhAqs2eCYZKerLnX3NvaW3NS0uOhqB7pyf/PRDvMqE=";
++  };
++
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail \
++        "'make', '-C', 'build-aux/darkreader'" \
++        "'cp', '${finalAttrs.web-archive-darkreader}', 'build-aux/darkreader/web-archives-darkreader.js'"
++  '';
++
 +  nativeBuildInputs = [
++    meson
++    ninja
 +    vala
 +    pkg-config
-+    gobject-introspection
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
++    libzim-glib
++    sqlite
++    webkitgtk_4_1
++    tracker
 +    libxml2
-+    libgee
++    libisocodes
++    libhandy
++    glib-networking
 +  ];
 +
-+  meta = {
-+    description = "Easily access XML data of the iso-codes package";
-+    longDescription = ''
-+      This library can be used to easily access XML data of
-+      the iso-codes package. It will provide an abstraction
-+      layer to handle both the version 3 and the upcoming
-+      version 4 of iso-codes. Moreover, all available
-+      translations can be used as well.
++  strictDeps = true;
 +
-+      This library makes use of the GObject introspection
-+      features, so that it is accessible from a variety of
-+      programming languages, for example C, Vala, Ruby,
-+      Python, Perl, Lua, JavaScript, PHP and many more.
-+    '';
-+    homepage = "https://github.com/toddy15/libisocodes";
++  passthru = {
++    inherit (finalAttrs) web-archive-darkreader;
++  };
++
++  meta = {
++    description = "Web archives reader offering the ability to browse offline millions of articles";
++    homepage = "https://github.com/birros/web-archives";
 +    license = lib.licenses.gpl3Plus;
++    mainProgram = "web-archives";
 +    maintainers = with lib.maintainers; [ aleksana ];
 +    platforms = lib.platforms.unix;
 +  };

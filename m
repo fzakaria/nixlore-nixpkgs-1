@@ -1,34 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/suricata: init module
-Date: Fri, 28 Jun 2024 19:35:22 +0000
-Message-ID: <313671.rc1659235712@nixpkgs.nixlore.dev>
-In-Reply-To: <313671.patch.c3a7e7be4170@nixpkgs.nixlore.dev>
-References: <313671@nixpkgs.nixlore.dev> <313671.patch.c3a7e7be4170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podman: drop slirp4netns which has been replaced by passt
+Date: Fri, 28 Jun 2024 23:27:37 +0000
+Message-ID: <313670.rc1659404369@nixpkgs.nixlore.dev>
+In-Reply-To: <313670.rc1649202324@nixpkgs.nixlore.dev>
+References: <313670@nixpkgs.nixlore.dev> <313670.rc1649202324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#discussion_r1659235712
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313670#discussion_r1659404369
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
-> @@ -0,0 +1,222 @@
+> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+> @@ -5,12 +5,15 @@ let
 > [...]
-> +          ---
-> +          ${builtins.readFile (yaml.generate "suricata-settings-raw.yaml" (lib.filterAttrsRecursive (name: value: value != null) cfg.settings))}
-> +        '';
-> +      };
-> +      description = ''
-> +        The suricata configuration file, usually you don't want to override the default value
-> +        and just use the settings options. If you want to include extra configuration to the file
-> +        use the include option.
+> +  podmanPackage = pkgs.podman.override {
+>      extraPackages = cfg.extraPackages
+>        # setuid shadow
+>        ++ [ "/run/wrappers" ]
+>        ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
+> -  });
+> +    extraRuntimes = lib.optionals (config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or "" == "slirp4netns") (with pkgs; [
+> +      slirp4netns
 
-```suggestion
-        Configuration file for suricata.
-        
-        It is not usual to override the default values; it is recommended to use `settings`. 
-        If you want to include extra configuration to the file, use the `includes`.
-```
+I wouldn't expect it to as runc is:
+`runc is a CLI tool for spawning and running containers on Linux according to the OCI specification.`
 
-Unfortunately I do not remember the rules for formatting and link referencing inside NixOS modules.
+and slirp4netns/passt different user-mode networking for unprivileged network namespaces. I don't see a direct connection between this change and `runc` but maybe I'm misunderstanding something?

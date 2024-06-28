@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.9.0 -> 1.9.3
-Date: Fri, 28 Jun 2024 21:54:46 +0000
-Message-ID: <323239.r2149046819@nixpkgs.nixlore.dev>
-In-Reply-To: <323239@nixpkgs.nixlore.dev>
-References: <323239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mqtt-explorer: init at 0.4.0-beta.6
+Date: Fri, 28 Jun 2024 21:55:16 +0000
+Message-ID: <323143.c2197707372@nixpkgs.nixlore.dev>
+In-Reply-To: <323143@nixpkgs.nixlore.dev>
+References: <323143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323239#pullrequestreview-2149046819
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#issuecomment-2197707372
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+@sikmir Thanks a lot for the check on darwin! I updated the code according to your feedback <3.

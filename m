@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda-client: 24.1.8 -> 24.1.9
-Date: Fri, 28 Jun 2024 00:53:45 +0000
-Message-ID: <323046.merged.1719536025@nixpkgs.nixlore.dev>
-In-Reply-To: <323046@nixpkgs.nixlore.dev>
-References: <323046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ray: 2.30.0 -> 2.31.0
+Date: Fri, 28 Jun 2024 00:54:02 +0000
+Message-ID: <322821.r2146764025@nixpkgs.nixlore.dev>
+In-Reply-To: <322821@nixpkgs.nixlore.dev>
+References: <322821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323046
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322821#pullrequestreview-2146764025
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae5eceaee0460fc8c24cb9350f42dfb1fc65ae8f.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

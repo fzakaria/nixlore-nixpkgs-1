@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treefmt 2.0
-Date: Fri, 28 Jun 2024 15:30:10 +0000
-Message-ID: <323172.merged.1719588610@nixpkgs.nixlore.dev>
-In-Reply-To: <323172@nixpkgs.nixlore.dev>
-References: <323172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.141.2 -> 0.141.3
+Date: Fri, 28 Jun 2024 15:30:37 +0000
+Message-ID: <323174.r2148322452@nixpkgs.nixlore.dev>
+In-Reply-To: <323174@nixpkgs.nixlore.dev>
+References: <323174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323172
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323174#pullrequestreview-2148322452
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccda0049f21ebc94f8819f0c187a4b738d232ab0.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

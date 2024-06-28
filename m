@@ -1,19 +1,30 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Fri, 28 Jun 2024 16:34:09 +0000
-Message-ID: <299309.c2197282225@nixpkgs.nixlore.dev>
-In-Reply-To: <299309@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 16:49:59 +0000
+Message-ID: <299309.rc1659022308@nixpkgs.nixlore.dev>
+In-Reply-To: <299309.patch.4f81a570b282@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev> <299309.patch.4f81a570b282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2197282225
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1659022308
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas I removed the assertion because as you said, we won't validate all the options.
+> diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
+> @@ -156,18 +155,12 @@ let
+> [...]
+>              server = {
+> -              host = mkOption {
+> +              address = mkOption {
+>                  type = types.str;
+> -                default = "localhost";
+> -                example = "0.0.0.0";
+> +                default = "tcp://:9091/";
+> +                example = "unix:///var/run/authelia.sock";
 
-Another thing that I thought is about the default value of the `server.address` setting:
-- Defining a default value in the module will break the config of those that are defining `host`, `port` or `path`
-- But most NixOS modules define a default value for the host+port/address ; and when the deprecated settings will be outright removed, the config will stop to work in any case
+```suggestion
+                example = "unix:///var/run/authelia.sock?path=authelia&umask=0117";
+```
+this is how I'm running it. I think that's useful as an example, because it shows how to do socket permissions, and in particular, how to translate the `path` setting.

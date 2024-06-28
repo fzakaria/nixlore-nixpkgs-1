@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20240510 -> 20240523
-Date: Fri, 28 Jun 2024 13:35:49 +0000
-Message-ID: <320004.c2196925401@nixpkgs.nixlore.dev>
-In-Reply-To: <320004@nixpkgs.nixlore.dev>
-References: <320004@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hedgedoc (when patched in patchPhase)
+Date: Fri, 28 Jun 2024 16:17:55 +0000
+Message-ID: <319853.c2197258675@nixpkgs.nixlore.dev>
+In-Reply-To: <319853@nixpkgs.nixlore.dev>
+References: <319853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320004#issuecomment-2196925401
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319853#issuecomment-2197258675
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should backport this and https://gitlab.com/libosinfo/osinfo-db/-/commit/0ce5c2a7604f00e7d38574caa7f6f5eb81009a9b to 24.05 so that GNOME Boxes can find NixOS ISOs (once https://github.com/NixOS/nixpkgs/pull/323148 is ready).
+Surely this must be impossible. Here's the output of `nix-info -m`:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.0, NixOS, 24.11 (Vicuña), 24.11.20240609.72277f3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/run/current-system/nixpkgs`
+
+Is this a bug in Nix, or something stale in my /nix/store? Cleaning that now. I also tried to remote-build this derivation, and it seems to error out too. Maybe the problem is in the evaluation? Maybe I hit a bug in Nix itself?

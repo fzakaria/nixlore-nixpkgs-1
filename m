@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord updates
-Date: Fri, 28 Jun 2024 13:03:46 +0000
-Message-ID: <322978.c2196858429@nixpkgs.nixlore.dev>
-In-Reply-To: <322978@nixpkgs.nixlore.dev>
-References: <322978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedifetcher: 7.0.5 -> 7.1.1
+Date: Fri, 28 Jun 2024 13:03:55 +0000
+Message-ID: <322764.merged.1719579835@nixpkgs.nixlore.dev>
+In-Reply-To: <322764@nixpkgs.nixlore.dev>
+References: <322764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322978#issuecomment-2196858429
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322764
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-322978-to-release-24.05 origin/release-24.05
-cd .worktree/backport-322978-to-release-24.05
-git switch --create backport-322978-to-release-24.05
-git cherry-pick -x 76551701c130bd08fb6722cdd9b95d75bd021634
-```
+Merged into master as 64cb5c38e09970558d632081a5cdda4a88eddff1.

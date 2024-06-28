@@ -1,17 +1,15 @@
-From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
+From: "CaitlinDavitt" <CaitlinDavitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
-Date: Fri, 28 Jun 2024 17:11:43 +0000
-Message-ID: <322970.c2197347998@nixpkgs.nixlore.dev>
-In-Reply-To: <322970@nixpkgs.nixlore.dev>
-References: <322970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-notification: 0.9.0 -> 0.9.1
+Date: Fri, 28 Jun 2024 17:18:34 +0000
+Message-ID: <322882.c2197357499@nixpkgs.nixlore.dev>
+In-Reply-To: <322882@nixpkgs.nixlore.dev>
+References: <322882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2197347998
-X-GitHub-Login: bashfulrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322882#issuecomment-2197357499
+X-GitHub-Login: CaitlinDavitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, well, what I mean by "broken" is that "there is not full functionality with this package" (through no fault of the packagers or the packaging). I fully understand there is nothing to be done other than (if the packagers decide it is a good idea) to indicate limited functionality. 
-
-Simply visibility, as others may come here looking for a solution.
+LGTM

@@ -1,27 +1,15 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] stevenblack-blocklist: rev bump and improvements of module + package
-Date: Fri, 28 Jun 2024 03:44:46 +0000
-Message-ID: <321649.rc1658099603@nixpkgs.nixlore.dev>
-In-Reply-To: <321649.rc1657976747@nixpkgs.nixlore.dev>
-References: <321649@nixpkgs.nixlore.dev> <321649.rc1657976747@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 04:01:25 +0000
+Message-ID: <321649.c2196091760@nixpkgs.nixlore.dev>
+In-Reply-To: <321649@nixpkgs.nixlore.dev>
+References: <321649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#discussion_r1658099603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321649#issuecomment-2196091760
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/stevenblack.nix b/nixos/modules/config/stevenblack.nix
-> @@ -1,17 +1,17 @@
-> [...]
->  
-> -  hostsPath = "${pkgs.stevenblack-blocklist}/alternates/" + concatStringsSep "-" activatedHosts + "/hosts";
-> +  # needs to be in a specific order
-> +  activatedHosts = with cfg; [ pkg.ads ]
-> +    ++ optionals (elem "fakenews" block) [ pkg.fakenews ]
-> +    ++ optionals (elem "gambling" block) [ pkg.gambling ]
-> +    ++ optionals (elem "porn" block) [ pkg.porn ]
-> +    ++ optionals (elem "social" block) [ pkg.social ];
-
-Resolved in latest push
+Done some testing, things all look a lot better overall, so I will go ahead and un-draft this

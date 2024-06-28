@@ -1,19 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.141.2 -> 0.141.3
-Date: Fri, 28 Jun 2024 17:12:33 +0000
-Message-ID: <323174.r2148564730@nixpkgs.nixlore.dev>
-In-Reply-To: <323174@nixpkgs.nixlore.dev>
-References: <323174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240625 -> 20240627
+Date: Fri, 28 Jun 2024 17:13:00 +0000
+Message-ID: <323072.c2197350143@nixpkgs.nixlore.dev>
+In-Reply-To: <323072@nixpkgs.nixlore.dev>
+References: <323072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323174#pullrequestreview-2148564730
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323072#issuecomment-2197350143
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 323072` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and runs fine, thanks!
+  1 package built:
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+- signalbackup-tools

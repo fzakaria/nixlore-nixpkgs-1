@@ -1,56 +1,58 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "Axel Karjalainen" <axel@axka.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.specs-nvim: update at 2024-05-19
-Date: Fri, 28 Jun 2024 15:38:05 +0000
-Message-ID: <323179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.specs-nvim: update at 2024-05-19
+Date: Fri, 28 Jun 2024 15:38:06 +0000
+Message-ID: <323179.patch.d4a31dd6ff66@nixpkgs.nixlore.dev>
+In-Reply-To: <323179@nixpkgs.nixlore.dev>
+References: <323179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323179/commits/d4a31dd6ff66db4d10cdfb5f3742937806cff122
 X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now uses updated fork (cxwx/specs.nvim) instead of stagnant upstream (edluffy/specs.nvim)
-
-Closes #323168
-
-## Description of changes
-
-Switched from edluffy/specs.nvim to cxwx/specs.nvim since the former does not work on Neovim 0.10 and the author has not responded to the issue and pull request.
-
-- https://github.com/edluffy/specs.nvim/issues/31
-- https://github.com/edluffy/specs.nvim/pull/32
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now uses updated fork (cxwx/specs.nvim) instead of stagnant upstream
+(edluffy/specs.nvim)
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
+ pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323179
-base-commit: ccda0049f21ebc94f8819f0c187a4b738d232ab0
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1a5d3f50044e..213806b2f402 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10147,14 +10147,14 @@ final: prev:
+ 
+   specs-nvim = buildVimPlugin {
+     pname = "specs.nvim";
+-    version = "2022-09-20";
++    version = "2024-05-19";
+     src = fetchFromGitHub {
+-      owner = "edluffy";
++      owner = "cxwx";
+       repo = "specs.nvim";
+-      rev = "2743e412bbe21c9d73954c403d01e8de7377890d";
+-      sha256 = "1ycqvxrn13bfimf9k03bmm1baml8gyq5lxqjxh1fya44s2bg714r";
++      rev = "dd82496f538b688cedf98429f89fef47ecb0625e";
++      sha256 = "0427fx6iw3i2y9ny3sz1na32bxcj8i93dbm93ckxf3bii8zqjs0s";
+     };
+-    meta.homepage = "https://github.com/edluffy/specs.nvim/";
++    meta.homepage = "https://github.com/cxwx/specs.nvim/";
+   };
+ 
+   spellsitter-nvim = buildVimPlugin {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c31ea3ee4df1..98f71881c900 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -853,7 +853,7 @@ https://github.com/chikatoike/sourcemap.vim/,,
+ https://github.com/liuchengxu/space-vim/,,
+ https://github.com/ctjhoa/spacevim/,,
+ https://github.com/chrisgeo/sparkup/,,
+-https://github.com/edluffy/specs.nvim/,,
++https://github.com/cxwx/specs.nvim/,HEAD,
+ https://github.com/lewis6991/spellsitter.nvim/,HEAD,
+ https://github.com/stsewd/sphinx.nvim/,,
+ https://github.com/sjl/splice.vim/,,

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 1.9.3 -> 1.46.0, repackage with pnpm.fetchDeps
-Date: Fri, 28 Jun 2024 00:52:36 +0000
-Message-ID: <319310.merged.1719535956@nixpkgs.nixlore.dev>
-In-Reply-To: <319310@nixpkgs.nixlore.dev>
-References: <319310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] generic-extlinux-compatible: Add option to set extlinux.conf prompt value
+Date: Fri, 28 Jun 2024 08:53:27 +0000
+Message-ID: <319400.c2196441007@nixpkgs.nixlore.dev>
+In-Reply-To: <319400@nixpkgs.nixlore.dev>
+References: <319400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319310
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319400#issuecomment-2196441007
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34328a9a63d0cd6a1eb8d77c373185d59f083c92.
+Updated this to a tri-state flag as mentioned above

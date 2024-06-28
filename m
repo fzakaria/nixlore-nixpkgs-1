@@ -1,20 +1,22 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] choose-gui: init 1.3.1
-Date: Fri, 28 Jun 2024 18:08:01 +0000
-Message-ID: <288931.c2197413589@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 21:01:52 +0000
+Message-ID: <288931.c2197655385@nixpkgs.nixlore.dev>
 In-Reply-To: <288931@nixpkgs.nixlore.dev>
 References: <288931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288931#issuecomment-2197413589
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288931#issuecomment-2197655385
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On formatting:
-Use [nixfmt-rfc-style](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=nixfmt) formatter.
+RFC has chosen `nixfmt-rfc-style`.
+Avoid `alejandra` or `nixfmt-classic` (deprecated).
 
-Just updated my vim flake to use nixfmt-rfc-style with ALE instead of nixfmt classic :smile:
+`nixfmt-rfc-style` is available from `24.05` or `unstable`. `23.11` is missing it.
 
-Is there something specific in the styling I should add? I'm not seeing any complaints from nixfmt-rfc-style in my vim setup.
+Use it manually and check. I think the difference will be clear. Particularly on parameters:
+
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/d633e1f8-6aa9-46d4-a1e1-61d1d4a6f1e8)

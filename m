@@ -1,49 +1,83 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Jax fixes
-Date: Fri, 28 Jun 2024 13:31:00 +0000
-Message-ID: <323154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.jaxlib: switch version based on support
+Date: Fri, 28 Jun 2024 13:31:01 +0000
+Message-ID: <323154.patch.62e36ed8169b@nixpkgs.nixlore.dev>
+In-Reply-To: <323154@nixpkgs.nixlore.dev>
+References: <323154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323154/commits/62e36ed8169b81883180f060b27821480d9ebd9b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Doing a pass to get jax are related libraries to a good place.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So that packages depending on jaxlib can also build on macOS.
 ---
+ pkgs/development/python-modules/jax/default.nix | 9 +++------
+ pkgs/top-level/python-packages.nix              | 7 ++++---
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323154
-base-commit: 453eac6c66a5c8f74d0f1cdaec9301617806dfc7
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index 95e85bf8e2b2..57c432c39eb8 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -8,6 +8,7 @@
+   fetchFromGitHub,
+   jaxlib,
+   jaxlib-bin,
++  jaxlib-build,
+   hypothesis,
+   lapack,
+   matplotlib,
+@@ -23,10 +24,6 @@
+ 
+ let
+   usingMKL = blas.implementation == "mkl" || lapack.implementation == "mkl";
+-  # jaxlib is broken on aarch64-* as of 2023-03-05, but the binary wheels work
+-  # fine. jaxlib is only used in the checkPhase, so switching backends does not
+-  # impact package behavior. Get rid of this once jaxlib is fixed on aarch64-*.
+-  jaxlib' = if jaxlib.meta.broken then jaxlib-bin else jaxlib;
+ in
+ buildPythonPackage rec {
+   pname = "jax";
+@@ -61,7 +58,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     hypothesis
+-    jaxlib'
++    jaxlib
+     matplotlib
+     pytestCheckHook
+     pytest-xdist
+@@ -147,7 +144,7 @@ buildPythonPackage rec {
+   #   NIXPKGS_ALLOW_UNFREE=1 nixglhost -- nix run --impure .#python3Packages.jax.passthru.tests.test_cuda_jaxlibBin
+   passthru.tests = {
+     test_cuda_jaxlibSource = callPackage ./test-cuda.nix {
+-      jaxlib = jaxlib.override { cudaSupport = true; };
++      jaxlib = jaxlib-build.override { cudaSupport = true; };
+     };
+     test_cuda_jaxlibBin = callPackage ./test-cuda.nix {
+       jaxlib = jaxlib-bin.override { cudaSupport = true; };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 729f73f94e6d..2828e3184974 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6122,13 +6122,14 @@ self: super: with self; {
+     IOKit = pkgs.darwin.apple_sdk_11_0.IOKit;
+   };
+ 
+-  jaxlib = self.jaxlib-build;
++  # Use the -bin on macOS since the source build doesn't support it (see #323154)
++  jaxlib = if jaxlib-build.meta.unsupported then jaxlib-bin else jaxlib-build;
+ 
+-  jaxlibWithCuda = self.jaxlib-build.override {
++  jaxlibWithCuda = self.jaxlib.override {
+     cudaSupport = true;
+   };
+ 
+-  jaxlibWithoutCuda = self.jaxlib-build.override {
++  jaxlibWithoutCuda = self.jaxlib.override {
+     cudaSupport = false;
+   };
+ 

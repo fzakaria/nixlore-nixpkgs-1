@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.greeclimate: 1.4.1 -> 1.4.6
-Date: Fri, 28 Jun 2024 18:08:21 +0000
-Message-ID: <323211.patch.e83a3f4afc37@nixpkgs.nixlore.dev>
-In-Reply-To: <323211@nixpkgs.nixlore.dev>
-References: <323211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ttls: 1.8.2 -> 1.8.3
+Date: Fri, 28 Jun 2024 18:09:34 +0000
+Message-ID: <323209.c2197415228@nixpkgs.nixlore.dev>
+In-Reply-To: <323209@nixpkgs.nixlore.dev>
+References: <323209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323211/commits/e83a3f4afc3735a81b510939384d4ce942b26fc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323209#issuecomment-2197415228
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cmroche/greeclimate/compare/refs/tags/v1.4.1...v1.4.6
+Result of `nixpkgs-review pr 323209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/cmroche/greeclimate/blob/refs/tags/v1.4.6/CHANGELOG.md
----
- pkgs/development/python-modules/greeclimate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/greeclimate/default.nix b/pkgs/development/python-modules/greeclimate/default.nix
-index 806dd8681c57..0d27b5bf7107 100644
---- a/pkgs/development/python-modules/greeclimate/default.nix
-+++ b/pkgs/development/python-modules/greeclimate/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "greeclimate";
--  version = "1.4.1";
-+  version = "1.4.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "cmroche";
-     repo = "greeclimate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-M4oxFi/PpqhJgZX/wM+9rSrraIZcqzubbxnihfK0W2E=";
-+    hash = "sha256-yoCbFLtyPEtELp2ptpBBdJTE7yyMqUeMRWT3wfKk5JM=";
-   };
- 
-   propagatedBuildInputs = [
+- home-assistant-component-tests.twinkly
+- python311Packages.ttls
+- python311Packages.ttls.dist
+- python312Packages.ttls
+- python312Packages.ttls.dist

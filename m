@@ -1,47 +1,115 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lv_font_conv: migrate out of nodePackages
-Date: Sat, 29 Jun 2024 02:20:36 +0000
-Message-ID: <323288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lv_font_conv: Remove from nodePackages
+Date: Sat, 29 Jun 2024 02:20:37 +0000
+Message-ID: <323288.patch.53d691ebab13@nixpkgs.nixlore.dev>
+In-Reply-To: <323288@nixpkgs.nixlore.dev>
+References: <323288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323288/commits/53d691ebab1393251d72aa4ab344eb83dd90772c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lv/lv_font_conv/package.nix      | 34 +++++++++++++++++++
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 18 ----------
+ 4 files changed, 35 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/by-name/lv/lv_font_conv/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323288
-base-commit: 6868fd8a96edc329287b3718de42629ec9290e3c
+diff --git a/pkgs/by-name/lv/lv_font_conv/package.nix b/pkgs/by-name/lv/lv_font_conv/package.nix
+new file mode 100644
+index 000000000000..132adafe343a
+--- /dev/null
++++ b/pkgs/by-name/lv/lv_font_conv/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNpmPackage rec {
++  pname = "lv_font_conv";
++  version = "1.5.3";
++
++  src = fetchFromGitHub {
++    owner = "lvgl";
++    repo = "lv_font_conv";
++    rev = version;
++    hash = "sha256-tm6xPOW0pOO02M10O1H7ww+yXWq/DJtbDmlfrJ6Lp4Y=";
++  };
++
++  npmDepsHash = "sha256-nNMcOL3uu77e4qLoWGhtBgNQXxeEU+kUuKAc25a8fUc=";
++
++  preBuild = ''
++    patchShebangs support/build_web.js
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Converts TTF/WOFF fonts to compact bitmap format";
++    mainProgram = "lv_font_conv";
++    homepage = " https://lvgl.io/tools/fontconverter";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pyrox0 ];
++  };
++}
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 4a4e34e25070..c0f05894defb 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -110,6 +110,7 @@ mapAliases {
+   inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
+   karma = pkgs.karma-runner; # added 2023-07-29
+   leetcode-cli = vsc-leetcode-cli; # added 2023-08-31
++  inherit (pkgs) lv_font_conv; # added 2024-06-28
+   manta = pkgs.node-manta; # Added 2023-05-06
+   markdownlint-cli = pkgs.markdownlint-cli; # added 2023-07-29
+   inherit (pkgs) markdownlint-cli2; # added 2023-08-22
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 4cb74a9183ec..3b48477e8eb8 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -150,7 +150,6 @@
+ , "localtunnel"
+ , "lodash"
+ , "lua-fmt"
+-, "lv_font_conv"
+ , "madoko"
+ , "markdown-link-check"
+ , "mastodon-bot"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index db0e664c7713..a2c1dae16495 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -80994,24 +80994,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  lv_font_conv = nodeEnv.buildNodePackage {
+-    name = "lv_font_conv";
+-    packageName = "lv_font_conv";
+-    version = "1.5.3";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/lv_font_conv/-/lv_font_conv-1.5.3.tgz";
+-      sha512 = "0xJQThBOw2iptFccSXrKDIUTQAwr/2zhKjCI1lATIRgZo8uvYRTmenKafW9yTw6G0y5AyW00tqGpUtYuTuBIbQ==";
+-    };
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "Rasterize vector fonts for embedded use. Supports subsettings & merge.";
+-      homepage = "https://github.com/lvgl/lv_font_conv#readme";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   madoko = nodeEnv.buildNodePackage {
+     name = "madoko";
+     packageName = "madoko";

@@ -1,47 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] tfsec: 1.28.6 -> 1.28.9
-Date: Sat, 29 Jun 2024 02:41:17 +0000
-Message-ID: <323292.patch.0f47b1d003da@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] twilio-cli: 5.21.0 -> 5.21.1
+Date: Sat, 29 Jun 2024 02:41:18 +0000
+Message-ID: <323292.patch.ccff18177a8d@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/0f47b1d003dac1a9d8fcd9e0f68f09ced55526c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/ccff18177a8dd60639548896e985ce26153854ff
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/tfsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/twilio-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 28aa1e39e89e..3a97b63216b5 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/tools/twilio-cli/default.nix b/pkgs/development/tools/twilio-cli/default.nix
+index fe0544b67137..a37c79b34f24 100644
+--- a/pkgs/development/tools/twilio-cli/default.nix
++++ b/pkgs/development/tools/twilio-cli/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "tfsec";
--  version = "1.28.6";
-+  version = "1.28.9";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "twilio-cli";
+-  version = "5.21.0";
++  version = "5.21.1";
  
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = "tfsec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Dc6eXw1qGr2KxRoG3Odfa07s2SYdnxVbJHeVQdETBIs=";
-+    hash = "sha256-Dulbo5ZTw4+1XxjpnZ1aIsVPLVEqwQKdNMv+L9/j1wc=";
+   src = fetchzip {
+     url = "https://twilio-cli-prod.s3.amazonaws.com/twilio-v${finalAttrs.version}/twilio-v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-rtI89baKJS4itwTcHY9IjKeskQO6mz/c746wdVy4cG4=";
++    hash = "sha256-0hriMtxmqjQrR/gAdOk8RfyPQp2ZYCdyt/sMTUqC1/4=";
    };
  
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
-     # "-extldflags '-fno-PIC -static'"
-   ];
- 
--  vendorHash = "sha256-RxsoTNj/V1UgcMq7vbjGlkJCMEVyvfmSz2IPncs53hY=";
-+  vendorHash = "sha256-Hu530cBJWGtvMmQ6gbROXf5JBfkOfc4nwznsKBTegUk=";
- 
-   subPackages = [
-     "cmd/tfsec"
+   buildInputs = [ nodejs-slim ];

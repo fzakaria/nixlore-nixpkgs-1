@@ -1,64 +1,46 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] hyprutils: 0.1.2 -> 0.1.4
-Date: Sat, 29 Jun 2024 10:05:26 +0000
-Message-ID: <323337.patch.6bd3a0272ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ungoogled-chromium: 126.0.6478.61-1 -> 126.0.6478.114-1
+Date: Sat, 29 Jun 2024 10:05:27 +0000
+Message-ID: <323337.patch.ca85ef785d10@nixpkgs.nixlore.dev>
 In-Reply-To: <323337@nixpkgs.nixlore.dev>
 References: <323337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323337/commits/6bd3a0272ac49ea878cdee2514170c417f3e3068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323337/commits/ca85ef785d101f1e4648dc2a92f020f70ef0230a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dda39b703d8760ddf05a10031ea3d246d406127b)
----
- pkgs/by-name/hy/hyprutils/package.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_18.html
 
-diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
-index f29cb3665fbd..1ad3a925ff32 100644
---- a/pkgs/by-name/hy/hyprutils/package.nix
-+++ b/pkgs/by-name/hy/hyprutils/package.nix
-@@ -2,25 +2,34 @@
-   lib,
-   stdenv,
-   cmake,
-+  pkg-config,
-+  pixman,
-   fetchFromGitHub,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprutils";
--  version = "0.1.2";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprutils";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-8KvVqtApNt4FWTdn1TqVvw00rpqyG9UuUPA2ilPVD1U=";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-CqRZne63BpYlPd/i8lXV0UInUt59oKogiwdVtBRHt60=";
+This update includes 6 security fixes.
+
+CVEs:
+CVE-2024-6100 CVE-2024-6101 CVE-2024-6102 CVE-2024-6103
+
+(cherry picked from commit 2f503b5ac20daf304d1d20adcd624078ce0ee4de)
+---
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 746cc6d6068b..97f9337d5667 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -27,11 +27,11 @@
+         version = "2024-05-13";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-vQrUQMmNSw+b9nPzP1RmkncQHasmZvnxNHjfiPoMUXo=";
+-        rev = "126.0.6478.61-1";
++        hash = "sha256-lj/XYWkEo7M1i3D5e1MVXTXh02U55lNoo+sxKpu8FNc=";
++        rev = "126.0.6478.114-1";
+       };
+     };
+-    hash = "sha256-cB2jrasrtaFWM8tpG9leuC+jUAvoU8g5977cn4r7rbw=";
+-    version = "126.0.6478.61";
++    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
++    version = "126.0.6478.114";
    };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
- 
--  outputs = [ "out" "dev" ];
-+  buildInputs = [
-+    pixman
-+  ];
- 
--  doCheck = false;
-+  outputs = ["out" "dev"];
-+
-+  cmakeBuildType = "RelWithDebInfo";
- 
-   meta = {
-     homepage = "https://github.com/hyprwm/hyprutils";
+ }

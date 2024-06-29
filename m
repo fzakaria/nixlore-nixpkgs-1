@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: remove ivar
-Date: Sat, 29 Jun 2024 09:28:43 +0000
-Message-ID: <322266.merged.1719653323@nixpkgs.nixlore.dev>
-In-Reply-To: <322266@nixpkgs.nixlore.dev>
-References: <322266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
+Date: Sat, 29 Jun 2024 10:11:31 +0000
+Message-ID: <322512.r2149514779@nixpkgs.nixlore.dev>
+In-Reply-To: <322512@nixpkgs.nixlore.dev>
+References: <322512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322266
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#pullrequestreview-2149514779
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d788dc16fdd3612923a34b2fb3331d74c756ba6d.
+Approved.
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>

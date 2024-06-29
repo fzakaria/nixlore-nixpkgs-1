@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20240520 -> 20240625
-Date: Fri, 28 Jun 2024 21:24:40 +0000
-Message-ID: <319551.c2197681213@nixpkgs.nixlore.dev>
-In-Reply-To: <319551@nixpkgs.nixlore.dev>
-References: <319551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] auto-cpufreq: 1.9.9 -> 2.3.0
+Date: Sat, 29 Jun 2024 11:58:07 +0000
+Message-ID: <319118.merged.1719662287@nixpkgs.nixlore.dev>
+In-Reply-To: <319118@nixpkgs.nixlore.dev>
+References: <319118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319551#issuecomment-2197681213
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319118
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Merged into release-24.05 as 39d41fb92d2d20616071af98f36c87cefb569a73.

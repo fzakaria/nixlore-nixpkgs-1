@@ -1,33 +1,20 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.moshfeu.compare-folders: 0.24.2 -> 0.24.3
-Date: Sat, 29 Jun 2024 19:54:33 +0000
-Message-ID: <323440.patch.8248f7380774@nixpkgs.nixlore.dev>
-In-Reply-To: <323440@nixpkgs.nixlore.dev>
-References: <323440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] signal-desktop-beta: 7.14.0-beta.1 -> 7.15.0-beta.1
+Date: Sat, 29 Jun 2024 19:55:48 +0000
+Message-ID: <323441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323440/commits/8248f7380774f6ae945e376809223cec53affdfb
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323441
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #323436.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index cce8bf9e694f..88db922bd483 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3086,8 +3086,8 @@ let
-         mktplcRef = {
-           name = "compare-folders";
-           publisher = "moshfeu";
--          version = "0.24.2";
--          hash = "sha256-EiGuYRMN8bXq+Cya38U+dCX2W0wzIeP0yb39WBJaX1U=";
-+          version = "0.24.3";
-+          hash = "sha256-eaumF2BIqEYoyL7LQ0Wx3+gkkFGpWKQoN3AisI8wTQY=";
-         };
- 
-         meta = {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323441
+base-commit: 1dcc6c191954bf62c2c95c5bb6c24623ed2890d1

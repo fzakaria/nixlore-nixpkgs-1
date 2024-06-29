@@ -1,56 +1,31 @@
 From: "iivusly" <iivusly@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] halloy: build .app on darwin
-Date: Sat, 29 Jun 2024 09:21:32 +0000
-Message-ID: <323329.patch.4f67ed1f9fed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] halloy: add myself as maintainer
+Date: Sat, 29 Jun 2024 09:21:33 +0000
+Message-ID: <323329.patch.13b61aee3bce@nixpkgs.nixlore.dev>
 In-Reply-To: <323329@nixpkgs.nixlore.dev>
 References: <323329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323329/commits/4f67ed1f9fed59fbfb6a8823f506c47324777511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323329/commits/13b61aee3bced9ba539b231cd9f9ae352e72a920
 X-GitHub-Login: iivusly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/halloy/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/by-name/ha/halloy/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index 7075d2a4a9a5..4b752d74e2a7 100644
+index 4b752d74e2a7..414d82a547a8 100644
 --- a/pkgs/by-name/ha/halloy/package.nix
 +++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -6,6 +6,7 @@
-   copyDesktopItems,
-   makeDesktopItem,
-   libxkbcommon,
-+  makeWrapper,
-   openssl,
-   pkg-config,
-   rustPlatform,
-@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [
-     copyDesktopItems
-+    makeWrapper
-     pkg-config
-   ];
- 
-@@ -102,6 +104,17 @@ rustPlatform.buildRustPackage rec {
-   postInstall = ''
-     install -Dm644 assets/linux/icons/hicolor/128x128/apps/org.squidowl.halloy.png \
-       $out/share/icons/hicolor/128x128/apps/org.squidowl.halloy.png
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    APP_DIR="$out/Applications/Halloy.app/Contents"
-+
-+    mkdir -p "$APP_DIR/MacOS"
-+    cp -r ${src}/assets/macos/Halloy.app/Contents/* "$APP_DIR"
-+
-+    substituteInPlace "$APP_DIR/Info.plist" \
-+      --replace-fail "{{ VERSION }}" "${version}" \
-+      --replace-fail "{{ BUILD }}" "${version}-nixpkgs"
-+
-+    makeWrapper "$out/bin/halloy" "$APP_DIR/MacOS/halloy"
-   '';
- 
-   meta = with lib; {
+@@ -122,7 +122,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/squidowl/halloy";
+     changelog = "https://github.com/squidowl/halloy/blob/${version}/CHANGELOG.md";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ fab ];
++    maintainers = with maintainers; [ fab iivusly ];
+     mainProgram = "halloy";
+   };
+ }

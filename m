@@ -1,32 +1,38 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] lib.split: Export from lib.strings.split
-Date: Sat, 29 Jun 2024 09:29:04 +0000
-Message-ID: <323330.patch.6f6bee1aa2ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] raycast: 1.77.0 -> 1.77.1
+Date: Sat, 29 Jun 2024 09:29:05 +0000
+Message-ID: <323330.patch.44fcf3fee5ea@nixpkgs.nixlore.dev>
 In-Reply-To: <323330@nixpkgs.nixlore.dev>
 References: <323330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323330/commits/6f6bee1aa2fff01a286b49e713115631a51fa687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323330/commits/44fcf3fee5eabc3c48a180b1dee8a4754b01a5dd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 89f6418908a01421577f25d4f3a4550c4b91ea5d)
+(cherry picked from commit 5c5200faf781464684a501184540bf0c0a644ef2)
 ---
- lib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 5eaaba8867c2..1fb4ce7a6109 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -105,7 +105,7 @@ let
-       escapeRegex escapeURL escapeXML replaceChars lowerChars
-       upperChars toLower toUpper addContextFrom splitString
-       removePrefix removeSuffix versionOlder versionAtLeast
--      getName getVersion match
-+      getName getVersion match split
-       cmakeOptionType cmakeBool cmakeFeature
-       mesonOption mesonBool mesonEnable
-       nameFromURL enableFeature enableFeatureAs withFeature
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+index 47af714267ed..a49f1a305ce4 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ b/pkgs/os-specific/darwin/raycast/default.nix
+@@ -11,12 +11,12 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.77.0";
++  version = "1.77.1";
+ 
+   src = fetchurl {
+     name = "Raycast.dmg";
+     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
+-    hash = "sha256-rslrTwEl+Np8WdkEP1t79clmiBRhNvbN+q4dbU8TjgU=";
++    hash = "sha256-+Itz6U1DHV9ZsgjzuvrfVtCJ1yiGSpVOkD28BmHibIQ=";
+   };
+ 
+   dontPatch = true;

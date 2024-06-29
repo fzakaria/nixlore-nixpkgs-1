@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 3.40 -> 3.41
-Date: Sat, 29 Jun 2024 13:14:32 +0000
-Message-ID: <323244.merged.1719666872@nixpkgs.nixlore.dev>
-In-Reply-To: <323244@nixpkgs.nixlore.dev>
-References: <323244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] java-service-wrapper: 3.5.57 -> 3.5.58
+Date: Sat, 29 Jun 2024 13:14:51 +0000
+Message-ID: <323371.r2149610713@nixpkgs.nixlore.dev>
+In-Reply-To: <323371@nixpkgs.nixlore.dev>
+References: <323371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323244
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323371#pullrequestreview-2149610713
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61ad1d0eaa571523240891b6e333d82db2615655.
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>

@@ -1,43 +1,33 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] targetcli: fix typelib error
-Date: Sat, 29 Jun 2024 10:06:01 +0000
-Message-ID: <323337.patch.4a758524dbc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] linux_6_9: 6.9.5 -> 6.9.6
+Date: Sat, 29 Jun 2024 10:06:02 +0000
+Message-ID: <323337.patch.272338ecebdf@nixpkgs.nixlore.dev>
 In-Reply-To: <323337@nixpkgs.nixlore.dev>
 References: <323337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323337/commits/4a758524dbc9959338068255a67b540af0c1cc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323337/commits/272338ecebdfdb8ccef12c449390f0f3250b6733
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add pygobject3,glib,gobject-introspection to not rely on something propagating them
-
-(cherry picked from commit 581b56878481bf9066571eb734faa640d08a2ff7)
+(cherry picked from commit 5dcee0f6ab3eeb7a25fc35a9f3c92f1de09f5846)
 ---
- pkgs/os-specific/linux/targetcli/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/targetcli/default.nix b/pkgs/os-specific/linux/targetcli/default.nix
-index 6058b3509772..c30f64589bb8 100644
---- a/pkgs/os-specific/linux/targetcli/default.nix
-+++ b/pkgs/os-specific/linux/targetcli/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3, fetchFromGitHub, nixosTests }:
-+{ lib, python3, fetchFromGitHub, nixosTests, wrapGAppsNoGuiHook, gobject-introspection, glib }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "targetcli";
-@@ -11,7 +11,10 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-9QYo7jGk9iWr26j0qPQCqYsJ+vLXAsO4Xs7+7VT9/yc=";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [ configshell rtslib ];
-+  nativeBuildInputs = [ wrapGAppsNoGuiHook gobject-introspection ];
-+  buildInputs = [ glib ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [ configshell rtslib pygobject3 ];
- 
-   postInstall = ''
-     install -D targetcli.8 -t $out/share/man/man8/
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 9f7224dcbd23..5b1b75bd1ab8 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -32,7 +32,7 @@
+         "hash": "sha256:0fb0m0fv4521g63gq04d7lm6hy8169s1rykiav5bkd99s9b1kcqr"
+     },
+     "6.9": {
+-        "version": "6.9.5",
+-        "hash": "sha256:1ccm5w2x3faln5d0jj954xf99x7hn74ihk5zv6di99h3a2mv87x5"
++        "version": "6.9.6",
++        "hash": "sha256:0jvbv5g9xx76a4ni0b66gzj5i2y77gpmfdg0mdsg564rp3i6chsx"
+     }
+ }

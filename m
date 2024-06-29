@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libliftoff: fix `override` mechanism by using `callPackage`
-Date: Sat, 29 Jun 2024 16:01:27 +0000
-Message-ID: <323404.c2198244922@nixpkgs.nixlore.dev>
-In-Reply-To: <323404@nixpkgs.nixlore.dev>
-References: <323404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Enable `separateDebugInfo` for all ELF platforms
+Date: Sat, 29 Jun 2024 16:05:15 +0000
+Message-ID: <323405.c2198246085@nixpkgs.nixlore.dev>
+In-Reply-To: <323405@nixpkgs.nixlore.dev>
+References: <323405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323404#issuecomment-2198244922
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323405#issuecomment-2198246085
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@rhelmot it enables moving the dwarf sections into a separate ELF rather than stripping them. I had trouble loading the dwarf with OpenBSD's `gdb`, but it did not mess up the original binary as far as I could tell.

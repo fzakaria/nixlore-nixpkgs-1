@@ -1,46 +1,19 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] clickable: 7.11.0 -> 8.2.0
-Date: Sat, 29 Jun 2024 12:57:43 +0000
-Message-ID: <323368.patch.0edbce6f436a@nixpkgs.nixlore.dev>
-In-Reply-To: <323368@nixpkgs.nixlore.dev>
-References: <323368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilaway: 0-unstable-2024-04-04 -> 0-unstable-2024-06-29
+Date: Sat, 29 Jun 2024 13:00:33 +0000
+Message-ID: <323344.r2149602110@nixpkgs.nixlore.dev>
+In-Reply-To: <323344@nixpkgs.nixlore.dev>
+References: <323344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323368/commits/0edbce6f436a775743ee0ae209081edef893411b
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323344#pullrequestreview-2149602110
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickable/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/clickable/package.nix b/pkgs/by-name/cl/clickable/package.nix
-index 512430b59995..28ead1ee695f 100644
---- a/pkgs/by-name/cl/clickable/package.nix
-+++ b/pkgs/by-name/cl/clickable/package.nix
-@@ -8,13 +8,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "clickable";
--  version = "7.11.0";
-+  version = "8.2.0";
- 
-   src = fetchFromGitLab {
-     owner = "clickable";
-     repo = "clickable";
-     rev = "v${version}";
--    sha256 = "sha256-OVS+FK2ABoKbBFLDc3drcjeaa3yO9/8Ah8FzlN2fd8g=";
-+    sha256 = "sha256-MFzpeiWeqJ0MG8ouwRkYXD1e6Nsxshmz1NSzCIBRjZ0=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -62,6 +62,7 @@ python3Packages.buildPythonApplication rec {
-       "test_devices"
-       "test_install"
-       "test_skip_container_mode"
-+      "test_godot_plugin"
-     ]
-     ++
-     # There are no docker images available for the aarch64 architecutre
+Diff: https://github.com/uber-go/nilaway/compare/755a685ab68b85d9b36833b38972a559f217d396...e90288479601315af13b7fdd3ccd6b50c53a8e7c
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

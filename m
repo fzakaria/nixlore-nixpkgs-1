@@ -1,17 +1,15 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.9.4-unstable-2024-05-28 -> 4.9.5
-Date: Sat, 29 Jun 2024 09:43:08 +0000
-Message-ID: <322688.r2149453020@nixpkgs.nixlore.dev>
-In-Reply-To: <322688@nixpkgs.nixlore.dev>
-References: <322688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: drop gccgo bootstrap, drop autoPatchelfHook from bootstrap
+Date: Sat, 29 Jun 2024 10:26:32 +0000
+Message-ID: <322825.merged.1719656792@nixpkgs.nixlore.dev>
+In-Reply-To: <322825@nixpkgs.nixlore.dev>
+References: <322825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322688#pullrequestreview-2149453020
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322825
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+Merged into staging as e2cb76e4ce18ad1992d21959ce9b63dbce825d8f.

@@ -1,15 +1,17 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ear2ctl: init at 0.1.0
-Date: Sat, 29 Jun 2024 10:16:00 +0000
-Message-ID: <321747.c2198089930@nixpkgs.nixlore.dev>
-In-Reply-To: <321747@nixpkgs.nixlore.dev>
-References: <321747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-06-28
+Date: Sat, 29 Jun 2024 12:42:31 +0000
+Message-ID: <322030.c2198147376@nixpkgs.nixlore.dev>
+In-Reply-To: <322030@nixpkgs.nixlore.dev>
+References: <322030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321747#issuecomment-2198089930
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322030#issuecomment-2198147376
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa I think everything should be fine now
+force pushed to include the latest kernel upgrade published yesterday.
+
+edit: lts variant tested on my desktop. my setup works fine

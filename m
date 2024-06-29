@@ -1,38 +1,76 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] raycast: 1.77.0 -> 1.77.1
-Date: Sat, 29 Jun 2024 09:20:05 +0000
-Message-ID: <323328.patch.44fcf3fee5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] tg-archive: init at 1.1.3
+Date: Sat, 29 Jun 2024 09:20:06 +0000
+Message-ID: <323328.patch.22e93398bc46@nixpkgs.nixlore.dev>
 In-Reply-To: <323328@nixpkgs.nixlore.dev>
 References: <323328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323328/commits/44fcf3fee5eabc3c48a180b1dee8a4754b01a5dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323328/commits/22e93398bc4694d245b19eebaaf3aacacaaae06c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c5200faf781464684a501184540bf0c0a644ef2)
+(cherry picked from commit aa4afc89317e684899b96068bdf74c59961083c7)
 ---
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tg/tg-archive/package.nix | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/tg/tg-archive/package.nix
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 47af714267ed..a49f1a305ce4 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -11,12 +11,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.77.0";
-+  version = "1.77.1";
- 
-   src = fetchurl {
-     name = "Raycast.dmg";
-     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-rslrTwEl+Np8WdkEP1t79clmiBRhNvbN+q4dbU8TjgU=";
-+    hash = "sha256-+Itz6U1DHV9ZsgjzuvrfVtCJ1yiGSpVOkD28BmHibIQ=";
-   };
- 
-   dontPatch = true;
+diff --git a/pkgs/by-name/tg/tg-archive/package.nix b/pkgs/by-name/tg/tg-archive/package.nix
+new file mode 100644
+index 000000000000..7fd336ecedec
+--- /dev/null
++++ b/pkgs/by-name/tg/tg-archive/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++let
++  pname = "tg-archive";
++  version = "1.1.3";
++
++in python3.pkgs.buildPythonApplication {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "knadh";
++    repo = "tg-archive";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-mcobB/z+e4LzEbqELWlUzhbdV5RIM2iImeg9JdVQQZc=";
++  };
++
++  pyproject = true;
++  pythonRelaxDeps = true;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++    telethon
++    jinja2
++    pyyaml
++    cryptg
++    pillow
++    feedgen
++    python-magic
++    pytz
++  ];
++
++  pythonImportsCheck = [
++    "tgarchive"
++  ];
++
++  meta = {
++    description = "A tool for exporting Telegram group chats into static websites like mailing list archives";
++    homepage = "https://github.com/knadh/tg-archive";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pacien ];
++    mainProgram = "tg-archive";
++  };
++}

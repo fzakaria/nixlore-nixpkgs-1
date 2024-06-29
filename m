@@ -1,15 +1,23 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.36 -> 0.2.37
-Date: Sat, 29 Jun 2024 06:58:22 +0000
-Message-ID: <323197.c2198018721@nixpkgs.nixlore.dev>
-In-Reply-To: <323197@nixpkgs.nixlore.dev>
-References: <323197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tabiew: 0.3.5 -> 0.4.1
+Date: Sat, 29 Jun 2024 07:05:36 +0000
+Message-ID: <323315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323197#issuecomment-2198018721
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323315
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4 failing tests? 👀
+ meta.homepage for tabiew is: https://github.com/shshemi/tabiew
+ 
+ meta.changelog for tabiew is: https://github.com/shshemi/tabiew/releases/tag/v0.4.1
+ ###### To inspect upstream changes
+ 
+* [Release on GitHub](https://github.com/shshemi/tabiew/releases/tag/v0.4.1)
+ * [Compare changes on GitHub](https://github.com/shshemi/tabiew/compare/v0.3.5...v0.4.1)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323315
+base-commit: 3c2eabf5a1682f1ea721bc43e58faf652ec3112d

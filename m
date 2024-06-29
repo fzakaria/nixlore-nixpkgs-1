@@ -1,15 +1,19 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-bin_latest: 8.0.0 -> 8.1.0
-Date: Sat, 29 Jun 2024 21:39:18 +0000
-Message-ID: <322861.c2198346277@nixpkgs.nixlore.dev>
-In-Reply-To: <322861@nixpkgs.nixlore.dev>
-References: <322861@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: go-1.22.4 with [Musl]
+Date: Sat, 29 Jun 2024 21:43:28 +0000
+Message-ID: <322760.c2198348048@nixpkgs.nixlore.dev>
+In-Reply-To: <322760@nixpkgs.nixlore.dev>
+References: <322760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322861#issuecomment-2198346277
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322760#issuecomment-2198348048
+X-GitHub-Login: Thiago-Assis-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hyprland implemented their own patches for this issue, so it's not suitable to test
+Guys, I'm not familiar with how this works, i saw that the pr was merged to staging, im assuming it goes
+
+staging -> unstable-small -> unstable -> 24.05-small -> 24.05
+
+is that correct? and if so, how long from one branch to another?

@@ -1,60 +1,26 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprocs: 0.7.0 -> 0.7.1
-Date: Sat, 29 Jun 2024 16:12:23 +0000
-Message-ID: <323408.patch.55211c178c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <323408@nixpkgs.nixlore.dev>
-References: <323408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: apply upstream sixel patch
+Date: Sat, 29 Jun 2024 16:16:01 +0000
+Message-ID: <323347.rc1659888352@nixpkgs.nixlore.dev>
+In-Reply-To: <323347.patch.55bb26cb734e@nixpkgs.nixlore.dev>
+References: <323347@nixpkgs.nixlore.dev> <323347.patch.55bb26cb734e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323408/commits/55211c178c7a0478cb0205261a92ce094564fb0d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323347#discussion_r1659888352
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pvolok/mprocs/compare/refs/tags/v0.7.0...v0.7.1
+> diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+> @@ -48,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/tmux/tmux/commit/4f5a944ae3e8f7a230054b6c0b26f423fa738e71.patch";
+>        hash = "sha256-HlUeU5ZicPe7Ya8A1HpunxfVOE2BF6jOHq3ZqTuU5RE=";
+>      })
+> +    # https://github.com/tmux/tmux/issues/3983
+> +    # fix tmux crashing when neovim is used in a ssh session
+> +    (fetchpatch{
 
-Changelog: https://github.com/pvolok/mprocs/releases/tag/v0.7.1
----
- pkgs/tools/misc/mprocs/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
-index 0da79da2a099..d7b9a44290fa 100644
---- a/pkgs/tools/misc/mprocs/default.nix
-+++ b/pkgs/tools/misc/mprocs/default.nix
-@@ -1,17 +1,22 @@
--{ lib, fetchFromGitHub, rustPlatform }:
-+{ lib, fetchFromGitHub, rustPlatform, nix-update-script, testers, mprocs }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mprocs";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "pvolok";
-     repo = "mprocs";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-e15SzlX8CHzWOF4UnPybqYHELuT2vZ+4mkbz413WDr4=";
-+    sha256 = "sha256-gK2kgc0Y0s1xys+pUadi8BhGeYxtyKRhNycCoqftmDI=";
-   };
- 
--  cargoHash = "sha256-UZvXoD70f5QHTW9Xr8tRms1wqV9/dpN/u3Mv7/gwyZ4=";
-+  cargoHash = "sha256-lcs+x2devOEZg5YwAzlZKJl6VpCJXzVqNUr6N5pCei8=";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = mprocs; };
-+  };
- 
-   meta = {
-     description = "TUI tool to run multiple commands in parallel and show the output of each command separately";
-@@ -19,6 +24,7 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/pvolok/mprocs/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage pyrox0 ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "mprocs";
-   };
- }
+```suggestion
+    (fetchpatch {
+```

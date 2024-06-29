@@ -1,49 +1,78 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages.ghc98: fix singletons packages
-Date: Sat, 29 Jun 2024 01:12:42 +0000
-Message-ID: <323273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.ghc98.th-desugar: 1.15 -> 1.16
+Date: Sat, 29 Jun 2024 01:12:43 +0000
+Message-ID: <323273.patch.169cac028346@nixpkgs.nixlore.dev>
+In-Reply-To: <323273@nixpkgs.nixlore.dev>
+References: <323273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323273/commits/169cac028346c92c8068d4be6cb4744dea7599b4
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We use the `units` packages in a project. It depend on `singletons-base`. This PR fixes all the singletons packages for GHC 9.8.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With v1.16 the package is building again on GHC9.8
 ---
+ .../configuration-ghc-9.8.x.nix               |  1 +
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 22 +++++++++++++++++++
+ 3 files changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323273
-base-commit: a2df6ed0a591743b6c10d37d0869c25f4efa1ab0
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index ae8aa37a720c..1b17494a7656 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -69,6 +69,7 @@ self: super: {
+   hlint = self.hlint_3_8;
+   ghc-syntax-highlighter = self.ghc-syntax-highlighter_0_0_11_0;
+   websockets = self.websockets_0_13_0_0;
++  th-desugar = self.th-desugar_1_16;
+ 
+   # A given major version of ghc-exactprint only supports one version of GHC.
+   ghc-exactprint = self.ghc-exactprint_1_8_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index e3845b8c16f8..030b9bb998e6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -125,6 +125,7 @@ extra-packages:
+   - ShellCheck == 0.9.0                 # 2024-03-21: pinned by haskell-ci
+   - versions < 6                        # 2024-04-22: required by spago-0.21
+   - fsnotify < 0.4                      # 2024-04-22: required by spago-0.21
++  - th-desugar == 1.16                  # 2024-06-28: preserve for GHC 9.8
+ 
+ package-maintainers:
+   abbradar:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 5aef784d8ab5..55dadc69fe29 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -304945,6 +304945,28 @@ self: {
+        license = lib.licenses.bsd3;
+      }) {};
+ 
++  "th-desugar_1_16" = callPackage
++    ({ mkDerivation, base, containers, ghc-prim, hspec, HUnit, mtl
++     , ordered-containers, syb, template-haskell, th-abstraction
++     , th-orphans, transformers-compat
++     }:
++     mkDerivation {
++       pname = "th-desugar";
++       version = "1.16";
++       sha256 = "sha256-TsuH4NNhJ4xApiQQzbVYACns1jDP0sYZzkGBJRiGghA";
++       libraryHaskellDepends = [
++         base containers ghc-prim mtl ordered-containers syb
++         template-haskell th-abstraction th-orphans transformers-compat
++       ];
++       testHaskellDepends = [
++         base containers ghc-prim hspec HUnit mtl syb template-haskell
++         th-abstraction th-orphans
++       ];
++       description = "Functions to desugar Template Haskell";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "th-desugar_1_17" = callPackage
+     ({ mkDerivation, base, containers, ghc-prim, hspec, HUnit, mtl
+      , ordered-containers, syb, template-haskell, th-abstraction

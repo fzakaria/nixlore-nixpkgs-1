@@ -1,8 +1,8 @@
 From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_sile:_0.14.17_=E2=86=92_0.15.5?=
-Date: Sat, 29 Jun 2024 07:52:04 +0000
-Message-ID: <323256.closed.1719647524@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 07:53:12 +0000
+Message-ID: <323256.reopened.1719647592@nixpkgs.nixlore.dev>
 In-Reply-To: <323256@nixpkgs.nixlore.dev>
 References: <323256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,49 +1,113 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] znc: 1.8.2 -> 1.9.0
-Date: Sat, 29 Jun 2024 01:17:36 +0000
-Message-ID: <323275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] znc: 1.8.2 -> 1.9.0
+Date: Sat, 29 Jun 2024 01:17:37 +0000
+Message-ID: <323275.patch.f3a9c57ab728@nixpkgs.nixlore.dev>
+In-Reply-To: <323275@nixpkgs.nixlore.dev>
+References: <323275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323275/commits/f3a9c57ab72876e2f36f6f424b932f59b577a295
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/znc/znc/blob/znc-1.9.0/ChangeLog.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/znc/default.nix | 60 ++++++++++++++------
+ 1 file changed, 44 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323275
-base-commit: 490e56703fe3225772ea112e6ba9404ed4f7ece2
+diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
+index 667533871993..5b5c01587ad1 100644
+--- a/pkgs/applications/networking/znc/default.nix
++++ b/pkgs/applications/networking/znc/default.nix
+@@ -1,45 +1,73 @@
+-{ lib, stdenv, fetchurl, openssl, pkg-config
++{ lib
++, stdenv
++, fetchurl
++, cmake
++, pkg-config
++, icu
++, openssl
++, withArgon2 ? true, libargon2
++, withI18N ?  true, boost, gettext
+ , withPerl ? false, perl
+ , withPython ? false, python3
+ , withTcl ? false, tcl
+ , withCyrus ? true, cyrus_sasl
+-, withUnicode ? true, icu
+ , withZlib ? true, zlib
+ , withIPv6 ? true
+-, withDebug ? false
+ }:
+ 
++let
++  inherit (lib)
++    cmakeBool
++  ;
++in
++
+ stdenv.mkDerivation rec {
+   pname = "znc";
+-  version = "1.8.2";
++  version = "1.9.0";
+ 
+   src = fetchurl {
+     url = "https://znc.in/releases/archive/${pname}-${version}.tar.gz";
+-    sha256 = "03fyi0j44zcanj1rsdx93hkdskwfvhbywjiwd17f9q1a7yp8l8zz";
++    hash = "sha256-i5nJ27IcEwlwUHNGC+m/rLb3sOg6Ff5dS3FAIBs50qE=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  postPatch = ''
++    substituteInPlace znc.pc.cmake.in \
++      --replace-fail '$'{exec_prefix}/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@ \
++      --replace-fail '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
++      --replace-fail '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
+ 
+-  buildInputs = [ openssl ]
++  buildInputs = [
++    icu
++    openssl
++  ] ++ lib.optional withArgon2 libargon2
++    ++ lib.optionals withI18N [ boost gettext ]
+     ++ lib.optional withPerl perl
+     ++ lib.optional withPython python3
+     ++ lib.optional withTcl tcl
+     ++ lib.optional withCyrus cyrus_sasl
+-    ++ lib.optional withUnicode icu
+     ++ lib.optional withZlib zlib;
+ 
+-  configureFlags = [
+-    (lib.enableFeature withPerl "perl")
+-    (lib.enableFeature withPython "python")
+-    (lib.enableFeature withTcl "tcl")
+-    (lib.withFeatureAs withTcl "tcl" "${tcl}/lib")
+-    (lib.enableFeature withCyrus "cyrus")
+-  ] ++ lib.optionals (!withIPv6) [ "--disable-ipv6" ]
+-    ++ lib.optionals withDebug [ "--enable-debug" ];
++  cmakeFlags = [
++    (cmakeBool "WANT_ARGON" withArgon2)
++    (cmakeBool "WANT_I18N" withI18N)
++    (cmakeBool "WANT_PERL" withPerl)
++    (cmakeBool "WANT_PYTHON" withPython)
++    (cmakeBool "WANT_TCL" withTcl)
++    (cmakeBool "WANT_CYRUS" withCyrus)
++    (cmakeBool "WANT_ZLIB" withZlib)
++    (cmakeBool "WANT_IPV6" withIPv6)
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/znc/znc/blob/znc-${version}/ChangeLog.md";
+     description = "Advanced IRC bouncer";
+     homepage = "https://wiki.znc.in/ZNC";
+     maintainers = with maintainers; [ schneefux lnl7 ];

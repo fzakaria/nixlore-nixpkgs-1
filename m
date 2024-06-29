@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocamlbuild: 0.14.3 -> 0.15.0
-Date: Sat, 29 Jun 2024 14:52:43 +0000
-Message-ID: <323393.patch.6cbd5fdd190d@nixpkgs.nixlore.dev>
-In-Reply-To: <323393@nixpkgs.nixlore.dev>
-References: <323393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alfis: 0.8.4 -> 0.8.4-unstable-2024-03-08
+Date: Sat, 29 Jun 2024 14:56:08 +0000
+Message-ID: <323394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323393/commits/6cbd5fdd190d4f1f64b0a6e621a16ade5d518110
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323394
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/ocamlbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+alfis: 0.8.4 -> 0.8.4-unstable-2024-03-08
 
-diff --git a/pkgs/development/tools/ocaml/ocamlbuild/default.nix b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
-index 98a48c27742c..0c8fd4b4e7b4 100644
---- a/pkgs/development/tools/ocaml/ocamlbuild/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, ocaml, findlib }:
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-ocamlbuild";
--  version = "0.14.3";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml";
-     repo = "ocamlbuild";
-     rev = version;
--    sha256 = "sha256-dfcNu4ugOYu/M0rRQla7lXum/g1UzncdLGmpPYo0QUM=";
-+    sha256 = "sha256-j4Nd5flyvshIo+XFtBS0fKqdd9YcxYsjE7ty6rZLDRc=";
-   };
- 
-   createFindlibDestdir = true;
+I don't care about this package. Only fixing to lower failed builds at hydra:
+- https://hydra.nixos.org/build/263764679/nixlog/1
+
+CC @misuzu
+
+(Not moving to `by-name` because there are extra arguments at top-level.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323394
+base-commit: 01670753c486e654ab460465a6f072cfebc39584

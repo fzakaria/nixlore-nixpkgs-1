@@ -1,22 +1,29 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gb-studio: init at 3.1.0
-Date: Sat, 29 Jun 2024 15:14:20 +0000
-Message-ID: <268959.rc1659861466@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 15:17:36 +0000
+Message-ID: <268959.rc1659865485@nixpkgs.nixlore.dev>
 In-Reply-To: <268959.patch.b5aefaee8bb6@nixpkgs.nixlore.dev>
 References: <268959@nixpkgs.nixlore.dev> <268959.patch.b5aefaee8bb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268959#discussion_r1659861466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268959#discussion_r1659865485
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3846,6 +3846,8 @@ with pkgs;
->  
->    gams = callPackage ../tools/misc/gams (config.gams or {});
->  
-> +  gb-studio = callPackage ../development/tools/gb-studio { };
+> diff --git a/pkgs/development/tools/gb-studio/default.nix b/pkgs/development/tools/gb-studio/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      startupNotify = true;
+> +      categories = [ "GNOME" "GTK" "Utility" ];
+> +    };
+> +    # bash
+> +  in ''
+> +    mv "$out/bin/${pname}-${version}" "$out/bin/${pname}"
+> +    mkdir -p $out/share/applications
+> +    cp ${desktopItem}/share/applications/*.desktop $out/share/applications
 
-please move this to `pkgs/by-name` and remove this line
+```suggestion
+    install -Dm444 ${desktopItem}/share/applications/*.desktop -t $out/share/applications
+```

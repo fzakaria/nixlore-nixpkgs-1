@@ -1,33 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Jakuzure Nonon" <shin@posteo.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] vimPlugins.otter-nvim: add dependencies
-Date: Sat, 29 Jun 2024 02:41:27 +0000
-Message-ID: <323292.patch.495e75660212@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] glasskube: 0.2.1 -> 0.11.0
+Date: Sat, 29 Jun 2024 02:41:28 +0000
+Message-ID: <323292.patch.49a45f73f7d7@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/495e75660212de52b95246f070aaffcde35aa999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/49a45f73f7d7e7d5763a1b9525d577b209c6a407
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/gl/glasskube/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 1eb32501131a..45eba612a092 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1229,6 +1229,10 @@
-     dependencies = with self; [ (nvim-treesitter.withPlugins (p: [ p.org ])) ];
-   };
+diff --git a/pkgs/by-name/gl/glasskube/package.nix b/pkgs/by-name/gl/glasskube/package.nix
+index 029f86e2300c..38fea1d79c1d 100644
+--- a/pkgs/by-name/gl/glasskube/package.nix
++++ b/pkgs/by-name/gl/glasskube/package.nix
+@@ -7,12 +7,12 @@
+ }:
  
-+  otter-nvim = super.otter-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-lspconfig nvim-treesitter ];
-+  };
-+
-   overseer-nvim = super.overseer-nvim.overrideAttrs {
-     doCheck = true;
-     checkPhase = ''
+ let
+-  version = "0.2.1";
++  version = "0.11.0";
+   gitSrc = fetchFromGitHub {
+     owner = "glasskube";
+     repo = "glasskube";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yHktQZ/s3RYcRQd0U+0VTnLOMTyRmlny9RtAdfFT6J8=";
++    hash = "sha256-onpW7YolM05C1BKb7vgH6Y2XFNbigRTueMqjzuFWERo=";
+   };
+   web-bundle = buildNpmPackage rec {
+     inherit version;
+@@ -20,7 +20,7 @@ let
+ 
+     src = gitSrc;
+ 
+-    npmDepsHash = "sha256-WKwEAVMG6r/ZFmxgLR+zJCW8F2DOHxpWDYqhX/vcdrs=";
++    npmDepsHash = "sha256-V4lB+lgnurEo4BPVQDIYxdzKczPPDa6QEFaTAm+go88=";
+ 
+     dontNpmInstall = true;
+ 
+@@ -40,7 +40,7 @@ in buildGoModule rec {
+ 
+   src = gitSrc;
+ 
+-  vendorHash = "sha256-ADa3nQZ/5K9m0aB5NwGQpjqhGwAne5pN2Z5RUb3eEcU=";
++  vendorHash = "sha256-besBympQMvdsD25nndyRkcA8v3wMQUb52VCwvtopgPc=";
+ 
+   CGO_ENABLED = 0;
+ 

@@ -1,22 +1,34 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.ghc98: fix singletons packages
-Date: Sat, 29 Jun 2024 01:30:33 +0000
-Message-ID: <323273.rc1659462166@nixpkgs.nixlore.dev>
-In-Reply-To: <323273.patch.45c7333061d2@nixpkgs.nixlore.dev>
-References: <323273@nixpkgs.nixlore.dev> <323273.patch.45c7333061d2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_sile:_0.14.17_=E2=86=92_0.15.5?=
+Date: Sat, 29 Jun 2024 01:35:17 +0000
+Message-ID: <323256.rc1659468092@nixpkgs.nixlore.dev>
+In-Reply-To: <323256.patch.778b4f84011e@nixpkgs.nixlore.dev>
+References: <323256@nixpkgs.nixlore.dev> <323256.patch.778b4f84011e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323273#discussion_r1659462166
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323256#discussion_r1659468092
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-> @@ -125,6 +125,7 @@ extra-packages:
->    - ShellCheck == 0.9.0                 # 2024-03-21: pinned by haskell-ci
->    - versions < 6                        # 2024-04-22: required by spago-0.21
->    - fsnotify < 0.4                      # 2024-04-22: required by spago-0.21
-> +  - th-desugar == 1.16                  # 2024-06-28: preserve for GHC 9.8
+> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+> @@ -42,56 +44,69 @@ let
+> [...]
+> -  version = "0.14.17";
+> +  version = "0.15.4";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/sile-typesetter/sile/releases/download/v${finalAttrs.version}/sile-${finalAttrs.version}.tar.xz";
+> -    sha256 = "sha256-f4m+3s7au1FoJQrZ3YDAntKJyOiMPQ11bS0dku4GXgQ=";
+> +    url = "https://github.com/sile-typesetter/sile/releases/download/v${finalAttrs.version}/sile-${finalAttrs.version}.tar.zst";
+> +    sha256 = "0n13kv1pabqccjycswcfafhks54l9ck6k8dfkd436jggharkgn1m";
 
-I hope this is the correct way to force a specific version into hackage-packages.nix :+1:
+generally SRI hash is preferred (you could get this hash from e.g., `nix-hash --to-sri --type sha256 0n13kv1pabqccjycswcfafhks54l9ck6k8dfkd436jggharkgn1m`)
+
+`zstd` is moved in here to facilitate `fetchCargoTarball`
+
+```suggestion
+    hash = "sha256-Ndg3s4LvSTNIm66haSZLlBQ9oVOOcc28ZAwvdcOeI1g=";
+    nativeBuildInputs = [ zstd ];
+```

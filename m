@@ -1,96 +1,71 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mozilla-django-oidc: init at 4.0.1
-Date: Sat, 29 Jun 2024 17:20:16 +0000
-Message-ID: <323423.patch.61af1cf10ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/peering-manager: add oidc support
+Date: Sat, 29 Jun 2024 17:20:17 +0000
+Message-ID: <323423.patch.41ef0e02f060@nixpkgs.nixlore.dev>
 In-Reply-To: <323423@nixpkgs.nixlore.dev>
 References: <323423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323423/commits/61af1cf10ae7852b32411321f53a3a06d39e6e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323423/commits/41ef0e02f060827317ad03386711ae589c6e96e3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yureka <yuka@yuka.dev>
+Co-authored-by: Jenny <me@netali.de>
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-(cherry picked from commit 526eb4b3f73503097efa0326734602e7ba0f1745)
+(cherry picked from commit c4d2c90da0608ec7d0a3fb504570e07b5bd2b5ef)
 ---
- .../mozilla-django-oidc/default.nix           | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/mozilla-django-oidc/default.nix
+ .../services/web-apps/peering-manager.nix     | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mozilla-django-oidc/default.nix b/pkgs/development/python-modules/mozilla-django-oidc/default.nix
-new file mode 100644
-index 000000000000..78c24b8b0b78
---- /dev/null
-+++ b/pkgs/development/python-modules/mozilla-django-oidc/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, djangorestframework
-+, django
-+, josepy
-+, requests
-+, cryptography
-+}:
+diff --git a/nixos/modules/services/web-apps/peering-manager.nix b/nixos/modules/services/web-apps/peering-manager.nix
+index c85cb76e5ea1..acdc39374529 100644
+--- a/nixos/modules/services/web-apps/peering-manager.nix
++++ b/nixos/modules/services/web-apps/peering-manager.nix
+@@ -16,6 +16,8 @@ let
+       ln -s ${configFile} $out/opt/peering-manager/peering_manager/configuration.py
+     '' + lib.optionalString cfg.enableLdap ''
+       ln -s ${cfg.ldapConfigPath} $out/opt/peering-manager/peering_manager/ldap_config.py
++    '' + lib.optionalString cfg.enableOidc ''
++      ln -s ${cfg.oidcConfigPath} $out/opt/peering-manager/peering_manager/oidc_config.py
+     '';
+   })).override {
+     inherit (cfg) plugins;
+@@ -139,6 +141,24 @@ in {
+         See the [documentation](https://peering-manager.readthedocs.io/en/stable/setup/6-ldap/#configuration) for possible options.
+       '';
+     };
 +
-+buildPythonPackage rec {
-+  pname = "mozilla-django-oidc";
-+  version = "4.0.1";
-+  pyproject = true;
++    enableOidc = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enable OIDC-Authentication for Peering Manager.
 +
-+  src = fetchFromGitHub {
-+    owner = "mozilla";
-+    repo = "mozilla-django-oidc";
-+    rev = version;
-+    hash = "sha256-72F1aLLIId+YClTrpOz3bL8LSq6ZhZjjtv8V/GJGkqs=";
-+  };
++        This requires a configuration file being pass through `oidcConfigPath`.
++      '';
++    };
 +
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    djangorestframework
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    PYTHONPATH=.:$PYTHONPATH DJANGO_SETTINGS_MODULE=tests.settings django-admin test
-+
-+    runHook postCheck
-+  '';
-+
-+  dependencies = [
-+    django
-+    josepy
-+    requests
-+    cryptography
-+  ];
-+
-+  meta = {
-+    description = "Django OpenID Connect library";
-+    homepage = "https://github.com/mozilla/mozilla-django-oidc";
-+    changelog = "https://github.com/mozilla/mozilla-django-oidc/releases/tag/${src.rev}";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64f900c38f0a..0bc6744bfed5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7701,6 +7701,8 @@ self: super: with self; {
++    oidcConfigPath = mkOption {
++      type = types.path;
++      description = ''
++        Path to the Configuration-File for OIDC-Authentication, will be loaded as `oidc_config.py`.
++        See the [documentation](https://peering-manager.readthedocs.io/en/stable/setup/6b-oidc/#configuration) for possible options.
++      '';
++    };
+   };
  
-   mox3 = callPackage ../development/python-modules/mox3 { };
+   config = lib.mkIf cfg.enable {
+@@ -173,7 +193,10 @@ in {
+           PEERINGDB_API_KEY = file.readline()
+       '';
  
-+  mozilla-django-oidc = callPackage ../development/python-modules/mozilla-django-oidc { };
-+
-   mpd2 = callPackage ../development/python-modules/mpd2 { };
+-      plugins = lib.mkIf cfg.enableLdap (ps: [ ps.django-auth-ldap ]);
++      plugins = (ps:
++        (lib.optionals cfg.enableLdap [ ps.django-auth-ldap ]) ++
++        (lib.optionals cfg.enableOidc (with ps; [ mozilla-django-oidc pyopenssl josepy ]))
++      );
+     };
  
-   mpegdash = callPackage ../development/python-modules/mpegdash { };
+     system.build.peeringManagerPkg = pkg;

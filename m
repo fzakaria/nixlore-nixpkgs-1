@@ -1,101 +1,106 @@
-From: "Matteo Pacini" <matteo@codecraft.it>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] tinyfugue: darwin support
-Date: Sat, 29 Jun 2024 02:40:56 +0000
-Message-ID: <323292.patch.78f5dc4e7a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Discord updates
+Date: Sat, 29 Jun 2024 02:40:57 +0000
+Message-ID: <323292.patch.76551701c130@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/78f5dc4e7a40eb48410a102aef159a003619bbd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/76551701c130bd08fb6722cdd9b95d75bd021634
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tinyfugue/001-darwin-fixes.patch | 27 +++++++++++++++++++++
- pkgs/games/tinyfugue/default.nix            | 24 ++++++++++++------
- 2 files changed, 44 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/games/tinyfugue/001-darwin-fixes.patch
+discord: 0.0.56 -> 0.0.58
 
-diff --git a/pkgs/games/tinyfugue/001-darwin-fixes.patch b/pkgs/games/tinyfugue/001-darwin-fixes.patch
-new file mode 100644
-index 000000000000..4a65f274f98d
---- /dev/null
-+++ b/pkgs/games/tinyfugue/001-darwin-fixes.patch
-@@ -0,0 +1,27 @@
-+diff --git a/src/malloc.h b/src/malloc.h
-+index cc4d3bf..bbf78cd 100644
-+--- a/src/malloc.h
-++++ b/src/malloc.h
-+@@ -34,6 +34,10 @@ extern int low_memory_warning;
-+ # define realloc(ptr, size)		mrealloc(NULL, ptr, size)
-+ # define free(ptr)			mfree(NULL, ptr)
-+ #else
-++#ifdef __APPLE__
-++    #include <stdlib.h>
-++    #include <sys/types.h>
-++#endif
-+ # define mmalloc(md, size)		malloc(size)
-+ # define mcalloc(md, size)		calloc(size)
-+ # define mrealloc(md, ptr, size)	realloc(ptr, size)
-+diff --git a/src/tfio.c b/src/tfio.c
-+index 2cd2103..8640f2b 100644
-+--- a/src/tfio.c
-++++ b/src/tfio.c
-+@@ -70,6 +70,7 @@ static void fileputs(const char *str, FILE *fp);
-+ static void filenputs(const char *str, int n, FILE *fp);
-+ static void queueputline(conString *line, TFILE *file);
-+ 
-++extern void    main_loop(void);
-+ 
-+ void init_tfio(void)
-+ {
-diff --git a/pkgs/games/tinyfugue/default.nix b/pkgs/games/tinyfugue/default.nix
-index 6cb80663bdb7..a10c35f96796 100644
---- a/pkgs/games/tinyfugue/default.nix
-+++ b/pkgs/games/tinyfugue/default.nix
-@@ -1,6 +1,11 @@
--{ lib, stdenv, fetchurl, ncurses, zlib
--, openssl ? null
--, sslSupport ? true
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  ncurses,
-+  zlib,
-+  openssl,
-+  sslSupport ? true,
- }:
- 
- assert sslSupport -> openssl != null;
-@@ -24,11 +29,16 @@ stdenv.mkDerivation rec {
-     sha256 = "12fra2fdwqj6ilv9wdkc33rkj343rdcf5jyff4yiwywlrwaa2l1p";
-   };
- 
-+  patches = [
-+    ./001-darwin-fixes.patch
-+  ];
-+
-   configureFlags = optional (!sslSupport) "--disable-ssl";
- 
--  buildInputs =
--    [ ncurses zlib ]
--    ++ optional sslSupport openssl;
-+  buildInputs = [
-+    ncurses
-+    zlib
-+  ] ++ optional sslSupport openssl;
- 
-   # Workaround build failure on -fno-common toolchains like upstream
-   # gcc-10. Otherwise build fails as:
-@@ -45,7 +55,7 @@ stdenv.mkDerivation rec {
-       with any type of text MUD.
-     '';
-     license = licenses.gpl2;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = [ maintainers.KibaFox ];
-   };
- }
+discord-ptb: 0.0.90 -> 0.0.92
+
+discord-canary: 0.0.431 -> 0.0.438
+
+discord-development: 0.0.19 -> 0.0.21
+
+pkgsCross.aarch64-darwin.discord: 0.0.307 -> 0.0.309
+
+pkgsCross.aarch64-darwin.discord-ptb: 0.0.119 -> 0.0.121
+
+pkgsCross.aarch64-darwin.discord-canary: 0.0.531 -> 0.0.547
+
+pkgsCross.aarch64-darwin.discord-development: 0.0.41 -> 0.0.43
+---
+ .../instant-messengers/discord/default.nix    | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 7c0d9c7b1e5a..6b4af03b5e6b 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,52 +2,52 @@
+ let
+   versions =
+     if stdenv.isLinux then {
+-      stable = "0.0.56";
+-      ptb = "0.0.90";
+-      canary = "0.0.431";
+-      development = "0.0.19";
++      stable = "0.0.58";
++      ptb = "0.0.92";
++      canary = "0.0.438";
++      development = "0.0.21";
+     } else {
+-      stable = "0.0.307";
+-      ptb = "0.0.119";
+-      canary = "0.0.531";
+-      development = "0.0.41";
++      stable = "0.0.309";
++      ptb = "0.0.121";
++      canary = "0.0.547";
++      development = "0.0.43";
+     };
+   version = versions.${branch};
+   srcs = rec {
+     x86_64-linux = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        hash = "sha256-HpdsvzWtB4AoqZXf7LV0J50/OQDsYgK8bkQ1HGvu7Ec=";
++        hash = "sha256-YkyniFgkD4GMxUya+/Ke5fxosZKHKyc4+cAx3HI4w8c=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-75YnLhgNTd7pwpTE9qSIF0rzBwmGJ/CYa+YgN3OQZ2w=";
++        hash = "sha256-1HbTRWl1w9cu7D4NNFGVbHk1hvRmMywH+q2qA4+nokc=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        hash = "sha256-59Sv3U3osfk+QoXgorpqK7CU0nJBdpFOMkoGRgHN3v8=";
++        hash = "sha256-z2SsI1vmaW1HjBDkJEH468xPuyAqigOIbRDtaL4Lgxc=";
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        hash = "sha256-RP6SUM4DW3JhddSbJX6Xg8EE4iqCkSOgBL1oa7Zwp/E=";
++        hash = "sha256-LgRrQ2z0/mx9Xvkb7hOrhmOqaETiBITgJDO9vce/wtk=";
+       };
+     };
+     x86_64-darwin = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+-        hash = "sha256-FBYxQhtwctMQ8ByOgAVncWh5297k1Vh95w/rWnZg9Fw=";
++        hash = "sha256-9Tfn+dxvhgNjSdfj8Irb/5VU3kn39DX6hdKkppJ6HeU=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
+-        hash = "sha256-Y5t6ndecfRf3zVfYEvFGiFinQxRSa7VyfnkAors8VPY=";
++        hash = "sha256-3Lk+kPZcBqznIELVMdA6dRpCOaOuRrchmfHv/EAyyOQ=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+-        hash = "sha256-eMJ/OKi+k92QEk140UW3RIi5G/UFlR6mW9f8kPZbFaw=";
++        hash = "sha256-ec2XF3023bQn/85i1xO8tTuYuprtsaL9exqRiZam36A=";
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+-        hash = "sha256-RiGyca/zjPpENgcq9KnRh5G4YArrUOQeueUdUBgZgjo=";
++        hash = "sha256-PZS7LHJExi+fb7G4CnIFk4KQx9/cL4ALXwzOcLx4sWU=";
+       };
+     };
+     aarch64-darwin = x86_64-darwin;

@@ -1,27 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Sat, 29 Jun 2024 05:33:11 +0000
-Message-ID: <312900.rc1659607406@nixpkgs.nixlore.dev>
-In-Reply-To: <312900.rc1658857209@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev> <312900.rc1658857209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
+Date: Sat, 29 Jun 2024 15:17:54 +0000
+Message-ID: <312995.c2198228671@nixpkgs.nixlore.dev>
+In-Reply-To: <312995@nixpkgs.nixlore.dev>
+References: <312995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1659607406
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#issuecomment-2198228671
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        --replace-quiet '/usr/bin/' "$out/bin/" \
-> +        --replace-quiet '/usr/lib/' "$out/lib/" \
-> +        --replace-quiet '/usr/share/' "$out/share/"
-> +    done < <(grep --files-with-matches --null --recursive '/usr/' .)
-> +  '';
-> +
-> +  preFixup = ''
-> +    wrapProgram $out/bin/IMSProg_database_update \
-
-`IMSProg_database_update` is a bash script, not a QT application
+@fabaff This PR should be ready to merge and your comment should have been addressed. If you could look at it, it would be nice :)

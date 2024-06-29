@@ -1,151 +1,127 @@
 From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] neovim-remote: move to pkgs/by-name
-Date: Sat, 29 Jun 2024 22:41:51 +0000
-Message-ID: <323473.patch.e48652272353@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] neovim-gtk: move to pkgs/by-name
+Date: Sat, 29 Jun 2024 22:41:52 +0000
+Message-ID: <323473.patch.443f4807e80a@nixpkgs.nixlore.dev>
 In-Reply-To: <323473@nixpkgs.nixlore.dev>
 References: <323473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323473/commits/e486522723531bc62eea6431c687d071272ce386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323473/commits/443f4807e80a692db32e8faa08ed5d1895839acb
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/neovim/neovim-remote.nix          | 52 -------------------
- pkgs/by-name/ne/neovim-remote/package.nix     | 52 +++++++++++++++++++
+ .../editors/neovim/neovim-gtk.nix             | 40 -------------------
+ pkgs/by-name/ne/neovim-gtk/package.nix        | 40 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 52 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/editors/neovim/neovim-remote.nix
- create mode 100644 pkgs/by-name/ne/neovim-remote/package.nix
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/editors/neovim/neovim-gtk.nix
+ create mode 100644 pkgs/by-name/ne/neovim-gtk/package.nix
 
-diff --git a/pkgs/applications/editors/neovim/neovim-remote.nix b/pkgs/applications/editors/neovim/neovim-remote.nix
+diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
 deleted file mode 100644
-index f85d379faa85..000000000000
---- a/pkgs/applications/editors/neovim/neovim-remote.nix
+index eebb980f85cb..000000000000
+--- a/pkgs/applications/editors/neovim/neovim-gtk.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,40 +0,0 @@
 -{ lib
+-, rustPlatform
 -, fetchFromGitHub
--, python3
--, neovim
--, fetchpatch
+-, wrapGAppsHook4
+-, pkg-config
+-, gdk-pixbuf
+-, gtk4
+-, pango
+-, vte-gtk4
 -}:
 -
--with python3.pkgs; buildPythonApplication rec {
--  pname = "neovim-remote";
--  version = "2.5.1";
+-rustPlatform.buildRustPackage rec {
+-  pname = "neovim-gtk";
+-  version = "1.0.4";
 -
 -  src = fetchFromGitHub {
--    owner = "mhinz";
--    repo = "neovim-remote";
+-    owner = "Lyude";
+-    repo = pname;
 -    rev = "v${version}";
--    sha256 = "0lbz4w8hgxsw4k1pxafrl3rhydrvi5jc6vnsmkvnhh6l6rxlmvmq";
+-    hash = "sha256-inva7pYwOw3bXvFeKZ4aKSQ65iCat5HxM+NME8jN4/I=";
 -  };
 -
--  patches = [
--    # Fix a compatibility issue with neovim 0.8.0
--    (fetchpatch {
--      url = "https://github.com/mhinz/neovim-remote/commit/56d2a4097f4b639a16902390d9bdd8d1350f948c.patch";
--      hash = "sha256-/PjE+9yfHtOUEp3xBaobzRM8Eo2wqOhnF1Es7SIdxvM=";
--    })
--  ];
+-  cargoHash = "sha256-9eZwCOP4xQtFOieqVRBAdXZrXmzdnae6PexGJ/eCyYc=";
 -
--  propagatedBuildInputs = [
--    pynvim
--    psutil
--    setuptools
--  ];
+-  nativeBuildInputs = [ wrapGAppsHook4 pkg-config ];
 -
--  nativeCheckInputs = [
--    neovim
--    pytestCheckHook
--  ];
+-  buildInputs = [ gdk-pixbuf gtk4 pango vte-gtk4 ];
 -
--  doCheck = !stdenv.isDarwin;
--
--  preCheck = ''
--    export HOME="$(mktemp -d)"
+-  postInstall = ''
+-    make PREFIX=$out install-resources
 -  '';
 -
 -  meta = with lib; {
--    description = "Tool that helps controlling nvim processes from a terminal";
--    homepage = "https://github.com/mhinz/neovim-remote/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ edanaher ];
--    platforms = platforms.unix;
--    mainProgram = "nvr";
+-    description = "Gtk ui for neovim";
+-    homepage = "https://github.com/Lyude/neovim-gtk";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ aleksana ];
+-    mainProgram = "nvim-gtk";
 -  };
 -}
-diff --git a/pkgs/by-name/ne/neovim-remote/package.nix b/pkgs/by-name/ne/neovim-remote/package.nix
+diff --git a/pkgs/by-name/ne/neovim-gtk/package.nix b/pkgs/by-name/ne/neovim-gtk/package.nix
 new file mode 100644
-index 000000000000..f85d379faa85
+index 000000000000..eebb980f85cb
 --- /dev/null
-+++ b/pkgs/by-name/ne/neovim-remote/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/ne/neovim-gtk/package.nix
+@@ -0,0 +1,40 @@
 +{ lib
++, rustPlatform
 +, fetchFromGitHub
-+, python3
-+, neovim
-+, fetchpatch
++, wrapGAppsHook4
++, pkg-config
++, gdk-pixbuf
++, gtk4
++, pango
++, vte-gtk4
 +}:
 +
-+with python3.pkgs; buildPythonApplication rec {
-+  pname = "neovim-remote";
-+  version = "2.5.1";
++rustPlatform.buildRustPackage rec {
++  pname = "neovim-gtk";
++  version = "1.0.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "mhinz";
-+    repo = "neovim-remote";
++    owner = "Lyude";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0lbz4w8hgxsw4k1pxafrl3rhydrvi5jc6vnsmkvnhh6l6rxlmvmq";
++    hash = "sha256-inva7pYwOw3bXvFeKZ4aKSQ65iCat5HxM+NME8jN4/I=";
 +  };
 +
-+  patches = [
-+    # Fix a compatibility issue with neovim 0.8.0
-+    (fetchpatch {
-+      url = "https://github.com/mhinz/neovim-remote/commit/56d2a4097f4b639a16902390d9bdd8d1350f948c.patch";
-+      hash = "sha256-/PjE+9yfHtOUEp3xBaobzRM8Eo2wqOhnF1Es7SIdxvM=";
-+    })
-+  ];
++  cargoHash = "sha256-9eZwCOP4xQtFOieqVRBAdXZrXmzdnae6PexGJ/eCyYc=";
 +
-+  propagatedBuildInputs = [
-+    pynvim
-+    psutil
-+    setuptools
-+  ];
++  nativeBuildInputs = [ wrapGAppsHook4 pkg-config ];
 +
-+  nativeCheckInputs = [
-+    neovim
-+    pytestCheckHook
-+  ];
++  buildInputs = [ gdk-pixbuf gtk4 pango vte-gtk4 ];
 +
-+  doCheck = !stdenv.isDarwin;
-+
-+  preCheck = ''
-+    export HOME="$(mktemp -d)"
++  postInstall = ''
++    make PREFIX=$out install-resources
 +  '';
 +
 +  meta = with lib; {
-+    description = "Tool that helps controlling nvim processes from a terminal";
-+    homepage = "https://github.com/mhinz/neovim-remote/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ edanaher ];
-+    platforms = platforms.unix;
-+    mainProgram = "nvr";
++    description = "Gtk ui for neovim";
++    homepage = "https://github.com/Lyude/neovim-gtk";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ aleksana ];
++    mainProgram = "nvim-gtk";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5020c42dfb9..854de263419f 100644
+index 854de263419f..b45470710b3a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34950,8 +34950,6 @@ with pkgs;
+@@ -34944,8 +34944,6 @@ with pkgs;
+   };
+   neovim = wrapNeovim neovim-unwrapped { };
+ 
+-  neovim-gtk = callPackage ../applications/editors/neovim/neovim-gtk.nix { };
+-
+   gnvim-unwrapped = callPackage ../applications/editors/neovim/gnvim { };
  
    gnvim = callPackage ../applications/editors/neovim/gnvim/wrapper.nix { };
- 
--  neovim-remote = callPackage ../applications/editors/neovim/neovim-remote.nix { };
--
-   viw = callPackage ../applications/editors/viw { };
- 
-   virter = callPackage ../applications/virtualization/virter { };

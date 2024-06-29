@@ -1,104 +1,40 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/hound: convert config to free-form type, add config check
-Date: Sat, 29 Jun 2024 02:41:01 +0000
-Message-ID: <323292.patch.e6979857a3f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] komikku: 1.48.1 -> 1.49.0
+Date: Sat, 29 Jun 2024 02:41:02 +0000
+Message-ID: <323292.patch.1167d1899194@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/e6979857a3f27142696fcd5b909cce741e9cedb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/1167d1899194d97f48eb7c69a1a5610d94f814b0
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/search/hound.nix | 47 +++++++++++++------------
- 1 file changed, 24 insertions(+), 23 deletions(-)
+ pkgs/applications/graphics/komikku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/search/hound.nix b/nixos/modules/services/search/hound.nix
-index 0a6abc61c134..054f8c71c84b 100644
---- a/nixos/modules/services/search/hound.nix
-+++ b/nixos/modules/services/search/hound.nix
-@@ -2,9 +2,11 @@
- with lib;
- let
-   cfg = config.services.hound;
-+  settingsFormat = pkgs.formats.json { };
- in {
-   imports = [
-     (lib.mkRemovedOptionModule [ "services" "hound" "extraGroups" ] "Use users.users.hound.extraGroups instead")
-+    (lib.mkChangedOptionModule [ "services" "hound" "config" ] [ "services" "hound" "settings" ] (config: builtins.fromJSON config.services.hound.config))
-   ];
+diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
+index 6d938fe4bddc..9b6e71057aa2 100644
+--- a/pkgs/applications/graphics/komikku/default.nix
++++ b/pkgs/applications/graphics/komikku/default.nix
+@@ -19,7 +19,7 @@
  
-   meta.maintainers = with maintainers; [ SuperSandro2000 ];
-@@ -40,22 +42,22 @@ in {
-         '';
-       };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.48.1";
++  version = "1.49.0";
  
--      config = mkOption {
--        type = types.str;
--        description = ''
--          The full configuration of the Hound daemon. Note the dbpath
--          should be an absolute path to a writable location on disk.
--        '';
-+      settings = mkOption {
-+        type = settingsFormat.type;
-         example = literalExpression ''
-           {
--            "max-concurrent-indexers" : 2,
--            "repos" : {
--                "nixpkgs": {
--                  "url" : "https://www.github.com/NixOS/nixpkgs.git"
--                }
--            }
-+            max-concurrent-indexers = 2;
-+            repos.nixpkgs.url = "https://www.github.com/NixOS/nixpkgs.git";
-           }
-         '';
-+        description = ''
-+          The full configuration of the Hound daemon.
-+          See the upstream documentation <https://github.com/hound-search/hound/blob/main/docs/config-options.md> for details.
-+
-+          :::{.note}
-+          The `dbpath` should be an absolute path to a writable directory.
-+          :::.com/hound-search/hound/blob/main/docs/config-options.md>.
-+        '';
-       };
+   format = "other";
  
-       listen = mkOption {
-@@ -83,16 +85,15 @@ in {
-       };
-     };
- 
--    systemd.services.hound = let
--      configFile = pkgs.writeTextFile {
--        name = "hound.json";
--        text = cfg.config;
--        checkPhase = ''
--          # check if the supplied text is valid json
--          ${lib.getExe pkgs.jq} . $target > /dev/null
--        '';
--      };
--    in {
-+    environment.etc."hound/config.json".source = pkgs.writeTextFile {
-+      name = "hound-config";
-+      text = builtins.toJSON cfg.settings;
-+      checkPhase = ''
-+        ${cfg.package}/bin/houndd -check-conf -conf $out
-+      '';
-+    };
-+
-+    systemd.services.hound = {
-       description = "Hound Code Search";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-@@ -101,7 +102,7 @@ in {
-         Group = cfg.group;
-         WorkingDirectory = cfg.home;
-         ExecStartPre = "${pkgs.git}/bin/git config --global --replace-all http.sslCAinfo /etc/ssl/certs/ca-certificates.crt";
--        ExecStart = "${cfg.package}/bin/houndd -addr ${cfg.listen} -conf ${configFile}";
-+        ExecStart = "${cfg.package}/bin/houndd -addr ${cfg.listen} -conf /etc/hound/config.json";
-       };
-     };
+@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     rev = "v${version}";
+-    hash = "sha256-U4MmVK75tPYJStJ0RRjfbzSbpGLJ07rJg6ClHI+tAfM=";
++    hash = "sha256-AMlhhsbwLhofV/Sy/EXuE4l0UAwZf2Gxn9+x3MHno4Y=";
    };
+ 
+   nativeBuildInputs = [

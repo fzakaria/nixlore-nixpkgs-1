@@ -1,83 +1,59 @@
-From: "Michael Franzl" <michael@franzl.name>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos/virtualisation: increase priority for libvirt NSS modules
-Date: Sat, 29 Jun 2024 02:40:24 +0000
-Message-ID: <323292.patch.cae086d605f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] router: 1.30.1 -> 1.49.1
+Date: Sat, 29 Jun 2024 02:40:25 +0000
+Message-ID: <323292.patch.248925b8c86c@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/cae086d605f9f1b6f911846acd81e4a223899da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/248925b8c86c379874d7f9939d669e1278666542
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `services.resolved` is enabled, then `resolve [!UNAVAIL=return]`
-is added to `system.nssDatabases.hosts` with priority 501,
-which prevents lower-priority NSS modules from running
-unless systemd-resolved is not available.
-
-Quoting from `man nss-resolve`:
-
-> To activate the NSS module, add "resolve [!UNAVAIL=return]" to the line
-> starting with "hosts:" in /etc/nsswitch.conf. Specifically, it is
-> recommended to place "resolve" early in /etc/nsswitch.conf's "hosts:"
-> line. It should be before the "files" entry, since systemd-resolved
-> supports /etc/hosts internally, but with caching. To the contrary, it
-> should be after "mymachines", to give hostnames given to local VMs and
-> containers precedence over names received over DNS. Finally, we
-> recommend placing "dns" somewhere after "resolve", to fall back to
-> nss-dns if systemd-resolved.service is not available.
-
-Note that the man page (just) recommends "early" and means with this
-"before the 'files' and 'dns' entries". It does not insist on being
-first or excluding other modules.
-
-For this reason, libvirt NSS modules should run before the `resolve`
-module. They should come right next to `mymachines` because both are
-conceptually very similar -- they resolve local VMs/containers.
-
-Since the data source of the libvirt NSS modules are local
-plain text files (see source code of the libvirt NSS module),
-no performance impact is expected form this raise of priorities.
-
-Other NSS modules in NixOS also explicitly set their priority, which is
-why this change increases consistency.
-
-Fixes #322022
+Co-authored-by: Thomas Gerbet <thomas@gerbet.me>
 ---
- nixos/modules/system/boot/systemd.nix     | 2 +-
- nixos/modules/virtualisation/libvirtd.nix | 7 ++++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/servers/http/router/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 14a4ab596b52..76a6751b0570 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -489,7 +489,7 @@ in
-     system.nssModules = [ cfg.package.out ];
-     system.nssDatabases = {
-       hosts = (mkMerge [
--        (mkOrder 400 ["mymachines"]) # 400 to ensure it comes before resolve (which is mkBefore'd)
-+        (mkOrder 400 ["mymachines"]) # 400 to ensure it comes before resolve (which is 501)
-         (mkOrder 999 ["myhostname"]) # after files (which is 998), but before regular nss modules
-       ]);
-       passwd = (mkMerge [
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 9fbb126738a9..72c2a2ef5551 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -545,9 +545,10 @@ in
-     };
+diff --git a/pkgs/servers/http/router/default.nix b/pkgs/servers/http/router/default.nix
+index 7cd2a604fc37..f915db2073d5 100644
+--- a/pkgs/servers/http/router/default.nix
++++ b/pkgs/servers/http/router/default.nix
+@@ -10,16 +10,16 @@
  
-     system.nssModules = optional (cfg.nss.enable or cfg.nss.enableGuest) cfg.package;
--    system.nssDatabases.hosts = builtins.concatLists [
--      (optional cfg.nss.enable "libvirt")
--      (optional cfg.nss.enableGuest "libvirt_guest")
-+    system.nssDatabases.hosts = mkMerge [
-+      # ensure that the NSS modules come between mymachines (which is 400) and resolve (which is 501)
-+      (mkIf cfg.nss.enable (mkOrder 430 [ "libvirt" ]))
-+      (mkIf cfg.nss.enableGuest (mkOrder 432 [ "libvirt_guest" ]))
-     ];
+ rustPlatform.buildRustPackage rec {
+   pname = "router";
+-  version = "1.30.1";
++  version = "1.49.1";
+ 
+   src = fetchFromGitHub {
+     owner = "apollographql";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-mQtIjfXDcEy5HfZbWauL0NQLPneGq9EJt/yB8zMuhSU=";
++    hash = "sha256-Dhl8CKXMeiZ38hDbNviKBzg6zmCpO2wJFWHHZbJXJWI=";
+   };
+ 
+-  cargoHash = "sha256-XCDU6cXw+Wf5MR6m+HCI8/VFRRylMywktZbd5k7Lcwo=";
++  cargoHash = "sha256-FbIUvjm1tYMbsWdwu78drUQuMjcl6Ju/pPV9pmWHcf4=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
+   RUSTY_V8_ARCHIVE = callPackage ./librusty_v8.nix { };
+ 
+   cargoTestFlags = [
+-    "-- --skip=uplink::test::stream_from_uplink_error_no_retry"
++    "-- --skip=query_planner::tests::missing_typename_and_fragments_in_requires"
+   ];
+ 
+   meta = with lib; {
+@@ -44,6 +44,5 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://www.apollographql.com/docs/router/";
+     license = licenses.elastic20;
+     maintainers = [ maintainers.bbigras ];
+-    knownVulnerabilities = [ "CVE-2023-45812" ];
    };
  }

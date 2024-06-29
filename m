@@ -1,32 +1,15 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] docs/release-notes: 24.05: add amdgpu module
-Date: Sat, 29 Jun 2024 09:44:06 +0000
-Message-ID: <323332.patch.e3f4e7aaf2e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Merge pull request #321127 from NixOS/backport-320755-to-release-24.05
+Date: Sat, 29 Jun 2024 09:44:07 +0000
+Message-ID: <323332.patch.89b291f9a396@nixpkgs.nixlore.dev>
 In-Reply-To: <323332@nixpkgs.nixlore.dev>
 References: <323332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/e3f4e7aaf2e63b8105dae6aaf08c17ff597a421b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/89b291f9a39688f27d94f3f93a0d98dfd1a4e468
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c508cc5bedbf8e5455670c19362aba8c41ff70c1)
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index de352aa0165a..bf0ca6e04f31 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -208,6 +208,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec), the proposed Default Terminal Execution Specification.
- 
-+- Convenience options for `amdgpu`, open source driver for Radeon cards, is now available under `hardware.amdgpu`.
-+
- - [ydotool](https://github.com/ReimuNotMoe/ydotool), a generic command-line automation tool now has a module. Available as [programs.ydotool](#opt-programs.ydotool.enable).
- 
- - [your_spotify](https://github.com/Yooooomi/your_spotify), a self hosted Spotify tracking dashboard. Available as [services.your_spotify](#opt-services.your_spotify.enable)
+[nixlore: commit 89b291f9a39688f27d94f3f93a0d98dfd1a4e468 is a merge and has no patch of its own.]

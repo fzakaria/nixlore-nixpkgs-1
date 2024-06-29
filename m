@@ -1,45 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] wasm-tools: 1.211.1 -> 1.212.0
-Date: Sat, 29 Jun 2024 02:41:19 +0000
-Message-ID: <323292.patch.7375184ee0bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] omnictl: 0.38.1 -> 0.38.2
+Date: Sat, 29 Jun 2024 02:41:20 +0000
+Message-ID: <323292.patch.266d8f014d61@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/7375184ee0bd2c896736e33c2e9316e846b2d17e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/266d8f014d6121121ff838a37d7ad9e3c963e37f
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/om/omnictl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index e89628a117ff..567127a1bee8 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
+diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
+index d5e16aa2bacb..ab72a4933ac0 100644
+--- a/pkgs/by-name/om/omnictl/package.nix
++++ b/pkgs/by-name/om/omnictl/package.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.211.1";
-+  version = "1.212.0";
+ buildGoModule rec {
+   pname = "omnictl";
+-  version = "0.38.1";
++  version = "0.38.2";
  
    src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
+     owner = "siderolabs";
+     repo = "omni";
      rev = "v${version}";
--    hash = "sha256-xd5/QB6/V8cyoygShmcIzUgXZNs+kBuPtKy56BSoxKo=";
-+    hash = "sha256-7raUPwqCOPywVBCRZbzqtk6qy7hWvBFQ7l0V28UBUI4=";
-     fetchSubmodules = true;
+-    hash = "sha256-fPhirFk6JIybBnDwcvYC/oWizhQSEGsosFuh+n/r/Pg=";
++    hash = "sha256-Qm5Q+yZq6m/3xAAMdz57fXC13lLDMu5GY1xs5vHAFoo=";
    };
  
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-H3eEwVZB6xzZwW5Bvgs7yPV58QUNvLSWSDigLzs2uG0=";
-+  cargoHash = "sha256-tIber/XmA76NAvLI+qMN0ipkulh945fGoAtf2xUJufA=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
+   vendorHash = "sha256-BF/F/siVIYJT4abOlwQjpnQpmNFdOo566VGPIo08PO0=";

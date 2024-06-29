@@ -1,127 +1,47 @@
-From: "Matthieu C." <886074+teto@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] neovim-gtk: move to pkgs/by-name
-Date: Sat, 29 Jun 2024 22:41:52 +0000
-Message-ID: <323473.patch.443f4807e80a@nixpkgs.nixlore.dev>
-In-Reply-To: <323473@nixpkgs.nixlore.dev>
-References: <323473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coc-css: migrate from nodePackages
+Date: Sat, 29 Jun 2024 22:43:53 +0000
+Message-ID: <323474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323473/commits/443f4807e80a692db32e8faa08ed5d1895839acb
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323474
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/neovim/neovim-gtk.nix             | 40 -------------------
- pkgs/by-name/ne/neovim-gtk/package.nix        | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 40 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/applications/editors/neovim/neovim-gtk.nix
- create mode 100644 pkgs/by-name/ne/neovim-gtk/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
-deleted file mode 100644
-index eebb980f85cb..000000000000
---- a/pkgs/applications/editors/neovim/neovim-gtk.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, wrapGAppsHook4
--, pkg-config
--, gdk-pixbuf
--, gtk4
--, pango
--, vte-gtk4
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "neovim-gtk";
--  version = "1.0.4";
--
--  src = fetchFromGitHub {
--    owner = "Lyude";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-inva7pYwOw3bXvFeKZ4aKSQ65iCat5HxM+NME8jN4/I=";
--  };
--
--  cargoHash = "sha256-9eZwCOP4xQtFOieqVRBAdXZrXmzdnae6PexGJ/eCyYc=";
--
--  nativeBuildInputs = [ wrapGAppsHook4 pkg-config ];
--
--  buildInputs = [ gdk-pixbuf gtk4 pango vte-gtk4 ];
--
--  postInstall = ''
--    make PREFIX=$out install-resources
--  '';
--
--  meta = with lib; {
--    description = "Gtk ui for neovim";
--    homepage = "https://github.com/Lyude/neovim-gtk";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ aleksana ];
--    mainProgram = "nvim-gtk";
--  };
--}
-diff --git a/pkgs/by-name/ne/neovim-gtk/package.nix b/pkgs/by-name/ne/neovim-gtk/package.nix
-new file mode 100644
-index 000000000000..eebb980f85cb
---- /dev/null
-+++ b/pkgs/by-name/ne/neovim-gtk/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, wrapGAppsHook4
-+, pkg-config
-+, gdk-pixbuf
-+, gtk4
-+, pango
-+, vte-gtk4
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "neovim-gtk";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "Lyude";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-inva7pYwOw3bXvFeKZ4aKSQ65iCat5HxM+NME8jN4/I=";
-+  };
-+
-+  cargoHash = "sha256-9eZwCOP4xQtFOieqVRBAdXZrXmzdnae6PexGJ/eCyYc=";
-+
-+  nativeBuildInputs = [ wrapGAppsHook4 pkg-config ];
-+
-+  buildInputs = [ gdk-pixbuf gtk4 pango vte-gtk4 ];
-+
-+  postInstall = ''
-+    make PREFIX=$out install-resources
-+  '';
-+
-+  meta = with lib; {
-+    description = "Gtk ui for neovim";
-+    homepage = "https://github.com/Lyude/neovim-gtk";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ aleksana ];
-+    mainProgram = "nvim-gtk";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 854de263419f..b45470710b3a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34944,8 +34944,6 @@ with pkgs;
-   };
-   neovim = wrapNeovim neovim-unwrapped { };
- 
--  neovim-gtk = callPackage ../applications/editors/neovim/neovim-gtk.nix { };
--
-   gnvim-unwrapped = callPackage ../applications/editors/neovim/gnvim { };
- 
-   gnvim = callPackage ../applications/editors/neovim/gnvim/wrapper.nix { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323474
+base-commit: e3543c83677b94083d5957e091bba29f155a2ec9

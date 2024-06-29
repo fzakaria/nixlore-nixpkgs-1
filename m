@@ -1,70 +1,36 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixos/peering-manager: add oidc support
-Date: Sat, 29 Jun 2024 02:40:35 +0000
-Message-ID: <323292.patch.c4d2c90da060@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] quarkus: 3.11.2 -> 3.11.3
+Date: Sat, 29 Jun 2024 02:40:36 +0000
+Message-ID: <323292.patch.5c3e12dcd7a9@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/c4d2c90da0608ec7d0a3fb504570e07b5bd2b5ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/5c3e12dcd7a9b1edff3eefe316ab1630630fa187
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jenny <me@netali.de>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../services/web-apps/peering-manager.nix     | 25 ++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ pkgs/by-name/qu/quarkus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/peering-manager.nix b/nixos/modules/services/web-apps/peering-manager.nix
-index c85cb76e5ea1..acdc39374529 100644
---- a/nixos/modules/services/web-apps/peering-manager.nix
-+++ b/nixos/modules/services/web-apps/peering-manager.nix
-@@ -16,6 +16,8 @@ let
-       ln -s ${configFile} $out/opt/peering-manager/peering_manager/configuration.py
-     '' + lib.optionalString cfg.enableLdap ''
-       ln -s ${cfg.ldapConfigPath} $out/opt/peering-manager/peering_manager/ldap_config.py
-+    '' + lib.optionalString cfg.enableOidc ''
-+      ln -s ${cfg.oidcConfigPath} $out/opt/peering-manager/peering_manager/oidc_config.py
-     '';
-   })).override {
-     inherit (cfg) plugins;
-@@ -139,6 +141,24 @@ in {
-         See the [documentation](https://peering-manager.readthedocs.io/en/stable/setup/6-ldap/#configuration) for possible options.
-       '';
-     };
-+
-+    enableOidc = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Enable OIDC-Authentication for Peering Manager.
-+
-+        This requires a configuration file being pass through `oidcConfigPath`.
-+      '';
-+    };
-+
-+    oidcConfigPath = mkOption {
-+      type = types.path;
-+      description = ''
-+        Path to the Configuration-File for OIDC-Authentication, will be loaded as `oidc_config.py`.
-+        See the [documentation](https://peering-manager.readthedocs.io/en/stable/setup/6b-oidc/#configuration) for possible options.
-+      '';
-+    };
+diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+index 5415039d65ee..adc40aeea30d 100644
+--- a/pkgs/by-name/qu/quarkus/package.nix
++++ b/pkgs/by-name/qu/quarkus/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quarkus-cli";
+-  version = "3.11.2";
++  version = "3.11.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-z8mQo9Kl7HvIl+8GDEcuPdRkVmKUX5/V6X4qvRTe6t4=";
++    hash = "sha256-cZZoGU7v3SKe3dvYUR5T8jKwAkLnDJt+SWYzgMmdJwA=";
    };
  
-   config = lib.mkIf cfg.enable {
-@@ -173,7 +193,10 @@ in {
-           PEERINGDB_API_KEY = file.readline()
-       '';
- 
--      plugins = lib.mkIf cfg.enableLdap (ps: [ ps.django-auth-ldap ]);
-+      plugins = (ps:
-+        (lib.optionals cfg.enableLdap [ ps.django-auth-ldap ]) ++
-+        (lib.optionals cfg.enableOidc (with ps; [ mozilla-django-oidc pyopenssl josepy ]))
-+      );
-     };
- 
-     system.build.peeringManagerPkg = pkg;
+   nativeBuildInputs = [ makeWrapper ];

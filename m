@@ -1,48 +1,54 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.yazi-nvim: init at 2024-06-01
-Date: Sat, 29 Jun 2024 17:55:36 +0000
-Message-ID: <323432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.yazi-nvim: init at 2024-06-01
+Date: Sat, 29 Jun 2024 17:55:37 +0000
+Message-ID: <323432.patch.bff7bead84a2@nixpkgs.nixlore.dev>
+In-Reply-To: <323432@nixpkgs.nixlore.dev>
+References: <323432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323432/commits/bff7bead84a294f27fc8d7ae4b9a492df044b4bf
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/mikavilpas/yazi.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323432
-base-commit: 449990d8d18188f4af5eab9e0470af8545a3e149
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1a5d3f50044e..fb7e17618af8 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17143,6 +17143,18 @@ final: prev:
+     meta.homepage = "https://github.com/HerringtonDarkholme/yats.vim/";
+   };
+ 
++  yazi-nvim = buildVimPlugin {
++    pname = "yazi.nvim";
++    version = "2024-06-01";
++    src = fetchFromGitHub {
++      owner = "DreamMaoMao";
++      repo = "yazi.nvim";
++      rev = "0e7dce1a936b92099180ff80cbf35eb7e8a5f660";
++      sha256 = "xKwQXwvqGBNveu94i6NW4I7L/mAnbqLmYS3Uc/6qTyw=";
++    };
++    meta.homepage = "https://github.com/DreamMaoMao/yazi.nvim";
++  };
++
+   yescapsquit-vim = buildVimPlugin {
+     pname = "yescapsquit.vim";
+     version = "2022-08-31";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c31ea3ee4df1..1d87efff0bfd 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1444,6 +1444,7 @@ https://github.com/drmingdrmer/xptemplate/,,
+ https://github.com/guns/xterm-color-table.vim/,,
+ https://github.com/gbprod/yanky.nvim/,HEAD,
+ https://github.com/HerringtonDarkholme/yats.vim/,,
++https://github.com/DreamMaoMao/yazi.nvim/,HEAD,
+ https://github.com/lucasew/yescapsquit.vim/,HEAD,
+ https://github.com/elkowar/yuck.vim/,HEAD,
+ https://github.com/KabbAmine/zeavim.vim/,,

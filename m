@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outguess: init at 0.4
-Date: Sat, 29 Jun 2024 18:49:38 +0000
-Message-ID: <323310.c2198298442@nixpkgs.nixlore.dev>
-In-Reply-To: <323310@nixpkgs.nixlore.dev>
-References: <323310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] libndp: apply patch for CVE-2024-5564
+Date: Sat, 29 Jun 2024 18:52:08 +0000
+Message-ID: <323268.r2149801558@nixpkgs.nixlore.dev>
+In-Reply-To: <323268@nixpkgs.nixlore.dev>
+References: <323268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323310#issuecomment-2198298442
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323268#pullrequestreview-2149801558
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4171
+`nixpkgs-review` happy, nixos x86_64. Built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants successfully.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

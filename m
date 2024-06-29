@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-sliding-sync: 0.99.18 -> 0.99.19
-Date: Sat, 29 Jun 2024 23:45:37 +0000
-Message-ID: <323484.patch.1e53dcb0e172@nixpkgs.nixlore.dev>
-In-Reply-To: <323484@nixpkgs.nixlore.dev>
-References: <323484@nixpkgs.nixlore.dev>
+Subject: Re: Starting SDDM/KDE Plasma 6 on NVIDIA proprietary driver crashes
+Date: Sat, 29 Jun 2024 23:46:32 +0000
+Message-ID: <323396.c2198375237@nixpkgs.nixlore.dev>
+In-Reply-To: <323396@nixpkgs.nixlore.dev>
+References: <323396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323484/commits/1e53dcb0e172e1880bf90e5ea5a67a0ca2c73424
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323396#issuecomment-2198375237
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5691329c741a5b6d9ab3d7eaded349ff3a9999fc)
----
- pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > The mesa NVK driver prints that warning on load, even if it is never actually used.
+> 
+> Would it still be logging this? Trying to create a swapchain through zink suggests to me it's not going through NVIDIA.
+> 
+> ```
+> sddm-helper-start-wayland[1984]: "MESA: error: zink: could not create swapchain\n"
+> ```
 
-diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-index eaaa3f2292d1..294b5e76da0f 100644
---- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-+++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "matrix-sliding-sync";
--  version = "0.99.18";
-+  version = "0.99.19";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "sliding-sync";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zqqCgmzea25H1wcvgIb4hIV3maReL9tmNxvo9JsSlZk=";
-+    hash = "sha256-w4VL+MioNeJ/R48Ln9tYaqlfg7NvT3mQs0dWOZTHQK4=";
-   };
- 
-   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";
+No that is a different issue, I believe that indicates SDDM is trying to use vulkan through zink as an opengl provider.
+
+Does it work if you disable PRIME and use just a single driver? Might be related to cross-driver weirdness.

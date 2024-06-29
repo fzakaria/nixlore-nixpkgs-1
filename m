@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] osv-scanner: 1.7.4 -> 1.8.1
-Date: Sat, 29 Jun 2024 02:40:52 +0000
-Message-ID: <323292.patch.c174265a7eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] vscode-extensions.danielsanmedium.dscodegpt: init at 3.4.10
+Date: Sat, 29 Jun 2024 02:40:53 +0000
+Message-ID: <323292.patch.807df5bd6b41@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/c174265a7eaf4b68ada31851e77cf54844427241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/807df5bd6b41b38ff1351b2b3336c56c55b7bb64
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/osv-scanner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/tools/security/osv-scanner/default.nix b/pkgs/tools/security/osv-scanner/default.nix
-index 32be96f853e7..30f759924076 100644
---- a/pkgs/tools/security/osv-scanner/default.nix
-+++ b/pkgs/tools/security/osv-scanner/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 74e8c65102c3..cce8bf9e694f 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1173,6 +1173,23 @@ let
+         };
+       };
  
- buildGoModule rec {
-   pname = "osv-scanner";
--  version = "1.7.4";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "osv-scanner";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Z5dRXVbisVoTeS/KVS2tnpaL0i9DMFZYu+vHGWQ1Mvc=";
-+    hash = "sha256-Hk5W55xBIAwbpHgkI5bvQYkebwPfEkyKhXuysKsbNgQ=";
-   };
- 
--  vendorHash = "sha256-6soB9XLh+ez+iGrnDYh1qrz94KQCoUJPiQA8Cv0oz+o=";
-+  vendorHash = "sha256-uc1+TDqrwiRnvS59GpypO3US54Ip5LrOQYEsyHhDDwk=";
- 
-   subPackages = [
-     "cmd/osv-scanner"
++      danielsanmedium.dscodegpt = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          publisher = "DanielSanMedium";
++          name = "dscodegpt";
++          version = "3.4.10";
++          hash = "sha256-zjaM9YME0wfBOwhJTacnQbQvw35QL5NvXIBAx5d/bjI=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/DanielSanMedium.dscodegpt/changelog";
++          description = "Easily connect to AI providers using their official APIs in VSCode";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DanielSanMedium.dscodegpt";
++          homepage = "https://codegpt.co";
++          license = lib.licenses.unfree;
++          maintainers = [ lib.maintainers.onny ];
++        };
++      };
++
+       daohong-emilio.yash = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           publisher = "daohong-emilio";

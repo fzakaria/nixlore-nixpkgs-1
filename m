@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: drop slirp4netns which has been replaced by passt
-Date: Sat, 29 Jun 2024 04:08:40 +0000
-Message-ID: <313670.rc1659520204@nixpkgs.nixlore.dev>
-In-Reply-To: <313670.rc1649202324@nixpkgs.nixlore.dev>
-References: <313670@nixpkgs.nixlore.dev> <313670.rc1649202324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/suricata: init module
+Date: Sat, 29 Jun 2024 16:34:26 +0000
+Message-ID: <313671.rc1659892443@nixpkgs.nixlore.dev>
+In-Reply-To: <313671.rc1659230691@nixpkgs.nixlore.dev>
+References: <313671@nixpkgs.nixlore.dev> <313671.rc1659230691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313670#discussion_r1659520204
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#discussion_r1659892443
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -5,12 +5,15 @@ let
+> diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
+> @@ -0,0 +1,222 @@
 > [...]
-> +  podmanPackage = pkgs.podman.override {
->      extraPackages = cfg.extraPackages
->        # setuid shadow
->        ++ [ "/run/wrappers" ]
->        ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
-> -  });
-> +    extraRuntimes = lib.optionals (config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or "" == "slirp4netns") (with pkgs; [
-> +      slirp4netns
+> +, pkgs
+> +, lib
+> +, ...
+> +}: let
+> +  cfg = config.services.suricata;
+> +  pkg = cfg.package;
+> +  yaml = pkgs.formats.yaml { };
+> +  inherit (lib) mkOption types;
 
-extraRuntimes is runc by default, we are overriding it with only slirp4netns
+Fixed

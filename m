@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprls: init at 0.2.0
-Date: Sat, 29 Jun 2024 14:49:24 +0000
-Message-ID: <323392.c2198219412@nixpkgs.nixlore.dev>
-In-Reply-To: <323392@nixpkgs.nixlore.dev>
-References: <323392@nixpkgs.nixlore.dev>
+Subject: Re: Module services.keycloak add support for plain database url connection.
+Date: Sat, 29 Jun 2024 14:49:38 +0000
+Message-ID: <323357.c2198219483@nixpkgs.nixlore.dev>
+In-Reply-To: <323357@nixpkgs.nixlore.dev>
+References: <323357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323392#issuecomment-2198219412
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323357#issuecomment-2198219483
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4168
+I see that it's impossible to utilize a unix daemon socket connection due to a limitation of JDBC, but only on very early versions of JDBC. However this is not the case now, see [https://www.morling.dev/blog/talking-to-postgres-through-java-16-unix-domain-socket-channels/](). So maybe keycloak can benefit from the improvement?

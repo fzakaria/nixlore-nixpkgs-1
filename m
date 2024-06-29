@@ -1,15 +1,27 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] convmv: add Darwin support, reformat & migrate to pkgs/by-name
-Date: Sat, 29 Jun 2024 03:36:33 +0000
-Message-ID: <321858.r2149216480@nixpkgs.nixlore.dev>
-In-Reply-To: <321858@nixpkgs.nixlore.dev>
-References: <321858@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 03:37:03 +0000
+Message-ID: <321858.rc1659508587@nixpkgs.nixlore.dev>
+In-Reply-To: <321858.rc1658286289@nixpkgs.nixlore.dev>
+References: <321858@nixpkgs.nixlore.dev> <321858.rc1658286289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858#pullrequestreview-2149216480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858#discussion_r1659508587
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please find below a few more comments, suggestions, questions, I'd like to clarify before final review 🙂
+> diff --git a/pkgs/by-name/co/convmv/package.nix b/pkgs/by-name/co/convmv/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  dontPatchShebangs = true;
+> +
+> +  meta = with lib; {
+> +    description = "Converts filenames from one encoding to another";
+> +    downloadPage = "https://www.j3e.de/linux/convmv/";
+> +    license = with licenses; [ gpl2Only gpl3Only ];
+> +    maintainers = [ ];
+
+Very much appreciated, @al3xtjames, thanks a lot! 🙏

@@ -1,57 +1,95 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "Adrien Faure" <adrien.faure@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Kindle Comic Converter (kcc) : 5.5.1 -> 7.3.3
-Date: Sat, 29 Jun 2024 14:02:38 +0000
-Message-ID: <323382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mozjpeg_lossless_optimization: init at 1.1.3
+Date: Sat, 29 Jun 2024 14:02:39 +0000
+Message-ID: <323382.patch.3dac6fb3618c@nixpkgs.nixlore.dev>
+In-Reply-To: <323382@nixpkgs.nixlore.dev>
+References: <323382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382/commits/3dac6fb3618c9fe51e386c237cbf174544f7cf6f
 X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update of https://github.com/ciromattia/kcc ([changelog is outdated](https://github.com/ciromattia/kcc/blob/master/CHANGELOG.md)).
-  - The pypi package has not beed updated since 2020, so I used the github repository.
-
-- This PR also adds this python package: https://github.com/wanadev/mozjpeg-lossless-optimization, which is a dependency for kcc.
-
-- I added myself as a maintainer. Since I am already involved in another PR (https://github.com/NixOS/nixpkgs/pull/320783) that add my profile as a contributor, I cherry-picked the commit (maybe it is a bad idea :sweat_smile: )
-
-Fixes #219115
-Fixes #396679
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
+ .../mozjpeg_lossless_optimization/default.nix | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mozjpeg_lossless_optimization/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323382
-base-commit: 34e0085ab2b32b088efab930860535dfdbe62b86
+diff --git a/pkgs/development/python-modules/mozjpeg_lossless_optimization/default.nix b/pkgs/development/python-modules/mozjpeg_lossless_optimization/default.nix
+new file mode 100644
+index 000000000000..431e6ce15cf9
+--- /dev/null
++++ b/pkgs/development/python-modules/mozjpeg_lossless_optimization/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  buildPythonPackage,
++  mozjpeg,
++  pytestCheckHook,
++  setuptools,
++  cmake,
++  nix-update-script,
++  cffi,
++}:
++buildPythonPackage rec {
++  pname = "mozjpeg_lossless_optimization";
++  version = "1.1.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "wanadev";
++    repo = "mozjpeg-lossless-optimization";
++    # https://github.com/NixOS/nixpkgs/issues/26302
++    rev = "refs/tags/v${version}";
++    hash = "sha256-OKNt9XtfZ6hhRJN1Asn1T2dVjyXKQAsnFvXKYnrRZ98=";
++    fetchSubmodules = true;
++  };
++
++  # This package needs cmake, but it is not the default builder
++  dontUseCmakeConfigure = true;
++
++  buildInputs = [ mozjpeg ];
++  nativeBuildInputs = [ cmake ];
++  propagatedBuildInputs = [ cffi ];
++
++  # https://github.com/NixOS/nixpkgs/issues/255262
++  preCheck = ''
++    rm -r mozjpeg_lossless_optimization
++  '';
++
++  build-system = [ setuptools ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Python library to optimize JPEGs losslessly using MozJPEG";
++    homepage = "https://github.com/wanadev/mozjpeg-lossless-optimization";
++    changelog = "https://github.com/wanadev/mozjpeg-lossless-optimization/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.adfaure ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d81ba7424d74..58f0387ad3ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9154,6 +9154,10 @@ self: super: with self; {
+ 
+   mozilla-django-oidc = callPackage ../development/python-modules/mozilla-django-oidc { };
+ 
++  mozjpeg_lossless_optimization =
++    callPackage ../development/python-modules/mozjpeg_lossless_optimization
++      { };
++
+   mpd2 = callPackage ../development/python-modules/mpd2 { };
+ 
+   mpegdash = callPackage ../development/python-modules/mpegdash { };

@@ -1,38 +1,38 @@
-From: "AMS21" <AMS21.github@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] mold: 2.32.0 -> 2.32.1
-Date: Sat, 29 Jun 2024 02:40:47 +0000
-Message-ID: <323292.patch.5692d94a15d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] celluloid: 0.26 -> 0.27
+Date: Sat, 29 Jun 2024 02:40:48 +0000
+Message-ID: <323292.patch.1a8b45a17294@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/5692d94a15d91c9c57d59529efd7d31c84697905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/1a8b45a17294999f4272e5a7fb4b5c6840426260
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mold/package.nix | 4 ++--
+ pkgs/by-name/ce/celluloid/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mold/package.nix b/pkgs/by-name/mo/mold/package.nix
-index d09ef06864a1..1c57db66fb65 100644
---- a/pkgs/by-name/mo/mold/package.nix
-+++ b/pkgs/by-name/mo/mold/package.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/by-name/ce/celluloid/package.nix b/pkgs/by-name/ce/celluloid/package.nix
+index a3491af59fbd..4b8743c90952 100644
+--- a/pkgs/by-name/ce/celluloid/package.nix
++++ b/pkgs/by-name/ce/celluloid/package.nix
+@@ -21,13 +21,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mold";
--  version = "2.32.0";
-+  version = "2.32.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "celluloid";
+-  version = "0.26";
++  version = "0.27";
  
    src = fetchFromGitHub {
-     owner = "rui314";
-     repo = "mold";
-     rev = "v${version}";
--    hash = "sha256-0cidxsr7mZLtEMSXc+ZFH9l3pXNi4Fyv27XDks+th/I=";
-+    hash = "sha256-pKq4Vw7vPoT76OvCAeh+XEwI5klz2LPxXAWsr+RsTeU=";
+     owner = "celluloid-player";
+     repo = "celluloid";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-npaagLlkwDe0r0hqj7buM4B9sbLCX1sR2yFXXj+obdE=";
++    hash = "sha256-zuYt7taIb4w3NIszUpnSYvLIdYQH492tBwhLa6IgWDw=";
    };
  
    nativeBuildInputs = [

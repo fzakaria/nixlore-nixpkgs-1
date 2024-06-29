@@ -1,55 +1,45 @@
-From: "Jakuzure Nonon" <shin@posteo.jp>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] glasskube: 0.2.1 -> 0.11.0
-Date: Sat, 29 Jun 2024 02:41:28 +0000
-Message-ID: <323292.patch.49a45f73f7d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] xcp: 0.21.0 -> 0.21.1
+Date: Sat, 29 Jun 2024 02:41:29 +0000
+Message-ID: <323292.patch.91c370d89c92@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/49a45f73f7d7e7d5763a1b9525d577b209c6a407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/91c370d89c924dd6aa3c3c88248c3f0bd29138f9
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glasskube/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/xcp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glasskube/package.nix b/pkgs/by-name/gl/glasskube/package.nix
-index 029f86e2300c..38fea1d79c1d 100644
---- a/pkgs/by-name/gl/glasskube/package.nix
-+++ b/pkgs/by-name/gl/glasskube/package.nix
-@@ -7,12 +7,12 @@
- }:
+diff --git a/pkgs/tools/misc/xcp/default.nix b/pkgs/tools/misc/xcp/default.nix
+index 718027b1efd7..b98b965e5f74 100644
+--- a/pkgs/tools/misc/xcp/default.nix
++++ b/pkgs/tools/misc/xcp/default.nix
+@@ -2,19 +2,19 @@
  
- let
--  version = "0.2.1";
-+  version = "0.11.0";
-   gitSrc = fetchFromGitHub {
-     owner = "glasskube";
-     repo = "glasskube";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yHktQZ/s3RYcRQd0U+0VTnLOMTyRmlny9RtAdfFT6J8=";
-+    hash = "sha256-onpW7YolM05C1BKb7vgH6Y2XFNbigRTueMqjzuFWERo=";
+ rustPlatform.buildRustPackage rec {
+   pname = "xcp";
+-  version = "0.21.0";
++  version = "0.21.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tarka";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-RxEEbyM7wXteYteA4GmvXEraHhm+Kkr2UbYR8G0gO8c=";
++    hash = "sha256-5d0jI2augBYHKM1H8QXDeBJeG3VoNBdfykU5I4E5xu8=";
    };
-   web-bundle = buildNpmPackage rec {
-     inherit version;
-@@ -20,7 +20,7 @@ let
  
-     src = gitSrc;
+   # no such file or directory errors
+   doCheck = false;
  
--    npmDepsHash = "sha256-WKwEAVMG6r/ZFmxgLR+zJCW8F2DOHxpWDYqhX/vcdrs=";
-+    npmDepsHash = "sha256-V4lB+lgnurEo4BPVQDIYxdzKczPPDa6QEFaTAm+go88=";
+-  cargoHash = "sha256-ruL1KP3a76DRg0RqpNYz0ZL0V2Ce4v3zt9B/tXyXQs0=";
++  cargoHash = "sha256-jS4OebCHcg7GG033LairvjXdswKaJI9kg8ycOQmXSME=";
  
-     dontNpmInstall = true;
- 
-@@ -40,7 +40,7 @@ in buildGoModule rec {
- 
-   src = gitSrc;
- 
--  vendorHash = "sha256-ADa3nQZ/5K9m0aB5NwGQpjqhGwAne5pN2Z5RUb3eEcU=";
-+  vendorHash = "sha256-besBympQMvdsD25nndyRkcA8v3wMQUb52VCwvtopgPc=";
- 
-   CGO_ENABLED = 0;
- 
+   meta = with lib; {
+     description = "Extended cp(1)";

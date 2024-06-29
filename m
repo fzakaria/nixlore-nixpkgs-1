@@ -1,50 +1,37 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] hound: cherry-pick conf check flag
-Date: Sat, 29 Jun 2024 02:40:59 +0000
-Message-ID: <323292.patch.81b8f02ce403@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/hound: cleanup services.hound.enable
+Date: Sat, 29 Jun 2024 02:41:00 +0000
+Message-ID: <323292.patch.73e7708bee0b@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/81b8f02ce40360319b88bc665445ee3c6c1b27fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/73e7708bee0b468494480533445a2136a83bb121
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/hound/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/modules/services/search/hound.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/hound/default.nix b/pkgs/development/tools/misc/hound/default.nix
-index b906456116c5..6e3124556f54 100644
---- a/pkgs/development/tools/misc/hound/default.nix
-+++ b/pkgs/development/tools/misc/hound/default.nix
-@@ -6,6 +6,7 @@
- , git
- , openssh
- , nixosTests
-+, fetchpatch
- }:
+diff --git a/nixos/modules/services/search/hound.nix b/nixos/modules/services/search/hound.nix
+index 059f514234eb..0a6abc61c134 100644
+--- a/nixos/modules/services/search/hound.nix
++++ b/nixos/modules/services/search/hound.nix
+@@ -11,13 +11,7 @@ in {
  
- buildGoModule rec {
-@@ -19,6 +20,19 @@ buildGoModule rec {
-     sha256 = "sha256-Qdk57zLjTXLdDEmB6K+sZAym5s0BekJJa/CpYeOBOcY=";
-   };
+   options = {
+     services.hound = {
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to enable the hound code search daemon.
+-        '';
+-      };
++      enable = mkEnableOption "hound";
  
-+  patches = [
-+    # add check config flag
-+    # https://github.com/hound-search/hound/pull/485/files
-+    (fetchpatch {
-+      url = "https://github.com/MarcelCoding/hound/commit/b2f1cef335eff235394de336593687236a3b88bb.patch";
-+      hash = "sha256-3+EBvnA8JIx2P6YM+8LpojDIX7hNXJ0vwVN4oSAouZ4=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/MarcelCoding/hound/commit/f917a457570ad8659d02fca4311cc91cadcadc00.patch";
-+      hash = "sha256-CGvcIoSbgiayli5B8JRjvGfLuH2fscNpNTEm7xwkfpo=";
-+    })
-+  ];
-+
-   vendorHash = "sha256-0psvz4bnhGuwwSAXvQp0ju0GebxoUyY2Rjp/D43KF78=";
+       package = mkPackageOption pkgs "hound" { };
  
-   nativeBuildInputs = [ makeWrapper ];

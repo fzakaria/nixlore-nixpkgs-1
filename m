@@ -1,59 +1,101 @@
-From: "Bloeckchengrafik" <christian.bergschneider@gmx.de>
+From: "Matteo Pacini" <matteo@codecraft.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] hyprnotify: init at 0.7.0
-Date: Sat, 29 Jun 2024 02:40:55 +0000
-Message-ID: <323292.patch.62b78231cca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] tinyfugue: darwin support
+Date: Sat, 29 Jun 2024 02:40:56 +0000
+Message-ID: <323292.patch.78f5dc4e7a40@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/62b78231cca23b660ca3d4e5758b733c607d09cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/78f5dc4e7a40eb48410a102aef159a003619bbd0
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprnotify/package.nix | 34 ++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyprnotify/package.nix
+ pkgs/games/tinyfugue/001-darwin-fixes.patch | 27 +++++++++++++++++++++
+ pkgs/games/tinyfugue/default.nix            | 24 ++++++++++++------
+ 2 files changed, 44 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/games/tinyfugue/001-darwin-fixes.patch
 
-diff --git a/pkgs/by-name/hy/hyprnotify/package.nix b/pkgs/by-name/hy/hyprnotify/package.nix
+diff --git a/pkgs/games/tinyfugue/001-darwin-fixes.patch b/pkgs/games/tinyfugue/001-darwin-fixes.patch
 new file mode 100644
-index 000000000000..3289d6fd0cac
+index 000000000000..4a65f274f98d
 --- /dev/null
-+++ b/pkgs/by-name/hy/hyprnotify/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/games/tinyfugue/001-darwin-fixes.patch
+@@ -0,0 +1,27 @@
++diff --git a/src/malloc.h b/src/malloc.h
++index cc4d3bf..bbf78cd 100644
++--- a/src/malloc.h
+++++ b/src/malloc.h
++@@ -34,6 +34,10 @@ extern int low_memory_warning;
++ # define realloc(ptr, size)		mrealloc(NULL, ptr, size)
++ # define free(ptr)			mfree(NULL, ptr)
++ #else
+++#ifdef __APPLE__
+++    #include <stdlib.h>
+++    #include <sys/types.h>
+++#endif
++ # define mmalloc(md, size)		malloc(size)
++ # define mcalloc(md, size)		calloc(size)
++ # define mrealloc(md, ptr, size)	realloc(ptr, size)
++diff --git a/src/tfio.c b/src/tfio.c
++index 2cd2103..8640f2b 100644
++--- a/src/tfio.c
+++++ b/src/tfio.c
++@@ -70,6 +70,7 @@ static void fileputs(const char *str, FILE *fp);
++ static void filenputs(const char *str, int n, FILE *fp);
++ static void queueputline(conString *line, TFILE *file);
++ 
+++extern void    main_loop(void);
++ 
++ void init_tfio(void)
++ {
+diff --git a/pkgs/games/tinyfugue/default.nix b/pkgs/games/tinyfugue/default.nix
+index 6cb80663bdb7..a10c35f96796 100644
+--- a/pkgs/games/tinyfugue/default.nix
++++ b/pkgs/games/tinyfugue/default.nix
+@@ -1,6 +1,11 @@
+-{ lib, stdenv, fetchurl, ncurses, zlib
+-, openssl ? null
+-, sslSupport ? true
 +{
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  pkg-config,
-+  alsa-lib
-+}:
++  stdenv,
++  fetchurl,
++  ncurses,
++  zlib,
++  openssl,
++  sslSupport ? true,
+ }:
+ 
+ assert sslSupport -> openssl != null;
+@@ -24,11 +29,16 @@ stdenv.mkDerivation rec {
+     sha256 = "12fra2fdwqj6ilv9wdkc33rkj343rdcf5jyff4yiwywlrwaa2l1p";
+   };
+ 
++  patches = [
++    ./001-darwin-fixes.patch
++  ];
 +
-+buildGoModule rec {
-+  pname = "hyprnotify";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "codelif";
-+    repo = "hyprnotify";
-+    rev = "v${version}";
-+    hash = "sha256-dL+W+iMwRNw9042bs2XUFPMCCqIvDENXOMzhcLh+RL4=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ alsa-lib ];
-+
-+  vendorHash = "sha256-AZDtaiSNq7em876Q9f+YeDxboqVwA8IE9dDM6zggFXs=";
-+
-+  meta = {
-+    description = "DBus Implementation of Freedesktop Notification spec for 'hyprctl notify'";
-+    homepage = "https://github.com/codelif/hyprnotify";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ bloeckchengrafik ];
-+    mainProgram = "hyprnotify";
-+  };
-+}
+   configureFlags = optional (!sslSupport) "--disable-ssl";
+ 
+-  buildInputs =
+-    [ ncurses zlib ]
+-    ++ optional sslSupport openssl;
++  buildInputs = [
++    ncurses
++    zlib
++  ] ++ optional sslSupport openssl;
+ 
+   # Workaround build failure on -fno-common toolchains like upstream
+   # gcc-10. Otherwise build fails as:
+@@ -45,7 +55,7 @@ stdenv.mkDerivation rec {
+       with any type of text MUD.
+     '';
+     license = licenses.gpl2;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = [ maintainers.KibaFox ];
+   };
+ }

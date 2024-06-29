@@ -1,19 +1,24 @@
-From: "Talleyrand-34" <Talleyrand-34@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JItsi instance built and running but unexpected behaviour on runtime
-Date: Sat, 29 Jun 2024 12:27:18 +0000
-Message-ID: <322930.c2198142855@nixpkgs.nixlore.dev>
-In-Reply-To: <322930@nixpkgs.nixlore.dev>
-References: <322930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.phind.phind: 0.22.2 -> 0.25.3
+Date: Sat, 29 Jun 2024 12:56:13 +0000
+Message-ID: <322962.rc1659811524@nixpkgs.nixlore.dev>
+In-Reply-To: <322962.rc1659609639@nixpkgs.nixlore.dev>
+References: <322962@nixpkgs.nixlore.dev> <322962.rc1659609639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322930#issuecomment-2198142855
-X-GitHub-Login: Talleyrand-34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322962#discussion_r1659811524
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ah, videobridge.openFirewall should probably take care of that, have you trid restarting the videobridge? is there anything interesting in the journal logs?
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -3639,7 +3639,7 @@ let
+>          mktplcRef = {
+>            name = "phind";
+>            publisher = "phind";
+> -          version = "0.22.2";
+> +          version = "0.25.2";
+>            hash = "sha256-nN/7IVa4WaA5V39CHx0nrvWBmBNtISvAINTQzk02x1w=";
 
-@Lassulus I forgot to add this that is the warning which full videobrdge log 
-```  MucClient.setPresenceExtensions#467: Cannot set presence extension: not connected. ```
-There is no error
+somehow yes :/

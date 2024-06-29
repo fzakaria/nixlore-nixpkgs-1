@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imagemagick_light fails to build on x86_64-darwin
-Date: Wed, 26 Jun 2024 02:11:26 +0000
-Message-ID: <297041.c2190398561@nixpkgs.nixlore.dev>
-In-Reply-To: <297041@nixpkgs.nixlore.dev>
-References: <297041@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python3Packages.jaxlibWithCuda`
+Date: Sat, 29 Jun 2024 00:01:05 +0000
+Message-ID: <296737.c2197782572@nixpkgs.nixlore.dev>
+In-Reply-To: <296737@nixpkgs.nixlore.dev>
+References: <296737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297041#issuecomment-2190398561
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296737#issuecomment-2197782572
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah that was it.
-
-What did you end up having to do to resolve this? I started getting this all of a sudden...
+Btw we're tracking the hash issues in #321920.

@@ -1,19 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive: crash at start up
-Date: Sat, 29 Jun 2024 07:13:57 +0000
-Message-ID: <318770.c2198023000@nixpkgs.nixlore.dev>
-In-Reply-To: <318770@nixpkgs.nixlore.dev>
-References: <318770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] miracle-wm: init at 0.3.0
+Date: Sat, 29 Jun 2024 09:34:33 +0000
+Message-ID: <318815.c2198068395@nixpkgs.nixlore.dev>
+In-Reply-To: <318815@nixpkgs.nixlore.dev>
+References: <318815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318770#issuecomment-2198023000
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815#issuecomment-2198068395
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is how I'd get the list of maintainers:
-```
-$ nix eval --impure --expr 'with import <nixpkgs> {}; map (builtins.getAttr "github") kdePackages.kdenlive.meta.maintainers'
-[ "ilya-fedin" "K900" "LunNova" "mjm" "NickCao" "SuperSandro2000" "ttuegel" ]
-```
+Not sure if it makes sense to go through the process of an entire staging cycle for this. Considering how frequent mesa releases are, maybe we should just ask them for a backport to 24.1 (in case that's not already being backported, iunno how they handle such things) and wait for the next bump to get the usual merge into staging?
+
+Edit: Waiting for 5a56b5dfb19b1b2db9360a3bc1dd98c7cc42b331 to make it to master.

@@ -1,33 +1,15 @@
-From: "mwalid207" <mwalid207@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Ueli
-Date: Sat, 29 Jun 2024 03:26:04 +0000
-Message-ID: <323300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireplumber: 0.5.4 -> 0.5.5
+Date: Sat, 29 Jun 2024 03:28:09 +0000
+Message-ID: <323221.merged.1719631689@nixpkgs.nixlore.dev>
+In-Reply-To: <323221@nixpkgs.nixlore.dev>
+References: <323221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323300
-X-GitHub-Login: mwalid207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323221
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Cross-Platform Keystroke Launcher.
-
-
-**Metadata**
-
-* homepage URL: [ueli.app](https://ueli.app/)
-* source URL: https://github.com/oliverschwendener/ueli
-* license: **MIT**
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323300
+Merged into master as 2024759f6511a286a8e2b0e803eddd8a6e774490.

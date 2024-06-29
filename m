@@ -1,100 +1,49 @@
-From: "Adrien Faure" <adrien.faure@protonmail.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kcc: 5.5.1 -> 7.3.3
-Date: Sat, 29 Jun 2024 14:02:40 +0000
-Message-ID: <323382.patch.8afcd39eb94b@nixpkgs.nixlore.dev>
-In-Reply-To: <323382@nixpkgs.nixlore.dev>
-References: <323382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-6_0: 6.0.15 -> 6.0.16
+Date: Sat, 29 Jun 2024 14:02:50 +0000
+Message-ID: <323383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382/commits/8afcd39eb94bd4b3ceb360c1ca0fc94265a4d596
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323383
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <arne.keller@posteo.de>
----
- pkgs/by-name/kc/kcc/package.nix | 60 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 --
- 2 files changed, 60 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/kc/kcc/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/kc/kcc/package.nix b/pkgs/by-name/kc/kcc/package.nix
-new file mode 100644
-index 000000000000..f6818e87feb2
---- /dev/null
-+++ b/pkgs/by-name/kc/kcc/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  stdenv,
-+  lib,
-+  qt6,
-+  fetchFromGitHub,
-+  p7zip,
-+  versionCheckHook,
-+  nix-update-script,
-+  python3,
-+  archiveSupport ? true,
-+}:
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "kcc";
-+  version = "7.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "ciromattia";
-+    repo = "kcc";
-+    tag = "v${version}";
-+    hash = "sha256-6zHUV4s1bOdARsTwNRxFM+s0p+6FLJhqJ9qG5BaBgas=";
-+  };
-+
-+  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
-+
-+  buildInputs = [ qt6.qtbase ] ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
-+  propagatedBuildInputs = with python3.pkgs; [
-+    packaging
-+    pillow
-+    psutil
-+    python-slugify
-+    raven
-+    requests
-+    natsort
-+    mozjpeg_lossless_optimization
-+    distro
-+    pyside6
-+    numpy
-+  ];
-+
-+  qtWrapperArgs = lib.optionals archiveSupport [ ''--prefix PATH : ${lib.makeBinPath [ p7zip ]}'' ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/kcc-c2e";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Python app to convert comic/manga files or folders to EPUB, Panel View MOBI or E-Ink optimized CBZ";
-+    homepage = "https://kcc.iosphe.re";
-+    mainProgram = "kcc";
-+    changelog = "https://github.com/ciromattia/kcc/releases/tag/v${version}";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [
-+      dawidsowa
-+      adfaure
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe4017955e35..893e9bcde1af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7420,8 +7420,6 @@ with pkgs;
- 
-   jenkins-job-builder = with python3Packages; toPythonApplication jenkins-job-builder;
- 
--  kcc = callPackage ../applications/graphics/kcc { };
--
-   kustomize = callPackage ../development/tools/kustomize { };
- 
-   kustomize_3 = callPackage ../development/tools/kustomize/3.nix { };
+https://www.mongodb.com/docs/v6.0/release-notes/6.0-changelog/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323383
+base-commit: ec35143a579ad4e5efc198e4dbe3f0a2d9139b04

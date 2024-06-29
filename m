@@ -1,20 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: 2.2 -> 2.3
-Date: Sat, 29 Jun 2024 13:27:45 +0000
-Message-ID: <323352.c2198192782@nixpkgs.nixlore.dev>
-In-Reply-To: <323352@nixpkgs.nixlore.dev>
-References: <323352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.47 -> 0.4.48
+Date: Sat, 29 Jun 2024 13:28:25 +0000
+Message-ID: <323348.r2149616393@nixpkgs.nixlore.dev>
+In-Reply-To: <323348@nixpkgs.nixlore.dev>
+References: <323348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323352#issuecomment-2198192782
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323348#pullrequestreview-2149616393
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- offpunk
-- offpunk.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

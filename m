@@ -1,44 +1,38 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nixos/firefly-iii: enhance provisioning service
-Date: Sat, 29 Jun 2024 09:51:11 +0000
-Message-ID: <323335.patch.5028226c9cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] buildFHSEnv: export GST_PLUGIN_SYSTEM_PATH_1_0 GStreamer searches for plugins relative to its binary's location.
+Date: Sat, 29 Jun 2024 09:51:12 +0000
+Message-ID: <323335.patch.da15d2931d5a@nixpkgs.nixlore.dev>
 In-Reply-To: <323335@nixpkgs.nixlore.dev>
 References: <323335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323335/commits/5028226c9cc12563dffed0affb70496ab1d361d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323335/commits/da15d2931d5a7414ff9b32b933a3a384fa20f76f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 615427945562a23c44594a2b329a17e046a1ad33)
----
- nixos/modules/services/web-apps/firefly-iii.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+However, since https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/bd97973ce0f2c5495bcda5cccd4f7ef7dcb7febc, it uses its *real* binary location, breaking the FHS.
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
-index 6b383139c891..4d79359dda8d 100644
---- a/nixos/modules/services/web-apps/firefly-iii.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii.nix
-@@ -33,10 +33,10 @@ let
+Fixes #311004 (tested on Heroic and Lutris too).
+
+(cherry picked from commit 525636fec98e15645a2a036719b6a80393d3030e)
+---
+ pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+index 1e34ad1e5e44..ffd19cfd4a8a 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+@@ -116,6 +116,10 @@ let
+     export PKG_CONFIG_PATH=/usr/lib/pkgconfig
+     export ACLOCAL_PATH=/usr/share/aclocal
  
-     ${optionalString (cfg.settings.DB_CONNECTION == "sqlite")
-       "touch ${cfg.dataDir}/storage/database/database.sqlite"}
-+    ${artisan} cache:clear
-     ${artisan} package:discover
-     ${artisan} firefly-iii:upgrade-database
-     ${artisan} firefly-iii:laravel-passport-keys
--    ${artisan} cache:clear
-     ${artisan} view:cache
-     ${artisan} route:cache
-     ${artisan} config:cache
-@@ -282,8 +282,6 @@ in {
-       before = [ "phpfpm-firefly-iii.service" ];
-       serviceConfig = {
-         ExecStart = firefly-iii-maintenance;
--        RuntimeDirectory = "phpfpm";
--        RuntimeDirectoryPreserve = true;
-         RemainAfterExit = true;
-       } // commonServiceConfig;
-       unitConfig.JoinsNamespaceOf = "phpfpm-firefly-iii.service";
++    # GStreamer searches for plugins relative to its real binary's location
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/bd97973ce0f2c5495bcda5cccd4f7ef7dcb7febc
++    export GST_PLUGIN_SYSTEM_PATH_1_0=/usr/lib/gstreamer-1.0:/usr/lib32/gstreamer-1.0
++
+     ${profile}
+   '';
+ 

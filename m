@@ -1,13 +1,13 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodejs: fix sandboxed build on darwin
-Date: Sat, 29 Jun 2024 09:33:33 +0000
-Message-ID: <262124.rc1659689865@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 15:01:46 +0000
+Message-ID: <262124.rc1659857404@nixpkgs.nixlore.dev>
 In-Reply-To: <262124.rc1659683885@nixpkgs.nixlore.dev>
 References: <262124@nixpkgs.nixlore.dev> <262124.rc1659683885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1659689865
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1659857404
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
 > +      url = "https://github.com/nodejs/node/pull/53373.patch";
 
-The PR might get deleted, the commit not. Also, we should pick the commit that landed on nodejs/node, not the commits that led to that commit.
+I don’t think it’s possible to delete PR on GitHub without deleting repository (and the commit can be GCed if it is unreachable), but I understand your point w.r.t using landed commits. I’ll update this (and other PR URLs) tomorrow to use commit patch URLs.

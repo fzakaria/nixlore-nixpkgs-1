@@ -1,37 +1,56 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_iterm2:_3.4.23_=E2=86=92_3.5.2?=
-Date: Sat, 29 Jun 2024 09:29:10 +0000
-Message-ID: <323330.patch.ed68596c5801@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] firefly-iii: 6.1.17 -> 6.1.18
+Date: Sat, 29 Jun 2024 09:29:11 +0000
+Message-ID: <323330.patch.e4c31d9bf408@nixpkgs.nixlore.dev>
 In-Reply-To: <323330@nixpkgs.nixlore.dev>
 References: <323330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323330/commits/ed68596c5801483c56b075ebbac25ec4da70e7e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323330/commits/e4c31d9bf408e2e1113f89466f0968f4b9383f66
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc6c8bd02a14be99602ae3b7e0a7d86f7c521320)
+(cherry picked from commit 9f1a4c4f8945d0941f84b83d2ca7652fd616a59e)
 ---
- pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-index e81648d23144..55040abba021 100644
---- a/pkgs/applications/terminal-emulators/iterm2/default.nix
-+++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index 6d94cf3ad4eb..0a15b4eaa921 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -8,20 +8,20 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.4.23";
-+  version = "3.5.2";
+ let
+   pname = "firefly-iii";
+-  version = "6.1.17";
++  version = "6.1.18";
+   phpPackage = php83;
  
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
--    hash = "sha256-hQV/jGT/3JOvHBICyCeNnuSYMeeF7lfErN55f+Frg2w=";
-+    hash = "sha256-WiRRxklI3A/3MtJY63jAkUVe8qa5jfRACzUESfwAmmw=";
+   src = fetchFromGitHub {
+     owner = "firefly-iii";
+     repo = "firefly-iii";
+     rev = "v${version}";
+-    hash = "sha256-KbTHbhv+8Lv5fk1Z8nxICySk6MK6Xc3TNATSIUnENa4=";
++    hash = "sha256-mA7gvKhHouUUz1Aix7253O/+VcufoEFwdcJeZxnazEo=";
    };
  
-   dontFixup = true;
+   assets = buildNpmPackage {
+     pname = "${pname}-assets";
+     inherit version src;
+-    npmDepsHash = "sha256-Nlz+zsvUx9X70uofh8dWEvru8SAQzIh+XxGGOH5npyY=";
++    npmDepsHash = "sha256-MoxkNxfVeIFkiNVzfehQ9FpC65kBj8ZmvwaRf4MVRIg=";
+     dontNpmBuild = true;
+     installPhase = ''
+       runHook preInstall
+@@ -36,7 +36,7 @@ in
+ phpPackage.buildComposerProject (finalAttrs: {
+   inherit pname src version;
+ 
+-  vendorHash = "sha256-mDVmZUCER1eaTXhh8VIbGbPkkpOeE6fTBhq8UnTlWPc=";
++  vendorHash = "sha256-EpMypgj6lZDz6T94bGoCUH9IVwh7VB4Ds08AcCsreRw=";
+ 
+   passthru = {
+     inherit phpPackage;

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasmusic-toolbar: init at 1.2.1
-Date: Sat, 29 Jun 2024 16:42:03 +0000
-Message-ID: <319671.c2198256822@nixpkgs.nixlore.dev>
-In-Reply-To: <319671@nixpkgs.nixlore.dev>
-References: <319671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
+Date: Sat, 29 Jun 2024 18:43:33 +0000
+Message-ID: <319818.r2149792818@nixpkgs.nixlore.dev>
+In-Reply-To: <319818@nixpkgs.nixlore.dev>
+References: <319818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319671#issuecomment-2198256822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#pullrequestreview-2149792818
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4170
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

@@ -1,40 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] komikku: 1.48.1 -> 1.49.0
-Date: Sat, 29 Jun 2024 02:41:02 +0000
-Message-ID: <323292.patch.1167d1899194@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nixos/hound: remove `with lib;`
+Date: Sat, 29 Jun 2024 02:41:03 +0000
+Message-ID: <323292.patch.d7977717ac44@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/1167d1899194d97f48eb7c69a1a5610d94f814b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/d7977717ac447716d8421adfa8c3a8f51b611dd1
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/komikku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/search/hound.nix | 29 ++++++++++++-------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
-index 6d938fe4bddc..9b6e71057aa2 100644
---- a/pkgs/applications/graphics/komikku/default.nix
-+++ b/pkgs/applications/graphics/komikku/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/nixos/modules/services/search/hound.nix b/nixos/modules/services/search/hound.nix
+index 054f8c71c84b..9715e478e53a 100644
+--- a/nixos/modules/services/search/hound.nix
++++ b/nixos/modules/services/search/hound.nix
+@@ -1,5 +1,4 @@
+ { config, lib, pkgs, ... }:
+-with lib;
+ let
+   cfg = config.services.hound;
+   settingsFormat = pkgs.formats.json { };
+@@ -9,42 +8,42 @@ in {
+     (lib.mkChangedOptionModule [ "services" "hound" "config" ] [ "services" "hound" "settings" ] (config: builtins.fromJSON config.services.hound.config))
+   ];
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.48.1";
-+  version = "1.49.0";
+-  meta.maintainers = with maintainers; [ SuperSandro2000 ];
++  meta.maintainers = with lib.maintainers; [ SuperSandro2000 ];
  
-   format = "other";
+   options = {
+     services.hound = {
+-      enable = mkEnableOption "hound";
++      enable = lib.mkEnableOption "hound";
  
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     rev = "v${version}";
--    hash = "sha256-U4MmVK75tPYJStJ0RRjfbzSbpGLJ07rJg6ClHI+tAfM=";
-+    hash = "sha256-AMlhhsbwLhofV/Sy/EXuE4l0UAwZf2Gxn9+x3MHno4Y=";
+-      package = mkPackageOption pkgs "hound" { };
++      package = lib.mkPackageOption pkgs "hound" { };
+ 
+-      user = mkOption {
++      user = lib.mkOption {
+         default = "hound";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           User the hound daemon should execute under.
+         '';
+       };
+ 
+-      group = mkOption {
++      group = lib.mkOption {
+         default = "hound";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           Group the hound daemon should execute under.
+         '';
+       };
+ 
+-      home = mkOption {
++      home = lib.mkOption {
+         default = "/var/lib/hound";
+-        type = types.path;
++        type = lib.types.path;
+         description = ''
+           The path to use as hound's $HOME.
+           If the default user "hound" is configured then this is the home of the "hound" user.
+         '';
+       };
+ 
+-      settings = mkOption {
++      settings = lib.mkOption {
+         type = settingsFormat.type;
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             max-concurrent-indexers = 2;
+             repos.nixpkgs.url = "https://www.github.com/NixOS/nixpkgs.git";
+@@ -60,8 +59,8 @@ in {
+         '';
+       };
+ 
+-      listen = mkOption {
+-        type = types.str;
++      listen = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0:6080";
+         example = ":6080";
+         description = ''
+@@ -71,7 +70,7 @@ in {
+     };
    };
  
-   nativeBuildInputs = [
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users.groups = lib.mkIf (cfg.group == "hound") {
+       hound = { };
+     };

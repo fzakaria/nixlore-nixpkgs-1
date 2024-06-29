@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-gmmlib: 22.3.20 -> 22.4.0
-Date: Sat, 29 Jun 2024 00:38:37 +0000
-Message-ID: <323270.patch.109429b80f28@nixpkgs.nixlore.dev>
-In-Reply-To: <323270@nixpkgs.nixlore.dev>
-References: <323270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linuxKernel.kernels.linux_zen: 6.9.6-zen1 -> 6.9.7-zen1 ; linuxKernel.kernels.linux_lqx: 6.9.5-lqx1 -> 6.9.7-lqx1
+Date: Sat, 29 Jun 2024 01:02:02 +0000
+Message-ID: <323264.r2149140651@nixpkgs.nixlore.dev>
+In-Reply-To: <323264@nixpkgs.nixlore.dev>
+References: <323264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323270/commits/109429b80f282266836b4005f5891b1d806ba882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323264#pullrequestreview-2149140651
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
-index 2cfce8ed2040..155fca30b00b 100644
---- a/pkgs/development/libraries/intel-gmmlib/default.nix
-+++ b/pkgs/development/libraries/intel-gmmlib/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "22.3.20";
-+  version = "22.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "gmmlib";
-     rev = "intel-gmmlib-${version}";
--    sha256 = "sha256-AqHzWm0ZWCJK0gMXxxBSHemKx3U1fOXCUGo/ORny2hI=";
-+    sha256 = "sha256-8Tjc7rm38pgRE/8ZXRLOqazZHmj5jQJFooSe31Chpww=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+LGTM, you can merge it, @thiagokokada.
+
+Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>

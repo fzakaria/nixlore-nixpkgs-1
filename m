@@ -1,19 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
-Date: Sat, 29 Jun 2024 17:24:13 +0000
-Message-ID: <322512.rc1659912753@nixpkgs.nixlore.dev>
-In-Reply-To: <322512.rc1659887336@nixpkgs.nixlore.dev>
-References: <322512@nixpkgs.nixlore.dev> <322512.rc1659887336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] spotify: 1.2.31.1205.g4d59ad7c -> 1.2.37.701.ge66eb7bc
+Date: Sat, 29 Jun 2024 17:39:32 +0000
+Message-ID: <322210.merged.1719682772@nixpkgs.nixlore.dev>
+In-Reply-To: <322210@nixpkgs.nixlore.dev>
+References: <322210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#discussion_r1659912753
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322210
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-
-Then this must be using an older revision of nixpkgs before the change, because on this branch he is still listed (see line 121 122).
-
-I know this because GitHub is marking the file invalid
+Merged into release-24.05 as d95551a1e97b419b0eaac0094f724e0cbc7aafcf.

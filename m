@@ -1,38 +1,44 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] kubernetes-helmPlugins.helm-secrets: drop unnecessary vault dependency
-Date: Sat, 29 Jun 2024 02:40:41 +0000
-Message-ID: <323292.patch.d1292be3ff31@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] fedifetcher: 7.0.5 -> 7.1.1
+Date: Sat, 29 Jun 2024 02:40:42 +0000
+Message-ID: <323292.patch.1b9d6db569c8@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/d1292be3ff318ab7d265e758656756bad0b69981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/1b9d6db569c8831721ff3a6676107836c49e3200
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #309976
+Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.1.1
+Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.1.0
+Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.8
+Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.7
+Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.6
 ---
- .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
+ pkgs/tools/misc/fedifetcher/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-index 4b215f7f0c1f..c54c0312dc66 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper, coreutils, findutils, getopt, gnugrep, gnused, sops, vault }:
-+{ lib, stdenv, fetchFromGitHub, makeWrapper, coreutils, findutils, getopt, gnugrep, gnused, sops }:
+diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
+index a276c8029084..1210b7146fdb 100644
+--- a/pkgs/tools/misc/fedifetcher/default.nix
++++ b/pkgs/tools/misc/fedifetcher/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "helm-secrets";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     install -m644 -Dt $out/${pname} plugin.yaml
-     cp -r scripts/* $out/${pname}/scripts
-     wrapProgram $out/${pname}/scripts/run.sh \
--        --prefix PATH : ${lib.makeBinPath [ coreutils findutils getopt gnugrep gnused sops vault ]}
-+        --prefix PATH : ${lib.makeBinPath [ coreutils findutils getopt gnugrep gnused sops ]}
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fedifetcher";
+-  version = "7.0.5";
++  version = "7.1.1";
+   format = "other";
  
-     runHook postInstall
-   '';
+   src = fetchFromGitHub {
+     owner = "nanos";
+     repo = "FediFetcher";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-60TYgvAvdNI9vVK9gy4n2aYukWCp3UP+8FTywKb07bI=";
++    hash = "sha256-HMpLn73PTk3kwlNof4EZhRHRlHUEfzJt5raYaEqWrjI=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

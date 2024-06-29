@@ -1,32 +1,109 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] doc/release-notes: fix mention of ankisyncd
-Date: Sat, 29 Jun 2024 10:39:07 +0000
-Message-ID: <323343.patch.756554c5c171@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] hyprpaper: 0.6.0 -> 0.7.0
+Date: Sat, 29 Jun 2024 10:39:08 +0000
+Message-ID: <323343.patch.0b5734f0e269@nixpkgs.nixlore.dev>
 In-Reply-To: <323343@nixpkgs.nixlore.dev>
 References: <323343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323343/commits/756554c5c171a32aaa3ca35c9b5d3fea7848311d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323343/commits/0b5734f0e269667f42f6db3dd7ef1333d9773897
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 983509037960dfc30e62d259b2d56bcec6e21a17)
+(cherry picked from commit 470a55471207f9de70893f2ef788f11fee607053)
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../hyprwm/hyprpaper/default.nix              | 40 +++++++++++--------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index bf0ca6e04f31..0129f72dd76b 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -62,7 +62,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- <!-- Please keep entries alphabetically sorted. -->
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
+index 85ef07039a43..fca98486e4de 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
+@@ -2,14 +2,24 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
++, cairo
++, expat
+ , file
++, fribidi
+ , hyprlang
++, libdatrie
+ , libGL
+ , libjpeg
++, libselinux
++, libsepol
++, libthai
+ , libwebp
+-, mesa
++, libXdmcp
+ , pango
++, pcre
++, pcre2
+ , pkg-config
++, util-linux
+ , wayland
+ , wayland-protocols
+ , wayland-scanner
+@@ -17,13 +27,13 @@
  
- - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
--The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server software.
-+The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the ankisyncd software.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprpaper";
+-  version = "0.6.0";
++  version = "0.7.0";
  
- - [ALVR](https://github.com/alvr-org/alvr), a VR desktop streamer. Available as [programs.alvr](#opt-programs.alvr.enable).
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mqxnaNiCVJS88Dk4V1v2wdS0RaCbOk8HFOUUbp0Uiy0=";
++    hash = "sha256-l13c8ALA7ZKDgluYA1C1OfkDGYD6e1/GR6LJnxCLRhA=";
+   };
  
+   nativeBuildInputs = [
+@@ -33,13 +43,23 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    cairo
++    expat
+     file
++    fribidi
+     hyprlang
++    libdatrie
+     libGL
+     libjpeg
++    libselinux
++    libsepol
++    libthai
+     libwebp
+-    mesa
++    libXdmcp
+     pango
++    pcre
++    pcre2
++    util-linux
+     wayland
+     wayland-protocols
+   ];
+@@ -49,18 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace GIT_COMMIT_HASH '"${finalAttrs.src.rev}"'
+   '';
+ 
+-  preConfigure = ''
+-    make protocols
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 ./hyprpaper -t $out/bin
+-
+-    runHook postInstall
+-  '';
+-
+   meta = with lib; {
+     inherit (finalAttrs.src.meta) homepage;
+     description = "A blazing fast wayland wallpaper utility";

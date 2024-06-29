@@ -1,32 +1,51 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-qt/obs: obs segfaults due to fcitx5-qt, using wrong version too.
-Date: Sat, 29 Jun 2024 07:47:10 +0000
-Message-ID: <323318.c2198031527@nixpkgs.nixlore.dev>
-In-Reply-To: <323318@nixpkgs.nixlore.dev>
-References: <323318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uutils-coreutils: 0.0.25 -> 0.0.27
+Date: Sat, 29 Jun 2024 07:48:58 +0000
+Message-ID: <323319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323318#issuecomment-2198031527
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323319
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using sway/wayland
-installed obs via home-manager,
+## Description of changes
 
-Everything was working till I bumped nixpkgs on both home-manager and NixOS about 4 days ago.
+closes https://github.com/NixOS/nixpkgs/issues/323246
 
-```nix
-  i18n.inputMethod = {
-    enabled = "fcitx5";
-    fcitx5.addons = [ pkgs.fcitx5-mozc ];
-  };
+https://github.com/uutils/coreutils/releases/tag/0.0.27
 
-home.packages = [  (wrapOBS {
-        plugins = [ obs-studio-plugins.obs-vkcapture wlrobs ];
-      }) ]
-```
-I tried disabling fcitx in home-manager but that didn't work, I had to unset QT_IM_MODULE, I'm not even sure where that comes from, because I don't explicitly set it anywhere from memory / searching my home-manager config.
+## Things done
 
-You can find my sway/nixos config here: https://github.com/YellowOnion/nixos-config/blob/master/common-gui.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323319
+base-commit: e2ac0a60163b8b6ee866388b49f267001dda1059

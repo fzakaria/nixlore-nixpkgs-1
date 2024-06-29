@@ -1,109 +1,46 @@
-From: "Mihai Fufezan" <mihai@fufexan.net>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] hyprpaper: 0.6.0 -> 0.7.0
-Date: Sat, 29 Jun 2024 10:05:50 +0000
-Message-ID: <323337.patch.0b5734f0e269@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] batman-adv: 2024.1 -> 2024.2
+Date: Sat, 29 Jun 2024 10:05:51 +0000
+Message-ID: <323337.patch.b8f9c7b5cc09@nixpkgs.nixlore.dev>
 In-Reply-To: <323337@nixpkgs.nixlore.dev>
 References: <323337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323337/commits/0b5734f0e269667f42f6db3dd7ef1333d9773897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323337/commits/b8f9c7b5cc09d010d1d2fbe0915abe95823ff668
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 470a55471207f9de70893f2ef788f11fee607053)
+Changelog: https://www.open-mesh.org/news/117
+(cherry picked from commit 878a7de7208b5a0fb65caa805ec72074ce017804)
 ---
- .../hyprwm/hyprpaper/default.nix              | 40 +++++++++++--------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+ pkgs/os-specific/linux/batman-adv/version.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-index 85ef07039a43..fca98486e4de 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-@@ -2,14 +2,24 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, cairo
-+, expat
- , file
-+, fribidi
- , hyprlang
-+, libdatrie
- , libGL
- , libjpeg
-+, libselinux
-+, libsepol
-+, libthai
- , libwebp
--, mesa
-+, libXdmcp
- , pango
-+, pcre
-+, pcre2
- , pkg-config
-+, util-linux
- , wayland
- , wayland-protocols
- , wayland-scanner
-@@ -17,13 +27,13 @@
+diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
+index 6292552dd554..6f0cab252b92 100644
+--- a/pkgs/os-specific/linux/batman-adv/version.nix
++++ b/pkgs/os-specific/linux/batman-adv/version.nix
+@@ -1,16 +1,16 @@
+ {
+-  version = "2024.1";
++  version = "2024.2";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpaper";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mqxnaNiCVJS88Dk4V1v2wdS0RaCbOk8HFOUUbp0Uiy0=";
-+    hash = "sha256-l13c8ALA7ZKDgluYA1C1OfkDGYD6e1/GR6LJnxCLRhA=";
+   # To get these, run:
+   #
+   # ```
+   # for tool in alfred batctl batman-adv; do
+-  #   nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2024.1/$tool-2024.1.tar.gz --type sha256 | xargs nix hash to-sri --type sha256
++  #   nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2024.2/$tool-2024.2.tar.gz --type sha256 | xargs nix hash to-sri --type sha256
+   # done
+   # ```
+   sha256 = {
+-    alfred = "sha256-Ji2tOcm+EirH8GFwXIo+O21GJ4K74zcubfyazgw4Tbk=";
+-    batctl = "sha256-aD3anWBU6yYKGsACLGQnmP9ASNbFOmcuoLMXjmt1egk=";
+-    batman-adv = "sha256-pxQynGJR9IMOnPA/U8v7IoDwZ4RxtUxdRvrmGngtQyU=";
++    alfred = "sha256-Kpvr62fIh1n+31fRjm79qtDECPIGikYlIBfCJ8sQlnI=";
++    batctl = "sha256-ywKVMJP/wscA0SLAOj2eTYZ/ZG0wOPMdCpAeWP+ZXQc=";
++    batman-adv = "sha256-dpKm3uei8/ZnMumuyMcWTgwYGBZ/OvBjv/P/+7AZlkM=";
    };
- 
-   nativeBuildInputs = [
-@@ -33,13 +43,23 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    cairo
-+    expat
-     file
-+    fribidi
-     hyprlang
-+    libdatrie
-     libGL
-     libjpeg
-+    libselinux
-+    libsepol
-+    libthai
-     libwebp
--    mesa
-+    libXdmcp
-     pango
-+    pcre
-+    pcre2
-+    util-linux
-     wayland
-     wayland-protocols
-   ];
-@@ -49,18 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace GIT_COMMIT_HASH '"${finalAttrs.src.rev}"'
-   '';
- 
--  preConfigure = ''
--    make protocols
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm755 ./hyprpaper -t $out/bin
--
--    runHook postInstall
--  '';
--
-   meta = with lib; {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "A blazing fast wayland wallpaper utility";
+ }

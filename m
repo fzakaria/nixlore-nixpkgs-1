@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nats-server: 2.10.16 -> 2.10.17
-Date: Sat, 29 Jun 2024 02:41:11 +0000
-Message-ID: <323292.patch.9f5ba2d034cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pyenv: 2.4.3 -> 2.4.4
+Date: Sat, 29 Jun 2024 02:41:12 +0000
+Message-ID: <323292.patch.e87dfb1748c8@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/9f5ba2d034cd1ecfe30b23f47c8c16940de47d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/e87dfb1748c88e64516e4c28b43819edb18f875a
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nats-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/pyenv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index 00a3b156528e..fe14c2d1bb71 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
+index 9f761ef0be27..57485de36f67 100644
+--- a/pkgs/development/tools/pyenv/default.nix
++++ b/pkgs/development/tools/pyenv/default.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "nats-server";
--  version = "2.10.16";
-+  version = "2.10.17";
+ stdenv.mkDerivation rec {
+   pname = "pyenv";
+-  version = "2.4.3";
++  version = "2.4.4";
  
    src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-OyDDAx1jmemFn9D4VJPWrLJJM1YB8tZBC7N3xrUYodA=";
-+    hash = "sha256-JX5uV4273BzO0tmdagEDlJ8eyaFBlpdOS6F1rz9IrF4=";
+     owner = "pyenv";
+     repo = "pyenv";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jYBKTrpc3KI1iW/VCw4Udk4TS8dXFGg5WgbEWZ+vWqE=";
++    hash = "sha256-ujbJrF7QDd2DIsZGEoJrM3VA2WNpkJNe4BZVcPokXRg=";
    };
  
--  vendorHash = "sha256-g1BF0Xl3AwHKSJ3k/gfJN5L875SdoDGK0Lk2gUUq4y4=";
-+  vendorHash = "sha256-JAj4lF/5cy9SDFb0X08d2kFUVwdUJ53EYeEOlJ71z2k=";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [

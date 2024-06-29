@@ -1,52 +1,30 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: remove dependency on`linuxPackages.nvidia_x11`, use `autoAddDriverRunpath` instead
-Date: Sat, 29 Jun 2024 08:34:33 +0000
-Message-ID: <323249.c2198047536@nixpkgs.nixlore.dev>
-In-Reply-To: <323249@nixpkgs.nixlore.dev>
-References: <323249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: 3.101 -> 3.101.1
+Date: Sat, 29 Jun 2024 08:38:34 +0000
+Message-ID: <323285.rc1659670096@nixpkgs.nixlore.dev>
+In-Reply-To: <323285.patch.2fdd709e7a38@nixpkgs.nixlore.dev>
+References: <323285@nixpkgs.nixlore.dev> <323285.patch.2fdd709e7a38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323249#issuecomment-2198047536
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323285#discussion_r1659670096
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> package = (import nixpkgsPr { }).ollama;
-> ```
+> diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+> @@ -17,10 +17,14 @@
+>  }:
+>  
+>  let
+> -  blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+> +  blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" (blacklist ++ [
+> +    # GLOBALTRUST 2020: Set Distrust After for TLS and S/MIME after 2024/06/30
+> +    # https://bugzilla.mozilla.org/show_bug.cgi?id=1901080
+> +    "GLOBALTRUST 2020"
 
-I'm using a flake so i get following errors
+I don't really know if we should do this; consumers of the certstore via p11kit will pick up distrust-after bit properly anyway (assuming that they're using NSS... which should include Chromium and Firefox at least, anyway).
 
-```nix
-error:
-       … while calling the 'head' builtin
+I'm more thinking of this _now_ in time for the impending Entrust distrust; I don't mind as much for GLOBALTRUST in this case.
 
-         at /nix/store/bi5zxc0v5g6ylygdwyqzh280sccg3ykb-source/lib/attrsets.nix:1575:11:
-
-         1574|         || pred here (elemAt values 1) (head values) then
-         1575|           head values
-             |           ^
-         1576|         else
-
-       … while evaluating the attribute 'value'
-
-         at /nix/store/bi5zxc0v5g6ylygdwyqzh280sccg3ykb-source/lib/modules.nix:809:9:
-
-          808|     in warnDeprecation opt //
-          809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          810|         inherit (res.defsFinal') highestPrio;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: attribute 'currentSystem' missing
-
-       at /nix/store/gnnnpxkb36m3cphyjv5hw0is8ki52567-source/pkgs/top-level/impure.nix:17:43:
-
-           16|   # (build, in GNU Autotools parlance) platform.
-           17|   localSystem ? { system = args.system or builtins.currentSystem; }
-             |                                           ^
-           18|
-
-```
+Certificate policy is hard.

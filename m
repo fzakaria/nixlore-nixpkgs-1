@@ -1,44 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] fedifetcher: 7.0.5 -> 7.1.1
-Date: Sat, 29 Jun 2024 02:40:42 +0000
-Message-ID: <323292.patch.1b9d6db569c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] affine: 0.14.3 -> 0.14.9
+Date: Sat, 29 Jun 2024 02:40:43 +0000
+Message-ID: <323292.patch.e978f13bbb66@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/1b9d6db569c8831721ff3a6676107836c49e3200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/e978f13bbb66d134e11cbb874ce60fa3f24847af
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.1.1
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.1.0
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.8
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.7
-Changelog: https://github.com/nanos/FediFetcher/releases/tag/v7.0.6
 ---
- pkgs/tools/misc/fedifetcher/default.nix | 4 ++--
+ pkgs/by-name/af/affine/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
-index a276c8029084..1210b7146fdb 100644
---- a/pkgs/tools/misc/fedifetcher/default.nix
-+++ b/pkgs/tools/misc/fedifetcher/default.nix
-@@ -2,14 +2,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fedifetcher";
--  version = "7.0.5";
-+  version = "7.1.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "nanos";
-     repo = "FediFetcher";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-60TYgvAvdNI9vVK9gy4n2aYukWCp3UP+8FTywKb07bI=";
-+    hash = "sha256-HMpLn73PTk3kwlNof4EZhRHRlHUEfzJt5raYaEqWrjI=";
+diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
+index 3d04b9244ed0..0ca723e85af3 100644
+--- a/pkgs/by-name/af/affine/package.nix
++++ b/pkgs/by-name/af/affine/package.nix
+@@ -18,10 +18,10 @@ stdenvNoCC.mkDerivation (finalAttrs: let
    };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+ in {
+   pname = "affine";
+-  version = "0.14.3";
++  version = "0.14.9";
+   src = fetchurl {
+     url = "https://github.com/toeverything/AFFiNE/releases/download/v${finalAttrs.version}/affine-${finalAttrs.version}-stable-linux-x64.zip";
+-    hash = "sha256-/dKvRr0cH9mLF1y6FGFRDlsFXaymEmb55AZ37Ti0PU4=";
++    hash = "sha256-JGWkmvcdgkvWDAffInzf2lUFHVjkU/a4m25f8BtQqZc=";
+   };
+   nativeBuildInputs = [
+     copyDesktopItems

@@ -1,15 +1,17 @@
-From: "naturallaw777" <naturallaw777@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: init @ 2.1.0
-Date: Fri, 28 Jun 2024 23:44:27 +0000
-Message-ID: <318594.c2197775596@nixpkgs.nixlore.dev>
-In-Reply-To: <318594@nixpkgs.nixlore.dev>
-References: <318594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] miracle-wm: init at 0.3.0
+Date: Sat, 29 Jun 2024 04:40:04 +0000
+Message-ID: <318815.c2197901610@nixpkgs.nixlore.dev>
+In-Reply-To: <318815@nixpkgs.nixlore.dev>
+References: <318815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318594#issuecomment-2197775596
-X-GitHub-Login: naturallaw777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815#issuecomment-2197901610
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much @emmanuelrosa! Bisq and Bisq 2 are the most important software of our time along with Bitcoin. You keeping it maintained here on NixOS is God's work!
+> VM failures are due to a mesa bug in llvmpipe: [canonical/mir#3442 (comment)](https://github.com/canonical/mir/issues/3442#issuecomment-2195785722)
+
+Can we backport that patch for Mesa in nixpkgs?

@@ -1,44 +1,43 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] openrazer-daemon: Fix typelib error
-Date: Sat, 29 Jun 2024 09:51:28 +0000
-Message-ID: <323335.patch.2c2a86333271@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] openrazer-daemon: move deps to correct attributes
+Date: Sat, 29 Jun 2024 09:51:29 +0000
+Message-ID: <323335.patch.dbd2a11dfddd@nixpkgs.nixlore.dev>
 In-Reply-To: <323335@nixpkgs.nixlore.dev>
 References: <323335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323335/commits/2c2a863332712192cff6bf3409058fbe7244e42c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323335/commits/dbd2a11dfdddb2f4e2e9cf13bb7c58b775052b55
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ImportError: cannot import name GLib, introspection typelib not found`
-
-(cherry picked from commit 43cdb75ca3f0bac2ce1485c9936cb13e193efd01)
+(cherry picked from commit 0e87e55595031aad7369a8f21086a0b5ad168588)
 ---
- pkgs/development/python-modules/openrazer/daemon.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/openrazer/daemon.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
-index 6fafcec4a38b..05f7ee5ed48d 100644
+index 05f7ee5ed48d..e2fd6cae9e71 100644
 --- a/pkgs/development/python-modules/openrazer/daemon.nix
 +++ b/pkgs/development/python-modules/openrazer/daemon.nix
-@@ -12,6 +12,7 @@
-   setuptools,
-   wrapGAppsNoGuiHook,
-   notify2,
-+  glib
- }:
+@@ -33,17 +33,16 @@ buildPythonPackage (common // {
+       --replace-fail "plugdev" "openrazer"
+   '';
  
- let
-@@ -34,6 +35,10 @@ buildPythonPackage (common // {
+-  nativeBuildInputs = [ setuptools wrapGAppsNoGuiHook ];
++  nativeBuildInputs = [ setuptools wrapGAppsNoGuiHook gobject-introspection ];
  
-   nativeBuildInputs = [ setuptools wrapGAppsNoGuiHook ];
+   buildInputs = [
+     glib
++    gtk3
+   ];
  
-+  buildInputs = [
-+    glib
-+  ];
-+
    propagatedBuildInputs = [
      daemonize
      dbus-python
+-    gobject-introspection
+-    gtk3
+     pygobject3
+     pyudev
+     setproctitle

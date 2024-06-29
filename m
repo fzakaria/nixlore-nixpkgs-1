@@ -1,19 +1,16 @@
-From: "lub-dub" <lub-dub@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htcondor: 23.7.2 -> 23.8.1
-Date: Sat, 29 Jun 2024 20:08:38 +0000
-Message-ID: <323059.r2149824486@nixpkgs.nixlore.dev>
-In-Reply-To: <323059@nixpkgs.nixlore.dev>
-References: <323059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: fix file fixing process
+Date: Sat, 29 Jun 2024 20:16:07 +0000
+Message-ID: <323286.c2198326069@nixpkgs.nixlore.dev>
+In-Reply-To: <323286@nixpkgs.nixlore.dev>
+References: <323286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323059#pullrequestreview-2149824486
-X-GitHub-Login: lub-dub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323286#issuecomment-2198326069
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks goods, and nothing seems to break.
-
-Reviewed-by: lub-dub <lub-dub@users.noreply.github.com>
+The switch to staging looks good to me.
+For the commit message you could check https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/changing-a-commit-message

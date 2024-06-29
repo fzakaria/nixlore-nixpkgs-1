@@ -1,19 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 2.3.8 -> 2.4.0
-Date: Sat, 29 Jun 2024 10:43:52 +0000
-Message-ID: <323336.r2149539551@nixpkgs.nixlore.dev>
-In-Reply-To: <323336@nixpkgs.nixlore.dev>
-References: <323336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.greeclimate: 1.4.1 -> 1.4.6
+Date: Sat, 29 Jun 2024 10:44:15 +0000
+Message-ID: <323211.c2198099243@nixpkgs.nixlore.dev>
+In-Reply-To: <323211@nixpkgs.nixlore.dev>
+References: <323211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323336#pullrequestreview-2149539551
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323211#issuecomment-2198099243
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 323211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  5 packages built:
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+- home-assistant-component-tests.gree
+- python311Packages.greeclimate
+- python311Packages.greeclimate.dist
+- python312Packages.greeclimate
+- python312Packages.greeclimate.dist

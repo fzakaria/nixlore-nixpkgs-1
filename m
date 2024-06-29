@@ -1,46 +1,33 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kde Kwin runs on dgpu with nvidia prime offload enabled
-Date: Sat, 29 Jun 2024 09:26:14 +0000
-Message-ID: <320238.c2198060833@nixpkgs.nixlore.dev>
-In-Reply-To: <320238@nixpkgs.nixlore.dev>
-References: <320238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/hardware/undervolt: Fix several issues
+Date: Sat, 29 Jun 2024 12:47:58 +0000
+Message-ID: <320288.rc1659810159@nixpkgs.nixlore.dev>
+In-Reply-To: <320288.rc1641904191@nixpkgs.nixlore.dev>
+References: <320288@nixpkgs.nixlore.dev> <320288.rc1641904191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320238#issuecomment-2198060833
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320288#discussion_r1659810159
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same problem and after some digging realized that it's likely due to the external screen being driven by the NVIDIA GPU, meaning it can't suspend to be able to talk to the screen. The dGPU properly suspends when I unplug/disable the external screen.
+> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+> @@ -165,7 +177,7 @@ in
+>  
+>      environment.systemPackages = [ cfg.package ];
+>  
+> -    systemd.services.undervolt = {
+> +    systemd.services.undervolt = mkIf hasCliArgs {
 
-The dGPU draws 30W any time I do as little as moving the cursor on the external screen, which feels rather excessive for what I'd expect to be just a texture copy from the iGPU.
+> I am a bit confused about how this service pollutes the journal with failures. There is no restart logic defined for this service so it only produces one failure log after nixos-rebuild test (or switch).
 
-I also found out I can't change the power limit with `nvidia-smi --power-limit x`, which lead me to an issue that might have some useful information for mitigating this: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/483
+I reboot frequently.
 
-Ultimately I have no idea if this is an issue with configuration, KWin's use of the dGPU, or the dGPU dynamic power management running it with far too much power to perform a simple task.
+> I am not a fan of maintaining a list in assertion
 
----
+I don't particularly like it either, but I don't really see a way around it. The undervolt utility interface looks pretty stable though, so it shouldn't need *too* much maintenance.
 
-Here's how I obtained a bunch of information:
+> IMHO, in this case, a runtime failure signal from nixos-rebuild is better than an eval time error (assertion). To sum up, I suggest not adding an assertion.
 
-- The dGPU supports fine-grained dynamic power control and it is enabled: `cat /proc/driver/nvidia/gpus/0000\:01\:00.0/power` [^1]
-
-- The dGPU doesn't suspend while the external display is connected (`cat /sys/devices/pci0000\:00/0000\:00\:01.0/power/runtime_status` is `active` and not `suspended`)[^2]. Doing as little as moving the cursor on the external screen causes its usage to spike up and draw silly amounts of power (`watch -n 0.5 nvidia-smi -q -d POWER`).
-
-- The dGPU is not KWin's primary GPU. KWin gets available GPUs from udev, then sorts them to prefer non-USB GPUs and the one with the `boot_vga` attribute set to `1`.[^3]
-
-    Running the following, the dGPU should indeed not be the primary GPU:
-    ```sh
-    udevadm info --export-db --subsystem-match drm --sysname-match card[0-9]
-    sudo udevadm info /sys/devices/pci0000:00/0000:00:02.0/drm/card1 -a | grep boot_vga
-    ```
-- Setting `environment.sessionVariables = { QT_LOGGING_RULES = "kwin_wayland_drm.*=true"; };`, logging in again to restart KWin, and checking the logs with `sudo journalctl -t kwin_wayland | grep kwin_wayland_drm` shows clearly that the dGPU is driving the external display:
-    ```
-    kwin_wayland[13602]: kwin_wayland_drm: adding GPU /dev/dri/card2
-    kwin_wayland[13602]: kwin_wayland_drm: Received change event for monitored drm device "/dev/dri/card2"
-    kwin_wayland[13602]: kwin_wayland_drm: New output on GPU /dev/dri/card2: Model/0x000002EE
-   ```
-[^1]: <https://download.nvidia.com/XFree86/Linux-x86_64/555.58/README/dynamicpowermanagement.html#Procfs>
-[^2]: <https://gitlab.com/asus-linux/supergfxctl/-/blob/7cba0d37bc6597b95e5d83d88076ad16aa76bab0/src/pci_device.rs#L422-431>
-[^3]: <https://invent.kde.org/plasma/kwin/-/blob/fb2ca4f922a7276b7ca0e884c2510e63ab5ff168/src/utils/udev.cpp#L123-148>
+I am of the opinion that compile/eval tine errors are always preferable to runtime errors.

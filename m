@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
-Date: Sat, 29 Jun 2024 22:40:06 +0000
-Message-ID: <309100.c2198364555@nixpkgs.nixlore.dev>
-In-Reply-To: <309100@nixpkgs.nixlore.dev>
-References: <309100@nixpkgs.nixlore.dev>
+Subject: Re: Imhex run failure.
+Date: Sat, 29 Jun 2024 22:43:04 +0000
+Message-ID: <309532.c2198365000@nixpkgs.nixlore.dev>
+In-Reply-To: <309532@nixpkgs.nixlore.dev>
+References: <309532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100#issuecomment-2198364555
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309532#issuecomment-2198365000
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK This looks good in principal, but I tend to think it will be beneficial to add the missing options to the `pnpm.fetchDeps` function and to the `pnpm.configHook`. Do you think you can work on that @pyrox0 ? This would make this packaging much more elegant and it may be beneficial for future usages of these attributes, especially for packages that use workspaces.
+> This might be fixed with [ocornut/imgui#7562](https://github.com/ocornut/imgui/pull/7562).
+> 
+> The PR was merged into `imgui` 1.90.6,
+
+Looks like the PR was closed, are you talking about https://github.com/ocornut/imgui/commit/0d483a1c89f6cafe61db858e490c472ee8063542 instead?

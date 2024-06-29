@@ -1,17 +1,19 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: 0.2 -> 0.2.1
-Date: Sat, 29 Jun 2024 16:35:13 +0000
-Message-ID: <323060.r2149710662@nixpkgs.nixlore.dev>
-In-Reply-To: <323060@nixpkgs.nixlore.dev>
-References: <323060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.13 -> 1.3.14
+Date: Sat, 29 Jun 2024 16:36:41 +0000
+Message-ID: <323411.c2198255338@nixpkgs.nixlore.dev>
+In-Reply-To: <323411@nixpkgs.nixlore.dev>
+References: <323411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323060#pullrequestreview-2149710662
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323411#issuecomment-2198255338
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 323411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: nydragon <nydragon@users.noreply.github.com>
+  1 package built:
+
+- vimPlugins.sniprun

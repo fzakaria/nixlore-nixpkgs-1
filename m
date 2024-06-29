@@ -1,18 +1,27 @@
-From: "cormacc" <cormacc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Mplab X IDE: init at 6.15
-Date: Fri, 28 Jun 2024 20:39:18 +0000
-Message-ID: <301317.c2197627290@nixpkgs.nixlore.dev>
-In-Reply-To: <301317@nixpkgs.nixlore.dev>
-References: <301317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ebpf-exporter: init at 2.4.2 and add module
+Date: Sat, 29 Jun 2024 17:45:42 +0000
+Message-ID: <301253.rc1659917702@nixpkgs.nixlore.dev>
+In-Reply-To: <301253.patch.61c3f916a719@nixpkgs.nixlore.dev>
+References: <301253@nixpkgs.nixlore.dev> <301253.patch.61c3f916a719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301317#issuecomment-2197627290
-X-GitHub-Login: cormacc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253#discussion_r1659917702
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @nyadiia  - finally got some time to poke at this a bit. Stole your draft packages and reworked them as an overlay here, for my own immediate gratification:
-https://github.com/cormacc/nix-microchip
+> diff --git a/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix b/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    repo = "ebpf_exporter";
+> +    sha256 = "sha256-quIFF0e8O/RagwqVQJrWGV8BRHErevvMJRZ3H0vbWDo=";
+> +  };
+> +
+> +  vendorHash = "sha256-2PokkJjsDKdM6QZq/qbZ9DOeeIWUsTbShmnop70xJhM=";
+> +
+> +  postPatch = ''
+> +    substituteInPlace examples/Makefile \
 
-All the heavy lifting is your own work, but did implement the multiple-versions-in-one-folder thing for xc16, which might be useful to you.
+Why exactly are examples compiled in?

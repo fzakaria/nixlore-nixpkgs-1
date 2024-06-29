@@ -1,15 +1,17 @@
-From: "sklemer1" <sklemer1@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librenms: lnms script fails due to file ownership
-Date: Sat, 29 Jun 2024 18:54:52 +0000
-Message-ID: <322344.c2198302364@nixpkgs.nixlore.dev>
-In-Reply-To: <322344@nixpkgs.nixlore.dev>
-References: <322344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/graylog: Fix disk preflight check
+Date: Sat, 29 Jun 2024 19:38:05 +0000
+Message-ID: <322275.r2149821835@nixpkgs.nixlore.dev>
+In-Reply-To: <322275@nixpkgs.nixlore.dev>
+References: <322275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322344#issuecomment-2198302364
-X-GitHub-Login: sklemer1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322275#pullrequestreview-2149821835
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed with @yu-re-ka : Tried the fix today -- works for us; all fine.
+Approved.
+
+Reviewed-by: f2k1de <f2k1de@users.noreply.github.com>

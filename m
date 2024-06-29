@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptyxis: 46.3 -> 46.4
+Subject: [PATCH 1/1] hyprls: init at 0.2.0
 Date: Sat, 29 Jun 2024 14:48:49 +0000
-Message-ID: <323391.patch.57c9979e7155@nixpkgs.nixlore.dev>
-In-Reply-To: <323391@nixpkgs.nixlore.dev>
-References: <323391@nixpkgs.nixlore.dev>
+Message-ID: <323392.patch.84503818c60c@nixpkgs.nixlore.dev>
+In-Reply-To: <323392@nixpkgs.nixlore.dev>
+References: <323392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323391/commits/57c9979e71555b2502dfae90e7a2548664519270
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323392/commits/84503818c60c9001195af8b2831a9f98ffe82a29
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pt/ptyxis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hyprls/package.nix | 34 ++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprls/package.nix
 
-diff --git a/pkgs/by-name/pt/ptyxis/package.nix b/pkgs/by-name/pt/ptyxis/package.nix
-index 18a9da1fc7cf..6c08b924f8cd 100644
---- a/pkgs/by-name/pt/ptyxis/package.nix
-+++ b/pkgs/by-name/pt/ptyxis/package.nix
-@@ -15,14 +15,14 @@
- }:
- 
- let
--  version = "46.3";
-+  version = "46.4";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "chergert";
-     repo = "ptyxis";
-     rev = version;
--    hash = "sha256-DKZgnistOv6eFWtqYPtMc1tQJWovCWIqrqGgs9uWu5k=";
-+    hash = "sha256-FIq05EDOEi0qx6s5i5a2T9bacVUMQWe0nl6xUp6CY1s=";
-   };
- 
-   vte-gtk4-patched = vte-gtk4.overrideAttrs (prev: {
+diff --git a/pkgs/by-name/hy/hyprls/package.nix b/pkgs/by-name/hy/hyprls/package.nix
+new file mode 100644
+index 000000000000..d4ff467bc24b
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprls/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++}:
++buildGoModule rec {
++  pname = "hyprls";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "hyprland-community";
++    repo = "hyprls";
++    rev = "v${version}";
++    hash = "sha256-boA2kWlHm9bEM/o0xi/1FlH6WGU4wL1RRvbGGXdzHYQ=";
++  };
++
++  vendorHash = "sha256-rG+oGJOABA9ee5nIpC5/U0mMsPhwvVtQvJBlQWfxi5Y=";
++
++  checkFlags = [
++    # Not yet implemented
++    "-skip=TestHighLevelParse"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "LSP server for Hyprland's configuration language";
++    homepage = "https://en.ewen.works/hyprls";
++    changelog = "https://github.com/hyprland-community/hyprls/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ arthsmn ];
++    mainProgram = "hyprls";
++  };
++}

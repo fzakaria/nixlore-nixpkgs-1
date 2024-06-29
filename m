@@ -1,27 +1,27 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 9.1.4 -> 9.12.0
-Date: Sat, 29 Jun 2024 15:17:43 +0000
-Message-ID: <317052.rc1659865578@nixpkgs.nixlore.dev>
-In-Reply-To: <317052.patch.7ed7025007b5@nixpkgs.nixlore.dev>
-References: <317052@nixpkgs.nixlore.dev> <317052.patch.7ed7025007b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libliftoff: 0.4.1 -> 0.5.0
+Date: Sat, 29 Jun 2024 15:44:41 +0000
+Message-ID: <316855.c2198240654@nixpkgs.nixlore.dev>
+In-Reply-To: <316855@nixpkgs.nixlore.dev>
+References: <316855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317052#discussion_r1659865578
-X-GitHub-Login: sudoforge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316855#issuecomment-2198240654
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mark/default.nix b/pkgs/tools/text/mark/default.nix
-> @@ -2,19 +2,29 @@
-> [...]
-> +    let
-> +      skippedTests = [
-> +        # Expects to be able to launch google-chrome
-> +        "TestExtractMermaidImage"
-> +      ];
-> +    in [
-> +      "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
-> +    ];
+> I think this way of `callPackages / callPackage` indirection (or attribute clobber in `...`?) broke `override`. For example I fail to apply `stdenv` override:
+> 
+> ```
+> $ nix-instantiate --expr --expr 'with import ./. {}; libliftoff_0_4.override { stdenv = gccStdenv; }'
+> /nix/store/185av8syv4aim43yf3fsi6p02y1xdamf-libliftoff-0.4.1.drv
+> 
+> $ nix-instantiate --expr --expr 'with import ./. {}; libliftoff_0_4.override { stdenv = clangStdenv; }'
+> /nix/store/185av8syv4aim43yf3fsi6p02y1xdamf-libliftoff-0.4.1.drv
+> ```
+> 
+> Those are expected to be different derivations.
 
-decided to implement it like this to simplify adding additional tests in the future. i don't personally think this is redundant, but would be happy to remove it if we'd rather keep the list item as a simple string for now, because there's only one test that's being skipped.
+Proposed the fix as https://github.com/NixOS/nixpkgs/pull/323404

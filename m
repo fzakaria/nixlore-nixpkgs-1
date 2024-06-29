@@ -1,15 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] Merge pull request #321183 from NixOS/backport-321080-to-release-24.05
-Date: Sat, 29 Jun 2024 10:38:46 +0000
-Message-ID: <323343.patch.e71c475a8388@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] lib.map: Export from lib.lists.map
+Date: Sat, 29 Jun 2024 10:38:47 +0000
+Message-ID: <323343.patch.7443abfba9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <323343@nixpkgs.nixlore.dev>
 References: <323343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323343/commits/e71c475a83880ca7c95ea5b35710448c76e5b743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323343/commits/7443abfba9f21901c85d1b3ed38d5ae5371fcd07
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e71c475a83880ca7c95ea5b35710448c76e5b743 is a merge and has no patch of its own.]
+(cherry picked from commit 4413a877bb3e86eee0420e7f4beba0fcf02aa409)
+---
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index d5d47defb8e6..0e7b1d72337f 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -88,7 +88,7 @@ let
+       getBin getLib getDev getMan chooseDevOutputs zipWithNames zip
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
+       mapCartesianProduct updateManyAttrsByPath;
+-    inherit (self.lists) singleton forEach foldr fold foldl foldl' imap0 imap1
++    inherit (self.lists) singleton forEach map foldr fold foldl foldl' imap0 imap1
+       ifilter0 concatMap flatten remove findSingle findFirst any all count
+       optional optionals toList range replicate partition zipListsWith zipLists
+       reverseList listDfs toposort sort sortOn naturalSort compareLists take

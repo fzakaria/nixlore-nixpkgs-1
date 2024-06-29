@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-desktop: 3.3.10 -> 3.3.12
-Date: Sat, 29 Jun 2024 09:23:15 +0000
-Message-ID: <323326.closed.1719652995@nixpkgs.nixlore.dev>
-In-Reply-To: <323326@nixpkgs.nixlore.dev>
-References: <323326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligolo-ng: 0.6 -> 0.6.1
+Date: Sat, 29 Jun 2024 09:24:19 +0000
+Message-ID: <323223.c2198060431@nixpkgs.nixlore.dev>
+In-Reply-To: <323223@nixpkgs.nixlore.dev>
+References: <323223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323326
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323223#issuecomment-2198060431
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 323223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ligolo-ng

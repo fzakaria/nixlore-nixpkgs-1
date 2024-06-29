@@ -1,33 +1,39 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: remove dependency on`linuxPackages.nvidia_x11`, use `autoAddDriverRunpath` instead
+Subject: [PATCH 1/2] python311Packages.pyamg: 5.1.0 -> 5.2.1
 Date: Sat, 29 Jun 2024 21:31:03 +0000
-Message-ID: <323249.rc1659998732@nixpkgs.nixlore.dev>
-In-Reply-To: <323249.rc1659792351@nixpkgs.nixlore.dev>
-References: <323249@nixpkgs.nixlore.dev> <323249.rc1659792351@nixpkgs.nixlore.dev>
+Message-ID: <323463.patch.936f81ee2665@nixpkgs.nixlore.dev>
+In-Reply-To: <323463@nixpkgs.nixlore.dev>
+References: <323463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323249#discussion_r1659998732
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323463/commits/936f81ee2665eac26d5a4fe9ed79e91a4f2776e1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -118,16 +118,12 @@ let
-> [...]
-> -    rocmPath
-> -  ] ++ lib.optionals enableCuda [
-> -    linuxPackages.nvidia_x11
-> -  ];
-> -  wrapperOptions = builtins.concatStringsSep " " ([
-> -    "--suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}'"
-> +  wrapperOptions = [
-> +    "--suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib'"
+---
+ pkgs/development/python-modules/pyamg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> Does `ollama` actually need `LD_LIBRARY_PATH`?
-
-I don't really know. I normally would have tested that locally, but am unable to do so at the moment, so I was more cautious and decided to leave it in case it was necessary.
-
-Since you seem to think it's unnecessary, I just pushed some code removing the wrapper. Hopefully rocm and cuda both still work right, though I will need others to test both to see if they use the gpu.
-
-@mrdev023 Could you test the new version to see if cuda still works right?
+diff --git a/pkgs/development/python-modules/pyamg/default.nix b/pkgs/development/python-modules/pyamg/default.nix
+index 83b59caaa8b2..979ad1bafa78 100644
+--- a/pkgs/development/python-modules/pyamg/default.nix
++++ b/pkgs/development/python-modules/pyamg/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyamg";
+-  version = "5.1.0";
++  version = "5.2.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+Q+d55W04pWJ7dLrRG0R3bRmZ46+gj7TKfzzV1nqOQw=";
++    hash = "sha256-9EnZNCJOUDQB7nLNLuzhop2JO3q+NfYqRNUrqDEZjvo=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];

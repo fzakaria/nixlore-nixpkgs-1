@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/healthchecks: add settingsFile option
-Date: Fri, 28 Jun 2024 18:32:35 +0000
-Message-ID: <314798.merged.1719599555@nixpkgs.nixlore.dev>
-In-Reply-To: <314798@nixpkgs.nixlore.dev>
-References: <314798@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-k5test-0.10.4
+Date: Sat, 29 Jun 2024 00:44:09 +0000
+Message-ID: <314569.c2197801032@nixpkgs.nixlore.dev>
+In-Reply-To: <314569@nixpkgs.nixlore.dev>
+References: <314569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314798
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314569#issuecomment-2197801032
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 383744754ed3bf2cfb6cf6ab108bb12b804f8737.
+If this is fixed now, let's close the issue

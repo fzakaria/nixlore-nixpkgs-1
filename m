@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.aiowithings: 3.0.1 -> 3.0.2
-Date: Sat, 29 Jun 2024 09:06:40 +0000
-Message-ID: <323206.closed.1719652000@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 09:06:43 +0000
+Message-ID: <323206.reopened.1719652003@nixpkgs.nixlore.dev>
 In-Reply-To: <323206@nixpkgs.nixlore.dev>
 References: <323206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

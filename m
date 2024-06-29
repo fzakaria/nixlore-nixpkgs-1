@@ -1,22 +1,28 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodejs: fix sandboxed build on darwin
-Date: Sat, 29 Jun 2024 09:21:28 +0000
-Message-ID: <262124.rc1659680061@nixpkgs.nixlore.dev>
-In-Reply-To: <262124.rc1659382017@nixpkgs.nixlore.dev>
-References: <262124@nixpkgs.nixlore.dev> <262124.rc1659382017@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 09:27:39 +0000
+Message-ID: <262124.rc1659683885@nixpkgs.nixlore.dev>
+In-Reply-To: <262124.patch.ce685a84225f@nixpkgs.nixlore.dev>
+References: <262124@nixpkgs.nixlore.dev> <262124.patch.ce685a84225f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1659680061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1659683885
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/gyp-patches.nix b/pkgs/development/web/nodejs/gyp-patches.nix
-> @@ -0,0 +1,22 @@
-> +{ fetchpatch }:
-> +let
-> +  name = "gyp-darwin-sandbox.patch";
-> +  url = "https://web.archive.org/web/20240506065753/https://github.com/nodejs/gyp-next/pull/216.patch";
+> diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+> @@ -15,9 +17,11 @@ buildNodejs {
+>      ./bypass-darwin-xcrun-node16.patch
+>      ./node-npm-build-npm-package-logic.patch
+>      ./use-correct-env-in-tests.patch
+> +    ./bin-sh-node-run-v22.patch
+>      (fetchpatch2 {
+> -      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+> -      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
+> +      url = "https://github.com/nodejs/node/pull/53373.patch";
 
-Let's use the commit URL instead, the PR might get deleted or whatnot, and the actual commit that landed is what we should be fetching anyway.
+```suggestion
+      url = "https://github.com/nodejs/node/commit/14863e80584e579fd48c55f6373878c821c7ff7e.patch";
+```

@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Librenms sql socket
-Date: Wed, 26 Jun 2024 14:10:17 +0000
-Message-ID: <315390.c2191812766@nixpkgs.nixlore.dev>
-In-Reply-To: <315390@nixpkgs.nixlore.dev>
-References: <315390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
+Date: Sat, 29 Jun 2024 14:34:18 +0000
+Message-ID: <315409.c2198215509@nixpkgs.nixlore.dev>
+In-Reply-To: <315409@nixpkgs.nixlore.dev>
+References: <315409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315390#issuecomment-2191812766
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#issuecomment-2198215509
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please change the commit messages to "nixos/librenms:" where you are making changes to the module
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/157

@@ -1,17 +1,19 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: 0.4.1 -> 0.5.0
-Date: Sat, 29 Jun 2024 05:28:27 +0000
-Message-ID: <323236.r2149348213@nixpkgs.nixlore.dev>
-In-Reply-To: <323236@nixpkgs.nixlore.dev>
-References: <323236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix name for appimages
+Date: Sat, 29 Jun 2024 05:35:27 +0000
+Message-ID: <323305.r2149348988@nixpkgs.nixlore.dev>
+In-Reply-To: <323305@nixpkgs.nixlore.dev>
+References: <323305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323236#pullrequestreview-2149348213
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323305#pullrequestreview-2149348988
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>
+LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

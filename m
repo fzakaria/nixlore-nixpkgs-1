@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sudoforge" <sudoforge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gradle:_8.7_=E2=86=92_8.8?=
-Date: Sat, 29 Jun 2024 14:24:21 +0000
-Message-ID: <316849.c2198212635@nixpkgs.nixlore.dev>
-In-Reply-To: <316849@nixpkgs.nixlore.dev>
-References: <316849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 9.1.4 -> 9.12.0
+Date: Sat, 29 Jun 2024 15:17:43 +0000
+Message-ID: <317052.rc1659865578@nixpkgs.nixlore.dev>
+In-Reply-To: <317052.patch.7ed7025007b5@nixpkgs.nixlore.dev>
+References: <317052@nixpkgs.nixlore.dev> <317052.patch.7ed7025007b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316849#issuecomment-2198212635
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317052#discussion_r1659865578
+X-GitHub-Login: sudoforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Months? I'd rather ask for you to pin `gradle = pkgs.gradle_7` in `pkgs.mindustry` in the meantime, which I expect to be a simple change. Thanks!
+> diff --git a/pkgs/tools/text/mark/default.nix b/pkgs/tools/text/mark/default.nix
+> @@ -2,19 +2,29 @@
+> [...]
+> +    let
+> +      skippedTests = [
+> +        # Expects to be able to launch google-chrome
+> +        "TestExtractMermaidImage"
+> +      ];
+> +    in [
+> +      "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
+> +    ];
 
-This should have been added to this PR
-
-#323389
+decided to implement it like this to simplify adding additional tests in the future. i don't personally think this is redundant, but would be happy to remove it if we'd rather keep the list item as a simple string for now, because there's only one test that's being skipped.

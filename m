@@ -1,15 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge pull request #321028 from NixOS/backport-320923-to-release-24.05
-Date: Sat, 29 Jun 2024 09:44:20 +0000
-Message-ID: <323332.patch.88e0b3e4a948@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] ollama: remove rocblas override
+Date: Sat, 29 Jun 2024 09:44:21 +0000
+Message-ID: <323332.patch.345fc0dd383e@nixpkgs.nixlore.dev>
 In-Reply-To: <323332@nixpkgs.nixlore.dev>
 References: <323332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/88e0b3e4a94842d5ddadc0956803ca59ddf91453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/345fc0dd383eeec23b397b7909a10adb965c780a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 88e0b3e4a94842d5ddadc0956803ca59ddf91453 is a merge and has no patch of its own.]
+(cherry picked from commit fbb5b1be5bbce4ee12d0c05030d1acbd75ace3a8)
+---
+ pkgs/by-name/ol/ollama/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 9e0e4d2d87a0..ecb17c427914 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -81,7 +81,7 @@ let
+   rocmLibs = [
+     rocmPackages.clr
+     rocmPackages.hipblas
+-    (rocmPackages.rocblas.override { tensileSepArch = true; tensileLazyLib = true; })
++    rocmPackages.rocblas
+     rocmPackages.rocsolver
+     rocmPackages.rocsparse
+     rocmPackages.rocm-device-libs

@@ -1,36 +1,43 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: apply upstream sixel patch
-Date: Sat, 29 Jun 2024 11:20:27 +0000
-Message-ID: <323347.c2198110913@nixpkgs.nixlore.dev>
-In-Reply-To: <323347@nixpkgs.nixlore.dev>
-References: <323347@nixpkgs.nixlore.dev>
+Subject: Update request: hardinfo 0.x -> 2.x (new upstream)
+Date: Sat, 29 Jun 2024 11:27:44 +0000
+Message-ID: <323355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323347#issuecomment-2198110913
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323347` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I got this message from (new) upstream:
+```
+We have rebooted the hardinfo program (System information and benchmark) that has not had any releases for >10 years as community edition hardinfo2.
 
-  18 packages built:
+Please update hardinfo to hardinfo2.
 
-- arsenal
-- arsenal.dist
-- byobu
-- fzf-git-sh
-- germinal
-- hostmux
-- overmind
-- python311Packages.libtmux
-- python311Packages.libtmux.dist
-- python312Packages.libtmux
-- python312Packages.libtmux.dist
-- tmux
-- tmux-cssh
-- tmux.man
-- tmuxp
-- tmuxp.dist
-- vimPlugins.cmp-tmux
-- wemux
+Project www - https://hardinfo2.org/
+
+GitHub - https://github.com/hardinfo2/hardinfo2
+See README.md for nix configuration.
+
+Release 2.1.11: (Base for all distros)
+https://github.com/hardinfo2/hardinfo2/releases/tag/release-2.1.11
+PS: It needs lots of nix updates, as you had a very old version from before Berlios was shut down, the last 15 years it was hosted here https://github.com/lpereira/hardinfo and is now moved to the above community github as you can read in the README.md (Top warning - moving to hardinfo2/hardinfo2).
+```
+**Notify maintainers**
+(I'm the only listed maintainer. Help wanted.)
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323355

@@ -1,106 +1,59 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Matteo Pacini" <matteo@codecraft.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Discord updates
-Date: Sat, 29 Jun 2024 02:40:57 +0000
-Message-ID: <323292.patch.76551701c130@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] miru: 5.1.4 -> 5.1.6
+Date: Sat, 29 Jun 2024 02:40:58 +0000
+Message-ID: <323292.patch.c0a0d9a98ef4@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/76551701c130bd08fb6722cdd9b95d75bd021634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/c0a0d9a98ef4b4ebdc1502dcaf5b64f587cbc709
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discord: 0.0.56 -> 0.0.58
-
-discord-ptb: 0.0.90 -> 0.0.92
-
-discord-canary: 0.0.431 -> 0.0.438
-
-discord-development: 0.0.19 -> 0.0.21
-
-pkgsCross.aarch64-darwin.discord: 0.0.307 -> 0.0.309
-
-pkgsCross.aarch64-darwin.discord-ptb: 0.0.119 -> 0.0.121
-
-pkgsCross.aarch64-darwin.discord-canary: 0.0.531 -> 0.0.547
-
-pkgsCross.aarch64-darwin.discord-development: 0.0.41 -> 0.0.43
 ---
- .../instant-messengers/discord/default.nix    | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/by-name/mi/miru/darwin.nix  | 2 +-
+ pkgs/by-name/mi/miru/linux.nix   | 2 +-
+ pkgs/by-name/mi/miru/package.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 7c0d9c7b1e5a..6b4af03b5e6b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,52 +2,52 @@
+diff --git a/pkgs/by-name/mi/miru/darwin.nix b/pkgs/by-name/mi/miru/darwin.nix
+index af841bb43bbd..c93a20453bba 100644
+--- a/pkgs/by-name/mi/miru/darwin.nix
++++ b/pkgs/by-name/mi/miru/darwin.nix
+@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/mac-Miru-${version}-mac.zip";
+-    hash = "sha256-OakGB5Fz1Tlxa/Uu7xHlKoEF9VRfWFQ9CjsR0eCRyQw=";
++    hash = "sha256-N4+WDXhu62QUFqdCcPPfYEOd2OImg/Moj+UT0xK2oGE=";
+   };
+ 
+   sourceRoot = ".";
+diff --git a/pkgs/by-name/mi/miru/linux.nix b/pkgs/by-name/mi/miru/linux.nix
+index f86aee30bfd1..43f59abd1a8b 100644
+--- a/pkgs/by-name/mi/miru/linux.nix
++++ b/pkgs/by-name/mi/miru/linux.nix
+@@ -13,7 +13,7 @@ appimageTools.wrapType2 rec {
+   src = fetchurl {
+     url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/linux-Miru-${version}.AppImage";
+     name = "${pname}-${version}.AppImage";
+-    sha256 = "sha256-aPutbJthUhZtBYkYuUB5v88OdhOrcnqw4AhnepfO1B4=";
++    sha256 = "sha256-wnqCKnZKt0Fj8TasdRVzI558W7aIB5FLkcDEiZfz3ZQ=";
+   };
+ 
+   extraInstallCommands =
+diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
+index eeb1b0688dbc..0b7a2e1d8755 100644
+--- a/pkgs/by-name/mi/miru/package.nix
++++ b/pkgs/by-name/mi/miru/package.nix
+@@ -5,7 +5,7 @@
+ }:
  let
-   versions =
-     if stdenv.isLinux then {
--      stable = "0.0.56";
--      ptb = "0.0.90";
--      canary = "0.0.431";
--      development = "0.0.19";
-+      stable = "0.0.58";
-+      ptb = "0.0.92";
-+      canary = "0.0.438";
-+      development = "0.0.21";
-     } else {
--      stable = "0.0.307";
--      ptb = "0.0.119";
--      canary = "0.0.531";
--      development = "0.0.41";
-+      stable = "0.0.309";
-+      ptb = "0.0.121";
-+      canary = "0.0.547";
-+      development = "0.0.43";
-     };
-   version = versions.${branch};
-   srcs = rec {
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-HpdsvzWtB4AoqZXf7LV0J50/OQDsYgK8bkQ1HGvu7Ec=";
-+        hash = "sha256-YkyniFgkD4GMxUya+/Ke5fxosZKHKyc4+cAx3HI4w8c=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-75YnLhgNTd7pwpTE9qSIF0rzBwmGJ/CYa+YgN3OQZ2w=";
-+        hash = "sha256-1HbTRWl1w9cu7D4NNFGVbHk1hvRmMywH+q2qA4+nokc=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-59Sv3U3osfk+QoXgorpqK7CU0nJBdpFOMkoGRgHN3v8=";
-+        hash = "sha256-z2SsI1vmaW1HjBDkJEH468xPuyAqigOIbRDtaL4Lgxc=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-RP6SUM4DW3JhddSbJX6Xg8EE4iqCkSOgBL1oa7Zwp/E=";
-+        hash = "sha256-LgRrQ2z0/mx9Xvkb7hOrhmOqaETiBITgJDO9vce/wtk=";
-       };
-     };
-     x86_64-darwin = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
--        hash = "sha256-FBYxQhtwctMQ8ByOgAVncWh5297k1Vh95w/rWnZg9Fw=";
-+        hash = "sha256-9Tfn+dxvhgNjSdfj8Irb/5VU3kn39DX6hdKkppJ6HeU=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-Y5t6ndecfRf3zVfYEvFGiFinQxRSa7VyfnkAors8VPY=";
-+        hash = "sha256-3Lk+kPZcBqznIELVMdA6dRpCOaOuRrchmfHv/EAyyOQ=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-eMJ/OKi+k92QEk140UW3RIi5G/UFlR6mW9f8kPZbFaw=";
-+        hash = "sha256-ec2XF3023bQn/85i1xO8tTuYuprtsaL9exqRiZam36A=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-RiGyca/zjPpENgcq9KnRh5G4YArrUOQeueUdUBgZgjo=";
-+        hash = "sha256-PZS7LHJExi+fb7G4CnIFk4KQx9/cL4ALXwzOcLx4sWU=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+   pname = "miru";
+-  version = "5.1.4";
++  version = "5.1.6";
+   meta = with lib; {
+     description = "Stream anime torrents, real-time with no waiting for downloads";
+     homepage = "https://miru.watch";

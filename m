@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprocs: 0.7.0 -> 0.7.1
-Date: Sat, 29 Jun 2024 16:19:11 +0000
-Message-ID: <323408.c2198249884@nixpkgs.nixlore.dev>
-In-Reply-To: <323408@nixpkgs.nixlore.dev>
-References: <323408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: use zig from buildPackages
+Date: Sat, 29 Jun 2024 16:19:25 +0000
+Message-ID: <323395.r2149697862@nixpkgs.nixlore.dev>
+In-Reply-To: <323395@nixpkgs.nixlore.dev>
+References: <323395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323408#issuecomment-2198249884
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323395#pullrequestreview-2149697862
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323408` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- mprocs
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

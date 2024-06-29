@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore.coreterminal: mark broken
-Date: Sat, 29 Jun 2024 19:38:24 +0000
-Message-ID: <323427.closed.1719689904@nixpkgs.nixlore.dev>
-In-Reply-To: <323427@nixpkgs.nixlore.dev>
-References: <323427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple-pictures: 0.7.4 -> 0.8.0
+Date: Sat, 29 Jun 2024 19:44:16 +0000
+Message-ID: <323386.r2149822462@nixpkgs.nixlore.dev>
+In-Reply-To: <323386@nixpkgs.nixlore.dev>
+References: <323386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323427
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323386#pullrequestreview-2149822462
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

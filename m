@@ -1,30 +1,24 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "opl-" <opl-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beancount-share: mark broken
-Date: Sat, 29 Jun 2024 17:04:13 +0000
-Message-ID: <323418.patch.41579d64bd6a@nixpkgs.nixlore.dev>
-In-Reply-To: <323418@nixpkgs.nixlore.dev>
-References: <323418@nixpkgs.nixlore.dev>
+Subject: Re: Starting SDDM/KDE Plasma 6 on NVIDIA proprietary driver crashes
+Date: Sat, 29 Jun 2024 17:05:08 +0000
+Message-ID: <323396.c2198263593@nixpkgs.nixlore.dev>
+In-Reply-To: <323396@nixpkgs.nixlore.dev>
+References: <323396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323418/commits/41579d64bd6ac98376693587b0a78dd76b9e4c9c
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323396#issuecomment-2198263593
+X-GitHub-Login: opl-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/beancount/beancount_share.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Realized this comment is obviously an unrelated issue (#311450)
+Updating NVIDIA driver to beta `555.52.04` or `555.58` makes the workaround fail again, but in a different way: SDDM does start, but the screen is black with just the cursor, though even it disappears periodically.
 
-diff --git a/pkgs/applications/office/beancount/beancount_share.nix b/pkgs/applications/office/beancount/beancount_share.nix
-index 19b49a2697cc..2d702ad8d7ce 100644
---- a/pkgs/applications/office/beancount/beancount_share.nix
-+++ b/pkgs/applications/office/beancount/beancount_share.nix
-@@ -25,5 +25,7 @@ python3.pkgs.buildPythonApplication rec {
-     description = "Beancount plugin to share expenses with external partners within one ledger";
-     license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ matthiasbeyer ];
-+    broken = true; # At 2024-06-29, missing unpacked dependency
-+                   # https://hydra.nixos.org/build/262800507/nixlog/1
-   };
- }
+Logs include the following:
+```
+(udev-worker)[793]: nvidia: Process '/nix/store/agkxax48k35wdmkhmmija2i2sxg8i7ny-bash-5.2p26/bin/bash -c 'mknod -m 666 /dev/nvidiactl c 195 255'' failed with exit code 1.
+(udev-worker)[793]: nvidia: Process '/nix/store/agkxax48k35wdmkhmmija2i2sxg8i7ny-bash-5.2p26/bin/bash -c 'for i in $(cat /proc/driver/nvidia/gpus/*/information | grep Minor | cut -d \  -f 4); do mknod -m 666 /dev/nvidia${i} c 195 ${i}; done'' failed with exit code 1.
+
+sddm-helper-start-wayland[1908]: "kwin_wayland_drm: No suitable DRM devices have been found\n"
+```

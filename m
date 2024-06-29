@@ -1,43 +1,38 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python311Packages.openai: 1.35.1 -> 1.35.5
-Date: Sat, 29 Jun 2024 02:40:40 +0000
-Message-ID: <323292.patch.1b6b09deefa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] kubernetes-helmPlugins.helm-secrets: drop unnecessary vault dependency
+Date: Sat, 29 Jun 2024 02:40:41 +0000
+Message-ID: <323292.patch.d1292be3ff31@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/1b6b09deefa85c31d00b4252bb2ba828b5f645cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/d1292be3ff318ab7d265e758656756bad0b69981
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.35.1...v1.35.5
-
-Changelog: https://github.com/openai/openai-python/releases/tag/v1.35.5
+Fixes #309976
 ---
- pkgs/development/python-modules/openai/default.nix | 4 ++--
+ .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index ac6fb58446fc..88e876035d7b 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+index 4b215f7f0c1f..c54c0312dc66 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, coreutils, findutils, getopt, gnugrep, gnused, sops, vault }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper, coreutils, findutils, getopt, gnugrep, gnused, sops }:
  
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.35.1";
-+  version = "1.35.5";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "helm-secrets";
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     install -m644 -Dt $out/${pname} plugin.yaml
+     cp -r scripts/* $out/${pname}/scripts
+     wrapProgram $out/${pname}/scripts/run.sh \
+-        --prefix PATH : ${lib.makeBinPath [ coreutils findutils getopt gnugrep gnused sops vault ]}
++        --prefix PATH : ${lib.makeBinPath [ coreutils findutils getopt gnugrep gnused sops ]}
  
-   disabled = pythonOlder "3.7.1";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GOduJdMNVWK3Hl05mQI7kpgzugEX2MJKEqTyR/ldW9Q=";
-+    hash = "sha256-vtqqINwO08olJuynsFtsW7Kp8ikZI6tsZHZWnjTfitM=";
-   };
- 
-   build-system = [
+     runHook postInstall
+   '';

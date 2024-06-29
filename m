@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libliftoff_0_4: backport gcc-14 build fix
-Date: Sat, 29 Jun 2024 15:55:35 +0000
-Message-ID: <323407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libliftoff_0_4: backport gcc-14 build fix
+Date: Sat, 29 Jun 2024 15:55:36 +0000
+Message-ID: <323407.patch.72b09cfd8972@nixpkgs.nixlore.dev>
+In-Reply-To: <323407@nixpkgs.nixlore.dev>
+References: <323407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323407/commits/72b09cfd897204c43d3e0fdb2d948e1c75574ccb
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,39 +20,75 @@ Without the change `gcc-14` build fails as:
     libliftoff> ../layer.c:20:48: error: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Werror=calloc-transposed-args]
     libliftoff>    20 |         layer->candidate_planes = calloc(sizeof(layer->candidate_planes[0]),
     libliftoff>       |                                                ^
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libliftoff/default.nix          | 33 ++++++++++++++++---
+ .../libraries/libliftoff/generic.nix          |  3 +-
+ 2 files changed, 30 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323407
-base-commit: b2e514ab72716c2d0132db10e632fbc355a32acb
+diff --git a/pkgs/development/libraries/libliftoff/default.nix b/pkgs/development/libraries/libliftoff/default.nix
+index 8d695b2b9afd..87a2458bdc8c 100644
+--- a/pkgs/development/libraries/libliftoff/default.nix
++++ b/pkgs/development/libraries/libliftoff/default.nix
+@@ -1,9 +1,17 @@
+-{ callPackage, fetchFromGitLab, ... }:
++{
++  callPackage,
++  fetchFromGitLab,
++  fetchpatch,
++}:
+ let
+   mkVariant =
+-    version: hash:
++    {
++      version,
++      hash,
++      patches ? [ ],
++    }:
+     callPackage ./generic.nix {
+-      inherit version;
++      inherit version patches;
+       src = fetchFromGitLab {
+         domain = "gitlab.freedesktop.org";
+         owner = "emersion";
+@@ -14,6 +22,21 @@ let
+     };
+ in
+ {
+-  libliftoff_0_4 = mkVariant "0.4.1" "sha256-NPwhsd6IOQ0XxNQQNdaaM4kmwoLftokV86WYhoa5csY=";
+-  libliftoff_0_5 = mkVariant "0.5.0" "sha256-PcQY8OXPqfn8C30+GAYh0Z916ba5pik8U0fVpZtFb5g=";
++  libliftoff_0_4 = mkVariant {
++    version = "0.4.1";
++    hash = "sha256-NPwhsd6IOQ0XxNQQNdaaM4kmwoLftokV86WYhoa5csY=";
++    patches = [
++      # Pull gcc-14 fix:
++      #   https://gitlab.freedesktop.org/emersion/libliftoff/-/merge_requests/78
++      (fetchpatch {
++        name = "libliftoff-gcc-14-calloc.patch";
++        url = "https://gitlab.freedesktop.org/emersion/libliftoff/-/commit/29a06add8ef184f85e37ff8abdc34fbaa2f4ee1e.patch";
++        hash = "sha256-Y8x1RK3o/I9bs/ZOLeC4t9AIK78l0QnlBWHhiVC+sz8=";
++      })
++    ];
++  };
++  libliftoff_0_5 = mkVariant {
++    version = "0.5.0";
++    hash = "sha256-PcQY8OXPqfn8C30+GAYh0Z916ba5pik8U0fVpZtFb5g=";
++  };
+ }
+diff --git a/pkgs/development/libraries/libliftoff/generic.nix b/pkgs/development/libraries/libliftoff/generic.nix
+index 0f347a6a9b00..5e846cd6eb2b 100644
+--- a/pkgs/development/libraries/libliftoff/generic.nix
++++ b/pkgs/development/libraries/libliftoff/generic.nix
+@@ -3,11 +3,12 @@
+ , libdrm
+ , version
+ , src
++, patches
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libliftoff";
+-  inherit version src;
++  inherit version src patches;
+ 
+   nativeBuildInputs = [ meson pkg-config ninja ];
+ 

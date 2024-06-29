@@ -1,46 +1,15 @@
-From: "networkException" <git@nwex.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ungoogled-chromium: 126.0.6478.61-1 -> 126.0.6478.114-1
-Date: Sat, 29 Jun 2024 09:44:11 +0000
-Message-ID: <323332.patch.ca85ef785d10@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] Merge pull request #321183 from NixOS/backport-321080-to-release-24.05
+Date: Sat, 29 Jun 2024 09:44:12 +0000
+Message-ID: <323332.patch.e71c475a8388@nixpkgs.nixlore.dev>
 In-Reply-To: <323332@nixpkgs.nixlore.dev>
 References: <323332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/ca85ef785d101f1e4648dc2a92f020f70ef0230a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/e71c475a83880ca7c95ea5b35710448c76e5b743
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_18.html
-
-This update includes 6 security fixes.
-
-CVEs:
-CVE-2024-6100 CVE-2024-6101 CVE-2024-6102 CVE-2024-6103
-
-(cherry picked from commit 2f503b5ac20daf304d1d20adcd624078ce0ee4de)
----
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 746cc6d6068b..97f9337d5667 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-05-13";
-       };
-       ungoogled-patches = {
--        hash = "sha256-vQrUQMmNSw+b9nPzP1RmkncQHasmZvnxNHjfiPoMUXo=";
--        rev = "126.0.6478.61-1";
-+        hash = "sha256-lj/XYWkEo7M1i3D5e1MVXTXh02U55lNoo+sxKpu8FNc=";
-+        rev = "126.0.6478.114-1";
-       };
-     };
--    hash = "sha256-cB2jrasrtaFWM8tpG9leuC+jUAvoU8g5977cn4r7rbw=";
--    version = "126.0.6478.61";
-+    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
-+    version = "126.0.6478.114";
-   };
- }
+[nixlore: commit e71c475a83880ca7c95ea5b35710448c76e5b743 is a merge and has no patch of its own.]

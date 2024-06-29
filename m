@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #321577 from NixOS/backport-321362-to-release-24.05
-Date: Sat, 29 Jun 2024 09:45:12 +0000
-Message-ID: <323332.patch.a5f0a28a51ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Merge pull request #321592 from NixOS/backport-321538-to-release-24.05
+Date: Sat, 29 Jun 2024 09:45:13 +0000
+Message-ID: <323332.patch.731b0bdecd3a@nixpkgs.nixlore.dev>
 In-Reply-To: <323332@nixpkgs.nixlore.dev>
 References: <323332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/a5f0a28a51ecd8298e86292edbb5d9c1a3c088dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332/commits/731b0bdecd3a2381b331dd3e116f2b5f02a244c3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a5f0a28a51ecd8298e86292edbb5d9c1a3c088dc is a merge and has no patch of its own.]
+[nixlore: commit 731b0bdecd3a2381b331dd3e116f2b5f02a244c3 is a merge and has no patch of its own.]

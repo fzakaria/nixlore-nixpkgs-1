@@ -1,105 +1,47 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 3091 -> 3260
-Date: Sat, 29 Jun 2024 09:39:13 +0000
-Message-ID: <323331.patch.134743c02aad@nixpkgs.nixlore.dev>
-In-Reply-To: <323331@nixpkgs.nixlore.dev>
-References: <323331@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Patch 2
+Date: Sat, 29 Jun 2024 09:44:04 +0000
+Message-ID: <323332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323331/commits/134743c02aad682eff113d14cd84da66e8e5d193
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323332
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 39 +++++++++++++--------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 254f8c2a51f6..a949432f64ca 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -71,13 +71,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "3091";
-+  version = "3260";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-ppujag6Nrk/M9QMQ4mYe2iADsfKzmfKtOP8Ib7GZBmk=";
-+    hash = "sha256-0KVwSzxfGinpv5KkDCgF2J+1ijDv87PlDrC+ldscP6s=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
-@@ -86,12 +86,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   };
- 
-   postPatch = ''
--    substituteInPlace ./ggml-metal.m \
-+    substituteInPlace ./ggml/src/ggml-metal.m \
-       --replace-fail '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
- 
--    substituteInPlace ./scripts/build-info.cmake \
--      --replace-fail 'set(BUILD_NUMBER 0)' 'set(BUILD_NUMBER ${finalAttrs.version})' \
--      --replace-fail 'set(BUILD_COMMIT "unknown")' "set(BUILD_COMMIT \"$(cat COMMIT)\")"
-+    substituteInPlace ./scripts/build-info.sh \
-+      --replace-fail 'build_number="0"' 'build_number="${finalAttrs.version}"' \
-+      --replace-fail 'build_commit="unknown"' "build_commit=\"$(cat COMMIT)\""
-   '';
- 
-   nativeBuildInputs = [ cmake ninja pkg-config git ]
-@@ -109,17 +109,16 @@ effectiveStdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     # -march=native is non-deterministic; override with platform-specific flags if needed
--    (cmakeBool "LLAMA_NATIVE" false)
--    (cmakeBool "BUILD_SHARED_SERVER" true)
-+    (cmakeBool "GGML_NATIVE" false)
-+    (cmakeBool "LLAMA_BUILD_SERVER" true)
-     (cmakeBool "BUILD_SHARED_LIBS" true)
--    (cmakeBool "BUILD_SHARED_LIBS" true)
--    (cmakeBool "LLAMA_BLAS" blasSupport)
--    (cmakeBool "LLAMA_CLBLAST" openclSupport)
--    (cmakeBool "LLAMA_CUDA" cudaSupport)
--    (cmakeBool "LLAMA_HIPBLAS" rocmSupport)
--    (cmakeBool "LLAMA_METAL" metalSupport)
--    (cmakeBool "LLAMA_RPC" rpcSupport)
--    (cmakeBool "LLAMA_VULKAN" vulkanSupport)
-+    (cmakeBool "GGML_BLAS" blasSupport)
-+    (cmakeBool "GGML_CLBLAST" openclSupport)
-+    (cmakeBool "GGML_CUDA" cudaSupport)
-+    (cmakeBool "GGML_HIPBLAS" rocmSupport)
-+    (cmakeBool "GGML_METAL" metalSupport)
-+    (cmakeBool "GGML_RPC" rpcSupport)
-+    (cmakeBool "GGML_VULKAN" vulkanSupport)
-   ]
-       ++ optionals cudaSupport [
-         (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
-@@ -138,7 +137,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-         (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1")
-         (cmakeBool "LLAMA_METAL_EMBED_LIBRARY" true)
-       ] ++ optionals rpcSupport [
--        "-DLLAMA_RPC=ON"
-         # This is done so we can move rpc-server out of bin because llama.cpp doesn't
-         # install rpc-server in their install target.
-         "-DCMAKE_SKIP_BUILD_RPATH=ON"
-@@ -147,10 +145,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   # upstream plans on adding targets at the cmakelevel, remove those
-   # additional steps after that
-   postInstall = ''
--    mv $out/bin/main $out/bin/llama
--    mv $out/bin/server $out/bin/llama-server
-+    # Match previous binary name for this package
-+    ln -sf $out/bin/llama-cli $out/bin/llama
-+
-     mkdir -p $out/include
--    cp $src/llama.h $out/include/
-+    cp $src/include/llama.h $out/include/
-   '' + optionalString rpcSupport "cp bin/rpc-server $out/bin/llama-rpc-server";
- 
-   passthru.updateScript = nix-update-script {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323332
+base-commit: e2c22462ec5a6de9717499cc5b80d1d667fec256

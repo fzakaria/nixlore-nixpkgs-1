@@ -1,31 +1,63 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/rl-2411: document breaking change in grafana
-Date: Sat, 29 Jun 2024 17:10:10 +0000
-Message-ID: <323419.patch.61c8a190f742@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] grafana: script -> faketty for nx workaround
+Date: Sat, 29 Jun 2024 17:10:11 +0000
+Message-ID: <323419.patch.9ead597611a0@nixpkgs.nixlore.dev>
 In-Reply-To: <323419@nixpkgs.nixlore.dev>
 References: <323419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323419/commits/61c8a190f742f1423ea290bd16d92650ee3dfe4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323419/commits/9ead597611a08cfa8d35658f92082d786b3a7728
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+That way we can restore the Darwin build since this program is also
+available on Darwin.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 114dee5b60a6..1e389a43715a 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -29,6 +29,8 @@
+Closes #316954
+---
+ pkgs/servers/monitoring/grafana/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 6a3185d9fb92..ad285956866a 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -3,7 +3,7 @@
+ , yarn, nodejs, python3, cacert
+ , jq, moreutils
+ , nix-update-script, nixosTests, xcbuild
+-, util-linux
++, faketty
+ }:
  
- - `androidenv.androidPkgs_9_0` has been removed, and replaced with `androidenv.androidPkgs` for a more complete Android SDK including support for Android 9 and later.
+ let
+@@ -77,7 +77,8 @@ buildGoModule rec {
  
-+- `grafana` has been updated to version 11.1. This version doesn't support setting `http_addr` to a hostname anymore, an IP address is expected.
-+
- - `wstunnel` has had a major version upgrade that entailed rewriting the program in Rust.
-   The module was updated to accommodate for breaking changes.
-   Breaking changes to the module API were minimised as much as possible,
+   proxyVendor = true;
+ 
+-  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 ] ++ lib.optionals stdenv.isDarwin [ xcbuild.xcbuild ];
++  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 faketty ]
++    ++ lib.optionals stdenv.isDarwin [ xcbuild.xcbuild ];
+ 
+   postPatch = ''
+     ${patchGoVersion}
+@@ -113,7 +114,7 @@ buildGoModule rec {
+     # After having built all the Go code, run the JS builders now.
+ 
+     # Workaround for https://github.com/nrwl/nx/issues/22445
+-    ${util-linux}/bin/script -c 'yarn run build' /dev/null
++    faketty yarn run build
+     yarn run plugins:build-bundled
+   '';
+ 
+@@ -154,8 +155,5 @@ buildGoModule rec {
+     maintainers = with maintainers; [ offline fpletz willibutz globin ma27 Frostman ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
+     mainProgram = "grafana-server";
+-    # requires util-linux to work around https://github.com/nrwl/nx/issues/22445
+-    # `script` doesn't seem to be part of util-linux on Darwin though.
+-    broken = stdenv.isDarwin;
+   };
+ }

@@ -1,63 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grafana: script -> faketty for nx workaround
-Date: Sat, 29 Jun 2024 17:10:11 +0000
-Message-ID: <323419.patch.9ead597611a0@nixpkgs.nixlore.dev>
-In-Reply-To: <323419@nixpkgs.nixlore.dev>
-References: <323419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] niri: 0.1.6 -> 0.1.7
+Date: Sat, 29 Jun 2024 17:10:46 +0000
+Message-ID: <323420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323419/commits/9ead597611a08cfa8d35658f92082d786b3a7728
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323420
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That way we can restore the Darwin build since this program is also
-available on Darwin.
+## Description of changes
 
-Closes #316954
+https://github.com/YaLTeR/niri/releases/tag/v0.1.7
+
+Closes #323399
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/monitoring/grafana/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 6a3185d9fb92..ad285956866a 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -3,7 +3,7 @@
- , yarn, nodejs, python3, cacert
- , jq, moreutils
- , nix-update-script, nixosTests, xcbuild
--, util-linux
-+, faketty
- }:
- 
- let
-@@ -77,7 +77,8 @@ buildGoModule rec {
- 
-   proxyVendor = true;
- 
--  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 ] ++ lib.optionals stdenv.isDarwin [ xcbuild.xcbuild ];
-+  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 faketty ]
-+    ++ lib.optionals stdenv.isDarwin [ xcbuild.xcbuild ];
- 
-   postPatch = ''
-     ${patchGoVersion}
-@@ -113,7 +114,7 @@ buildGoModule rec {
-     # After having built all the Go code, run the JS builders now.
- 
-     # Workaround for https://github.com/nrwl/nx/issues/22445
--    ${util-linux}/bin/script -c 'yarn run build' /dev/null
-+    faketty yarn run build
-     yarn run plugins:build-bundled
-   '';
- 
-@@ -154,8 +155,5 @@ buildGoModule rec {
-     maintainers = with maintainers; [ offline fpletz willibutz globin ma27 Frostman ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
-     mainProgram = "grafana-server";
--    # requires util-linux to work around https://github.com/nrwl/nx/issues/22445
--    # `script` doesn't seem to be part of util-linux on Darwin though.
--    broken = stdenv.isDarwin;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323420
+base-commit: ce33526fec6c529a793de7b5c30aaa66927526be

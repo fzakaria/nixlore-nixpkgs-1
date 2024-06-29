@@ -1,36 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] twilio-cli: 5.21.0 -> 5.21.1
-Date: Sat, 29 Jun 2024 02:41:18 +0000
-Message-ID: <323292.patch.ccff18177a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] wasm-tools: 1.211.1 -> 1.212.0
+Date: Sat, 29 Jun 2024 02:41:19 +0000
+Message-ID: <323292.patch.7375184ee0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/ccff18177a8dd60639548896e985ce26153854ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/7375184ee0bd2c896736e33c2e9316e846b2d17e
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/twilio-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/twilio-cli/default.nix b/pkgs/development/tools/twilio-cli/default.nix
-index fe0544b67137..a37c79b34f24 100644
---- a/pkgs/development/tools/twilio-cli/default.nix
-+++ b/pkgs/development/tools/twilio-cli/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
+index e89628a117ff..567127a1bee8 100644
+--- a/pkgs/tools/misc/wasm-tools/default.nix
++++ b/pkgs/tools/misc/wasm-tools/default.nix
+@@ -5,19 +5,19 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "twilio-cli";
--  version = "5.21.0";
-+  version = "5.21.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-tools";
+-  version = "1.211.1";
++  version = "1.212.0";
  
-   src = fetchzip {
-     url = "https://twilio-cli-prod.s3.amazonaws.com/twilio-v${finalAttrs.version}/twilio-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-rtI89baKJS4itwTcHY9IjKeskQO6mz/c746wdVy4cG4=";
-+    hash = "sha256-0hriMtxmqjQrR/gAdOk8RfyPQp2ZYCdyt/sMTUqC1/4=";
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-xd5/QB6/V8cyoygShmcIzUgXZNs+kBuPtKy56BSoxKo=";
++    hash = "sha256-7raUPwqCOPywVBCRZbzqtk6qy7hWvBFQ7l0V28UBUI4=";
+     fetchSubmodules = true;
    };
  
-   buildInputs = [ nodejs-slim ];
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+-  cargoHash = "sha256-H3eEwVZB6xzZwW5Bvgs7yPV58QUNvLSWSDigLzs2uG0=";
++  cargoHash = "sha256-tIber/XmA76NAvLI+qMN0ipkulh945fGoAtf2xUJufA=";
+   cargoBuildFlags = [ "--package" "wasm-tools" ];
+   cargoTestFlags = [ "--all" ];
+ 

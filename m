@@ -1,15 +1,19 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add `extraExtensions` argument
-Date: Wed, 26 Jun 2024 21:53:55 +0000
-Message-ID: <313420.c2192687358@nixpkgs.nixlore.dev>
-In-Reply-To: <313420@nixpkgs.nixlore.dev>
-References: <313420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add CPU model support to target platform
+Date: Sat, 29 Jun 2024 07:28:34 +0000
+Message-ID: <313539.c2198026549@nixpkgs.nixlore.dev>
+In-Reply-To: <313539@nixpkgs.nixlore.dev>
+References: <313539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313420#issuecomment-2192687358
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#issuecomment-2198026549
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also added a release note for 24.11: albeit the change isn't breaking, I'd consider it major enough to warrant a mention.
+> Gentle ping to see what progress we can get.
+
+AFAICT this still hasn't been addressed:
+
+> If we are doing this, then I think it's a hard requirement that is replaces `architecture.nix`.

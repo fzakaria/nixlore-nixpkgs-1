@@ -1,49 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] linux-rt_6_6: 6.6.32-rt32 -> 6.6.34-rt33
-Date: Sat, 29 Jun 2024 09:29:38 +0000
-Message-ID: <323330.patch.7055c1c31f0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Merge pull request #321548 from NixOS/backport-321534-to-release-24.05
+Date: Sat, 29 Jun 2024 09:29:39 +0000
+Message-ID: <323330.patch.48d49330c18f@nixpkgs.nixlore.dev>
 In-Reply-To: <323330@nixpkgs.nixlore.dev>
 References: <323330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323330/commits/7055c1c31f0da6121f3cb00e9679558e12cb433f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323330/commits/48d49330c18fe4bab1ec474afb814c91e569ff6c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e4c6dfd94c0481f08d0c590a9620c044f4a81f3)
----
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index 2f035b259b60..3f710a75b758 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "6.6.32-rt32"; # updated by ./update-rt.sh
-+  version = "6.6.34-rt33"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "1qbc8dqmk2xs1cz968rysw5xvhq3lj8g0pxp48fr2qbzy3m29a5a";
-+    sha256 = "180v8q5376gl6zmjd54qcb1wpmz7cq299bdbhmz738rsb67yrq64";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0hv2z6d2gw7hqfzw6dgrzxlirk4yifcxbmx71hxlvd9l2vgp72q5";
-+      sha256 = "1sbbdv3mcca04g27vc7n4xv4kfhn9nz8xrhzzwc2r3f2x83ficwp";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+[nixlore: commit 48d49330c18fe4bab1ec474afb814c91e569ff6c is a merge and has no patch of its own.]

@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] balena-cli: 18.2.5 -> 18.2.10
-Date: Sat, 29 Jun 2024 02:40:50 +0000
-Message-ID: <323292.patch.22aa4f8ef3ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] job-security: unstable-0-2024-03-24 -> 0-unstable-2024-04-07
+Date: Sat, 29 Jun 2024 02:40:51 +0000
+Message-ID: <323292.patch.9875b21a386b@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/22aa4f8ef3ef6472b29192c57e6704bce62da0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/9875b21a386b9f1441f99011da54a19147c3e91a
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/balena-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/jo/job-security/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
-index 77677b071c83..ec51b07d9e5b 100644
---- a/pkgs/tools/admin/balena-cli/default.nix
-+++ b/pkgs/tools/admin/balena-cli/default.nix
-@@ -18,16 +18,16 @@ let
-   };
- in buildNpmPackage' rec {
-   pname = "balena-cli";
--  version = "18.2.5";
-+  version = "18.2.10";
+diff --git a/pkgs/by-name/jo/job-security/package.nix b/pkgs/by-name/jo/job-security/package.nix
+index 4962b83aa79c..3912f03daf6b 100644
+--- a/pkgs/by-name/jo/job-security/package.nix
++++ b/pkgs/by-name/jo/job-security/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "job-security";
+-  version = "unstable-0-2024-03-24";
++  version = "0-unstable-2024-04-07";
  
    src = fetchFromGitHub {
-     owner = "balena-io";
-     repo = "balena-cli";
-     rev = "v${version}";
--    hash = "sha256-jlkDjZN8Uljgqy/ooaJ3a0lomEbzaPI4FuMQhKDqLMA=";
-+    hash = "sha256-HZAQpK7cai4FEBvQSIHGBdDMe4pQRXXF9DSax07rjF0=";
+     owner = "yshui";
+     repo = "job-security";
+-    rev = "3881a4a0e66afe19cbdba3f43d0f85732796f977";
+-    hash = "sha256-mXmDzBsHdiim0bWrs0SvgtMZmKnYVz/RV9LNqPHHlnk=";
++    rev = "9b621cb0be437c709e398d31934b864a09d2a1d5";
++    hash = "sha256-KPnLVKz10SuVcG0CCFWxWnjhf9gHHPCRZw6AW9/gAmk=";
    };
  
--  npmDepsHash = "sha256-gCBrhbhbFGbsBWX8AMLxzXw8CC5hYFJwserylSCuNFU=";
-+  npmDepsHash = "sha256-9XVjyqLgi+gkEEp09P4HzmeRNINeXUC4mBmib6M6YyE=";
+-  cargoHash = "sha256-W5evL36ByUUjvSwa3Nmf4MT2oZYoQ8kmchNOxUwmpuE=";
++  cargoHash = "sha256-YwlI+Z3Zry3i3amz3DufvKzSS1Hrp2kPG76aH5tMJ2g=";
  
-   postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
+   meta = {
+     description = "Job control from anywhere";

@@ -1,15 +1,17 @@
-From: "if-loop69420" <if-loop69420@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland-satellite: init at 0.4
-Date: Sat, 29 Jun 2024 21:11:44 +0000
-Message-ID: <322396.c2198337014@nixpkgs.nixlore.dev>
-In-Reply-To: <322396@nixpkgs.nixlore.dev>
-References: <322396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-dotnettools: update extensions
+Date: Sat, 29 Jun 2024 21:22:59 +0000
+Message-ID: <322489.r2149855020@nixpkgs.nixlore.dev>
+In-Reply-To: <322489@nixpkgs.nixlore.dev>
+References: <322489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322396#issuecomment-2198337014
-X-GitHub-Login: if-loop69420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322489#pullrequestreview-2149855020
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

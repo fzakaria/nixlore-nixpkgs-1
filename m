@@ -1,49 +1,28 @@
-From: "Afnan" <github@afnanarise.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-desktop: 3.3.12 -> 3.3.18
-Date: Sat, 29 Jun 2024 10:22:31 +0000
-Message-ID: <323340.patch.af847edd264d@nixpkgs.nixlore.dev>
-In-Reply-To: <323340@nixpkgs.nixlore.dev>
-References: <323340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] github-desktop: 3.3.12 -> 3.3.18
+Date: Sat, 29 Jun 2024 10:23:00 +0000
+Message-ID: <323338.c2198091352@nixpkgs.nixlore.dev>
+In-Reply-To: <323338@nixpkgs.nixlore.dev>
+References: <323338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323340/commits/af847edd264d6110ac796535aea724d775ef7f8d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323338#issuecomment-2198091352
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index 1ac8deb24861..b624739b2f1a 100644
---- a/pkgs/by-name/gi/github-desktop/package.nix
-+++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -20,22 +20,22 @@
- }:
- 
- let
--  rcversion = "2";
-+  rcversion = "1";
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "github-desktop";
--  version = "3.3.12";
-+  version = "3.3.18";
- 
-   src =
-     let
-       urls = {
-         "x86_64-linux" = {
-           url = "https://github.com/shiftkey/desktop/releases/download/release-${finalAttrs.version}-linux${rcversion}/GitHubDesktop-linux-amd64-${finalAttrs.version}-linux${rcversion}.deb";
--          hash = "sha256-iflKD7NPuZvhxviNW8xmtCOYgdRz1rXiG42ycWCjXiY=";
-+          hash = "sha256-0fxn8bkj0hi68986y1ms5r06xffhahyxb656k4xkyglyqa2mfx85=";
-         };
-         "aarch64-linux" = {
-           url = "https://github.com/shiftkey/desktop/releases/download/release-${finalAttrs.version}-linux${rcversion}/GitHubDesktop-linux-arm64-${finalAttrs.version}-linux${rcversion}.deb";
--          hash = "sha256-C9eCvuf/TwXQiYjZ88xSiyaqi8+cppmrLiSYTyQCkmg=";
-+          hash = "sha256-1i5kha334ilgp2c0lc4bfrpmcjr7z5wki0b6vqc826s9ar4vcngi=";
-         };
-       };
-     in
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.

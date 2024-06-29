@@ -1,24 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.phind.phind: 0.22.2 -> 0.25.3
-Date: Sat, 29 Jun 2024 12:56:13 +0000
-Message-ID: <322962.rc1659811524@nixpkgs.nixlore.dev>
-In-Reply-To: <322962.rc1659609639@nixpkgs.nixlore.dev>
-References: <322962@nixpkgs.nixlore.dev> <322962.rc1659609639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable CONFIG_BT_HCIUART_BCM
+Date: Sat, 29 Jun 2024 17:17:32 +0000
+Message-ID: <322964.c2198266601@nixpkgs.nixlore.dev>
+In-Reply-To: <322964@nixpkgs.nixlore.dev>
+References: <322964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322962#discussion_r1659811524
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322964#issuecomment-2198266601
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -3639,7 +3639,7 @@ let
->          mktplcRef = {
->            name = "phind";
->            publisher = "phind";
-> -          version = "0.22.2";
-> +          version = "0.25.2";
->            hash = "sha256-nN/7IVa4WaA5V39CHx0nrvWBmBNtISvAINTQzk02x1w=";
+> > To avoid to mess-up a re-base, I closed (without further notice / silently) directly the first PR, after the request to re-write the commit message arrived.
+> > Thank you for your (kind) support - and the tip with the staging branch! (Next PR will definitely go there first. But I will RTFM first.)
+> 
+> I don't know what happened in another PR so forgive me if this was covered but what I'm trying to say is: this PR won't get accepted into master, it should be moved into `staging` , as per the contribution guidelines. It causes too many rebuilds to go into master.
 
-somehow yes :/
+In general yes, not quite true for kernel changes we merge to master usually. Yes it's 5000 package changes but it's mostly kernel modules, the expensive part is building the kernels of which we don't have too many and the kernel modules after that build relatively quick. So in future you can keep kernel changes on master as it makes things easier to test

@@ -1,57 +1,31 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exfatprogs: remove myself as maintainer
-Date: Sat, 29 Jun 2024 12:47:42 +0000
-Message-ID: <323364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exfatprogs: remove myself as maintainer
+Date: Sat, 29 Jun 2024 12:47:43 +0000
+Message-ID: <323364.patch.3126531b6b41@nixpkgs.nixlore.dev>
+In-Reply-To: <323364@nixpkgs.nixlore.dev>
+References: <323364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323364/commits/3126531b6b41f96240af033ce6c1cdac85ee12e0
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove myself as maintainer of ~`rpcs3`~ and `exfatprogs`.
-
-Why?
-
-- `exfatprogs` - I no longer actively use it and can't test it appropriately.
-- `rpcs3` - ~The package updates too way too frequently. Often once I've approved it, `r-ryantm` updates again before it's merged. Updates often go far, far too long before being merged.~
-    - ~Until we get some more manpower and/or some facility to allow maintainers to manage their own packages, I can't effectively maintain this package.~
-
-## Things done
-
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/tools/filesystems/exfatprogs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323364
-base-commit: 373ef925cac96121633ad993d78470d8e3150993
+diff --git a/pkgs/tools/filesystems/exfatprogs/default.nix b/pkgs/tools/filesystems/exfatprogs/default.nix
+index 997aeec80fa7..e8f17431069b 100644
+--- a/pkgs/tools/filesystems/exfatprogs/default.nix
++++ b/pkgs/tools/filesystems/exfatprogs/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     description = "exFAT filesystem userspace utilities";
+     homepage = "https://github.com/exfatprogs/exfatprogs";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ zane ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }

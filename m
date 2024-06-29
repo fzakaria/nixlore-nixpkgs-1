@@ -1,62 +1,93 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ipython-genutils: remove nose dependency
-Date: Sat, 29 Jun 2024 16:22:27 +0000
-Message-ID: <323410.patch.e223541cc418@nixpkgs.nixlore.dev>
-In-Reply-To: <323410@nixpkgs.nixlore.dev>
-References: <323410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libliftoff_0_4: backport gcc-14 build fix
+Date: Sat, 29 Jun 2024 16:23:42 +0000
+Message-ID: <323407.c2198252077@nixpkgs.nixlore.dev>
+In-Reply-To: <323407@nixpkgs.nixlore.dev>
+References: <323407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323410/commits/e223541cc41894cade869c576ba7c0642804ec70
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323407#issuecomment-2198252077
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ipython-genutils/default.nix   | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 323407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ipython-genutils/default.nix b/pkgs/development/python-modules/ipython-genutils/default.nix
-index a0f8717de4b6..cf92985b7b7c 100644
---- a/pkgs/development/python-modules/ipython-genutils/default.nix
-+++ b/pkgs/development/python-modules/ipython-genutils/default.nix
-@@ -2,10 +2,9 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch,
-   setuptools,
--  nose,
-   pytestCheckHook,
--  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-@@ -13,19 +12,23 @@ buildPythonPackage rec {
-   version = "0.2.0";
-   pyproject = true;
- 
--  # uses the imp module, upstream says "DO NOT USE"
--  disabled = pythonAtLeast "3.12";
--
-   src = fetchPypi {
-     pname = "ipython_genutils";
-     inherit version;
-     hash = "sha256-6y4RbnXs751NIo/cZq9UJpr6JqtEYwQuM3hbiHxii6g=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "ipython_genutils-denose.patch";
-+      url = "https://build.opensuse.org/public/source/devel:languages:python:jupyter/python-ipython_genutils/denose.patch?rev=9";
-+      hash = "sha256-At0aq6rLw/L64Own069m0p/WQm7iDa24fm0SPLLRBdE=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ setuptools ];
- 
-   nativeCheckInputs = [
--    nose
-     pytestCheckHook
-   ];
- 
+  75 packages built:
+
+- bottles
+- bottles-unwrapped
+- cagebreak
+- dwl
+- dwl.man
+- gamescope
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- kdePackages.qwlroots
+- kdePackages.waylib
+- kdePackages.waylib.bin
+- kdePackages.waylib.dev
+- labwc
+- labwc.man
+- libliftoff_0_4
+- mate.mate-gsettings-overrides
+- mate.mate-wayland-session
+- nwg-panel
+- nwg-panel.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.qtile.dist
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.qtile
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- python312Packages.qtile.dist
+- river
+- river.man
+- rivercarro
+- scenefx
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- waybar
+- waybox
+- wayfire
+- wayfire-with-plugins
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- wio
+- wlprop
+- wlroots (wlroots_0_17)
+- wlroots.examples (wlroots_0_17.examples)
+- xdg-desktop-portal-hyprland

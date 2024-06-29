@@ -1,36 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313: 3.13.0b2 -> 3.13.0b3
-Date: Sat, 29 Jun 2024 04:53:13 +0000
-Message-ID: <323308.patch.f1c60fddc84d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cpython: fix changelog anchor for beta versions
+Date: Sat, 29 Jun 2024 04:53:14 +0000
+Message-ID: <323308.patch.f70001bf2db0@nixpkgs.nixlore.dev>
 In-Reply-To: <323308@nixpkgs.nixlore.dev>
 References: <323308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323308/commits/f1c60fddc84dcedc80d04190dafbb2dc7b179abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323308/commits/f70001bf2db0d2f8b8072282685a0df2f5660ed7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-beta-3
-(cherry picked from commit 89551eddb77027f67ac5a0012c29eeabe458fa1e)
+(cherry picked from commit 27b67c584acd37440c737c70b19926f426b87e36)
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/python/cpython/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 7bd03ba49487..f31df964319c 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -93,9 +93,9 @@ in {
-       major = "3";
-       minor = "13";
-       patch = "0";
--      suffix = "b2";
-+      suffix = "b3";
-     };
--    hash = "sha256-vxG+AbQqB6Nlnk4jNZHgPaYxtxEqph7h4DDuuMXf2Gk=";
-+    hash = "sha256-O+CUrQixHcKgZUY1JCOceNyfKzQrAdzU4eYG27xceKU=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 37b9d19fe88d..47879ccc4bc9 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -643,7 +643,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.python.org";
+     changelog = let
+       majorMinor = versions.majorMinor version;
+-      dashedVersion = replaceStrings [ "." "a" ] [ "-" "-alpha-" ] version;
++      dashedVersion = replaceStrings [ "." "a" "b" ] [ "-" "-alpha-" "-beta-" ] version;
+     in
+       if sourceVersion.suffix == "" then
+         "https://docs.python.org/release/${version}/whatsnew/changelog.html"

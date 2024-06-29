@@ -1,67 +1,15 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdal: 2.7.1 -> 2.7.2
-Date: Sat, 29 Jun 2024 09:15:44 +0000
-Message-ID: <323327.patch.a631bac3f9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <323327@nixpkgs.nixlore.dev>
-References: <323327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] osinfo-db: 20231215 -> 20240510
+Date: Sat, 29 Jun 2024 09:18:49 +0000
+Message-ID: <323148.merged.1719652729@nixpkgs.nixlore.dev>
+In-Reply-To: <323148@nixpkgs.nixlore.dev>
+References: <323148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323327/commits/a631bac3f9b244a1344ea21ea85cea04f3e57b84
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323148
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pdal/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/pdal/default.nix b/pkgs/development/libraries/pdal/default.nix
-index c035460fafae..38ee44892534 100644
---- a/pkgs/development/libraries/pdal/default.nix
-+++ b/pkgs/development/libraries/pdal/default.nix
-@@ -19,6 +19,7 @@
- , pkg-config
- , postgresql
- , proj
-+, sqlite
- , tiledb
- , xercesc
- , zlib
-@@ -27,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdal";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "PDAL";
-     repo = "PDAL";
-     rev = finalAttrs.version;
--    sha256 = "sha256-JoHBxJ0hCWH7ZhmeJk4huT2k0AK5CzIV58NWCjWj5T0=";
-+    sha256 = "sha256-ukBZLr/iyYQ68sv9JWrR4YP0ahHfGhytgcWKPzrF3Ps=";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     openscenegraph
-     postgresql
-     proj
-+    sqlite
-     tiledb
-     xercesc
-     zlib
-@@ -87,12 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
- 
-   disabledTests = [
--    # Failing due to GDAL 3.9 change in coordinates precision.
--    # See: https://github.com/PDAL/PDAL/issues/4403
--    # This test should be re-enabled once https://github.com/PDAL/PDAL/pull/4411
--    # is merged !
--    "pdal_io_ogr_writer_test"
--
-     # Tests failing due to TileDB library implementation, disabled also
-     # by upstream CI.
-     # See: https://github.com/PDAL/PDAL/blob/bc46bc77f595add4a6d568a1ff923d7fe20f7e74/.github/workflows/linux.yml#L81
+Merged into release-24.05 as d0740b0c8528a2f2cdf9cbcd8712a51fee83db5e.

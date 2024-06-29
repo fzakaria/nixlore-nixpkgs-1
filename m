@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Fri, 28 Jun 2024 14:37:03 +0000
-Message-ID: <312900.rc1658857209@nixpkgs.nixlore.dev>
-In-Reply-To: <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev> <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 05:33:11 +0000
+Message-ID: <312900.rc1659607406@nixpkgs.nixlore.dev>
+In-Reply-To: <312900.rc1658857209@nixpkgs.nixlore.dev>
+References: <312900@nixpkgs.nixlore.dev> <312900.rc1658857209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1658857209
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1659607406
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preFixup = ''
 > +    wrapProgram $out/bin/IMSProg_database_update \
 
-Don't use this as it will wrap the program twice. Use `qtWrapperArgs`: https://nixos.org/manual/nixpkgs/unstable/#qt-runtime-dependencies
+`IMSProg_database_update` is a bash script, not a QT application

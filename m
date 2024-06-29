@@ -1,24 +1,16 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Jax fixes
-Date: Sat, 29 Jun 2024 00:01:11 +0000
-Message-ID: <323154.rc1659418502@nixpkgs.nixlore.dev>
-In-Reply-To: <323154.patch.291f2360b7dd@nixpkgs.nixlore.dev>
-References: <323154@nixpkgs.nixlore.dev> <323154.patch.291f2360b7dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] doxygen: apply patch removing the usage of polyfill.io
+Date: Sat, 29 Jun 2024 00:02:17 +0000
+Message-ID: <323233.c2197783217@nixpkgs.nixlore.dev>
+In-Reply-To: <323233@nixpkgs.nixlore.dev>
+References: <323233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323154#discussion_r1659418502
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323233#issuecomment-2197783217
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -77,7 +77,9 @@ let
->      # however even with that fix applied, it doesn't work for everyone:
->      # https://github.com/NixOS/nixpkgs/pull/184395#issuecomment-1207287129
->      # NOTE: We always build with NCCL; if it is unsupported, then our build is broken.
-> -    broken = effectiveStdenv.isDarwin || nccl.meta.unsupported;
-> +
-> +    # FIXME: Bazel fetch is not reproducible
-
-Let's link to the tracking issue https://github.com/NixOS/nixpkgs/issues/321920.
+Note: Namecheap seems to have moved the domain to the `clientHold` status so right now the feature is just broken instead of being compromised.
+Given the large rebuilds and close EOL of 23.11 it might not be worth it.

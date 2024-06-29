@@ -1,19 +1,17 @@
-From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: forces etcd to wait for etcd.pem and adds tests
-Date: Sat, 29 Jun 2024 04:24:05 +0000
-Message-ID: <321339.c2197894449@nixpkgs.nixlore.dev>
-In-Reply-To: <321339@nixpkgs.nixlore.dev>
-References: <321339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.terminaltexteffects: 0.10.1 -> 0.11.0
+Date: Sat, 29 Jun 2024 12:09:51 +0000
+Message-ID: <321471.c2198129545@nixpkgs.nixlore.dev>
+In-Reply-To: <321471@nixpkgs.nixlore.dev>
+References: <321471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321339#issuecomment-2197894449
-X-GitHub-Login: PedroRegisPOAR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321471#issuecomment-2198129545
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it also safe on apiserver nodes where the etcd service is not colocated?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I do not know how to test/verify that. Any tips?
-
-I did try to add in the `multiNodeTest` using for `machine2` the same logic for testing used for `machine1`, but it did not work because it falsely fails because etcd unit is not present in the `machine2`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4164

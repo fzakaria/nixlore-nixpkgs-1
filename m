@@ -1,34 +1,44 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] logseq: fix electron version
-Date: Sat, 29 Jun 2024 02:41:33 +0000
-Message-ID: <323292.patch.f3e9ff4e7e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] trezor-suite: 24.5.4 -> 24.6.2
+Date: Sat, 29 Jun 2024 02:41:34 +0000
+Message-ID: <323292.patch.88fe4ea803fa@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/f3e9ff4e7e18d6ae6f4c2878dba24e82a7bac964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/88fe4ea803faf2daf2ef764f06844e26b021ae68
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/commit/8b7d6f8b0a09f7db74cbce56cf6f1b4bad58d93a#r143643198
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/trezor-suite/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4227b56896a1..bcf98d88f4da 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5689,8 +5689,8 @@ with pkgs;
-   loccount = callPackage ../development/tools/misc/loccount { };
+diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
+index 5884fd2a275d..040cdac18b0c 100644
+--- a/pkgs/applications/blockchains/trezor-suite/default.nix
++++ b/pkgs/applications/blockchains/trezor-suite/default.nix
+@@ -8,7 +8,7 @@
  
-   logseq = callPackage ../by-name/lo/logseq/package.nix {
--    # electron version from: https://github.com/logseq/logseq/blob/d8c6ca264bdf9a6a0f03c46dbf3509210367624a/package.json#L116
--    electron = electron_28;
-+    # electron version from: https://github.com/logseq/logseq/blob/0.10.9/package.json#L116
-+    electron = electron_27;
+ let
+   pname = "trezor-suite";
+-  version = "24.5.4";
++  version = "24.6.2";
+   name = "${pname}-${version}";
+ 
+   suffix = {
+@@ -18,9 +18,9 @@ let
+ 
+   src = fetchurl {
+     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
+-    hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/latest/download/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
+-      aarch64-linux = "sha512-gkN6e4Ndc96FT6vaCmSxuViTKuOc5vnCqptPN8IRno9Nv8L0k6hB7O+0g5E+9hd+3o5WASXKefYIOZAnPI3RZA==";
+-      x86_64-linux  = "sha512-uHMI0fm02XdOyt6mAXEZuTZkNlNykTQbJNeGATBrlLLR98cxrOj8DQ1S7gPd5dkQCJzdmR7ydylj/XPOHsV2Ug==";
++    hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
++      aarch64-linux = "sha512-fJnka//9DbvTTq7GEN++6thU8f8BL4cHh1J4P/Tu9Eu94KWCHDG2IwFALOXEvZnwLbxFYiu3Cqldp2RIxYFXTA==";
++      x86_64-linux  = "sha512-/gRQR1EriiwrDj04BTnhXlsawJgHp6TqgHpgVCMO1r+U2zGiFLdNfwG/SYwARE+55X8Umls5hCt/wuCpTEPkEg==";
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
    };
  
-   long-shebang = callPackage ../misc/long-shebang { };

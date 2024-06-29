@@ -1,15 +1,15 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: apply upstream sixel patch
-Date: Sat, 29 Jun 2024 11:45:07 +0000
-Message-ID: <323347.c2198122590@nixpkgs.nixlore.dev>
-In-Reply-To: <323347@nixpkgs.nixlore.dev>
-References: <323347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyprland: 2.3.8 -> 2.4.0
+Date: Sat, 29 Jun 2024 11:51:04 +0000
+Message-ID: <323336.merged.1719661864@nixpkgs.nixlore.dev>
+In-Reply-To: <323336@nixpkgs.nixlore.dev>
+References: <323336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323347#issuecomment-2198122590
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323336
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've vaguely heard about the migration to "by-name", should I move this there too ?
+Merged into master as 7de69e22aba1b4887306f05cf276f39798a45a28.

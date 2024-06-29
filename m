@@ -1,44 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] ockam: 0.126.0 -> 0.127.0
-Date: Sat, 29 Jun 2024 02:41:32 +0000
-Message-ID: <323292.patch.7e7990228f31@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] logseq: fix electron version
+Date: Sat, 29 Jun 2024 02:41:33 +0000
+Message-ID: <323292.patch.f3e9ff4e7e18@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/7e7990228f3161e066cbdb40e079270901668b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/f3e9ff4e7e18d6ae6f4c2878dba24e82a7bac964
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes: https://github.com/NixOS/nixpkgs/commit/8b7d6f8b0a09f7db74cbce56cf6f1b4bad58d93a#r143643198
 ---
- pkgs/tools/networking/ockam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
-index cca1fb40bf7d..85c619aee27c 100644
---- a/pkgs/tools/networking/ockam/default.nix
-+++ b/pkgs/tools/networking/ockam/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4227b56896a1..bcf98d88f4da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5689,8 +5689,8 @@ with pkgs;
+   loccount = callPackage ../development/tools/misc/loccount { };
  
- let
-   pname = "ockam";
--  version = "0.126.0";
-+  version = "0.127.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage {
-     owner = "build-trust";
-     repo = pname;
-     rev = "ockam_v${version}";
--    hash = "sha256-LkjMxUKTlj3fkSlm1NNOQKVUEz6baqaxMXcI6myaT24=";
-+    hash = "sha256-PPKLQ42V46ybtei0IKefPhpvKylvlj/nlOBJdz3O6Ho=";
+   logseq = callPackage ../by-name/lo/logseq/package.nix {
+-    # electron version from: https://github.com/logseq/logseq/blob/d8c6ca264bdf9a6a0f03c46dbf3509210367624a/package.json#L116
+-    electron = electron_28;
++    # electron version from: https://github.com/logseq/logseq/blob/0.10.9/package.json#L116
++    electron = electron_27;
    };
  
--  cargoHash = "sha256-wOBr1U9lekDwG8MntrvR7QtMItJ41kLcyt70N2Uz1M8=";
-+  cargoHash = "sha256-8yOavvkYiYDZAIGe8K892Se0GC32u+09Wh/CC0G8Ss0=";
-   nativeBuildInputs = [ git pkg-config ];
-   buildInputs = [ openssl dbus ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit Security ];
+   long-shebang = callPackage ../misc/long-shebang { };

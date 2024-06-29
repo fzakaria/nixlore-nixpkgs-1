@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alarm-clock-applet: add gst-plugins-base input
-Date: Sat, 29 Jun 2024 05:20:44 +0000
-Message-ID: <323280.c2197980836@nixpkgs.nixlore.dev>
-In-Reply-To: <323280@nixpkgs.nixlore.dev>
-References: <323280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtfm: 0.4.1 -> 0.5.0
+Date: Sat, 29 Jun 2024 05:28:27 +0000
+Message-ID: <323236.r2149348213@nixpkgs.nixlore.dev>
+In-Reply-To: <323236@nixpkgs.nixlore.dev>
+References: <323236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323280#issuecomment-2197980836
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323236#pullrequestreview-2149348213
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>

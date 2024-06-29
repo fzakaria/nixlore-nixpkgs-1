@@ -1,13 +1,13 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] clever-tools: init at 3.7.0
-Date: Fri, 28 Jun 2024 23:27:58 +0000
-Message-ID: <319818.rc1659404684@nixpkgs.nixlore.dev>
-In-Reply-To: <319818.patch.f7d0c482a2e2@nixpkgs.nixlore.dev>
-References: <319818@nixpkgs.nixlore.dev> <319818.patch.f7d0c482a2e2@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jun 2024 07:13:00 +0000
+Message-ID: <319818.rc1659641175@nixpkgs.nixlore.dev>
+In-Reply-To: <319818.rc1659404684@nixpkgs.nixlore.dev>
+References: <319818@nixpkgs.nixlore.dev> <319818.rc1659404684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#discussion_r1659404684
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319818#discussion_r1659641175
+X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "clever";
 > +    maintainers = with maintainers; [ floriansanderscc ];
 
-Did you want to use `teams.clevercloud.members` here?
+Yes definitely, thanks!

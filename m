@@ -1,44 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopware-cli: 0.4.47 -> 0.4.48
-Date: Sat, 29 Jun 2024 10:53:22 +0000
-Message-ID: <323348.patch.acf32e6e782c@nixpkgs.nixlore.dev>
-In-Reply-To: <323348@nixpkgs.nixlore.dev>
-References: <323348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiowithings: 3.0.1 -> 3.0.2
+Date: Sat, 29 Jun 2024 10:53:39 +0000
+Message-ID: <323206.c2198104522@nixpkgs.nixlore.dev>
+In-Reply-To: <323206@nixpkgs.nixlore.dev>
+References: <323206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323348/commits/acf32e6e782c9b7660a9a94d64a245eafb41c7dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323206#issuecomment-2198104522
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shopware-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 323206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/sh/shopware-cli/package.nix b/pkgs/by-name/sh/shopware-cli/package.nix
-index 577288bb127e..aaebb00db03c 100644
---- a/pkgs/by-name/sh/shopware-cli/package.nix
-+++ b/pkgs/by-name/sh/shopware-cli/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule rec {
-   pname = "shopware-cli";
--  version = "0.4.47";
-+  version = "0.4.48";
-   src = fetchFromGitHub {
-     repo = "shopware-cli";
-     owner = "FriendsOfShopware";
-     rev = version;
--    hash = "sha256-9XCKrT+fOkC7Ft1/pGEgHjv3suXOf5NKYWqS702DtOA=";
-+    hash = "sha256-pHafNKaaxgH4nXfcMwQpWYCSoEFIPwlA+5llilnpGhs=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
-   nativeCheckInputs = [ git dart-sass ];
- 
--  vendorHash = "sha256-W/lIPcbCcHs+xRzAO8R49AE6oFLTLc6Ca5UlIdMLO5A=";
-+  vendorHash = "sha256-wGOF4hCdKSqpo6wp3kbOR/XEnXFDXMlPCoMtl6/TZWM=";
- 
-   postInstall = ''
-     export HOME="$(mktemp -d)"
+  4 packages built:
+
+- python311Packages.aiowithings
+- python311Packages.aiowithings.dist
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist

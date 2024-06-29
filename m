@@ -1,36 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] quarkus: 3.11.2 -> 3.11.3
-Date: Sat, 29 Jun 2024 02:40:36 +0000
-Message-ID: <323292.patch.5c3e12dcd7a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] flirc: 3.27.10 -> 3.27.15
+Date: Sat, 29 Jun 2024 02:40:37 +0000
+Message-ID: <323292.patch.e0fb2631d198@nixpkgs.nixlore.dev>
 In-Reply-To: <323292@nixpkgs.nixlore.dev>
 References: <323292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/5c3e12dcd7a9b1edff3eefe316ab1630630fa187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323292/commits/e0fb2631d198c65d9993507b09fbc672e12a5341
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/quarkus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/flirc/default.nix | 26 ++++++++++++-----------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-index 5415039d65ee..adc40aeea30d 100644
---- a/pkgs/by-name/qu/quarkus/package.nix
-+++ b/pkgs/by-name/qu/quarkus/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/applications/video/flirc/default.nix b/pkgs/applications/video/flirc/default.nix
+index fc7302378300..b051bae6b0dc 100644
+--- a/pkgs/applications/video/flirc/default.nix
++++ b/pkgs/applications/video/flirc/default.nix
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, autoPatchelfHook
+-, wrapQtAppsHook
+-, hidapi
+-, readline
+-, qtsvg
+-, qtxmlpatterns
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  wrapQtAppsHook,
++  hidapi,
++  readline,
++  qtsvg,
++  qtxmlpatterns,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarkus-cli";
--  version = "3.11.2";
-+  version = "3.11.3";
+ stdenv.mkDerivation {
+   pname = "flirc";
+-  version = "3.27.10";
++  version = "3.27.15";
  
    src = fetchurl {
-     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-z8mQo9Kl7HvIl+8GDEcuPdRkVmKUX5/V6X4qvRTe6t4=";
-+    hash = "sha256-cZZoGU7v3SKe3dvYUR5T8jKwAkLnDJt+SWYzgMmdJwA=";
+-    url = "https://web.archive.org/web/20240110170238/http://apt.flirc.tv/arch/x86_64/flirc.latest.x86_64.tar.gz";
+-    hash = "sha256-iTr4vzFQ/+dsbsYD6sc8aTHctTkLKf5HnHBnO7cX5qc=";
++    url = "https://web.archive.org/web/20240626115121/http://apt.flirc.tv/arch/x86_64/flirc.latest.x86_64.tar.gz";
++    hash = "sha256-8bUsOsp5obJJdZU9QHfJnZKNAXJwi0nrHkSeDTE1Xa4=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [
+@@ -46,6 +47,7 @@ stdenv.mkDerivation {
+     maintainers = with maintainers; [ aanderse ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
++    mainProgram = "Flirc";
+     platforms = [ "x86_64-linux" ];
+   };
+ }

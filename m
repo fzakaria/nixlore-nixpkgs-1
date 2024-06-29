@@ -1,12 +1,12 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] backlight-auto: use zig from buildPackages
-Date: Sat, 29 Jun 2024 14:56:42 +0000
-Message-ID: <323395.patch.58f3c9e95936@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ncdu: use zig from buildPackages
+Date: Sat, 29 Jun 2024 14:56:43 +0000
+Message-ID: <323395.patch.c78f81fdb95d@nixpkgs.nixlore.dev>
 In-Reply-To: <323395@nixpkgs.nixlore.dev>
 References: <323395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323395/commits/58f3c9e95936ecc6e238b8099b9c1e6cec21ea54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323395/commits/c78f81fdb95d2bf1f30a15e8285f644c4e9259f1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c55c8ad517e4..81b8ad7f5e1e 100644
+index 81b8ad7f5e1e..65c17ccdd765 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19979,7 +19979,7 @@ with pkgs;
-   babl = callPackage ../development/libraries/babl { };
+@@ -33156,7 +33156,7 @@ with pkgs;
+   netcoredbg = callPackage ../development/tools/misc/netcoredbg { };
  
-   backlight-auto = callPackage ../by-name/ba/backlight-auto/package.nix {
--    zig = zig_0_11;
-+    zig = buildPackages.zig_0_11;
+   ncdu = callPackage ../tools/misc/ncdu {
+-    zig = zig_0_12;
++    zig = buildPackages.zig_0_12;
    };
  
-   backward-cpp = callPackage ../development/libraries/backward-cpp { };
+   ncdu_1 = callPackage ../tools/misc/ncdu/1.nix { };

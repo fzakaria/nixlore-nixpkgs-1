@@ -1,37 +1,77 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rustc on staging
-Date: Sun, 30 Jun 2024 17:08:28 +0000
-Message-ID: <318674.c2198623738@nixpkgs.nixlore.dev>
-In-Reply-To: <318674@nixpkgs.nixlore.dev>
-References: <318674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: Use RequiresMountsFor to require that the repo is mounted
+Date: Sun, 30 Jun 2024 18:31:36 +0000
+Message-ID: <318826.c2198644849@nixpkgs.nixlore.dev>
+In-Reply-To: <318826@nixpkgs.nixlore.dev>
+References: <318826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2198623738
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318826#issuecomment-2198644849
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deeper I dig the weirder this gets:
-
-On x86_64 linux, after the build:
-
+this change is hard to test so I wrote a nixos test for it:
+```diff
+diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
+index 4160e727f047..af7c12009c36 100644
+--- a/nixos/tests/borgbackup.nix
++++ b/nixos/tests/borgbackup.nix
+@@ -7,6 +7,8 @@ let
+   keepFile = "important_file";
+   keepFileData = "important_data";
+   localRepo = "/root/back:up";
++  # a repository on a file system which is not mounted automatically
++  localRepoMount = "/noAutoMount";
+   archiveName = "my_archive";
+   remoteRepo = "borg@server:."; # No need to specify path
+   privateKey = pkgs.writeText "id_ed25519" ''
+@@ -42,6 +44,12 @@ in {
+ 
+   nodes = {
+     client = { ... }: {
++      virtualisation.fileSystems.${localRepoMount} = {
++        device = "tmpfs";
++        fsType = "tmpfs";
++        options = [ "noauto" ];
++      };
++
+       services.borgbackup.jobs = {
+ 
+         local = {
+@@ -65,6 +73,13 @@ in {
+           startAt = [ ]; # Do not run automatically
+         };
+ 
++        localMount = {
++          paths = dataDir;
++          repo = localRepoMount;
++          encryption.mode = "none";
++          startAt = [ ];
++        };
++
+         remote = {
+           paths = dataDir;
+           repo = remoteRepo;
+@@ -178,6 +193,17 @@ in {
+             "cat /mnt/borg/${dataDir}/${keepFile}"
+         )
+ 
++    with subtest("localMount"):
++        # the file system for the repo should not be already mounted
++        client.fail("mount | grep ${localRepoMount}")
++        # ensure trying to write to the mountpoint before the fs is mounted fails
++        client.succeed("chattr +i ${localRepoMount}")
++        borg = "borg"
++        client.systemctl("start --wait borgbackup-job-localMount")
++        client.fail("systemctl is-failed borgbackup-job-localMount")
++        # Make sure exactly one archive has been created
++        assert int(client.succeed("{} list '${localRepoMount}' | wc -l".format(borg))) > 0
++
+     with subtest("remote"):
+         borg = "BORG_RSH='ssh -oStrictHostKeyChecking=no -i /root/id_ed25519' borg"
+         server.wait_for_unit("sshd.service")
 ```
-$ file build/x86_64-unknown-linux-gnu/stage2-std/wasm32-unknown-unknown/release/build/compiler_builtins-ee0249720c2fbd55/out/f671b77bc351d22a-absvdi2.o
-ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
-```
 
-(same for `*.o` in that dir)
-
-x86_64 darwin after the build (if `zerocallusedregs` temporarily disabled to avoid error):
-
-```
-$ file build/x86_64-apple-darwin/stage2-std/wasm32-unknown-unknown/release/build/compiler_builtins-c6397cafd08482ba/out/424303ac06eede49-absvdi2.o
-WebAssembly (wasm) binary module version 0x1 (MVP)
-```
-
-(again, same for `*.o` in that dir)
-
-So.. on linux is it just blindly compiling these compiler builtins for the host platform? Are we actually assured that the end result _works_ for wasm32?
-
-(all on `staging-next`)
+Can you push this? then I'll merge

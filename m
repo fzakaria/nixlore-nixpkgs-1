@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 30 Jun 2024 17:57:15 +0000
-Message-ID: <272380.rc1660226211@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2024 18:32:16 +0000
+Message-ID: <272380.rc1660230735@nixpkgs.nixlore.dev>
 In-Reply-To: <272380.rc1660097573@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev> <272380.rc1660097573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1660226211
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1660230735
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --setenv NIX_PATH nixpkgs=${toString path} ${bwrapFlags} \
 > +      -- $(${pkgs.which}/bin/which nix-shell) --pure --run ${gradleScript} ${nixShellKeep} "$nixShell"
 
-Why not simply `${lib.getBin pkgs.nix}/bin/nix-shell}`?
+Personally, my system is very sensitive towards Nix versions, as I use Nix plugins, which are only binary compatible with a single Nix version at a time, so I think it's a good idea to use the system Nix version whenever possible

@@ -1,27 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixjson: move out of node-packages
-Date: Sun, 30 Jun 2024 20:23:31 +0000
-Message-ID: <322568.rc1660288929@nixpkgs.nixlore.dev>
-In-Reply-To: <322568.rc1660113268@nixpkgs.nixlore.dev>
-References: <322568@nixpkgs.nixlore.dev> <322568.rc1660113268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.guillotine: package manually
+Date: Sun, 30 Jun 2024 20:27:47 +0000
+Message-ID: <322835.c2198731502@nixpkgs.nixlore.dev>
+In-Reply-To: <322835@nixpkgs.nixlore.dev>
+References: <322835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322568#discussion_r1660288929
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322835#issuecomment-2198731502
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fixjson/package.nix b/pkgs/by-name/fi/fixjson/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub
-> +}:
-> +
-> +buildNpmPackage {
-> +  pname = "fixjson";
-> +  version = "1.1.2";
+Changes look good, could you please rebase and squash your commits such that there will be 2 of them?
 
-Done!
+```
+maintainers: add huskyistaken
+gnomeExtensions.guillotine: package manually
+```

@@ -1,17 +1,26 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sat, 29 Jun 2024 17:30:19 +0000
-Message-ID: <272380.c2198269986@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2024 06:22:13 +0000
+Message-ID: <272380.c2198450350@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2198269986
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2198450350
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have trouble building `fastddsgen`.
+I've added lockfile versions (they are independent for mitm-cache and Gradle, but both are currently at 1), made the sandbox preserve `NIXPKGS_ALLOW_*` flags (without that `nix-shell` just failed if the package was nonfree or insecure; the update script does *not* set these flags by itself though - should it?), migrated the hashes to SRI hashes, and fixed the remaining ~5 build issues (unless I somehow introduced new issues while rebasing). I've only built everything on x86_64-linux though.
 
-Running `nix build .#fastddsgen` fails due to missing `org.antlr:antlr4:4.13.0` ([full log](https://gist.github.com/wentasah/d03ada056ae1d291ec4ff9827d5c0293)). I guess that's because this is a dependency from `idl-parser` git submodule, which somehow doesn't propagate to `deps.json`. @chayleaf  Can you give me some hints how to fix that?
+@wentasah in case of fastddsgen I've added the following to the `gradle.updateDeps` call:
+
+```nix
+postBuild = ''
+  cd thirdparty/idl-parser
+  # fix "Task 'submodulesUpdate' not found"
+  gradleFlags=
+  gradle nixDownloadDeps
+'';
+```

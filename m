@@ -1,17 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.13.72 -> 2.13.80
-Date: Sun, 30 Jun 2024 12:04:02 +0000
-Message-ID: <323568.r2150037839@nixpkgs.nixlore.dev>
-In-Reply-To: <323568@nixpkgs.nixlore.dev>
-References: <323568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] quarto: apply patch removing the usage of polyfill.io in the templates
+Date: Sun, 30 Jun 2024 12:24:44 +0000
+Message-ID: <323571.c2198545350@nixpkgs.nixlore.dev>
+In-Reply-To: <323571@nixpkgs.nixlore.dev>
+References: <323571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323568#pullrequestreview-2150037839
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323571#issuecomment-2198545350
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LGTM, tested on CI on Ubuntu and Darwin 
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+https://github.com/b-rodrigues/test_nixpkgs/actions/runs/9731876044
+
+so latest quarto has the fix already?

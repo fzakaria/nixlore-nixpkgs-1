@@ -1,24 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add `filterMap`
-Date: Sun, 30 Jun 2024 13:31:28 +0000
-Message-ID: <323549.r2150044812@nixpkgs.nixlore.dev>
-In-Reply-To: <323549@nixpkgs.nixlore.dev>
-References: <323549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: remove dependency on`linuxPackages.nvidia_x11`, use `autoAddDriverRunpath` instead
+Date: Sun, 30 Jun 2024 13:32:50 +0000
+Message-ID: <323249.rc1660182253@nixpkgs.nixlore.dev>
+In-Reply-To: <323249.rc1659792351@nixpkgs.nixlore.dev>
+References: <323249@nixpkgs.nixlore.dev> <323249.rc1659792351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549#pullrequestreview-2150044812
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323249#discussion_r1660182253
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have multiple reasons not to want this function, but these can be mitigated and I believe the balance is in favor of having it.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -118,16 +118,12 @@ let
+> [...]
+> -    rocmPath
+> -  ] ++ lib.optionals enableCuda [
+> -    linuxPackages.nvidia_x11
+> -  ];
+> -  wrapperOptions = builtins.concatStringsSep " " ([
+> -    "--suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}'"
+> +  wrapperOptions = [
+> +    "--suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib'"
 
-I prefer to always use `concatMap` because then I can avoid thinking about the union type `b | null`, which is something I like to avoid because union types don't compose losslessly like sum types or tagged unions.
-It's just a _slightly_ more widely applicable solution because of this.
+Ok, I created a reproducer: https://gist.github.com/SomeoneSerge/309d4e26fdf0af328968cfcfac33347e
 
-I'd also like to keep the `lib` interface [small](https://wiki.haskell.org/Fairbairn_threshold), but I believe in this case the downside of "added noise" is offset by users simply finding *a* solution. We can also use its documentation to help them learn about `concatMap`.
+Basically, `ollama serve` does successfully load `libcuda.so` using `DT_RUNPATH`: https://gist.github.com/SomeoneSerge/309d4e26fdf0af328968cfcfac33347e#file-run-ollama-log-L111
 
-So I think the mitigation here is to immediately offer `concatMap` as an alternative for use in generic code. For example:
-
-`filterMap` is a convenience function that is less capable than `concatMap`; only use it if you know that `null` will never need to be returned as an item. This might not be knowable in generic code, in which case it is better to use `concatMap`.
+However, it also generates another executable on the fly (maybe during `ollama run`), and that executable is incorrect and fails to load `libcuda.so`:
+```
+        61:	 search path=/nix/store/hzh8w7jkkqf6wlngvy0rb26bxjzphcpz-cuda-toolkit/lib/glibc-hwcaps/x86-64-v3:...:/nix/store/avkdrmgnn4c0b4sqnlgbn0w464cavh33-cuda_cudart-12.2.140/lib
+                		(RUNPATH from file /build/ollama1724294767/runners/cuda_v12/ollama_llama_server)
+```

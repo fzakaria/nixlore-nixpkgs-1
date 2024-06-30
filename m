@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: erroneously states steam overrides supports `withJava` option
-Date: Wed, 26 Jun 2024 04:39:19 +0000
-Message-ID: <297694.closed.1719376759@nixpkgs.nixlore.dev>
-In-Reply-To: <297694@nixpkgs.nixlore.dev>
-References: <297694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Anytype 0.39.0: Backport 23.11
+Date: Sun, 30 Jun 2024 20:44:14 +0000
+Message-ID: <298053.c2198752168@nixpkgs.nixlore.dev>
+In-Reply-To: <298053@nixpkgs.nixlore.dev>
+References: <298053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297694
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298053#issuecomment-2198752168
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

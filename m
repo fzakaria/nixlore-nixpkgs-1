@@ -1,15 +1,17 @@
-From: "KenMacD" <KenMacD@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZeroTier One: ERROR: unable to parse local.conf (root element is not a JSON object)
-Date: Sun, 30 Jun 2024 16:52:04 +0000
-Message-ID: <322083.c2198619517@nixpkgs.nixlore.dev>
-In-Reply-To: <322083@nixpkgs.nixlore.dev>
-References: <322083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: 3.23.2 -> 3.24
+Date: Sun, 30 Jun 2024 17:29:08 +0000
+Message-ID: <322317.r2150091914@nixpkgs.nixlore.dev>
+In-Reply-To: <322317@nixpkgs.nixlore.dev>
+References: <322317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322083#issuecomment-2198619517
-X-GitHub-Login: KenMacD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322317#pullrequestreview-2150091914
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I'm sure this fixes new runs, it still requires manual intervention for existing installs. Unfortunately this isn't possible if a server is only available over zerotier. Any chance of fixing being added for existing installs?
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,39 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: disable zerocallusedregs hardening flag on clang stdenv
-Date: Sun, 30 Jun 2024 21:42:44 +0000
-Message-ID: <323668.patch.483926351354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: disable `zerocallusedregs` hardening flag on clang stdenv
+Date: Sun, 30 Jun 2024 21:47:41 +0000
+Message-ID: <323668.r2150200952@nixpkgs.nixlore.dev>
 In-Reply-To: <323668@nixpkgs.nixlore.dev>
 References: <323668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323668/commits/483926351354c2c97d1355553bbb392a1e4a8a9a
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323668#pullrequestreview-2150200952
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to reverse breakage due to it not being supported by
-clang when building for wasm32. really we should not be
-using a wrapped compiler to build for wasm, but that's
-a tangled knot..
----
- pkgs/development/compilers/rust/rustc.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 1a7e22363acb..487de452b01c 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -35,6 +35,12 @@ in stdenv.mkDerivation (finalAttrs: {
-     passthru.isReleaseTarball = true;
-   };
- 
-+  hardeningDisable = optionals stdenv.cc.isClang [
-+    # remove once https://github.com/NixOS/nixpkgs/issues/318674 is
-+    # addressed properly
-+    "zerocallusedregs"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   # rustc complains about modified source files otherwise
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

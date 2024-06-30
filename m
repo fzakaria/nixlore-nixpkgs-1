@@ -1,58 +1,49 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pnpm.fetchDeps: Add workspace and custom pnpm config commands support
-Date: Sun, 30 Jun 2024 07:47:18 +0000
-Message-ID: <323493.rc1660093899@nixpkgs.nixlore.dev>
-In-Reply-To: <323493.patch.875c9f044f4d@nixpkgs.nixlore.dev>
-References: <323493@nixpkgs.nixlore.dev> <323493.patch.875c9f044f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: disable more tests on darwin
+Date: Sun, 30 Jun 2024 07:52:00 +0000
+Message-ID: <323542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323493#discussion_r1660093899
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323542
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -375,6 +373,37 @@ Assuming the following directory structure, we can define `sourceRoot` and `pnpm
-> [...]
-> +#### Additional PNPM Commands
-> +If you require setting an additional PNPM configuration setting(such as `dedupe-peer-dependents` or similar),
-> +set `extraPnpmCommands` to the right commands to run. For example:
-> +```nix
-> +...
-> +pnpmDeps = pnpm.fetchDeps {
-> +  ...
-> +  extraPnpmCommands = ''
+## Description of changes
 
-I'd name this `prePnpmInstall`, to make it similar to the `preInstall` hook, which can't be used in this example.
+https://hydra.nixos.org/job/nixpkgs/trunk/libvirt.aarch64-darwin
 
-Another option, which can be implemented in addition is an interface like this:
+## Things done
 
-```nix
-# ...
-pnpmDeps = pnpm.fetchDeps {
-  # ...
-  extraPnpmConfig = {
-    dedupe-peer-dependants = "false";
-  };
-};
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This should be easily implemented via something like this (not tested):
+---
 
-```nix
-let 
-  prePnpmInstall = lib.pipe [
-    (lib.mapAttrsToList (n:v: "pnpm config set ${n} ${builtins.toString v}"))
-    (lib.concatStringsSep "\n")
-  ] extraConfig;
-in
-  stdenvNoCC.mkDerivation # ...
-  # ...
-    installPhase = ''
-      # ...
-    '';
-  # ...
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
-You could also combine both interfaces by allowing both a string `prePnpmInstall` and a declerative `extraPnpmConfig` attribute set.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323542
+base-commit: 4663b063a1a4b2cc2ec754269f11585cf9c04596

@@ -1,22 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: enable CONFIG_SND_HDA_CODEC_CS8409
-Date: Sun, 30 Jun 2024 10:39:50 +0000
-Message-ID: <322968.rc1660146680@nixpkgs.nixlore.dev>
-In-Reply-To: <322968.rc1660089610@nixpkgs.nixlore.dev>
-References: <322968@nixpkgs.nixlore.dev> <322968.rc1660089610@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud upgrade from 28 to 29 fails because of the Files app
+Date: Sun, 30 Jun 2024 11:09:14 +0000
+Message-ID: <322621.c2198524458@nixpkgs.nixlore.dev>
+In-Reply-To: <322621@nixpkgs.nixlore.dev>
+References: <322621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322968#discussion_r1660146680
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322621#issuecomment-2198524458
+X-GitHub-Login: gianmarcogg03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -511,6 +511,7 @@ let
->        # Support configuring jack functions via fw mechanism at boot
->        SND_HDA_PATCH_LOADER = yes;
->        SND_HDA_CODEC_CA0132_DSP = whenOlder "5.7" yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
-> +      SND_HDA_CODEC_CS8409 = module; # Cirrus Logic HDA Bridge CS8409
-
-These needs to be addressed before we can merge this.
+The app paths are `/nix/store/yw3sh97ajpnnw1nxmdc8hzba8xw5afhr-nextcloud-28.0.5-with-apps/apps` and `/nix/store/yw3sh97ajpnnw1nxmdc8hzba8xw5afhr-nextcloud-28.0.5-with-apps/store-apps`. The files app directory is present only in the first app path, although both have other app directories for extensions to the files app (such as files_external, files_fulltextsearch, files_rightclick, etc.) if that has any impact on this problem.

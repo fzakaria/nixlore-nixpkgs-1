@@ -1,66 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-ssh: 0.3.1 -> 0.3.2
-Date: Sun, 30 Jun 2024 10:16:00 +0000
-Message-ID: <323557.patch.36ca74a754e8@nixpkgs.nixlore.dev>
-In-Reply-To: <323557@nixpkgs.nixlore.dev>
-References: <323557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pyoverkiz: 1.13.11 -> 1.13.12
+Date: Sun, 30 Jun 2024 10:21:34 +0000
+Message-ID: <323558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323557/commits/36ca74a754e85a33bc0bb884028f2a69b8ee39c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323558
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/julien-r44/fast-ssh/compare/refs/tags/v0.3.1...v0.3.2
----
- pkgs/tools/networking/fast-ssh/default.nix | 29 ++++++++--------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.13.11...v1.13.12
 
-diff --git a/pkgs/tools/networking/fast-ssh/default.nix b/pkgs/tools/networking/fast-ssh/default.nix
-index 3fb812a38ee7..59f61d9af710 100644
---- a/pkgs/tools/networking/fast-ssh/default.nix
-+++ b/pkgs/tools/networking/fast-ssh/default.nix
-@@ -1,32 +1,23 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, fetchpatch
--, rustPlatform
--, Security
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  Security,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fast-ssh";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "julien-r44";
-     repo = "fast-ssh";
--    rev = "v${version}";
--    sha256 = "sha256-eHJdMe8RU6Meg/9+NCfIneD5BqNUc2yIiQ8Z5UqUBUI=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Wn1kwuY1tRJVe9DJexyQ/h+Z1gNtluj78QpBYjeCbSE=";
-   };
- 
--  cargoSha256 = "sha256-sIQNoH3UWX3SwCFCPZEREIFR7C28ml4oGsrq6wuOAT0=";
--
--  patches = [
--    # Can be removed as soon as this is is merged: https://github.com/Julien-R44/fast-ssh/pull/22
--    (fetchpatch {
--      name = "fix-ambiguous-as_ref.patch";
--      url = "https://github.com/Julien-R44/fast-ssh/commit/c082a64a4b412380b2ab145c24161fdaa26175db.patch";
--      hash = "sha256-egkoJF+rQiuClNL8ltzmB7oHngbpOxO29rlwZ3nELOE=";
--    })
--  ];
-+  cargoHash = "sha256-CJ3Xx5jaTD01Ai7YAY4vB7RB5lU1BIXq7530B6+KeX4=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.13.12
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323558
+base-commit: 36f9963ac7ea0a471c1d408e90edec093a819d83

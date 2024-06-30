@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.astropy: apply patch removing the usage of polyfill.io
-Date: Sun, 30 Jun 2024 15:59:51 +0000
-Message-ID: <323595.r2150076635@nixpkgs.nixlore.dev>
-In-Reply-To: <323595@nixpkgs.nixlore.dev>
-References: <323595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/siyuan: init module
+Date: Sun, 30 Jun 2024 16:06:21 +0000
+Message-ID: <323617.c2198608245@nixpkgs.nixlore.dev>
+In-Reply-To: <323617@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323595#pullrequestreview-2150076635
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#issuecomment-2198608245
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello and thanks for noticing this! Really appreciate it. If you are using this package it'd be nice to perform a version bump, and even test it against current `staging-next`.
+Hey, thanks for creating this PR.
+
+It looks like you also noticed that I forgot the `ldflags` and `tags` from the go package, thanks for adding those. (Those may be better to put in a separate commit though...)
+
+I probably can't help much with the internals of the package, since I don't really know Go, but I can try.

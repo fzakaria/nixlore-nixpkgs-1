@@ -1,19 +1,15 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peazip: 9.6.0 -> 9.7.1
-Date: Sun, 30 Jun 2024 10:07:31 +0000
-Message-ID: <299800.r2150018437@nixpkgs.nixlore.dev>
-In-Reply-To: <299800@nixpkgs.nixlore.dev>
-References: <299800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] darwin.binutils: properly handle cctools-llvm
+Date: Sun, 30 Jun 2024 20:32:02 +0000
+Message-ID: <299582.c2198738667@nixpkgs.nixlore.dev>
+In-Reply-To: <299582@nixpkgs.nixlore.dev>
+References: <299582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299800#pullrequestreview-2150018437
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299582#issuecomment-2198738667
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me as well :+1:
-
-Reviewed-by: redxtech <redxtech@users.noreply.github.com>
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

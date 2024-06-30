@@ -1,32 +1,17 @@
-From: "James Robinson" <james.robinson@raspberrypi.org>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] worldofgoo: fix typo in help message
-Date: Sun, 30 Jun 2024 21:16:31 +0000
-Message-ID: <323667.patch.34fe9ad33846@nixpkgs.nixlore.dev>
-In-Reply-To: <323667@nixpkgs.nixlore.dev>
-References: <323667@nixpkgs.nixlore.dev>
+Subject: Re: `lib.hiPrio` gets erased after calling `override` or `overrideAttrs`
+Date: Sun, 30 Jun 2024 21:17:14 +0000
+Message-ID: <323624.c2198760253@nixpkgs.nixlore.dev>
+In-Reply-To: <323624@nixpkgs.nixlore.dev>
+References: <323624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323667/commits/34fe9ad338461ba21cbd6ffdcc72ca94b249b3e7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323624#issuecomment-2198760253
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-File name in help message was incorrect
----
- pkgs/games/worldofgoo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yes, that's an easy workaround to apply, _if you know what the problem is_. But if you don't know already, I don't think the solution is obvious.
 
-diff --git a/pkgs/games/worldofgoo/default.nix b/pkgs/games/worldofgoo/default.nix
-index 123e296f5e0a..a54cea0ae9f9 100644
---- a/pkgs/games/worldofgoo/default.nix
-+++ b/pkgs/games/worldofgoo/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   helpMsg = ''
-     We cannot download the full version automatically, as you require a license.
-     Once you have bought a license, you need to add your downloaded version to the nix store.
--    You can do this by using "nix-prefetch-url file://\$PWD/${pname}.Linux${version}.sh"
-+    You can do this by using "nix-prefetch-url file://\$PWD/${pname}.Linux.${version}.sh"
-     in the directory where you saved it.
-   '';
- 
+Do you see any downsides to adopting a merge function [such as this](https://github.com/tvlfyi/kit/blob/canon/readTree/default.nix#L69-L78)?

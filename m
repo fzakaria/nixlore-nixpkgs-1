@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NoRePercussions" <NoRePercussions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boulder: 2024-06-17a -> 2024-06-25
-Date: Sun, 30 Jun 2024 03:52:10 +0000
-Message-ID: <323522.patch.cb73ffeec49c@nixpkgs.nixlore.dev>
-In-Reply-To: <323522@nixpkgs.nixlore.dev>
-References: <323522@nixpkgs.nixlore.dev>
+Subject: Build failure: static-web-server cross-compiled from aarch64-darwin to gnu64
+Date: Sun, 30 Jun 2024 03:59:37 +0000
+Message-ID: <323523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323522/commits/cb73ffeec49c48e038d1ada5369d0a680f1bfcef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323523
+X-GitHub-Login: NoRePercussions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/boulder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/admin/boulder/default.nix b/pkgs/tools/admin/boulder/default.nix
-index 50325a6690cf..3d23ccb0d4b2 100644
---- a/pkgs/tools/admin/boulder/default.nix
-+++ b/pkgs/tools/admin/boulder/default.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "boulder";
--  version = "2024-06-17a";
-+  version = "2024-06-25";
- 
-   src = fetchFromGitHub {
-     owner = "letsencrypt";
-@@ -21,7 +21,7 @@ buildGoModule rec {
-       find $out -name .git -print0 | xargs -0 rm -rf
-       popd
-     '';
--    hash = "sha256-kObCD9diy1ryyeLQNyfWNMJPfvtjAWVp8OVUO0MLV6A=";
-+    hash = "sha256-AOCYCTIgT9QAn6LR72OG2C8Li1UMFieDrtkplXv4plA=";
-   };
- 
-   vendorHash = null;
+Steps to reproduce the behavior: On an `aarch64-darwin` machine:
+`nix build nixpkgs#legacyPackages.aarch64-darwin.pkgsCross.gnu64.static-web-server`
+
+Or equivalently:
+`nix build nixpkgs#pkgsCross.gnu64.static-web-server`
+
+Also reproduced locally at commit `175c0dc`, added within the last day of writing .
+
+### Build log
+
+https://gist.github.com/NoRePercussions/43bd31cdccb77139eb900dba8ff45889
+
+### Additional context
+
+This does not occur when running on a `x86_64-linux` machine:
+`nix build nixpkgs#pkgsCross.gnu64.static-web-server`
+
+### Notify maintainers
+
+@figsoda 
+
+### Metadata
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323523

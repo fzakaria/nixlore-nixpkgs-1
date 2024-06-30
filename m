@@ -1,36 +1,15 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton9-7 -> GE-Proton9-9
-Date: Sun, 30 Jun 2024 20:35:03 +0000
-Message-ID: <323660.patch.2970ef41ee4e@nixpkgs.nixlore.dev>
-In-Reply-To: <323660@nixpkgs.nixlore.dev>
-References: <323660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.astropy: apply patch removing the usage of polyfill.io
+Date: Sun, 30 Jun 2024 20:36:09 +0000
+Message-ID: <323595.c2198747783@nixpkgs.nixlore.dev>
+In-Reply-To: <323595@nixpkgs.nixlore.dev>
+References: <323595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323660/commits/2970ef41ee4eb0478eaba1118c71438ca5bc8a37
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323595#issuecomment-2198747783
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 186943dd9dca..205c21c7ed36 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -5,11 +5,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton9-7";
-+  version = "GE-Proton9-9";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-/FXdyPuCe6rD5HoMOHPVlwRXu3DMJ3lEOnRloYZMA8s=";
-+    hash = "sha256-sUjC6ByO8oeRhg3aZLSDJTc2GstdAdXJOddS37UkkL8=";
-   };
- 
-   outputs = [ "out" "steamcompattool" ];
+OK the version bump 6.0.1 -> 6.1.1 was done on `staging-next`. I'm really not sure about that flakey test, and I'd prefer to add it in a separate commit anyway, so I opened https://github.com/NixOS/nixpkgs/pull/323658 instead, which will also avoid merge conflicts with the [upcoming `staging-next` merge](https://github.com/NixOS/nixpkgs/pull/322145). I hope you won't mind I'll close this. Your commit was cherry-picked into #323658.

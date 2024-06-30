@@ -1,32 +1,27 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: drop slirp4netns which has been replaced by passt
-Date: Sun, 30 Jun 2024 09:14:55 +0000
-Message-ID: <313670.rc1660109363@nixpkgs.nixlore.dev>
-In-Reply-To: <313670.patch.56e8106538ca@nixpkgs.nixlore.dev>
-References: <313670@nixpkgs.nixlore.dev> <313670.patch.56e8106538ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
+Date: Sun, 30 Jun 2024 17:36:50 +0000
+Message-ID: <313854.rc1660223425@nixpkgs.nixlore.dev>
+In-Reply-To: <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
+References: <313854@nixpkgs.nixlore.dev> <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313670#discussion_r1660109363
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#discussion_r1660223425
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -5,12 +5,15 @@ let
+> diff --git a/pkgs/by-name/sa/salt-lint/package.nix b/pkgs/by-name/sa/salt-lint/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> -  podmanPackage = (pkgs.podman.override {
-> +  podmanPackage = pkgs.podman.override {
->      extraPackages = cfg.extraPackages
->        # setuid shadow
->        ++ [ "/run/wrappers" ]
->        ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
-> -  });
-> +    extraRuntimes = lib.optionals (config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or "" == "slirp4netns") (with pkgs; [
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-f3Tmguf9eHIqbTkeqO3J/HlRE+z9QGV9aAV9QE7nvo4=";
+> +  };
+> +
+> +  dependencies = with python3Packages; [
+> +    pipBuildHook
 
-```suggestion
-    extraRuntimes = [ pkgs.runc ] 
-      ++ lib.optionals (config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or "" == "slirp4netns") (with pkgs; [
-```
-
-then it would be this?
+Looks like this should be in `build-system`?

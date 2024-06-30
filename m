@@ -1,47 +1,43 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.scipy: remove unrequired pythonOlder check
-Date: Sun, 30 Jun 2024 15:53:29 +0000
-Message-ID: <323616.patch.6805615be3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.scipy: add xcbuild for darwin build
+Date: Sun, 30 Jun 2024 15:53:30 +0000
+Message-ID: <323616.patch.0b1ae52fe322@nixpkgs.nixlore.dev>
 In-Reply-To: <323616@nixpkgs.nixlore.dev>
 References: <323616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323616/commits/6805615be3f5d34bf0b7b49760d66804ccbad13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323616/commits/0b1ae52fe3225e6e1bfb1951a8bb287fc2df8f25
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scipy/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/scipy/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 92c1988c639d..0addc81776f7 100644
+index 0addc81776f7..22e7dba0c314 100644
 --- a/pkgs/development/python-modules/scipy/default.nix
 +++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -6,7 +6,6 @@
+@@ -5,6 +5,7 @@
+   fetchpatch,
    fetchurl,
    writeText,
++  xcbuild,
    python,
--  pythonOlder,
    buildPythonPackage,
    cython,
-   gfortran,
-@@ -22,7 +21,6 @@
-   numpy,
-   pybind11,
-   pooch,
--  libxcrypt,
-   xsimd,
-   blas,
-   lapack,
-@@ -108,7 +106,7 @@ buildPythonPackage {
-     pybind11
-     pooch
-     xsimd
--  ] ++ lib.optionals (pythonOlder "3.9") [ libxcrypt ];
-+  ];
+@@ -98,6 +99,12 @@ buildPythonPackage {
+     pkg-config
+     wheel
+     setuptools
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Minimal version required according to:
++    # https://github.com/scipy/scipy/blob/v1.14.0/scipy/meson.build#L185-L188
++    (xcbuild.override {
++      sdkVer = "13.3";
++    })
+   ];
  
-   propagatedBuildInputs = [ numpy ];
- 
+   buildInputs = [

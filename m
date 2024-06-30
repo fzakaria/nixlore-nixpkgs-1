@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx5-pinyin-{minecraft,moegirl,zhwiki}: init
-Date: Sun, 30 Jun 2024 17:30:24 +0000
-Message-ID: <321149.merged.1719768624@nixpkgs.nixlore.dev>
-In-Reply-To: <321149@nixpkgs.nixlore.dev>
-References: <321149@nixpkgs.nixlore.dev>
+Subject: Re: Logseq won't install anymore with electron 28
+Date: Sun, 30 Jun 2024 19:31:56 +0000
+Message-ID: <321540.c2198659579@nixpkgs.nixlore.dev>
+In-Reply-To: <321540@nixpkgs.nixlore.dev>
+References: <321540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321149
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321540#issuecomment-2198659579
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ef6b37e8462a4bb9215b71320a0da31e2caa25.
+Okay, I don't see any extra instances of nixpkgs anywhere. But I did finally notice that you have underscores (`electron_28.3.3`) instead of dashes (`electron-28.3.3`).

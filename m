@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
-Date: Sun, 30 Jun 2024 21:22:52 +0000
-Message-ID: <319008.rc1660310655@nixpkgs.nixlore.dev>
-In-Reply-To: <319008.rc1660191453@nixpkgs.nixlore.dev>
-References: <319008@nixpkgs.nixlore.dev> <319008.rc1660191453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raze: init at 1.10.2
+Date: Sun, 30 Jun 2024 21:24:21 +0000
+Message-ID: <318921.c2198761837@nixpkgs.nixlore.dev>
+In-Reply-To: <318921@nixpkgs.nixlore.dev>
+References: <318921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#discussion_r1660310655
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318921#issuecomment-2198761837
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-> @@ -0,0 +1,189 @@
-> [...]
-> +    assert accelIsValid;
-> +    (acceleration == "mkl");
-> +
-> +in
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "mistral-rs";
-> +  version = "0.1.18";
+Result of `nixpkgs-review pr 318921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I will do this in a subsequent PR.
+  1 package built:
+
+- raze

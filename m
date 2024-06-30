@@ -1,27 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahk_x11: init at 1.0.4
-Date: Sun, 30 Jun 2024 00:04:24 +0000
-Message-ID: <298173.rc1660042868@nixpkgs.nixlore.dev>
-In-Reply-To: <298173.rc1660042402@nixpkgs.nixlore.dev>
-References: <298173@nixpkgs.nixlore.dev> <298173.rc1660042402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] procps: 3.3.17 -> 4.0.4
+Date: Sun, 30 Jun 2024 16:50:39 +0000
+Message-ID: <298505.c2198619178@nixpkgs.nixlore.dev>
+In-Reply-To: <298505@nixpkgs.nixlore.dev>
+References: <298505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298173#discussion_r1660042868
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298505#issuecomment-2198619178
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ah/ahk_x11/package.nix b/pkgs/by-name/ah/ahk_x11/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +in crystal.buildCrystalPackage {
-> +
-> +  inherit pname version;
-> +  src = fetchFromGitHub {
-> +    owner = "phil294";
-> +    repo = "AHK_X11";
-> +    rev = "047a89722f9680b2b753dee59e74a2d05e746849"; # version;
+> You should probably put yourself down as maintainer of procps-ng, too. Because I never really did it.
 
-See the comment following the definition of `version`. This is an untagged version. The latest tagged version does not build.
+As you wish, I added a commit to the PR :green_heart:

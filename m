@@ -1,59 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.astropy: apply patch removing the usage of polyfill.io
-Date: Sun, 30 Jun 2024 14:18:16 +0000
-Message-ID: <323595.patch.d255fc2ddb24@nixpkgs.nixlore.dev>
-In-Reply-To: <323595@nixpkgs.nixlore.dev>
-References: <323595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-folder2channel: init
+Date: Sun, 30 Jun 2024 14:19:02 +0000
+Message-ID: <323596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323595/commits/d255fc2ddb241319d13454e4cf2499bf9e554f34
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323596
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cdn.polyfill.io` is now considered to be a bad actor.
+add nix-folder2channel script to make the nixpkgs into a channel in developing nix packages.
 
-https://sansec.io/research/polyfill-supply-chain-attack
+###### Motivation for this change
+Some developers and I are confusing about make the source code into a channel when developing nix packages.
+It is trival, but friendly for a new developer to contribute on the nix.
+I lack of deep knowledge about nix, and am willing to get any better suggestion and take time to work on this.  
+If you have any comment or suggestion on this script, I am appreciated.
+Fix #14698
 
-Disabled on more test that was flaky on my side.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Related issue:
+#101524
+
 ---
- pkgs/development/python-modules/astropy/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-index 5aca4395568e..08aff4d78dce 100644
---- a/pkgs/development/python-modules/astropy/default.nix
-+++ b/pkgs/development/python-modules/astropy/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchPypi,
-+  fetchpatch,
-   buildPythonPackage,
-   pythonOlder,
- 
-@@ -37,6 +38,14 @@ buildPythonPackage rec {
-     hash = "sha256-ial13jVtBgjnTx9JNEL7Osu7eoW3OeB0RguwNAAUs5w=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "drop-usage-known-bad-actor-cdn.patch";
-+      url = "https://github.com/astropy/astropy/commit/d329cb38e49584ad0ff5244fd2fff74cfa1f92f1.patch";
-+      hash = "sha256-+DbDwYeyR+mMDLRB4jiyol/5WO0LwqSCCEwjgflxoTk=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     astropy-extension-helpers
-     cython
-@@ -83,6 +92,8 @@ buildPythonPackage rec {
-     "test_sidereal_lon_independent"
-     "test_timedelta_full_precision_arithmetic"
-     "test_datetime_to_timedelta"
-+
-+    "test_datetime_difference_agrees_with_timedelta_no_hypothesis"
-   ] ++ lib.optionals stdenv.isDarwin [ "test_sidereal_lat_independent" ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/323596
+base-commit: 780006118670cccb7a516966822f84e7a00e75ad

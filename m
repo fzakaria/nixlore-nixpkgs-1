@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-bin: dollar sign should be escaped
-Date: Sun, 30 Jun 2024 16:03:47 +0000
-Message-ID: <323520.merged.1719763427@nixpkgs.nixlore.dev>
-In-Reply-To: <323520@nixpkgs.nixlore.dev>
-References: <323520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2024-06-17a -> 2024-06-25
+Date: Sun, 30 Jun 2024 16:22:57 +0000
+Message-ID: <323522.merged.1719764577@nixpkgs.nixlore.dev>
+In-Reply-To: <323522@nixpkgs.nixlore.dev>
+References: <323522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323520
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323522
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93f44a57c1abb05fbaa934a49cff51c373175d2d.
+Merged into master as 19581e2ce8bc43f898ef724f8072ebf62bebb325.

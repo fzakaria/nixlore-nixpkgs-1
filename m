@@ -1,39 +1,23 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-warp: bind package location as `/usr` to warp-taskbar
-Date: Sun, 30 Jun 2024 13:11:46 +0000
-Message-ID: <323580.patch.b60aa1d92d03@nixpkgs.nixlore.dev>
-In-Reply-To: <323580@nixpkgs.nixlore.dev>
-References: <323580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tesla-fleet-api: 0.6.1 -> 0.6.2
+Date: Sun, 30 Jun 2024 13:13:16 +0000
+Message-ID: <323560.c2198559549@nixpkgs.nixlore.dev>
+In-Reply-To: <323560@nixpkgs.nixlore.dev>
+References: <323560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323580/commits/b60aa1d92d03d20ece27bd3f3d03b8a182400231
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323560#issuecomment-2198559549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The warp-taskbar package wants to access `/usr/share/warp/images` and
-crashes if it does not exist. As a workaround, bind the package out
-path as `/usr` so that the process can find the image directory at
-the expected location.
----
- pkgs/tools/networking/cloudflare-warp/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 323560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/cloudflare-warp/default.nix b/pkgs/tools/networking/cloudflare-warp/default.nix
-index 4a0f84207136..0f6207a53e75 100644
---- a/pkgs/tools/networking/cloudflare-warp/default.nix
-+++ b/pkgs/tools/networking/cloudflare-warp/default.nix
-@@ -73,6 +73,12 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/lib/systemd/user/warp-taskbar.service \
-       --replace "ExecStart=" "ExecStart=$out"
- 
-+    cat >>$out/lib/systemd/user/warp-taskbar.service <<EOF
-+
-+    [Service]
-+    BindReadOnlyPaths=$out:/usr:
-+    EOF
-+
-     runHook postInstall
-   '';
- 
+  5 packages built:
+
+- home-assistant-component-tests.teslemetry
+- python311Packages.tesla-fleet-api
+- python311Packages.tesla-fleet-api.dist
+- python312Packages.tesla-fleet-api
+- python312Packages.tesla-fleet-api.dist

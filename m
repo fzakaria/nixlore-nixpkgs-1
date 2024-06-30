@@ -1,53 +1,100 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worldpainter: init at 2.23.2
-Date: Sun, 30 Jun 2024 18:45:37 +0000
-Message-ID: <323644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worldpainter: init at 2.23.2
+Date: Sun, 30 Jun 2024 18:45:38 +0000
+Message-ID: <323644.patch.e14a65219276@nixpkgs.nixlore.dev>
+In-Reply-To: <323644@nixpkgs.nixlore.dev>
+References: <323644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323644/commits/e14a65219276f68631090e9630864a9e18a39827
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaged world painter
-
-## Things done
-
-Patch world painter runner to add java in $PATH.
-Manually make a desktop file.
-Inspired a lot by the [aur package](https://aur.archlinux.org/packages/worldpainter)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wo/worldpainter/package.nix | 75 ++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/wo/worldpainter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323644
-base-commit: 6618b699f8184e1d2b077baa28f79de6263265b5
+diff --git a/pkgs/by-name/wo/worldpainter/package.nix b/pkgs/by-name/wo/worldpainter/package.nix
+new file mode 100644
+index 000000000000..d37b99ce782f
+--- /dev/null
++++ b/pkgs/by-name/wo/worldpainter/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  jre,
++  makeWrapper,
++  makeDesktopItem,
++  copyDesktopItems,
++  gnused,
++}:
++stdenv.mkDerivation rec {
++  pname = "worldpainter";
++  version = "2.23.2";
++
++  src = fetchurl {
++    url = "https://www.worldpainter.net/files/${pname}_${version}.tar.gz";
++    hash = "sha256-FhrfI2/mBeIZAg26Q8x8T2YU2ANwAkoC3h9Tgw6ggoY=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++    gnused
++  ];
++
++  outputs = [ "out" ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/{bin,lib,.install4j/user}
++
++    install -Dm644 bin/*        "$out/bin/"
++    install -Dm644 lib/*        "$out/lib/"
++    install -Dm644 *.vmoptions  "$out/"
++    install -Dm755 worldpainter "$out/bin"
++    install -Dm755 wpscript     "$out/bin"
++    find .install4j/ -maxdepth 1 -type f -exec install -Dm644 {} "$out/.install4j/" \;
++    find .install4j/user/ -maxdepth 1 -type f -exec install -Dm644 {} "$out/.install4j/user/" \;
++
++    mkdir -p $out/share/{pixmaps,applications}
++    install -Dm644 .install4j/i4j_extf_8_jed6s0_1y6kkxa.png   "$out/share/pixmaps/worldpainter.png"
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    sed -i 's/app_home=\./app_home=../' $out/bin/worldpainter
++    sed -i 's/app_home=\./app_home=../' $out/bin/wpscript
++    wrapProgram $out/bin/worldpainter --prefix PATH : "${jre}/bin"
++    wrapProgram $out/bin/wpscript --prefix PATH : "${jre}/bin"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = pname;
++      exec = pname;
++      icon = pname;
++      terminal = false;
++      type = "Application";
++      startupWMClass = pname;
++      comment = "Paint your own Minecraft worlds";
++      categories = [ "Game" ];
++    })
++  ];
++
++  meta = {
++    homepage = "https://www.worldpainter.net/";
++    description = "Interactive map generator for Minecraft";
++    longDescription = "WorldPainter is an interactive map generator for Minecraft. It allows you to \"paint\" landscapes using similar tools as a regular paint program. Sculpt and mould the terrain, paint materials, trees, snow and ice, etc. onto it, and much more";
++    license = with lib.licenses; [ gpl3 ];
++    maintainers = with lib.maintainers; [ eymeric ];
++    platforms = lib.platforms.linux;
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
++  };
++}

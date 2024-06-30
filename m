@@ -1,20 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.25 -> 0.0.27
-Date: Sun, 30 Jun 2024 14:16:00 +0000
-Message-ID: <323319.c2198577637@nixpkgs.nixlore.dev>
-In-Reply-To: <323319@nixpkgs.nixlore.dev>
-References: <323319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatk: 4.5.0.0 -> 4.6.0.0
+Date: Sun, 30 Jun 2024 14:16:43 +0000
+Message-ID: <323504.r2150061111@nixpkgs.nixlore.dev>
+In-Reply-To: <323504@nixpkgs.nixlore.dev>
+References: <323504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323319#issuecomment-2198577637
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323504#pullrequestreview-2150061111
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM, tested with nixpkgs-review.
 
-- uutils-coreutils
-- uutils-coreutils-noprefix
+Reviewed-by: apraga <apraga@users.noreply.github.com>

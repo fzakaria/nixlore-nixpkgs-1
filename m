@@ -1,15 +1,15 @@
-From: "garret" <garret@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.systemd.enable breaks the boot.initrd.network.ssh.authorizedKeys
-Date: Sat, 29 Jun 2024 17:36:11 +0000
-Message-ID: <294032.c2198271455@nixpkgs.nixlore.dev>
-In-Reply-To: <294032@nixpkgs.nixlore.dev>
-References: <294032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] insomnia: 2023.5.8 -> 8.6.1
+Date: Sun, 30 Jun 2024 20:37:07 +0000
+Message-ID: <294046.c2198749796@nixpkgs.nixlore.dev>
+In-Reply-To: <294046@nixpkgs.nixlore.dev>
+References: <294046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294032#issuecomment-2198271455
-X-GitHub-Login: garret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294046#issuecomment-2198749796
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erykwieliczko for me it will not be a temporary solution so I was looking for something where I have to spend less time as possible :)
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

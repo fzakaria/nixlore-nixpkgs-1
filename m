@@ -1,23 +1,34 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SergioRibera" <SergioRibera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/hardware/undervolt: Fix several issues
-Date: Sun, 30 Jun 2024 14:29:03 +0000
-Message-ID: <320288.rc1660192124@nixpkgs.nixlore.dev>
-In-Reply-To: <320288.rc1641904191@nixpkgs.nixlore.dev>
-References: <320288@nixpkgs.nixlore.dev> <320288.rc1641904191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
+Date: Sun, 30 Jun 2024 19:10:46 +0000
+Message-ID: <320146.rc1660236193@nixpkgs.nixlore.dev>
+In-Reply-To: <320146.rc1659529340@nixpkgs.nixlore.dev>
+References: <320146@nixpkgs.nixlore.dev> <320146.rc1659529340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320288#discussion_r1660192124
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1660236193
+X-GitHub-Login: SergioRibera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-> @@ -165,7 +177,7 @@ in
->  
->      environment.systemPackages = [ cfg.package ];
->  
-> -    systemd.services.undervolt = {
-> +    systemd.services.undervolt = mkIf hasCliArgs {
+> diff --git a/pkgs/by-name/si/simplemoji/package.nix b/pkgs/by-name/si/simplemoji/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    libxkbcommon.dev
+> +    wayland
+> +    xorg.libxcb
+> +    xorg.libX11
+> +  ];
+> +
+> +  runtimeDependencies = [
+> +    noto-fonts-color-emoji
 
-`nixos-rebuild boot` doesn't give an error though? It evals and builds the system just fine.
+@Aleksanaa 
+> Some things you can't judge by name. The role of runtimeDependencies here is consumed by autoPatchelfHook.
+
+Okay, I got it all wrong.
+
+> There's no "runtime dependencies" like traditional package managers.
+
+So, it seems to me that in a new version I will have to give support to some parameter to assign custom fonts, for the moment how can I do so that whenever you use the `simplemoji` package also install the `noto-fonts-color-emoji`?

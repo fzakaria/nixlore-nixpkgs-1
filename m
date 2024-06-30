@@ -1,49 +1,38 @@
-From: "XenGi" <XenGi@users.noreply.github.com>
+From: "Ricardo Band" <email@ricardo.band>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/freshrss: add ability to use socket path
-Date: Sun, 30 Jun 2024 18:37:14 +0000
-Message-ID: <323641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/freshrss: add ability to use socket path
+Date: Sun, 30 Jun 2024 18:37:15 +0000
+Message-ID: <323641.patch.96c60c6b0932@nixpkgs.nixlore.dev>
+In-Reply-To: <323641@nixpkgs.nixlore.dev>
+References: <323641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323641/commits/96c60c6b09322a6aae67dd3df83aadeffe1959ab
 X-GitHub-Login: XenGi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This change enables server:port combinations like `localhost:5432` but also socket paths like `/run/postgresql`. Without this change a port was mendatory and attached to the path (`/run/postgresql:5432`) resulting in an incorrect socket path. The underlying script already configures paths correctly, so this small change should be enough to make socket paths work.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change enables server:port combinations like "localhost:5432" but
+also socket paths like "/run/postgresql". Without this change a port was
+mendatory and attached to the path (/run/postgresql:5432) resulting in
+an incorrect socket path. The underlying script already configures paths
+correctly, so this small change should be enough.
 ---
+ nixos/modules/services/web-apps/freshrss.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323641
-base-commit: 54d99d57971230030c95ea3022f8bc862148b5b2
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+index 021101fecaa4..5a16328ddaaf 100644
+--- a/nixos/modules/services/web-apps/freshrss.nix
++++ b/nixos/modules/services/web-apps/freshrss.nix
+@@ -249,7 +249,10 @@ in
+               ${if cfg.database.passFile != null then "--db-password" else null} = ''"$(cat ${cfg.database.passFile})"'';
+               ${if cfg.database.user != null then "--db-user" else null} = ''"${cfg.database.user}"'';
+               ${if cfg.database.tableprefix != null then "--db-prefix" else null} = ''"${cfg.database.tableprefix}"'';
++              # hostname:port e.g. "localhost:5432"
+               ${if cfg.database.host != null && cfg.database.port != null then "--db-host" else null} = ''"${cfg.database.host}:${toString cfg.database.port}"'';
++              # socket path e.g. "/run/postgresql"
++              ${if cfg.database.host != null && cfg.database.port == null then "--db-host" else null} = ''"${cfg.database.host}"'';
+             });
+         in
+         {

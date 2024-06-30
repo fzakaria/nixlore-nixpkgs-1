@@ -1,17 +1,15 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils: also move queries
-Date: Sun, 30 Jun 2024 05:14:51 +0000
-Message-ID: <321550.r2149950346@nixpkgs.nixlore.dev>
-In-Reply-To: <321550@nixpkgs.nixlore.dev>
-References: <321550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 125.0.2535.92 -> 126.0.2592.68
+Date: Sun, 30 Jun 2024 08:48:41 +0000
+Message-ID: <321514.merged.1719737321@nixpkgs.nixlore.dev>
+In-Reply-To: <321514@nixpkgs.nixlore.dev>
+References: <321514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321550#pullrequestreview-2149950346
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321514
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: itslychee <itslychee@users.noreply.github.com>
+Merged into master as ae92703a89a8420902b5f12d3d00e9de758b12ce.

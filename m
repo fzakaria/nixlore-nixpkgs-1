@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.0.3 -> 1.0.4
-Date: Sun, 30 Jun 2024 21:51:43 +0000
-Message-ID: <323576.merged.1719784303@nixpkgs.nixlore.dev>
-In-Reply-To: <323576@nixpkgs.nixlore.dev>
-References: <323576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.48.2-51225 -> 1.49.0-51346
+Date: Sun, 30 Jun 2024 21:56:55 +0000
+Message-ID: <323648.c2198769488@nixpkgs.nixlore.dev>
+In-Reply-To: <323648@nixpkgs.nixlore.dev>
+References: <323648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323648#issuecomment-2198769488
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94526f7efe69352df04ad659a5d0327045feeaa9.
+Result of `nixpkgs-review pr 323648` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- arc-browser

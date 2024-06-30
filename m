@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_maintainers/scripts/bootstrap-files:_document_t?= =?utf-8?q?he_procedure_of_adding=E2=80=A6?=
-Date: Sat, 29 Jun 2024 16:43:00 +0000
-Message-ID: <314823.merged.1719679380@nixpkgs.nixlore.dev>
-In-Reply-To: <314823@nixpkgs.nixlore.dev>
-References: <314823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] open62541: 1.3.10 -> 1.3.11
+Date: Sun, 30 Jun 2024 20:46:41 +0000
+Message-ID: <314632.c2198752717@nixpkgs.nixlore.dev>
+In-Reply-To: <314632@nixpkgs.nixlore.dev>
+References: <314632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314823
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314632#issuecomment-2198752717
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e1871e3643199ed29258cf0e3260d129315d592.
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

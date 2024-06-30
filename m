@@ -1,49 +1,36 @@
-From: "Brawl345" <Brawl345@users.noreply.github.com>
+From: "Andreas Bielawski" <brawl@nyanya.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maccy: 0.28.0 -> 0.31.0
-Date: Sun, 30 Jun 2024 18:24:11 +0000
-Message-ID: <323636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maccy: 0.28.0 -> 0.31.0
+Date: Sun, 30 Jun 2024 18:24:12 +0000
+Message-ID: <323636.patch.5f897e2abb09@nixpkgs.nixlore.dev>
+In-Reply-To: <323636@nixpkgs.nixlore.dev>
+References: <323636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323636/commits/5f897e2abb090e4410159ea2aabb51626c1a0d0d
 X-GitHub-Login: Brawl345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update maccy to 0.31.0. Changes: https://github.com/p0deje/Maccy/releases and https://github.com/p0deje/Maccy/compare/0.28.0...0.31.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] ~x86_64-linux~ (n/a)
-  - [ ] ~aarch64-linux~ (n/a)
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/maccy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323636
-base-commit: 54d99d57971230030c95ea3022f8bc862148b5b2
+diff --git a/pkgs/by-name/ma/maccy/package.nix b/pkgs/by-name/ma/maccy/package.nix
+index 41ea87634a1b..6aa0c0ad43f0 100644
+--- a/pkgs/by-name/ma/maccy/package.nix
++++ b/pkgs/by-name/ma/maccy/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "maccy";
+-  version = "0.28.0";
++  version = "0.31.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/p0deje/Maccy/releases/download/${finalAttrs.version}/Maccy.app.zip";
+-    hash = "sha256-dxjt5skIHN6VlkWpcmj+ZSovVARuQETKoyKMkMtUhHQ=";
++    hash = "sha256-vjfFtlX0b3howUc2bTR/pqXwnzjXpK6qPR8+81sANTs=";
+   };
+ 
+   dontUnpack = true;

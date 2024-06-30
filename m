@@ -1,50 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 125.0.2535.92 -> 126.0.2592.68
-Date: Sun, 30 Jun 2024 14:14:23 +0000
-Message-ID: <323594.patch.846bbb537a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <323594@nixpkgs.nixlore.dev>
-References: <323594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.astropy: apply patch removing the usage of polyfill.io
+Date: Sun, 30 Jun 2024 14:18:15 +0000
+Message-ID: <323595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323594/commits/846bbb537a5e8c19e894ee5526a4f7e8f020c1f7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323595
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4c5935d62c276d6784121b1221b32e4914aa9e74)
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index c52cb3f44fad..2d7fcfecbd09 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "126.0.2592.53";
-+    version = "126.0.2592.68";
-     revision = "1";
--    hash = "sha256-d1zqZUhk5C/jrdZngQQlGplrSssE/LUR3/AybStNavE=";
-+    hash = "sha256-ThWtnWF7iL0OEq7+yA7vCowGZrjeiLx+d+Nff4Bwl4s=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "127.0.2638.2";
-+    version = "127.0.2651.2";
-     revision = "1";
--    hash = "sha256-Bv0X30ilcNBI9pblnrO1QA7ElTPMO5/JmIZIjhldO7Y=";
-+    hash = "sha256-eYCxGMIjclqFxOy6AyLKN5DJnplq/Vf3ClYbYWV3HAw=";
-   };
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "125.0.2535.92";
-+    version = "126.0.2592.68";
-     revision = "1";
--    hash = "sha256-DuVz6+BzGTWZJ4smizIK2dV1OTmv0uTIQpD+yclHDN8=";
-+    hash = "sha256-btpUMmgZ9SQL4WGKynGA/dL/8Ve9hdjoDNsBNxG531Y=";
-   };
- }
+`cdn.polyfill.io` is now considered to be a bad actor.
+
+https://sansec.io/research/polyfill-supply-chain-attack
+
+Disabled on more test that was flaky on my side.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323595
+base-commit: 780006118670cccb7a516966822f84e7a00e75ad

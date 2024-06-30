@@ -1,19 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.yazi-nvim: init at 2024-06-01
-Date: Sun, 30 Jun 2024 04:37:49 +0000
-Message-ID: <323432.c2198430676@nixpkgs.nixlore.dev>
-In-Reply-To: <323432@nixpkgs.nixlore.dev>
-References: <323432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inotify-info: 0.0.2 -> 0.0.3
+Date: Sun, 30 Jun 2024 04:56:40 +0000
+Message-ID: <323515.r2149948575@nixpkgs.nixlore.dev>
+In-Reply-To: <323515@nixpkgs.nixlore.dev>
+References: <323515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323432#issuecomment-2198430676
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323515#pullrequestreview-2149948575
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Awesome!
-> 
-> Could you also add [mikavilpas/yazi.nvim](https://github.com/mikavilpas/yazi.nvim) please? It's basically a fork of [DreamMaoMao/yazi.nvim](https://github.com/DreamMaoMao/yazi.nvim) with more features
+Changes requested.
 
-I can point the plugin at that one if that's the main version of yazi-nvim. I didn't know about that one.
+https://github.com/NixOS/nixpkgs/pull/323471

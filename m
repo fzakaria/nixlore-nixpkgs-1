@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 24.06.02 -> 24.06.26
-Date: Sun, 30 Jun 2024 15:19:53 +0000
-Message-ID: <323082.merged.1719760793@nixpkgs.nixlore.dev>
-In-Reply-To: <323082@nixpkgs.nixlore.dev>
-References: <323082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.4.5 -> 3.5.1
+Date: Sun, 30 Jun 2024 15:20:09 +0000
+Message-ID: <323084.merged.1719760809@nixpkgs.nixlore.dev>
+In-Reply-To: <323084@nixpkgs.nixlore.dev>
+References: <323084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323084
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31850783858a1475fc5b1d344faa8b6e04fc85c0.
+Merged into master as 03c41536b7e26562927795df714d349bc5a37ab6.

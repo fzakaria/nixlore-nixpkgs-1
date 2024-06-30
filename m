@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: 3.1.5 -> 3.1.6, 3.3.2 -> 3.3.3
-Date: Sun, 30 Jun 2024 00:53:22 +0000
-Message-ID: <319933.c2198390123@nixpkgs.nixlore.dev>
-In-Reply-To: <319933@nixpkgs.nixlore.dev>
-References: <319933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpftrace: fix regressions with 0.20.4
+Date: Sun, 30 Jun 2024 03:38:52 +0000
+Message-ID: <319836.c2198421578@nixpkgs.nixlore.dev>
+In-Reply-To: <319836@nixpkgs.nixlore.dev>
+References: <319836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319933#issuecomment-2198390123
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319836#issuecomment-2198421578
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.05`:
-- #323499
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1793

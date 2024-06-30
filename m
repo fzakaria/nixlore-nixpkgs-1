@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.twenty-fortyeight: unstable-2023-02-20 -> unstable-2024-06-28
-Date: Sun, 30 Jun 2024 15:59:01 +0000
-Message-ID: <323618.patch.ca3b72fe62d9@nixpkgs.nixlore.dev>
-In-Reply-To: <323618@nixpkgs.nixlore.dev>
-References: <323618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/siyuan: init module
+Date: Sun, 30 Jun 2024 15:59:14 +0000
+Message-ID: <323617.c2198606159@nixpkgs.nixlore.dev>
+In-Reply-To: <323617@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323618/commits/ca3b72fe62d972fbbd12a94e90d5d51ce918c44b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#issuecomment-2198606159
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+PR created as _Draft_, because although application is working, some features don't seem to work.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 708c8db9d3e6..68b326eed1f6 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -5,10 +5,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "libretro-2048",
--            "rev": "331c1de588ed8f8c370dcbc488e5434a3c09f0f2",
--            "hash": "sha256-gPrAmoBnfuTnW6t699pqS43vE6t0ca3jZcqTNRaJipA="
-+            "rev": "5474ed1ab880b3296c9860d0943d7de1970c79dd",
-+            "hash": "sha256-i6bbxsLpSicDDGYKAxTMCMioHHfvBzVokun3PNYgDsc="
-         },
--        "version": "unstable-2023-02-20"
-+        "version": "unstable-2024-06-28"
-     },
-     "atari800": {
-         "fetcher": "fetchFromGitHub",
+For example, reference creation (typing `((` in a document), triggers the following errors (seen in the logs):
+
+```
+siyuan-start[637985]: E 2024/06/30 15:55:55 block_ref_query.go:363: sql query failed: no such table: refs
+siyuan-start[637985]: E 2024/06/30 15:55:56 database.go:1386: exec database stmt [DELETE FROM spans WHERE root_id =?] failed: no such table: spans
+siyuan-start[637985]:       github.com/siyuan-note/siyuan/kernel/sql.execStmtTx(0xc001367700, {0x224d452, 0x22}, {0xc000055428?, 0x1e92920?, 0x8?})
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/sql/database.go:1386 +0x10d
+siyuan-start[637985]:     github.com/siyuan-note/siyuan/kernel/sql.deleteSpansByRootID(...)
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/sql/database.go:1047
+siyuan-start[637985]:     github.com/siyuan-note/siyuan/kernel/sql.upsertTree(0xc001367700, 0xc00143c160, 0xc001536d20)
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/sql/upsert.go:443 +0x755
+siyuan-start[637985]:     github.com/siyuan-note/siyuan/kernel/sql.execOp(0xc00043c340, 0xc001367700, 0x21917a1?)
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/sql/queue.go:169 +0x188
+siyuan-start[637985]:     github.com/siyuan-note/siyuan/kernel/sql.FlushQueue()
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/sql/queue.go:135 +0x41b
+siyuan-start[637985]:     reflect.Value.call({0x1e72560?, 0x230b6a0?, 0x0?}, {0x218edd0, 0x4}, {0x409ffa0, 0x0, 0xc0005c7860?})
+siyuan-start[637985]:             reflect/value.go:596 +0xca6
+siyuan-start[637985]:     reflect.Value.Call({0x1e72560?, 0x230b6a0?, 0xc0015e9fd0?}, {0x409ffa0?, 0xc001565050?, 0x29841c0?})
+siyuan-start[637985]:             reflect/value.go:380 +0xb9
+siyuan-start[637985]:     github.com/siyuan-note/siyuan/kernel/task.execTask.func1()
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/task/queue.go:222 +0x38
+siyuan-start[637985]:     created by github.com/siyuan-note/siyuan/kernel/task.execTask in goroutine 53
+siyuan-start[637985]:             github.com/siyuan-note/siyuan/kernel/task/queue.go:221 +0x365
+siyuan-start[637985]:     
+siyuan-start[637985]: E 2024/06/30 15:55:56 queue.go:137: queue operation [upsert] failed: no such table: spans
+```

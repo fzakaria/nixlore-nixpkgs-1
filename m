@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pfetch-rs: 2.9.2 -> 2.10.0
+Subject: [PATCH 1/1] emacsPackages.ebuild-mode: 1.71 -> 1.72
 Date: Sun, 30 Jun 2024 01:23:39 +0000
-Message-ID: <323502.patch.2f13f2b08ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <323502@nixpkgs.nixlore.dev>
-References: <323502@nixpkgs.nixlore.dev>
+Message-ID: <323503.patch.770b88da54e3@nixpkgs.nixlore.dev>
+In-Reply-To: <323503@nixpkgs.nixlore.dev>
+References: <323503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323502/commits/2f13f2b08ce9425d947623f7df73aeb8cd3932a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323503/commits/770b88da54e3543c919c398c7b07837479a0975d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pfetch-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../elisp-packages/manual-packages/ebuild-mode/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/pfetch-rs/default.nix b/pkgs/tools/misc/pfetch-rs/default.nix
-index 143e340a4c0d..e5cb03d01dc1 100644
---- a/pkgs/tools/misc/pfetch-rs/default.nix
-+++ b/pkgs/tools/misc/pfetch-rs/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
+index fbd16c3f47af..07e234fca98b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
+@@ -7,11 +7,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "pfetch-rs";
--  version = "2.9.2";
-+  version = "2.10.0";
+ melpaBuild rec {
+   pname = "ebuild-mode";
+-  version = "1.71";
++  version = "1.72";
  
-   src = fetchFromGitHub {
-     owner = "Gobidev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-1Mw20O64I0UeAOO4Gea8cAbNnHkWOMvoRawIAZ62kTI=";
-+    hash = "sha256-Sq5bHbUxZxgbCmekKVNlgVAXTAxY2sSPgUeFJ/nzkU4=";
+   src = fetchzip {
+     url = "https://gitweb.gentoo.org/proj/ebuild-mode.git/snapshot/ebuild-mode-${version}.tar.bz2";
+-    hash = "sha256-HvaiH3I6hJMb1XFFf8FOw22X+47UayCIWAGuXAVP/ls=";
++    hash = "sha256-GFEDWT88Boz/DxEcmFgf7u2NOoMjAN05yRiYwoYtvXc=";
    };
  
--  cargoHash = "sha256-Jx8g49rMatXMV1KvoFGBhXKmf77WR4uE/Xewl5TMeWM=";
-+  cargoHash = "sha256-nEI2boe7bP/c5WKl7LifQNA2VxMvpxGeCyHcwr3aG7E=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.AppKit
+   # not used but needs to be set; why?

@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crabfit: init at unstable-2023-08-02
-Date: Wed, 26 Jun 2024 14:45:17 +0000
-Message-ID: <300917.rc1655017064@nixpkgs.nixlore.dev>
-In-Reply-To: <300917.patch.96659af19707@nixpkgs.nixlore.dev>
-References: <300917@nixpkgs.nixlore.dev> <300917.patch.96659af19707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
+Date: Sun, 30 Jun 2024 06:15:52 +0000
+Message-ID: <301010.rc1660080175@nixpkgs.nixlore.dev>
+In-Reply-To: <301010.rc1649903659@nixpkgs.nixlore.dev>
+References: <301010@nixpkgs.nixlore.dev> <301010.rc1649903659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1655017064
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#discussion_r1660080175
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/crabfit.nix b/nixos/modules/services/web-apps/crabfit.nix
-> @@ -0,0 +1,171 @@
+> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +      };
+> +  inherit version src npmRoot;
+> +  pname = "smtp4dev";
 > +
-> +      port = mkOption {
-> +        type = port;
-> +        default = 3000;
-> +        description = ''
-> +          The internal listening port of the API.
-> +        '';
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    nodejs.python
+> +    npmHooks.npmConfigHook
+> +    gcc
 
-Sorry for bumping the closed thread, but I had a hard time comprehending `man configuration.nix`, so: this `port` isn't to be accessed by the frontend (as in from the browser) is it? In particular, if I'm reverseProxying the frontend from another machine, do I have to reverse-proxy the api?
+If I understand that correctly, we need a C compiler for npm dependencies? A comment explaining that would be nice to have.

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [Backport release-23.11] squirreldisk: init at 0.3.4
-Date: Sun, 30 Jun 2024 20:42:49 +0000
-Message-ID: <293598.c2198751905@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2024 20:42:50 +0000
+Message-ID: <293598.closed.1719780170@nixpkgs.nixlore.dev>
 In-Reply-To: <293598@nixpkgs.nixlore.dev>
 References: <293598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293598#issuecomment-2198751905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293598
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).
+Closed without merging.

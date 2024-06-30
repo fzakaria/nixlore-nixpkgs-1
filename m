@@ -1,23 +1,17 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.astropy: apply patch removing the usage of polyfill.io
-Date: Sun, 30 Jun 2024 16:28:39 +0000
-Message-ID: <323595.rc1660211949@nixpkgs.nixlore.dev>
-In-Reply-To: <323595.rc1660207004@nixpkgs.nixlore.dev>
-References: <323595@nixpkgs.nixlore.dev> <323595.rc1660207004@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2024 16:29:36 +0000
+Message-ID: <323595.c2198614126@nixpkgs.nixlore.dev>
+In-Reply-To: <323595@nixpkgs.nixlore.dev>
+References: <323595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323595#discussion_r1660211949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323595#issuecomment-2198614126
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-> @@ -83,6 +92,8 @@ buildPythonPackage rec {
->      "test_sidereal_lon_independent"
->      "test_timedelta_full_precision_arithmetic"
->      "test_datetime_to_timedelta"
-> +
-> +    "test_datetime_difference_agrees_with_timedelta_no_hypothesis"
+> Hello and thanks for noticing this! Really appreciate it. If you are using this package it'd be nice to perform a version bump, and even test it against current `staging-next`.
 
-It's not but the test failed multiple times with it on my machine. It's also quite close to some that were disabled recently for the same reason.
+I do not and the change in question has not yet been released in a tagged version upstream.

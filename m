@@ -1,52 +1,61 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: apply patch removing the usage of polyfill.io in the templates
-Date: Sun, 30 Jun 2024 11:43:02 +0000
-Message-ID: <323571.patch.be27a92e35a6@nixpkgs.nixlore.dev>
-In-Reply-To: <323571@nixpkgs.nixlore.dev>
-References: <323571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nikola: 8.3.0 -> 8.3.1
+Date: Sun, 30 Jun 2024 12:03:22 +0000
+Message-ID: <323572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323571/commits/be27a92e35a6b8ddcb9272aa1841e7cfdd9beacf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323572
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When outputting HTML content with MathJax content a JS library is
-provided by `cdn.polyfill.io` which is now considered to be a bad
-actor.
+## Description of changes
 
-https://sansec.io/research/polyfill-supply-chain-attack
+Flagging as security related as it includes the removal of `polyfill.io` CDN which is now considered to be a bad actor. https://github.com/getnikola/nikola/commit/f7c2e915e6386b89a774e7e1c57290e8a9749f15
+
+Changes:
+https://github.com/getnikola/nikola/releases/tag/v8.3.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.nikola
+- python311Packages.nikola.dist
+- python312Packages.nikola
+- python312Packages.nikola.dist
+
 ---
- pkgs/development/libraries/quarto/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index 78dc32fbbf55..346fb094473d 100644
---- a/pkgs/development/libraries/quarto/default.nix
-+++ b/pkgs/development/libraries/quarto/default.nix
-@@ -5,6 +5,7 @@
- , esbuild
- , deno
- , fetchurl
-+, fetchpatch
- , dart-sass
- , rWrapper
- , rPackages
-@@ -29,6 +30,16 @@ stdenv.mkDerivation (final: {
-     makeWrapper
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "drop-usage-known-bad-actor-cdn.patch";
-+      url = "https://github.com/quarto-dev/quarto-cli/commit/9f02884fec462e16b82bdf0acc632246b2f40201.patch";
-+      relative = "src/resources";
-+      extraPrefix = "share/";
-+      hash = "sha256-RUIaQCqi3fWn1UIxcMi6/6vh4ANuL44uOnC/bnsHT/k=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Compat for Deno >=1.26
-     substituteInPlace bin/quarto.js \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323572
+base-commit: 7e00526b3e30803309e621d24d54ec7d7b902a36

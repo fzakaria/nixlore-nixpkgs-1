@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python3Packages.pdoc: 14.5.0 -> 14.5.1
-Date: Sun, 30 Jun 2024 22:36:37 +0000
-Message-ID: <323615.merged.1719786997@nixpkgs.nixlore.dev>
-In-Reply-To: <323615@nixpkgs.nixlore.dev>
-References: <323615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-06-28
+Date: Sun, 30 Jun 2024 22:48:41 +0000
+Message-ID: <323661.merged.1719787721@nixpkgs.nixlore.dev>
+In-Reply-To: <323661@nixpkgs.nixlore.dev>
+References: <323661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323615
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323661
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as bd1f569d7326ffd0ce02f52a26f1420ed63f23df.
+Merged into release-24.05 as c05fd53995a24dd1356e1e08e6be1270a8ebbad5.

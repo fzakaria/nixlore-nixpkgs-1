@@ -1,21 +1,27 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq won't install anymore with electron 28
-Date: Sun, 30 Jun 2024 11:40:15 +0000
-Message-ID: <321540.c2198532698@nixpkgs.nixlore.dev>
-In-Reply-To: <321540@nixpkgs.nixlore.dev>
-References: <321540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cloudflare-warp: init module
+Date: Sun, 30 Jun 2024 13:28:52 +0000
+Message-ID: <321142.rc1660181468@nixpkgs.nixlore.dev>
+In-Reply-To: <321142.patch.7b32ea9abbe7@nixpkgs.nixlore.dev>
+References: <321142@nixpkgs.nixlore.dev> <321142.patch.7b32ea9abbe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321540#issuecomment-2198532698
-X-GitHub-Login: relief-melone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321142#discussion_r1660181468
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can find my repo here 
+> diff --git a/nixos/modules/services/networking/cloudflare-warp.nix b/nixos/modules/services/networking/cloudflare-warp.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  options.services.cloudflare-warp = {
+> +    enable = mkEnableOption "Cloudflare Zero Trust client daemon";
+> +
+> +    package = mkPackageOption pkgs "cloudflare-warp" { };
+> +
+> +    rootDir = mkOption {
+> +      type = types.str;
+> +      default = "/var/cloudflare-warp";
 
-https://gitlab.com/relief-melone/nixos-config
-
-The file in particular is in 
-
-*modules/user/user-packages.nix*
+I think `/var/lib/cloudflare-warp` would be more conventional.

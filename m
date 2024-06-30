@@ -1,53 +1,47 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pass-secret-service: long error when retrieving secrets
-Date: Sun, 30 Jun 2024 13:37:56 +0000
-Message-ID: <323589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] coq-elpi: 2.0.1 -> 2.2.0
+Date: Sun, 30 Jun 2024 13:38:39 +0000
+Message-ID: <323590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323589
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323590
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Retrieving secrets from pass using the package in the title causes a long python error and fails to retrieve the secret.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. confirm you have a secret stored by the Secret Service API using something like lssecret
-2. with libsecret installed enter: `secret-tool lookup <value> <key>`
-3. receive no secret and an error:
-```cmd
-secret-tool: The service interface raised an error: 'NoneType' object has no attribute 'encode'.
-['  File "/nix/store/57r3c4y4fqq03yjrz99r7gjkammpwb61-python3.11-dbus-next-0.2.3/lib/python3.11/site-packages/dbus_next/aio/message_bus.py", line 351, in done\n    result = fut.result()\n             ^^^^^^^^^^^^\n', '  File "/nix/store/vp0rm2ghv61q4xx7qs0mi1i6w12qwx3q-pass-secret-service-unstable-2022-07-18/lib/python3.11/site-packages/pass_secret_service/interfaces/service.py", line 229, in GetSecrets\n    secrets[item_path] = await session._encode_secret(password)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n', '  File "/nix/store/vp0rm2ghv61q4xx7qs0mi1i6w12qwx3q-pass-secret-service-unstable-2022-07-18/lib/python3.11/site-packages/pass_secret_service/common/tools.py", line 7, in wraps\n    return await loop.run_in_executor(None, lambda: f(*args, **kwargs))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n', '  File "/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11/concurrent/futures/thread.py", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n', '  File "/nix/store/vp0rm2ghv61q4xx7qs0mi1i6w12qwx3q-pass-secret-service-unstable-2022-07-18/lib/python3.11/site-packages/pass_secret_service/common/tools.py", line 7, in <lambda>\n    return await loop.run_in_executor(None, lambda: f(*args, **kwargs))\n                                                    ^^^^^^^^^^^^^^^^^^\n', '  File "/nix/store/vp0rm2ghv61q4xx7qs0mi1i6w12qwx3q-pass-secret-service-unstable-2022-07-18/lib/python3.11/site-packages/pass_secret_service/interfaces/session.py", line 41, in _encode_secret\n    password = password.encode("utf8")\n               ^^^^^^^^^^^^^^^\n']
+## Things done
 
-```
-### Expected behavior
-It should retreive the secret
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-Maybe upstream issue, but that is for more knowledgeable people than me to decide
-
-### Notify maintainers
-
-@jluttine @aidalgol
-### Metadata
-```console
-❯  nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.6, NixOS, 24.11 (Vicuna), 24.11.20240622.a71e967`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/yqy82fn77fy3rv7lpwa9m11w3a2nnqg5-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/323589
+GitHub: https://github.com/NixOS/nixpkgs/pull/323590
+base-commit: e8543e6a06f56c6eb6dfd59b58922d688972291d

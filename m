@@ -1,32 +1,171 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: fix cross compilation
-Date: Sun, 30 Jun 2024 02:00:56 +0000
-Message-ID: <323508.patch.af726777eb13@nixpkgs.nixlore.dev>
-In-Reply-To: <323508@nixpkgs.nixlore.dev>
-References: <323508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXpresent: add xorg.libXfixes to propagated build inputs
+Date: Sun, 30 Jun 2024 02:06:09 +0000
+Message-ID: <323461.c2198404839@nixpkgs.nixlore.dev>
+In-Reply-To: <323461@nixpkgs.nixlore.dev>
+References: <323461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323508/commits/af726777eb1308108d0779a19e99f39bf4aab60f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323461#issuecomment-2198404839
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e650e23dd8002e0f0e1f99ab697fd6fa621835f9)
----
- pkgs/development/web/flyctl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 323461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 47743d296e59..a635dd913300 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -27,7 +27,7 @@ buildGoModule rec {
-   patches = [ ./disable-auto-update.patch ];
- 
-   preBuild = ''
--    go generate ./...
-+    GOOS= GOARCH= CGO_ENABLED=0 go generate ./...
-   '';
- 
-   preCheck = ''
+  9 packages failed to build:
+
+- castero
+- castero.dist
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- jellyfin-media-player
+- libsForQt5.tokodon
+- plex-media-player
+- stremio
+
+  141 packages built:
+
+- ani-cli
+- anilibria-winmaclinux
+- anime-downloader
+- anime-downloader.dist
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- ayatana-indicator-display
+- blueberry
+- celluloid
+- cinnamon.cinnamon-session
+- cinnamon.nemo
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-python
+- cinnamon.nemo-with-extensions
+- cinnamon.nemo.dev
+- cinnamon.pix
+- cinnamon.warpinator
+- cinnamon.xapp
+- cinnamon.xapp.dev
+- cinnamon.xreader
+- cinnamon.xviewer
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- deepin.dde-gsettings-schemas
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- gnome.metacity
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- haruna
+- hypnotix
+- invidtui
+- jftui
+- kdePackages.mpvqt
+- kdePackages.mpvqt.debug
+- kdePackages.mpvqt.dev
+- kdePackages.mpvqt.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kdePackages.tokodon
+- kdePackages.tokodon.debug
+- kdePackages.tokodon.dev
+- kdePackages.tokodon.devtools
+- ki
+- ki.dist
+- klipperscreen
+- libsForQt5.plasmatube
+- lightdm-slick-greeter
+- looking-glass-client
+- mate.marco
+- mate.mate-applets
+- mate.mate-control-center
+- mate.mate-gsettings-overrides
+- mate.mate-indicator-applet
+- mate.mate-media
+- mate.mate-netbook
+- mate.mate-notification-daemon
+- mate.mate-panel
+- mate.mate-panel-with-applets
+- mate.mate-power-manager
+- mate.mate-screensaver
+- mate.mate-sensors-applet
+- mate.mate-session-manager
+- mate.mate-settings-daemon-wrapped
+- mate.mate-tweak
+- mate.mate-tweak.dist
+- mate.mate-utils
+- mate.mate-wayland-session
+- memento
+- minitube
+- mnemosyne
+- mnemosyne.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.doc
+- mpv-unwrapped.man
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- plata-theme
+- python311Packages.flet
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python311Packages.xapp
+- python312Packages.flet
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.xapp
+- qimgv
+- radioboat
+- somafm-cli
+- spotube
+- sticky
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- supersonic
+- supersonic-wayland
+- svp
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- tomato-c
+- wtwitch
+- xed-editor
+- xfce.xfwm4
+- xfce.xfwm4.dev
+- xmonad_log_applet_mate
+- xorg.libXpresent
+- xplayer
+- youtube-tui
+- ytfzf
+- ytui-music

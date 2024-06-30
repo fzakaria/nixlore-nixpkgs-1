@@ -1,51 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: disable `zerocallusedregs` hardening flag on clang stdenv
-Date: Sun, 30 Jun 2024 21:42:43 +0000
-Message-ID: <323668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: disable zerocallusedregs hardening flag on clang stdenv
+Date: Sun, 30 Jun 2024 21:42:44 +0000
+Message-ID: <323668.patch.483926351354@nixpkgs.nixlore.dev>
+In-Reply-To: <323668@nixpkgs.nixlore.dev>
+References: <323668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323668/commits/483926351354c2c97d1355553bbb392a1e4a8a9a
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Stopgap solution to #318674.
-
-The real answer would be not to use a (host-platform-)wrapped compiler for building the wasm compiler builtins, but it looks like there's some weird stuff going on in the build process that needs further investigation - though all the time rustc is broken in staging-next on darwin, there are things that aren't getting tested properly.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+to reverse breakage due to it not being supported by
+clang when building for wasm32. really we should not be
+using a wrapped compiler to build for wasm, but that's
+a tangled knot..
 ---
+ pkgs/development/compilers/rust/rustc.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323668
-base-commit: 3bb3e89f3b053d085ab876d9f06c34386fd6f71c
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 1a7e22363acb..487de452b01c 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -35,6 +35,12 @@ in stdenv.mkDerivation (finalAttrs: {
+     passthru.isReleaseTarball = true;
+   };
+ 
++  hardeningDisable = optionals stdenv.cc.isClang [
++    # remove once https://github.com/NixOS/nixpkgs/issues/318674 is
++    # addressed properly
++    "zerocallusedregs"
++  ];
++
+   __darwinAllowLocalNetworking = true;
+ 
+   # rustc complains about modified source files otherwise

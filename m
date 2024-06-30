@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fprintd (tests timeout)
-Date: Thu, 13 Jun 2024 02:56:00 +0000
-Message-ID: <299111.closed.1718247360@nixpkgs.nixlore.dev>
-In-Reply-To: <299111@nixpkgs.nixlore.dev>
-References: <299111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] espeak: apply patch to remove chromium extension
+Date: Sun, 30 Jun 2024 20:32:09 +0000
+Message-ID: <299180.c2198738860@nixpkgs.nixlore.dev>
+In-Reply-To: <299180@nixpkgs.nixlore.dev>
+References: <299180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299111
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299180#issuecomment-2198738860
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

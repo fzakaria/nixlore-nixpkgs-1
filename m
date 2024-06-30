@@ -1,49 +1,82 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib: add `filterMap`
-Date: Sun, 30 Jun 2024 09:21:10 +0000
-Message-ID: <323549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib: add `filterMap`
+Date: Sun, 30 Jun 2024 09:21:11 +0000
+Message-ID: <323549.patch.f7f994ca03f8@nixpkgs.nixlore.dev>
+In-Reply-To: <323549@nixpkgs.nixlore.dev>
+References: <323549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549/commits/f7f994ca03f8a642605b75ee58ff2337125d5662
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Needed this enough times I thought it deserved to be in the standard library.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/default.nix |  2 +-
+ lib/lists.nix   | 39 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323549
-base-commit: ed0eb7fc3c1e9540a5bd743521db9c3f7a8d4570
+diff --git a/lib/default.nix b/lib/default.nix
+index 9c6f886c9ee4..444f8185b22c 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -88,7 +88,7 @@ let
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
+       mapCartesianProduct updateManyAttrsByPath listToAttrs hasAttr getAttr isAttrs intersectAttrs removeAttrs;
+     inherit (self.lists) singleton forEach map foldr fold foldl foldl' imap0 imap1
+-      filter ifilter0 concatMap flatten remove findSingle findFirst any all count
++      filter ifilter0 concatMap filterMap flatten remove findSingle findFirst any all count
+       optional optionals toList range replicate partition zipListsWith zipLists
+       reverseList listDfs toposort sort sortOn naturalSort compareLists take
+       drop sublist last init crossLists unique allUnique intersectLists
+diff --git a/lib/lists.nix b/lib/lists.nix
+index ca436d7a9c94..f00c99293415 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -403,6 +403,45 @@ rec {
+   */
+   concatMap = builtins.concatMap;
+ 
++  /**
++    Map, removing null values.
++
++    # Type
++
++    ```
++    filterMap :: (a -> (null | b)) -> [a] -> [b]
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.lists.filterMap` usage example
++
++    ```nix
++    let f = x:
++      if "udp" == x.proto
++      then x.port
++      else null;
++    in filterMap f [
++      {
++        dns.proto  = "udp";
++        dns.port  = 53;
++      }
++      {
++        http.proto = "tcp";
++        http.port = 80;
++      }
++    ]
++    => [ 53 ]
++    ```
++
++    :::
++  */
++  filterMap = f:
++    let g = acc: x:
++      let y = f x;
++      in if y == null then acc else [y] ++ acc;
++    in builtins.foldl' g [];
++
+   /**
+     Flatten the argument into a single list; that is, nested lists are
+     spliced into the top-level lists.

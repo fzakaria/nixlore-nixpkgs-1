@@ -1,17 +1,27 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Sun, 30 Jun 2024 01:57:39 +0000
-Message-ID: <316975.r2149936518@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glrnvim: init at 1.4.0
+Date: Sun, 30 Jun 2024 06:56:02 +0000
+Message-ID: <317006.rc1660085969@nixpkgs.nixlore.dev>
+In-Reply-To: <317006.rc1650318322@nixpkgs.nixlore.dev>
+References: <317006@nixpkgs.nixlore.dev> <317006.rc1650318322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#pullrequestreview-2149936518
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#discussion_r1660085969
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gl/glrnvim/package.nix b/pkgs/by-name/gl/glrnvim/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    install -Dm644 glrnvim.desktop -t $out/share/applications
+> +    install -Dm644 glrnvim.svg $out/share/icons/hicolor/scalable/apps/glrnvim.svg
+> +  '';
+> +
+> +  meta = {
+> +    description = "really fast & stable neovim GUI could be accelerated by GPU";
 
-Reviewed-by: LuNeder <LuNeder@users.noreply.github.com>
+corrected

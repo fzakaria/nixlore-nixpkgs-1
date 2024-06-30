@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
-Date: Tue, 25 Jun 2024 21:35:17 +0000
-Message-ID: <305426.rc1653601580@nixpkgs.nixlore.dev>
-In-Reply-To: <305426.rc1623661881@nixpkgs.nixlore.dev>
-References: <305426@nixpkgs.nixlore.dev> <305426.rc1623661881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/knot: use module system to combine settings option
+Date: Sun, 30 Jun 2024 20:37:49 +0000
+Message-ID: <305334.c2198750370@nixpkgs.nixlore.dev>
+In-Reply-To: <305334@nixpkgs.nixlore.dev>
+References: <305334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1653601580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305334#issuecomment-2198750370
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  pythonNamespaces = [ "sphinxcontrib" ];
-> +
-> +  meta = with lib; {
-> +    description = "sphinxcontrib-moderncmakedomain is a Sphinx extension which renders CMake documentation.";
-> +    homepage = "https://github.com/scikit-build/moderncmakedomain";
-> +    license = licenses.bsd3;
-> +    maintainers = teams.sphinx.members;
-
-then I am not sure but sphinx members should not receive this.
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

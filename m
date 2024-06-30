@@ -1,27 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add `filterMap`
-Date: Sun, 30 Jun 2024 13:33:33 +0000
-Message-ID: <323549.rc1660182366@nixpkgs.nixlore.dev>
-In-Reply-To: <323549.rc1660178417@nixpkgs.nixlore.dev>
-References: <323549@nixpkgs.nixlore.dev> <323549.rc1660178417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyamg: 5.1.0 -> 5.2.1
+Date: Sun, 30 Jun 2024 13:33:50 +0000
+Message-ID: <323463.rc1660182432@nixpkgs.nixlore.dev>
+In-Reply-To: <323463.patch.6943f2272608@nixpkgs.nixlore.dev>
+References: <323463@nixpkgs.nixlore.dev> <323463.patch.6943f2272608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549#discussion_r1660182366
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323463#discussion_r1660182432
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -403,6 +403,45 @@ rec {
-> [...]
-> +    ```
-> +
-> +    :::
-> +  */
-> +  filterMap = f:
-> +    let g = x: acc:
-> +      let y = f x;
-> +      in if isNull y then acc else [y] ++ acc;
+> diff --git a/pkgs/development/python-modules/pyamg/default.nix b/pkgs/development/python-modules/pyamg/default.nix
+> @@ -13,14 +13,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pyamg";
+> -  version = "5.1.0";
+> +  version = "5.2.1";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-Also strictness is not an issue. The type tag is compared first, and there won't be any need to evaluate any nested values, because those are only evaluated if the type tag matches, and if it matches, it is Null, which implies no nested values.
+```suggestion
+  disabled = pythonOlder "3.9";
+```

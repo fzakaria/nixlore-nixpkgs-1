@@ -1,48 +1,59 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "hakantunc" <hakantunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build popcorntime from source
-Date: Sun, 30 Jun 2024 21:04:40 +0000
-Message-ID: <323665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb2-cli: install shell completion
+Date: Sun, 30 Jun 2024 21:07:12 +0000
+Message-ID: <323666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323665
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323666
+X-GitHub-Login: hakantunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-popcorntime is already packaged in nixpkgs but I would like to test a patch I am writing for it (adding "momento" reader support https://github.com/popcorn-official/popcorn-desktop/issues/3020) and so I wonder what the reasion is for not packaging it from source ? 
-Is it because the official archive contains things like a chrome runtime that is difficult to package otherwise ?
+## Description of changes
 
+The influx command can generate completion scripts. This PR adds a post-intall script to install these completions for bash & zsh.
 
-I tried to use mkYarn but I have never used yarn https://github.com/teto/home/blob/boot-fixes/pkgs/by-name/po/popcorntime-teto/package.nix.
-```
-$ nix build .#popcorntime-teto
-note: keeping build directory '/tmp/nix-build-Popcorn-Time-modules-0.5.1.drv-2'
-error: builder for '/nix/store/mi021r5fys08mah9280jizawf9blias1-Popcorn-Time-modules-0.5.1.drv' failed with exit code 1;
-       last 13 log lines:
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > yarn config v1.22.22
-       > success Set "yarn-offline-mirror" to "/nix/store/pqlv06hphpsj491y45bd0w3m7dlnq3zg-offline".
-       > Done in 0.02s.
-       > yarn install v1.22.22
-       > [1/4] Resolving packages...
-       > [2/4] Fetching packages...
-       > [] 0/1165[] 2/1165[] 9/1165[] 15/1165[] 17/1165[] 19/1165[] 24/1165[] 32/1165[] 42/1165[] 50/1165[] 58/1165[] 65/1165[] 68/1165[] 76/1165[] 88/1165[] 100/1165[] 110/1165[] 120/1165[] 133/1165[] 148/1165[] 163/1165[] 179/1165[] 197/1165[] 215/1165[] 233/1165[] 247/1165[] 264/1165[] 281/1165[] 299/1165[] 314/1165error Error: EACCES: permission denied, unlink '/nix/store/pqlv06hphpsj491y45bd0w3m7dlnq3zg-offline/node-temp.git'
-       > info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
-       > 
-       For full logs, run 'nix log /nix/store/mi021r5fys08mah9280jizawf9blias1-Popcorn-Time-modules-0.5.1.drv'.
-```
-Regardless of nixpkgs, I wonder if there is any derivation lingering or any advice to do that ?
- 
-cc maintainer  @onny 
+Tested the functionality for aarch64-darwin with zsh.
 
-Add a :+1: [reaction] to [issues you find important].
+`influx completion --help`
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+> NAME:
+>     completion - Generates completion scripts
+>
+> USAGE:
+>     completion [bash|zsh|powershell]
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/323665
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323666
+base-commit: 4d0caf32acbea63bcb710b42a614d4c468bc2de5

@@ -1,19 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.copilot-node-server: init at 1.30.0
-Date: Sat, 29 Jun 2024 21:59:16 +0000
-Message-ID: <309722.c2198356395@nixpkgs.nixlore.dev>
-In-Reply-To: <309722@nixpkgs.nixlore.dev>
-References: <309722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.39.3 -> 2.40.1
+Date: Sun, 30 Jun 2024 06:58:43 +0000
+Message-ID: <309805.c2198457536@nixpkgs.nixlore.dev>
+In-Reply-To: <309805@nixpkgs.nixlore.dev>
+References: <309805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309722#issuecomment-2198356395
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309805#issuecomment-2198457536
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could this be done using [buildNpmPackage](https://nixos.org/manual/nixpkgs/stable/#javascript-buildNpmPackage)?
-> 
-> Is that recommended? I thought the way I did was the standard way ([nixos.org/manual/nixpkgs/stable/#javascript-adding-or-updating-packages](https://nixos.org/manual/nixpkgs/stable/#javascript-adding-or-updating-packages)).
-
-Unfortunately, the manual is outdated in that regard. There's an ongoing effort to remove packages from the nodePackages set, as it is very difficult to maintain. See #229475 for more details. If you did repackage it with buildNpmPackage, that would be much better.
+bcachefs-tools on master needs https://github.com/util-linux/util-linux/pull/3001 to detect my disks correctly, not a huge issue, but worth noting for future potential issues if that makes it in to nixpkgs-unstable before this does.

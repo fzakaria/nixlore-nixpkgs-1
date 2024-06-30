@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: apply upstream sixel patch
-Date: Sun, 30 Jun 2024 17:31:58 +0000
-Message-ID: <323347.merged.1719768718@nixpkgs.nixlore.dev>
-In-Reply-To: <323347@nixpkgs.nixlore.dev>
-References: <323347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-httpd: 0.11.0 -> 0.12.1
+Date: Sun, 30 Jun 2024 17:32:09 +0000
+Message-ID: <323362.c2198630570@nixpkgs.nixlore.dev>
+In-Reply-To: <323362@nixpkgs.nixlore.dev>
+References: <323362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323347
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323362#issuecomment-2198630570
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf24fdf40e1842e030b909516f4b401c354ecbe5.
+Result of `nixpkgs-review pr 323362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- radicle-httpd

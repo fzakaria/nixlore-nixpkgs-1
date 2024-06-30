@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sarasa-gothic: 1.0.14 -> 1.0.15
-Date: Sun, 30 Jun 2024 16:31:13 +0000
-Message-ID: <323621.patch.be1b3b3e1497@nixpkgs.nixlore.dev>
-In-Reply-To: <323621@nixpkgs.nixlore.dev>
-References: <323621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.scipy: attempt to fix Darwin build
+Date: Sun, 30 Jun 2024 16:32:47 +0000
+Message-ID: <323616.c2198614998@nixpkgs.nixlore.dev>
+In-Reply-To: <323616@nixpkgs.nixlore.dev>
+References: <323616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323621/commits/be1b3b3e149786b54c822e3abdb74d694ed30e8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323616#issuecomment-2198614998
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sarasa-gothic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sa/sarasa-gothic/package.nix b/pkgs/by-name/sa/sarasa-gothic/package.nix
-index ff1447e49203..17217e5f8e56 100644
---- a/pkgs/by-name/sa/sarasa-gothic/package.nix
-+++ b/pkgs/by-name/sa/sarasa-gothic/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sarasa-gothic";
--  version = "1.0.14";
-+  version = "1.0.15";
- 
-   src = fetchurl {
-     # Use the 'ttc' files here for a smaller closure size.
-     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
-     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/Sarasa-TTC-${finalAttrs.version}.zip";
--    hash = "sha256-1LWooboM+vPbft1+Gvg9Cp24RFEeJPG4yvNiexRi/pg=";
-+    hash = "sha256-jN50v0N7wSL/F6qOSjp+nRmooR/mNiebsbe4Iy5YmeM=";
-   };
- 
-   sourceRoot = ".";
+This builds for me on aarch64-darwin.  With both pythons; BTW 3.12 is the default now.

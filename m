@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.terminaltexteffects: 0.10.1 -> 0.11.0
-Date: Sun, 30 Jun 2024 15:45:16 +0000
-Message-ID: <321471.c2198602784@nixpkgs.nixlore.dev>
-In-Reply-To: <321471@nixpkgs.nixlore.dev>
-References: <321471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils: also move queries
+Date: Sun, 30 Jun 2024 17:17:04 +0000
+Message-ID: <321550.merged.1719767824@nixpkgs.nixlore.dev>
+In-Reply-To: <321550@nixpkgs.nixlore.dev>
+References: <321550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321471#issuecomment-2198602784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321550
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.terminaltexteffects
+Merged into master as 51e69413cfc928d02e19c27c9342af2931166d4d.

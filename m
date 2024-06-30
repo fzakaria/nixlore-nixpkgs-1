@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmscon: configure keymap from xserver xkb config
-Date: Sun, 30 Jun 2024 07:53:15 +0000
-Message-ID: <271914.merged.1719733995@nixpkgs.nixlore.dev>
-In-Reply-To: <271914@nixpkgs.nixlore.dev>
-References: <271914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] kernel: enable support for MT798X
+Date: Sun, 30 Jun 2024 20:33:55 +0000
+Message-ID: <271574.c2198742436@nixpkgs.nixlore.dev>
+In-Reply-To: <271574@nixpkgs.nixlore.dev>
+References: <271574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271914
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271574#issuecomment-2198742436
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3063d28384daf315a71f5eb23c9a91824282921b.
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

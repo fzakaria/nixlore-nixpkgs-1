@@ -1,17 +1,33 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: remove samueldr
-Date: Sun, 30 Jun 2024 07:55:55 +0000
-Message-ID: <323228.c2198471410@nixpkgs.nixlore.dev>
-In-Reply-To: <323228@nixpkgs.nixlore.dev>
-References: <323228@nixpkgs.nixlore.dev>
+Subject: `filet` repo is missing upstream. Remove package?
+Date: Sun, 30 Jun 2024 08:06:36 +0000
+Message-ID: <323543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323228#issuecomment-2198471410
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323543
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Presumably samueldr left as a committer
+### Describe the bug
+The package `filet` no longer exists upstream:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/filet/default.nix
 
-I've heard that @zimbatm has an explanation for this
+Repo is gone:
+https://github.com/buffet?tab=repositories
+
+Package should be removed from nixpkgs?
+
+### Notify maintainers
+@buffet
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323543

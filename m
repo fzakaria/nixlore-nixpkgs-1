@@ -1,31 +1,27 @@
-From: "nix-julia" <nix-julia@proton.me>
+From: "adamdicarlo0" <adamdicarlo0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retext: remove unfree dependency
-Date: Sun, 30 Jun 2024 23:31:33 +0000
-Message-ID: <323677.patch.b15cddee9c4c@nixpkgs.nixlore.dev>
-In-Reply-To: <323677@nixpkgs.nixlore.dev>
-References: <323677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: integrate with systemd
+Date: Sun, 30 Jun 2024 23:31:51 +0000
+Message-ID: <323670.rc1660329945@nixpkgs.nixlore.dev>
+In-Reply-To: <323670.patch.a89b885ae961@nixpkgs.nixlore.dev>
+References: <323670@nixpkgs.nixlore.dev> <323670.patch.a89b885ae961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323677/commits/b15cddee9c4c04768490ca63303d73d10fcfc606
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323670#discussion_r1660329945
+X-GitHub-Login: adamdicarlo0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/retext/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
+> @@ -123,12 +123,23 @@ in
+>              # Import the most important environment variables into the D-Bus and systemd
+>              # user environments (e.g. required for screen sharing and Pinentry prompts):
+>              exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
 
-diff --git a/pkgs/applications/editors/retext/default.nix b/pkgs/applications/editors/retext/default.nix
-index 298f1c2f135e..10e6a04498ab 100644
---- a/pkgs/applications/editors/retext/default.nix
-+++ b/pkgs/applications/editors/retext/default.nix
-@@ -10,7 +10,7 @@
- , aspellDicts
-   # Use `lib.collect lib.isDerivation aspellDicts;` to make all dictionaries
-   # available.
--, enchantAspellDicts ? with aspellDicts; [ en en-computers en-science ]
-+, enchantAspellDicts ? with aspellDicts; [ en en-computers ]
- }:
- 
- python3.pkgs.buildPythonApplication rec {
+this line passes `--systemd`, described as "Also update the 'systemd --user' environment if possible."
+
+So I'm wondering, is the `systemctl --user import-environment` line necessary?
+
+And, a bit off-topic, shouldn't the `exec dbus-update-activation-environment ...` line be an `exec_always`?
+
+(When I rebuild my home-manager config, certain services I have that need WAYLAND_DISPLAY seem to be unable to restart, and I've found--after noticing this PR, thanks!--that manually running `systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK;` then enables the services to restart successfully.)

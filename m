@@ -1,15 +1,15 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
-Date: Sun, 30 Jun 2024 06:22:39 +0000
-Message-ID: <317805.c2198450428@nixpkgs.nixlore.dev>
-In-Reply-To: <317805@nixpkgs.nixlore.dev>
-References: <317805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wishbone-tool: 0.6.9 -> 0.7.9
+Date: Sun, 30 Jun 2024 09:22:16 +0000
+Message-ID: <317625.merged.1719739336@nixpkgs.nixlore.dev>
+In-Reply-To: <317625@nixpkgs.nixlore.dev>
+References: <317625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#issuecomment-2198450428
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317625
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg cleared it! Should be ready for merge
+Merged into master as 28508341bca21d0430f853a81b42a37f5baa0863.

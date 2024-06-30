@@ -1,23 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] addOpenGLRunpath: deprecate
-Date: Sun, 30 Jun 2024 20:45:49 +0000
-Message-ID: <275241.rc1660305550@nixpkgs.nixlore.dev>
-In-Reply-To: <275241.patch.484dd2f92f13@nixpkgs.nixlore.dev>
-References: <275241@nixpkgs.nixlore.dev> <275241.patch.484dd2f92f13@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jun 2024 20:46:38 +0000
+Message-ID: <275241.r2150193074@nixpkgs.nixlore.dev>
+In-Reply-To: <275241@nixpkgs.nixlore.dev>
+References: <275241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241#discussion_r1660305550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241#pullrequestreview-2150193074
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -69,6 +69,8 @@ mapAliases ({
->    adtool = throw "'adtool' has been removed, as it was broken and unmaintained";
->    adom = throw "'adom' has been removed, as it was broken and unmaintained"; # added 2024-05-09
->    advcpmv = throw "'advcpmv' has been removed, as it is not being actively maintained and break recent coreutils."; # Added 2024-03-29
-> +  # Post 24.11 branch-off, this should throw an error
-> +  addOpenGLRunpath = addDriverRunpath; # Added 2024-05-25
+Approved.
 
-I think it's OK to make this a `lib.warn` even
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

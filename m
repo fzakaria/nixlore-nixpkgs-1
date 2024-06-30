@@ -1,30 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Wed, 26 Jun 2024 14:57:50 +0000
-Message-ID: <274052.rc1655043095@nixpkgs.nixlore.dev>
-In-Reply-To: <274052@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_framac:_27.1_(Cobalt)_?= =?utf-8?q?=E2=86=92_28.0_(Nickel)?=
+Date: Sun, 30 Jun 2024 20:34:33 +0000
+Message-ID: <273898.c2198743863@nixpkgs.nixlore.dev>
+In-Reply-To: <273898@nixpkgs.nixlore.dev>
+References: <273898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1655043095
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273898#issuecomment-2198743863
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
-> @@ -0,0 +1,305 @@
-> [...]
-> +                  readOnly = true;
-> +                  description = ''
-> +                    Whether to use `pantalaimon` for E2E encryption. Enabled if `services.draupnir.pantalaimon.enable` is `true`.
-> +                  '';
-> +                };
-> +                username = lib.mkOption {
-> +                  type = lib.types.str;
-> +                  default = cfg.pantalaimon.username;
-
-The problem with this approach of setting the default is that it breaks when trying to use draupnir without pantalaimon. Nix will complain about this option in such a case. I'd recommend setting a default like this instead:
-```suggestion
-                  default = "draupnir";
-```
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

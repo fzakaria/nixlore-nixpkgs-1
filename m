@@ -1,49 +1,54 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] googleearth-pro: 7.3.4.8248 -> 7.3.6.9796
-Date: Sun, 30 Jun 2024 08:09:13 +0000
-Message-ID: <323544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] googleearth-pro: 7.3.4.8248 -> 7.3.6.9796
+Date: Sun, 30 Jun 2024 08:09:14 +0000
+Message-ID: <323544.patch.2994468a6016@nixpkgs.nixlore.dev>
+In-Reply-To: <323544@nixpkgs.nixlore.dev>
+References: <323544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323544/commits/2994468a6016935f01524b3fada1eba8ee97daba
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade Google Earth Pro package version, and also add me to maintainers.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/googleearth-pro/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323544
-base-commit: 3063d28384daf315a71f5eb23c9a91824282921b
+diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
+index 4da7bd97ec2f..8532afdfce1e 100644
+--- a/pkgs/applications/misc/googleearth-pro/default.nix
++++ b/pkgs/applications/misc/googleearth-pro/default.nix
+@@ -35,11 +35,11 @@ let
+ in
+ mkDerivation rec {
+   pname = "googleearth-pro";
+-  version = "7.3.4.8248";
++  version = "7.3.6.9796";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/linux/earth/deb/pool/main/g/google-earth-pro-stable/google-earth-pro-stable_${version}-r0_${arch}.deb";
+-    sha256 = "1pbapi267snlrjari5k93y6kbrjsqhqxgkxxqaqv4r25az00dx6d";
++    sha256 = "sha256-Wv2jPGN7LC5T32WdX3W1BfGYrcXTNWTI1Wv+PmD0gNM=";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper autoPatchelfHook ];
+@@ -72,7 +72,7 @@ mkDerivation rec {
+   unpackPhase = ''
+     # deb file contains a setuid binary, so 'dpkg -x' doesn't work here
+     mkdir deb
+-    dpkg --fsys-tarfile ${src} | tar --extract -C deb
++    dpkg --fsys-tarfile $src | tar --extract -C deb
+   '';
+ 
+   installPhase =''
+@@ -118,7 +118,7 @@ mkDerivation rec {
+     homepage = "https://www.google.com/earth/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ shamilton ];
++    maintainers = with maintainers; [ shamilton xddxdd ];
+     platforms = platforms.linux;
+     knownVulnerabilities = [ "Includes vulnerable versions of bundled libraries: openssl, ffmpeg, gdal, and proj." ];
+   };

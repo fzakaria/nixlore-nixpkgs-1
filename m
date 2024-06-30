@@ -1,15 +1,15 @@
-From: "Lasslos" <Lasslos@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue: Installing Lightworks creates no entry in the apps menu.
-Date: Sat, 29 Jun 2024 08:14:33 +0000
-Message-ID: <281676.c2198043227@nixpkgs.nixlore.dev>
-In-Reply-To: <281676@nixpkgs.nixlore.dev>
-References: <281676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.11] dhcpcd: allow madvise syscall
+Date: Sun, 30 Jun 2024 20:41:51 +0000
+Message-ID: <281777.c2198751713@nixpkgs.nixlore.dev>
+In-Reply-To: <281777@nixpkgs.nixlore.dev>
+References: <281777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281676#issuecomment-2198043227
-X-GitHub-Login: Lasslos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281777#issuecomment-2198751713
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here, using the command `lightworks-2023.2` works for now but I'd really like to see a .desktop entry
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

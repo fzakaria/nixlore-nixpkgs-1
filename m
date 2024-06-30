@@ -1,51 +1,135 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <git@xaviermaso.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/siyuan: init module
-Date: Sun, 30 Jun 2024 15:54:39 +0000
-Message-ID: <323617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/siyuan: init module
+Date: Sun, 30 Jun 2024 15:54:40 +0000
+Message-ID: <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
+In-Reply-To: <323617@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617/commits/069f13578d8326f3426dab5ae1a5db327a2d02a5
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Allow to self-host [siyuan](https://b3log.org/siyuan/) on NixOS.
-
-cc (and thanks!) @TomaSajt who packaged the application.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md), [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md), and [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/services/web-apps/siyuan.nix    | 96 +++++++++++++++++++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/siyuan.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323617
-base-commit: be3cb956fe0b20dff7c237eea636e64036d1df69
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 90668a5b0c11..a2e9e4e70b91 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -67,6 +67,8 @@
+ 
+ - [Omnom](https://github.com/asciimoo/omnom), a webpage bookmarking and snapshotting service. Available as [services.omnom](options.html#opt-services.omnom.enable).
+ 
++- [Siyuan](https://b3log.org/siyuan/), a privacy-first personal knowledge management system that supports complete offline usage, as well as end-to-end encrypted data sync.
++
+ - [Yggdrasil-Jumper](https://github.com/one-d-wide/yggdrasil-jumper) is an independent project that aims to transparently reduce latency of a connection over Yggdrasil network, utilizing NAT traversal to automatically bypass intermediary nodes.
+ 
+ - [Zenoh](https://zenoh.io/), a pub/sub/query protocol with low overhead. The Zenoh router daemon is available as [services.zenohd](options.html#opt-services.zenohd.enable)
+diff --git a/nixos/modules/services/web-apps/siyuan.nix b/nixos/modules/services/web-apps/siyuan.nix
+new file mode 100644
+index 000000000000..75c2b2b50abf
+--- /dev/null
++++ b/nixos/modules/services/web-apps/siyuan.nix
+@@ -0,0 +1,96 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    optionalAttrs
++    types
++    ;
++
++  cfg = config.services.siyuan;
++  username = "siyuan";
++  workingDirectory = "/var/lib/siyuan";
++in
++
++{
++  options.services.siyuan = {
++    enable = mkEnableOption "the SiYuan service";
++
++    package = mkPackageOption pkgs "siyuan" { };
++
++    language = mkOption {
++      type = types.enum [
++        "zh_CN"
++        "zh_CHT"
++        "en_US"
++        "fr_FR"
++        "es_ES"
++      ];
++      default = "en_US";
++      description = "The language SiYuan should use.";
++    };
++
++    listenPort = mkOption {
++      type = types.port;
++      default = 6806;
++      description = "Port SiYuan should use.";
++    };
++
++    authCodeFile = mkOption {
++      type = types.path;
++      description = ''
++        File containing the authentication code to authorize access to SiYuan.
++      '';
++    };
++  };
++
++  config =
++    let
++      startScript = pkgs.writeShellScriptBin "siyuan-start" ''
++        ${cfg.package}/share/siyuan/resources/kernel/SiYuan-Kernel \
++          --accessAuthCode "$(cat ${cfg.authCodeFile})" \
++          --lang ${cfg.language} \
++          --port ${toString cfg.listenPort} \
++          --workspace ${workingDirectory} \
++          -wd ${cfg.package}/share/siyuan/resources
++      '';
++    in
++    mkIf cfg.enable {
++      systemd.services.siyuan =
++        {
++          description = "SiYuan Service";
++          wantedBy = [ "multi-user.target" ];
++          after = [ "networking.target" ];
++          serviceConfig = {
++            ExecStart = lib.getExe startScript;
++            PrivateTmp = true;
++            Restart = "always";
++            User = username;
++            WorkingDirectory = workingDirectory;
++          };
++        }
++        // optionalAttrs config.boot.isContainer {
++          environment = {
++            "RUN_IN_CONTAINER" = true;
++          };
++        };
++
++      users.users.${username} = {
++        isSystemUser = true;
++        createHome = true;
++        description = "SiYuan service user";
++        home = workingDirectory;
++        group = username;
++      };
++
++      users.groups.${config.users.users.${username}.group} = { };
++    };
++}

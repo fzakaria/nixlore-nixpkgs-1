@@ -1,38 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.10.18 -> 2.10.19
-Date: Sun, 30 Jun 2024 14:19:05 +0000
-Message-ID: <323597.patch.ce1a64436c33@nixpkgs.nixlore.dev>
-In-Reply-To: <323597@nixpkgs.nixlore.dev>
-References: <323597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 6.0.2 -> 7.0.0
+Date: Sun, 30 Jun 2024 14:20:12 +0000
+Message-ID: <323563.c2198578857@nixpkgs.nixlore.dev>
+In-Reply-To: <323563@nixpkgs.nixlore.dev>
+References: <323563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323597/commits/ce1a64436c333929fd18549414f9c4730fb56b3a
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323563#issuecomment-2198578857
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/exelban/stats/compare/v2.10.18...v2.10.19
-Changelog: https://github.com/exelban/stats/releases/tag/v2.10.19
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index a85e7d36f982..d03e07ffc12e 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.10.18";
-+  version = "2.10.19";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-iBo6rP8V7jGTFaKyd3er3L2EWW3slCyV6eFoJT3w7z8=";
-+    hash = "sha256-1mmKpcJJdEiX/KZkE/VnL/xMrNzlq1LSAr5z3CdoPMI=";
-   };
- 
-   sourceRoot = ".";
+lgtm

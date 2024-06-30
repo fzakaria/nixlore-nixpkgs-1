@@ -1,143 +1,57 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/activation-script: Add lib.sh with warn()
-Date: Sun, 30 Jun 2024 15:45:15 +0000
-Message-ID: <323613.patch.1022da85abc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/nix-channel: Highlight and tidy the warnings
+Date: Sun, 30 Jun 2024 15:45:16 +0000
+Message-ID: <323613.patch.34fee8c804ed@nixpkgs.nixlore.dev>
 In-Reply-To: <323613@nixpkgs.nixlore.dev>
 References: <323613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613/commits/1022da85abc8df47c7a4b7e8791ecbabd3d0770c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613/commits/34fee8c804ed6649b18c1716f021540f616c4e68
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../system/activation/activation-script.nix   |  2 ++
- nixos/modules/system/activation/lib/lib.sh    |  5 +++
- nixos/modules/system/activation/lib/test.nix  | 36 +++++++++++++++++++
- nixos/modules/system/activation/lib/test.sh   | 34 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |  1 +
- 5 files changed, 78 insertions(+)
- create mode 100644 nixos/modules/system/activation/lib/lib.sh
- create mode 100644 nixos/modules/system/activation/lib/test.nix
- create mode 100755 nixos/modules/system/activation/lib/test.sh
+ nixos/modules/config/nix-channel.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index fc29aa3cb2f7..195ad31b1e56 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -33,6 +33,8 @@ let
-     ''
-       #!${pkgs.runtimeShell}
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index 772831ab6d17..a6bef3f6192f 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -101,23 +101,25 @@ in
  
-+      source ${./lib/lib.sh}
-+
-       systemConfig='@out@'
- 
-       export PATH=/empty
-diff --git a/nixos/modules/system/activation/lib/lib.sh b/nixos/modules/system/activation/lib/lib.sh
-new file mode 100644
-index 000000000000..5ecf94e81604
---- /dev/null
-+++ b/nixos/modules/system/activation/lib/lib.sh
-@@ -0,0 +1,5 @@
-+# shellcheck shell=bash
-+
-+warn() {
-+    printf "\033[1;35mwarning:\033[0m %s\n" "$*" >&2
-+}
-diff --git a/nixos/modules/system/activation/lib/test.nix b/nixos/modules/system/activation/lib/test.nix
-new file mode 100644
-index 000000000000..39886d305195
---- /dev/null
-+++ b/nixos/modules/system/activation/lib/test.nix
-@@ -0,0 +1,36 @@
-+# Run:
-+#   nix-build -A nixosTests.activation-lib
-+{ lib, stdenv, testers }:
-+let
-+  inherit (lib) fileset;
-+
-+  runTests = stdenv.mkDerivation {
-+    name = "tests-activation-lib";
-+    src = fileset.toSource {
-+      root = ./.;
-+      fileset = fileset.unions [
-+        ./lib.sh
-+        ./test.sh
-+      ];
-+    };
-+    buildPhase = ":";
-+    doCheck = true;
-+    postUnpack = ''
-+      patchShebangs --build .
-+    '';
-+    checkPhase = ''
-+      ./test.sh
-+    '';
-+    installPhase = ''
-+      touch $out
-+    '';
-+  };
-+
-+  runShellcheck = testers.shellcheck {
-+    src = runTests.src;
-+  };
-+
-+in
-+lib.recurseIntoAttrs {
-+  inherit runTests runShellcheck;
-+}
-diff --git a/nixos/modules/system/activation/lib/test.sh b/nixos/modules/system/activation/lib/test.sh
-new file mode 100755
-index 000000000000..9b146383ad4b
---- /dev/null
-+++ b/nixos/modules/system/activation/lib/test.sh
-@@ -0,0 +1,34 @@
-+#!/usr/bin/env bash
-+
-+# Run:
-+#   ./test.sh
-+# or:
-+#   nix-build -A nixosTests.activation-lib
-+
-+cd "$(dirname "${BASH_SOURCE[0]}")"
-+set -euo pipefail
-+
-+# report failure
-+onerr() {
-+  set +e
-+  # find failed statement
-+  echo "call trace:"
-+  local i=0
-+  while t="$(caller $i)"; do
-+    line="${t%% *}"
-+    file="${t##* }"
-+    echo "  $file:$line" >&2
-+    ((i++))
-+  done
-+  # red
-+  printf "\033[1;31mtest failed\033[0m\n" >&2
-+  exit 1
-+}
-+trap onerr ERR
-+
-+source ./lib.sh
-+
-+(warn hi, this works >/dev/null) 2>&1 | grep -E $'.*warning:.* hi, this works' >/dev/null
-+
-+# green
-+printf "\033[1;32mok\033[0m\n"
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d16b747bfa95..3a164edd5944 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -296,6 +296,7 @@ in {
-   esphome = handleTest ./esphome.nix {};
-   etc = pkgs.callPackage ../modules/system/etc/test.nix { inherit evalMinimalConfig; };
-   activation = pkgs.callPackage ../modules/system/activation/test.nix { };
-+  activation-lib = pkgs.callPackage ../modules/system/activation/lib/test.nix { };
-   activation-var = runTest ./activation/var.nix;
-   activation-nix-channel = runTest ./activation/nix-channel.nix;
-   activation-etc-overlay-mutable = runTest ./activation/etc-overlay-mutable.nix;
+     system.activationScripts.no-nix-channel = mkIf (!cfg.channel.enable)
+       (stringAfter [ "etc" "users" ] ''
++        explainChannelWarning=0
+         if [ -e "/root/.nix-defexpr/channels" ]; then
+-            echo "WARNING: /root/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
+-            echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
+-            echo "Delete the above directory to prevent this." 1>&2
++            warn '/root/.nix-defexpr/channels exists, but channels have been disabled.'
++            explainChannelWarning=1
+         fi
+         if [ -e "/nix/var/nix/profiles/per-user/root/channels" ]; then
+-            echo "WARNING: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled." 1>&2
+-            echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
+-            echo "Delete the above directory to prevent this." 1>&2
++            warn "/nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled."
++            explainChannelWarning=1
+         fi
+         getent passwd | while IFS=: read -r _ _ _ _ _ home _ ; do
+             if [ -n  "$home" -a -e "$home/.nix-defexpr/channels" ]; then
+-                echo "WARNING: $home/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
+-                echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
+-                echo "Delete the above directory to prevent this." 1>&2
++                warn "$home/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
++                explainChannelWarning=1
+             fi
+         done
++        if [ $explainChannelWarning -eq 1 ]; then
++            echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
++            echo "Delete the above directory or directories to prevent this." 1>&2
++        fi
+       '');
+   };
+ }

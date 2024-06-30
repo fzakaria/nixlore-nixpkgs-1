@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groovy: 4.0.21 -> 4.0.22
-Date: Sun, 30 Jun 2024 13:28:52 +0000
-Message-ID: <323573.merged.1719754132@nixpkgs.nixlore.dev>
-In-Reply-To: <323573@nixpkgs.nixlore.dev>
-References: <323573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1177 -> 3.0.1178
+Date: Sun, 30 Jun 2024 13:31:47 +0000
+Message-ID: <323581.c2198564995@nixpkgs.nixlore.dev>
+In-Reply-To: <323581@nixpkgs.nixlore.dev>
+References: <323581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323573
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323581#issuecomment-2198564995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2cb82737e73b8f7002e954c23af08c4a036fa9.
+Result of `nixpkgs-review pr 323581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

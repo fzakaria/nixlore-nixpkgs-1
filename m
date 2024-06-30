@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oink: wait for network.target
-Date: Sun, 30 Jun 2024 00:42:03 +0000
-Message-ID: <321930.merged.1719708123@nixpkgs.nixlore.dev>
-In-Reply-To: <321930@nixpkgs.nixlore.dev>
-References: <321930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.32-16614-5b973448b -> 0.0.32-16648-71524271e
+Date: Sun, 30 Jun 2024 01:43:46 +0000
+Message-ID: <322055.c2198398669@nixpkgs.nixlore.dev>
+In-Reply-To: <322055@nixpkgs.nixlore.dev>
+References: <322055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321930
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322055#issuecomment-2198398669
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 079457313a259f66e32acc08a52bc54ff88dce43.
+@NixOS/nixpkgs-merge-bot merge

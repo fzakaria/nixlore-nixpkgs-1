@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caf: 0.19.6 -> 1.0.0
-Date: Sun, 30 Jun 2024 13:44:14 +0000
-Message-ID: <322658.c2198568715@nixpkgs.nixlore.dev>
-In-Reply-To: <322658@nixpkgs.nixlore.dev>
-References: <322658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] netbird: 0.27.10 -> 0.28.3
+Date: Sun, 30 Jun 2024 13:53:06 +0000
+Message-ID: <323024.merged.1719755586@nixpkgs.nixlore.dev>
+In-Reply-To: <323024@nixpkgs.nixlore.dev>
+References: <323024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322658#issuecomment-2198568715
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323024
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobim merge not permitted (#305350): 
-pkgs/development/libraries/caf/default.nix is not in pkgs/by-name/
+Merged into release-24.05 as 2c704bcbd868471abe107334839afe20e1d2f865.

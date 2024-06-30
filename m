@@ -1,17 +1,17 @@
-From: "andrewhamon" <andrewhamon@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lib.hiPrio` gets erased after calling `override` or `overrideAttrs`
-Date: Sun, 30 Jun 2024 21:17:14 +0000
-Message-ID: <323624.c2198760253@nixpkgs.nixlore.dev>
-In-Reply-To: <323624@nixpkgs.nixlore.dev>
-References: <323624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: fix typo
+Date: Sun, 30 Jun 2024 21:18:46 +0000
+Message-ID: <323667.r2150197371@nixpkgs.nixlore.dev>
+In-Reply-To: <323667@nixpkgs.nixlore.dev>
+References: <323667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323624#issuecomment-2198760253
-X-GitHub-Login: andrewhamon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323667#pullrequestreview-2150197371
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's an easy workaround to apply, _if you know what the problem is_. But if you don't know already, I don't think the solution is obvious.
+Approved.
 
-Do you see any downsides to adopting a merge function [such as this](https://github.com/tvlfyi/kit/blob/canon/readTree/default.nix#L69-L78)?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

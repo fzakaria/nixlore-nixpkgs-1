@@ -1,10 +1,12 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dino: 0.4.3 -> 0.4.4
-Date: Sun, 30 Jun 2024 22:26:31 +0000
-Message-ID: <323671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dino: 0.4.3 -> 0.4.4
+Date: Sun, 30 Jun 2024 22:26:32 +0000
+Message-ID: <323671.patch.b88d703885f3@nixpkgs.nixlore.dev>
+In-Reply-To: <323671@nixpkgs.nixlore.dev>
+References: <323671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323671/commits/b88d703885f3e6f39fa741b34afbba537a146444
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 - remove patches
 - switch to finalAttrs
-
-## Description of changes
-
-https://github.com/dino/dino/releases/tag/v0.4.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/dino/default.nix        | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323671
-base-commit: 354766a0f978793add8a3dfa8bde2a0104c230c3
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index 428715b6f1b7..b818baa89930 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -23,23 +23,17 @@
+ , webrtc-audio-processing
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dino";
+-  version = "0.4.3";
++  version = "0.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "dino";
+     repo = "dino";
+-    rev = "v${version}";
+-    sha256 = "sha256-smy/t6wTCnG0kuRFKwyeLENKqOQDhL0fZTtj3BHo6kw=";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-I0ASeEjdXyxhz52QisU0q8mIBTKMfjaspJbxRIyOhD4=";
+   };
+ 
+-  patches = [
+-    # fixes build failure https://github.com/dino/dino/issues/1576
+-    # backport of https://github.com/dino/dino/commit/657502955567dd538e56f300e075c7db52e25d74
+-    ./fix-compile-new-vala-c.diff
+-  ];
+-
+   postPatch = ''
+     # don't overwrite manually set version information
+     substituteInPlace CMakeLists.txt \
+@@ -92,7 +86,7 @@ stdenv.mkDerivation rec {
+     "-DRTP_ENABLE_VP9=true"
+     "-DVERSION_FOUND=true"
+     "-DVERSION_IS_RELEASE=true"
+-    "-DVERSION_FULL=${version}"
++    "-DVERSION_FULL=${finalAttrs.version}"
+     "-DXGETTEXT_EXECUTABLE=${lib.getBin buildPackages.gettext}/bin/xgettext"
+     "-DMSGFMT_EXECUTABLE=${lib.getBin buildPackages.gettext}/bin/msgfmt"
+     "-DGLIB_COMPILE_RESOURCES_EXECUTABLE=${lib.getDev buildPackages.glib}/bin/glib-compile-resources"
+@@ -133,4 +127,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ qyliss tomfitzhenry ];
+   };
+-}
++})

@@ -1,33 +1,17 @@
-From: "Timothy DeHerrera" <tim@nrdxp.dev>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib(doc): `filterMap` is a convenience function
-Date: Sun, 30 Jun 2024 09:21:12 +0000
-Message-ID: <323549.patch.78b78bdb392e@nixpkgs.nixlore.dev>
-In-Reply-To: <323549@nixpkgs.nixlore.dev>
-References: <323549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] vivaldi: 6.7.3329.41 -> 6.8.3381.46
+Date: Sun, 30 Jun 2024 09:29:28 +0000
+Message-ID: <323546.r2149990437@nixpkgs.nixlore.dev>
+In-Reply-To: <323546@nixpkgs.nixlore.dev>
+References: <323546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549/commits/78b78bdb392efd20f2aaa7f0edff11775fd38a07
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323546#pullrequestreview-2149990437
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/lists.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index f00c99293415..952d4a363544 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -406,6 +406,10 @@ rec {
-   /**
-     Map, removing null values.
- 
-+    `filterMap` is a convenience function. Use it when `null` is never a
-+    valid return item; otherwise, use the more flexible `concatMap`,
-+    especially in generic code.
-+
-     # Type
- 
-     ```
+Reviewed-by: FPtje <FPtje@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
-Date: Mon, 24 Jun 2024 20:04:59 +0000
-Message-ID: <277811.merged.1719259499@nixpkgs.nixlore.dev>
-In-Reply-To: <277811@nixpkgs.nixlore.dev>
-References: <277811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Sun, 30 Jun 2024 09:28:04 +0000
+Message-ID: <278003.rc1660111782@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1660111782
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69c3647fe20d3421c3630bd25406ee178a8158e6.
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [
+> +    sqlite
+> +  ];
+> +
+> +  postInstall = ''
+> +    rm -rf $out/${python.sitePackages}/tests
+> +  '';
+> +
+
+@SuperSandro2000 can we continue to manage this please?

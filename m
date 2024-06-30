@@ -1,27 +1,19 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
-Date: Sun, 30 Jun 2024 06:15:52 +0000
-Message-ID: <301010.rc1660080175@nixpkgs.nixlore.dev>
-In-Reply-To: <301010.rc1649903659@nixpkgs.nixlore.dev>
-References: <301010@nixpkgs.nixlore.dev> <301010.rc1649903659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monado: install monado-vulkan-layers
+Date: Sun, 30 Jun 2024 18:50:45 +0000
+Message-ID: <301044.r2150101036@nixpkgs.nixlore.dev>
+In-Reply-To: <301044@nixpkgs.nixlore.dev>
+References: <301044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#discussion_r1660080175
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044#pullrequestreview-2150101036
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  inherit version src npmRoot;
-> +  pname = "smtp4dev";
-> +
-> +  nativeBuildInputs = [
-> +    nodejs
-> +    nodejs.python
-> +    npmHooks.npmConfigHook
-> +    gcc
+Approved.
 
-If I understand that correctly, we need a C compiler for npm dependencies? A comment explaining that would be nice to have.
+LGTM. Would like to see a `passthru.updateScript` for `monado-vulkan-layers`.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatk: 4.5.0.0 -> 4.6.0.0
-Date: Sun, 30 Jun 2024 14:16:43 +0000
-Message-ID: <323504.r2150061111@nixpkgs.nixlore.dev>
-In-Reply-To: <323504@nixpkgs.nixlore.dev>
-References: <323504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash, openssl: Fix OpenBSD build
+Date: Sun, 30 Jun 2024 14:25:10 +0000
+Message-ID: <323430.merged.1719757510@nixpkgs.nixlore.dev>
+In-Reply-To: <323430@nixpkgs.nixlore.dev>
+References: <323430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323504#pullrequestreview-2150061111
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323430
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, tested with nixpkgs-review.
-
-Reviewed-by: apraga <apraga@users.noreply.github.com>
+Merged into master as 7d138093a19e81268d304b2569a65620840962d1.

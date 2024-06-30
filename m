@@ -1,17 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Imhex run failure.
-Date: Sun, 30 Jun 2024 03:23:45 +0000
-Message-ID: <309532.c2198419127@nixpkgs.nixlore.dev>
-In-Reply-To: <309532@nixpkgs.nixlore.dev>
-References: <309532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/dbus: fix switching from dbus-broker to dbus
+Date: Sun, 30 Jun 2024 20:39:19 +0000
+Message-ID: <309352.c2198751140@nixpkgs.nixlore.dev>
+In-Reply-To: <309352@nixpkgs.nixlore.dev>
+References: <309352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309532#issuecomment-2198419127
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309352#issuecomment-2198751140
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After applying both PRs #323510 and #323501, `imhex` finally works on my system with the current `glfw-3.4`.
-
-Note: both PRs were needed, either one alone didn't fix all the issues for me.
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

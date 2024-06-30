@@ -1,49 +1,47 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sway: integrate with systemd
-Date: Sun, 30 Jun 2024 22:21:28 +0000
-Message-ID: <323670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sway: integrate with systemd
+Date: Sun, 30 Jun 2024 22:21:29 +0000
+Message-ID: <323670.patch.a89b885ae961@nixpkgs.nixlore.dev>
+In-Reply-To: <323670@nixpkgs.nixlore.dev>
+References: <323670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323670/commits/a89b885ae9614d6c5abb045cbd90c4e2e89f90b7
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 see: https://github.com/swaywm/sway/wiki/Systemd-integration
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/wayland/sway.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323670
-base-commit: 87c8bf47ee4ae706a7144719c2a409fb006150eb
+diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
+index 8d43a3329f41..27c32ce42dc5 100644
+--- a/nixos/modules/programs/wayland/sway.nix
++++ b/nixos/modules/programs/wayland/sway.nix
+@@ -123,12 +123,23 @@ in
+             # Import the most important environment variables into the D-Bus and systemd
+             # user environments (e.g. required for screen sharing and Pinentry prompts):
+             exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
++            # enable systemd-integration
++            exec "systemctl --user import-environment {,WAYLAND_}DISPLAY SWAYSOCK; systemctl --user start sway-session.target"
++            exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
+           '';
+         } // lib.optionalAttrs (cfg.package != null) {
+           "sway/config".source = lib.mkOptionDefault "${cfg.package}/etc/sway/config";
+         };
+       };
+ 
++      systemd.user.targets.sway-session = {
++        description = "sway compositor session";
++        documentation = [ "man:systemd.special(7)" ];
++        bindsTo = [ "graphical-session.target" ];
++        wants = [ "graphical-session-pre.target" ];
++        after = [ "graphical-session-pre.target" ];
++      };
++
+       # To make a Sway session available if a display manager like SDDM is enabled:
+       services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
+ 

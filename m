@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
-Date: Sun, 30 Jun 2024 17:36:50 +0000
-Message-ID: <313854.rc1660223425@nixpkgs.nixlore.dev>
-In-Reply-To: <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
-References: <313854@nixpkgs.nixlore.dev> <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] rbw: 1.10.1 -> 1.10.2
+Date: Sun, 30 Jun 2024 20:45:56 +0000
+Message-ID: <313591.c2198752526@nixpkgs.nixlore.dev>
+In-Reply-To: <313591@nixpkgs.nixlore.dev>
+References: <313591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#discussion_r1660223425
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313591#issuecomment-2198752526
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/salt-lint/package.nix b/pkgs/by-name/sa/salt-lint/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-f3Tmguf9eHIqbTkeqO3J/HlRE+z9QGV9aAV9QE7nvo4=";
-> +  };
-> +
-> +  dependencies = with python3Packages; [
-> +    pipBuildHook
-
-Looks like this should be in `build-system`?
+As NixOS 23.11 reaches end-of-life today, this PR is closed as part of the [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptyxis: 46.3 -> 46.4
-Date: Sun, 30 Jun 2024 15:33:51 +0000
-Message-ID: <323391.merged.1719761631@nixpkgs.nixlore.dev>
-In-Reply-To: <323391@nixpkgs.nixlore.dev>
-References: <323391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.13.0 -> 3.13.1
+Date: Sun, 30 Jun 2024 15:34:57 +0000
+Message-ID: <323495.merged.1719761697@nixpkgs.nixlore.dev>
+In-Reply-To: <323495@nixpkgs.nixlore.dev>
+References: <323495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323391
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323495
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f19ee73c80728e826a75e9f31925c9e17cf74ce6.
+Merged into master as 6b43606a55cd6c9b2e6bf5823734b40553ef97cf.

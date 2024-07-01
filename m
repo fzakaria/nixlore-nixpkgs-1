@@ -1,21 +1,25 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpl-gpu-rt: 24.2.3 -> 24.2.5
-Date: Mon, 01 Jul 2024 12:53:37 +0000
-Message-ID: <323388.r2151317992@nixpkgs.nixlore.dev>
-In-Reply-To: <323388@nixpkgs.nixlore.dev>
-References: <323388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] petsc: 3.19.4 -> 3.21.0
+Date: Mon, 01 Jul 2024 12:55:29 +0000
+Message-ID: <323457.c2200071502@nixpkgs.nixlore.dev>
+In-Reply-To: <323457@nixpkgs.nixlore.dev>
+References: <323457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323388#pullrequestreview-2151317992
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323457#issuecomment-2200071502
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 323457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. Works fine with `ffmpeg_6-full`.
+  7 packages built:
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: pjungkamp <pjungkamp@users.noreply.github.com>
+- getdp
+- petsc
+- precice
+- python311Packages.pyprecice
+- python311Packages.pyprecice.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist

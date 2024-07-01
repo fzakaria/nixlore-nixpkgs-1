@@ -1,17 +1,34 @@
 From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Mon, 01 Jul 2024 16:46:41 +0000
-Message-ID: <323696.rc1661310580@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.rc1660589851@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.rc1660589851@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 16:48:14 +0000
+Message-ID: <323696.c2200614705@nixpkgs.nixlore.dev>
+In-Reply-To: <323696@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1661310580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#issuecomment-2200614705
 X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liana/default.nix b/pkgs/by-name/li/liana/default.nix
+> > it seems that only `lianad` gets built without `liana-cli` when `withGui` is false
+> 
+> @dunxen are you sure? this is what I get here:
+> 
+> ```
+> $ nix-build -A lianad
+> /nix/store/jjldm51jm0jss2lnac841v4725hbjcg1-lianad-5.0
+> $ tree result        
+> result
+> ├── bin
+> │   ├── liana-cli
+> │   └── lianad
+> └── etc
+>     └── liana
+>         └── config.toml
+> 
+> 4 directories, 3 files
+> ```
 
-Nah let's not move. See the other comments :)
+You are correct. I mischecked the result.

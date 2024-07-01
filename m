@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libXpresent: add xorg.libXfixes to propagated build inputs
-Date: Mon, 01 Jul 2024 05:50:56 +0000
-Message-ID: <323461.merged.1719813056@nixpkgs.nixlore.dev>
-In-Reply-To: <323461@nixpkgs.nixlore.dev>
-References: <323461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 20240622.236 -> 20240629.1404
+Date: Mon, 01 Jul 2024 06:06:12 +0000
+Message-ID: <323528.c2199311153@nixpkgs.nixlore.dev>
+In-Reply-To: <323528@nixpkgs.nixlore.dev>
+References: <323528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323461
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323528#issuecomment-2199311153
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as cbff77c7db59c8bde54eb314567681b264e134a7.
+@kira-bruneau  FYI, lsp-bridge fails to build on staging-next https://hydra.nixos.org/build/264589180

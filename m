@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.12.6 -> 1.13.1
-Date: Mon, 01 Jul 2024 09:11:23 +0000
-Message-ID: <320941.rc1660727158@nixpkgs.nixlore.dev>
-In-Reply-To: <320941.rc1659754759@nixpkgs.nixlore.dev>
-References: <320941@nixpkgs.nixlore.dev> <320941.rc1659754759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003-plus: unstable-2024-06-08 -> unstable-2024-06-30
+Date: Mon, 01 Jul 2024 09:26:06 +0000
+Message-ID: <320771.r2150881117@nixpkgs.nixlore.dev>
+In-Reply-To: <320771@nixpkgs.nixlore.dev>
+References: <320771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320941#discussion_r1660727158
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320771#pullrequestreview-2150881117
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-> @@ -53,16 +55,49 @@ let
-> [...]
->    sourceRoot = "${src.name}/packages/pyright";
-> -  npmDepsHash = "sha256-ZFuCY2gveimFK5Hztj6k6PkeTpbR7XiyQyS5wPaNNts=";
-> +  npmDepsHash = "sha256-wjwF1OlR9ohrl8gWW7ctVpeCq2Fu2m1XdHOEkXt7zjA=";
->  
->    postPatch = ''
->      chmod +w ../../
-> +    mkdir ../../docstubs
-> +    cp -r ${docstubs}/stubs ../../docstubs
+Approved.
 
-Thanks for this clarification @SomeoneSerge !
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

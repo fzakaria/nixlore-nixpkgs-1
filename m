@@ -1,24 +1,17 @@
-From: "mz-pdm" <mz-pdm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs 29.4 security fix release
-Date: Mon, 01 Jul 2024 08:46:45 +0000
-Message-ID: <323754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openssh:_9.7p1_->_9.8p1_(fixes_CVE-2024-6387_?= =?utf-8?q?=E2=80=9CregreSSHion=E2=80=9D_RCE)?=
+Date: Mon, 01 Jul 2024 08:47:01 +0000
+Message-ID: <323753.r2150793366@nixpkgs.nixlore.dev>
+In-Reply-To: <323753@nixpkgs.nixlore.dev>
+References: <323753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323754
-X-GitHub-Login: mz-pdm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323753#pullrequestreview-2150793366
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Please note Emacs 29.4 security bug fix has been released more than a week ago (https://lists.gnu.org/archive/html/emacs-devel/2024-06/msg00695.html). As far as I can see that vulnerability hasn't been fixed in NixOS yet.
+Approved.
 
-### Notify maintainers
-AndersonTorres
-adisbladis
-jwiegley
-lovek323
-matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323754
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

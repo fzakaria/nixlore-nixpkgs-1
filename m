@@ -1,39 +1,73 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re2: 2024-06-01 -> 2024-07-02
-Date: Mon, 01 Jul 2024 18:08:12 +0000
-Message-ID: <323864.patch.04cc8a59346a@nixpkgs.nixlore.dev>
-In-Reply-To: <323864@nixpkgs.nixlore.dev>
-References: <323864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipses.plugins: remove __attrsFailEvaluation
+Date: Mon, 01 Jul 2024 18:08:15 +0000
+Message-ID: <323865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323864/commits/04cc8a59346ae933215a5612bc2eb63b1e16da4f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323865
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/google/re2/compare/2024-06-01...2024-07-02
----
- pkgs/development/libraries/re2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
-index 09d2f7539f15..fe5b5bfc93c3 100644
---- a/pkgs/development/libraries/re2/default.nix
-+++ b/pkgs/development/libraries/re2/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "re2";
--  version = "2024-06-01";
-+  version = "2024-07-02";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "re2";
-     rev = finalAttrs.version;
--    hash = "sha256-iQETsjdIFcYM5I/W8ytvV3z/4va6TaZ/+KkSjb8CtF0=";
-+    hash = "sha256-IeANwJlJl45yf8iu/AZNDoiyIvTCZIeK1b74sdCfAIc=";
-   };
- 
-   outputs = [
+The test (`nix-build pkgs/test/release/default.nix`) continues to pass without this preventative measure.
+
+This line was added in https://github.com/NixOS/nixpkgs/pull/269356.
+
+New paths:
+
+```diff
+--- /dev/fd/63	2024-07-01 11:06:41.135488587 -0700
++++ /dev/fd/62	2024-07-01 11:06:41.136488595 -0700
+@@ -7129,8 +7129,38 @@
+   "eclipses.eclipse-platform",
+   "eclipses.eclipse-rcp",
+   "eclipses.eclipse-scala-sdk",
+   "eclipses.eclipse-sdk",
++  "eclipses.plugins.acejump",
++  "eclipses.plugins.ansi-econsole",
++  "eclipses.plugins.antlr-runtime_4_5",
++  "eclipses.plugins.antlr-runtime_4_7",
++  "eclipses.plugins.anyedittools",
++  "eclipses.plugins.autodetect-encoding",
++  "eclipses.plugins.bytecode-outline",
++  "eclipses.plugins.cdt",
++  "eclipses.plugins.checkstyle",
++  "eclipses.plugins.color-theme",
++  "eclipses.plugins.cup",
++  "eclipses.plugins.drools",
++  "eclipses.plugins.eclemma",
++  "eclipses.plugins.embed-cdt",
++  "eclipses.plugins.findbugs",
++  "eclipses.plugins.freemarker",
++  "eclipses.plugins.gnuarmeclipse",
++  "eclipses.plugins.ivy",
++  "eclipses.plugins.ivyant",
++  "eclipses.plugins.ivyde",
++  "eclipses.plugins.ivyderv",
++  "eclipses.plugins.jdt-codemining",
++  "eclipses.plugins.jsonedit",
++  "eclipses.plugins.rustdt",
++  "eclipses.plugins.scala",
++  "eclipses.plugins.spotbugs",
++  "eclipses.plugins.testng",
++  "eclipses.plugins.vrapper",
++  "eclipses.plugins.yedit",
++  "eclipses.plugins.zest",
+   "ecm",
+   "ecmtools",
+   "ecopcr",
+   "ecos",
+```
+
+## Things done
+
+- [x] Tested, as applicable:
+  - [x] `nix-build pkgs/test/release/default.nix`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323865
+base-commit: 91e5a5aa19071a230ff058b31a41285fbb16281b

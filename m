@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syshud: 0-unstable-2024-06-20 -> 0-unstable-2024-07-01
-Date: Mon, 01 Jul 2024 18:49:40 +0000
-Message-ID: <323870.patch.3ada0aa173cd@nixpkgs.nixlore.dev>
-In-Reply-To: <323870@nixpkgs.nixlore.dev>
-References: <323870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: 0.45.23 -> 0.45.24
+Date: Mon, 01 Jul 2024 18:50:37 +0000
+Message-ID: <323662.r2152061503@nixpkgs.nixlore.dev>
+In-Reply-To: <323662@nixpkgs.nixlore.dev>
+References: <323662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323870/commits/3ada0aa173cd8c4ace473265566c67bed82fdebe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323662#pullrequestreview-2152061503
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syshud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
-index a22f8ea1b105..29fc520edc30 100644
---- a/pkgs/by-name/sy/syshud/package.nix
-+++ b/pkgs/by-name/sy/syshud/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syshud";
--  version = "0-unstable-2024-06-20";
-+  version = "0-unstable-2024-07-01";
- 
-   src = fetchFromGitHub {
-     owner = "System64fumo";
-     repo = "syshud";
--    rev = "2b97f3441970efe67c788a8313eb58182aa7965b";
--    hash = "sha256-XPAKjBLaTGEyDgiZT8tYinYzMivOocOEeauzR4leOjI=";
-+    rev = "cfe4a3a898c7f7b2e7065095c7fdcc33d99ed4bf";
-+    hash = "sha256-UrAKFehcqsuFHJJC0Ske+tOr6Wquqm/BM536hKoGEWw=";
-   };
- 
-   postPatch = ''
+Seems reasonable based on https://github.com/dgtlmoon/changedetection.io/compare/0.45.23...0.45.24
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

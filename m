@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixUnstable deprecation
-Date: Mon, 01 Jul 2024 07:02:50 +0000
-Message-ID: <323711.c2199390506@nixpkgs.nixlore.dev>
-In-Reply-To: <323711@nixpkgs.nixlore.dev>
-References: <323711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.77.1 -> 1.77.3
+Date: Mon, 01 Jul 2024 07:03:41 +0000
+Message-ID: <323736.r2150582635@nixpkgs.nixlore.dev>
+In-Reply-To: <323736@nixpkgs.nixlore.dev>
+References: <323736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323711#issuecomment-2199390506
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323736#pullrequestreview-2150582635
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is either issue with your config, in which case you should just replace the `nixUnstable` attribute, or with one of your flake inputs, in which case you should get them to fix it/update them. Either way, it is not a Nixpkgs bug.
+Approved.
 
-Try checking if you have `nixUnstable` anywhere in your flake or sources of your flake input. Also please run the command with `--show-trace` as suggested by the error message for more info.
+LGTM, minor change
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

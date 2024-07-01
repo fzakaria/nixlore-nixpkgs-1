@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] ledger-udev-rules: 2021-09-10 -> 2024-02-12
-Date: Sun, 30 Jun 2024 20:38:56 +0000
-Message-ID: <312514.closed.1719779936@nixpkgs.nixlore.dev>
-In-Reply-To: <312514@nixpkgs.nixlore.dev>
-References: <312514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libimagequant: 4.3.0 -> 4.3.1
+Date: Mon, 01 Jul 2024 22:03:13 +0000
+Message-ID: <312305.c2201154979@nixpkgs.nixlore.dev>
+In-Reply-To: <312305@nixpkgs.nixlore.dev>
+References: <312305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312514
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312305#issuecomment-2201154979
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4184

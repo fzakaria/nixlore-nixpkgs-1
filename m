@@ -1,25 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python312Packages.libfdt: fix build
-Date: Mon, 01 Jul 2024 12:50:01 +0000
-Message-ID: <323773.rc1661005575@nixpkgs.nixlore.dev>
-In-Reply-To: <323773.rc1660883263@nixpkgs.nixlore.dev>
-References: <323773@nixpkgs.nixlore.dev> <323773.rc1660883263@nixpkgs.nixlore.dev>
+Subject: Package request: huginn
+Date: Mon, 01 Jul 2024 12:50:19 +0000
+Message-ID: <323799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323773#discussion_r1661005575
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323799
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-> @@ -53,6 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
->        url = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git/patch/?id=3fbfdd08afd2a7a25b27433f6f5678c0fe694721";
->        hash = "sha256-skK8m1s4xkK6x9AqzxiEK+1uMEmS27dBI1CdEXNFTfU=";
->      })
-> +
-> +    # pylibfdt: fix get_mem_rsv for newer Python versions
-> +    (fetchpatch {
-> +      url = "https://github.com/dgibson/dtc/commit/822123856980f84562406cc7bd1d4d6c2b8bc184.patch";
+**Project description**
 
-(But it doesn't really matter, if the rest of the file is already using that repo…)
+Huginn is a system for building agents that perform automated tasks for you online. They can read the web, watch for events, and take actions on your behalf. Huginn's Agents create and consume events, propagating them along a directed graph. Think of it as a hackable version of IFTTT or Zapier on your own server.
+
+**Metadata**
+
+* homepage URL: https://github.com/huginn/huginn
+* source URL: https://github.com/huginn/huginn
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323799

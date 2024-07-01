@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-opensky: 1.0.0 -> 1.0.1
-Date: Mon, 01 Jul 2024 10:57:59 +0000
-Message-ID: <323638.merged.1719831479@nixpkgs.nixlore.dev>
-In-Reply-To: <323638@nixpkgs.nixlore.dev>
-References: <323638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.scipy: attempt to fix Darwin build
+Date: Mon, 01 Jul 2024 11:00:03 +0000
+Message-ID: <323616.merged.1719831603@nixpkgs.nixlore.dev>
+In-Reply-To: <323616@nixpkgs.nixlore.dev>
+References: <323616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323638
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323616
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b31d8c6ce2938599f856ae008d57dd78cf42e974.
+Merged into staging-next as d1443fb34def274be5cdcaf3f07e4ae2382c496c.

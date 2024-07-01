@@ -1,29 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.scipy: attempt to fix Darwin build
-Date: Mon, 01 Jul 2024 08:24:14 +0000
-Message-ID: <323616.rc1660663963@nixpkgs.nixlore.dev>
-In-Reply-To: <323616.rc1660317969@nixpkgs.nixlore.dev>
-References: <323616@nixpkgs.nixlore.dev> <323616.rc1660317969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jaxlib: fetchAttrs reproducibility
+Date: Mon, 01 Jul 2024 08:25:00 +0000
+Message-ID: <323681.rc1660665019@nixpkgs.nixlore.dev>
+In-Reply-To: <323681.rc1660344283@nixpkgs.nixlore.dev>
+References: <323681@nixpkgs.nixlore.dev> <323681.rc1660344283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323616#discussion_r1660663963
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681#discussion_r1660665019
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -100,6 +103,13 @@ buildPythonPackage {
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -374,13 +374,20 @@ let
 > [...]
->      setuptools
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    # A shim xcrun executable, to fool upstream's meson.build that we have or
-> +    # on a macos with new enough SDK. We don't have the real executable
-> +    # available as a real package in Nixpkgs.
-> +    (writeShellScriptBin "xcrun" ''
-> +      echo "13.3"
-> +    '')
+> +              x86_64-linux = "";
+> +              aarch64-linux = "";
+>              }
+>          ).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
+> +
+> +        # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
+> +        preInstall = ''
+> +          cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
 
-> The argument is defined [in the wrapper](https://github.com/NixOS/nixpkgs/blob/staging-next/pkgs/development/tools/xcbuild/wrapper.nix?rgh-link-date=2024-07-01T07%3A17%3A55Z), and you'll see there's an `xcrun = writeTextFile something` just below.
-
-OK great, indeed it is better then my script.
+alternativley (needs findutils and moreutils)
+```
+find -name "*.json" -exec sh -c "jq --sort-keys < {} | sponge {}" \;
+```

@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] openssh: 9.7p1 -> 9.8p1
-Date: Mon, 01 Jul 2024 09:47:24 +0000
-Message-ID: <323771@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openssh:_9.7p1_->_9.8p1_(fixes_CVE-2024-6387_?= =?utf-8?q?=E2=80=9CregreSSHion=E2=80=9D_RCE)?=
+Date: Mon, 01 Jul 2024 09:47:25 +0000
+Message-ID: <323753.c2199706509@nixpkgs.nixlore.dev>
+In-Reply-To: <323753@nixpkgs.nixlore.dev>
+References: <323753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323753#issuecomment-2199706509
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #323753.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323771
-base-commit: 10c832d0548e9e3a6df7eb51e68c2783212a303e
+Successfully created backport PR for `release-24.05`:
+- #323771

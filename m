@@ -1,19 +1,27 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Request to Added temp-throttle package
-Date: Mon, 01 Jul 2024 18:12:48 +0000
-Message-ID: <307074.c2200744271@nixpkgs.nixlore.dev>
-In-Reply-To: <307074@nixpkgs.nixlore.dev>
-References: <307074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
+Date: Mon, 01 Jul 2024 18:53:25 +0000
+Message-ID: <307068.rc1661427732@nixpkgs.nixlore.dev>
+In-Reply-To: <307068.rc1661301196@nixpkgs.nixlore.dev>
+References: <307068@nixpkgs.nixlore.dev> <307068.rc1661301196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074#issuecomment-2200744271
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068#discussion_r1661427732
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > three commits: one for adding yourself to the maintainers list, one for adding the package and one for adding the module.
-> 
-> Into which of these three should I put adding the commit for module to services list? (Or should it be a fourth commit?)
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+> @@ -12,10 +12,40 @@ use eyre::Context;
+> [...]
+> +    features: BTreeSet<String>,
+> +}
+> +
+>  #[derive(Deserialize, Debug)]
+> +struct DLOpenNote {
+> +    soname: Vec<String>,
+> +    feature: Option<String>,
+> +    // description: Option<String>,
 
-I'm still waiting for an answer to this question.
+This is mainly a nod to the spec, which does include a description field that we don't need. I'd rather leave a comment explaining that than leave it out.

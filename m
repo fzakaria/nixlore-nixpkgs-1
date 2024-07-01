@@ -1,22 +1,40 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] choose-gui: init 1.3.1
-Date: Fri, 28 Jun 2024 21:01:52 +0000
-Message-ID: <288931.c2197655385@nixpkgs.nixlore.dev>
-In-Reply-To: <288931@nixpkgs.nixlore.dev>
-References: <288931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akku: Add akkuPackages, introduce deps.toml
+Date: Mon, 01 Jul 2024 03:39:06 +0000
+Message-ID: <288691.c2199168138@nixpkgs.nixlore.dev>
+In-Reply-To: <288691@nixpkgs.nixlore.dev>
+References: <288691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288931#issuecomment-2197655385
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288691#issuecomment-2199168138
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RFC has chosen `nixfmt-rfc-style`.
-Avoid `alejandra` or `nixfmt-classic` (deprecated).
+I moved some stuff around and got this result:
 
-`nixfmt-rfc-style` is available from `24.05` or `unstable`. `23.11` is missing it.
+```
+Total:  339
+fails: 57
+percent fail: 16 %
+percent built: 83 %
+meta: 1
+module not found: 6
+dependency failed: 24
+other: 26
+optimistic to fix: 33
 
-Use it manually and check. I think the difference will be clear. Particularly on parameters:
+Total snow: 234
+fails: 27
+percent fail: 11 %
+percent built: 88 %
+meta: 0
+module not found: 2
+dependency failed: 16
+other: 9
+optimistic to fix: 11
+```
 
-![image](https://github.com/NixOS/nixpkgs/assets/5861043/d633e1f8-6aa9-46d4-a1e1-61d1d4a6f1e8)
+and `akkuPackages.akku` seems to work
+![image](https://github.com/NixOS/nixpkgs/assets/40547702/848d4670-1d2f-4912-9283-8cc80b89af17)

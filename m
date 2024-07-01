@@ -1,15 +1,20 @@
-From: "michaelfranzl" <michaelfranzl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Regression test for libvirt NSS modules
-Date: Mon, 01 Jul 2024 19:40:34 +0000
-Message-ID: <323728.c2200889131@nixpkgs.nixlore.dev>
-In-Reply-To: <323728@nixpkgs.nixlore.dev>
-References: <323728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] poppler: apply patch for CVE-2024-6239
+Date: Mon, 01 Jul 2024 19:45:58 +0000
+Message-ID: <323876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323728#issuecomment-2200889131
-X-GitHub-Login: michaelfranzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323876
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jchv Confirmed. Through hurry, this PR was based on the old master branch (before we added the fix). I rebased it on the up-to-date master. If you try again, the test will pass. Sorry for the extra roundtrip. At least we now proved the regression :smile:
+Bot-based backport to `release-24.05`, triggered by a label in #323260.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323876
+base-commit: 575a6b813672601f26a0adcbc0836b057bc8aeae

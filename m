@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Mon, 01 Jul 2024 11:54:06 +0000
-Message-ID: <268378.rc1660935096@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 12:20:44 +0000
+Message-ID: <268378.rc1660965917@nixpkgs.nixlore.dev>
 In-Reply-To: <268378.rc1660629560@nixpkgs.nixlore.dev>
 References: <268378@nixpkgs.nixlore.dev> <268378.rc1660629560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1660935096
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1660965917
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Technically yes, however, the trend is to avoid prepending set with `with ...`. This is confusing static analysis tools and LSPs.
+Can't find the reference right now, but we are in the process of pruning instances of the `meta = with lib; ...` abuse. We still use the more local expressions like `platforms = with lib.platforms; ...` though, I think

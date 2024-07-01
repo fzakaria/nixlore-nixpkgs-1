@@ -1,27 +1,27 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] itch: 26.1.3 -> 26.1.9
-Date: Mon, 01 Jul 2024 09:09:21 +0000
-Message-ID: <320861.rc1660724510@nixpkgs.nixlore.dev>
-In-Reply-To: <320861.rc1660309130@nixpkgs.nixlore.dev>
-References: <320861@nixpkgs.nixlore.dev> <320861.rc1660309130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.12.6 -> 1.13.1
+Date: Mon, 01 Jul 2024 09:11:23 +0000
+Message-ID: <320941.rc1660727158@nixpkgs.nixlore.dev>
+In-Reply-To: <320941.rc1659754759@nixpkgs.nixlore.dev>
+References: <320941@nixpkgs.nixlore.dev> <320941.rc1659754759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320861#discussion_r1660724510
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320941#discussion_r1660727158
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/it/itch/package.nix b/pkgs/by-name/it/itch/package.nix
-> @@ -1,95 +1,110 @@
+> diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
+> @@ -53,16 +55,49 @@ let
 > [...]
-> -    stripRoot = false;
-> -    hash = "sha256-4k6afBgOKGs7rzXAtIBpmuQeeT/Va8/0bZgNYjuJhgI=";
-> -  };
-> +    itch-setup = fetchzip {
-> +      url = "https://broth.itch.ovh/itch-setup/linux-amd64/1.26.0/itch-setup.zip";
-> +      stripRoot = false;
-> +      hash = "sha256-5MP6X33Jfu97o5R1n6Og64Bv4ZMxVM0A8lXeQug+bNA=";
-> +    };
+>    sourceRoot = "${src.name}/packages/pyright";
+> -  npmDepsHash = "sha256-ZFuCY2gveimFK5Hztj6k6PkeTpbR7XiyQyS5wPaNNts=";
+> +  npmDepsHash = "sha256-wjwF1OlR9ohrl8gWW7ctVpeCq2Fu2m1XdHOEkXt7zjA=";
+>  
+>    postPatch = ''
+>      chmod +w ../../
+> +    mkdir ../../docstubs
+> +    cp -r ${docstubs}/stubs ../../docstubs
 
-What do you mean with "here"?
+Thanks for this clarification @SomeoneSerge !

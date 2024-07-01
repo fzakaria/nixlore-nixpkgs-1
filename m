@@ -1,67 +1,77 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] system-config-printer: use pep517 build tools
-Date: Mon, 01 Jul 2024 17:22:26 +0000
-Message-ID: <323849.patch.8424135139ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nodejs_18: pin to Python 3.11, fix tests with OpenSSL 3.0.14
+Date: Mon, 01 Jul 2024 17:22:27 +0000
+Message-ID: <323849.patch.7c1177c51466@nixpkgs.nixlore.dev>
 In-Reply-To: <323849@nixpkgs.nixlore.dev>
 References: <323849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323849/commits/8424135139bafc092fca7188f55903ede6e73e83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323849/commits/7c1177c514661cdd8b9592905a234db6068f0d0c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes things build with Python 3.12, for now.
 ---
- .../tools/misc/system-config-printer/default.nix |  6 +++++-
- .../misc/system-config-printer/pep517.patch      | 16 ++++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/misc/system-config-printer/pep517.patch
+ .../web/nodejs/v18-openssl-3.0.14.patch       | 24 +++++++++++++++++++
+ pkgs/development/web/nodejs/v18.nix           |  5 ++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index 907ca3432aea..c94f94f55f2e 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
-       sha256 = "sha256-JCdGmZk2vRn3X1BDxOJaY3Aw8dr0ODVzi0oY20ZWfRs=";
-       excludes = [ "NEWS" ];
-     })
-+
-+    # switch to pep517 build tools
-+    ./pep517.patch
-   ];
- 
-   buildInputs = [
-@@ -44,7 +47,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config gettext libtool autoconf-archive
-     xmlto libxml2 docbook_xml_dtd_412 docbook_xsl desktop-file-utils
--    python3Packages.wrapPython
-+    python3Packages.wrapPython python3Packages.build python3Packages.installer
-+    python3Packages.setuptools python3Packages.wheel
-     wrapGAppsHook3 autoreconfHook gobject-introspection
-   ];
- 
-diff --git a/pkgs/tools/misc/system-config-printer/pep517.patch b/pkgs/tools/misc/system-config-printer/pep517.patch
+diff --git a/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
 new file mode 100644
-index 000000000000..1b02a548564f
+index 000000000000..b63fb8ad1303
 --- /dev/null
-+++ b/pkgs/tools/misc/system-config-printer/pep517.patch
-@@ -0,0 +1,16 @@
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -59,11 +59,11 @@ dbus/org.fedoraproject.Config.Printing.service: dbus/org.fedoraproject.Config.Pr
++++ b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
+@@ -0,0 +1,24 @@
++diff --git a/test/parallel/test-tls-alpn-server-client.js b/test/parallel/test-tls-alpn-server-client.js
++index 522dd34ad2..3f0ee2a0f9 100644
++--- a/test/parallel/test-tls-alpn-server-client.js
+++++ b/test/parallel/test-tls-alpn-server-client.js
++@@ -195,7 +195,8 @@ function TestALPNCallback() {
 + 
-+ # Use distutils to build the module.
-+ all-local: .stamp-distutils-in-builddir config.py cupshelpers/config.py
-+-	$(PYTHON) setup.py build
-++	$(PYTHON) -m build --no-isolation --outdir dist/ --wheel
++     // Callback picks 2nd preference => undefined => ALPN rejected:
++     assert.strictEqual(results[1].server, undefined);
++-    assert.strictEqual(results[1].client.error.code, 'ECONNRESET');
+++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
+++    assert.ok(allowedErrors.includes(results[1].client.error.code), `'${results[1].client.error.code}' was not one of ${allowedErrors}.`);
 + 
-+ # Use distutils to install the module.
-+ install-exec-local: .stamp-distutils-in-builddir
-+-	$(PYTHON) setup.py install --prefix=$(DESTDIR)$(prefix)
-++	$(PYTHON) -m installer --prefix=$(prefix) dist/*.whl
++     TestBadALPNCallback();
++   });
++@@ -218,7 +219,8 @@ function TestBadALPNCallback() {
++   runTest(clientsOptions, serverOptions, function(results) {
++     // Callback returns 'http/5' => doesn't match client ALPN => error & reset
++     assert.strictEqual(results[0].server, undefined);
++-    assert.strictEqual(results[0].client.error.code, 'ECONNRESET');
+++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
+++    assert.ok(allowedErrors.includes(results[0].client.error.code), `'${results[0].client.error.code}' was not one of ${allowedErrors}.`);
 + 
-+ # Uninstall the module, crossing our fingers that we know enough
-+ # about how distutils works to do this.  Unfortunately, distutils
++     TestALPNOptionsCallback();
++   });
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 7f80e2070f38..b44dbc8e51d2 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python3, fetchpatch2, enableNpm ? true }:
++{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python311, fetchpatch2, enableNpm ? true }:
+ 
+ let
+   # Clang 16+ cannot build Node v18 due to -Wenum-constexpr-conversion errors.
+@@ -14,7 +14,7 @@ let
+     inherit openssl;
+     stdenv = ensureCompatibleCC pkgs;
+     buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
+-    python = python3;
++    python = python311;
+   };
+ in
+ buildNodejs {
+@@ -28,6 +28,7 @@ buildNodejs {
+     ./node-npm-build-npm-package-logic.patch
+     ./trap-handler-backport.patch
+     ./use-correct-env-in-tests.patch
++    ./v18-openssl-3.0.14.patch
+     (fetchpatch2 {
+       url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+       hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";

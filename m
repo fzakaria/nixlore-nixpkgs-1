@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
-Date: Mon, 01 Jul 2024 13:36:27 +0000
-Message-ID: <311494.r2151423116@nixpkgs.nixlore.dev>
-In-Reply-To: <311494@nixpkgs.nixlore.dev>
-References: <311494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.abjad: fix build
+Date: Mon, 01 Jul 2024 22:20:00 +0000
+Message-ID: <311252.rc1661593680@nixpkgs.nixlore.dev>
+In-Reply-To: <311252.patch.0cbf75c84e48@nixpkgs.nixlore.dev>
+References: <311252@nixpkgs.nixlore.dev> <311252.patch.0cbf75c84e48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#pullrequestreview-2151423116
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311252#discussion_r1661593680
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/abjad/default.nix b/pkgs/development/python-modules/abjad/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+> +, fetchPypi
+> +, ply
+> +, roman
+> +, uqbar
+> +, pythonOlder
+> +, pytestCheckHook
+> +, lilypond
+> +, typing-extensions
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Can you please remove this reformatting, it's unnecessary

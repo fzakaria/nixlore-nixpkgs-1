@@ -1,26 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] web-archives: init at 0.5.0; libzim-glib: init at 4.0.0; libisocodes: init at 1.2.5
-Date: Mon, 01 Jul 2024 06:52:09 +0000
-Message-ID: <323098.c2199373119@nixpkgs.nixlore.dev>
-In-Reply-To: <323098@nixpkgs.nixlore.dev>
-References: <323098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.77.1 -> 1.77.3
+Date: Mon, 01 Jul 2024 07:01:59 +0000
+Message-ID: <323465.r2150579776@nixpkgs.nixlore.dev>
+In-Reply-To: <323465@nixpkgs.nixlore.dev>
+References: <323465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323098#issuecomment-2199373119
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323465#pullrequestreview-2150579776
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323098` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+LGTM
 
-- web-archives
-
-  4 packages built:
-
-- libisocodes
-- libzim-glib
-- libzim-glib.dev
-- zimlib
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

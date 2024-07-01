@@ -1,15 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 19.0.0-git-2024-06-23 -> 19.0.0-git-2024-06-30
-Date: Mon, 01 Jul 2024 01:48:51 +0000
-Message-ID: <323688.c2198897776@nixpkgs.nixlore.dev>
-In-Reply-To: <323688@nixpkgs.nixlore.dev>
-References: <323688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: fix x86 darwin
+Date: Mon, 01 Jul 2024 01:55:22 +0000
+Message-ID: <323687.c2198915844@nixpkgs.nixlore.dev>
+In-Reply-To: <323687@nixpkgs.nixlore.dev>
+References: <323687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323688#issuecomment-2198897776
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323687#issuecomment-2198915844
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build llvmPackages_git.clang
+Result of `nixpkgs-review pr 323687` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- czkawka

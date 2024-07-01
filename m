@@ -1,26 +1,22 @@
 From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodejs: fix sandboxed build on darwin
-Date: Mon, 01 Jul 2024 10:32:26 +0000
-Message-ID: <262124.rc1660834228@nixpkgs.nixlore.dev>
-In-Reply-To: <262124.rc1659683885@nixpkgs.nixlore.dev>
-References: <262124@nixpkgs.nixlore.dev> <262124.rc1659683885@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 10:32:45 +0000
+Message-ID: <262124.rc1660834638@nixpkgs.nixlore.dev>
+In-Reply-To: <262124.rc1659382017@nixpkgs.nixlore.dev>
+References: <262124@nixpkgs.nixlore.dev> <262124.rc1659382017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1660834228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1660834638
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-> @@ -15,9 +17,11 @@ buildNodejs {
->      ./bypass-darwin-xcrun-node16.patch
->      ./node-npm-build-npm-package-logic.patch
->      ./use-correct-env-in-tests.patch
-> +    ./bin-sh-node-run-v22.patch
->      (fetchpatch2 {
-> -      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
-> -      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
-> +      url = "https://github.com/nodejs/node/pull/53373.patch";
+> diff --git a/pkgs/development/web/nodejs/gyp-patches.nix b/pkgs/development/web/nodejs/gyp-patches.nix
+> @@ -0,0 +1,22 @@
+> +{ fetchpatch }:
+> +let
+> +  name = "gyp-darwin-sandbox.patch";
+> +  url = "https://web.archive.org/web/20240506065753/https://github.com/nodejs/gyp-next/pull/216.patch";
 
 Done.

@@ -1,19 +1,19 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
-Date: Mon, 01 Jul 2024 19:52:22 +0000
-Message-ID: <323866.c2200912546@nixpkgs.nixlore.dev>
-In-Reply-To: <323866@nixpkgs.nixlore.dev>
-References: <323866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam-tui: 0.1.0 -> 0.3.0
+Date: Mon, 01 Jul 2024 19:57:45 +0000
+Message-ID: <323851.c2200919574@nixpkgs.nixlore.dev>
+In-Reply-To: <323851@nixpkgs.nixlore.dev>
+References: <323851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#issuecomment-2200912546
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323851#issuecomment-2200919574
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just to be clear, substituteInPlace does not allow for regexes. Would you be okay with unrolling (as|gcc|g++) to 3 similar copies of --replace-fail?
+Result of `nixpkgs-review pr 323851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, right. I only suggested it because I think it's common in nixpkgs. But actually, I think it might be more obvious this way, so let's keep it like this if you're fine with it
+  1 package built:
 
-I'll approve once I get a chance to test it, should be pretty soon
+- steam-tui

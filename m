@@ -1,17 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove rossabaker
-Date: Mon, 01 Jul 2024 21:45:35 +0000
-Message-ID: <323879.r2152294768@nixpkgs.nixlore.dev>
-In-Reply-To: <323879@nixpkgs.nixlore.dev>
-References: <323879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {mullvad,tor}-browser: Add mimeTypes
+Date: Mon, 01 Jul 2024 21:50:29 +0000
+Message-ID: <323795.r2152299464@nixpkgs.nixlore.dev>
+In-Reply-To: <323795@nixpkgs.nixlore.dev>
+References: <323795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323879#pullrequestreview-2152294768
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323795#pullrequestreview-2152299464
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Can you do the same change for `tor-browser` as well?

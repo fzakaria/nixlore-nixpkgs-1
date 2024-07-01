@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: fix typo
-Date: Mon, 01 Jul 2024 05:35:22 +0000
-Message-ID: <323667.merged.1719812122@nixpkgs.nixlore.dev>
-In-Reply-To: <323667@nixpkgs.nixlore.dev>
-References: <323667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retext: remove unfree dependency
+Date: Mon, 01 Jul 2024 05:38:34 +0000
+Message-ID: <323677.c2199278345@nixpkgs.nixlore.dev>
+In-Reply-To: <323677@nixpkgs.nixlore.dev>
+References: <323677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323667
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323677#issuecomment-2199278345
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b753fb3c635639dffd9915d10e2e32ba3525fc6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4177

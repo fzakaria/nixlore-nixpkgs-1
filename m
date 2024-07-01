@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gambatte: unstable-2024-06-21 -> unstable-2024-06-29
-Date: Mon, 01 Jul 2024 08:38:16 +0000
-Message-ID: <323752.patch.8ed0c5e90da1@nixpkgs.nixlore.dev>
-In-Reply-To: <323752@nixpkgs.nixlore.dev>
-References: <323752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jaxlib: fetchAttrs reproducibility
+Date: Mon, 01 Jul 2024 08:39:08 +0000
+Message-ID: <323681.rc1660683189@nixpkgs.nixlore.dev>
+In-Reply-To: <323681.rc1660344283@nixpkgs.nixlore.dev>
+References: <323681@nixpkgs.nixlore.dev> <323681.rc1660344283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323752/commits/8ed0c5e90da1cb22128ed4b8bebde158ebf6cbaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681#discussion_r1660683189
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -374,13 +374,20 @@ let
+> [...]
+> +              x86_64-linux = "";
+> +              aarch64-linux = "";
+>              }
+>          ).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
+> +
+> +        # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
+> +        preInstall = ''
+> +          cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 68b326eed1f6..30795fb44b8d 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -348,10 +348,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "gambatte-libretro",
--            "rev": "594422484170a0a075d02d702d3367819c9d4e1a",
--            "hash": "sha256-pCoQ+9Sx4dBhbnJTQ00nJAb8ooUp/6pVxTdGtL2tX0c="
-+            "rev": "5d47507d3e25354478b216111b30741868d0362b",
-+            "hash": "sha256-PkvV3ALtC53v+Te9lGuUWeOfXr8CZSxCdClgS59vpns="
-         },
--        "version": "unstable-2024-06-21"
-+        "version": "unstable-2024-06-29"
-     },
-     "genesis-plus-gx": {
-         "fetcher": "fetchFromGitHub",
+Not sure we can do that to all of `$bazelOut/`, but at least to `$bazelOut/external/go_sdk`? Ideally, I suppose, we'd only leave the bare minimum unmasked, but let's start small:)

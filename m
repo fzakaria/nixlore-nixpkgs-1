@@ -1,27 +1,22 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.7 -> 4.8.8
-Date: Mon, 01 Jul 2024 22:54:47 +0000
-Message-ID: <322656.rc1661614239@nixpkgs.nixlore.dev>
-In-Reply-To: <322656.rc1661583881@nixpkgs.nixlore.dev>
-References: <322656@nixpkgs.nixlore.dev> <322656.rc1661583881@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 22:57:01 +0000
+Message-ID: <322656.c2201317059@nixpkgs.nixlore.dev>
+In-Reply-To: <322656@nixpkgs.nixlore.dev>
+References: <322656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322656#discussion_r1661614239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322656#issuecomment-2201317059
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-> @@ -26,16 +26,16 @@
-> [...]
-> +  disabled = pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
->      owner = "devitocodes";
->      repo = "devito";
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-UEj3WXRBaEOMX+wIDUjE6AP30QSSBUJHzNh3Kp/2AkE=";
-> +    hash = "sha256-32q8Et7wneUi7wktJpyKGdzjdAtti5Nlr/tzWPS4SXU=";
+Result of `nixpkgs-review pr 322656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done, thanks
+  4 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

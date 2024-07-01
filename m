@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init
-Date: Mon, 01 Jul 2024 07:58:04 +0000
-Message-ID: <268378.r2150683663@nixpkgs.nixlore.dev>
-In-Reply-To: <268378@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2023.08.18-8 -> 2023.11.17-17
+Date: Mon, 01 Jul 2024 09:36:58 +0000
+Message-ID: <268129.c2199686418@nixpkgs.nixlore.dev>
+In-Reply-To: <268129@nixpkgs.nixlore.dev>
+References: <268129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#pullrequestreview-2150683663
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268129#issuecomment-2199686418
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ok, found it: it was the update to Qt 6.7 (2c35581d1df9). Upstream issue: https://github.com/organicmaps/organicmaps/issues/7838

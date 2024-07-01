@@ -1,19 +1,27 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
-Date: Mon, 01 Jul 2024 14:11:49 +0000
-Message-ID: <322600.r2151508192@nixpkgs.nixlore.dev>
-In-Reply-To: <322600@nixpkgs.nixlore.dev>
-References: <322600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: fix building without systemd
+Date: Mon, 01 Jul 2024 14:16:10 +0000
+Message-ID: <322836.rc1661125929@nixpkgs.nixlore.dev>
+In-Reply-To: <322836.rc1657013966@nixpkgs.nixlore.dev>
+References: <322836@nixpkgs.nixlore.dev> <322836.rc1657013966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#pullrequestreview-2151508192
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836#discussion_r1661125929
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/networkmanager/without-systemd.patch b/pkgs/tools/networking/networkmanager/without-systemd.patch
+> @@ -0,0 +1,67 @@
+> [...]
+> +index e664a4a720..7ba502086f 100644
+> +--- a/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
+> ++++ b/src/libnm-systemd-core/src/libsystemd-network/sd-dhcp-duid.c
+> +@@ -193,6 +193,7 @@ int sd_dhcp_duid_set_en(sd_dhcp_duid *duid) {
+> +         return 0;
+> + }
+> +
+> ++#if 0
 
-Looks good to me. Thanks!
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+I didn't know that they vendor that file. Now this make sense.

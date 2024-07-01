@@ -1,17 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
-Date: Mon, 01 Jul 2024 21:05:41 +0000
-Message-ID: <317786.c2201071616@nixpkgs.nixlore.dev>
-In-Reply-To: <317786@nixpkgs.nixlore.dev>
-References: <317786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.65 -> 0.66, iwd: 2.17 -> 2.18
+Date: Mon, 01 Jul 2024 22:03:07 +0000
+Message-ID: <317558.c2201154854@nixpkgs.nixlore.dev>
+In-Reply-To: <317558@nixpkgs.nixlore.dev>
+References: <317558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#issuecomment-2201071616
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317558#issuecomment-2201154854
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I don’t think tpm2-tss supports macOS. It’s trivial to convince build system to actually build for macOS, but the code uses `uchar.h` header (that is not available on macOS) in a few places and I gave up at that point.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There seems to be an upstream issue for macOS support, https://github.com/tpm2-software/tpm2-tss/issues/2629
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4184

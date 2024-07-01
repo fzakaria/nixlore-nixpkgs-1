@@ -1,34 +1,17 @@
-From: "abysssol" <abysssol@pm.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: add `rocmPath` to `LD_LIBRARY_PATH` in wrapper
-Date: Mon, 01 Jul 2024 23:27:00 +0000
-Message-ID: <323900.patch.559cffd86496@nixpkgs.nixlore.dev>
-In-Reply-To: <323900@nixpkgs.nixlore.dev>
-References: <323900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: fix command paths
+Date: Mon, 01 Jul 2024 23:32:41 +0000
+Message-ID: <323685.r2152400975@nixpkgs.nixlore.dev>
+In-Reply-To: <323685@nixpkgs.nixlore.dev>
+References: <323685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323900/commits/559cffd86496c98a404c0ad767aaa740fa79baf2
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323685#pullrequestreview-2152400975
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pr #323249 removed `rocmPath` from `LD_LIBRARY_PATH`, but the comment
-> since `rocmPath` is in `LD_LIBRARY_PATH`, ollama uses rocm correctly
+I disagree with this change. These are just defaults and work fine if the user has them installed and in PATH. They are optional dependencies and the user may choose completely different tools to use instead. foot is even functional if no tool set here is available.
 
-makes me think I already tested this and that it doesn't work
----
- pkgs/by-name/ol/ollama/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 8d27dec89402..e7f76f55ac02 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -126,6 +126,7 @@ let
-     # until these llama-cpp binaries can have their runpath patched
-     "--suffix LD_LIBRARY_PATH : '${addDriverRunpath.driverLink}/lib'"
-   ] ++ lib.optionals enableRocm [
-+    "--suffix LD_LIBRARY_PATH : '${rocmPath}'"
-     "--set-default HIP_PATH '${rocmPath}'"
-   ];
-   wrapperArgs = builtins.concatStringsSep " " wrapperOptions;
+By patching them in, we make those two extra store paths a hard dependency of foot that always needs to be downloaded which isn't necessarily the user's intent. If the user wants to achieve the same (absolute paths to these tools) it is still possible via `foot.ini`.

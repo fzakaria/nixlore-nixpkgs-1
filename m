@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: fix darwin bundle
-Date: Mon, 01 Jul 2024 22:33:11 +0000
-Message-ID: <323891.merged.1719873191@nixpkgs.nixlore.dev>
-In-Reply-To: <323891@nixpkgs.nixlore.dev>
-References: <323891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: fix x86 darwin
+Date: Mon, 01 Jul 2024 22:35:37 +0000
+Message-ID: <323687.r2152342393@nixpkgs.nixlore.dev>
+In-Reply-To: <323687@nixpkgs.nixlore.dev>
+References: <323687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323891
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323687#pullrequestreview-2152342393
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 60b403474e444020de3a377a12c1a1ec24466f0c.
+Approved.
+
+Oh noes, this will break nice rendering on [zh.fail](https://zh.fail/failed/by-maintainer/0x4A6F.html).
+
+Thanks :heart:
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

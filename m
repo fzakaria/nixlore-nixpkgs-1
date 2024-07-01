@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: 5.7.0 -> 5.8.1
-Date: Mon, 01 Jul 2024 10:33:39 +0000
-Message-ID: <322381.merged.1719830019@nixpkgs.nixlore.dev>
-In-Reply-To: <322381@nixpkgs.nixlore.dev>
-References: <322381@nixpkgs.nixlore.dev>
+Subject: Re: ZeroTier One: ERROR: unable to parse local.conf (root element is not a JSON object)
+Date: Mon, 01 Jul 2024 11:27:33 +0000
+Message-ID: <322083.c2199896161@nixpkgs.nixlore.dev>
+In-Reply-To: <322083@nixpkgs.nixlore.dev>
+References: <322083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322381
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322083#issuecomment-2199896161
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51e3f50964117b54ef440601be51c53d59bbc2a8.
+Maybe a systemd-tmpfiles rule that deletes this file that is only enable `lib.mkIf services.zerotierone.localConf == null`?

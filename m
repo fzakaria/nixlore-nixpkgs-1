@@ -1,27 +1,17 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dssat: init at 4.8.2.12
-Date: Tue, 25 Jun 2024 14:12:58 +0000
-Message-ID: <315025.rc1652902539@nixpkgs.nixlore.dev>
-In-Reply-To: <315025.rc1652874806@nixpkgs.nixlore.dev>
-References: <315025@nixpkgs.nixlore.dev> <315025.rc1652874806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dav1d: 1.4.1 -> 1.4.3
+Date: Mon, 01 Jul 2024 22:03:09 +0000
+Message-ID: <315049.c2201154900@nixpkgs.nixlore.dev>
+In-Reply-To: <315049@nixpkgs.nixlore.dev>
+References: <315049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315025#discussion_r1652902539
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315049#issuecomment-2201154900
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ds/dssat/package.nix b/pkgs/by-name/ds/dssat/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    cp ${charLimitPatch} ./limit-path.patch
-> +    ${lib.getExe' dos2unix "unix2dos"} ./limit-path.patch
-> +    patch --binary -p1 < ./limit-path.patch
-> +    runHook postPatchPhase
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    cmake
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you @OPNA2608 , all changed applied! :+1:
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4184

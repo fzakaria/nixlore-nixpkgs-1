@@ -1,49 +1,53 @@
-From: "Ross A. Baker" <ross@rossabaker.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove rossabaker
-Date: Mon, 01 Jul 2024 20:21:41 +0000
-Message-ID: <323879.patch.94361406065c@nixpkgs.nixlore.dev>
-In-Reply-To: <323879@nixpkgs.nixlore.dev>
-References: <323879@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ethr
+Date: Mon, 01 Jul 2024 20:22:26 +0000
+Message-ID: <323873.c2200957067@nixpkgs.nixlore.dev>
+In-Reply-To: <323873@nixpkgs.nixlore.dev>
+References: <323873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323879/commits/94361406065c2d79d61d1dc2dc0464352311ccc5
-X-GitHub-Login: rossabaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323873#issuecomment-2200957067
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix       | 6 ------
- pkgs/by-name/hy/hyperlink/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+```nix
+{ lib
+, buildGoModule
+, fetchFromGitHub
+}: buildGoModule rec {
+  pname = "ethr";
+  version = "1.0.0";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b25d85090944..f99876f05219 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17350,12 +17350,6 @@
-     github = "roshaen";
-     githubId = 58213083;
-   };
--  rossabaker = {
--    name = "Ross A. Baker";
--    email = "ross@rossabaker.com";
--    github = "rossabaker";
--    githubId = 142698;
--  };
-   RossComputerGuy = {
-     name = "Tristan Ross";
-     email = "tristan.ross@midstall.com";
-diff --git a/pkgs/by-name/hy/hyperlink/package.nix b/pkgs/by-name/hy/hyperlink/package.nix
-index 4bf253c030f7..8f89a0081062 100644
---- a/pkgs/by-name/hy/hyperlink/package.nix
-+++ b/pkgs/by-name/hy/hyperlink/package.nix
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Very fast link checker for CI";
-     homepage = "https://github.com/untitaker/hyperlink";
-     license = licenses.mit;
--    maintainers = [ maintainers.rossabaker ];
-+    maintainers = [ ];
-     mainProgram = "hyperlink";
-   };
- }
+  src = fetchFromGitHub {
+    owner = "microsoft";
+    repo = "ethr";
+    rev = "v${version}";
+    hash = "sha256-MBbQbKE4QSqYtiKl1hlx7SzvT2uEPcgvLVM127iB5DU";
+  };
+
+  vendorHash = "";  # TODO
+
+  meta = {
+    description = "Ethr is a Comprehensive Network Measurement Tool for TCP, UDP & ICMP.";
+    homepage = "https://github.com/microsoft/ethr";
+    changelog = "https://github.com/microsoft/ethr/releases/tag/${src.rev}";
+    license = lib.licenses.mit;
+  };
+}
+```
+
+During build we get:
+```
+go: github.com/microsoft/ethr imports
+        golang.org/x/net/icmp: no required module provides package golang.org/x/net/icmp; to add it:
+        go get golang.org/x/net/icmp
+go: github.com/microsoft/ethr imports
+        golang.org/x/net/ipv4: no required module provides package golang.org/x/net/ipv4; to add it:
+        go get golang.org/x/net/ipv4
+go: github.com/microsoft/ethr imports
+        golang.org/x/net/ipv6: no required module provides package golang.org/x/net/ipv6; to add it:
+        go get golang.org/x/net/ipv6
+```
+Not quiet sure how to adress these errors, because this is the first go module I'm trying to package, maybe someone can work with the above...

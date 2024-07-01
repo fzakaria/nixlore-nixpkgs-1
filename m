@@ -1,20 +1,25 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] envoy: 1.30.2 -> 1.30.3
-Date: Mon, 01 Jul 2024 12:49:15 +0000
-Message-ID: <323784.c2200057696@nixpkgs.nixlore.dev>
-In-Reply-To: <323784@nixpkgs.nixlore.dev>
-References: <323784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python312Packages.libfdt: fix build
+Date: Mon, 01 Jul 2024 12:50:01 +0000
+Message-ID: <323773.rc1661005575@nixpkgs.nixlore.dev>
+In-Reply-To: <323773.rc1660883263@nixpkgs.nixlore.dev>
+References: <323773@nixpkgs.nixlore.dev> <323773.rc1660883263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323784#issuecomment-2200057696
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323773#discussion_r1661005575
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+> @@ -53,6 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git/patch/?id=3fbfdd08afd2a7a25b27433f6f5678c0fe694721";
+>        hash = "sha256-skK8m1s4xkK6x9AqzxiEK+1uMEmS27dBI1CdEXNFTfU=";
+>      })
+> +
+> +    # pylibfdt: fix get_mem_rsv for newer Python versions
+> +    (fetchpatch {
+> +      url = "https://github.com/dgibson/dtc/commit/822123856980f84562406cc7bd1d4d6c2b8bc184.patch";
 
-  2 packages built:
-
-- envoy
-- pomerium
+(But it doesn't really matter, if the rest of the file is already using that repo…)

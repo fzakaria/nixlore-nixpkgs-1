@@ -1,15 +1,25 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: fix command paths
-Date: Mon, 01 Jul 2024 23:39:18 +0000
-Message-ID: <323685.closed.1719877158@nixpkgs.nixlore.dev>
-In-Reply-To: <323685@nixpkgs.nixlore.dev>
-References: <323685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkice: 1.4 -> 1.5
+Date: Mon, 01 Jul 2024 23:42:05 +0000
+Message-ID: <323880.r2152408262@nixpkgs.nixlore.dev>
+In-Reply-To: <323880@nixpkgs.nixlore.dev>
+References: <323880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323685
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323880#pullrequestreview-2152408262
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Result of `nixpkgs-review pr 323880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- darkice
+
+Built and tested.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

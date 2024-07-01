@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openssh:_9.7p1_->_9.8p1_(fixes_CVE-2024-6387_?= =?utf-8?q?=E2=80=9CregreSSHion=E2=80=9D_RCE)?=
-Date: Mon, 01 Jul 2024 09:23:29 +0000
-Message-ID: <323753.c2199658842@nixpkgs.nixlore.dev>
-In-Reply-To: <323753@nixpkgs.nixlore.dev>
-References: <323753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.nxengine: unstable-2023-02-21 -> unstable-2024-06-28
+Date: Mon, 01 Jul 2024 09:26:20 +0000
+Message-ID: <323737.r2150881622@nixpkgs.nixlore.dev>
+In-Reply-To: <323737@nixpkgs.nixlore.dev>
+References: <323737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323753#issuecomment-2199658842
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323737#pullrequestreview-2150881622
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stable backports:
-* https://github.com/NixOS/nixpkgs/pull/323761
-* https://github.com/NixOS/nixpkgs/pull/323765
+Approved.
 
-Working on `openssh_{hpn,gssapi}` now.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

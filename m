@@ -1,15 +1,15 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq won't install anymore with electron 28
-Date: Sun, 30 Jun 2024 22:12:24 +0000
-Message-ID: <321540.c2198773800@nixpkgs.nixlore.dev>
-In-Reply-To: <321540@nixpkgs.nixlore.dev>
-References: <321540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/prosody:_provide_an_(internal)_escape_hat?= =?utf-8?q?ch_for_overriding_the_=E2=80=A6?=
+Date: Mon, 01 Jul 2024 01:26:13 +0000
+Message-ID: <321061.c2198869531@nixpkgs.nixlore.dev>
+In-Reply-To: <321061@nixpkgs.nixlore.dev>
+References: <321061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321540#issuecomment-2198773800
-X-GitHub-Login: relief-melone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321061#issuecomment-2198869531
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will check out the patch. Forgot to mention though that the branch I am testing this stuff now is not main but feature.webdav. Sorry for the confusion.
+@ofborg test prosody

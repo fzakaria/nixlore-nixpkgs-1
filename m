@@ -1,51 +1,64 @@
-From: "davisrichard437" <davisrichard437@users.noreply.github.com>
+From: "Richard Davis" <davisrichard437@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fiji: 20201104-1356 -> 20240614-2117
-Date: Mon, 01 Jul 2024 19:18:07 +0000
-Message-ID: <323874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fiji: 20201104-1356 -> 20240614-2117
+Date: Mon, 01 Jul 2024 19:18:08 +0000
+Message-ID: <323874.patch.efc2e01c0fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <323874@nixpkgs.nixlore.dev>
+References: <323874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323874/commits/efc2e01c0fc2f278ef5bfc66d2a5d57dd7f7aa00
 X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates FIJI, a powerful image analysis tool, and adds myself as a maintainer. The previous maintainer orphaned the package 8 months ago and the package hasn't been updated since it was added in 2020.
-
-A note as well: I am unable to run `nixpkgs-review` on my laptop. Any assistance would be appreciated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Most recent release:
+https://github.com/fiji/fiji/releases/tag/fiji-2.15.1
 ---
+ pkgs/applications/graphics/fiji/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323874
-base-commit: 8771487f791ba0a5fa9c56531fad8cb58643b6e4
+diff --git a/pkgs/applications/graphics/fiji/default.nix b/pkgs/applications/graphics/fiji/default.nix
+index c5f4d08f30e4..e4f8b646b4da 100644
+--- a/pkgs/applications/graphics/fiji/default.nix
++++ b/pkgs/applications/graphics/fiji/default.nix
+@@ -7,19 +7,21 @@
+ , makeDesktopItem
+ , copyDesktopItems
+ , runtimeShell
++, unzip
+ }:
++
+ stdenv.mkDerivation rec {
+   pname = "fiji";
+-  version = "20201104-1356";
++  version = "20240614-2117";
+ 
+   src = fetchurl {
+-    url = "https://downloads.imagej.net/${pname}/archive/${version}/${pname}-nojre.tar.gz";
+-    sha256 = "1jv4wjjkpid5spr2nk5xlvq3hg687qx1n5zh8zlw48y1y09c4q7a";
++    url = "https://downloads.imagej.net/${pname}/archive/${version}/${pname}-nojre.zip";
++    sha256 = "sha256-OCNnN8CYniNEIfKRHRBoJ3Fo+u5AwXoPJAzUCc4P+f0=";
+   };
+ 
+   dontBuild = true;
+ 
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper copyDesktopItems ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper copyDesktopItems unzip ];
+   buildInputs = [ stdenv.cc.cc.lib ];
+ 
+   desktopItems = [
+@@ -46,10 +48,11 @@ stdenv.mkDerivation rec {
+     cp -R * $out/fiji
+     rm -f $out/fiji/jars/imagej-updater-*.jar
+ 
+-    # Disgusting hack to stop a local desktop entry being created
++    # Don't create a local desktop entry and avoid deprecated garbage
++    # collection option
+     cat <<EOF > $out/bin/.fiji-launcher-hack
+     #!${runtimeShell}
+-    exec \$($out/fiji/ImageJ-linux64 --dry-run "\$@")
++    exec \$($out/fiji/ImageJ-linux64 --default-gc --dry-run "\$@")
+     EOF
+     chmod +x $out/bin/.fiji-launcher-hack
+ 

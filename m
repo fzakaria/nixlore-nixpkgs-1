@@ -1,16 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 30 Jun 2024 21:36:02 +0000
-Message-ID: <272380.r2150198168@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 03:28:07 +0000
+Message-ID: <272380.rc1660409944@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.rc1660311065@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.rc1660311065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-2150198168
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1660409944
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like my earlier explanation was unclear.
-If I got my suggestions right, they avoid problems with [plugins](https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1660230735) and [`NIX_PATH`](https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1657865716).
+> diff --git a/pkgs/build-support/gradle/update-deps.nix b/pkgs/build-support/gradle/update-deps.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +  trap "kill '$MITM_CACHE_PID'" SIGINT SIGTERM ERR EXIT
+> +  export MITM_CACHE_CERT_DIR="$PWD"
+> +  export MITM_CACHE_CA="$MITM_CACHE_CERT_DIR/ca.cer"
+> +  popd
+> +  useBwrap="''${USE_BWRAP:-${toString useBwrap}}"
+> +  nixShell="$(${coreutils}/bin/mktemp --suffix=.nix)"
+> +  trap "${coreutils}/bin/rm -f '$nixShell'" SIGINT SIGTERM ERR EXIT
+> +  echo "${code'}" > "$nixShell"
+
+Thanks, this works, although `pkg` can be clunky to pass to `updateScript`, so I left the `pname` argument. `attrPath` is good to have too, because it's used for update script combinators.

@@ -1,17 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: 2024_05_23.765eb0b -> 2024_06_24.1ee2eca
-Date: Mon, 01 Jul 2024 07:03:27 +0000
-Message-ID: <318598.r2150582239@nixpkgs.nixlore.dev>
-In-Reply-To: <318598@nixpkgs.nixlore.dev>
-References: <318598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raze: init at 1.10.2
+Date: Mon, 01 Jul 2024 08:12:14 +0000
+Message-ID: <318921.r2150718491@nixpkgs.nixlore.dev>
+In-Reply-To: <318921@nixpkgs.nixlore.dev>
+References: <318921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318598#pullrequestreview-2150582239
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318921#pullrequestreview-2150718491
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Reviewed-by: azahi <azahi@users.noreply.github.com>

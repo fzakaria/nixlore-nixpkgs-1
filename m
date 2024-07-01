@@ -1,17 +1,29 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.5 -> 3.5.1
-Date: Mon, 01 Jul 2024 17:59:06 +0000
-Message-ID: <323684.r2151984715@nixpkgs.nixlore.dev>
-In-Reply-To: <323684@nixpkgs.nixlore.dev>
-References: <323684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: remove __attrsFailEvaluation
+Date: Mon, 01 Jul 2024 18:01:30 +0000
+Message-ID: <323860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323684#pullrequestreview-2151984715
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323860
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+The test (`nix-build pkgs/test/release/default.nix`) continues to pass without this preventative measure.
+
+This line was added in #269356.
+
+It adds these paths: https://gist.github.com/philiptaron/78df3a1b0f9d245c25986552bd1eff26
+
+## Things done
+
+- [x] Tested, as applicable:
+  - [x] `nix-build pkgs/test/release/default.nix`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323860
+base-commit: cfdae65b07b95ddd0bddd3af65e171fffd2f85e2

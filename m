@@ -1,15 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive: Nearly unreadable text in some panels
-Date: Mon, 01 Jul 2024 08:22:39 +0000
-Message-ID: <323296.c2199536304@nixpkgs.nixlore.dev>
-In-Reply-To: <323296@nixpkgs.nixlore.dev>
-References: <323296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: remove dependency on`linuxPackages.nvidia_x11`, use `autoAddDriverRunpath` instead
+Date: Mon, 01 Jul 2024 08:24:14 +0000
+Message-ID: <323249.rc1660663967@nixpkgs.nixlore.dev>
+In-Reply-To: <323249.rc1659792351@nixpkgs.nixlore.dev>
+References: <323249@nixpkgs.nixlore.dev> <323249.rc1659792351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323296#issuecomment-2199536304
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323249#discussion_r1660663967
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce in KDE/Plasma. Maybe this is Gnome, or at least non-KDE specific? Can you post the warnings from the console (which are clipped in the screenshot) in detail here? It seems like there is some warning about color schemes that I don't have.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -118,16 +118,12 @@ let
+> [...]
+> -    rocmPath
+> -  ] ++ lib.optionals enableCuda [
+> -    linuxPackages.nvidia_x11
+> -  ];
+> -  wrapperOptions = builtins.concatStringsSep " " ([
+> -    "--suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}'"
+> +  wrapperOptions = [
+> +    "--suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib'"
+
+The `${addDriverRunpath.driverLink}/lib` comment still applies:)

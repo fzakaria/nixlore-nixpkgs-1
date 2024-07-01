@@ -1,15 +1,36 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.81.2 -> 2.83.0
-Date: Mon, 01 Jul 2024 14:03:53 +0000
-Message-ID: <323793.merged.1719842633@nixpkgs.nixlore.dev>
-In-Reply-To: <323793@nixpkgs.nixlore.dev>
-References: <323793@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_linux-wallpaperengine_2023-09-23_=E2=86=92_late?= =?utf-8?q?st_git?=
+Date: Mon, 01 Jul 2024 14:11:55 +0000
+Message-ID: <323814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323793
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323814
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7b5a7acec5ca5d78a033cb28c6a8406e1fcf823.
+- Package name: linux-wallpaperengine
+- Latest released version: 2023-09-23
+- Current version on the unstable channel: 2023-09-23
+- Current version on the stable/release channel: 2023-09-23
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@eclairevoyant
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323814

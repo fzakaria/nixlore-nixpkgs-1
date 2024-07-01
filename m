@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] envoy: 1.30.3 -> 1.30.4
-Date: Mon, 01 Jul 2024 17:07:34 +0000
-Message-ID: <323804.merged.1719853654@nixpkgs.nixlore.dev>
-In-Reply-To: <323804@nixpkgs.nixlore.dev>
-References: <323804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-xwin: 0.17.0 -> 0.17.1
+Date: Mon, 01 Jul 2024 17:07:38 +0000
+Message-ID: <323808.r2151857947@nixpkgs.nixlore.dev>
+In-Reply-To: <323808@nixpkgs.nixlore.dev>
+References: <323808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323804
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323808#pullrequestreview-2151857947
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 575a6b813672601f26a0adcbc0836b057bc8aeae.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

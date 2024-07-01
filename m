@@ -1,30 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jaxlib: fetchAttrs reproducibility
-Date: Mon, 01 Jul 2024 08:25:00 +0000
-Message-ID: <323681.rc1660665019@nixpkgs.nixlore.dev>
-In-Reply-To: <323681.rc1660344283@nixpkgs.nixlore.dev>
-References: <323681@nixpkgs.nixlore.dev> <323681.rc1660344283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.77.1 -> 1.77.3
+Date: Mon, 01 Jul 2024 08:27:17 +0000
+Message-ID: <323736.r2150750727@nixpkgs.nixlore.dev>
+In-Reply-To: <323736@nixpkgs.nixlore.dev>
+References: <323736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681#discussion_r1660665019
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323736#pullrequestreview-2150750727
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -374,13 +374,20 @@ let
-> [...]
-> +              x86_64-linux = "";
-> +              aarch64-linux = "";
->              }
->          ).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
-> +
-> +        # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
-> +        preInstall = ''
-> +          cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
+Approved.
 
-alternativley (needs findutils and moreutils)
-```
-find -name "*.json" -exec sh -c "jq --sort-keys < {} | sponge {}" \;
-```
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

@@ -1,69 +1,50 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pidginPackages: move __attrsFailEvaluation to allow deeper evaluation
-Date: Mon, 01 Jul 2024 18:24:52 +0000
-Message-ID: <323867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pidginPackages: move __attrsFailEvaluation to allow deeper evaluation
+Date: Mon, 01 Jul 2024 18:24:53 +0000
+Message-ID: <323867.patch.3abc5f7093e5@nixpkgs.nixlore.dev>
+In-Reply-To: <323867@nixpkgs.nixlore.dev>
+References: <323867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323867/commits/3abc5f7093e5849eccc7e1ab82a48861c4ac4489
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The test (`nix-build pkgs/test/release/default.nix`) test continues to pass.
-
-These lines were added in https://github.com/NixOS/nixpkgs/pull/269356.
-
-New derivations reported:
-
-```diff
---- /dev/fd/63	2024-07-04 10:21:33.667962671 -0700
-+++ /dev/fd/62	2024-07-04 10:21:33.667962671 -0700
-@@ -51996,8 +51996,34 @@
-   "pidginPackages.pidgin-sipe",
-   "pidginPackages.pidgin-skypeweb",
-   "pidginPackages.pidgin-window-merge",
-   "pidginPackages.pidgin-xmpp-receipts",
-+  "pidginPackages.pidginPackages.pidgin",
-+  "pidginPackages.pidginPackages.pidgin-carbons",
-+  "pidginPackages.pidginPackages.pidgin-indicator",
-+  "pidginPackages.pidginPackages.pidgin-latex",
-+  "pidginPackages.pidginPackages.pidgin-mra",
-+  "pidginPackages.pidginPackages.pidgin-msn-pecan",
-+  "pidginPackages.pidginPackages.pidgin-opensteamworks",
-+  "pidginPackages.pidginPackages.pidgin-osd",
-+  "pidginPackages.pidginPackages.pidgin-otr",
-+  "pidginPackages.pidginPackages.pidgin-sipe",
-+  "pidginPackages.pidginPackages.pidgin-skypeweb",
-+  "pidginPackages.pidginPackages.pidgin-window-merge",
-+  "pidginPackages.pidginPackages.pidgin-xmpp-receipts",
-+  "pidginPackages.pidginPackages.purple-discord",
-+  "pidginPackages.pidginPackages.purple-facebook",
-+  "pidginPackages.pidginPackages.purple-googlechat",
-+  "pidginPackages.pidginPackages.purple-hangouts",
-+  "pidginPackages.pidginPackages.purple-lurch",
-+  "pidginPackages.pidginPackages.purple-matrix",
-+  "pidginPackages.pidginPackages.purple-mm-sms",
-+  "pidginPackages.pidginPackages.purple-plugin-pack",
-+  "pidginPackages.pidginPackages.purple-signald",
-+  "pidginPackages.pidginPackages.purple-slack",
-+  "pidginPackages.pidginPackages.purple-vk-plugin",
-+  "pidginPackages.pidginPackages.purple-xmpp-http-upload",
-+  "pidginPackages.pidginPackages.tdlib-purple",
-   "pidginPackages.purple-discord",
-   "pidginPackages.purple-facebook",
-   "pidginPackages.purple-googlechat",
-   "pidginPackages.purple-hangouts",
-```
-
-## Things done
-
-- [x] Tested, as applicable:
-  - [x] `nix-build pkgs/test/release/default.nix`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The test (`nix-build pkgs/test/release/default.nix`) continues to pass.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/323867
-base-commit: 225b5d75242add18ffaf67579acb6549510ca2f7
+ .../instant-messengers/pidgin/pidgin-plugins/default.nix     | 3 ++-
+ pkgs/top-level/all-packages.nix                              | 5 +----
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
+index 4d4fa9521fc4..09d7bed922ee 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
+@@ -14,7 +14,8 @@ lib.makeScope newScope (self:
+       plugins = [];
+     };
+ 
+-    pidginPackages = self;
++    # Prevent `pkgs/top-level/release-attrpaths-superset.nix` from recursing here.
++    pidginPackages = self // { pidginPackages = self.pidginPackages // { __attrsFailEvaluation = true; }; };
+ 
+     pidgin-indicator = callPackage ./pidgin-indicator { };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc27ad457ee3..da5d8ddee2ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33436,10 +33436,7 @@ with pkgs;
+ 
+   picosnitch = callPackage ../tools/networking/picosnitch { };
+ 
+-  pidginPackages =
+-    let pidgin-plugins =
+-          recurseIntoAttrs (callPackage ../applications/networking/instant-messengers/pidgin/pidgin-plugins { });
+-    in pidgin-plugins // { pidginPackages = pidgin-plugins.pidginPackages // { __attrsFailEvaluation = true; }; };
++  pidginPackages = callPackage ../applications/networking/instant-messengers/pidgin/pidgin-plugins { };
+ 
+   inherit (pidginPackages) pidgin;
+ 

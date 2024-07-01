@@ -1,32 +1,19 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: huginn
-Date: Mon, 01 Jul 2024 12:50:19 +0000
-Message-ID: <323799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix SSH in initrd
+Date: Mon, 01 Jul 2024 12:50:56 +0000
+Message-ID: <323796.c2200061226@nixpkgs.nixlore.dev>
+In-Reply-To: <323796@nixpkgs.nixlore.dev>
+References: <323796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323799
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323796#issuecomment-2200061226
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> What makes the scripted initrd more complex?
 
-Huginn is a system for building agents that perform automated tasks for you online. They can read the web, watch for events, and take actions on your behalf. Huginn's Agents create and consume events, propagating them along a directed graph. Think of it as a hackable version of IFTTT or Zapier on your own server.
+Partially my lack of experience with it and with the nuke-refs stuff and lib-copying that's going on in there.
 
-**Metadata**
-
-* homepage URL: https://github.com/huginn/huginn
-* source URL: https://github.com/huginn/huginn
-* license: mit
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323799
+`sshd-session` lives in `libexec`, and I can't figure out a good way to rewrite the reference in the `sshd` binary to point to the one in initrd.

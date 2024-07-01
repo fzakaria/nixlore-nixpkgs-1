@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Agree on a name for hardware.graphics
-Date: Mon, 01 Jul 2024 13:14:41 +0000
-Message-ID: <323675.c2200112731@nixpkgs.nixlore.dev>
-In-Reply-To: <323675@nixpkgs.nixlore.dev>
-References: <323675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.30.2 -> 1.30.3
+Date: Mon, 01 Jul 2024 13:16:55 +0000
+Message-ID: <323794.r2151370367@nixpkgs.nixlore.dev>
+In-Reply-To: <323794@nixpkgs.nixlore.dev>
+References: <323794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323675#issuecomment-2200112731
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323794#pullrequestreview-2151370367
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We let loaders can /usr, yes.
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

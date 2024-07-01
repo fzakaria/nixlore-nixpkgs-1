@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow specifying specialArgs from nixos-rebuild?
-Date: Mon, 01 Jul 2024 05:26:18 +0000
-Message-ID: <323717.c2199265135@nixpkgs.nixlore.dev>
-In-Reply-To: <323717@nixpkgs.nixlore.dev>
-References: <323717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: make manually packages extensions overridable
+Date: Mon, 01 Jul 2024 05:32:37 +0000
+Message-ID: <323693.merged.1719811957@nixpkgs.nixlore.dev>
+In-Reply-To: <323693@nixpkgs.nixlore.dev>
+References: <323693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323717#issuecomment-2199265135
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323693
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using reproducibility here to mean the same config should result in the same build output. You can't get the same output if you're passing getting config from the environment or CLI flags. Channels are bad enough in this respect, as everyone will have different channels; let's not make the situation actively worse.
-
-Also you still haven't explained what your use case is yet.
+Merged into master as 12cb33f29687c46a8b42271b941f5b7df8b52d90.

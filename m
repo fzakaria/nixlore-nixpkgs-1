@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.eightyone: unstable-2023-11-01 -> unstable-2024-06-28
-Date: Mon, 01 Jul 2024 09:41:42 +0000
-Message-ID: <323709.merged.1719826902@nixpkgs.nixlore.dev>
-In-Reply-To: <323709@nixpkgs.nixlore.dev>
-References: <323709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pcfx: unstable-2023-05-28 -> unstable-2024-06-28
+Date: Mon, 01 Jul 2024 09:41:49 +0000
+Message-ID: <323710.r2150915731@nixpkgs.nixlore.dev>
+In-Reply-To: <323710@nixpkgs.nixlore.dev>
+References: <323710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323710#pullrequestreview-2150915731
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ba651132dd37c4760fd5751a75a9551014d63ef.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

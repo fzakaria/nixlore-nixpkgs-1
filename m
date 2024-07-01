@@ -1,8 +1,8 @@
 From: "b-m-f" <b-m-f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opam: 2.1.5 -> 2.1.6
-Date: Mon, 01 Jul 2024 17:30:39 +0000
-Message-ID: <323850.closed.1719855039@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 17:32:27 +0000
+Message-ID: <323850.reopened.1719855147@nixpkgs.nixlore.dev>
 In-Reply-To: <323850@nixpkgs.nixlore.dev>
 References: <323850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

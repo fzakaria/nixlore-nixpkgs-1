@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots: use default libliftoff 0.5, not 0.4
-Date: Mon, 01 Jul 2024 03:54:40 +0000
-Message-ID: <323356.r2150348543@nixpkgs.nixlore.dev>
-In-Reply-To: <323356@nixpkgs.nixlore.dev>
-References: <323356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] web-archives: init at 0.5.0; libzim-glib: init at 4.0.0; libisocodes: init at 1.2.5
+Date: Mon, 01 Jul 2024 04:17:28 +0000
+Message-ID: <323098.c2199198273@nixpkgs.nixlore.dev>
+In-Reply-To: <323098@nixpkgs.nixlore.dev>
+References: <323098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323356#pullrequestreview-2150348543
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323098#issuecomment-2199198273
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+I was unable to get zimlib to build on Darwin when I first submitted it. If your tests pass, then I'm happy to give this my approval for the zimlib change.

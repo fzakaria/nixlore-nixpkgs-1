@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rustc on staging
-Date: Mon, 01 Jul 2024 18:52:42 +0000
-Message-ID: <318674.c2200806414@nixpkgs.nixlore.dev>
-In-Reply-To: <318674@nixpkgs.nixlore.dev>
-References: <318674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
+Date: Mon, 01 Jul 2024 19:48:34 +0000
+Message-ID: <318599.r2152141691@nixpkgs.nixlore.dev>
+In-Reply-To: <318599@nixpkgs.nixlore.dev>
+References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2200806414
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#pullrequestreview-2152141691
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feels like this issue is becoming a general "make it easy/possible to re-wrap a compiler for a different target" point of reference.
+Approved.
 
-Incidentally @K900 how does the ffmpeg situation react to being given an un-wrapped `clang` for `cuda-llvm` mode?
+Changes looks quite good, and quite useful. Thanks! I'm interested in running `cgit` as non-root.
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

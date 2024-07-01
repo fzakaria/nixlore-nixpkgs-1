@@ -1,22 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove printed 'ls'
-Date: Mon, 01 Jul 2024 20:34:00 +0000
-Message-ID: <323628.rc1661513250@nixpkgs.nixlore.dev>
-In-Reply-To: <323628@nixpkgs.nixlore.dev>
-References: <323628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix SSH in initrd
+Date: Mon, 01 Jul 2024 20:40:05 +0000
+Message-ID: <323796.c2200980749@nixpkgs.nixlore.dev>
+In-Reply-To: <323796@nixpkgs.nixlore.dev>
+References: <323796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323628#discussion_r1661513250
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323796#issuecomment-2200980749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-> @@ -248,7 +248,6 @@ in with pkgs; rec {
->      buildCommand = ''
->        export PATH=${bootstrapTools}/bin
->  
-> -      ls -l
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-umm, this is part of bootstrapTools.test don't remove it.
+https://discourse.nixos.org/t/how-to-override-openssh-package-used-in-services-openssh/48235/7

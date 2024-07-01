@@ -1,50 +1,113 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.Preview-nvim: init at 2024-06-01
-Date: Mon, 01 Jul 2024 06:46:48 +0000
-Message-ID: <323735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.Preview-nvim: init at 2024-06-01
+Date: Mon, 01 Jul 2024 06:46:49 +0000
+Message-ID: <323735.patch.262a6fe785d5@nixpkgs.nixlore.dev>
+In-Reply-To: <323735@nixpkgs.nixlore.dev>
+References: <323735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323735/commits/262a6fe785d56a5748ba590484f3499b370dbbb8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add vim plugin [Preview.nvim](https://github.com/henriklovhaug/Preview.nvim).
-As this one is not completely trivial, I would like to get your approval @teto.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vim/plugins/generated.nix         | 12 ++++++++++
+ .../editors/vim/plugins/overrides.nix         | 11 ++++++++++
+ .../hardcode-mdt-binary-path.patch            | 22 +++++++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names      |  1 +
+ 4 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323735
-base-commit: 3d6f225dad206c1a61d7825fd00846cbfb6c8906
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 213806b2f402..f6809c3db646 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17515,5 +17515,17 @@ final: prev:
+     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+   };
+ 
++  Preview-nvim = buildVimPlugin {
++    pname = "Preview.nvim";
++    version = "2024-06-01";
++    src = fetchFromGitHub {
++      owner = "henriklovhaug";
++      repo = "Preview.nvim";
++      rev = "388882f3bfd09bcb0d5b4ab3d0fa5bc2dacbbc2e";
++      sha256 = "sha256-Tnl2TkLY9QXk/5qX2LcX5G2aq/sysH6BnD2YqXlneIU=";
++    };
++    meta.homepage = "https://github.com/henriklovhaug/Preview.nvim/";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index f2d7640a83e1..727962f8340b 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -79,6 +79,8 @@
+ , CoreServices
+ , # nvim-treesitter dependencies
+   callPackage
++, # Preview-nvim dependencies
++  md-tui
+ , # sg.nvim dependencies
+   darwin
+ , # sved dependencies
+@@ -1275,6 +1277,15 @@
+     nvimRequireCheck = "plenary";
+   };
+ 
++  Preview-nvim = super.Preview-nvim.overrideAttrs {
++    patches = [
++      (substituteAll {
++        src = ./patches/preview-nvim/hardcode-mdt-binary-path.patch;
++        mdt = lib.getExe md-tui;
++      })
++    ];
++  };
++
+   range-highlight-nvim = super.range-highlight-nvim.overrideAttrs {
+     dependencies = with self; [ cmd-parser-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch b/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch
+new file mode 100644
+index 000000000000..e8082f51c370
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch
+@@ -0,0 +1,22 @@
++diff --git a/lua/preview.lua b/lua/preview.lua
++index 6d9875d..729cc70 100644
++--- a/lua/preview.lua
+++++ b/lua/preview.lua
++@@ -28,7 +28,7 @@ local function open_window(file)
++ 	vim.env.MDT_WIDTH = width
++ 
++ 	vim.cmd.vnew()
++-	vim.fn.termopen("mdt " .. file)
+++	vim.fn.termopen("@mdt@ " .. file)
++ 
++ 	vim.cmd("setlocal nonumber norelativenumber")
++ 	vim.api.nvim_feedkeys("a", "t", false)
++@@ -49,7 +49,7 @@ end
++ function M.setup()
++ 	-- Check if "mdt" is installed
++ 	if vim.fn.executable("mdt") == 0 then
++-		install()
+++		-- install()
++ 	end
++ 
++ 	set_cmd()
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 98f71881c900..75dd02f39622 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -21,6 +21,7 @@ https://github.com/numToStr/Navigator.nvim/,,
+ https://github.com/overcache/NeoSolarized/,,
+ https://github.com/chrisbra/NrrwRgn/,,
+ https://github.com/vim-scripts/PreserveNoEOL/,,
++https://github.com/henriklovhaug/Preview.nvim/,HEAD,
+ https://github.com/yssl/QFEnter/,,
+ https://github.com/chrisbra/Recover.vim/,,
+ https://github.com/vim-scripts/Rename/,,

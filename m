@@ -1,19 +1,37 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lessc: repackage with buildNpmPackage
-Date: Mon, 01 Jul 2024 04:06:05 +0000
-Message-ID: <323705.c2199188568@nixpkgs.nixlore.dev>
-In-Reply-To: <323705@nixpkgs.nixlore.dev>
-References: <323705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.10.2 -> 3.10.3
+Date: Mon, 01 Jul 2024 04:09:49 +0000
+Message-ID: <323663.r2150358231@nixpkgs.nixlore.dev>
+In-Reply-To: <323663@nixpkgs.nixlore.dev>
+References: <323663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323705#issuecomment-2199188568
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323663#pullrequestreview-2150358231
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Result of `nixpkgs-review pr 323663` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- less-css
+  13 packages built:
+
+- deco
+- farge
+- feh
+- feh.doc
+- feh.man
+- multilockscreen
+- pywal (python311Packages.pywal)
+- pywal.dist (python311Packages.pywal.dist)
+- python312Packages.pywal
+- python312Packages.pywal.dist
+- stylish
+- wpgtk
+- wpgtk.dist
+
+Built and tested executable.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

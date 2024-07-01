@@ -1,94 +1,98 @@
-From: "Emily" <vcs@emily.moe>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: add backported security fix patches
-Date: Mon, 01 Jul 2024 09:06:02 +0000
-Message-ID: <323761.patch.cace7b935dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <323761@nixpkgs.nixlore.dev>
-References: <323761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] betterbird: 115.9.0 -> 115.12.0
+Date: Mon, 01 Jul 2024 09:07:01 +0000
+Message-ID: <323760.c2199625524@nixpkgs.nixlore.dev>
+In-Reply-To: <323760@nixpkgs.nixlore.dev>
+References: <323760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323761/commits/cace7b935dcb3646070ac95e4d8e69cfc132a129
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323760#issuecomment-2199625524
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a critical security bug allowing remote code execution as root:
-<https://www.openssh.com/txt/release-9.8>
+So far, it doesnt build. I get the following error :
+```
+building the system configuration...
+error: builder for '/nix/store/dc24nivvwj1i94bafwkij5kwnf0h80bl-betterbird-unwrapped-115.12.0.drv' failed with exit code 1;
+       last 10 log lines:
+       >     let currentEOY = Services.prefs.getIntPref("app.donation.eoy.version", 1);
+       >     Services.prefs.setIntPref("app.donation.eoy.version.viewed", currentEOY);
+       >   },
+       > };
+       >
+       > /**
+       >
+       > error: patch failed: mail/base/content/messenger.js:445
+       > error: mail/base/content/messenger.js: patch does not apply
+       > /nix/store/wlyv97ijb3dhisnb9s9lv3s0dj905mkl-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/dc24nivvwj1i94bafwkij5kwnf0h80bl-betterbird-unwrapped-115.12.0.drv'.
+```
+```
+$ sudo nix log /nix/store/dc24nivvwj1i94bafwkij5kwnf0h80bl-betterbird-unwrapped-115.12.0.drv
 
-This may be CVE-2024-6387 (currently embargoed):
-<https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-6387>
+error: while searching for:
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/dc24nivvwj1i94bafwkij5kwnf0h80bl-betterbird-unwrapped-115.12.0.drv^*'
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+Running phase: unpackPhase
+.........................................
+...
+...
+...
+// Donation appeal.
+pref("app.donation.eoy.version", 5);
+pref("app.donation.eoy.version.viewed", 0);
+pref("app.donation.eoy.url", "https://www.thunderbird.net/thunderbird/115.0/spring24/");
 
-Thanks to upstream and Sam James <sam@gentoo.org> for the backport:
-<https://github.com/gentoo/gentoo/commit/1633ef45475afb9eea04e9cf27021c9d994af338>
----
- pkgs/tools/networking/openssh/default.nix     |  6 +++++-
- .../openssh-9.6_p1-CVE-2024-6387.patch        | 19 +++++++++++++++++++
- .../openssh/openssh-9.6_p1-chaff-logic.patch  | 16 ++++++++++++++++
- 3 files changed, 40 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
- create mode 100644 pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
+// IMAP-JS disabled, Bug 1707547.
+pref("mailnews.imap.jsmodule", false);
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 855ce3de34cb..33949b38cd70 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -12,7 +12,11 @@ in
-       hash = "sha256-SQQm92bYKidj/KzY2D6j1weYdQx70q/y5X3FZg93P/0=";
-     };
- 
--    extraPatches = [ ./ssh-keysign-8.5.patch ];
-+    extraPatches = [
-+      ./ssh-keysign-8.5.patch
-+      ./openssh-9.6_p1-CVE-2024-6387.patch
-+      ./openssh-9.6_p1-chaff-logic.patch
-+    ];
-     extraMeta.maintainers = lib.teams.helsinki-systems.members;
-   };
- 
-diff --git a/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch b/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
-new file mode 100644
-index 000000000000..7b7fb70380d9
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
-@@ -0,0 +1,19 @@
-+https://bugs.gentoo.org/935271
-+Backport proposed by upstream at https://marc.info/?l=oss-security&m=171982317624594&w=2.
-+--- a/log.c
-++++ b/log.c
-+@@ -451,12 +451,14 @@ void
-+ sshsigdie(const char *file, const char *func, int line, int showfunc,
-+     LogLevel level, const char *suffix, const char *fmt, ...)
-+ {
-++#ifdef SYSLOG_R_SAFE_IN_SIGHAND
-+ 	va_list args;
-+ 
-+ 	va_start(args, fmt);
-+ 	sshlogv(file, func, line, showfunc, SYSLOG_LEVEL_FATAL,
-+ 	    suffix, fmt, args);
-+ 	va_end(args);
-++#endif
-+ 	_exit(1);
-+ }
-+ 
-diff --git a/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch b/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
-new file mode 100644
-index 000000000000..90544d1a457e
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
-@@ -0,0 +1,16 @@
-+"Minor logic error in ObscureKeystrokeTiming"
-+https://marc.info/?l=oss-security&m=171982317624594&w=2
-+--- a/clientloop.c
-++++ b/clientloop.c
-+@@ -608,8 +608,9 @@ obfuscate_keystroke_timing(struct ssh *ssh, struct timespec *timeout,
-+ 		if (timespeccmp(&now, &chaff_until, >=)) {
-+ 			/* Stop if there have been no keystrokes for a while */
-+ 			stop_reason = "chaff time expired";
-+-		} else if (timespeccmp(&now, &next_interval, >=)) {
-+-			/* Otherwise if we were due to send, then send chaff */
-++		} else if (timespeccmp(&now, &next_interval, >=) &&
-++		    !ssh_packet_have_data_to_write(ssh)) {
-++			/* If due to send but have no data, then send chaff */
-+ 			if (send_chaff(ssh))
-+ 				nchaff++;
-+ 		}
+
+error: patch failed: mail/app/profile/all-thunderbird.js:1405
+error: mail/app/profile/all-thunderbird.js: patch does not apply
+Checking patch mail/base/content/messenger.js...
+error: while searching for:
+   *
+   * @returns {boolean} - True if the donation appeal page should be opened.
+   */
+  shouldShowEOYDonationAppeal() {
+    let currentEOY = Services.prefs.getIntPref("app.donation.eoy.version", 1);
+    let viewedEOY = Services.prefs.getIntPref(
+      "app.donation.eoy.version.viewed",
+      0
+    );
+
+    // True if the user never saw the donation appeal, this is not a new
+    // profile (since users are already prompted to donate after downloading),
+    // and we're not running tests.
+    return (
+      viewedEOY < currentEOY &&
+      !specialTabs.shouldShowPolicyNotification() &&
+      !Cu.isInAutomation
+    );
+  },
+
+  /**
+   * Open the end of year appeal in a new web browser page. We don't open this
+   * in a tab due to the complexity of the donation site, and we don't want to
+   * handle that inside Thunderbird.
+   */
+  showEOYDonationAppeal() {
+    let url = Services.prefs.getStringPref("app.donation.eoy.url");
+    let protocolSvc = Cc[
+      "@mozilla.org/uriloader/external-protocol-service;1"
+    ].getService(Ci.nsIExternalProtocolService);
+    protocolSvc.loadURI(Services.io.newURI(url));
+
+    let currentEOY = Services.prefs.getIntPref("app.donation.eoy.version", 1);
+    Services.prefs.setIntPref("app.donation.eoy.version.viewed", currentEOY);
+  },
+};
+
+/**
+
+error: patch failed: mail/base/content/messenger.js:445
+error: mail/base/content/messenger.js: patch does not apply
+/nix/store/wlyv97ijb3dhisnb9s9lv3s0dj905mkl-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
+```

@@ -1,21 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add stdenv & CC support for Zig
-Date: Mon, 01 Jul 2024 05:48:54 +0000
-Message-ID: <318034.c2199289642@nixpkgs.nixlore.dev>
-In-Reply-To: <318034@nixpkgs.nixlore.dev>
-References: <318034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
+Date: Mon, 01 Jul 2024 16:10:13 +0000
+Message-ID: <317786.c2200551254@nixpkgs.nixlore.dev>
+In-Reply-To: <317786@nixpkgs.nixlore.dev>
+References: <317786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318034#issuecomment-2199289642
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#issuecomment-2200551254
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arocc is starting to work, need to resolve these first:
-```
-$ ./result/bin/arocc a.c
-warning: unknown warning 'l,-dynamic-linker=/nix/store/rk5wpla6c2idpwidmg8a98lm6n92bfxz-glibc-2.39-52/lib/ld-linux-aarch64.so.1' [-Wunknown-warning-option]
-error: unknown argument '-B/nix/store/ir9kmbssp0cjrbryjjxkvgyia7f8kzcp-arocc-wrapper-0-unstable-06-01/bin/'
-error: unknown argument '-L/nix/store/rk5wpla6c2idpwidmg8a98lm6n92bfxz-glibc-2.39-52/lib'
-```
+@baloo, gentle ping. You’ve approved these changes on the original PR (https://github.com/NixOS/nixpkgs/pull/317651#pullrequestreview-2102323254), are you still OK with them?

@@ -1,17 +1,31 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "sdaqo" <sdaqo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] procps: 3.3.17 -> 4.0.4
-Date: Sun, 30 Jun 2024 16:50:39 +0000
-Message-ID: <298505.c2198619178@nixpkgs.nixlore.dev>
-In-Reply-To: <298505@nixpkgs.nixlore.dev>
-References: <298505@nixpkgs.nixlore.dev>
+Subject: Re: Temporary ABI incompatibility between plugins built for upstream rofi and rofi-wayland
+Date: Mon, 01 Jul 2024 12:46:49 +0000
+Message-ID: <298539.c2200052474@nixpkgs.nixlore.dev>
+In-Reply-To: <298539@nixpkgs.nixlore.dev>
+References: <298539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298505#issuecomment-2198619178
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298539#issuecomment-2200052474
+X-GitHub-Login: sdaqo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should probably put yourself down as maintainer of procps-ng, too. Because I never really did it.
+Maybe related (?): I get a collision error when using any plugin
+```
+> error: collision between `/nix/store/yi64...-rofi-1.7.5+wayland3/bin/rofi' and `/nix/store/sr361...-rofi-1.7.5+wayland3/bin/rofi'
+```
 
-As you wish, I added a commit to the PR :green_heart:
+```nix
+pkgs.rofi-wayland.override { plugins = [pkgs.rofi-calc]; };
+```
+
+Tried with override:
+```nix
+(final: prev: {
+    rofi-calc = prev.rofi-calc.override {rofi-unwrapped = prev.rofi-wayland-unwrapped;};
+})
+```
+
+Should I open a separate Issue for this?

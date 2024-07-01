@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-fast-build: init at 1.0.0
-Date: Mon, 01 Jul 2024 21:52:34 +0000
-Message-ID: <313554.rc1661576314@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 21:55:54 +0000
+Message-ID: <313554.rc1661578656@nixpkgs.nixlore.dev>
 In-Reply-To: <313554.patch.71f2e6b8b030@nixpkgs.nixlore.dev>
 References: <313554@nixpkgs.nixlore.dev> <313554.patch.71f2e6b8b030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313554#discussion_r1661576314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313554#discussion_r1661578656
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    "test_remote"
 > +  ];
 
-Those are basically all meaningful tests :)
+In my opinion python tests are mainly useful to ensure that python deps work properly together. However in this case the project doesn't use any third-party modules and I test all releases in the upstream CI on both linux/macOS with nix.
+ 
+```suggestion
+  # Tries to run nix to build stuff, which we cannot do inside the sandbox.
+  doCheck = false;
+```

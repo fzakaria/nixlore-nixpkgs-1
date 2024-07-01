@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outguess: init at 0.4
-Date: Mon, 01 Jul 2024 05:39:53 +0000
-Message-ID: <323310.r2150454467@nixpkgs.nixlore.dev>
-In-Reply-To: <323310@nixpkgs.nixlore.dev>
-References: <323310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXpresent: add xorg.libXfixes to propagated build inputs
+Date: Mon, 01 Jul 2024 05:50:56 +0000
+Message-ID: <323461.merged.1719813056@nixpkgs.nixlore.dev>
+In-Reply-To: <323461@nixpkgs.nixlore.dev>
+References: <323461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323310#pullrequestreview-2150454467
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323461
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Merged into staging-next as cbff77c7db59c8bde54eb314567681b264e134a7.

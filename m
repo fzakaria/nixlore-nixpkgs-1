@@ -1,32 +1,23 @@
-From: "plebhash" <plebhash@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Mon, 01 Jul 2024 16:33:52 +0000
-Message-ID: <323696.c2200591762@nixpkgs.nixlore.dev>
-In-Reply-To: <323696@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 16:35:28 +0000
+Message-ID: <323696.rc1661299843@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1660604445@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1660604445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#issuecomment-2200591762
-X-GitHub-Login: plebhash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1661299843
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it seems that only `lianad` gets built without `liana-cli` when `withGui` is false
+> diff --git a/pkgs/by-name/li/liana/default.nix b/pkgs/by-name/li/liana/default.nix
+> @@ -61,27 +63,29 @@ rustPlatform.buildRustPackage rec {
+>      systemd
+>    ];
+>  
+> -  sourceRoot = "${src.name}/gui";
+> +  sourceRoot = if withGui then "${src.name}/gui" else null;
 
-@dunxen are you sure? this is what I get here:
-```
-$ nix-build -A lianad
-/nix/store/jjldm51jm0jss2lnac841v4725hbjcg1-lianad-5.0
-$ tree result        
-result
-├── bin
-│   ├── liana-cli
-│   └── lianad
-└── etc
-    └── liana
-        └── config.toml
-
-4 directories, 3 files
-
-```
+That's fine if it's default at root. Can leave it null.

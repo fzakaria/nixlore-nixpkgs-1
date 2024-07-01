@@ -1,29 +1,29 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jaxlib: fetchAttrs reproducibility
-Date: Mon, 01 Jul 2024 08:16:04 +0000
-Message-ID: <323681.rc1660653544@nixpkgs.nixlore.dev>
-In-Reply-To: <323681.patch.02a1df4741c6@nixpkgs.nixlore.dev>
-References: <323681@nixpkgs.nixlore.dev> <323681.patch.02a1df4741c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.scipy: attempt to fix Darwin build
+Date: Mon, 01 Jul 2024 08:24:14 +0000
+Message-ID: <323616.rc1660663963@nixpkgs.nixlore.dev>
+In-Reply-To: <323616.rc1660317969@nixpkgs.nixlore.dev>
+References: <323616@nixpkgs.nixlore.dev> <323616.rc1660317969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681#discussion_r1660653544
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323616#discussion_r1660663963
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -374,13 +374,20 @@ let
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -100,6 +103,13 @@ buildPythonPackage {
 > [...]
-> -            { x86_64-linux = "sha256-vUoAPkYKEnHkV4fw6BI0mCeuP2e8BMCJnVuZMm9LwSA="; }
-> +            { x86_64-linux = "sha256-Uf0VMRE0jgaWEYiuphWkWloZ5jMeqaWBl3lSvk2y1HI="; }
->            else
->              {
-> -              x86_64-linux = "sha256-R5Bm+0GYN1zJ1aEUBW76907MxYKAIawHHJoIb1RdsKE=";
-> -              aarch64-linux = "sha256-P5JEmJljN1DeRA0dNkzyosKzRnJH+5SD2aWdV5JsoiY=";
-> +              x86_64-linux = "";
-> +              aarch64-linux = "";
+>      setuptools
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    # A shim xcrun executable, to fool upstream's meson.build that we have or
+> +    # on a macos with new enough SDK. We don't have the real executable
+> +    # available as a real package in Nixpkgs.
+> +    (writeShellScriptBin "xcrun" ''
+> +      echo "13.3"
+> +    '')
 
-```suggestion
-              aarch64-linux = "sha256-Ro3qzrUxSR+3TH6ROoJTq+dLSufrDN/9oEo2MRkx7wM=";
-```
+> The argument is defined [in the wrapper](https://github.com/NixOS/nixpkgs/blob/staging-next/pkgs/development/tools/xcbuild/wrapper.nix?rgh-link-date=2024-07-01T07%3A17%3A55Z), and you'll see there's an `xcrun = writeTextFile something` just below.
+
+OK great, indeed it is better then my script.

@@ -1,28 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qt6.wrapQtAppsHook: add qtbase and qtwayland to propagatedBuildInputs
-Date: Tue, 11 Jun 2024 04:44:58 +0000
-Message-ID: <269674.c2159783098@nixpkgs.nixlore.dev>
-In-Reply-To: <269674@nixpkgs.nixlore.dev>
-References: <269674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flood: init
+Date: Mon, 01 Jul 2024 10:51:41 +0000
+Message-ID: <269726.c2199830763@nixpkgs.nixlore.dev>
+In-Reply-To: <269726@nixpkgs.nixlore.dev>
+References: <269726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269674#issuecomment-2159783098
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269726#issuecomment-2199830763
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
-and getting notifications for everything in this pull request. Unfortunately, they
-cannot be automatically unsubscribed from the issue (removing review request does not
-unsubscribe), therefore development cannot continue in this pull request anymore.
+https://github.com/NixOS/nixpkgs/pull/317530 was merged, and while this PR does brings some more features it will need to be redone based in #317530 anyway.
 
-Please create a new pull request, link back to this one and ping the
-people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
-
-In order to avoid this in the future, there are instructions for how to properly
-rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-Setting your pull request to draft prior to rebasing is strongly recommended.
-In draft status, you can preview the list of people that are about to be requested
-for review, which allows you to sidestep this issue.
-This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.
+So closing this PR.

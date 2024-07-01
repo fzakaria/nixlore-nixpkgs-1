@@ -1,24 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
-Date: Mon, 01 Jul 2024 19:31:50 +0000
-Message-ID: <323866.c2200877096@nixpkgs.nixlore.dev>
-In-Reply-To: <323866@nixpkgs.nixlore.dev>
-References: <323866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Regression test for libvirt NSS modules
+Date: Mon, 01 Jul 2024 19:38:07 +0000
+Message-ID: <323728.r2152128345@nixpkgs.nixlore.dev>
+In-Reply-To: <323728@nixpkgs.nixlore.dev>
+References: <323728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#issuecomment-2200877096
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323728#pullrequestreview-2152128345
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This looks good, thank you! I've been wanting to add XDG compliance for a while
-> I assume you have tested the changes?
+Approved.
 
-Admittedly, I have not tested with this exact patch. I created the patch out of a bunch of local overrides in a project. I'll try building it with overlayed changes from this PR.
+Pulled it again and now it works. `nix build .#nixosTests.libvirtd` succeeded.
 
-> Nitpick: I think `substituteInPlace` is recommended over sed
-
-Just to be clear, `substituteInPlace` does not allow for regexes. Would you be okay with unrolling `(as|gcc|g++)` to 3 similar copies of `--replace-fail`?
-
-Edit: unrolled the regex and swapped gnused for `substituteInPlace`
+Reviewed-by: jchv <jchv@users.noreply.github.com>

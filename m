@@ -1,19 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.77.1 -> 1.77.3
-Date: Mon, 01 Jul 2024 07:03:41 +0000
-Message-ID: <323736.r2150582635@nixpkgs.nixlore.dev>
-In-Reply-To: <323736@nixpkgs.nixlore.dev>
-References: <323736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.10.2 -> 3.10.3
+Date: Mon, 01 Jul 2024 07:11:27 +0000
+Message-ID: <323663.r2150595911@nixpkgs.nixlore.dev>
+In-Reply-To: <323663@nixpkgs.nixlore.dev>
+References: <323663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323736#pullrequestreview-2150582635
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323663#pullrequestreview-2150595911
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, minor change
+LGTM, tested basic functionality on x86_64-linux.
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

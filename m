@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] addOpenGLRunpath: deprecate
-Date: Mon, 01 Jul 2024 01:00:30 +0000
-Message-ID: <275241.rc1660350190@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 01:07:45 +0000
+Message-ID: <275241.rc1660352187@nixpkgs.nixlore.dev>
 In-Reply-To: <275241.rc1660305550@nixpkgs.nixlore.dev>
 References: <275241@nixpkgs.nixlore.dev> <275241.rc1660305550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241#discussion_r1660350190
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241#discussion_r1660352187
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Post 24.11 branch-off, this should throw an error
 > +  addOpenGLRunpath = addDriverRunpath; # Added 2024-05-25
 
-I tried that in the first iteration of this PR, but ofborg will complain as it'll try to evaluate `addOpenGLRunpath`
+If we could ensure it doesn't complain later in other people's PRs... regardless, let's just merge this as is

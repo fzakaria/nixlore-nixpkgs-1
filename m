@@ -1,13 +1,13 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Mon, 01 Jul 2024 11:28:30 +0000
-Message-ID: <268378.rc1660907886@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 11:54:06 +0000
+Message-ID: <268378.rc1660935096@nixpkgs.nixlore.dev>
 In-Reply-To: <268378.rc1660629560@nixpkgs.nixlore.dev>
 References: <268378@nixpkgs.nixlore.dev> <268378.rc1660629560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1660907886
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1660935096
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-```shell
-$ grep -r "meta = {" pkgs | wc -l
-13691
-$ grep -r "meta = with lib; {" pkgs | wc -l
-23145
-```
-
-both options are fine, but `with lib;` is more frequent
+Technically yes, however, the trend is to avoid prepending set with `with ...`. This is confusing static analysis tools and LSPs.

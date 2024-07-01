@@ -1,53 +1,112 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove pennae
-Date: Mon, 01 Jul 2024 16:59:28 +0000
-Message-ID: <323845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove pennae
+Date: Mon, 01 Jul 2024 16:59:29 +0000
+Message-ID: <323845.patch.5c5aaaaaaece@nixpkgs.nixlore.dev>
+In-Reply-To: <323845@nixpkgs.nixlore.dev>
+References: <323845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323845/commits/5c5aaaaaaece51d1f49159a39ffb6002b7955422
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231 https://web.archive.org/web/20240701165505/https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231
+https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231
+https://web.archive.org/web/20240701165505/https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231
 
-we had little faith in the NCA process, but this is going deep, *deep* into the territory of wilfully insulting all those had placed even a modicum of trust in that process.
+we had little faith in the NCA process, but this is going deep, *deep*
+into the territory of wilfully insulting all those had placed even a
+modicum of trust in that process.
 
 have you fucking nazi bar.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                          | 6 ------
+ nixos/modules/services/networking/firefox-syncserver.nix | 2 +-
+ nixos/modules/services/networking/mosquitto.nix          | 2 +-
+ nixos/tests/mosquitto.nix                                | 2 +-
+ pkgs/by-name/sy/syncstorage-rs/package.nix               | 2 +-
+ pkgs/misc/jackaudio/tools.nix                            | 2 +-
+ 6 files changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323845
-base-commit: eac6ac96e756c0835fc2f2797590e251166877a0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 165fb180f6ca..b25d85090944 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15519,12 +15519,6 @@
+     githubId = 13225611;
+     name = "Nicolas Martin";
+   };
+-  pennae = {
+-    name = "pennae";
+-    email = "github@quasiparticle.net";
+-    github = "pennae";
+-    githubId = 82953136;
+-  };
+   perchun = {
+     name = "Perchun Pak";
+     email = "nixpkgs@perchun.it";
+diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
+index a9fcd883beb0..674a424fb0a4 100644
+--- a/nixos/modules/services/networking/firefox-syncserver.nix
++++ b/nixos/modules/services/networking/firefox-syncserver.nix
+@@ -316,7 +316,7 @@ in
+   };
+ 
+   meta = {
+-    maintainers = with lib.maintainers; [ pennae ];
++    maintainers = with lib.maintainers; [ ];
+     doc = ./firefox-syncserver.md;
+   };
+ }
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+index 9825af47777e..7baaf93a1bcf 100644
+--- a/nixos/modules/services/networking/mosquitto.nix
++++ b/nixos/modules/services/networking/mosquitto.nix
+@@ -721,7 +721,7 @@ in
+   };
+ 
+   meta = {
+-    maintainers = with lib.maintainers; [ pennae ];
++    maintainers = with lib.maintainers; [ ];
+     doc = ./mosquitto.md;
+   };
+ }
+diff --git a/nixos/tests/mosquitto.nix b/nixos/tests/mosquitto.nix
+index c0980b23e78f..eca29292721f 100644
+--- a/nixos/tests/mosquitto.nix
++++ b/nixos/tests/mosquitto.nix
+@@ -55,7 +55,7 @@ let
+ in {
+   name = "mosquitto";
+   meta = with pkgs.lib; {
+-    maintainers = with maintainers; [ pennae peterhoeg ];
++    maintainers = with maintainers; [ peterhoeg ];
+   };
+ 
+   nodes = let
+diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
+index 2c3f8415d349..20b099e47ad0 100644
+--- a/pkgs/by-name/sy/syncstorage-rs/package.nix
++++ b/pkgs/by-name/sy/syncstorage-rs/package.nix
+@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/mozilla-services/syncstorage-rs";
+     changelog = "https://github.com/mozilla-services/syncstorage-rs/releases/tag/${version}";
+     license = lib.licenses.mpl20;
+-    maintainers = with lib.maintainers; [ pennae ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "syncserver";
+   };
+diff --git a/pkgs/misc/jackaudio/tools.nix b/pkgs/misc/jackaudio/tools.nix
+index ac14d1528ce4..f299d3075c26 100644
+--- a/pkgs/misc/jackaudio/tools.nix
++++ b/pkgs/misc/jackaudio/tools.nix
+@@ -60,6 +60,6 @@ stdenv.mkDerivation (final: {
+     homepage = "https://jackaudio.org";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ pennae ];
++    maintainers = with maintainers; [ ];
+   };
+ })

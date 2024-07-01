@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "EricLBuehler" <EricLBuehler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mistral-rs: init at 0.1.18
-Date: Mon, 01 Jul 2024 11:50:44 +0000
-Message-ID: <319008.rc1660931395@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 11:54:29 +0000
+Message-ID: <319008.rc1660935550@nixpkgs.nixlore.dev>
 In-Reply-To: <319008.rc1660317552@nixpkgs.nixlore.dev>
 References: <319008@nixpkgs.nixlore.dev> <319008.rc1660317552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#discussion_r1660931395
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319008#discussion_r1660935550
+X-GitHub-Login: EricLBuehler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (builtins.head (
 > +        (builtins.filter (cap: lib.versionAtLeast cap minRequiredCudaCapability) cudaCapabilities)
 
-@GaetanLepage Out of scope for the PR, but we could try burning the gencode flags into `NVCC_APPEND_FLAGS`, i.e. we'd tell nvcc to build fatbins without the rust component even noticing
+Yeah, I think that's a good idea. Mistral.rs doesn't directly call nvcc as we delegate it to `bindgen_cuda` as @GaetanLepage pointed out. The best way is probably to use some environment variable.

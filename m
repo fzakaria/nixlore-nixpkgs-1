@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.90 -> 0.0.91
-Date: Mon, 01 Jul 2024 22:45:54 +0000
-Message-ID: <322662.closed.1719873954@nixpkgs.nixlore.dev>
-In-Reply-To: <322662@nixpkgs.nixlore.dev>
-References: <322662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.7 -> 4.8.8
+Date: Mon, 01 Jul 2024 22:54:37 +0000
+Message-ID: <322656.c2201308342@nixpkgs.nixlore.dev>
+In-Reply-To: <322656@nixpkgs.nixlore.dev>
+References: <322656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322662
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322656#issuecomment-2201308342
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 322656` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

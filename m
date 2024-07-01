@@ -1,15 +1,30 @@
-From: "nils-van-zuijlen" <nils-van-zuijlen@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_pluggy_1.4.0_=E2=86=92_1.5.0?=
-Date: Mon, 01 Jul 2024 12:17:36 +0000
-Message-ID: <323787.c2199994310@nixpkgs.nixlore.dev>
-In-Reply-To: <323787@nixpkgs.nixlore.dev>
-References: <323787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phraze: init at 0.3.11
+Date: Mon, 01 Jul 2024 12:22:10 +0000
+Message-ID: <323762.rc1660967862@nixpkgs.nixlore.dev>
+In-Reply-To: <323762.patch.f2c901e29480@nixpkgs.nixlore.dev>
+References: <323762@nixpkgs.nixlore.dev> <323762.patch.f2c901e29480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323787#issuecomment-2199994310
-X-GitHub-Login: nils-van-zuijlen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323762#discussion_r1660967862
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using other packages installed in a virtualenv that use recent pytest, they crash because some variables do not exist. Using pluggy 1.5.0 fixes it.
+> diff --git a/pkgs/by-name/ph/phraze/package.nix b/pkgs/by-name/ph/phraze/package.nix
+> @@ -0,0 +1,27 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +,
+> +}:
+
+```suggestion
+{ 
+  lib,
+  fetchFromGitHub,
+  rustPlatform,
+}:
+
+```

@@ -1,27 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.astropy: apply patch removing the usage of polyfill.io
-Date: Mon, 01 Jul 2024 05:40:12 +0000
-Message-ID: <323658.rc1660488410@nixpkgs.nixlore.dev>
-In-Reply-To: <323658.rc1660467962@nixpkgs.nixlore.dev>
-References: <323658@nixpkgs.nixlore.dev> <323658.rc1660467962@nixpkgs.nixlore.dev>
+Subject: Re: Allow specifying specialArgs from nixos-rebuild?
+Date: Mon, 01 Jul 2024 05:42:42 +0000
+Message-ID: <323717.c2199283237@nixpkgs.nixlore.dev>
+In-Reply-To: <323717@nixpkgs.nixlore.dev>
+References: <323717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323658#discussion_r1660488410
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323717#issuecomment-2199283237
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-> @@ -37,10 +38,13 @@ buildPythonPackage rec {
->      hash = "sha256-5cb0XZEcMKy41VbH+O2ZSuxxsQjmHu5QZ/AK8eTjYTg=";
->    };
->  
-> -  postPatch = ''
-> -    substituteInPlace pyproject.toml \
-> -      --replace-fail "numpy>=2.0.0"  "numpy"
-> -  '';
+> We could use the same logic to say the ability to specify flake inputs, or the ability of flakes to have multiple outputs, make them non-deterministic.
 
-> Not sure to understand why this removal is part of this change.
+No, because flakes have a lockfile including `narHash`es of all inputs. The entire config is self-contained, which is not the case with your new CLI flags.
 
-You are right! It was a cherry-pick + merge conflict mistake.
+> @eclairevoyant I would also appreciate if you could, instead of only criticizing the proposal,
+
+I'm criticising the choice to make NixOS actively worse to use for everyone to suit your individual usecase.
+
+> 1\. Specifically, to inject information that is available globally to all modules in the configuration, such as the name of the machine being configured
+
+Which was answered above.
+
+> 2\. More generally, a way to parametrize NixOS configurations that doesn't have the problems of the listed alternatives.
+
+Which I already addressed, point-by-point.

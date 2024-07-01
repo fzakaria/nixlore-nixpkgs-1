@@ -1,49 +1,33 @@
-From: "anpandey" <anpandey@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KOReader segmentation fault
-Date: Sun, 30 Jun 2024 17:19:22 +0000
-Message-ID: <316621.c2198626476@nixpkgs.nixlore.dev>
-In-Reply-To: <316621@nixpkgs.nixlore.dev>
-References: <316621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Mon, 01 Jul 2024 03:54:48 +0000
+Message-ID: <316975.rc1660420610@nixpkgs.nixlore.dev>
+In-Reply-To: <316975.patch.c1cb18cd9e20@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev> <316975.patch.c1cb18cd9e20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316621#issuecomment-2198626476
-X-GitHub-Login: anpandey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1660420610
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using this overlay to downgrade back to `2023.04` worked for me to fix the segfault. Note that you might have to delete `~/.config/koreader/cache/fontlist/`:
+> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
+> +    description = "An OpenXR streaming application to a standalone headset";
+> +    homepage = "https://github.com/Meumeu/WiVRn/";
+> +    changelog = "https://github.com/Meumeu/WiVRn/releases/tag/v${finalAttrs.version}";
 
-```nix
-(self: super: {
-      koreader = super.koreader.overrideAttrs (old: let
-        luajit_lua52 = super.luajit.override { enable52Compat = true; };
-        src_repo = super.fetchFromGitHub {
-          repo = "koreader";
-          owner = "koreader";
-          rev = "v2023.04";
-          fetchSubmodules = true;
-          hash = "sha256-c3j6hs0W0H2jDg6JVfU6ov7r7kucbqrQqf9PAvYBcJ0=";
-        };
-        src = super.fetchurl {
-          url = "https://github.com/koreader/koreader/releases/download/v2023.04/koreader-2023.04-amd64.deb";
-          hash = "sha256-tRUeRB1+UcWT49dchN0YDvd0L5n1YRdtMSFc8yy6m5o=";
-        };
-        in {
-        version = "2023.04";
-        unpackCmd = "dpkg-deb -x ${src} .";
-        installPhase = ''
-          mkdir -p $out
-          cp -R usr/* $out/
-          ln -sf ${luajit_lua52}/bin/luajit $out/lib/koreader/luajit
-          ln -sf ${super.sdcv}/bin/sdcv $out/lib/koreader/sdcv
-          ln -sf ${super.gnutar}/bin/tar $out/lib/koreader/tar
-          find ${src_repo}/resources/fonts -type d -execdir cp -r '{}' $out/lib/koreader/fonts \;
-          find $out -xtype l -print -delete
-          wrapProgram $out/bin/koreader --prefix LD_LIBRARY_PATH : ${
-            lib.makeLibraryPath [ super.gtk3-x11 super.SDL2 super.glib ]
-          }
-         '';
-      });
-    })
+Nit: should be
+
+```suggestion
+    changelog = "https://github.com/Meumeu/WiVRn/releases";
 ```
+
+By default, the tag view does *not* show the full changelog. Additionally, if the `version` is overwritten to a tag that does not exist, then this link should not update.

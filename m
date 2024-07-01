@@ -1,50 +1,43 @@
-From: "ajaxbits" <ajaxbits@users.noreply.github.com>
+From: "Alex Jackson" <contact@ajaxbits.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] edl: add udev rules
-Date: Mon, 01 Jul 2024 20:03:41 +0000
-Message-ID: <323878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] edl: delete unused rec's and comments
+Date: Mon, 01 Jul 2024 20:03:42 +0000
+Message-ID: <323878.patch.3bd23a198857@nixpkgs.nixlore.dev>
+In-Reply-To: <323878@nixpkgs.nixlore.dev>
+References: <323878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323878/commits/3bd23a19885731cc77006693c129729afff43445
 X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds udev rules to the package, for consumption by NixOS's `services.udev.packages`. This is part of the [installation instructions](https://github.com/bkerler/edl?tab=readme-ov-file#linux-debianubuntumintetc) for `edl`.
-
-Also removes some unused `rec`s, comments, and reorders attributes according to `nixpkgs-hammering`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/embedded/edl/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323878
-base-commit: def3b717af0f1e8582152446f23247606fcc1f55
+diff --git a/pkgs/development/embedded/edl/default.nix b/pkgs/development/embedded/edl/default.nix
+index 2e1f09ffd208..89de8c4516fc 100644
+--- a/pkgs/development/embedded/edl/default.nix
++++ b/pkgs/development/embedded/edl/default.nix
+@@ -1,10 +1,10 @@
+ { lib, stdenv, fetchFromGitHub, python3Packages }:
+ 
+-python3Packages.buildPythonPackage rec {
++python3Packages.buildPythonPackage {
+   pname = "edl";
+   version = "unstable-2022-09-07";
+ 
+-  src = fetchFromGitHub rec {
++  src = fetchFromGitHub {
+     owner = "bkerler";
+     repo = "edl";
+     rev = "f6b94da5faa003b48d24a5f4a8f0b8495626fd5b";
+@@ -28,7 +28,6 @@ python3Packages.buildPythonPackage rec {
+     pycryptodome
+     lxml
+     colorama
+-    # usb
+     capstone
+     keystone-engine
+   ];

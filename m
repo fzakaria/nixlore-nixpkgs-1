@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkice: 1.4 -> 1.5
-Date: Mon, 01 Jul 2024 20:26:40 +0000
-Message-ID: <323880.patch.39997094a02b@nixpkgs.nixlore.dev>
-In-Reply-To: <323880@nixpkgs.nixlore.dev>
-References: <323880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchpatch: add patchutils to nativeBuildInputs
+Date: Mon, 01 Jul 2024 20:29:25 +0000
+Message-ID: <323824.rc1661509257@nixpkgs.nixlore.dev>
+In-Reply-To: <323824.patch.32b51c33521a@nixpkgs.nixlore.dev>
+References: <323824@nixpkgs.nixlore.dev> <323824.patch.32b51c33521a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323880/commits/39997094a02b6f0ca84f9a07f1255a446086f68c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323824#discussion_r1661509257
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/darkice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/fetchpatch/tests.nix b/pkgs/build-support/fetchpatch/tests.nix
+> @@ -7,7 +7,7 @@ in
+>  {
+>    simple = testers.invalidateFetcherByDrvHash fetchpatch {
+>      url = "https://github.com/facebook/zstd/pull/2724/commits/e1f85dbca3a0ed5ef06c8396912a0914db8dea6a.patch";
+> -    sha256 = if isFetchpatch2 then "sha256-01BrkHLye4KOdqCw3tv7AJzIF6578pl2fl270TJFTmw=" else "sha256-PuYAqnJWAE+L9bsroOnnBGJhERW8LHrGSLtIEkKU9vg=";
+> +    sha256 = if isFetchpatch2 then "sha256-w4yU0wt64d0WkuBQPeGf8vn5TH6qSBJvNIgka9QK+/Q=" else "sha256-PuYAqnJWAE+L9bsroOnnBGJhERW8LHrGSLtIEkKU9vg=";
 
-diff --git a/pkgs/tools/audio/darkice/default.nix b/pkgs/tools/audio/darkice/default.nix
-index 2c9143d51f89..c1b7eab31f9a 100644
---- a/pkgs/tools/audio/darkice/default.nix
-+++ b/pkgs/tools/audio/darkice/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "darkice";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchurl {
-     url = "https://github.com/rafael2k/darkice/releases/download/v${version}/darkice-${version}.tar.gz";
--    sha256 = "05yq7lggxygrkd76yiqby3msrgdn082p0qlvmzzv9xbw8hmyra76";
-+    sha256 = "sha256-GLTEVzp8z+CcEJTrV5gVniqYkhBupi11OTP28qdGBY4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+It's not cached, so I can't check the diff :/ could be https://github.com/NixOS/nixpkgs/issues/257446 as only fetchpatch2 fails while the older version which doesn't include the diff command doesn't fail
+
+![image](https://github.com/NixOS/nixpkgs/assets/56650223/83b80895-2ec2-4aa7-8e0d-334ecb0f1d11)

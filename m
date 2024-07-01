@@ -1,17 +1,31 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Regression test for libvirt NSS modules
-Date: Mon, 01 Jul 2024 16:43:17 +0000
-Message-ID: <323728.c2200606981@nixpkgs.nixlore.dev>
-In-Reply-To: <323728@nixpkgs.nixlore.dev>
-References: <323728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Mon, 01 Jul 2024 16:43:51 +0000
+Message-ID: <323696.rc1661307616@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1660598676@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1660598676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323728#issuecomment-2200606981
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1661307616
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly enough, this test never seems to pass for me. I tried running it and it's just running into `ping: nixos: Name or service not known` repeatedly forever. If I `git checkout HEAD~` to go to the previous commit, then it passes as expected. Something seems to be wrong.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21553,6 +21553,14 @@ with pkgs;
+> [...]
+> +  liana = callPackage ../by-name/li/liana {
+> +    withGui = true;
+> +  };
+> +
+> +  lianad = callPackage ../by-name/li/liana {
+> +    withGui = false;
+> +  };
+> +
 
-(I'd investigate further but I don't have time at the moment, sorry!)
+Actually we only need `lianad` here as that is the virtual package:
+
+`lianad = callPackage liana.override { withGui = false; };`
+
+but the filename change above should be reverted.

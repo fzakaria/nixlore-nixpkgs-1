@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should we run `.../node-packages/generate.sh` in batches instead of on every new package?
-Date: Mon, 01 Jul 2024 09:07:40 +0000
-Message-ID: <322064.closed.1719824860@nixpkgs.nixlore.dev>
-In-Reply-To: <322064@nixpkgs.nixlore.dev>
-References: <322064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost-desktop: 5.7.0 -> 5.8.1
+Date: Mon, 01 Jul 2024 10:33:34 +0000
+Message-ID: <322381.r2151024796@nixpkgs.nixlore.dev>
+In-Reply-To: <322381@nixpkgs.nixlore.dev>
+References: <322381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322381#pullrequestreview-2151024796
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

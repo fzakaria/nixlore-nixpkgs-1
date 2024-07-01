@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openssh:_9.7p1_->_9.8p1_(fixes_CVE-2024-6387_?= =?utf-8?q?=E2=80=9CregreSSHion=E2=80=9D_RCE)?=
-Date: Mon, 01 Jul 2024 09:30:01 +0000
-Message-ID: <323753.c2199672444@nixpkgs.nixlore.dev>
-In-Reply-To: <323753@nixpkgs.nixlore.dev>
-References: <323753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx-hw: unstable-2024-06-14 -> unstable-2024-06-29
+Date: Mon, 01 Jul 2024 09:33:50 +0000
+Message-ID: <323716.r2150898916@nixpkgs.nixlore.dev>
+In-Reply-To: <323716@nixpkgs.nixlore.dev>
+References: <323716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323753#issuecomment-2199672444
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323716#pullrequestreview-2150898916
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/NixOS/nixpkgs/pull/323768
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

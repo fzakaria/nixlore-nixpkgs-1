@@ -1,44 +1,43 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] liblouis: use pep517 build tools
-Date: Mon, 01 Jul 2024 17:22:24 +0000
-Message-ID: <323849.patch.91ea14cba607@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] gpsd: cherry-pick Python 3.12 build fix
+Date: Mon, 01 Jul 2024 17:22:25 +0000
+Message-ID: <323849.patch.e62732553a86@nixpkgs.nixlore.dev>
 In-Reply-To: <323849@nixpkgs.nixlore.dev>
 References: <323849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323849/commits/91ea14cba607fa5d042bd6dc00a4a7cb46de9a18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323849/commits/e62732553a86ce4df3947a5d93e0da3659e86af4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes build on Python 3.12, but the whole thing feels like a hack.
 ---
- pkgs/development/libraries/liblouis/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/servers/gpsd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/liblouis/default.nix b/pkgs/development/libraries/liblouis/default.nix
-index 8d2a4044458e..693e1874bdf0 100644
---- a/pkgs/development/libraries/liblouis/default.nix
-+++ b/pkgs/development/libraries/liblouis/default.nix
-@@ -32,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     gettext
-     python3
-+    python3.pkgs.build
-+    python3.pkgs.installer
-+    python3.pkgs.setuptools
-+    python3.pkgs.wheel
-     # Docs, man, info
-     texinfo
-     help2man
-@@ -58,7 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
+index ac4d0c066783..ab1668ccfb92 100644
+--- a/pkgs/servers/gpsd/default.nix
++++ b/pkgs/servers/gpsd/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
  
-   postInstall = ''
-     pushd python
--    python setup.py install --prefix="$out" --optimize=1
-+    python -m build --no-isolation --outdir dist/ --wheel
-+    python -m installer --prefix $out dist/*.whl
-     popd
-   '';
+ # nativeBuildInputs
+ , scons
+@@ -75,6 +76,12 @@ stdenv.mkDerivation rec {
  
+   patches = [
+     ./sconstruct-env-fixes.patch
++
++    # fix build with Python 3.12
++    (fetchpatch {
++      url = "https://gitlab.com/gpsd/gpsd/-/commit/9157b1282d392b2cc220bafa44b656d6dac311df.patch";
++      hash = "sha256-kFMn4HgidQvHwHfcSNH/0g6i1mgvEnZfvAUDPU4gljg=";
++    })
+   ];
+ 
+   preBuild = ''

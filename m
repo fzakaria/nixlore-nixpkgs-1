@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: use _accumFlagsArray
-Date: Mon, 01 Jul 2024 13:27:26 +0000
-Message-ID: <322497.merged.1719840446@nixpkgs.nixlore.dev>
-In-Reply-To: <322497@nixpkgs.nixlore.dev>
-References: <322497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: init at 0.1.5
+Date: Mon, 01 Jul 2024 16:53:43 +0000
+Message-ID: <322492.rc1661317563@nixpkgs.nixlore.dev>
+In-Reply-To: <322492.rc1660934814@nixpkgs.nixlore.dev>
+References: <322492@nixpkgs.nixlore.dev> <322492.rc1660934814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322497
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322492#discussion_r1661317563
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bd52a20a83e83957a30120dea50f1ab9ddf94509.
+> diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      repo = "bazel-central-registry";
+> +      rev = "1c729c2775715fd98f0f948a512eb173213250da";
+> +      hash = "sha256-1iaDDM8/v8KCOUjPgLUtZVta7rMzwlIK//cCoLUrb/s=";
+> +    };
+> +    installPhase = ''
+> +       cp -r $src $out
+> +    '';
+> +  };
+
+Thanks!

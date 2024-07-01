@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: add support for `cargo::rustc-cdylib-link-arg`
-Date: Mon, 01 Jul 2024 18:09:25 +0000
-Message-ID: <323110.merged.1719857365@nixpkgs.nixlore.dev>
-In-Reply-To: <323110@nixpkgs.nixlore.dev>
-References: <323110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: 12.4.0 -> 12.4.5
+Date: Mon, 01 Jul 2024 18:51:10 +0000
+Message-ID: <323164.r2152062268@nixpkgs.nixlore.dev>
+In-Reply-To: <323164@nixpkgs.nixlore.dev>
+References: <323164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323110
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323164#pullrequestreview-2152062268
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b870209e423f7acdabc6d019a49142ad429af762.
+Approved.
+
+Reviewed-by: kjeremy <kjeremy@users.noreply.github.com>

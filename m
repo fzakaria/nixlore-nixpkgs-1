@@ -1,94 +1,67 @@
-From: "Emily" <vcs@emily.moe>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: add backported security fix patches
-Date: Mon, 01 Jul 2024 09:20:31 +0000
-Message-ID: <323765.patch.c21c34081895@nixpkgs.nixlore.dev>
-In-Reply-To: <323765@nixpkgs.nixlore.dev>
-References: <323765@nixpkgs.nixlore.dev>
+Subject: paper-plane: crash because of missing GStreamer plugins
+Date: Mon, 01 Jul 2024 09:20:56 +0000
+Message-ID: <323766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323765/commits/c21c340818954576c6401ad460a9d42bab030bc4
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323766
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a critical security bug allowing remote code execution as root:
-<https://www.openssh.com/txt/release-9.8>
+### Describe the bug
+Application crashes with
+```
+(paper-plane:61030): GStreamer-Play-ERROR **: 12:09:57.521: GstPlay: 'playbin' element not found, please check your setup
+```
+when scrolling back chat to images/videos. I'm not really sure what **exactly** triggers a crash, but the project's README says that [certain GStreamer plugins must be present on a system](https://github.com/paper-plane-developers/paper-plane?tab=readme-ov-file#prerequisites) when viewing media.
 
-This may be CVE-2024-6387 (currently embargoed):
-<https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-6387>
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Launch `paper-plane`.
+2. Open a chat room with images/videos.
+3. Encounter a crash
 
-Thanks to upstream and Sam James <sam@gentoo.org> for the backport:
-<https://github.com/gentoo/gentoo/commit/1633ef45475afb9eea04e9cf27021c9d994af338>
+### Expected behavior
+No crash.
+
+### Screenshots
+Nope.
+
+### Additional context
+I've also tried overriding the package locally by adding gst plugins to `buildInputs`, and when it didn't work, to `propagatedBuildInputs` like so:
+```nix
+    paper-plane = (
+      prev.paper-plane.overrideAttrs (
+        _: super: {
+          propagatedBuildInputs = (super.propagatedBuildInputs or [ ]) ++ [
+            prev.gst_all_1.gst-libav
+            prev.gst_all_1.gst-plugins-good
+          ];
+        }
+      )
+    );
+```
+but that didn't help.
+
+### Notify maintainers
+@Aleksanaa
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.4-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240629.53a702e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/gkw8l7vpf0swfzssi9pldcmrxb6gm07g-source`
+
 ---
- pkgs/tools/networking/openssh/default.nix     |  6 +++++-
- .../openssh-9.6_p1-CVE-2024-6387.patch        | 19 +++++++++++++++++++
- .../openssh/openssh-9.6_p1-chaff-logic.patch  | 16 ++++++++++++++++
- 3 files changed, 40 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
- create mode 100644 pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 436bd799e4ad..23c20b4e67b7 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -12,7 +12,11 @@ in
-       hash = "sha256-kQIRwHJVqMWtZUORtA7lmABxDdgRndU2LeCThap6d3w=";
-     };
- 
--    extraPatches = [ ./ssh-keysign-8.5.patch ];
-+    extraPatches = [
-+      ./ssh-keysign-8.5.patch
-+      ./openssh-9.6_p1-CVE-2024-6387.patch
-+      ./openssh-9.6_p1-chaff-logic.patch
-+    ];
-     extraMeta.maintainers = with lib.maintainers; [ das_j ];
-   };
- 
-diff --git a/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch b/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
-new file mode 100644
-index 000000000000..7b7fb70380d9
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
-@@ -0,0 +1,19 @@
-+https://bugs.gentoo.org/935271
-+Backport proposed by upstream at https://marc.info/?l=oss-security&m=171982317624594&w=2.
-+--- a/log.c
-++++ b/log.c
-+@@ -451,12 +451,14 @@ void
-+ sshsigdie(const char *file, const char *func, int line, int showfunc,
-+     LogLevel level, const char *suffix, const char *fmt, ...)
-+ {
-++#ifdef SYSLOG_R_SAFE_IN_SIGHAND
-+ 	va_list args;
-+ 
-+ 	va_start(args, fmt);
-+ 	sshlogv(file, func, line, showfunc, SYSLOG_LEVEL_FATAL,
-+ 	    suffix, fmt, args);
-+ 	va_end(args);
-++#endif
-+ 	_exit(1);
-+ }
-+ 
-diff --git a/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch b/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
-new file mode 100644
-index 000000000000..90544d1a457e
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
-@@ -0,0 +1,16 @@
-+"Minor logic error in ObscureKeystrokeTiming"
-+https://marc.info/?l=oss-security&m=171982317624594&w=2
-+--- a/clientloop.c
-++++ b/clientloop.c
-+@@ -608,8 +608,9 @@ obfuscate_keystroke_timing(struct ssh *ssh, struct timespec *timeout,
-+ 		if (timespeccmp(&now, &chaff_until, >=)) {
-+ 			/* Stop if there have been no keystrokes for a while */
-+ 			stop_reason = "chaff time expired";
-+-		} else if (timespeccmp(&now, &next_interval, >=)) {
-+-			/* Otherwise if we were due to send, then send chaff */
-++		} else if (timespeccmp(&now, &next_interval, >=) &&
-++		    !ssh_packet_have_data_to_write(ssh)) {
-++			/* If due to send but have no data, then send chaff */
-+ 			if (send_chaff(ssh))
-+ 				nchaff++;
-+ 		}
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323766

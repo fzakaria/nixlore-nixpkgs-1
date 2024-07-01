@@ -1,49 +1,197 @@
-From: "b-m-f" <b-m-f@users.noreply.github.com>
+From: "Maximilian Ehlers" <maximilian@sodawa.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opam: 2.1.5 -> 2.1.6
-Date: Mon, 01 Jul 2024 18:06:36 +0000
-Message-ID: <323863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Updates ocaml opam to 2.1.6
+Date: Mon, 01 Jul 2024 18:06:37 +0000
+Message-ID: <323863.patch.996451a8d378@nixpkgs.nixlore.dev>
+In-Reply-To: <323863@nixpkgs.nixlore.dev>
+References: <323863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323863/commits/996451a8d378fa14918590b1a9716e86a70286cd
 X-GitHub-Login: b-m-f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates opam to the latest version. https://opam.ocaml.org/blog/opam-2-1-6/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maximilian Ehlers <maximilian@sodawa.com>
 ---
+ pkgs/development/tools/ocaml/opam/default.nix | 56 +++++++++++++------
+ .../tools/ocaml/opam/opam-shebangs.patch      | 37 ++++++------
+ 2 files changed, 58 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323863
-base-commit: 91e5a5aa19071a230ff058b31a41285fbb16281b
+diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+index ec2638912d3a..b81db9ee3b0d 100644
+--- a/pkgs/development/tools/ocaml/opam/default.nix
++++ b/pkgs/development/tools/ocaml/opam/default.nix
+@@ -1,5 +1,15 @@
+-{ stdenv, lib, fetchurl, makeWrapper, getconf,
+-  ocaml, unzip, ncurses, curl, bubblewrap, Foundation
++{
++  stdenv,
++  lib,
++  fetchurl,
++  makeWrapper,
++  getconf,
++  ocaml,
++  unzip,
++  ncurses,
++  curl,
++  bubblewrap,
++  Foundation,
+ }:
+ 
+ assert lib.versionAtLeast ocaml.version "4.02.3";
+@@ -31,16 +41,16 @@ let
+       sha256 = "0ab0llqdmy82ljh8xdf57y00c9jvf1vnxiq9hczli0r6vc263nq2";
+     };
+     "dune-local" = fetchurl {
+-      url = "https://github.com/ocaml/dune/releases/download/3.5.0/dune-3.5.0.tbz";
+-      sha256 = "041n16sn41wwj6fgi7l10hvbl5x5swygqv33d4csx7rm0iklrgbp";
++      url = "https://github.com/ocaml/dune/releases/download/3.14.0/dune-3.14.0.tbz";
++      sha256 = "1z5jd1yfkfxppbgd3cxmkwbx48291jjky9ac8bzzs8962s4rvl7l";
+     };
+     "extlib" = fetchurl {
+       url = "https://github.com/ygrek/ocaml-extlib/releases/download/1.7.9/extlib-1.7.9.tar.gz";
+       sha256 = "1jydzw2n84cfiz9y6lk4gih4wbr8jybanmiryfs01svd07g4vpjq";
+     };
+     "mccs" = fetchurl {
+-      url = "https://github.com/AltGr/ocaml-mccs/archive/1.1+13.tar.gz";
+-      sha256 = "05nnji9h8mss3hzjr5faid2v3xfr7rcv2ywmpcxxp28y6h2kv9gv";
++      url = "https://github.com/ocaml-opam/ocaml-mccs/archive/refs/tags/1.1+17.tar.gz";
++      sha256 = "03v7j64xs59lvs3zjzvq3wkcnhbdhk9k1gwhlqpapmb40jr6pjzp";
+     };
+     "ocamlgraph" = fetchurl {
+       url = "https://github.com/backtracking/ocamlgraph/releases/download/2.0.0/ocamlgraph-2.0.0.tbz";
+@@ -71,20 +81,27 @@ let
+       sha256 = "0jnqsv6pqp5b5g7lcjwgd75zqqvcwcl5a32zi03zg1kvj79p5gxs";
+     };
+     opam = fetchurl {
+-      url = "https://github.com/ocaml/opam/archive/2.1.5.zip";
+-      sha256 = "0s8r5gfs2zsyfn3jzqnvns3g0rkik3pw628n0dik55fwq3zjgg4a";
++      url = "https://github.com/ocaml/opam/archive/2.1.6.zip";
++      sha256 = "0cwcbji4acivv6g7nrz7447wk178bmm74647qqflk65nwxr702pz";
+     };
+   };
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   pname = "opam";
+-  version = "2.1.5";
++  version = "2.1.6";
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ makeWrapper unzip ocaml curl ];
+-  buildInputs = [ ncurses getconf ]
+-    ++ lib.optionals stdenv.isLinux [ bubblewrap ]
+-    ++ lib.optionals stdenv.isDarwin [ Foundation ];
++  nativeBuildInputs = [
++    makeWrapper
++    unzip
++    ocaml
++    curl
++  ];
++  buildInputs = [
++    ncurses
++    getconf
++  ] ++ lib.optionals stdenv.isLinux [ bubblewrap ] ++ lib.optionals stdenv.isDarwin [ Foundation ];
+ 
+   src = srcs.opam;
+ 
+@@ -117,9 +134,12 @@ in stdenv.mkDerivation {
+   postConfigure = "make lib-ext";
+ 
+   # Dirty, but apparently ocp-build requires a TERM
+-  makeFlags = ["TERM=screen"];
++  makeFlags = [ "TERM=screen" ];
+ 
+-  outputs = [ "out" "installer" ];
++  outputs = [
++    "out"
++    "installer"
++  ];
+   setOutputFlags = false;
+ 
+   # change argv0 to "opam" as a workaround for
+@@ -136,7 +156,7 @@ in stdenv.mkDerivation {
+   doCheck = false;
+ 
+   meta = with lib; {
+-    description = "Package manager for OCaml";
++    description = "A package manager for OCaml";
+     homepage = "https://opam.ocaml.org/";
+     changelog = "https://github.com/ocaml/opam/raw/${version}/CHANGES";
+     maintainers = [ ];
+@@ -144,4 +164,4 @@ in stdenv.mkDerivation {
+     platforms = platforms.all;
+   };
+ }
+-# Generated by: ./opam.nix.pl -v 2.1.5 -p opam-shebangs.patch
++# Generated by: ./opam.nix.pl -v 2.1.6 -p opam-shebangs.patch
+diff --git a/pkgs/development/tools/ocaml/opam/opam-shebangs.patch b/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
+index 72efec0a9105..1140da614180 100644
+--- a/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
++++ b/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
+@@ -1,43 +1,46 @@
+ diff --git a/src/client/opamInitDefaults.ml b/src/client/opamInitDefaults.ml
+-index eca13a7c..1fd66f43 100644
++index 6b5a7017f..91e51ce99 100644
+ --- a/src/client/opamInitDefaults.ml
+ +++ b/src/client/opamInitDefaults.ml
+-@@ -35,14 +35,18 @@ let eval_variables = [
++@@ -42,6 +42,11 @@ let eval_variables =
+  let os_filter os =
+    FOp (FIdent ([], OpamVariable.of_string "os", None), `Eq, FString os)
+  
+ +let os_distribution_filter distro =
+-+  FOp (FIdent ([], OpamVariable.of_string "os-distribution", None), `Eq, FString distro)
+++ FOp (FIdent ([], OpamVariable.of_string "os-distribution", None), `Eq, FString distro)
+++
+++
+ +
+  let linux_filter = os_filter "linux"
+  let macos_filter = os_filter "macos"
+  let openbsd_filter = os_filter "openbsd"
+- let freebsd_filter = os_filter "freebsd"
+- let not_open_free_bsd_filter =
+-   FNot (FOr (openbsd_filter,  freebsd_filter))
+- let win32_filter = os_filter "win32"
++@@ -54,6 +59,8 @@ let win32_filter = os_filter "win32"
++ let not_win32_filter =
++   FOp (FIdent ([], OpamVariable.of_string "os", None), `Neq, FString "win32")
+  let sandbox_filter = FOr (linux_filter, macos_filter)
+ +let nixos_filter = os_distribution_filter "nixos"
+++
+  
+- let gpatch_filter = FOr (openbsd_filter, freebsd_filter)
+- let patch_filter = FNot gpatch_filter
+-@@ -50,6 +54,11 @@ let wrappers ~sandboxing () =
+-     CString t, None;
+-   ] in
++ let gpatch_filter =
++   FOr (FOr (openbsd_filter, netbsd_filter),
++@@ -77,6 +84,11 @@ let sandbox_wrappers =
++ 
++ let wrappers ~sandboxing () =
+    let w = OpamFile.Wrappers.empty in
+ +  let w = { w with
+-+            OpamFile.Wrappers.
+-+            pre_build = [[CString "%{hooks}%/shebangs.sh", None], Some nixos_filter];
+++             OpamFile.Wrappers.
+++             pre_build = [[CString "%{hooks}%/shebangs.sh", None], Some nixos_filter];
+ +          }
+ +  in
+    if sandboxing then
+-     { w with
+-       OpamFile.Wrappers.
+-@@ -113,6 +122,7 @@ let required_tools ~sandboxing () =
++     List.fold_left OpamFile.Wrappers.(fun w -> function
++         | `build wrap_build -> { w with wrap_build }
++@@ -159,6 +171,8 @@ let required_packages_for_cygwin =
+  let init_scripts () = [
+    ("sandbox.sh", OpamScript.bwrap), Some bwrap_filter;
+    ("sandbox.sh", OpamScript.sandbox_exec), Some macos_filter;
+ +  ("shebangs.sh", OpamScript.patch_shebangs), Some nixos_filter;
+++
+  ]
+  
+  module I = OpamFile.InitConfig

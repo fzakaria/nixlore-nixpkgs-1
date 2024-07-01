@@ -1,19 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia disable Open GPU doesn't seem to work on latest Nvidia package (555.58)
-Date: Mon, 01 Jul 2024 22:21:44 +0000
-Message-ID: <323886.c2201188101@nixpkgs.nixlore.dev>
-In-Reply-To: <323886@nixpkgs.nixlore.dev>
-References: <323886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: remove __attrsFailEvaluation
+Date: Mon, 01 Jul 2024 22:24:45 +0000
+Message-ID: <323854.c2201195656@nixpkgs.nixlore.dev>
+In-Reply-To: <323854@nixpkgs.nixlore.dev>
+References: <323854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323886#issuecomment-2201188101
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323854#issuecomment-2201195656
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When setting open = false;, it should disable the GSP firmware.
+Hi @lf-, is there something I could do?
+Organization was always an overstatement, so I like to focus on achieving things together with others in the community.
 
-This definitely is wrong, if using the open driver the firmware is required, but in theory using the GSP with the proprietary driver will free up resources that the CPU/driver would normally handle.
-
-What I can see happening is adding an option to enable/disable the gsp firmware, with additional defaults/validation for the open driver.
+@philiptaron 
+As for these PRs you made, they seem to be part of an incomplete effort by someone who's left GitHub, so we could either finish that work or remove it. Until someone wants to lead such an effort, I think it's better to keep the code clean, and it's easy enough to re-add something like this when needed.

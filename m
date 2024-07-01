@@ -1,49 +1,88 @@
-From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
+From: "Jasper Woudenberg" <mail@jasperwoudenberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove jwoudenberg
-Date: Mon, 01 Jul 2024 22:10:53 +0000
-Message-ID: <323892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove jwoudenberg
+Date: Mon, 01 Jul 2024 22:10:54 +0000
+Message-ID: <323892.patch.f2e806536ddb@nixpkgs.nixlore.dev>
+In-Reply-To: <323892@nixpkgs.nixlore.dev>
+References: <323892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323892/commits/f2e806536ddb4bc325af4fa178989e6ef42bcfe7
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Small gesture from a very small-time contributor, but following today's announcement (and everything that preceded it), I don't think this is the right place for me.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                       | 6 ------
+ nixos/modules/services/networking/resilio.nix         | 2 +-
+ nixos/modules/services/security/yubikey-agent.nix     | 2 +-
+ pkgs/applications/networking/resilio-sync/default.nix | 2 +-
+ pkgs/os-specific/linux/system76-power/default.nix     | 2 +-
+ 5 files changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323892
-base-commit: 0e52a0e218b838155af90e6a0d6c755940d9c989
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b25d85090944..02a2d2e0b79c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10158,12 +10158,6 @@
+     githubId = 46386452;
+     name = "Jeroen Wijenbergh";
+   };
+-  jwoudenberg = {
+-    email = "nixpkgs@jasperwoudenberg.com";
+-    github = "jwoudenberg";
+-    githubId = 1525551;
+-    name = "Jasper Woudenberg";
+-  };
+   jwygoda = {
+     email = "jaroslaw@wygoda.me";
+     github = "jwygoda";
+diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
+index 395796d39db8..c788069fbaa5 100644
+--- a/nixos/modules/services/networking/resilio.nix
++++ b/nixos/modules/services/networking/resilio.nix
+@@ -291,5 +291,5 @@ in
+     };
+   };
+ 
+-  meta.maintainers = with maintainers; [ jwoudenberg ];
++  meta.maintainers = with maintainers; [ ];
+ }
+diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
+index 991f6a559545..6a4dc7014970 100644
+--- a/nixos/modules/services/security/yubikey-agent.nix
++++ b/nixos/modules/services/security/yubikey-agent.nix
+@@ -10,7 +10,7 @@ in
+ {
+   ###### interface
+ 
+-  meta.maintainers = with maintainers; [ philandstuff rawkode jwoudenberg ];
++  meta.maintainers = with maintainers; [ philandstuff rawkode ];
+ 
+   options = {
+ 
+diff --git a/pkgs/applications/networking/resilio-sync/default.nix b/pkgs/applications/networking/resilio-sync/default.nix
+index 5bf146995f12..796959139d48 100644
+--- a/pkgs/applications/networking/resilio-sync/default.nix
++++ b/pkgs/applications/networking/resilio-sync/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license     = licenses.unfreeRedistributable;
+     platforms   = platforms.linux;
+-    maintainers = with maintainers; [ domenkozar thoughtpolice cwoac jwoudenberg ];
++    maintainers = with maintainers; [ domenkozar thoughtpolice cwoac ];
+     mainProgram = "rslsync";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/system76-power/default.nix b/pkgs/os-specific/linux/system76-power/default.nix
+index 6a5456080f59..0dba9894d23e 100644
+--- a/pkgs/os-specific/linux/system76-power/default.nix
++++ b/pkgs/os-specific/linux/system76-power/default.nix
+@@ -28,6 +28,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/pop-os/system76-power";
+     license = licenses.gpl3Plus;
+     platforms = [ "i686-linux" "x86_64-linux" ];
+-    maintainers = [ maintainers.jwoudenberg ];
++    maintainers = [];
+   };
+ }

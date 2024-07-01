@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.8.2 -> 0.8.3
-Date: Mon, 01 Jul 2024 18:54:47 +0000
-Message-ID: <323844.merged.1719860087@nixpkgs.nixlore.dev>
-In-Reply-To: <323844@nixpkgs.nixlore.dev>
-References: <323844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-secret-service: remove myself as maintainer
+Date: Mon, 01 Jul 2024 18:56:14 +0000
+Message-ID: <323664.r2152070143@nixpkgs.nixlore.dev>
+In-Reply-To: <323664@nixpkgs.nixlore.dev>
+References: <323664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323844
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323664#pullrequestreview-2152070143
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8abfb62a596387ce4648c1e7ba426530c4d04eab.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

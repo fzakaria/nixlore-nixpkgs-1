@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: fix building without systemd
-Date: Mon, 01 Jul 2024 11:19:49 +0000
-Message-ID: <322836.merged.1719832789@nixpkgs.nixlore.dev>
-In-Reply-To: <322836@nixpkgs.nixlore.dev>
-References: <322836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-compose: 1.1.0 -> 1.2.0
+Date: Mon, 01 Jul 2024 13:23:44 +0000
+Message-ID: <323022.r2151385697@nixpkgs.nixlore.dev>
+In-Reply-To: <323022@nixpkgs.nixlore.dev>
+References: <323022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323022#pullrequestreview-2151385697
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e4209dd43baaa8469cba3c6d366b5481d3f8af5.
+Approved.
+
+LGTM 🦞
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

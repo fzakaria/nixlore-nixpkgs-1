@@ -1,49 +1,57 @@
 From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] betterbird: 115.9.0 -> 115.12.0
-Date: Mon, 01 Jul 2024 09:03:06 +0000
-Message-ID: <323760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update default.nix
+Date: Mon, 01 Jul 2024 09:03:07 +0000
+Message-ID: <323760.patch.f4f49d613ae2@nixpkgs.nixlore.dev>
+In-Reply-To: <323760@nixpkgs.nixlore.dev>
+References: <323760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323760/commits/f4f49d613ae26eb40a5576c5f828cf927a06b640
 X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.betterbird.eu/releasenotes/index.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+115.9 → 115.12
 ---
+ .../networking/mailreaders/betterbird/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323760
-base-commit: 7f993cdf26ccef564eabf31fdb40d140821e12bc
+diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+index b62b30ae60b3..a894202d55f9 100644
+--- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+@@ -12,13 +12,13 @@
+ let
+   thunderbird-unwrapped = thunderbirdPackages.thunderbird-115;
+ 
+-  version = "115.9.0";
++  version = "115.12.0";
+   majVer = lib.versions.major version;
+ 
+   betterbird-patches = fetchFromGitHub {
+     owner = "Betterbird";
+     repo = "thunderbird-patches";
+-    rev = "${version}-bb26-build2";
++    rev = "${version}-bb29";
+     postFetch = ''
+       echo "Retrieving external patches"
+ 
+@@ -36,7 +36,7 @@ let
+       . ./external.sh
+       rm external.sh
+     '';
+-    hash = "sha256-0RlI30zxiueeXdLEXPZevc8QyKr667juHk0bTcqBB1w=";
++    hash = "";
+   };
+ in ((buildMozillaMach {
+   pname = "betterbird";
+@@ -50,7 +50,7 @@ in ((buildMozillaMach {
+   src = fetchurl {
+     # https://download.cdn.mozilla.net/pub/thunderbird/releases/
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    hash = "sha256-Kut3ynA43289MG+cPSpOphWvDtzw9ykCFcpfMMEpDlc=";
++    hash = "sha256-XQxH7sDgR6x62dObVkSHt5FSiCPhjAAS5LuUIzqW0l8=";
+   };
+ 
+   extraPostPatch = thunderbird-unwrapped.extraPostPatch or "" + /* bash */ ''

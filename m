@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python312Packages.libfdt: fix build
-Date: Mon, 01 Jul 2024 11:13:30 +0000
-Message-ID: <323773.rc1660883540@nixpkgs.nixlore.dev>
-In-Reply-To: <323773.patch.2f99c0d63f7c@nixpkgs.nixlore.dev>
-References: <323773@nixpkgs.nixlore.dev> <323773.patch.2f99c0d63f7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvmCEPackages: remove unnecessary recurseIntoAttrs
+Date: Mon, 01 Jul 2024 11:14:29 +0000
+Message-ID: <323772.merged.1719832469@nixpkgs.nixlore.dev>
+In-Reply-To: <323772@nixpkgs.nixlore.dev>
+References: <323772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323773#discussion_r1660883540
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323772
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-> @@ -53,6 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
->        url = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git/patch/?id=3fbfdd08afd2a7a25b27433f6f5678c0fe694721";
->        hash = "sha256-skK8m1s4xkK6x9AqzxiEK+1uMEmS27dBI1CdEXNFTfU=";
->      })
-> +
-> +    # pylibfdt: fix get_mem_rsv for newer Python versions
-
-Could use `name` rather than a comment.
+Merged into master as 8f6714fa169fabb97f53f6d4bc0186d731f636dc.

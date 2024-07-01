@@ -1,48 +1,33 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.jaxlib: nuke non-reproducible artifacts
-Date: Mon, 01 Jul 2024 00:35:57 +0000
-Message-ID: <323681.patch.7c5d24b37694@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.jaxlib: expose bazel-build in passthru
+Date: Mon, 01 Jul 2024 00:35:58 +0000
+Message-ID: <323681.patch.ed48cec6fbd3@nixpkgs.nixlore.dev>
 In-Reply-To: <323681@nixpkgs.nixlore.dev>
 References: <323681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681/commits/7c5d24b3769493013ac63fcb04a748668834b13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681/commits/ed48cec6fbd31d4ea43e459b138ac5aa80f6fed3
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel, in hands of Google, can't even fetch reproducibly.
-Cf. https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
+...because jaxlib.src is cast into a string
 ---
- pkgs/development/python-modules/jaxlib/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/jaxlib/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index a00def5fb9bc..42230616b60d 100644
+index 42230616b60d..0c8d2e1e76c8 100644
 --- a/pkgs/development/python-modules/jaxlib/default.nix
 +++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -374,13 +374,20 @@ let
-       sha256 =
-         (
-           if cudaSupport then
--            { x86_64-linux = "sha256-vUoAPkYKEnHkV4fw6BI0mCeuP2e8BMCJnVuZMm9LwSA="; }
-+            { x86_64-linux = "sha256-Uf0VMRE0jgaWEYiuphWkWloZ5jMeqaWBl3lSvk2y1HI="; }
-           else
-             {
--              x86_64-linux = "sha256-R5Bm+0GYN1zJ1aEUBW76907MxYKAIawHHJoIb1RdsKE=";
--              aarch64-linux = "sha256-P5JEmJljN1DeRA0dNkzyosKzRnJH+5SD2aWdV5JsoiY=";
-+              x86_64-linux = "";
-+              aarch64-linux = "";
-             }
-         ).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
+@@ -478,4 +478,9 @@ buildPythonPackage {
+   # Without it there are complaints about libcudart.so.11.0 not being found
+   # because RPATH path entries added above are stripped.
+   dontPatchELF = cudaSupport;
 +
-+        # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
-+        preInstall = ''
-+          cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
-+          []
-+          EOF
-+        '';
-     };
- 
-     buildAttrs = {
++  passthru = {
++    # Note "bazel.*.tar.gz" can be accessed as `jaxlib.bazel-build.deps`
++    inherit bazel-build;
++  };
+ }

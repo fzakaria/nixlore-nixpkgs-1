@@ -1,49 +1,96 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darling-dmg: 1.0.4+git20200427 -> 1.0.4-unstable-2023-07-26
-Date: Mon, 01 Jul 2024 20:02:29 +0000
-Message-ID: <323877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/darling-dmg: init
+Date: Mon, 01 Jul 2024 20:02:30 +0000
+Message-ID: <323877.patch.e7808666ea6a@nixpkgs.nixlore.dev>
+In-Reply-To: <323877@nixpkgs.nixlore.dev>
+References: <323877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323877/commits/e7808666ea6abbe5fb9037d72710df77b1be6b01
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This updates darling-dmg. I changed the version scheme to [the recommended](https://github.com/NixOS/nixpkgs/blob/73f6fe486eb62ab351b454c8bc475bd54394724a/pkgs/README.md) and commonly used one.
-Also add a NixOS VM test so it's easy to verify that this program still works as expected.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/darling-dmg.nix                   | 34 +++++++++++++++++++
+ .../tools/filesystems/darling-dmg/default.nix |  8 ++++-
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/darling-dmg.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323877
-base-commit: 73f6fe486eb62ab351b454c8bc475bd54394724a
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d16b747bfa95..93391ee3d43a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -240,6 +240,7 @@ in {
+   custom-ca = handleTest ./custom-ca.nix {};
+   croc = handleTest ./croc.nix {};
+   darling = handleTest ./darling.nix {};
++  darling-dmg = runTest ./darling-dmg.nix;
+   dae = handleTest ./dae.nix {};
+   davis = handleTest ./davis.nix {};
+   db-rest = handleTest ./db-rest.nix {};
+diff --git a/nixos/tests/darling-dmg.nix b/nixos/tests/darling-dmg.nix
+new file mode 100644
+index 000000000000..0a2ec8298122
+--- /dev/null
++++ b/nixos/tests/darling-dmg.nix
+@@ -0,0 +1,34 @@
++{ lib, pkgs, ... }:
++# This needs to be a VM test because the FUSE kernel module can't be used inside of a derivation in the Nix sandbox.
++# This test also exercises the LZFSE support in darling-dmg.
++let
++  # The last kitty release which is stored on an HFS+ filesystem inside the disk image
++  test-dmg-file = pkgs.fetchurl {
++    url = "https://github.com/kovidgoyal/kitty/releases/download/v0.17.4/kitty-0.17.4.dmg";
++    hash = "sha256-m+c5s8fFrgUc0xQNI196WplYBZq9+lNgems5haZUdvA=";
++  };
++in
++{
++  name = "darling-dmg";
++  meta.maintainers = with lib.maintainers; [ Luflosi ];
++
++  nodes.machine = {};
++
++  testScript = ''
++    start_all()
++
++    machine.succeed("mkdir mount-point")
++    machine.succeed("'${pkgs.darling-dmg}/bin/darling-dmg' '${test-dmg-file}' mount-point")
++
++    # Crude way to verify the contents
++    # Taken from https://stackoverflow.com/questions/545387/linux-compute-a-single-hash-for-a-given-folder-contents
++    # This could be improved. It does not check symlinks for example.
++    hash = machine.succeed("""
++      (find mount-point -type f -print0  | sort -z | xargs -0 sha256sum; \
++       find mount-point \( -type f -o -type d \) -print0 | sort -z | \
++         xargs -0 stat -c '%n %a') \
++      | sha256sum
++    """).strip()
++    assert hash == "00e61c2ef171093fbf194e420c17bb84bcdb823238d70eb46e375bab2427cc21  -", f"The disk image contents differ from what was expected (was {hash})"
++  '';
++}
+diff --git a/pkgs/tools/filesystems/darling-dmg/default.nix b/pkgs/tools/filesystems/darling-dmg/default.nix
+index 8884ef2f63d5..916b2db3b64e 100644
+--- a/pkgs/tools/filesystems/darling-dmg/default.nix
++++ b/pkgs/tools/filesystems/darling-dmg/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, fuse, zlib, bzip2, openssl, libxml2, icu, lzfse, libiconv }:
++{ lib, stdenv, fetchFromGitHub, cmake, fuse, zlib, bzip2, openssl, libxml2, icu, lzfse, libiconv
++, nixosTests
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "darling-dmg";
+@@ -20,6 +22,10 @@ stdenv.mkDerivation rec {
+     "-llzfse"
+   ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) darling-dmg;
++  };
++
+   meta = with lib; {
+     homepage = "https://www.darlinghq.org/";
+     description = "Darling lets you open macOS dmgs on Linux";

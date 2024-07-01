@@ -1,17 +1,17 @@
-From: "juliusrickert" <juliusrickert@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Mon, 01 Jul 2024 17:58:38 +0000
-Message-ID: <323144.c2200723064@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: add support for `cargo::rustc-cdylib-link-arg`
+Date: Mon, 01 Jul 2024 18:09:18 +0000
+Message-ID: <323110.r2151998976@nixpkgs.nixlore.dev>
+In-Reply-To: <323110@nixpkgs.nixlore.dev>
+References: <323110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2200723064
-X-GitHub-Login: juliusrickert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323110#pullrequestreview-2151998976
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running Nix on aarch64-darwin machines with nix-darwin and home-manager. I'd like to support maintaining Nix on macOS. :)
+Approved.
 
-(I'd happily support Nixpkgs, not only on macOS-related topics. I don't know anything about the processes for "applying" to help.)
+Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>

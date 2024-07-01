@@ -1,43 +1,60 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] vcpkg: add 'doWrap' flag
-Date: Mon, 01 Jul 2024 18:24:40 +0000
-Message-ID: <323866.patch.02fa2febc31d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] vcpkg-tool: add debug-print functionality to wrapper
+Date: Mon, 01 Jul 2024 18:24:41 +0000
+Message-ID: <323866.patch.f24b1fb11cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <323866@nixpkgs.nixlore.dev>
 References: <323866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866/commits/02fa2febc31d90adcfd6594e95775bafde448327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866/commits/f24b1fb11cc6460f21435b110a6311cc721a2dae
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vc/vcpkg/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/vc/vcpkg-tool/package.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-index 4618d7c7b7b4..1f36ab264bf1 100644
---- a/pkgs/by-name/vc/vcpkg/package.nix
-+++ b/pkgs/by-name/vc/vcpkg/package.nix
-@@ -3,6 +3,7 @@
- , lib
- , vcpkg-tool
- , makeWrapper
-+, doWrap ? true
- }:
+diff --git a/pkgs/by-name/vc/vcpkg-tool/package.nix b/pkgs/by-name/vc/vcpkg-tool/package.nix
+index 0fcb045186e2..3110436da7a7 100644
+--- a/pkgs/by-name/vc/vcpkg-tool/package.nix
++++ b/pkgs/by-name/vc/vcpkg-tool/package.nix
+@@ -103,10 +103,21 @@ stdenv.mkDerivation (finalAttrs: {
+   in ''
+     #!${runtimeShell}
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -34,8 +35,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       mkdir -p "$out/bin" "$out/share/vcpkg/scripts/buildsystems"
-       cp --preserve=mode -r ./{docs,ports,triplets,scripts,.vcpkg-root,versions,LICENSE.txt} "$out/share/vcpkg/"
+-    NIX_VCPKG_WRITABLE_PATH=''${NIX_VCPKG_WRITABLE_PATH:-''${XDG_CACHE_HOME+"$XDG_CACHE_HOME/vcpkg"}}
+-    NIX_VCPKG_WRITABLE_PATH=''${NIX_VCPKG_WRITABLE_PATH:-''${HOME+"$HOME/.vcpkg/root"}}
+-    NIX_VCPKG_WRITABLE_PATH=''${NIX_VCPKG_WRITABLE_PATH:-''${TMP}}
+-    NIX_VCPKG_WRITABLE_PATH=''${NIX_VCPKG_WRITABLE_PATH:-'/tmp'}
++    get_vcpkg_path() {
++      if [[ -n $NIX_VCPKG_WRITABLE_PATH ]]; then
++          echo "$NIX_VCPKG_WRITABLE_PATH"
++      elif [[ -n $XDG_CACHE_HOME ]]; then
++          echo "$XDG_CACHE_HOME/vcpkg"
++      elif [[ -n $HOME ]]; then
++          echo "$HOME/.vcpkg/root"
++      elif [[ -n $TMP ]]; then
++          echo "$TMP"
++      else
++          echo "/tmp"
++      fi
++    }
++
++    NIX_VCPKG_WRITABLE_PATH=$(get_vcpkg_path)
  
--      makeWrapper "${vcpkg-tool}/bin/vcpkg" "$out/bin/vcpkg" \
--        --set-default VCPKG_ROOT "$out/share/vcpkg"
-+      ${lib.optionalString doWrap ''
-+        makeWrapper "${vcpkg-tool}/bin/vcpkg" "$out/bin/vcpkg" \
-+          --set-default VCPKG_ROOT "$out/share/vcpkg"
-+      ''}
+     ${lib.concatMapStringsSep "\n" ({ env, default, ... }: ''${env}=''${${env}-"${default}"}'') argsWithDefault}
  
-       ln -s "$out/bin/vcpkg" "$out/share/vcpkg/vcpkg"
-       touch "$out/share/vcpkg/vcpkg.disable-metrics"
+@@ -135,6 +146,11 @@ stdenv.mkDerivation (finalAttrs: {
+       esac
+     done
+ 
++    if [ "''${NIX_VCPKG_DEBUG_PRINT_ENVVARS-'false'}" = 'true' ]; then
++      ${lib.concatMapStringsSep "\n" ({ env, ... }: "  " + ''echo "${env} = ''$${env}"'') argsWithDefault}
++      echo ""
++    fi
++
+     exec -a "$0" "${placeholder "out"}/bin/.vcpkg-wrapped" \
+     ${lib.concatMapStringsSep "\n" ({ arg, env, ... }: "  " + ''${arg}="''$${env}" \'') argsWithDefault}
+       "''${FINAL_NONMODIFIED_ARGS[@]}"

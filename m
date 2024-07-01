@@ -1,15 +1,17 @@
-From: "mrbrownt" <mrbrownt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: add libs for audio and video support
-Date: Thu, 27 Jun 2024 19:28:17 +0000
-Message-ID: <300482.closed.1719516497@nixpkgs.nixlore.dev>
-In-Reply-To: <300482@nixpkgs.nixlore.dev>
-References: <300482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysqlBackup: use rsyncable compression
+Date: Mon, 01 Jul 2024 10:25:53 +0000
+Message-ID: <300201.c2199781985@nixpkgs.nixlore.dev>
+In-Reply-To: <300201@nixpkgs.nixlore.dev>
+References: <300201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300482
-X-GitHub-Login: mrbrownt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300201#issuecomment-2199781985
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4178

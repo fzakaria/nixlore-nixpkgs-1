@@ -1,17 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: 0.1.18 -> 0.3.0
-Date: Mon, 01 Jul 2024 12:34:42 +0000
-Message-ID: <323788.c2200028530@nixpkgs.nixlore.dev>
-In-Reply-To: <323788@nixpkgs.nixlore.dev>
-References: <323788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python312Packages.libfdt: fix build
+Date: Mon, 01 Jul 2024 12:34:48 +0000
+Message-ID: <323773.rc1660985622@nixpkgs.nixlore.dev>
+In-Reply-To: <323773.rc1660883263@nixpkgs.nixlore.dev>
+References: <323773@nixpkgs.nixlore.dev> <323773.rc1660883263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323788#issuecomment-2200028530
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323773#discussion_r1660985622
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for the next release.
+> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+> @@ -53,6 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git/patch/?id=3fbfdd08afd2a7a25b27433f6f5678c0fe694721";
+>        hash = "sha256-skK8m1s4xkK6x9AqzxiEK+1uMEmS27dBI1CdEXNFTfU=";
+>      })
+> +
+> +    # pylibfdt: fix get_mem_rsv for newer Python versions
+> +    (fetchpatch {
+> +      url = "https://github.com/dgibson/dtc/commit/822123856980f84562406cc7bd1d4d6c2b8bc184.patch";
 
-https://github.com/NixOS/nixpkgs/pull/319008#issuecomment-2198493045
+I'm just trying to be consistent with the rest of the file here.

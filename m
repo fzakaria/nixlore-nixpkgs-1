@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.21.3 -> 0.22.0
-Date: Mon, 01 Jul 2024 06:05:47 +0000
-Message-ID: <319319.c2199310620@nixpkgs.nixlore.dev>
-In-Reply-To: <319319@nixpkgs.nixlore.dev>
-References: <319319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.6.0 -> 1.6.7
+Date: Mon, 01 Jul 2024 15:45:06 +0000
+Message-ID: <319391.r2151716948@nixpkgs.nixlore.dev>
+In-Reply-To: <319391@nixpkgs.nixlore.dev>
+References: <319391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319319#issuecomment-2199310620
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319391#pullrequestreview-2151716948
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #323729
+Changes requested.
+
+@StefanoDeVuono, could you bump statistics to 1.6.7 instead? r-ryantm automatically updated recently (#282190).

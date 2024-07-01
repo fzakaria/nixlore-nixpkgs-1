@@ -1,29 +1,49 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow specifying specialArgs from nixos-rebuild?
-Date: Mon, 01 Jul 2024 05:21:43 +0000
-Message-ID: <323717.c2199260183@nixpkgs.nixlore.dev>
-In-Reply-To: <323717@nixpkgs.nixlore.dev>
-References: <323717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metacubexd: 1.140.0 -> 1.141.0
+Date: Mon, 01 Jul 2024 05:22:11 +0000
+Message-ID: <323726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323717#issuecomment-2199260183
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323726
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can generally use `_module.args`, unless you need to `import` them. Though, even `_module.args` can often be mis-/over-used when people are just afraid of learning how to use options properly.
+Diff: https://github.com/MetaCubeX/metacubexd/compare/v1.140.0...v1.141.0
 
-I have experimented with them, but, as far as I can tell, they are equivalent to module options, and suffer from the same problems.
+## Description of changes
 
-> What do you believe `lib.evalModules` does in the first place?
+## Things done
 
-I have not looked closely at its implementation, however, I have seen discussions about a potential change in that direction. Sorry if I've misconstrued.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> This would be a bad idea for reproducibility.
+---
 
-Would you mind elaborating? I would assume that the argument becomes part of the hash, so two different values would result in different hashes, which wouldn't harm reproducibility.
+Add a :+1: [reaction] to [pull requests you find important].
 
-> These would be even worse ideas, as they throw reproducibility out the window.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-How would an unversioned file, containing e.g. just the hostname, harm reproducibility? Nix doesn't even know if it's versioned or not.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323726
+base-commit: dd3a525eefe25af9bd19cac7f3b9962c9751f429

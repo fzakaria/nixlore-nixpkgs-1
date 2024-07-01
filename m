@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pretix: 2024.5.0 -> 2024.6.0
-Date: Mon, 01 Jul 2024 18:13:20 +0000
-Message-ID: <323781.rc1661389420@nixpkgs.nixlore.dev>
-In-Reply-To: <323781.patch.7420d9dbb8fa@nixpkgs.nixlore.dev>
-References: <323781@nixpkgs.nixlore.dev> <323781.patch.7420d9dbb8fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phraze: init at 0.3.11
+Date: Mon, 01 Jul 2024 18:14:08 +0000
+Message-ID: <323762.rc1661390174@nixpkgs.nixlore.dev>
+In-Reply-To: <323762.rc1660968611@nixpkgs.nixlore.dev>
+References: <323762@nixpkgs.nixlore.dev> <323762.rc1660968611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323781#discussion_r1661389420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323762#discussion_r1661390174
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-> @@ -1,136 +1,199 @@
+> diff --git a/pkgs/by-name/ph/phraze/package.nix b/pkgs/by-name/ph/phraze/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> -      "tests/test_transport.py"
-> -    ];
-> -
->    pythonImportsCheck = [ "sentry_sdk" ];
->  
->    meta = with lib; {
-> -    description = "Python SDK for Sentry.io";
-> +    description = "The official Python SDK for Sentry.io";
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "phraze";
+> +  version = "0.3.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sts10";
+> +    repo = "phraze";
+> +    rev = "c88511d6f267076d8724c93d2067ac349957a0d0";
 
-```suggestion
-    description = "Official Python SDK for Sentry.io";
-```
+@AndersonTorres  Fixed. Somewhere in the docs it mentions a full commit hash being "best", but the tag does make the most sense.

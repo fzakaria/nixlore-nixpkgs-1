@@ -1,42 +1,40 @@
-From: "MichaelOultram-pexip" <MichaelOultram-pexip@users.noreply.github.com>
+From: "ArtixBTW" <ArtixBTW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cargo-insta_1.33.0_=E2=86=92_1.39.0?=
-Date: Mon, 01 Jul 2024 08:42:52 +0000
-Message-ID: <317404.c2199575960@nixpkgs.nixlore.dev>
-In-Reply-To: <317404@nixpkgs.nixlore.dev>
-References: <317404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: properly install Python type-stubs
+Date: Mon, 01 Jul 2024 15:44:58 +0000
+Message-ID: <317546.c2200496632@nixpkgs.nixlore.dev>
+In-Reply-To: <317546@nixpkgs.nixlore.dev>
+References: <317546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317404#issuecomment-2199575960
-X-GitHub-Login: MichaelOultram-pexip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317546#issuecomment-2200496632
+X-GitHub-Login: ArtixBTW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy I ended up using the version from crates.io as a temporary fix:
-```
-{
-  lib,
-  rustPlatform,
-  fetchCrate,
-}:
-rustPlatform.buildRustPackage rec {
-  pname = "cargo-insta";
-  version = "1.39.0";
+> Result of `nixpkgs-review pr 317546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 32 packages marked as broken and skipped:
+> 9 packages failed to build:
+> 
+>     * ib-controller
+> 
+>     * python311Packages.pdf2docx
+> 
+>     * python311Packages.pdf2docx.dist
+> 
+>     * python311Packages.shimmy
+> 
+>     * python311Packages.shimmy.dist
+> 
+>     * python312Packages.opensfm
+> 
+>     * python312Packages.opensfm.dist
+> 
+>     * python312Packages.pdf2docx
+> 
+>     * python312Packages.pdf2docx.dist
+> 
+> 
+> 394 packages built:
 
-  src = fetchCrate {
-    inherit pname version;
-    hash = "sha256-LUgiTIVWjxPTCQ1gZq5zL2UMxnEfC09w9xudn/9AUwM=";
-  };
-
-  cargoHash = "sha256-FH1d8sub8oqUnEr7oO6vofdLoL6KIHgOuF3Exar75t0=";
-
-  meta = with lib; {
-    description = "A Cargo subcommand for snapshot testing";
-    mainProgram = "cargo-insta";
-    homepage = "https://github.com/mitsuhiko/insta";
-    changelog = "https://github.com/mitsuhiko/insta/blob/${version}/CHANGELOG.md";
-    license = licenses.asl20;
-    maintainers = with maintainers; [figsoda oxalica matthiasbeyer];
-  };
-}
-```
+`ib-controller`, `pdf2docx`, `opensfm`, & `shimmy` Seem to be failing even on upstream nixpkgs so those don't seem to be related to this this PR

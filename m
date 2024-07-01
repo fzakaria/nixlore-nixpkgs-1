@@ -1,77 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nodejs_18: pin to Python 3.11, fix tests with OpenSSL 3.0.14
-Date: Mon, 01 Jul 2024 17:22:27 +0000
-Message-ID: <323849.patch.7c1177c51466@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] libreoffice: fix build with Python 3.12
+Date: Mon, 01 Jul 2024 17:22:28 +0000
+Message-ID: <323849.patch.90a27800292e@nixpkgs.nixlore.dev>
 In-Reply-To: <323849@nixpkgs.nixlore.dev>
 References: <323849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323849/commits/7c1177c514661cdd8b9592905a234db6068f0d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323849/commits/90a27800292ecf34f2dbdbfc70bf89828b40a573
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web/nodejs/v18-openssl-3.0.14.patch       | 24 +++++++++++++++++++
- pkgs/development/web/nodejs/v18.nix           |  5 ++--
- 2 files changed, 27 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
+ pkgs/applications/office/libreoffice/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
-new file mode 100644
-index 000000000000..b63fb8ad1303
---- /dev/null
-+++ b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
-@@ -0,0 +1,24 @@
-+diff --git a/test/parallel/test-tls-alpn-server-client.js b/test/parallel/test-tls-alpn-server-client.js
-+index 522dd34ad2..3f0ee2a0f9 100644
-+--- a/test/parallel/test-tls-alpn-server-client.js
-++++ b/test/parallel/test-tls-alpn-server-client.js
-+@@ -195,7 +195,8 @@ function TestALPNCallback() {
-+ 
-+     // Callback picks 2nd preference => undefined => ALPN rejected:
-+     assert.strictEqual(results[1].server, undefined);
-+-    assert.strictEqual(results[1].client.error.code, 'ECONNRESET');
-++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
-++    assert.ok(allowedErrors.includes(results[1].client.error.code), `'${results[1].client.error.code}' was not one of ${allowedErrors}.`);
-+ 
-+     TestBadALPNCallback();
-+   });
-+@@ -218,7 +219,8 @@ function TestBadALPNCallback() {
-+   runTest(clientsOptions, serverOptions, function(results) {
-+     // Callback returns 'http/5' => doesn't match client ALPN => error & reset
-+     assert.strictEqual(results[0].server, undefined);
-+-    assert.strictEqual(results[0].client.error.code, 'ECONNRESET');
-++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
-++    assert.ok(allowedErrors.includes(results[0].client.error.code), `'${results[0].client.error.code}' was not one of ${allowedErrors}.`);
-+ 
-+     TestALPNOptionsCallback();
-+   });
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 7f80e2070f38..b44dbc8e51d2 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,4 +1,4 @@
--{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python3, fetchpatch2, enableNpm ? true }:
-+{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python311, fetchpatch2, enableNpm ? true }:
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 81acbb4ed6ae..85ebaf2f79f3 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -274,6 +274,9 @@ in stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace configure.ac --replace-fail \
+       'GPGMEPP_CFLAGS=-I/usr/include/gpgme++' \
+       'GPGMEPP_CFLAGS=-I${gpgme.dev}/include/gpgme++'
++
++    # Fix for Python 3.12
++    substituteInPlace configure.ac --replace-fail distutils.sysconfig sysconfig
+   '';
  
- let
-   # Clang 16+ cannot build Node v18 due to -Wenum-constexpr-conversion errors.
-@@ -14,7 +14,7 @@ let
-     inherit openssl;
-     stdenv = ensureCompatibleCC pkgs;
-     buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
--    python = python3;
-+    python = python311;
-   };
- in
- buildNodejs {
-@@ -28,6 +28,7 @@ buildNodejs {
-     ./node-npm-build-npm-package-logic.patch
-     ./trap-handler-backport.patch
-     ./use-correct-env-in-tests.patch
-+    ./v18-openssl-3.0.14.patch
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
-       hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
+   nativeBuildInputs = [

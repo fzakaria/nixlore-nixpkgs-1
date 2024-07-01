@@ -1,114 +1,15 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-wallpaperengine: drop
-Date: Mon, 01 Jul 2024 14:36:36 +0000
-Message-ID: <323821.patch.1eb0abaed0d8@nixpkgs.nixlore.dev>
-In-Reply-To: <323821@nixpkgs.nixlore.dev>
-References: <323821@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages: `justStaticExecutables` doesn't work together with `enableExecutableProfiling`
+Date: Mon, 01 Jul 2024 14:38:56 +0000
+Message-ID: <323817.c2200342909@nixpkgs.nixlore.dev>
+In-Reply-To: <323817@nixpkgs.nixlore.dev>
+References: <323817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323821/commits/1eb0abaed0d8a5180473f0a25f0ed9e74309c840
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323817#issuecomment-2200342909
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../li/linux-wallpaperengine/package.nix      | 76 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 2 files changed, 1 insertion(+), 76 deletions(-)
- delete mode 100644 pkgs/by-name/li/linux-wallpaperengine/package.nix
-
-diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
-deleted file mode 100644
-index 0ec85d195db7..000000000000
---- a/pkgs/by-name/li/linux-wallpaperengine/package.nix
-+++ /dev/null
-@@ -1,76 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, ffmpeg
--, libglut
--, freeimage
--, glew
--, glfw
--, glm
--, libGL
--, libpulseaudio
--, libX11
--, libXau
--, libXdmcp
--, libXext
--, libXpm
--, libXrandr
--, libXxf86vm
--, lz4
--, mpv
--, pkg-config
--, SDL2
--, SDL2_mixer
--, zlib
--}:
--
--stdenv.mkDerivation {
--  pname = "linux-wallpaperengine";
--  version = "unstable-2023-09-23";
--
--  src = fetchFromGitHub {
--    owner = "Almamu";
--    repo = "linux-wallpaperengine";
--    # upstream lacks versioned releases
--    rev = "21c38d9fd1d3d89376c870cec5c5e5dc7086bc3c";
--    hash = "sha256-bZlMHlNKSydh9eGm5cFSEtv/RV9sA5ABs99uurblBZY=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
--  buildInputs = [
--    ffmpeg
--    libglut
--    freeimage
--    glew
--    glfw
--    glm
--    libGL
--    libpulseaudio
--    libX11
--    libXau
--    libXdmcp
--    libXext
--    libXrandr
--    libXpm
--    libXxf86vm
--    mpv
--    lz4
--    SDL2
--    SDL2_mixer.all
--    zlib
--  ];
--
--  meta = {
--    description = "Wallpaper Engine backgrounds for Linux";
--    homepage = "https://github.com/Almamu/linux-wallpaperengine";
--    license = lib.licenses.gpl3Only;
--    mainProgram = "linux-wallpaperengine";
--    maintainers = with lib.maintainers; [ eclairevoyant ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1a5903a4d959..6e094804bc93 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -749,6 +749,7 @@ mapAliases ({
-   libxkbcommon_7 = throw "libxkbcommon_7 has been removed because it is impacted by security issues and not used in nixpkgs, move to 'libxkbcommon'"; # Added 2023-01-03
-   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
-   lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
-+  linux_wallpaperengine = throw "linux_wallpaperengine was removed due to freeimage dependency"; # Added 2024-07-19
-   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   lispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+quickly trying out on ormolu doesn't seem like it blows up the closure size

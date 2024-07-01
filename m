@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixosTests.taskchampion-sync-server: init
-Date: Mon, 01 Jul 2024 05:43:05 +0000
-Message-ID: <318892.rc1660491004@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 06:08:57 +0000
+Message-ID: <318892.rc1660514647@nixpkgs.nixlore.dev>
 In-Reply-To: <318892.rc1660470684@nixpkgs.nixlore.dev>
 References: <318892@nixpkgs.nixlore.dev> <318892.rc1660470684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#discussion_r1660491004
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#discussion_r1660514647
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,11 @@ Content-Transfer-Encoding: 8bit
 > -, taskwarrior
 > +, taskwarrior3
 
-> Several, if not many, people seem to prefer to use Git to manage task data. For example, see [this discussion](https://www.reddit.com/r/taskwarrior/comments/1dffv6b/should_i_use_task_warrior_v3_or_v2/). The current option for them is to stick with TaskWarrior 2. Therefore, perhaps instead of replacing `taskwarrior` with `taskwarrior3`, keeping both of them is better here?
+The change is not trivial either:
 
-The vim plugin that is evaluated there eventually is based on the `ftplugin` and `ftdetect` and `syntax` files of Taskwarrior - simply meant to give you syntax highlighting for the `.taskrc` file. These files were barely changed between 2.6 -> 3.0, so I don't see a reason to put them both.
+```
+$ diff /nix/store/m99g4v6xj29yb8mgqkc7v90lcrbk26di-taskwarrior-3.0.2/share/vim-plugins/task/syntax/taskrc.vim /nix/store/p32chw38kv19i3lnx85fsxcalbjdd9yf-taskwarrior-2.6.2/share/vim-plugins/task/syntax/taskrc.vim | wc -l
+58
+```
+
+The change may become bigger in the future, too.

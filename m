@@ -1,19 +1,17 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
-Date: Mon, 01 Jul 2024 13:36:16 +0000
-Message-ID: <311494.c2200182425@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 13:36:27 +0000
+Message-ID: <311494.r2151423116@nixpkgs.nixlore.dev>
 In-Reply-To: <311494@nixpkgs.nixlore.dev>
 References: <311494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#issuecomment-2200182425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#pullrequestreview-2151423116
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- eduke32
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

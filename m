@@ -1,19 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "batonac" <batonac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: 2024_05_23.765eb0b -> 2024_06_24.1ee2eca
-Date: Mon, 01 Jul 2024 13:22:09 +0000
-Message-ID: <318598.r2151382067@nixpkgs.nixlore.dev>
-In-Reply-To: <318598@nixpkgs.nixlore.dev>
-References: <318598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] code-oss: init at 1.89.1
+Date: Mon, 01 Jul 2024 15:56:15 +0000
+Message-ID: <318673.c2200522619@nixpkgs.nixlore.dev>
+In-Reply-To: <318673@nixpkgs.nixlore.dev>
+References: <318673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318598#pullrequestreview-2151382067
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318673#issuecomment-2200522619
+X-GitHub-Login: batonac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@inclyc you're a hero, I'm so happy for this!
 
-LGTM 🐢
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Now that [1.90.2](https://github.com/microsoft/vscode/releases/tag/1.90.2) is out, could we try the latest version again?

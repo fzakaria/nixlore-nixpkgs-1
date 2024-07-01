@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: 3.0.9 -> 3.0.10
-Date: Mon, 01 Jul 2024 21:03:33 +0000
-Message-ID: <323532.merged.1719867813@nixpkgs.nixlore.dev>
-In-Reply-To: <323532@nixpkgs.nixlore.dev>
-References: <323532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sops: 3.8.1 -> 3.9.0
+Date: Mon, 01 Jul 2024 21:24:39 +0000
+Message-ID: <323177.r2152272873@nixpkgs.nixlore.dev>
+In-Reply-To: <323177@nixpkgs.nixlore.dev>
+References: <323177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323532
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323177#pullrequestreview-2152272873
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f7f87319ad1f003a82c6e20e35462ce882fcad.
+Approved.
+
+Built and tested basic functionality, diff and commits look good.
+
+Skimmed through "What's changed" at https://github.com/getsops/sops/releases/tag/v3.9.0, nothing stood out to me apart from a CVE from a transitive dependency: https://github.com/getsops/sops/pull/1519. Do you think it warrants a backport?
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

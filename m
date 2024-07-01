@@ -1,121 +1,50 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] darling-dmg: migrate to by-name
-Date: Mon, 01 Jul 2024 20:02:32 +0000
-Message-ID: <323877.patch.496099641c37@nixpkgs.nixlore.dev>
-In-Reply-To: <323877@nixpkgs.nixlore.dev>
-References: <323877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] edl: add udev rules
+Date: Mon, 01 Jul 2024 20:03:41 +0000
+Message-ID: <323878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323877/commits/496099641c37292cc00e438336fec1cb5f0ceeb7
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323878
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darling-dmg/package.nix       | 37 +++++++++++++++++++
- .../tools/filesystems/darling-dmg/default.nix | 37 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 37 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/da/darling-dmg/package.nix
- delete mode 100644 pkgs/tools/filesystems/darling-dmg/default.nix
+## Description of changes
+Adds udev rules to the package, for consumption by NixOS's `services.udev.packages`. This is part of the [installation instructions](https://github.com/bkerler/edl?tab=readme-ov-file#linux-debianubuntumintetc) for `edl`.
 
-diff --git a/pkgs/by-name/da/darling-dmg/package.nix b/pkgs/by-name/da/darling-dmg/package.nix
-new file mode 100644
-index 000000000000..4fca75a45bc8
---- /dev/null
-+++ b/pkgs/by-name/da/darling-dmg/package.nix
-@@ -0,0 +1,37 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, fuse, zlib, bzip2, openssl, libxml2, icu, lzfse, libiconv
-+, nixosTests
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "darling-dmg";
-+  version = "1.0.4-unstable-2023-07-26";
-+
-+  src = fetchFromGitHub {
-+    owner = "darlinghq";
-+    repo = "darling-dmg";
-+    rev = "a36bf0c07b16675b446377890c5f6f74563f84dd";
-+    hash = "sha256-QM75GuFHl2gRlRw1BmTexUE1d9YNnhG0qmTqmE9kMX4=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ fuse openssl zlib bzip2 libxml2 icu lzfse ]
-+    ++ lib.optionals stdenv.isDarwin [ libiconv ];
-+
-+  CXXFLAGS = [
-+    "-DCOMPILE_WITH_LZFSE=1"
-+    "-llzfse"
-+  ];
-+
-+  passthru.tests = {
-+    inherit (nixosTests) darling-dmg;
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://www.darlinghq.org/";
-+    description = "FUSE module for .dmg files (containing an HFS+ filesystem)";
-+    mainProgram = "darling-dmg";
-+    platforms = platforms.unix;
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ Luflosi ];
-+  };
-+}
-diff --git a/pkgs/tools/filesystems/darling-dmg/default.nix b/pkgs/tools/filesystems/darling-dmg/default.nix
-deleted file mode 100644
-index 4fca75a45bc8..000000000000
---- a/pkgs/tools/filesystems/darling-dmg/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, fuse, zlib, bzip2, openssl, libxml2, icu, lzfse, libiconv
--, nixosTests
--}:
--
--stdenv.mkDerivation {
--  pname = "darling-dmg";
--  version = "1.0.4-unstable-2023-07-26";
--
--  src = fetchFromGitHub {
--    owner = "darlinghq";
--    repo = "darling-dmg";
--    rev = "a36bf0c07b16675b446377890c5f6f74563f84dd";
--    hash = "sha256-QM75GuFHl2gRlRw1BmTexUE1d9YNnhG0qmTqmE9kMX4=";
--  };
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ fuse openssl zlib bzip2 libxml2 icu lzfse ]
--    ++ lib.optionals stdenv.isDarwin [ libiconv ];
--
--  CXXFLAGS = [
--    "-DCOMPILE_WITH_LZFSE=1"
--    "-llzfse"
--  ];
--
--  passthru.tests = {
--    inherit (nixosTests) darling-dmg;
--  };
--
--  meta = with lib; {
--    homepage = "https://www.darlinghq.org/";
--    description = "FUSE module for .dmg files (containing an HFS+ filesystem)";
--    mainProgram = "darling-dmg";
--    platforms = platforms.unix;
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ Luflosi ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8112217897fe..f68fd8d4c357 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38951,8 +38951,6 @@ with pkgs;
- 
-   cnijfilter2 = callPackage ../misc/cups/drivers/cnijfilter2 { };
- 
--  darling-dmg = callPackage ../tools/filesystems/darling-dmg { };
--
-   depotdownloader = callPackage ../tools/misc/depotdownloader { };
- 
-   dbacl = callPackage ../tools/misc/dbacl { };
+Also removes some unused `rec`s, comments, and reorders attributes according to `nixpkgs-hammering`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323878
+base-commit: def3b717af0f1e8582152446f23247606fcc1f55

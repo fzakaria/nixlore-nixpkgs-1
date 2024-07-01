@@ -1,49 +1,45 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zerotierone: clean up local.conf symlinks unconditionally
-Date: Mon, 01 Jul 2024 11:43:02 +0000
-Message-ID: <323785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zerotierone: clean up local.conf symlinks unconditionally
+Date: Mon, 01 Jul 2024 11:43:03 +0000
+Message-ID: <323785.patch.f09ab69a7e15@nixpkgs.nixlore.dev>
+In-Reply-To: <323785@nixpkgs.nixlore.dev>
+References: <323785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323785/commits/f09ab69a7e15a170060e7c459008f31c1d31b058
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When a user unsets localConf, than they still will have a file flying around with the old configuration. also see https://github.com/NixOS/nixpkgs/issues/322083#issuecomment-2198619517
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/zerotierone.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323785
-base-commit: de83d38d29d9d2634c5c7a66ff95f10ad2e6d32c
+diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+index 2485327ed44e..8b52ad7dd51e 100644
+--- a/nixos/modules/services/networking/zerotierone.nix
++++ b/nixos/modules/services/networking/zerotierone.nix
+@@ -60,14 +60,16 @@ in
+         mkdir -p /var/lib/zerotier-one/networks.d
+         chmod 700 /var/lib/zerotier-one
+         chown -R root:root /var/lib/zerotier-one
++
++        # cleans up old symlinks also if we unset localConf
++        if [[ -L "${localConfFilePath}" && "$(readlink "${localConfFilePath}")" =~ ^${builtins.storeDir}.* ]]; then
++          rm ${localConfFilePath}
++        fi
+       '' + (concatMapStrings (netId: ''
+         touch "/var/lib/zerotier-one/networks.d/${netId}.conf"
+-      '') cfg.joinNetworks) + optionalString (cfg.localConf != {}) ''
+-        if [ -L "${localConfFilePath}" ]
+-        then
+-          rm ${localConfFilePath}
+-        elif [ -f "${localConfFilePath}" ]
+-        then
++      '') cfg.joinNetworks) + lib.optionalString (cfg.localConf != {}) ''
++        # in case the user has applied manual changes to the local.conf, we backup the file
++        if [ -f "${localConfFilePath}" ]; then
+           mv ${localConfFilePath} ${localConfFilePath}.bak
+         fi
+         ln -s ${localConfFile} ${localConfFilePath}

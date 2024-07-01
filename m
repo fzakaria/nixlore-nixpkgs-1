@@ -1,19 +1,27 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freshrss-extensions: init
-Date: Mon, 01 Jul 2024 21:17:06 +0000
-Message-ID: <307459.r2152245148@nixpkgs.nixlore.dev>
-In-Reply-To: <307459@nixpkgs.nixlore.dev>
-References: <307459@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 21:39:09 +0000
+Message-ID: <307459.rc1661567223@nixpkgs.nixlore.dev>
+In-Reply-To: <307459.rc1661537308@nixpkgs.nixlore.dev>
+References: <307459@nixpkgs.nixlore.dev> <307459.rc1661537308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307459#pullrequestreview-2152245148
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307459#discussion_r1661567223
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/web-apps/freshrss/extensions/default.nix b/pkgs/servers/web-apps/freshrss/extensions/default.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +          homepage = "https://github.com/FreshRSS/Extensions/tree/master/xExtension-TitleWrap";
+> +          license = lib.licenses.agpl3Only;
+> +          maintainers = [ lib.maintainers.stunkymonkey ];
+> +        };
+> +      };
+> +
+> +      youtube = buildFreshRssExtension {
+> +        FreshRssExtUniqueId = "YoutTube";
 
-Other than the minor typo, this looks good to me. Looking forward to using this :). Nice work!
-
-Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>
+nice catch. should be resolved.

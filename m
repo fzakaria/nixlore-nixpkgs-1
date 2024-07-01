@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitakers-words: init at 1.97FC
-Date: Mon, 01 Jul 2024 19:20:48 +0000
-Message-ID: <322793.c2200861489@nixpkgs.nixlore.dev>
-In-Reply-To: <322793@nixpkgs.nixlore.dev>
-References: <322793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
+Date: Mon, 01 Jul 2024 20:08:38 +0000
+Message-ID: <322600.rc1661491614@nixpkgs.nixlore.dev>
+In-Reply-To: <322600.patch.9685532ff583@nixpkgs.nixlore.dev>
+References: <322600@nixpkgs.nixlore.dev> <322600.patch.9685532ff583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322793#issuecomment-2200861489
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1661491614
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
+> @@ -37,7 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
+> +  env.NIX_CFLAGS_COMPILE = toString (
+> +  lib.optionals (defaultEditor != null) [
+> +    ''-DGOT_DEFAULT_EDITOR="${lib.getExe defaultEditor}"''
+> +  ] ++ lib.optionals withSsh [
+> +    ''-DGOT_DIAL_PATH_SSH="${lib.getExe openssh}"''
+> +    ''-DGOT_TAG_PATH_SSH_KEYGEN="${lib.getBin openssh}/bin/ssh-keygen"''
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4183
+this could use `getExe'` but that's splitting hairs I suppose

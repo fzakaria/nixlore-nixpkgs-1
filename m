@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-icons: init at 5.0
-Date: Mon, 01 Jul 2024 13:27:21 +0000
-Message-ID: <322645.c2200152246@nixpkgs.nixlore.dev>
-In-Reply-To: <322645@nixpkgs.nixlore.dev>
-References: <322645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
+Date: Mon, 01 Jul 2024 14:11:49 +0000
+Message-ID: <322600.r2151508192@nixpkgs.nixlore.dev>
+In-Reply-To: <322600@nixpkgs.nixlore.dev>
+References: <322600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322645#issuecomment-2200152246
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#pullrequestreview-2151508192
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4179
+Looks good to me. Thanks!
+
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>

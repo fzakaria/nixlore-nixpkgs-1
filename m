@@ -1,15 +1,24 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: add optional support for pipewire driver
-Date: Mon, 01 Jul 2024 11:20:58 +0000
-Message-ID: <316940.c2199884222@nixpkgs.nixlore.dev>
-In-Reply-To: <316940@nixpkgs.nixlore.dev>
-References: <316940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glrnvim: init at 1.4.0
+Date: Mon, 01 Jul 2024 17:36:27 +0000
+Message-ID: <317006.c2200689976@nixpkgs.nixlore.dev>
+In-Reply-To: <317006@nixpkgs.nixlore.dev>
+References: <317006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316940#issuecomment-2199884222
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317006#issuecomment-2200689976
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `withPipewire` argument configures the package during build time rather than setting a configuration option at runtime. In nixpkgs, packages should not (and likely cannot, though I'm uncertain) depend on NixOS options.
+`glrnvim` builds for Darwin are failing:
+
+* https://hydra.nixos.org/build/264826359
+* https://hydra.nixos.org/build/264825891
+
+Options:
+1) Darwin build is fixed.
+2) Darwin is marked broken.
+3) Darwin is removed from platforms.
+4) Do nothing and let hydra continuously rebuild this and watch Darwin builds get even slower.

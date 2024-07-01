@@ -1,52 +1,31 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchpatch: add patchutils to nativeBuildInputs
-Date: Mon, 01 Jul 2024 14:52:17 +0000
-Message-ID: <323824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchpatch2: fix hash in tests
+Date: Mon, 01 Jul 2024 14:52:18 +0000
+Message-ID: <323824.patch.32b51c33521a@nixpkgs.nixlore.dev>
+In-Reply-To: <323824@nixpkgs.nixlore.dev>
+References: <323824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323824/commits/32b51c33521a297b4a7d9015f49fdf52db18e467
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This change allows using programs from patchutils in postFetch, similar to curl in the underlying fetchurl fetcher.
-
-W.r.t 32b51c33521a297b4a7d9015f49fdf52db18e467, `nix build --file . tests.fetchpatch2.simple` fails on _master_ for some reason.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - [x] or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-    `nix build --file . tests.fetchpatch tests.fetchpatch2`
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchpatch/tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323824
-base-commit: 2249940a589f912bbbf7586c7d3f71f588dacdfd
+diff --git a/pkgs/build-support/fetchpatch/tests.nix b/pkgs/build-support/fetchpatch/tests.nix
+index 0a27f1bc70e7..b7352fff7f92 100644
+--- a/pkgs/build-support/fetchpatch/tests.nix
++++ b/pkgs/build-support/fetchpatch/tests.nix
+@@ -7,7 +7,7 @@ in
+ {
+   simple = testers.invalidateFetcherByDrvHash fetchpatch {
+     url = "https://github.com/facebook/zstd/pull/2724/commits/e1f85dbca3a0ed5ef06c8396912a0914db8dea6a.patch";
+-    sha256 = if isFetchpatch2 then "sha256-01BrkHLye4KOdqCw3tv7AJzIF6578pl2fl270TJFTmw=" else "sha256-PuYAqnJWAE+L9bsroOnnBGJhERW8LHrGSLtIEkKU9vg=";
++    sha256 = if isFetchpatch2 then "sha256-w4yU0wt64d0WkuBQPeGf8vn5TH6qSBJvNIgka9QK+/Q=" else "sha256-PuYAqnJWAE+L9bsroOnnBGJhERW8LHrGSLtIEkKU9vg=";
+   };
+ 
+   relative = testers.invalidateFetcherByDrvHash fetchpatch {

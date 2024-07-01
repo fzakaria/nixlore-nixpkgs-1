@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.101 -> 3.101.1
-Date: Mon, 01 Jul 2024 15:21:40 +0000
-Message-ID: <323283.c2200445736@nixpkgs.nixlore.dev>
-In-Reply-To: <323283@nixpkgs.nixlore.dev>
-References: <323283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.10.12 -> 0.10.13
+Date: Mon, 01 Jul 2024 15:36:46 +0000
+Message-ID: <323462.merged.1719848206@nixpkgs.nixlore.dev>
+In-Reply-To: <323462@nixpkgs.nixlore.dev>
+References: <323462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323283#issuecomment-2200445736
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323462
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #323830
+Merged into master as 9daadcada14dd88135a180425a6259aa27f2d038.

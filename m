@@ -1,43 +1,49 @@
-From: "plebhash" <plebhash@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Mon, 01 Jul 2024 16:21:42 +0000
-Message-ID: <323696.rc1661285924@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.rc1660589851@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.rc1660589851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 555.58 -> 555.58.02
+Date: Mon, 01 Jul 2024 16:21:50 +0000
+Message-ID: <323838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1661285924
-X-GitHub-Login: plebhash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323838
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liana/default.nix b/pkgs/by-name/li/liana/default.nix
+## Description of changes
 
-I renamed it because as soon as I added the entries to `all-packages.nix`, I started getting the following error:
-```
-$ nix-build -A liana
-error:
-       … while evaluating a branch condition
+- Updated glXWaitVideoSyncSGI() to be more efficient. This reduces frame stutter in some KDE configurations with GSP offload.
 
-         at /home/plebhash/develop/nixpkgs/lib/customisation.nix:263:8:
+## Things done
 
-          262|
-          263|     in if missingArgs == {}
-             |        ^
-          264|        then makeOverridable f allArgs
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while calling the 'listToAttrs' builtin
+---
 
-         at /home/plebhash/develop/nixpkgs/lib/attrsets.nix:647:5:
+Add a :+1: [reaction] to [pull requests you find important].
 
-          646|     set:
-          647|     listToAttrs (concatMap (name: let v = set.${name}; in if pred name v then [(nameValuePair name v)] else []) (attrNames set));
-             |     ^
-          648|
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: opening file '/home/plebhash/develop/nixpkgs/pkgs/by-name/li/liana/default.nix': No such file or directory
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323838
+base-commit: 00d80d13810dbfea8ab4ed1009b09100cca86ba8

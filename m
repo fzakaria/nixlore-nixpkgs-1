@@ -1,19 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cgit: handle list setting type
-Date: Mon, 01 Jul 2024 19:54:13 +0000
-Message-ID: <317293.r2152148911@nixpkgs.nixlore.dev>
-In-Reply-To: <317293@nixpkgs.nixlore.dev>
-References: <317293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 269 -> 271
+Date: Mon, 01 Jul 2024 22:03:07 +0000
+Message-ID: <317149.c2201154863@nixpkgs.nixlore.dev>
+In-Reply-To: <317149@nixpkgs.nixlore.dev>
+References: <317149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317293#pullrequestreview-2152148911
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317149#issuecomment-2201154863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4184

@@ -1,27 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jaxlib: fetchAttrs reproducibility
-Date: Mon, 01 Jul 2024 08:39:08 +0000
-Message-ID: <323681.rc1660683189@nixpkgs.nixlore.dev>
-In-Reply-To: <323681.rc1660344283@nixpkgs.nixlore.dev>
-References: <323681@nixpkgs.nixlore.dev> <323681.rc1660344283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/siyuan: init module
+Date: Mon, 01 Jul 2024 08:40:27 +0000
+Message-ID: <323617.c2199571212@nixpkgs.nixlore.dev>
+In-Reply-To: <323617@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681#discussion_r1660683189
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#issuecomment-2199571212
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -374,13 +374,20 @@ let
-> [...]
-> +              x86_64-linux = "";
-> +              aarch64-linux = "";
->              }
->          ).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
-> +
-> +        # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
-> +        preInstall = ''
-> +          cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
+> It looks like you also noticed that I forgot the ldflags and tags from the go package, thanks for adding those.
 
-Not sure we can do that to all of `$bazelOut/`, but at least to `$bazelOut/external/go_sdk`? Ideally, I suppose, we'd only leave the bare minimum unmasked, but let's start small:)
+Yeah, I wonder how you got it to work without them...
+
+>  (Those may be better to put in a separate commit though...)
+
+Right.
+I saw that you had created multiple PR to solve issues with the package (#317802, #317312, #313638), and I wonder if you don't want to fix the missing flags as part of these...

@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] init compressDrv and compressDrvWeb
-Date: Mon, 01 Jul 2024 17:49:12 +0000
-Message-ID: <292324.c2200708647@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 21:50:15 +0000
+Message-ID: <292324.c2201136819@nixpkgs.nixlore.dev>
 In-Reply-To: <292324@nixpkgs.nixlore.dev>
 References: <292324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292324#issuecomment-2200708647
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292324#issuecomment-2201136819
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @motiejus! My apologies for submitting a PR to the Gitea derivation earlier that conflicted this PR.
+Thank you for your comments. I've addressed all of them in my private branch, but discovered that the test is flaky. Turns out process substitution with `>( ... )` is asynchronous -- bash doesn't wait for those substituted processes and can terminate early, causing the application to fail.
 
-I'm not familiar enough with this area of change to be able to offer any other feedback than "Looks good to me, and works for Gitea". From my limited perspective this appears to be a good generalization, and being able to utilize it for other derivations is definitely a big positive.
+I've been trying different approaches without process substitution, but didn't get there yet. Will re-request your review with v2.

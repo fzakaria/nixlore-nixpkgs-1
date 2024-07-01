@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless-sky: 0.10.6 -> 0.10.8
-Date: Mon, 01 Jul 2024 23:08:39 +0000
-Message-ID: <321865.merged.1719875319@nixpkgs.nixlore.dev>
-In-Reply-To: <321865@nixpkgs.nixlore.dev>
-References: <321865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticity: 24.1.6 -> 24.1.7
+Date: Mon, 01 Jul 2024 23:09:53 +0000
+Message-ID: <321817.merged.1719875393@nixpkgs.nixlore.dev>
+In-Reply-To: <321817@nixpkgs.nixlore.dev>
+References: <321817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321817
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 227e0d45f6269b012ce8a196a3856b1162174918.
+Merged into master as 1d91c846aedc1a5f0b8c8c4432617fef5eaf2819.

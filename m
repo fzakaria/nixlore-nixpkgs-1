@@ -1,17 +1,37 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.beancount: 2.3.6 -> 3.0.0
-Date: Mon, 01 Jul 2024 11:07:44 +0000
-Message-ID: <320696.c2199859288@nixpkgs.nixlore.dev>
-In-Reply-To: <320696@nixpkgs.nixlore.dev>
-References: <320696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] envision: init at 0-unstable-2024-06-23
+Date: Mon, 01 Jul 2024 14:02:33 +0000
+Message-ID: <321015.rc1661107823@nixpkgs.nixlore.dev>
+In-Reply-To: <321015.patch.b9d225182c39@nixpkgs.nixlore.dev>
+References: <321015@nixpkgs.nixlore.dev> <321015.patch.b9d225182c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320696#issuecomment-2199859288
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321015#discussion_r1661107823
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a quick look at the Fava GitHub repository and couldn't find any plans for when support for Beancount v3 will be implemented or released. Therefore, I believe it doesn't make sense to delay the update until Fava makes a new release.
+> diff --git a/pkgs/by-name/en/envision-unwrapped/package.nix b/pkgs/by-name/en/envision-unwrapped/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "UI for building, configuring and running Monado, the open source OpenXR runtime";
+> +    homepage = "https://gitlab.com/gabmus/envision";
+> +    license = licenses.agpl3Only;
+> +    mainProgram = "envision";
+> +    maintainers = with maintainers; [ pandapip1 Scrumplex ];
+> +    platforms = platforms.linux;
+> +  };
 
-Additionally, the update to Beancount v3 in this pull request is not functioning correctly because some Python dependencies are missing. I'll open a pull request with the necessary changes when I have some time to spare.
+```suggestion
+  meta = {
+    description = "UI for building, configuring and running Monado, the open source OpenXR runtime";
+    homepage = "https://gitlab.com/gabmus/envision";
+    license = lib.licenses.agpl3Only;
+    mainProgram = "envision";
+    maintainers = with lib.maintainers; [ pandapip1 Scrumplex ];
+    platforms = lib.platforms.linux;
+  };
+```
+Avoiding [unnecessary](https://nix.dev/guides/best-practices.html#with-scopes) nested with.

@@ -1,27 +1,26 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodejs: fix sandboxed build on darwin
-Date: Sun, 30 Jun 2024 17:54:21 +0000
-Message-ID: <262124.rc1660225774@nixpkgs.nixlore.dev>
-In-Reply-To: <262124.patch.97240ea0ac7b@nixpkgs.nixlore.dev>
-References: <262124@nixpkgs.nixlore.dev> <262124.patch.97240ea0ac7b@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 10:32:26 +0000
+Message-ID: <262124.rc1660834228@nixpkgs.nixlore.dev>
+In-Reply-To: <262124.rc1659683885@nixpkgs.nixlore.dev>
+References: <262124@nixpkgs.nixlore.dev> <262124.rc1659683885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1660225774
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1660834228
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -128,25 +128,71 @@ let
-> [...]
->      # Run test targets that do not require network access.
-> -    checkTarget = lib.concatStringsSep " " [
-> +    checkTarget = lib.concatStringsSep " " ([
->        "build-js-native-api-tests"
->        "build-node-api-tests"
->        "tooltest"
->        "cctest"
-> +    ] ++ lib.optionals (lib.versionAtLeast version "20") [
+> diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+> @@ -15,9 +17,11 @@ buildNodejs {
+>      ./bypass-darwin-xcrun-node16.patch
+>      ./node-npm-build-npm-package-logic.patch
+>      ./use-correct-env-in-tests.patch
+> +    ./bin-sh-node-run-v22.patch
+>      (fetchpatch2 {
+> -      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+> -      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
+> +      url = "https://github.com/nodejs/node/pull/53373.patch";
 
-It seems to be Darwin-specific, no? If so, could we skip it only for 18.x on Darwin?
+Done.

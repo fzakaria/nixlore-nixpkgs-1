@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] networkmanager: fix building without systemd
-Date: Mon, 01 Jul 2024 14:16:10 +0000
-Message-ID: <322836.rc1661125929@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 14:25:37 +0000
+Message-ID: <322836.rc1661139108@nixpkgs.nixlore.dev>
 In-Reply-To: <322836.rc1657013966@nixpkgs.nixlore.dev>
 References: <322836@nixpkgs.nixlore.dev> <322836.rc1657013966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836#discussion_r1661125929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322836#discussion_r1661139108
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > ++#if 0
 
-I didn't know that they vendor that file. Now this make sense.
+Yeah I remembered that being clearer in the patch message than it actually was; sorry.

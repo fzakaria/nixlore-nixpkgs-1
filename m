@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud upgrade from 28 to 29 fails because of the Files app
-Date: Mon, 01 Jul 2024 19:20:14 +0000
-Message-ID: <322621.closed.1719861614@nixpkgs.nixlore.dev>
-In-Reply-To: <322621@nixpkgs.nixlore.dev>
-References: <322621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitakers-words: init at 1.97FC
+Date: Mon, 01 Jul 2024 19:20:48 +0000
+Message-ID: <322793.c2200861489@nixpkgs.nixlore.dev>
+In-Reply-To: <322793@nixpkgs.nixlore.dev>
+References: <322793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322621
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322793#issuecomment-2200861489
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4183

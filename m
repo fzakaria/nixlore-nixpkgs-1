@@ -1,30 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
-Date: Mon, 01 Jul 2024 06:17:42 +0000
-Message-ID: <307068.c2199326149@nixpkgs.nixlore.dev>
-In-Reply-To: <307068@nixpkgs.nixlore.dev>
-References: <307068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshrss-extensions: init
+Date: Mon, 01 Jul 2024 06:21:09 +0000
+Message-ID: <307459.rc1660527105@nixpkgs.nixlore.dev>
+In-Reply-To: <307459.rc1597392734@nixpkgs.nixlore.dev>
+References: <307459@nixpkgs.nixlore.dev> <307459.rc1597392734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068#issuecomment-2199326149
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307459#discussion_r1660527105
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're working on trying to fix the initrd still. We've got a way forward we
-all agreed upon and have a working branch that still needs some cleanup.
+> diff --git a/pkgs/servers/web-apps/freshrss/extensions/default.nix b/pkgs/servers/web-apps/freshrss/extensions/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +  # overlays will be applied left to right, overrides should come after aliases.
+> +  overlays = lib.optionals config.allowAliases [
+> +    (_self: super: lib.recursiveUpdate super (aliases super))
+> +  ];
+> +
+> +  toFix = lib.foldl' (lib.flip lib.extends) baseExtensions overlays;
+> +in
+> +lib.fix toFix
 
-On Mon, Jul 1, 2024, 00:18 Jay ***@***.***> wrote:
-
-> Is there an ETA on merging this?
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/307068#issuecomment-2198775200>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAEZNIZBWGMJRYCEYZKMDHLZKB7Z3AVCNFSM6AAAAABG3OJQJWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCOJYG43TKMRQGA>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+@Stunkymonkey Sure :slightly_smiling_face:

@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.4.3 -> 0.4.4
-Date: Mon, 01 Jul 2024 06:35:31 +0000
-Message-ID: <323671.merged.1719815731@nixpkgs.nixlore.dev>
-In-Reply-To: <323671@nixpkgs.nixlore.dev>
-References: <323671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-7 -> GE-Proton9-9
+Date: Mon, 01 Jul 2024 06:46:27 +0000
+Message-ID: <323660.r2150551917@nixpkgs.nixlore.dev>
+In-Reply-To: <323660@nixpkgs.nixlore.dev>
+References: <323660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323671
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323660#pullrequestreview-2150551917
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0681051769c729c31b7576eccf746399f6dedd4c.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

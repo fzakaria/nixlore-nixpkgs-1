@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Anytype 0.39.0: Backport 23.11
-Date: Sun, 30 Jun 2024 20:44:14 +0000
-Message-ID: <298053.closed.1719780254@nixpkgs.nixlore.dev>
-In-Reply-To: <298053@nixpkgs.nixlore.dev>
-References: <298053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] saunafs: init at 4.0.1
+Date: Mon, 01 Jul 2024 12:23:47 +0000
+Message-ID: <297811.c2200006138@nixpkgs.nixlore.dev>
+In-Reply-To: <297811@nixpkgs.nixlore.dev>
+References: <297811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298053
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297811#issuecomment-2200006138
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Also implemented in later opened #314811.

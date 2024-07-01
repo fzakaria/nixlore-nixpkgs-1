@@ -1,17 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZeroTier One: ERROR: unable to parse local.conf (root element is not a JSON object)
-Date: Mon, 01 Jul 2024 11:43:26 +0000
-Message-ID: <322083.c2199924884@nixpkgs.nixlore.dev>
-In-Reply-To: <322083@nixpkgs.nixlore.dev>
-References: <322083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: init at 0.1.5
+Date: Mon, 01 Jul 2024 11:53:50 +0000
+Message-ID: <322492.rc1660934814@nixpkgs.nixlore.dev>
+In-Reply-To: <322492.patch.da15a92f1f75@nixpkgs.nixlore.dev>
+References: <322492@nixpkgs.nixlore.dev> <322492.patch.da15a92f1f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322083#issuecomment-2199924884
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322492#discussion_r1660934814
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While I'm sure this fixes new runs, it still requires manual intervention for existing installs. Unfortunately this isn't possible if a server is only available over zerotier. Any chance of fixing being added for existing installs?
+> diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      repo = "bazel-central-registry";
+> +      rev = "1c729c2775715fd98f0f948a512eb173213250da";
+> +      hash = "sha256-1iaDDM8/v8KCOUjPgLUtZVta7rMzwlIK//cCoLUrb/s=";
+> +    };
+> +    installPhase = ''
+> +       cp -r $src $out
+> +    '';
+> +  };
 
-Can you test https://github.com/NixOS/nixpkgs/pull/323785 ?
+i think you don't need to copy twice (fetchFromGithub already puts it into the store):
+```
+registry = fetchFromGitHub {
+      owner = "bazelbuild";
+      repo = "bazel-central-registry";
+      rev = "1c729c2775715fd98f0f948a512eb173213250da";
+      hash = "sha256-1iaDDM8/v8KCOUjPgLUtZVta7rMzwlIK//cCoLUrb/s=";
+  };
+```

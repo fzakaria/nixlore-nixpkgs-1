@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: enable wayland support
-Date: Tue, 02 Jul 2024 20:39:13 +0000
-Message-ID: <324009.c2204373991@nixpkgs.nixlore.dev>
-In-Reply-To: <324009@nixpkgs.nixlore.dev>
-References: <324009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
+Date: Tue, 02 Jul 2024 20:42:23 +0000
+Message-ID: <323898.r2154838029@nixpkgs.nixlore.dev>
+In-Reply-To: <323898@nixpkgs.nixlore.dev>
+References: <323898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324009#issuecomment-2204373991
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#pullrequestreview-2154838029
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324146
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

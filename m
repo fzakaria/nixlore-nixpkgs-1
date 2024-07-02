@@ -1,25 +1,30 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "lgoette" <lgoette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nixpkgs-staging-bisecter
-Date: Tue, 02 Jul 2024 16:51:42 +0000
-Message-ID: <324093@nixpkgs.nixlore.dev>
+Subject: Package request: carla-bridge-win32; carla-bridge-win64
+Date: Tue, 02 Jul 2024 16:54:09 +0000
+Message-ID: <324094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324093
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324094
+X-GitHub-Login: lgoette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+**carla-bridge-win32 and carla-bridge-win64**
 
- minimize rebuilds when bisecting through mass rebuilds 
+Packages that enable the carla package (already in nixpkgs) to support windows vst Plugins.
+
+Correct me if im wrong and these bridges already exist :)
 
 **Metadata**
 
-* homepage URL: https://github.com/symphorien/nixpkgs-staging-bisecter
-* source URL: https://github.com/symphorien/nixpkgs-staging-bisecter
-* license: [n/a](https://github.com/symphorien/nixpkgs-staging-bisecter/issues/1)
-* platforms: unix, linux, darwin, ...
+* homepage URL: https://kx.studio/Applications:Carla
+* source URL: https://github.com/falkTX/Carla/
+* license: none
+* platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/324093
+@minijackson
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324094

@@ -1,53 +1,103 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: 2024.04.1+748 -> 2024.04.2.764
-Date: Tue, 02 Jul 2024 21:13:35 +0000
-Message-ID: <324153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: 2024.04.1+748 -> 2024.04.2.764
+Date: Tue, 02 Jul 2024 21:13:36 +0000
+Message-ID: <324153.patch.ba77a32628bd@nixpkgs.nixlore.dev>
+In-Reply-To: <324153@nixpkgs.nixlore.dev>
+References: <324153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324153/commits/ba77a32628bdb9318f869c61f489998d44654ddd
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
- - Upgraded rstudio
- - Upgraded runtime node
- - Removed unnecessary patches
- - Converted to `--replace-fail`
- - Tested normal and server version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/rstudio/default.nix | 38 +++++++------------
+ 1 file changed, 14 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324153
-base-commit: 4670114d91b4631a673cac508185b47b394f6fd8
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index 3278fc9ef158..983d661fef52 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -38,7 +38,7 @@
+ 
+ let
+   pname = "RStudio";
+-  version = "2024.04.1+748";
++  version = "2024.04.2+764";
+   RSTUDIO_VERSION_MAJOR = lib.versions.major version;
+   RSTUDIO_VERSION_MINOR = lib.versions.minor version;
+   RSTUDIO_VERSION_PATCH = lib.versions.patch version;
+@@ -50,7 +50,7 @@ let
+     owner = "rstudio";
+     repo = "rstudio";
+     rev = "v" + version;
+-    hash = "sha256-fzxbhN9NdM0E2rxezj2BMEZ8obUbX0Zw8haDNmfAkWs=";
++    hash = "sha256-j258eW1MYQrB6kkpjyolXdNuwQ3zSWv9so4q0QLsZuw=";
+   };
+ 
+   mathJaxSrc = fetchurl {
+@@ -134,39 +134,29 @@ in
+       ./pandoc-nix-path.patch
+       ./use-system-quarto.patch
+       ./ignore-etc-os-release.patch
+-
+-      (fetchpatch {
+-        name = "use-system-yaml-patch";
+-        url = "https://github.com/rstudio/rstudio/commit/04de8ca8b83dcc7fee9fd65e6ef58c372489d5ef.patch";
+-        hash = "sha256-FHSSOPsw6AAYBj/fgNT6idyxvRj3SG+fbla0UDjug1Y=";
+-      })
+-
+     ];
+ 
+     postPatch = ''
+-      substituteInPlace src/cpp/core/r_util/REnvironmentPosix.cpp --replace '@R@' ${R}
+-
+-      substituteInPlace src/cpp/CMakeLists.txt \
+-        --replace 'SOCI_LIBRARY_DIR "/usr/lib"' 'SOCI_LIBRARY_DIR "${soci}/lib"'
++      substituteInPlace src/cpp/core/r_util/REnvironmentPosix.cpp --replace-fail '@R@' ${R}
+ 
+       substituteInPlace src/gwt/build.xml \
+-        --replace '@node@' ${nodejs} \
+-        --replace './lib/quarto' ${quartoSrc}
++        --replace-fail '@node@' ${nodejs} \
++        --replace-fail './lib/quarto' ${quartoSrc}
+ 
+       substituteInPlace src/cpp/conf/rsession-dev.conf \
+-        --replace '@node@' ${nodejs}
++        --replace-fail '@node@' ${nodejs}
+ 
+       substituteInPlace src/cpp/core/libclang/LibClang.cpp \
+-        --replace '@libclang@' ${llvmPackages.libclang.lib} \
+-        --replace '@libclang.so@' ${llvmPackages.libclang.lib}/lib/libclang.so
++        --replace-fail '@libclang@' ${llvmPackages.libclang.lib} \
++        --replace-fail '@libclang.so@' ${llvmPackages.libclang.lib}/lib/libclang.so
+ 
+       substituteInPlace src/cpp/session/CMakeLists.txt \
+-        --replace '@pandoc@' ${pandoc} \
+-        --replace '@quarto@' ${quarto}
++        --replace-fail '@pandoc@' ${pandoc} \
++        --replace-fail '@quarto@' ${quarto}
+ 
+       substituteInPlace src/cpp/session/include/session/SessionConstants.hpp \
+-        --replace '@pandoc@' ${pandoc}/bin \
+-        --replace '@quarto@' ${quarto}
++        --replace-fail '@pandoc@' ${pandoc}/bin \
++        --replace-fail '@quarto@' ${quarto}
+     '';
+ 
+     hunspellDictionaries = with lib; filter isDerivation (unique (attrValues hunspellDicts));
+@@ -189,10 +179,10 @@ in
+ 
+       unzip -q ${mathJaxSrc} -d dependencies/mathjax-27
+ 
+-     # As of Chocolate Cosmos, node 18.19.1 is used for runtime
++     # As of Chocolate Cosmos, node 18.20.3 is used for runtime
+      # 18.18.2 is still used for build
+      # see https://github.com/rstudio/rstudio/commit/facb5cf1ab38fe77813aaf36590804e4f865d780
+-     mkdir -p dependencies/common/node/18.19.1
++     mkdir -p dependencies/common/node/18.20.3
+ 
+       mkdir -p dependencies/pandoc/${pandoc.version}
+       cp ${pandoc}/bin/pandoc dependencies/pandoc/${pandoc.version}/pandoc

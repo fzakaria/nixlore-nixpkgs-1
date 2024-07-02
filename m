@@ -1,47 +1,144 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxc: 6.0.0 -> 6.0.1
-Date: Tue, 02 Jul 2024 03:51:33 +0000
-Message-ID: <323945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxc: 6.0.0 -> 6.0.1
+Date: Tue, 02 Jul 2024 03:51:34 +0000
+Message-ID: <323945.patch.4802ed07225c@nixpkgs.nixlore.dev>
+In-Reply-To: <323945@nixpkgs.nixlore.dev>
+References: <323945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323945/commits/4802ed07225c42ec290c86800ccf668807763567
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lx/lxc/4428.diff   | 78 ---------------------------------
+ pkgs/by-name/lx/lxc/package.nix | 11 ++---
+ 2 files changed, 4 insertions(+), 85 deletions(-)
+ delete mode 100644 pkgs/by-name/lx/lxc/4428.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323945
-base-commit: e5aa523788d338d03890187be02f2047f37812ca
+diff --git a/pkgs/by-name/lx/lxc/4428.diff b/pkgs/by-name/lx/lxc/4428.diff
+deleted file mode 100644
+index 05f0c660c566..000000000000
+--- a/pkgs/by-name/lx/lxc/4428.diff
++++ /dev/null
+@@ -1,78 +0,0 @@
+-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+-index 92d6f01c3d..d2b67d8d6f 100644
+---- a/.github/workflows/build.yml
+-+++ b/.github/workflows/build.yml
+-@@ -50,6 +50,7 @@ jobs:
+-           meson setup build \
+-                 -Dtests=true \
+-                 -Dpam-cgroup=true \
+-+                -Dtools-multicall=true \
+-                 -Dwerror=true \
+-                 -Db_lto_mode=default
+-           ninja -C build
+-diff --git a/src/lxc/cmd/meson.build b/src/lxc/cmd/meson.build
+-index 3ed3670e4b..edfb986622 100644
+---- a/src/lxc/cmd/meson.build
+-+++ b/src/lxc/cmd/meson.build
+-@@ -46,7 +46,7 @@ cmd_lxc_init_static_sources = files(
+-     '../string_utils.c',
+-     '../string_utils.h') + include_sources
+- 
+--cmd_lxc_monitord_sources = files('lxc_monitord.c') + include_sources + netns_ifaddrs_sources
+-+cmd_lxc_monitord_sources = files('lxc_monitord.c')
+- cmd_lxc_user_nic_sources = files('lxc_user_nic.c') + cmd_common_sources + netns_ifaddrs_sources
+- cmd_lxc_usernsexec_sources = files('lxc_usernsexec.c') + cmd_common_sources + netns_ifaddrs_sources
+- 
+-@@ -88,8 +88,8 @@ cmd_programs += executable(
+-     'lxc-monitord',
+-     cmd_lxc_monitord_sources,
+-     include_directories: liblxc_includes,
+--    dependencies: liblxc_dep,
+--    link_with: [liblxc_static],
+-+    dependencies: liblxc_dependencies,
+-+    link_whole: [liblxc_static],
+-     install: true,
+-     install_dir: lxclibexec)
+- 
+-diff --git a/src/lxc/tools/meson.build b/src/lxc/tools/meson.build
+-index 00a863d936..6d317fc80b 100644
+---- a/src/lxc/tools/meson.build
+-+++ b/src/lxc/tools/meson.build
+-@@ -1,6 +1,7 @@
+- # SPDX-License-Identifier: LGPL-2.1+
+- 
+--tools_common_sources = files('arguments.c', 'arguments.h') + include_sources + netns_ifaddrs_sources
+-+tools_common_sources = files('arguments.c', 'arguments.h') + include_sources
+-+tools_common_sources_for_dynamic_link = tools_common_sources + netns_ifaddrs_sources
+- 
+- tools_commands_dynamic_link = ['attach', 'autostart', 'cgroup', 'checkpoint', 'config',
+-     'console', 'copy', 'create', 'destroy', 'device', 'execute', 'freeze',
+-@@ -15,7 +16,7 @@ if want_tools
+-     foreach cmd : tools_commands_dynamic_link
+-         public_programs += executable(
+-             'lxc-' + cmd,
+--            files('lxc_' + cmd + '.c') + tools_common_sources + liblxc_ext_sources,
+-+            files('lxc_' + cmd + '.c') + tools_common_sources_for_dynamic_link + liblxc_ext_sources,
+-             dependencies: liblxc_dependencies,
+-             include_directories: liblxc_includes,
+-             c_args: ['-DNO_LXC_CONF'],
+-@@ -26,16 +27,16 @@ if want_tools
+-     foreach cmd : tools_commands_static_link
+-         public_programs += executable(
+-             'lxc-' + cmd,
+--            files('lxc_' + cmd + '.c') + tools_common_sources,
+-+            files('lxc_' + cmd + '.c') + files('arguments.c', 'arguments.h'),
+-             dependencies: liblxc_dependencies,
+-             include_directories: liblxc_includes,
+--            link_with: [liblxc_static],
+-+            link_whole: [liblxc_static],
+-             install: true)
+-     endforeach
+- endif
+- 
+- if want_tools_multicall
+--    tools_all_sources = files('lxc_multicall.c') + tools_common_sources
+-+    tools_all_sources = files('lxc_multicall.c') + tools_common_sources_for_dynamic_link
+-     foreach cmd : tools_commands
+-         tools_all_sources += files('lxc_' + cmd + '.c')
+-     endforeach
+diff --git a/pkgs/by-name/lx/lxc/package.nix b/pkgs/by-name/lx/lxc/package.nix
+index ba817c1e2e50..7b24d70b5d0a 100644
+--- a/pkgs/by-name/lx/lxc/package.nix
++++ b/pkgs/by-name/lx/lxc/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lxc";
+-  version = "6.0.0";
++  version = "6.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "lxc";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-D994gekFgW/1Q4iVFM/3Zi0JXKn9Ghfd3UcjckVfoFY=";
++    hash = "sha256-fJMNdMXlV1z9q1pMDh046tNmLDuK6zh6uPahTWzWMvc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,17 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # fix docbook2man version detection
+     ./docbook-hack.patch
+-
+-    # fix linking
+-    ./4428.diff
+   ];
+ 
+   mesonFlags = [
+     "-Dinstall-init-files=false"
+     "-Dinstall-state-dirs=false"
+     "-Dspecfile=false"
+-    # re-enable when fixed https://github.com/lxc/lxc/issues/4427
+-    # "-Dtools-multicall=true"
++    "-Dtools-multicall=true"
++    "-Dtools=false"
+   ];
+ 
+   enableParallelBuilding = true;

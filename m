@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonmail-bridge: 3.11.1 -> 3.12.0
-Date: Tue, 02 Jul 2024 13:24:13 +0000
-Message-ID: <324038.patch.ad80e5dddd09@nixpkgs.nixlore.dev>
-In-Reply-To: <324038@nixpkgs.nixlore.dev>
-References: <324038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] incus-lts: 6.0.0 -> 6.0.1
+Date: Tue, 02 Jul 2024 13:25:14 +0000
+Message-ID: <324039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324038/commits/ad80e5dddd09089c708f65e159e92460975eb4fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324039
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/protonmail-bridge/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #323536.
 
-diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-index 2b27eef11c32..edb42aa79e9b 100644
---- a/pkgs/applications/networking/protonmail-bridge/default.nix
-+++ b/pkgs/applications/networking/protonmail-bridge/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "protonmail-bridge";
--  version = "3.11.1";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonMail";
-     repo = "proton-bridge";
-     rev = "v${version}";
--    hash = "sha256-PM162vj1Q336fM5z6KoBgtujz9UgESIxUW3Lw8AEYTw=";
-+    hash = "sha256-3nEf9maHDd2LmRpgRqvFOub2DQNvjP3iEBRUlpvo8yg=";
-   };
- 
--  vendorHash = "sha256-qi6ME74pJH/wgDh0xp/Rsc9hPd3v3L/M8pBQJzNieK8=";
-+  vendorHash = "sha256-c8KNdENF0wRQ0Ssv6mgnZkY4BOcEoY7r80/hd7XJ5yo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324039
+base-commit: 9ebbe812e7d81142474b4e7de5897a82028eb721

@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/journald: Link to journald manpage
-Date: Tue, 02 Jul 2024 11:49:24 +0000
-Message-ID: <323996.merged.1719920964@nixpkgs.nixlore.dev>
-In-Reply-To: <323996@nixpkgs.nixlore.dev>
-References: <323996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: remove all cargoSha256 usage
+Date: Tue, 02 Jul 2024 11:50:52 +0000
+Message-ID: <323983.c2202963765@nixpkgs.nixlore.dev>
+In-Reply-To: <323983@nixpkgs.nixlore.dev>
+References: <323983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323996
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323983#issuecomment-2202963765
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef1870535d48aace577c99436a21636ad092c2a.
+Yeah, I am not sure if it's worth the rebuilding effort. Improvements like this can come atomically, like when updating that specific package.

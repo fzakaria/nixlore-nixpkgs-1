@@ -1,15 +1,15 @@
-From: "devplayer0" <devplayer0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: add libcaca video driver
-Date: Tue, 02 Jul 2024 12:57:17 +0000
-Message-ID: <317580.closed.1719925037@nixpkgs.nixlore.dev>
-In-Reply-To: <317580@nixpkgs.nixlore.dev>
-References: <317580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.23.0 -> 5.25.0
+Date: Tue, 02 Jul 2024 22:23:45 +0000
+Message-ID: <318011.merged.1719959025@nixpkgs.nixlore.dev>
+In-Reply-To: <318011@nixpkgs.nixlore.dev>
+References: <318011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317580
-X-GitHub-Login: devplayer0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318011
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7a2e25fc48c3b489e70683bd7ba80386b647875a.

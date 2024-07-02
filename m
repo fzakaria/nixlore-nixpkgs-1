@@ -1,19 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/renovate: allow AF_UNIX access
-Date: Tue, 02 Jul 2024 18:18:28 +0000
-Message-ID: <324114.r2154555402@nixpkgs.nixlore.dev>
-In-Reply-To: <324114@nixpkgs.nixlore.dev>
-References: <324114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.21-37 -> 1.21-40
+Date: Tue, 02 Jul 2024 18:19:06 +0000
+Message-ID: <324112.r2154556456@nixpkgs.nixlore.dev>
+In-Reply-To: <324112@nixpkgs.nixlore.dev>
+References: <324112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324114#pullrequestreview-2154555402
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324112#pullrequestreview-2154556456
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Seems reasonable
+Both 1.21 and 1.20.6 works fine on `x86_64-linux`.
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

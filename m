@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qalculate-qt: Fix source hash
-Date: Tue, 02 Jul 2024 15:35:07 +0000
-Message-ID: <324016.merged.1719934507@nixpkgs.nixlore.dev>
-In-Reply-To: <324016@nixpkgs.nixlore.dev>
-References: <324016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: fix build
+Date: Tue, 02 Jul 2024 15:36:55 +0000
+Message-ID: <324027.c2203564303@nixpkgs.nixlore.dev>
+In-Reply-To: <324027@nixpkgs.nixlore.dev>
+References: <324027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324027#issuecomment-2203564303
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ff0a7bf04bd7d4ab23e22354e321736e47ad8c8.
+Result of `nixpkgs-review pr 324027` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mob

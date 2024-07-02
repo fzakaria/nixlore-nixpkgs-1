@@ -1,27 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: darwin support, add maintainer
-Date: Mon, 01 Jul 2024 21:37:35 +0000
-Message-ID: <320122.rc1661566169@nixpkgs.nixlore.dev>
-In-Reply-To: <320122.rc1650096412@nixpkgs.nixlore.dev>
-References: <320122@nixpkgs.nixlore.dev> <320122.rc1650096412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Tue, 02 Jul 2024 01:45:55 +0000
+Message-ID: <320463.rc1661710164@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.rc1643867263@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.rc1643867263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320122#discussion_r1661566169
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1661710164
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
-> @@ -144,9 +16,23 @@ llvmPackages_17.stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      matteopacini
-> +    ];
->      mainProgram = "pcsx2-qt";
-> -    platforms = [ "x86_64-linux" ];
-> +    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
-> +    sourceProvenance =
-> +      lib.optional stdenv.isDarwin sourceTypes.binaryNativeCode
-> +      ++ lib.optional stdenv.isLinux sourceTypes.fromSource;
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,85 @@
+> +{
 
-@toonn done, and thanks for the feedback!
+@gungun974 this is explained in the corresponding [readme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md). TLDR (afaict from reading the document) the reasons include: (1) an avoidance of modifying the massive all-packages.nix and (2) and more standardized location of packages. Personally, I'm a big fan :). I always dread opening all-packages.nix because it's so big.

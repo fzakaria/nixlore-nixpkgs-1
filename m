@@ -1,30 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] choose-gui: init 1.3.1
-Date: Mon, 01 Jul 2024 21:36:06 +0000
-Message-ID: <288931.rc1661565113@nixpkgs.nixlore.dev>
-In-Reply-To: <288931.patch.35a5615fa262@nixpkgs.nixlore.dev>
-References: <288931@nixpkgs.nixlore.dev> <288931.patch.35a5615fa262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainbowcrack: init at 1.8
+Date: Tue, 02 Jul 2024 16:40:48 +0000
+Message-ID: <288895.rc1662853425@nixpkgs.nixlore.dev>
+In-Reply-To: <288895.patch.b1f384c6f7b1@nixpkgs.nixlore.dev>
+References: <288895@nixpkgs.nixlore.dev> <288895.patch.b1f384c6f7b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288931#discussion_r1661565113
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288895#discussion_r1662853425
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/choose-gui/package.nix b/pkgs/by-name/ch/choose-gui/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/ra/rainbowcrack/package.nix b/pkgs/by-name/ra/rainbowcrack/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +    owner = "chipsenkbeil";
-> +    repo = "choose";
-> +    rev = version;
-> +    hash = "sha256-oR0GgMinKcBHaZWdE7O+mdbiLKKjkweECKbi80bjW+c=";
-> +  };
-> +
-> +  buildInputs = [
-> +    coreutils
+> +  meta = {
+> +    description = "Rainbow table generator used for password cracking";
+> +    homepage = "http://project-rainbowcrack.com";
+> +    maintainers = with lib.maintainers; [ tochiaha ];
+> +    license = "licenses.unfree";
+> +    mainProgram = "rcrack";
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    platforms = lib.platforms.all;
 
 ```suggestion
+    platforms = [ "x86_64-linux" ];
 ```
-
-`coreutils` should be part of stdenv.

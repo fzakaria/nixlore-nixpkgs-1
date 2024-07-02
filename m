@@ -1,27 +1,17 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
-Date: Tue, 02 Jul 2024 16:30:58 +0000
-Message-ID: <323898.rc1662837906@nixpkgs.nixlore.dev>
-In-Reply-To: <323898.rc1662817246@nixpkgs.nixlore.dev>
-References: <323898@nixpkgs.nixlore.dev> <323898.rc1662817246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 4.10 -> 4.10.1
+Date: Tue, 02 Jul 2024 16:32:40 +0000
+Message-ID: <323946.r2154346356@nixpkgs.nixlore.dev>
+In-Reply-To: <323946@nixpkgs.nixlore.dev>
+References: <323946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662837906
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323946#pullrequestreview-2154346356
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix b/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  size ? "standard",
-> +}: let
-> +  validAccents = ["default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey"];
-> +  validShades = ["light" "dark"];
-> +  validSizes = ["standard" "compact"];
-> +
-> +  single = x: lib.optional (x != null) x;
-> +  pname = "Catppuccin";
+Approved.
 
-Also the output theme name contains capital letters, `catppuccin-gtk-theme-Dark`, I wonder if going with lowercase `pname` + the generated capital letter shade variant is a good choice.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

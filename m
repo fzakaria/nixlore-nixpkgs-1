@@ -1,49 +1,47 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "Alexandre Badez" <alexandre@badez.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/snapper: fix timeline options type
-Date: Tue, 02 Jul 2024 15:54:06 +0000
-Message-ID: <324083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/snapper: add maintainer
+Date: Tue, 02 Jul 2024 15:54:07 +0000
+Message-ID: <324083.patch.0c8019108141@nixpkgs.nixlore.dev>
+In-Reply-To: <324083@nixpkgs.nixlore.dev>
+References: <324083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324083/commits/0c8019108141de3cf5be25d330dbba6ca0c2816d
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix following #321237
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix         | 6 ++++++
+ nixos/modules/services/misc/snapper.nix | 2 ++
+ 2 files changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324083
-base-commit: b7892d8716d4436fe5b0f73cd22c15cf5cc59690
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c22ecbdce8cf..63557660d8b3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5114,6 +5114,12 @@
+     githubId = 56017218;
+     keys = [ { fingerprint = "E6F4 BFB4 8DE3 893F 68FC  A15F FF5F 4B30 A41B BAC8"; } ];
+   };
++  Djabx = {
++    email = "alexandre@badez.eu";
++    github = "Djabx";
++    githubId = 69534;
++    name = "Alexandre Badez";
++  };
+   djacu = {
+     email = "daniel.n.baker@gmail.com";
+     github = "djacu";
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index 1b16ef7958ad..0f041c0ea582 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -353,4 +353,6 @@ in
+       ) (attrNames cfg.configs);
+     }
+   );
++
++  meta.maintainers = with lib.maintainers; [ Djabx ];
+ }

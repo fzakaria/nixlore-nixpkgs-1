@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: handle $sourceRoot that starts with dash
-Date: Mon, 01 Jul 2024 22:03:08 +0000
-Message-ID: <317106.c2201154875@nixpkgs.nixlore.dev>
-In-Reply-To: <317106@nixpkgs.nixlore.dev>
-References: <317106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 269 -> 271
+Date: Tue, 02 Jul 2024 00:20:35 +0000
+Message-ID: <317149.r2152437957@nixpkgs.nixlore.dev>
+In-Reply-To: <317149@nixpkgs.nixlore.dev>
+References: <317149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317106#issuecomment-2201154875
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317149#pullrequestreview-2152437957
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4184
+LGTM.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

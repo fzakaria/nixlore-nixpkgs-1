@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimagequant: 4.3.0 -> 4.3.1
-Date: Mon, 01 Jul 2024 22:03:13 +0000
-Message-ID: <312305.c2201154979@nixpkgs.nixlore.dev>
-In-Reply-To: <312305@nixpkgs.nixlore.dev>
-References: <312305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ocamlPackages.merlin_4.14-501_=E2=86=92_5.0?= =?utf-8?q?-502?=
+Date: Tue, 02 Jul 2024 05:39:52 +0000
+Message-ID: <312506.c2201977664@nixpkgs.nixlore.dev>
+In-Reply-To: <312506@nixpkgs.nixlore.dev>
+References: <312506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312305#issuecomment-2201154979
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312506#issuecomment-2201977664
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4184
+PR  #323954 adds version 5.1 (for OCaml 5.2). Could you please test it?

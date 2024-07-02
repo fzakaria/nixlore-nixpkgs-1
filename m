@@ -1,33 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: make getOutput work again (again)
-Date: Tue, 02 Jul 2024 04:21:34 +0000
-Message-ID: <323056.rc1661804700@nixpkgs.nixlore.dev>
-In-Reply-To: <323056.rc1661618314@nixpkgs.nixlore.dev>
-References: <323056@nixpkgs.nixlore.dev> <323056.rc1661618314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1291.0 -> 1.1292.1
+Date: Tue, 02 Jul 2024 04:59:06 +0000
+Message-ID: <323475.r2152690347@nixpkgs.nixlore.dev>
+In-Reply-To: <323475@nixpkgs.nixlore.dev>
+References: <323475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323056#discussion_r1661804700
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323475#pullrequestreview-2152690347
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
-> @@ -47,12 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -        cuda_cudart.dev
-> -        cuda_cudart.lib
-> -        cuda_cudart.static
-> -        libcublas.dev
-> -        libcublas.lib
-> +        cuda_cccl
-> +        cuda_cudart
-> +        libcublas
+Approved.
 
-> which rendered the effort futile: a store path that references libcudart.so through the symlink farm ends up pulling the .as in.
+Result of `nixpkgs-review pr 323475` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This behavior only happens when the symlink farm includes static stuff though, right? Eg if I do `symlinkJoin { cudaPackages.foo.lib }` it will not pull in any static archives IIUC?
+  1 package built:
 
-> The build closure expands, huge (it'll include static archives). The runtime closure, however, retains references to .libs but not to .devs and .statics. My expectation: runtime closures shrink.
+- snyk
 
-I see. Smaller runtime closures are always welcome.
+Built and ran executable (no snyk account, so testing was limited).
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

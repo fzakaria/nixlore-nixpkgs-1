@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: remove all cargoSha256 usage
-Date: Tue, 02 Jul 2024 10:17:01 +0000
-Message-ID: <323983.c2202656243@nixpkgs.nixlore.dev>
-In-Reply-To: <323983@nixpkgs.nixlore.dev>
-References: <323983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.26.0 -> 3.26.1
+Date: Tue, 02 Jul 2024 10:18:23 +0000
+Message-ID: <323998.r2153383296@nixpkgs.nixlore.dev>
+In-Reply-To: <323998@nixpkgs.nixlore.dev>
+References: <323998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323983#issuecomment-2202656243
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323998#pullrequestreview-2153383296
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logically speaking it should not cause such rebuilds (or actually it will)?
+Approved.
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>

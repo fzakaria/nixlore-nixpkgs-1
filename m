@@ -1,27 +1,28 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 02 Jul 2024 20:17:50 +0000
-Message-ID: <324127.rc1663119029@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1663089680@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1663089680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: fix Darwin builds
+Date: Tue, 02 Jul 2024 20:18:54 +0000
+Message-ID: <324137.rc1663120755@nixpkgs.nixlore.dev>
+In-Reply-To: <324137.rc1663107856@nixpkgs.nixlore.dev>
+References: <324137@nixpkgs.nixlore.dev> <324137.rc1663107856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1663119029
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324137#discussion_r1663120755
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +  # so we have to extract it from the container
-> +  geodata = runCommand "immich-geodata" {
-> +    outputHash = sources.geodata_hash;
-> +    outputHashMode = "recursive";
-> +  } ''
-> +    mkdir $out
-> +    echo "Downloading immich container image"
-> +    ${crane}/bin/crane export ghcr.io/immich-app/base-server-prod:${sources.container_tag} - \
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -22,7 +23,10 @@ let
+>    pythonpkgs = python3Packages;
+>    python = pythonpkgs.python;
+>  
+> -  crfpp = stdenv.mkDerivation {
+> +  # Build fails on Darwin systems with Clang version > 15:
+> +  # ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+> +  crfppStdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_15.stdenv else stdenv;
+> +  crfpp = crfppStdenv.mkDerivation {
 
-The comment means that the geonames is not versioned in any way. Downloading it today is different from downloading it tomorrow
+Fine by me :)
+
+Done.

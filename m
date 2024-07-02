@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
-Date: Tue, 02 Jul 2024 19:55:23 +0000
-Message-ID: <318599.c2204273444@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 19:55:31 +0000
+Message-ID: <318599.c2204273613@nixpkgs.nixlore.dev>
 In-Reply-To: <318599@nixpkgs.nixlore.dev>
 References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2204273444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2204273613
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

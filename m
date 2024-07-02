@@ -1,22 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Vcele" <Vcele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scons: update to 4.7.0, drop all the old versions
-Date: Tue, 02 Jul 2024 08:31:27 +0000
-Message-ID: <323822.rc1662087216@nixpkgs.nixlore.dev>
-In-Reply-To: <323822.rc1661651792@nixpkgs.nixlore.dev>
-References: <323822@nixpkgs.nixlore.dev> <323822.rc1661651792@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mongocxx_3.8.2_=E2=86=92_3.10.2?=
+Date: Tue, 02 Jul 2024 08:33:45 +0000
+Message-ID: <323974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323822#discussion_r1662087216
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323974
+X-GitHub-Login: Vcele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-> @@ -1,28 +1,27 @@
->  { lib, fetchFromGitHub, python3 }:
-> -
-> -let
-> +python3.pkgs.buildPythonApplication rec {
+- Package name: mongocxx
+- Latest released version: 3.10.2
 
-And done
+- Current version on the unstable channel: 3.8.2
+- Current version on the stable/release channel: 3.8.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@adriandole
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323974

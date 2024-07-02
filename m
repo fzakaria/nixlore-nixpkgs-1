@@ -1,17 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_{hpn,gssapi}: add backported security fix patches
-Date: Tue, 02 Jul 2024 11:41:25 +0000
-Message-ID: <323768.c2202926285@nixpkgs.nixlore.dev>
-In-Reply-To: <323768@nixpkgs.nixlore.dev>
-References: <323768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] radicle-node: 1.0.0-rc.11 -> 1.0.0-rc.12
+Date: Tue, 02 Jul 2024 11:43:15 +0000
+Message-ID: <323862.c2202933545@nixpkgs.nixlore.dev>
+In-Reply-To: <323862@nixpkgs.nixlore.dev>
+References: <323862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323768#issuecomment-2202926285
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323862#issuecomment-2202933545
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the need for these patches on OpenSSH 9.8p1? The patches claim to be backports, so I'd have thought they'd only be needed for earlier releases that don't have the full upstream fixes.
+Ah I see. No this seems to be a flaky test which sometimes succeeds.
 
-That is, why is it necessary to have both this change _and_ #323753?
+I'll amend the pr to exclude it

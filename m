@@ -1,35 +1,31 @@
-From: =?utf-8?q?Alberto_Merino_Risue=C3=B1o?= <Alberto.Merino@uclm.es>
+From: "zersalsion" <zersalsion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add amerino as mantainer
-Date: Tue, 02 Jul 2024 15:11:36 +0000
-Message-ID: <324072.patch.1d4dcf72464e@nixpkgs.nixlore.dev>
-In-Reply-To: <324072@nixpkgs.nixlore.dev>
-References: <324072@nixpkgs.nixlore.dev>
+Subject: Package request: alphafill
+Date: Tue, 02 Jul 2024 15:13:21 +0000
+Message-ID: <324073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324072/commits/1d4dcf72464e02245b2fd0fa8dbe3d6238f8f2ad
-X-GitHub-Login: amerinor01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324073
+X-GitHub-Login: zersalsion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+**Project description**
+AlphaFill is an algorithm based on sequence and structure similarity that “transplants” missing compounds to the AlphaFold models. By adding the molecular context to the protein structures, the models can be more easily appreciated in terms of function and structure integrity. /Bioinformatics Tool/
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 434758515514..dc07e1f3d9ce 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1116,6 +1116,12 @@
-     github = "AmeerTaweel";
-     githubId = 20538273;
-   };
-+  amerino = {
-+    name = "Alberto Merino";
-+    email = "amerinor01@gmail.com";
-+    github = "amerinor01";
-+    githubId = 22280447;
-+  };
-   amesgen = {
-     email = "amesgen@amesgen.de";
-     github = "amesgen";
+**Metadata**
+
+* homepage URL: https://alphafill.eu
+* source URL: https://github.com/PDB-REDO/alphafill
+* license: BSD-2-Clause license
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324073

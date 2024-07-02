@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Elfahor" <Elfahor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] legba: 0.7.1 -> 0.8.0
-Date: Sun, 30 Jun 2024 20:35:41 +0000
-Message-ID: <285738.closed.1719779741@nixpkgs.nixlore.dev>
-In-Reply-To: <285738@nixpkgs.nixlore.dev>
-References: <285738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
+Date: Tue, 02 Jul 2024 08:07:03 +0000
+Message-ID: <285941.c2202256127@nixpkgs.nixlore.dev>
+In-Reply-To: <285941@nixpkgs.nixlore.dev>
+References: <285941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285738
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2202256127
+X-GitHub-Login: Elfahor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What is the issue preventing this from being merged? Is there anything one can do? I'd really like using this package

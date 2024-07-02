@@ -1,15 +1,27 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-hcl2: init at 4.3.4
-Date: Tue, 02 Jul 2024 16:30:38 +0000
-Message-ID: <323978.c2203779887@nixpkgs.nixlore.dev>
-In-Reply-To: <323978@nixpkgs.nixlore.dev>
-References: <323978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
+Date: Tue, 02 Jul 2024 16:30:58 +0000
+Message-ID: <323898.rc1662837906@nixpkgs.nixlore.dev>
+In-Reply-To: <323898.rc1662817246@nixpkgs.nixlore.dev>
+References: <323898@nixpkgs.nixlore.dev> <323898.rc1662817246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978#issuecomment-2203779887
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662837906
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed all the commits together!
+> diff --git a/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix b/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  size ? "standard",
+> +}: let
+> +  validAccents = ["default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey"];
+> +  validShades = ["light" "dark"];
+> +  validSizes = ["standard" "compact"];
+> +
+> +  single = x: lib.optional (x != null) x;
+> +  pname = "Catppuccin";
+
+Also the output theme name contains capital letters, `catppuccin-gtk-theme-Dark`, I wonder if going with lowercase `pname` + the generated capital letter shade variant is a good choice.

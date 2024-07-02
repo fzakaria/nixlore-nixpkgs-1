@@ -1,27 +1,27 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
-Date: Tue, 02 Jul 2024 21:55:45 +0000
-Message-ID: <323397.c2204519050@nixpkgs.nixlore.dev>
-In-Reply-To: <323397@nixpkgs.nixlore.dev>
-References: <323397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-hookshot: init module
+Date: Tue, 02 Jul 2024 21:56:54 +0000
+Message-ID: <323196.rc1663211588@nixpkgs.nixlore.dev>
+In-Reply-To: <323196.patch.6974feb92c0c@nixpkgs.nixlore.dev>
+References: <323196@nixpkgs.nixlore.dev> <323196.patch.6974feb92c0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2204519050
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323196#discussion_r1663211588
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Redhawk18 Thanks! A couple parts that seem to be broken:
+> diff --git a/nixos/modules/services/matrix/hookshot.nix b/nixos/modules/services/matrix/hookshot.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +with lib; let
+> +  cfg = config.services.matrix-hookshot;
+> +  opt = options.services.matrix-hookshot;
+> +  configFile = pkgs.writeText "matrix-hookshot-config.yml" (lib.generators.toYAML {} cfg.settings);
+> +in {
+> +  options = {
+> +    services.matrix-hookshot = {
+> +      enable = mkEnableOption "A bridge between Matrix and multiple project management services";
 
-- Downloads
-- Rentals
-- ~DRM content~
-
-There's a sqlite error on launch which could be related. It's correctly writing to `~/.cache` and `~/.local/share/plex` and the only database I can see (com.plexapp.plugins.library.db) is writable so I haven't figured out what needs to be moved out the nix store.
-
-Login, personal server content, live tv, and some of their ad-supported content all works. It's good enough that I'd be fine with merging this as-is and working out the other issues down the road. Let me know what you think.
-
-Edit:
-
-Actually, DRM content just needs `$HOME/.cache/plex` to exist in order for Widevine to download. `PLEX_CACHE_DIR` is being set correctly but not created. I've thrown `mkdir -p $HOME/.cache/plex` in the start script to solve this.
+`mkEnableOption` is a bit weird, because it formats the doc as `Whether to enable ${x}.`. This would then become "Whether to enable A bridge between ...". You might want to at least lowercase the first letter, or potentially write "matrix-hookshot, a bridge ..."

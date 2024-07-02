@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysqlBackup: use rsyncable compression
-Date: Mon, 01 Jul 2024 10:25:53 +0000
-Message-ID: <300201.c2199781985@nixpkgs.nixlore.dev>
-In-Reply-To: <300201@nixpkgs.nixlore.dev>
-References: <300201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.safe-coloured-text-layout: remove pin to 0.0.0.0
+Date: Tue, 02 Jul 2024 17:34:21 +0000
+Message-ID: <300184.closed.1719941661@nixpkgs.nixlore.dev>
+In-Reply-To: <300184@nixpkgs.nixlore.dev>
+References: <300184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300201#issuecomment-2199781985
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300184
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4178
+Closed without merging.

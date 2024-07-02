@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.10 -> 4.10.1
-Date: Tue, 02 Jul 2024 16:32:46 +0000
-Message-ID: <323946.merged.1719937966@nixpkgs.nixlore.dev>
-In-Reply-To: <323946@nixpkgs.nixlore.dev>
-References: <323946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
+Date: Tue, 02 Jul 2024 16:33:05 +0000
+Message-ID: <323898.rc1662841289@nixpkgs.nixlore.dev>
+In-Reply-To: <323898.rc1662817246@nixpkgs.nixlore.dev>
+References: <323898@nixpkgs.nixlore.dev> <323898.rc1662817246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323946
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662841289
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45be0fcf654c4aad3bdcfb40737e5e6d04572e5c.
+> diff --git a/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix b/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  size ? "standard",
+> +}: let
+> +  validAccents = ["default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey"];
+> +  validShades = ["light" "dark"];
+> +  validSizes = ["standard" "compact"];
+> +
+> +  single = x: lib.optional (x != null) x;
+> +  pname = "Catppuccin";
+
+You can do caps, just maybe change the install `--name ${pname}` to rely on pname like that

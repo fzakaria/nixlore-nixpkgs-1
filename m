@@ -1,69 +1,40 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] qgv: init at 1.3.5
-Date: Tue, 02 Jul 2024 12:29:25 +0000
-Message-ID: <324018.patch.92e27aee5ff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python-qt: fix link path
+Date: Tue, 02 Jul 2024 12:29:26 +0000
+Message-ID: <324018.patch.c0822c497999@nixpkgs.nixlore.dev>
 In-Reply-To: <324018@nixpkgs.nixlore.dev>
 References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/92e27aee5ff2922d28521caa20fcfc574f065795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/c0822c4979999a63416a3cdcadfc274ba340224a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix runtime error:
+```
+dyld[23235]: Library not loaded: libPythonQt-Qt5-Python3.12.3.dylib
+  Referenced from: <C9EF5524-29A1-3E24-ABD4-DDEC31CF4B47> /nix/store/gnsk805im3lfr3zglmdap5p6j3zjpn05-python-qt-3.5.4/lib/libPythonQt_QtAll-Qt5-Python3.12.3.2.0.dylib
+  Reason: tried: 'libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OSlibPythonQt-Qt5-Python3.12.3.dylib' (no such file), 'libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/usr/local/lib/libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/usr/lib/libPythonQt-Qt5-Python3.12.3.dylib' (no such file, not in dyld cache), '/Users/gsaurel/local/NixOS/nixpkgs/libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/gsaurel/local/NixOS/nixpkgs/libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/Users/gsaurel/local/NixOS/nixpkgs/libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/usr/local/lib/libPythonQt-Qt5-Python3.12.3.dylib' (no such file), '/usr/lib/libPythonQt-Qt5-Python3.12.3.dylib' (no such file, not in dyld cache)
+```
 ---
- pkgs/by-name/qg/qgv/package.nix | 44 +++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/qg/qgv/package.nix
+ pkgs/development/libraries/python-qt/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/qg/qgv/package.nix b/pkgs/by-name/qg/qgv/package.nix
-new file mode 100644
-index 000000000000..d9ab3c7fc437
---- /dev/null
-+++ b/pkgs/by-name/qg/qgv/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  graphviz,
-+  jrl-cmakemodules,
-+  lib,
-+  libsForQt5,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qgv";
-+  version = "1.3.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "gepetto";
-+    repo = "qgv";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-NUMCVqXw7euwxm4vISU8qYFfvV5HbAJsj/IjyxEjCPw=";
-+  };
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    libsForQt5.qttools
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+
-+  propagatedBuildInputs = [
-+    graphviz
-+    jrl-cmakemodules
-+  ];
-+
-+  meta = {
-+    description = "Interactive Qt graphViz display";
-+    homepage = "https://github.com/gepetto/qgv";
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = [ lib.maintainers.nim65s ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+diff --git a/pkgs/development/libraries/python-qt/default.nix b/pkgs/development/libraries/python-qt/default.nix
+index 10db26a03984..f79487a3c4b9 100644
+--- a/pkgs/development/libraries/python-qt/default.nix
++++ b/pkgs/development/libraries/python-qt/default.nix
+@@ -48,7 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
+     install_name_tool -id \
+       $out/lib/libPythonQt-Qt5-Python3.${python3.sourceVersion.minor}.dylib \
+       $out/lib/libPythonQt-Qt5-Python3.${python3.sourceVersion.minor}.dylib
+-    install_name_tool -id \
++    install_name_tool -change \
++               libPythonQt-Qt5-Python3.${python3.sourceVersion.minor}.3.dylib \
++      $out/lib/libPythonQt-Qt5-Python3.${python3.sourceVersion.minor}.3.dylib \
++      -id \
+       $out/lib/libPythonQt_QtAll-Qt5-Python3.${python3.sourceVersion.minor}.dylib \
+       $out/lib/libPythonQt_QtAll-Qt5-Python3.${python3.sourceVersion.minor}.dylib
+   '';

@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stalwart-mail: add openFirewall option
-Date: Tue, 02 Jul 2024 08:00:46 +0000
-Message-ID: <314525.merged.1719907246@nixpkgs.nixlore.dev>
-In-Reply-To: <314525@nixpkgs.nixlore.dev>
-References: <314525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-play-none: init at 0-unstable-2022-12-15
+Date: Tue, 02 Jul 2024 12:15:49 +0000
+Message-ID: <314116.rc1662410227@nixpkgs.nixlore.dev>
+In-Reply-To: <314116.rc1661602689@nixpkgs.nixlore.dev>
+References: <314116@nixpkgs.nixlore.dev> <314116.rc1661602689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314525
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314116#discussion_r1662410227
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0b4d43442bd324af1204356fd57ce09602a1f90.
+> diff --git a/pkgs/by-name/st/steam-play-none/package.nix b/pkgs/by-name/st/steam-play-none/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, lib
+> +, bash
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  name = "Steam-Play-None";
+> +  version = "0-unstable-2022-12-15";
+> +  src = fetchFromGitHub {
+> +    repo = finalAttrs.name;
+
+Why?

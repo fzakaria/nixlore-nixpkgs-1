@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.59 -> 2.4.61
-Date: Tue, 02 Jul 2024 21:30:55 +0000
-Message-ID: <323805.c2204482753@nixpkgs.nixlore.dev>
-In-Reply-To: <323805@nixpkgs.nixlore.dev>
-References: <323805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: 0.19.5 -> 0.21.1
+Date: Tue, 02 Jul 2024 21:34:11 +0000
+Message-ID: <323871.r2154919081@nixpkgs.nixlore.dev>
+In-Reply-To: <323871@nixpkgs.nixlore.dev>
+References: <323871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323805#issuecomment-2204482753
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323871#pullrequestreview-2154919081
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what 'bout now? :eyes:
+Approved.
+
+Skimmed through https://github.com/slskd/slskd/compare/0.19.5...0.21.1, with an extra bit of focus on the `docs/config.md` part. Considering the freeform `settings` option, no modification to the module seems reasonable. Diff looks good.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,33 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.curio: disable flaky test
-Date: Tue, 02 Jul 2024 18:59:15 +0000
-Message-ID: <324122.patch.f752102efcf7@nixpkgs.nixlore.dev>
-In-Reply-To: <324122@nixpkgs.nixlore.dev>
-References: <324122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ladybird: enable wayland support
+Date: Tue, 02 Jul 2024 18:59:34 +0000
+Message-ID: <324080.merged.1719946774@nixpkgs.nixlore.dev>
+In-Reply-To: <324080@nixpkgs.nixlore.dev>
+References: <324080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324122/commits/f752102efcf73243784c8e976ec15e47481a1103
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324080
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #312780
-
-(cherry picked from commit 79ca5a6f55252da38530c00038cb7cc348b746b7)
----
- pkgs/development/python-modules/curio/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
-index 03a5454f55ce..087d85405e26 100644
---- a/pkgs/development/python-modules/curio/default.nix
-+++ b/pkgs/development/python-modules/curio/default.nix
-@@ -38,6 +38,7 @@ buildPythonPackage rec {
- 
-   disabledTests =
-     [
-+      "test_cpu" # timing sensitive
-       "test_aside_basic" # times out
-       "test_write_timeout" # flaky, does not always time out
-       "test_aside_cancel" # fails because modifies PYTHONPATH and cant find pytest
+Merged into release-24.05 as 7b254600a3121d0845b6b3b40816a7e5c2e7143d.

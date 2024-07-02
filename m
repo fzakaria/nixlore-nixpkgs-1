@@ -1,17 +1,15 @@
-From: "silky" <silky@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highs: 1.7.1 -> 1.7.2
-Date: Tue, 02 Jul 2024 05:41:21 +0000
-Message-ID: <323922.r2152739599@nixpkgs.nixlore.dev>
-In-Reply-To: <323922@nixpkgs.nixlore.dev>
-References: <323922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.15.0 -> 1.17.0
+Date: Tue, 02 Jul 2024 05:53:24 +0000
+Message-ID: <323931.c2201996031@nixpkgs.nixlore.dev>
+In-Reply-To: <323931@nixpkgs.nixlore.dev>
+References: <323931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323922#pullrequestreview-2152739599
-X-GitHub-Login: silky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323931#issuecomment-2201996031
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: silky <silky@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

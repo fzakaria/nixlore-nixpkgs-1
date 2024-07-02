@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1291.0 -> 1.1292.1
-Date: Tue, 02 Jul 2024 20:14:51 +0000
-Message-ID: <323475.merged.1719951291@nixpkgs.nixlore.dev>
-In-Reply-To: <323475@nixpkgs.nixlore.dev>
-References: <323475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_git-credential-manager_2.4.1_=E2=86=92_2.5.?= =?utf-8?q?0?=
+Date: Tue, 02 Jul 2024 20:24:13 +0000
+Message-ID: <323242.c2204330828@nixpkgs.nixlore.dev>
+In-Reply-To: <323242@nixpkgs.nixlore.dev>
+References: <323242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323475
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323242#issuecomment-2204330828
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 843913937944d67628bc9c92a68598ba17c85620.
+opened a pr for the update: #324142

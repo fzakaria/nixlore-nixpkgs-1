@@ -1,35 +1,37 @@
-From: "Roland Coeurjoly" <rolandcoeurjoly@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mantainers: add rcoeurjoly
-Date: Tue, 02 Jul 2024 17:33:31 +0000
-Message-ID: <324104.patch.e791bf29598e@nixpkgs.nixlore.dev>
-In-Reply-To: <324104@nixpkgs.nixlore.dev>
-References: <324104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.7.0 -> 4.7.1
+Date: Tue, 02 Jul 2024 17:38:08 +0000
+Message-ID: <324061.c2203930025@nixpkgs.nixlore.dev>
+In-Reply-To: <324061@nixpkgs.nixlore.dev>
+References: <324061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324104/commits/e791bf29598e652569d5feb920a9617175adb7da
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324061#issuecomment-2203930025
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 324061` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1aa4d931b448..5a86763d3733 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16751,6 +16751,12 @@
-     githubId = 52847440;
-     name = "Ryan Burns";
-   };
-+  rcoeurjoly = {
-+    email = "rolandcoeurjoly@gmail.com";
-+    github = "RCoeurjoly";
-+    githubId = 16906199;
-+    name = "Roland Coeurjoly";
-+  };
-   rconybea = {
-     email = "n1xpkgs@hushmail.com";
-     github = "rconybea";
+  8 packages marked as broken and skipped:
+
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+
+  8 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.testcontainers
+- python311Packages.testcontainers.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist

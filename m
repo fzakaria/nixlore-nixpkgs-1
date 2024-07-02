@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_{hpn,gssapi}: add backported security fix patches
-Date: Tue, 02 Jul 2024 11:54:50 +0000
-Message-ID: <323768.c2202970503@nixpkgs.nixlore.dev>
-In-Reply-To: <323768@nixpkgs.nixlore.dev>
-References: <323768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: remove all cargoSha256 usage
+Date: Tue, 02 Jul 2024 11:55:00 +0000
+Message-ID: <323983.c2202970785@nixpkgs.nixlore.dev>
+In-Reply-To: <323983@nixpkgs.nixlore.dev>
+References: <323983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323768#issuecomment-2202970503
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323983#issuecomment-2202970785
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are not applied to 9.8p1.  This PR backports them for non-upstream variants of OpenSSH that have not yet caught up with 9.8p1.
+Ah, I see. The hash here will not only be consumed by buildRustPackage, it also exists as an environment variable.
+
+> Improvements like this can come atomically, like when updating that specific package.
+
+In theory we should deprecate it and avoid further usages altogether. We have already done that for golang's vendorHash (vendorSha256).
